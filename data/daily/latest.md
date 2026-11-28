@@ -4,12 +4,12 @@ Real data only (YouTube API and Buffer). n/a = the platform does not give that n
 
 | Channel | Platform | Views | Likes | Comments | Subscribers | Posts | Data from |
 |---|---|---|---|---|---|---|---|
-| doodles | instagram | 3,404 (0) | 19 (0) | 0 (0) | n/a | 17 | 2026-11-27 |
-| doodles | tiktok | 2,060 (0) | 17 (0) | 0 (0) | n/a | 23 | 2026-11-27 |
-| doodles | youtube | 571 (+2) | 36 (0) | 60 (+2) | 2 (0) | 68 | 2026-11-28 |
-| mindlore | instagram | 285 (0) | 2 (0) | 0 (0) | n/a | 24 | 2026-11-27 |
-| mindlore | tiktok | 1,345 (0) | 5 (0) | 0 (0) | n/a | 24 | 2026-11-27 |
-| mindlore | youtube | 6,309 (+200) | 115 (+1) | 72 (+1) | 10 (0) | 178 | 2026-11-28 |
-| shelfmade | instagram | 555 (0) | 0 (0) | 0 (0) | n/a | 22 | 2026-11-27 |
-| shelfmade | tiktok | 1,738 (0) | 7 (0) | 0 (0) | n/a | 19 | 2026-11-27 |
-| shelfmade | youtube | 3,727 (+30) | 124 (+1) | 69 (+2) | 11 (0) | 195 | 2026-11-28 |
+| doodles | instagram | 3,350 (-54) | 21 (+2) | 0 (0) | n/a | 17 | 2026-11-28 |
+| doodles | tiktok | 2,104 (+44) | 15 (-2) | 0 (0) | n/a | 22 | 2026-11-28 |
+| doodles | youtube | 572 (+3) | 36 (0) | 60 (+2) | 2 (0) | 68 | 2026-11-28 |
+| mindlore | instagram | 322 (+37) | 2 (0) | 0 (0) | n/a | 25 | 2026-11-28 |
+| mindlore | tiktok | 1,522 (+177) | 6 (+1) | 0 (0) | n/a | 25 | 2026-11-28 |
+| mindlore | youtube | 6,388 (+279) | 117 (+3) | 72 (+1) | 10 (0) | 179 | 2026-11-28 |
+| shelfmade | instagram | 603 (+48) | 0 (0) | 0 (0) | n/a | 22 | 2026-11-28 |
+| shelfmade | tiktok | 1,555 (-183) | 6 (-1) | 0 (0) | n/a | 17 | 2026-11-28 |
+| shelfmade | youtube | 3,737 (+40) | 124 (+1) | 69 (+2) | 11 (0) | 196 | 2026-11-28 |

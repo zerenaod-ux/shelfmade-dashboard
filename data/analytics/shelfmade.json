@@ -273,7 +273,10 @@
    "privacy": "public",
    "views": 45,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 21,
+   "avgPercent": 46.11,
+   "subsGained": 0
   },
   {
    "id": "wxefvX3oShc",
@@ -297,8 +300,8 @@
    "views": 41,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 11,
-   "avgPercent": 26.009999999999998,
+   "avgSeconds": 10,
+   "avgPercent": 25.259999999999998,
    "subsGained": 0
   },
   {
@@ -471,6 +474,19 @@
    "subsGained": 0
   },
   {
+   "id": "o8pUXAmKaOE",
+   "title": "Why City Streets Look Like Spaghetti \ud83c\udf5d",
+   "published": "2026-11-27T03:01:20Z",
+   "duration": "PT50S",
+   "privacy": "public",
+   "views": 33,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 16,
+   "avgPercent": 33.25,
+   "subsGained": 0
+  },
+  {
    "id": "eFMuACpNNxI",
    "title": "Knowledge of the enemy\u2019s dispositions can only be obtained from other men",
    "published": "2026-11-03T01:26:37Z",
@@ -495,16 +511,6 @@
    "avgSeconds": 13,
    "avgPercent": 43.62,
    "subsGained": 0
-  },
-  {
-   "id": "o8pUXAmKaOE",
-   "title": "Why City Streets Look Like Spaghetti \ud83c\udf5d",
-   "published": "2026-11-27T03:01:20Z",
-   "duration": "PT50S",
-   "privacy": "public",
-   "views": 32,
-   "likes": 0,
-   "comments": 1
   },
   {
    "id": "WJTdDr_NDVQ",
@@ -650,6 +656,19 @@
    "subsGained": 0
   },
   {
+   "id": "epWlk-Ra3Rs",
+   "title": "Let thus much be accepted as a definition of Knowledge",
+   "published": "2026-10-29T17:02:58Z",
+   "duration": "PT27S",
+   "privacy": "public",
+   "views": 25,
+   "likes": 1,
+   "comments": 0,
+   "avgSeconds": 12,
+   "avgPercent": 47.74,
+   "subsGained": 0
+  },
+  {
    "id": "usfd7CGMtGA",
    "title": "Where is your attention?",
    "published": "2026-10-23T03:58:25Z",
@@ -673,19 +692,6 @@
    "comments": 1,
    "avgSeconds": 8,
    "avgPercent": 14.42,
-   "subsGained": 0
-  },
-  {
-   "id": "epWlk-Ra3Rs",
-   "title": "Let thus much be accepted as a definition of Knowledge",
-   "published": "2026-10-29T17:02:58Z",
-   "duration": "PT27S",
-   "privacy": "public",
-   "views": 24,
-   "likes": 1,
-   "comments": 0,
-   "avgSeconds": 12,
-   "avgPercent": 47.74,
    "subsGained": 0
   },
   {
@@ -749,8 +755,8 @@
    "views": 21,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 21,
-   "avgPercent": 41.11,
+   "avgSeconds": 20,
+   "avgPercent": 38.79,
    "subsGained": 0
   },
   {
@@ -996,8 +1002,8 @@
    "views": 12,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 28,
-   "avgPercent": 39.99,
+   "avgSeconds": 29,
+   "avgPercent": 40.95,
    "subsGained": 0
   },
   {
@@ -1047,6 +1053,16 @@
    "privacy": "public",
    "views": 12,
    "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "PA7XX-tKRLc",
+   "title": "How Children Shift Accents When They Move \ud83d\udde3",
+   "published": "2026-11-28T18:03:20Z",
+   "duration": "PT47S",
+   "privacy": "public",
+   "views": 11,
+   "likes": 0,
    "comments": 0
   },
   {
@@ -1175,8 +1191,8 @@
    "views": 8,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 21,
-   "avgPercent": 5.26,
+   "avgSeconds": 20,
+   "avgPercent": 5.07,
    "subsGained": 0
   },
   {
@@ -1510,7 +1526,10 @@
    "privacy": "public",
    "views": 4,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 149,
+   "avgPercent": 36.64,
+   "subsGained": 0
   },
   {
    "id": "KG74aA9UEFo",
@@ -1676,19 +1695,6 @@
    "comments": 1,
    "avgSeconds": 1,
    "avgPercent": 0.26,
-   "subsGained": 0
-  },
-  {
-   "id": "v5GPz22mgbU",
-   "title": "How it comes to us in silent hours, that truth is our only armor in all passages of life and death!",
-   "published": "2026-11-11T03:02:15Z",
-   "duration": "PT39S",
-   "privacy": "public",
-   "views": 3,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
    "subsGained": 0
   },
   {
@@ -1873,8 +1879,8 @@
    "views": 2,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
+   "avgSeconds": 1,
+   "avgPercent": 0.45000000000000007,
    "subsGained": 0
   },
   {
@@ -1899,8 +1905,8 @@
    "views": 2,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 10,
-   "avgPercent": 2.38,
+   "avgSeconds": 82,
+   "avgPercent": 19.39,
    "subsGained": 0
   },
   {
@@ -2423,6 +2429,19 @@
    "title": "Think before you fight | The Art of War",
    "published": "2026-11-11T00:00:40Z",
    "duration": "PT6M43S",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
+  },
+  {
+   "id": "g8hW1uT4Eg8",
+   "title": "For in those things that properly belong unto the mind, she cannot be hindered by any man",
+   "published": "2026-11-09T18:04:33Z",
+   "duration": "PT58S",
    "privacy": "public",
    "views": 0,
    "likes": 0,
