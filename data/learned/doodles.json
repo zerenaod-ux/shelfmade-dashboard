@@ -1,23 +1,27 @@
 {
  "short": {
   "do_more": [
-   "Lead with visceral, physical sensory details (sweat, shaking, stomach drops) rather than abstract psychological labels to hook the viewer in the first 3 seconds.",
-   "Use the 'micro' variant (approx. 30s) for faster pacing, as it correlates with the highest avgPercent retention (57-100%) and allows for comedic beats to land without dragging.",
-   "Frame psychology concepts as specific, relatable 'traps' or 'fights' that the characters are actively losing in the moment, rather than explaining the theory first.",
-   "Prioritize 'internal crisis' topics (anxiety, first-day nerves, overthinking) which generate higher engagement than 'social etiquette' or 'communication' topics."
+   "Focus on universal, relatable emotional experiences like anxiety, social pressure, or self-doubt that trigger strong viewer resonance",
+   "Use exaggerated, humorous metaphors to explain psychological concepts (e.g., 'confidence curve' as a rollercoaster)",
+   "Incorporate a clear, punchy hook in the title and first 3 seconds that promises a twist or revelation",
+   "Leverage character-driven conflict (Leo vs. Mia) to dramatize abstract ideas",
+   "Prioritize titles that use 'Why' or 'How' to frame curiosity, with emotional or ironic outcomes"
   ],
   "avoid": [
-   "Stop using 'Leo & Mia #XX' series numbering in titles; it creates friction and signals 'episode 12' rather than standalone value, which correlates with lower VPD.",
-   "Avoid generic 'The [Concept] Trap' titles without a specific, high-stakes scenario attached (e.g., 'The Sleep Effort Trap' is weak vs 'Your First Day Shakes')."
+   "Overly niche or obscure topics with low audience relevance",
+   "Titles that are vague, passive, or lack emotional stakes",
+   "Concepts that rely on complex explanations or jargon",
+   "Overly long or meandering narratives that lose momentum"
   ],
-  "title_style": "Use short, urgent, second-person statements that describe a specific, embarrassing physical reaction or immediate social threat, often accompanied by a single relevant emoji.",
+  "title_style": "Titles that use 'Why' or 'How' to pose a relatable psychological dilemma, often with a twist or irony, and include emotional or absurd imagery to spark curiosity",
   "next_tests": [
-   "Test a 'micro' length video on a new anxiety topic (e.g., 'The Elevator Glow') to see if the high retention of 'Your First Day Shakes' replicates with fresh material.",
-   "Create a 'twin' video: take a previously underperforming topic (like 'Group Chat Silence') but rewrite the hook to focus on the physical sensation of dread (holding breath) rather than the social dynamic, keeping the title punchy."
+   "Test a title like 'Why Your First Text Is a Lie' using the 'first text' hook with a humorous twist",
+   "Experiment with a 30-second micro version of 'The Confidence Curve' focusing on a single emotional beat",
+   "Try a title like 'Why You Pretend to Like Coffee' to explore social performance with a funny metaphor"
   ],
-  "n": 54,
-  "best_vpd": 9.14,
+  "n": 57,
+  "best_vpd": 8.39,
   "best_title": "The Confidence Curve"
  },
- "updated": "2026-11-26"
+ "updated": "2026-11-28"
 }

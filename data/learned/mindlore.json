@@ -1,48 +1,48 @@
 {
  "short": {
   "do_more": [
-   "Focus on universal, visceral biological reactions (facial freezes, shock, face revealing joy) rather than abstract cognitive concepts or philosophical questions.",
-   "Use direct, second-person hooks that describe a specific physical sensation or behavior the viewer is experiencing right now (e.g., 'Your Face Reacts', 'Your Kids Expect Shock').",
-   "Pair psychological concepts with concrete, observable actions like play, laughing, or freezing to make the content visually demonstrable in a short format.",
-   "Keep titles under 6 words and punchy, avoiding explanatory subtitles or book series names in the main title unless the series is already established and high-performing."
+   "Use direct, possessive, action-oriented titles starting with 'Your...' (e.g., 'Your Kids Expect Shock', 'Your Face Reacts', 'Your Joy Triggers Ancient Brain Networks') to immediately create personal relevance.",
+   "Focus on visceral, observable physical reactions and instinctual behaviors like facial expressions, freezing, twitches, and animal/child play responses rather than abstract concepts.",
+   "Keep video duration tight (around 30 seconds) to maintain high retention percentages, as shorter formats yield significantly higher retention spikes (over 50% to 120%+).",
+   "Frame public domain psychology through vivid emotional triggers (shock, joy, curiosity, play) rather than theoretical questions or academic citations."
   ],
   "avoid": [
-   "Stop publishing abstract questions about the nature of the mind, consciousness, or reality (e.g., 'Is self-consciousness a trap?', 'Can thoughts shape reality?') as these consistently underperform.",
-   "Avoid referencing specific authors or book titles directly in the hook (e.g., 'Did Munsterberg predict this?') which likely alienates casual scrollers.",
-   "Do not use titles that are purely descriptive of the book content or academic topics (e.g., 'The Analysis of Mind', 'Psychology and Industrial Efficiency')."
+   "Avoid passive, open-ended question titles (e.g., 'Is self-consciousness a trap?', 'Can thoughts shape reality?'), which consistently underperform.",
+   "Avoid citing specific academic names or book titles upfront (e.g., 'Munsterberg', 'James', 'Psychology and Industrial Efficiency') in the hook or title.",
+   "Avoid abstract self-help or philosophical topics like work efficiency, class consciousness, or general mental focus."
   ],
-  "title_style": "Winning titles are short, direct statements about a specific physical or emotional reaction the viewer can immediately identify with, avoiding abstract questions or academic references.",
+  "title_style": "Winning titles use short, assertive, 3-5 word declarative statements focusing on 'Your [Body Part/Emotion] [Action]' or punchy 'Why [Subject] [Action]' hooks rather than questions.",
   "next_tests": [
-   "Test a series of 'Your Body Betrays You' scripts focusing on micro-expressions like eye movements or hand gestures, using the same direct 'Your [Body Part] [Action]' title structure.",
-   "Create a 30-second tight variant of 'Your Kids Expect Shock' to see if a faster pace improves the average percent watched and retention compared to the standard length.",
-   "Experiment with a 'Why Animals Do [X]' angle using high-cute-factor or high-shock-value animal behavior (like the dolphin/wolf tests) but with a stronger, more specific human comparison hook in the first 3 seconds."
+   "Test a 30-second Short using a direct 'Your...' hook focused on a micro-facial expression (e.g., 'Your Eyes Dilate on Danger') derived from Darwin's work.",
+   "Test contrasting a human physical reaction directly with an animal behavior in a 35-second format (e.g., 'Why Your Brain Freezes Like a Prey Animal')."
   ],
-  "n": 126,
-  "best_vpd": 84.64,
+  "n": 130,
+  "best_vpd": 72.24,
   "best_title": "Your Kids Expect Shock"
  },
  "full": {
   "do_more": [
-   "Start with a concrete, curiosity\u2011driven hook (e.g., \"Why X happens\" or \"What Y really means\") that promises a specific insight",
-   "Mention a recognizable author or classic work in the title to add authority",
-   "Keep the main segment around 40\u201145 seconds (standard length) to allow a clear explanation",
-   "Structure the script like a guided reading: brief intro, key point, vivid example, quick recap",
-   "Inject emotional triggers such as surprise or personal relevance to boost retention"
+   "Open with a vivid, everyday scenario that viewers instantly recognize.",
+   "Pose a clear, curiosity\u2011driving question (e.g., \u201cWhy do you\u2026?\u201d or \u201cWhat makes you\u2026?\u201d) within the first 10 seconds.",
+   "Feature a well\u2011known psychologist or classic work to lend authority and intrigue.",
+   "Keep the hook tight \u2013 aim for a 20\u201130 second introduction before diving deeper.",
+   "Use second\u2011person language (\u201cyou\u201d) and simple, concrete wording to create intimacy."
   ],
   "avoid": [
-   "Vague or overly generic titles like \"How We Think\" without a clear promise",
-   "Videos under 30 seconds that don\u2019t develop the idea fully",
-   "Leaving out the author/name that signals public\u2011domain credibility"
+   "Long, lecture\u2011style intros without a hook; keep the first 45 seconds engaging.",
+   "Titles that are purely academic or lack a question/curiosity gap.",
+   "Obscure author names without contextual framing.",
+   "Overly slow pacing that lets the viewer\u2019s attention drift."
   ],
-  "title_style": "Use a punchy \"Why/What\" question followed by a famous psychologist\u2019s name, e.g., \"Why beliefs outlast reasons | Gustave Le Bon\"",
+  "title_style": "Lead with a \u2018Why/How\u2019 question that ties a common experience to a famous psychologist\u2019s insight.",
   "next_tests": [
-   "Compare a 30\u2011second micro\u2011hook version against a 45\u2011second standard version for the same topic",
-   "Add a brief \"Did you know...\" teaser at the very start and measure watch\u2011through rates",
-   "Create two title formats: one with the author name first, another with the hook first, to see which drives higher clicks"
+   "Create two versions of the same video: one with a 20\u2011second hook, another with a 40\u2011second hook; compare VPD and average watch percent.",
+   "Run A/B tests on titles: \u2018Why do you dream about falling?\u2019 vs \u2018The science behind falling dreams\u2019; measure click\u2011through and retention.",
+   "Add a personal anecdote in the first 15 seconds of a new script and track changes in avg watch % versus a control without the anecdote."
   ],
   "n": 30,
-  "best_vpd": 1.01,
-  "best_title": "Psychology: Briefer Course \u00b7 Observation and interpretation \u00b7 Reading 4"
+  "best_vpd": 4.92,
+  "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-11-26"
+ "updated": "2026-11-28"
 }

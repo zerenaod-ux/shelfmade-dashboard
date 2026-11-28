@@ -1,51 +1,47 @@
 {
  "short": {
   "do_more": [
-   "Use a personal hook that frames the viewer as the subject\u2014e.g., \"X would hate how you live\" or \"X had a warning for you\".",
-   "Keep titles short (5\u201110 words) and punchy, using a well\u2011known figure or concept to spark curiosity.",
-   "Avoid the generic \"in 60 seconds\" tagline\u2014stick to a 30\u201142 second runtime (tight length).",
-   "Add a provocative emoji to signal tone but keep it relevant to the content.",
-   "Use a statement hook instead of a question for stronger immediacy."
+   "Create titles that reference a specific author or book and pose a question or warning",
+   "Use emojis in titles to grab attention",
+   "Make videos that are around 42 seconds long, as this seems to be the sweet spot for engagement"
   ],
   "avoid": [
-   "Drop vague titles like \"What is X\" or \"Why ignore Y\".",
-   "Avoid overly long, explanatory titles that exceed 10 words.",
-   "Refrain from using the 60\u2011second format; it dilutes urgency.",
-   "Skip titles that lack a clear angle or personal implication."
+   "Using overly generic or vague titles",
+   "Creating videos that are too short or too long",
+   "Focusing on abstract concepts without tying them to a specific author or book"
   ],
-  "title_style": "Hook viewers by implying they\u2019re doing something wrong or missing a warning from a known figure, using a concise, provocative phrase that starts with that figure or concept.",
+  "title_style": "Titles that reference a specific author or book and pose a question or warning tend to perform better, such as 'Why Your Brain Lies About Spanish' or 'Ruskin would hate how you live'",
   "next_tests": [
-   "Test a 30\u2011second versus a 42\u2011second version of the same script to measure engagement differences.",
-   "Compare the performance of \"X would hate how you live\" versus \"X would love how you live\" hooks.",
-   "Try a question hook (e.g., \"What would X think of your habits?\") against a statement hook to see which yields higher completion rates."
+   "Test the impact of using different emojis in titles on engagement",
+   "Experiment with creating videos that are slightly longer or shorter than 42 seconds to see if this affects performance",
+   "Try creating videos that focus on a specific author or book, but use a more positive or uplifting tone to see if this resonates with viewers"
   ],
-  "n": 141,
-  "best_vpd": 12.66,
-  "best_title": "How Chesterfield Warns About Manners \ud83d\udcdc"
+  "n": 146,
+  "best_vpd": 10.83,
+  "best_title": "Why Your Brain Lies About Spanish \ud83e\udde0"
  },
  "full": {
   "do_more": [
-   "Open with a striking question or claim that references a recognizable historical figure or concept",
-   "Keep the first 30 seconds tight\u2014set up the hook and promise a concrete takeaway",
-   "Deliver one clear, counter\u2011intuitive lesson per video",
-   "Use curiosity\u2011driven phrasing (e.g., \"Why\u2026?\",\"Did you know\u2026?\")",
-   "Add a visual cue (portrait, book cover) of the quoted author early on"
+   "Anchor the first 5 seconds in a specific, named public-domain book or author to build immediate credibility and trigger search traffic.",
+   "Open with a counterintuitive question or direct 'uncomfortable line' that challenges a modern habit (sleep, focus, simplicity) before revealing the historical source.",
+   "Structure the >3 min script around a single thesis: state the modern problem, quote the book's exact line, explain the original context, then give one actionable modern takeaway.",
+   "Replace abstract concepts with concrete, sensory details in both title and script (e.g., 'remember a page without notes' beats 'improve memory').",
+   "Place a narrative pivot or visual pattern-interrupt at the 45-second mark to reset viewer attention before the midpoint drop-off."
   ],
   "avoid": [
-   "Vague, generic titles without a named authority",
-   "Long, descriptive intros that exceed 45 seconds",
-   "Lack of a clear hook or promise in the first few seconds",
-   "Repeating the same title without new angle"
+   "Use vague, open-ended philosophical questions as titles (e.g., 'What is Ambition really about?') that promise depth but deliver none.",
+   "Rely on overused Stoic/wisdom clickbait tropes ('Lao Tzu would hate...', 'You were taught wrong') that feel manipulative without a fresh angle.",
+   "Lead with broad, abstract themes like 'reality,' 'power,' or 'success' without immediately grounding them in a specific quote, story, or named source."
   ],
-  "title_style": "A short, question\u2011based hook that names a known thinker and teases a surprising insight",
+  "title_style": "Winning titles pair a specific, relatable struggle or counterintuitive premise with a named public-domain source or a direct 'uncomfortable line' quote to trigger curiosity and credibility.",
   "next_tests": [
-   "A/B test a 30\u2011second tight intro vs a 45\u2011second standard intro for the same script",
-   "Create two versions: one with the author's name in the title, one without, and compare vpd",
-   "Experiment with adding a direct \"You\" address in the hook (e.g., \"Can you\u2026?\" vs neutral phrasing)"
+   "Test hook-first titles vs. source-first titles (e.g., 'Why Sleep Drives Your Drive | Marcus Aurelius' vs. current style) to see which boosts initial CTR.",
+   "Script two openings for the same core idea: one starting with the exact historical quote, one starting with a modern pain point\u2014measure which retains longer past 60s.",
+   "Trim the first 60 seconds of top-performing scripts into a 2:45 version to test if tighter pacing improves avgPercent without sacrificing vpd."
   ],
-  "n": 37,
-  "best_vpd": 0.68,
-  "best_title": "Is Your Suffering Actually Good for You? | Samuel Smiles"
+  "n": 38,
+  "best_vpd": 1.47,
+  "best_title": "Why Sleep Drives Your Daily Drive \ud83d\ude80"
  },
- "updated": "2026-11-26"
+ "updated": "2026-11-28"
 }
