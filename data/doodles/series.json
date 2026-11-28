@@ -23,14 +23,14 @@
   {
    "id": "battery",
    "text": "Mia's phone is always at 3% battery at the worst moment",
-   "uses": 12,
-   "last": 67
+   "uses": 13,
+   "last": 73
   },
   {
    "id": "minute",
    "text": "Leo says 'just one more minute' and it is never one minute",
-   "uses": 12,
-   "last": 68
+   "uses": 13,
+   "last": 74
   },
   {
    "id": "gerald",
@@ -909,6 +909,30 @@
    "milestone": true,
    "season": 1,
    "date": "2026-11-27"
+  },
+  {
+   "n": 63,
+   "kind": "short",
+   "id": "plane-landing-rage-showdown",
+   "title": "Leo's Airport Air Fight",
+   "concept": "Leo goes on a dramatic villain monologue against people who clap when planes land",
+   "gag": "battery",
+   "callback": false,
+   "milestone": false,
+   "season": 7,
+   "date": "2026-11-28"
+  },
+  {
+   "n": 64,
+   "kind": "short",
+   "id": "decoy-effect-popcorn-trap",
+   "title": "Medium popcorn is a scam \ud83c\udf7f #funny #animation",
+   "concept": "decoy effect (the medium popcorn trap)",
+   "gag": "minute",
+   "callback": true,
+   "milestone": false,
+   "season": 7,
+   "date": "2026-11-28"
   }
  ]
 }
