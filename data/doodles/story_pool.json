@@ -8165,5 +8165,161 @@
   "style": "v2",
   "format": "ARGUMENT",
   "improv": true
+ },
+ {
+  "id": "movie-quote-fake-confession",
+  "title": "What Happens If You Fake Watch a Movie for Five Years?",
+  "concept": "Leo confesses he has never actually seen the movie he quotes daily.",
+  "insight": "People will memorize entire movie scripts from TikTok clips just to sound cool at parties.",
+  "caption": "When your entire personality is based on a three-second clip.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Podcast desk with a digital clock showing a time, Leo drops his coffee mug.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Okay so I've never actually seen that film."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Wait, which film, Leo? You talk about it all the time."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Mia holding a cup of tea with a raised eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "The one I quote every single day at lunch!"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "For five whole years? You literally tattooed the main catchphrase on your arm!"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Greg walking past in the hallway behind them with a clipboard.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "nervous",
+      "beat": "pause",
+      "text": "The social media trailers looked so intense and dramatic."
+     },
+     {
+      "who": "mia",
+      "feel": "disbelieving",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "You built your entire personality and your outfit choices on a three second clip?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Gerald the houseplant dropping one dramatic yellow leaf.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "embarrassed",
+      "beat": "quick",
+      "text": "Even Gerald the plant is judging my life choices right now."
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "My told you so scoreboard just went up to one hundred fifty-six."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Dev walking by quickly holding a misspelled coffee cup.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "quick",
+      "text": "Please just don't tell Greg about this absolute disaster."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Too late, Greg watched it twice just to mock your terrible movie takes."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, an alarm going off softly on the table between them.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "pause",
+      "text": "I really need to find a brand new hobby today."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Just watch the actual movie on your couch tonight."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 7,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The script features sharp banter about a hilariously specific lie that naturally resolves with a practical suggestion.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 7,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "FUNNY EXPLAINER",
+  "improv": false
  }
 ]
