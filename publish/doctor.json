@@ -9,10 +9,6 @@
  "pending": [],
  "log": [
   {
-   "t": "11-10 21:24Z",
-   "msg": "bio-page: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
    "t": "11-11 01:28Z",
    "msg": "bio-page: API quota/rate limit: resets by itself (no change needed)"
   },
@@ -247,9 +243,13 @@
   {
    "t": "11-28 00:26Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "11-29 18:15Z",
+   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-11-29T07:55:43Z",
+ "at": "2026-11-29T18:15:30Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
