@@ -1,48 +1,51 @@
 {
  "short": {
   "do_more": [
-   "Use direct, possessive, action-oriented titles starting with 'Your...' (e.g., 'Your Kids Expect Shock', 'Your Face Reacts', 'Your Joy Triggers Ancient Brain Networks') to immediately create personal relevance.",
-   "Focus on visceral, observable physical reactions and instinctual behaviors like facial expressions, freezing, twitches, and animal/child play responses rather than abstract concepts.",
-   "Keep video duration tight (around 30 seconds) to maintain high retention percentages, as shorter formats yield significantly higher retention spikes (over 50% to 120%+).",
-   "Frame public domain psychology through vivid emotional triggers (shock, joy, curiosity, play) rather than theoretical questions or academic citations."
+   "Use second\u2011person titles like \"Your \u2026\" or \"Why you \u2026\", add an emoji to signal surprise",
+   "Start with a vivid facial or behavior reaction within the first 3 seconds",
+   "Keep video length around 30 seconds (tight format)",
+   "Focus on everyday emotions (joy, fear, curiosity) and link to a quick science fact",
+   "End with a clear, share\u2011able takeaway or call\u2011to\u2011action"
   ],
   "avoid": [
-   "Avoid passive, open-ended question titles (e.g., 'Is self-consciousness a trap?', 'Can thoughts shape reality?'), which consistently underperform.",
-   "Avoid citing specific academic names or book titles upfront (e.g., 'Munsterberg', 'James', 'Psychology and Industrial Efficiency') in the hook or title.",
-   "Avoid abstract self-help or philosophical topics like work efficiency, class consciousness, or general mental focus."
+   "Generic question\u2011only titles without personal address",
+   "Longer runtime (~45\u202fs) or slower pacing",
+   "Purely academic wording or no visual hook",
+   "Omitting emojis or emotional cues"
   ],
-  "title_style": "Winning titles use short, assertive, 3-5 word declarative statements focusing on 'Your [Body Part/Emotion] [Action]' or punchy 'Why [Subject] [Action]' hooks rather than questions.",
+  "title_style": "Hook the viewer with a direct \"Your/Why you \u2026\" phrase that promises a surprising brain fact, paired with an emoji",
   "next_tests": [
-   "Test a 30-second Short using a direct 'Your...' hook focused on a micro-facial expression (e.g., 'Your Eyes Dilate on Danger') derived from Darwin's work.",
-   "Test contrasting a human physical reaction directly with an animal behavior in a 35-second format (e.g., 'Why Your Brain Freezes Like a Prey Animal')."
+   "Create two versions of a script: 30\u202fs tight edit vs 42\u202fs standard edit and compare VPD",
+   "Swap emoji presence in titles to see impact on clicks",
+   "Test \"Your \u2026\" vs \"Why \u2026\" title phrasing on otherwise identical videos"
   ],
   "n": 130,
-  "best_vpd": 72.24,
+  "best_vpd": 67.74,
   "best_title": "Your Kids Expect Shock"
  },
  "full": {
   "do_more": [
-   "Open with a vivid, everyday scenario that viewers instantly recognize.",
-   "Pose a clear, curiosity\u2011driving question (e.g., \u201cWhy do you\u2026?\u201d or \u201cWhat makes you\u2026?\u201d) within the first 10 seconds.",
-   "Feature a well\u2011known psychologist or classic work to lend authority and intrigue.",
-   "Keep the hook tight \u2013 aim for a 20\u201130 second introduction before diving deeper.",
-   "Use second\u2011person language (\u201cyou\u201d) and simple, concrete wording to create intimacy."
+   "Use curiosity\u2011driven question titles that mention a well\u2011known theorist and a specific topic.",
+   "Keep the intro short (\u226410\u202fs) to hit the hook early.",
+   "Include a strong emotional hook (e.g., personal experience or common phenomenon).",
+   "Aim for 30\u201142\u202fs videos to match audience retention patterns.",
+   "Highlight the key takeaway early to boost avgPercent retention."
   ],
   "avoid": [
-   "Long, lecture\u2011style intros without a hook; keep the first 45 seconds engaging.",
-   "Titles that are purely academic or lack a question/curiosity gap.",
-   "Obscure author names without contextual framing.",
-   "Overly slow pacing that lets the viewer\u2019s attention drift."
+   "Avoid generic or vague titles like \u201cThe Crowd\u201d or \u201cHow We Think.\u201d",
+   "Do not repeat the same content or title across videos.",
+   "Skip long intros that delay the hook.",
+   "Avoid heavy academic jargon that may alienate casual viewers."
   ],
-  "title_style": "Lead with a \u2018Why/How\u2019 question that ties a common experience to a famous psychologist\u2019s insight.",
+  "title_style": "Ask a concise, curiosity\u2011driven question that names the theorist and a relatable topic, keeping the title punchy and engaging.",
   "next_tests": [
-   "Create two versions of the same video: one with a 20\u2011second hook, another with a 40\u2011second hook; compare VPD and average watch percent.",
-   "Run A/B tests on titles: \u2018Why do you dream about falling?\u2019 vs \u2018The science behind falling dreams\u2019; measure click\u2011through and retention.",
-   "Add a personal anecdote in the first 15 seconds of a new script and track changes in avg watch % versus a control without the anecdote."
+   "Test titles of the form \u201cWhat does Freud say about X?\u201d versus \u201cWhy do you X?\u201d and compare vpd.",
+   "Run a 30\u2011second vs 42\u2011second version of a high\u2011interest topic and track retention and vpd.",
+   "Add a personal anecdote at the start and measure click\u2011through and watch time."
   ],
-  "n": 30,
-  "best_vpd": 4.92,
+  "n": 32,
+  "best_vpd": 4.68,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }

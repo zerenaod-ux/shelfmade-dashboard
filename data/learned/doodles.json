@@ -1,27 +1,26 @@
 {
  "short": {
   "do_more": [
-   "Focus on universal, relatable emotional experiences like anxiety, social pressure, or self-doubt that trigger strong viewer resonance",
-   "Use exaggerated, humorous metaphors to explain psychological concepts (e.g., 'confidence curve' as a rollercoaster)",
-   "Incorporate a clear, punchy hook in the title and first 3 seconds that promises a twist or revelation",
-   "Leverage character-driven conflict (Leo vs. Mia) to dramatize abstract ideas",
-   "Prioritize titles that use 'Why' or 'How' to frame curiosity, with emotional or ironic outcomes"
+   "Use high-stakes, visceral personal scenarios (e.g., 'First Day Shakes', '4 AM Mornings', 'Confidence Curve') rather than abstract or mundane office dynamics.",
+   "Prioritize retention over reach for new topics: the 'micro' variant (~30s) achieved 57% and 132% avg watch time, indicating that tight, punchy pacing keeps viewers engaged longer than standard 42s scripts.",
+   "Focus on universal, immediate emotional triggers (fear, embarrassment, exhaustion) that viewers can instantly recognize in themselves, such as social anxiety or sleep deprivation.",
+   "Incorporate specific, tangible objects or situations (e.g., 'The Jacket He Never Wears') to ground abstract psychological concepts in relatable daily life."
   ],
   "avoid": [
-   "Overly niche or obscure topics with low audience relevance",
-   "Titles that are vague, passive, or lack emotional stakes",
-   "Concepts that rely on complex explanations or jargon",
-   "Overly long or meandering narratives that lose momentum"
+   "Do not use 'Leo & Mia #X' numbering or generic 'Ep. X' in titles; it signals a series rather than a standalone, shareable insight and correlates with low performance.",
+   "Avoid topics that are too niche, passive, or low-stakes (e.g., 'Nodding', 'Rest Trap', 'Inbox Snare') which failed to generate interest or retention.",
+   "Stop using titles that require context to understand (e.g., 'The Silent Meeting Nod') or that sound like dry academic concepts (e.g., 'The Planning Fallacy' when not paired with a strong hook).",
+   "Avoid the 'standard' 42-second length for new, untested topics; the data suggests shorter 'micro' formats have higher average watch percentages, indicating better hook-strength."
   ],
-  "title_style": "Titles that use 'Why' or 'How' to pose a relatable psychological dilemma, often with a twist or irony, and include emotional or absurd imagery to spark curiosity",
+  "title_style": "Use direct, second-person emotional hooks ('Your [Emotion/Situation]') or specific, relatable object-based titles ('The [Object] He [Action]') that immediately promise a relatable insight without requiring prior context.",
   "next_tests": [
-   "Test a title like 'Why Your First Text Is a Lie' using the 'first text' hook with a humorous twist",
-   "Experiment with a 30-second micro version of 'The Confidence Curve' focusing on a single emotional beat",
-   "Try a title like 'Why You Pretend to Like Coffee' to explore social performance with a funny metaphor"
+   "Test a 'micro' (30s) version of a high-stakes topic like 'The Confidence Curve' to see if the higher retention translates to higher absolute views.",
+   "Create a script where Leo and Mia react to a specific, universal embarrassing moment (e.g., waving at someone who wasn't waving at you) using the 'micro' format.",
+   "Try a title that combines a specific object with an emotional consequence (e.g., 'Why Your Alarm Clock Hates You') to test the object-based hook strategy."
   ],
-  "n": 57,
-  "best_vpd": 8.39,
+  "n": 58,
+  "best_vpd": 8.08,
   "best_title": "The Confidence Curve"
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
