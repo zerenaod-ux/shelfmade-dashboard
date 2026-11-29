@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T20:31:20+00:00",
+ "at": "2026-11-29T20:51:50+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -10,17 +10,17 @@
   {
    "name": "Jobs",
    "level": "warn",
-   "text": "last run failed: bio-page, blender-test, mindlore-live-redo, shelfmade-whiteboard, watchdog"
+   "text": "last run failed: blender-test, deps, mindlore-live-redo, watchdog"
   },
   {
    "name": "Alerts",
    "level": "bad",
-   "text": "5 open: ALERT: system problem; ALERT: Doodles daily run not succeeding; ALERT: Learning + scoreboard job not wor"
+   "text": "4 open: ALERT: system problem; ALERT: Learning + scoreboard job not wor; ALERT: Kaggle GPU failing (Doodles pause"
   },
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 2 days ago"
+   "text": "weekly key test success, 3 days ago"
   },
   {
    "name": "Doodles stories",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "0 videos open (autopilot clears them when ON)"
+   "text": "1 videos open (autopilot clears them when ON)"
   }
  ]
 }
