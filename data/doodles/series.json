@@ -35,8 +35,8 @@
   {
    "id": "gerald",
    "text": "a quick status update on Gerald the plant (thriving, dramatic, or dying)",
-   "uses": 12,
-   "last": 69
+   "uses": 13,
+   "last": 75
   },
   {
    "id": "greg",
@@ -933,6 +933,18 @@
    "milestone": false,
    "season": 7,
    "date": "2026-11-28"
+  },
+  {
+   "n": 65,
+   "kind": "short",
+   "id": "movie-quote-fake-confession",
+   "title": "What Happens If You Fake Watch a Movie for Five Years?",
+   "concept": "Leo confesses he has never actually seen the movie he quotes daily.",
+   "gag": "gerald",
+   "callback": true,
+   "milestone": true,
+   "season": 7,
+   "date": "2026-11-29"
   }
  ]
 }
