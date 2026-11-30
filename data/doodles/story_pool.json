@@ -8321,5 +8321,198 @@
   "style": "v2",
   "format": "FUNNY EXPLAINER",
   "improv": false
+ },
+ {
+  "id": "endowment-effect-shoe-news",
+  "title": "When Your Shoe Becomes Your Soulmate",
+  "concept": "Leo treats an old single shoe like a sacred news event instead of throwing it away.",
+  "insight": "We assign absurd emotional value to junk simply because we own it.",
+  "caption": "Breaking news: Leo's shoe has a tragic past.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo and Mia sit at the podcast desk pretending it is a news desk. A worn-out single shoe sits between them on the desk. Leo holds a rolled-up paper like a news mic.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "BREAKING NEWS: Leo refuses to sell shoe!"
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Wait, is that on actual TV?"
+     },
+     {
+      "who": "leo",
+      "feel": "smirk",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Yes! Channel Four! It is literally everything right now!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans in dramatically toward the camera. Mia gestures toward the lonely shoe on the desk, rolling her eyes.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "Are you literally on set?"
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Quiet down back there, I am the lead anchor!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "You are just reading the chyron, not the actual news."
+     }
+    ]
+   },
+   {
+    "scene": "Leo taps the wooden desk firmly while shaking his head. Mia rests her chin on her hand, walking a coffee mug across the table.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried eyes",
+      "beat": "snap",
+      "text": "I am reading the chyron AND the hard breaking news!"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "So you are just screaming your own random headline back at me?"
+     },
+     {
+      "who": "leo",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "My headline is a deeply moving documentary!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia picks up a coffee mug, taking a tiny sip while staring at the worn shoe. Leo strokes the top of the shoe gently.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "A full documentary about one dusty old shoe?"
+     },
+     {
+      "who": "leo",
+      "feel": "worried eyes",
+      "listener_feel": "concerned",
+      "beat": "snap",
+      "text": "The poor shoe has a very tragic backstory!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "What sneaker even needs a tragic backstory?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo gestures toward the shoe with dramatic sadness. Mia stares at him like he lost his mind.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried eyes",
+      "beat": "snap",
+      "text": "It lost its twin to a cruel return policy!"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "That twin is a garbage ghost, Leo."
+     },
+     {
+      "who": "leo",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "And I miss him daily, MIA!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia sets her mug down hard on the desk. Leo hugs the single shoe to his chest.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "So you are officially dating a dead shoe?"
+     },
+     {
+      "who": "leo",
+      "feel": "smirk",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "It is called high tier emotional support footwear!"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "Next time: Leo adopts a paper bag."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 7,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Fast, sharp banter with a great escalating joke about an emotional support shoe.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 7,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "endowment effect",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": true
  }
 ]
