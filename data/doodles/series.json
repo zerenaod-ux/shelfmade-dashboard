@@ -47,14 +47,14 @@
   {
    "id": "dev",
    "text": "the barista writes Leo's name wrong on the cup, again",
-   "uses": 12,
-   "last": 71
+   "uses": 13,
+   "last": 77
   },
   {
    "id": "scoreboard",
    "text": "Mia announces her 'I told you so' scoreboard",
-   "uses": 12,
-   "last": 72
+   "uses": 13,
+   "last": 78
   }
  ],
  "catch": {
@@ -953,6 +953,30 @@
    "title": "When Your Shoe Becomes Your Soulmate",
    "concept": "Leo treats an old single shoe like a sacred news event instead of throwing it away.",
    "gag": "greg",
+   "callback": false,
+   "milestone": false,
+   "season": 7,
+   "date": "2026-11-30"
+  },
+  {
+   "n": 67,
+   "kind": "short",
+   "id": "toaster-detective-rage",
+   "title": "When a Smart Toaster Starts a Fight With You",
+   "concept": "Leo investigates Mia crying over a cartoon smart toaster while she denies it.",
+   "gag": "dev",
+   "callback": true,
+   "milestone": false,
+   "season": 7,
+   "date": "2026-11-30"
+  },
+  {
+   "n": 68,
+   "kind": "short",
+   "id": "comfort-zone-castle-trap",
+   "title": "When Ordering Tap Water Becomes an Extreme Sport",
+   "concept": "Leo refuses to try any new restaurant and invents fake health rules to stay in his comfort zone.",
+   "gag": "scoreboard",
    "callback": false,
    "milestone": false,
    "season": 7,
