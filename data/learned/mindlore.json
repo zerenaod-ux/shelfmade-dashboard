@@ -1,51 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Use second\u2011person titles like \"Your \u2026\" or \"Why you \u2026\", add an emoji to signal surprise",
-   "Start with a vivid facial or behavior reaction within the first 3 seconds",
-   "Keep video length around 30 seconds (tight format)",
-   "Focus on everyday emotions (joy, fear, curiosity) and link to a quick science fact",
-   "End with a clear, share\u2011able takeaway or call\u2011to\u2011action"
+   "Focus topics on physical body reactions, visceral feelings, and immediate behavioral phenomena (e.g., face freezing, stomach knots, kids laughing, animal reactions) rather than dry abstract philosophy.",
+   "Structure hooks around personal, relatable human experiences starting directly with 'Your' or concrete physical triggers ('Why Your Face...', 'Why Kids...').",
+   "Pivoted toward tight ~30s formats that hook fast on a single physical sensory reaction, maintaining retention above 40-50%.",
+   "Frame classic psychology concepts through high-emotion triggers like surprise, joy, shock, and curiosity instead of academic book titles."
   ],
   "avoid": [
-   "Generic question\u2011only titles without personal address",
-   "Longer runtime (~45\u202fs) or slower pacing",
-   "Purely academic wording or no visual hook",
-   "Omitting emojis or emotional cues"
+   "Avoid starting titles with weak, generic question phrases like 'Does...', 'Can...', or 'Did [Author] predict this?'.",
+   "Stop using dry, academic book titles or historical references directly in the title (e.g., 'Psychology and Industrial Efficiency', 'Did Munsterberg predict this?').",
+   "Avoid abstract, hyper-intellectualized topics like industrial efficiency, task conditions, or eugenics that lack an immediate emotional or visceral connection."
   ],
-  "title_style": "Hook the viewer with a direct \"Your/Why you \u2026\" phrase that promises a surprising brain fact, paired with an emoji",
+  "title_style": "Winning titles use direct second-person framing ('Your') or curiosity-driven physical triggers ('Why Your [Body Part]...'), targeting immediate human emotions rather than abstract academic questions.",
   "next_tests": [
-   "Create two versions of a script: 30\u202fs tight edit vs 42\u202fs standard edit and compare VPD",
-   "Swap emoji presence in titles to see impact on clicks",
-   "Test \"Your \u2026\" vs \"Why \u2026\" title phrasing on otherwise identical videos"
+   "Test standard ~42s vs tight ~30s videos using identical 'Your Body Reacts' hooks to directly compare completion rate retention.",
+   "Run a 3-part series translating complex classic psychology concepts into high-stimulus animal/human body behavior hooks (e.g., 'Why Your Pupils Dilate When You Lie')."
   ],
   "n": 130,
-  "best_vpd": 67.74,
+  "best_vpd": 63.19,
   "best_title": "Your Kids Expect Shock"
  },
  "full": {
   "do_more": [
-   "Use curiosity\u2011driven question titles that mention a well\u2011known theorist and a specific topic.",
-   "Keep the intro short (\u226410\u202fs) to hit the hook early.",
-   "Include a strong emotional hook (e.g., personal experience or common phenomenon).",
-   "Aim for 30\u201142\u202fs videos to match audience retention patterns.",
-   "Highlight the key takeaway early to boost avgPercent retention."
+   "Anchor titles to visceral personal experiences or universal human mysteries (e.g., dreaming of falling, physical expressions of emotion).",
+   "Include famous author names directly in the title (e.g., 'Sigmund Freud', 'Charles Darwin') as authority markers.",
+   "Hook viewers immediately with concrete physical or sensory questions rather than abstract cognitive concepts."
   ],
   "avoid": [
-   "Avoid generic or vague titles like \u201cThe Crowd\u201d or \u201cHow We Think.\u201d",
-   "Do not repeat the same content or title across videos.",
-   "Skip long intros that delay the hook.",
-   "Avoid heavy academic jargon that may alienate casual viewers."
+   "Dry academic branding like 'Guided reading', 'Briefer Course', or numbered chapter readings ('Reading 1').",
+   "Vague, purely theoretical questions about abstract thinking (e.g., 'Why does attention choose focus?').",
+   "Repeated group-mind and decision-making hooks that sound like textbook lectures."
   ],
-  "title_style": "Ask a concise, curiosity\u2011driven question that names the theorist and a relatable topic, keeping the title punchy and engaging.",
+  "title_style": "Frame titles around a specific personal symptom or phenomenon followed by the author's name, formatted as 'Why do you [visceral experience]? | Author Name'.",
   "next_tests": [
-   "Test titles of the form \u201cWhat does Freud say about X?\u201d versus \u201cWhy do you X?\u201d and compare vpd.",
-   "Run a 30\u2011second vs 42\u2011second version of a high\u2011interest topic and track retention and vpd.",
-   "Add a personal anecdote at the start and measure click\u2011through and watch time."
+   "Test a visceral body-mind connection topic from Charles Darwin using the high-performing question-plus-author format.",
+   "Test a specific dream/unconscious topic from Sigmund Freud to see if the dream category consistently out-performs general cognitive topics."
   ],
-  "n": 32,
-  "best_vpd": 4.68,
+  "n": 33,
+  "best_vpd": 4.44,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-11-29"
+ "updated": "2026-11-30"
 }

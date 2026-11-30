@@ -1,26 +1,25 @@
 {
  "short": {
   "do_more": [
-   "Use high-stakes, visceral personal scenarios (e.g., 'First Day Shakes', '4 AM Mornings', 'Confidence Curve') rather than abstract or mundane office dynamics.",
-   "Prioritize retention over reach for new topics: the 'micro' variant (~30s) achieved 57% and 132% avg watch time, indicating that tight, punchy pacing keeps viewers engaged longer than standard 42s scripts.",
-   "Focus on universal, immediate emotional triggers (fear, embarrassment, exhaustion) that viewers can instantly recognize in themselves, such as social anxiety or sleep deprivation.",
-   "Incorporate specific, tangible objects or situations (e.g., 'The Jacket He Never Wears') to ground abstract psychological concepts in relatable daily life."
+   "Lead with high-stakes absurdity: Frame mundane psychology concepts as dramatic life-or-death events (e.g., 'Boss Fight', 'Terror', 'Drama') rather than dry explanations.",
+   "Use 'Leo & Mia' in the title for brand recognition, but keep the hook focused on a specific, visceral physical reaction or emotional ambush (e.g., 'Shakes', 'Cried', 'Panic').",
+   "Prioritize 'micro' or 'tight' variants (under 35s) for high-energy, single-joke concepts to maximize retention percentage and shareability.",
+   "Focus on universal, low-context relatable moments (first day anxiety, sleep struggles, group chat silence) that require no backstory to understand."
   ],
   "avoid": [
-   "Do not use 'Leo & Mia #X' numbering or generic 'Ep. X' in titles; it signals a series rather than a standalone, shareable insight and correlates with low performance.",
-   "Avoid topics that are too niche, passive, or low-stakes (e.g., 'Nodding', 'Rest Trap', 'Inbox Snare') which failed to generate interest or retention.",
-   "Stop using titles that require context to understand (e.g., 'The Silent Meeting Nod') or that sound like dry academic concepts (e.g., 'The Planning Fallacy' when not paired with a strong hook).",
-   "Avoid the 'standard' 42-second length for new, untested topics; the data suggests shorter 'micro' formats have higher average watch percentages, indicating better hook-strength."
+   "Do not use numbered episode titles (e.g., '#6', 'Ep. 3') or 'Leo vs.' framing, as these perform poorly and feel like series filler rather than standalone clips.",
+   "Avoid dry, academic, or passive titles like 'The Planning Fallacy' or 'The Nodding Trap'; these lack the immediate emotional hook needed for short-form discovery.",
+   "Steer clear of overly specific or niche scenarios that require too much context (e.g., 'Studio Chairs', 'Inbox Snare') which limit the relatable audience."
   ],
-  "title_style": "Use direct, second-person emotional hooks ('Your [Emotion/Situation]') or specific, relatable object-based titles ('The [Object] He [Action]') that immediately promise a relatable insight without requiring prior context.",
+  "title_style": "Use punchy, second-person or character-driven hooks that promise an immediate emotional payoff or absurd escalation (e.g., 'Your First Day Shakes', 'Why a Pastry Triggers Drama').",
   "next_tests": [
-   "Test a 'micro' (30s) version of a high-stakes topic like 'The Confidence Curve' to see if the higher retention translates to higher absolute views.",
-   "Create a script where Leo and Mia react to a specific, universal embarrassing moment (e.g., waving at someone who wasn't waving at you) using the 'micro' format.",
-   "Try a title that combines a specific object with an emotional consequence (e.g., 'Why Your Alarm Clock Hates You') to test the object-based hook strategy."
+   "Test a 'micro' variant (<30s) of 'The Sleep Effort Trap' but reframe it as 'Why You Can't Sleep When You're Tired' with a faster, punchier animation style.",
+   "Create a new 'tight' script on 'Decision Fatigue' titled 'Why You Can't Choose A Movie' featuring Leo and Mia staring blankly at a streaming screen until they pass out.",
+   "Experiment with a 'standard' length (40-45s) on 'Imposter Syndrome' but title it 'Why You Feel Like A Fake In Every Room' to test if the 'You' perspective outperforms the 'Leo' perspective in slightly longer formats."
   ],
-  "n": 58,
-  "best_vpd": 8.08,
+  "n": 60,
+  "best_vpd": 7.76,
   "best_title": "The Confidence Curve"
  },
- "updated": "2026-11-29"
+ "updated": "2026-11-30"
 }

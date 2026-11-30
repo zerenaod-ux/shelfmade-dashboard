@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T22:32:03+00:00",
+ "updated": "2026-11-30T22:37:45+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
@@ -16,7 +16,7 @@
      "id": "T_kbgjhQxpU",
      "title": "How Tiny Molecules Light the Sea \ud83c\udf0a",
      "views": 44,
-     "vpd": 10.51,
+     "vpd": 10.5,
      "age_days": 4.2,
      "avg_percent": 43.21,
      "subs": 0
@@ -504,7 +504,7 @@
   "mindlore": {
    "totals": {
     "videos": 183,
-    "views": 6291,
+    "views": 6292,
     "likes": 120,
     "subs": 10,
     "est_watch_hours": 55.0
@@ -516,7 +516,7 @@
      "id": "6tz6Hvcipk0",
      "title": "Your Kids Expect Shock",
      "views": 1023,
-     "vpd": 63.2,
+     "vpd": 63.18,
      "age_days": 16.2,
      "avg_percent": 41.98,
      "subs": 0
@@ -525,7 +525,7 @@
      "id": "FbGgdJnT26E",
      "title": "Why Your Curiosity Powers Story Twists \ud83d\ude32",
      "views": 107,
-     "vpd": 18.41,
+     "vpd": 18.39,
      "age_days": 5.8,
      "avg_percent": 49.62,
      "subs": 0
@@ -552,7 +552,7 @@
      "id": "UUoVjHCcU24",
      "title": "Your Joy Is Wild",
      "views": 169,
-     "vpd": 10.69,
+     "vpd": 10.68,
      "age_days": 15.8,
      "avg_percent": 28.09,
      "subs": 0
@@ -564,7 +564,7 @@
      "title": "Does class shape your consciousness?",
      "views": 4,
      "vpd": 0.02,
-     "age_days": 169.0,
+     "age_days": 169.1,
      "avg_percent": null,
      "subs": 0
     },
@@ -600,7 +600,7 @@
      "title": "\ud83e\udde0 Human Nature and the Social Order",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 159.8,
+     "age_days": 159.9,
      "avg_percent": null,
      "subs": 0
     }
@@ -629,8 +629,8 @@
      "feature": "command/hook opener",
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 57,
-     "median_vpd": 1.11,
-     "lift": 1.31,
+     "median_vpd": 1.1,
+     "lift": 1.29,
      "rest_median_vpd": 0.5
     },
     {
@@ -730,7 +730,7 @@
      "n": 52,
      "median_vpd": 0.5,
      "lift": 0.59,
-     "rest_median_vpd": 1.11
+     "rest_median_vpd": 1.1
     },
     {
      "metric": "vpd",
@@ -917,13 +917,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 182,
+    "views": 183,
     "likes": 6,
     "subs": 0,
     "videos": 7
    },
    "change_7d": {
-    "views": 347,
+    "views": 348,
     "likes": 6,
     "subs": 0,
     "videos": 14
@@ -1057,8 +1057,8 @@
      "feature": "command/hook opener",
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 16,
-     "median_vpd": 0.44,
-     "lift": 1.69,
+     "median_vpd": 0.43,
+     "lift": 1.67,
      "rest_median_vpd": 0.24
     },
     {
@@ -1149,7 +1149,7 @@
      "n": 41,
      "median_vpd": 0.24,
      "lift": 0.92,
-     "rest_median_vpd": 0.44
+     "rest_median_vpd": 0.43
     },
     {
      "metric": "vpd",
