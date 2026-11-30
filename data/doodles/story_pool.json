@@ -8514,5 +8514,400 @@
   "style": "v2",
   "format": "FAKE NEWS REPORT",
   "improv": true
+ },
+ {
+  "id": "toaster-detective-rage",
+  "title": "When a Smart Toaster Starts a Fight With You",
+  "concept": "Leo investigates Mia crying over a cartoon smart toaster while she denies it.",
+  "insight": "Over-analyzing a fictional kitchen appliance reveals a total lack of social chill.",
+  "caption": "Detective Leo cracks the case of the crying toaster.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Cozy podcast desk with a steaming coffee mug. Leo wears a magnifying glass on a headband, leaning over the desk with narrowed eyes. Mia sits opposite, crossing her arms tightly.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "Dude, stop crying about the cartoon toaster!"
+     },
+     {
+      "who": "mia",
+      "feel": "defensive",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "I am not crying, it is just my seasonal allergies, okay?"
+     },
+     {
+      "who": "leo",
+      "feel": "smug",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "The loud dramatic sniffle totally betrayed you."
+     }
+    ]
+   },
+   {
+    "scene": "Same podcast desk. Mia taps her fingers angrily on the wooden surface while Leo pulls out a tiny plastic notepad and a broken pen.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "annoyed",
+      "beat": "quick",
+      "text": "That is not a sniffle, it is purely a vibe."
+     },
+     {
+      "who": "leo",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "A vibe with actual wet cheeks?"
+     },
+     {
+      "who": "mia",
+      "feel": "defensive",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Those are pure tears of absolute rage, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Same podcast desk. Leo dramatically drops his pen on the desk, holding up both hands in disbelief. Mia glares sideways with raised eyebrows.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "confused",
+      "beat": "snap",
+      "text": "Rage at a small kitchen appliance?"
+     },
+     {
+      "who": "mia",
+      "feel": "dramatic",
+      "listener_feel": "curious",
+      "beat": "pause",
+      "text": "Wait, it was a smart toaster with Bluetooth."
+     },
+     {
+      "who": "leo",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "That explains the horrible attitude, honestly."
+     }
+    ]
+   },
+   {
+    "scene": "Same podcast desk. Mia points an accusatory finger toward the camera lens while Leo leans back, chuckling silently with closed mouth.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "passionate",
+      "beat": "snap",
+      "text": "The metal toaster literally winked at me first."
+     },
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Winked at you? Show me right now."
+     },
+     {
+      "who": "mia",
+      "feel": "defensive",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "You cannot show a digital wink, you dummy."
+     }
+    ]
+   },
+   {
+    "scene": "Same podcast desk. Leo rubs his temples with both hands in pure defeat. Mia crosses her arms again with a triumphant smirk.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "exasperated",
+      "beat": "snap",
+      "text": "Mia, you are literally gaslighting a cartoon."
+     },
+     {
+      "who": "mia",
+      "feel": "defensive",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Show me the toaster manual, I dare you."
+     },
+     {
+      "who": "leo",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "Bro, the toaster does not even have legs."
+     }
+    ]
+   },
+   {
+    "scene": "Same podcast desk. Mia leans forward confidently with glowing eyes. Leo raises an eyebrow, waiting for her final absurd logic.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "smug",
+      "beat": "quick",
+      "text": "That is exactly why it winked at me."
+     },
+     {
+      "who": "leo",
+      "feel": "confused",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Wait, no legs but a full personality?"
+     },
+     {
+      "who": "mia",
+      "feel": "triumphant",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Only the truly desperate develop personalities."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 7,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It features fast-paced, witty banter about a ridiculous premise that feels totally natural for these two friends.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 7,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": true
+ },
+ {
+  "id": "comfort-zone-castle-trap",
+  "title": "When Ordering Tap Water Becomes an Extreme Sport",
+  "concept": "Leo refuses to try any new restaurant and invents fake health rules to stay in his comfort zone.",
+  "insight": "People will defend their boring routines with ridiculous made-up science rather than admit they are scared of a new menu.",
+  "caption": "Watch what happens when Leo refuses to eat anywhere outside his three-block radius! \ud83d\ude02",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Cozy podcast desk. Mia holds a cup of tea while Leo adjusts his glasses, leaning back sharply.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "We are trying the new taco truck today!"
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "No. Absolutely not."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "It is fifty feet away, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk. A digital clock showing a time sits on the desk. Leo crosses his arms tight.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "My immune system cannot handle unknown cheese, Mia."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "You ate gas station sushi on Tuesday."
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "That was a familiar gas station!"
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk. Leo is walking pacing the hallway behind his chair. Mia watches him closely.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Wait, did you pack emergency plain toast in your backpack again?"
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "It is called being prepared for spice emergencies!"
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk. Mia picks up a coffee mug, glaring at Leo with a raised eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "concerned",
+      "beat": "pause",
+      "text": "My told-you-so scoreboard just hit one hundred sixty-two."
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "That board is rigged by big taco."
+     },
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You are literally hiding under the desk right now."
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk. Leo slides lower in his chair. Mia points a finger at him.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "The floor tiles here are safe and predictable."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "curious",
+      "beat": "pause",
+      "text": "You have lived in this exact room for five years."
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "And I plan to stay until my hair turns grey!"
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk. Mia leans in close, smiling smugly while Leo peeks over the edge.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "pause",
+      "text": "Congratulations, that is your comfort zone prison."
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "It has very nice walls."
+     },
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Next time: Leo tries drinking water from a different cup!"
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 7,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue captures their anxious and savage dynamic with fast, natural banter and a clear resolution.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 7,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "comfort zone",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false
  }
 ]
