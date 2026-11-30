@@ -5,14 +5,10 @@
   "blender-test": 2,
   "scene-factory": 1,
   "deps": 2,
-  "bio-page": 1
+  "bio-page": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "11-11 19:50Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
   {
    "t": "11-12 02:30Z",
    "msg": "blender-test: no safe automatic fix found"
@@ -248,9 +244,13 @@
   {
    "t": "11-30 00:44Z",
    "msg": "deps: no safe automatic fix found"
+  },
+  {
+   "t": "11-30 08:07Z",
+   "msg": "bio-page: no safe automatic fix found"
   }
  ],
- "at": "2026-11-30T00:44:17Z",
+ "at": "2026-11-30T08:07:26Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
