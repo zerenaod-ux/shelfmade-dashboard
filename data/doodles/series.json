@@ -41,8 +41,8 @@
   {
    "id": "greg",
    "text": "Greg's one-word email arrives at the worst possible moment ('Noted.')",
-   "uses": 12,
-   "last": 70
+   "uses": 13,
+   "last": 76
   },
   {
    "id": "dev",
@@ -945,6 +945,18 @@
    "milestone": true,
    "season": 7,
    "date": "2026-11-29"
+  },
+  {
+   "n": 66,
+   "kind": "short",
+   "id": "endowment-effect-shoe-news",
+   "title": "When Your Shoe Becomes Your Soulmate",
+   "concept": "Leo treats an old single shoe like a sacred news event instead of throwing it away.",
+   "gag": "greg",
+   "callback": false,
+   "milestone": false,
+   "season": 7,
+   "date": "2026-11-30"
   }
  ]
 }
