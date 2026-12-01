@@ -1,47 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Use a hook that starts with \"Why\" or \"How\" followed by a surprising angle to spark curiosity",
-   "Address the viewer directly with \"you\" or a challenge, e.g., \"Machiavelli would hate how you live\"",
-   "Keep titles concise\u2014ideally 3\u20137 words\u2014to maximize punch and watch time",
-   "Avoid the generic \"in 60 seconds\" phrase and any overly academic or descriptive wording"
+   "Lead with a specific, actionable command or counter-intuitive statement (e.g., 'Know your enemy', 'Shut off mental steam', 'Bring war material') rather than generic questions.",
+   "Use direct, accusatory or provocative hooks that address the viewer's behavior directly (e.g., 'Machiavelli would hate how you live', 'You have Art of War backwards').",
+   "Focus on high-stakes, universal themes like strategy, power, self-mastery, and practical application of quotes, avoiding abstract philosophical digressions.",
+   "Keep the tone urgent and authoritative, treating the book's advice as a necessary survival tool or immediate fix."
   ],
   "avoid": [
-   "Refrain from using \"in 60 seconds\" or similar time markers",
-   "Don\u2019t write overly long or complex titles that exceed 10 words",
-   "Steer clear of purely descriptive or question\u2011only titles that lack a provocative hook"
+   "Do not use titles that simply name the book or author followed by 'in 60 seconds' or 'summary' (e.g., 'Tao Te Ching \u2014 in 60 seconds').",
+   "Avoid open-ended, vague questions that do not promise a specific insight (e.g., 'What is justice?', 'Is faith rational?').",
+   "Steer clear of passive or observational hooks that lack conflict or direct address (e.g., 'What would Socrates think?').",
+   "Do not rely on emojis to carry the hook if the text itself is weak or generic."
   ],
-  "title_style": "Hook titles should start with a strong question or statement\u2014often \"Why\" or \"How\"\u2014that offers a surprising twist, address the viewer, stay punchy, and avoid generic time references",
+  "title_style": "Use direct, second-person assertions or urgent imperatives that challenge the viewer's current understanding or behavior, avoiding generic book summaries or vague questions.",
   "next_tests": [
-   "Test a set of titles that begin with \"Why\" versus those that begin with \"What\" to measure click\u2011through differences",
-   "Create a batch of ultra\u2011short titles (\u22646 words) versus medium titles (7\u201310 words) and compare watch\u2011through rates",
-   "Run an experiment removing the \"in 60 seconds\" phrase entirely and replacing it with a direct call to action like \"Find out why\""
+   "Test 3 scripts using 'You are doing [common habit] wrong' as the core hook structure, applying it to different public domain texts.",
+   "Test 3 scripts that present a single, brutal quote as the title (e.g., 'Nothing is good but virtue'), focusing on high-retention depth over breadth.",
+   "Test the 'Warning' format: '[Author] had a warning for you about [specific modern problem]' to see if specificity improves engagement over generic warnings."
   ],
-  "n": 148,
-  "best_vpd": 10.5,
+  "n": 150,
+  "best_vpd": 9.9,
   "best_title": "How Tiny Molecules Light the Sea \ud83c\udf0a"
  },
  "full": {
   "do_more": [
-   "Lead with specific, high-stakes vocabulary like 'uncomfortable', 'warning', or 'drives' to create immediate psychological tension or curiosity.",
-   "Shorten titles to under 8 words to improve readability and thumb-stop factor (e.g., 'Ruskin had a warning for you' vs long explanatory titles).",
-   "Focus on universal, high-relatability topics like sleep, daily drive, and personal suffering rather than abstract philosophical concepts.",
-   "Ensure the retention hook is delivered in the first 30 seconds, as top performers maintain ~20-27% average watch time."
+   "Use a provocative question hook (Why/Is/Can) at the start of the title and script",
+   "Add an emoji to the title and first 5\u202fseconds of the video to boost curiosity",
+   "Keep titles under 60 characters and avoid duplicate titles",
+   "Open with a bold claim or surprising fact within the first 5\u202fseconds",
+   "Focus on discomfort or curiosity\u2011driven angles rather than generic statements"
   ],
   "avoid": [
-   "Using generic, self-help cliche titles like 'What is Ambition really about?' or 'Put effort into practice' which fail to generate curiosity.",
-   "Choosing overly long, sentence-based titles that bury the lead (e.g., 'What happens when you run directly toward...').",
-   "Selecting obscure or niche philosophical references (like Lao Tzu or Meditations) as the primary hook without clear modern relevance."
+   "Avoid vague phrases like \u201cWhat is\u2026\u201d that don\u2019t promise a payoff",
+   "Don\u2019t repeat the same title across videos",
+   "Skip titles without emojis when the channel\u2019s audience responds well to them",
+   "Avoid overly long or wordy titles that exceed 60 characters"
   ],
-  "title_style": "Use short, punchy, second-person statements that imply a hidden truth or direct warning, avoiding generic questions or broad definitions.",
+  "title_style": "Ask a short, provocative question or state an unexpected benefit, keep it under 60\u202fchars, and include an emoji to spark curiosity",
   "next_tests": [
-   "Create 3 variations of a sleeping/energy theme using the 'warning' vs 'uncomfortable' vs 'secret' hook structures to test emotional resonance.",
-   "Pair a high-performing topic (like sleep) with a low-performing format (longer explanation) to see if topic strength can overcome structural flaws.",
-   "Test a title that names a specific public-domain author (e.g., 'Franklin's mistake') against one that does not, to measure brand recognition impact on CTR."
+   "Create a 3\u2011minute version of a top performer to test shorter length impact",
+   "Add a 5\u2011second teaser clip that hints at the surprising angle",
+   "Run a split test with titles that include emojis versus identical titles without emojis"
   ],
   "n": 40,
-  "best_vpd": 1.03,
-  "best_title": "Why Sleep Drives Your Daily Drive \ud83d\ude80"
+  "best_vpd": 1.25,
+  "best_title": "Why Work Sprints Increase Stress \ud83d\ude30"
  },
- "updated": "2026-11-30"
+ "updated": "2026-12-01"
 }

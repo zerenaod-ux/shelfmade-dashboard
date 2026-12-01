@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T04:00:45+00:00",
+ "updated": "2026-12-01T04:41:36+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
     "videos": 202,
-    "views": 3799,
+    "views": 3810,
     "likes": 125,
     "subs": 11,
     "est_watch_hours": 22.2
@@ -16,7 +16,7 @@
      "id": "T_kbgjhQxpU",
      "title": "How Tiny Molecules Light the Sea \ud83c\udf0a",
      "views": 44,
-     "vpd": 9.97,
+     "vpd": 9.9,
      "age_days": 4.4,
      "avg_percent": 43.21,
      "subs": 0
@@ -25,7 +25,7 @@
      "id": "318wFWISd8c",
      "title": "Studies In Pessimism",
      "views": 413,
-     "vpd": 8.73,
+     "vpd": 8.72,
      "age_days": 47.3,
      "avg_percent": 59.81000000000001,
      "subs": 3
@@ -34,8 +34,8 @@
      "id": "o8pUXAmKaOE",
      "title": "Why City Streets Look Like Spaghetti \ud83c\udf5d",
      "views": 33,
-     "vpd": 8.17,
-     "age_days": 4.0,
+     "vpd": 8.11,
+     "age_days": 4.1,
      "avg_percent": 38.59,
      "subs": 0
     },
@@ -43,8 +43,8 @@
      "id": "c2RncDhV5iw",
      "title": "Why Your Brain Lies About Spanish \ud83e\udde0",
      "views": 41,
-     "vpd": 6.79,
-     "age_days": 6.0,
+     "vpd": 6.75,
+     "age_days": 6.1,
      "avg_percent": 34.58,
      "subs": 0
     },
@@ -52,8 +52,8 @@
      "id": "gANMXiDY4h0",
      "title": "How Chesterfield Warns About Manners \ud83d\udcdc",
      "views": 49,
-     "vpd": 6.09,
-     "age_days": 8.0,
+     "vpd": 6.07,
+     "age_days": 8.1,
      "avg_percent": 22.28,
      "subs": 0
     }
@@ -111,8 +111,8 @@
      "feature": "hook style",
      "value": "you-statement",
      "n": 5,
-     "median_vpd": 1.57,
-     "lift": 3.83,
+     "median_vpd": 1.56,
+     "lift": 3.8,
      "rest_median_vpd": 0.36
     },
     {
@@ -507,13 +507,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 57,
+    "views": 68,
     "likes": 1,
     "subs": 0,
     "videos": 6
    },
    "change_7d": {
-    "views": 371,
+    "views": 382,
     "likes": 4,
     "subs": 1,
     "videos": 14
@@ -522,8 +522,8 @@
   "mindlore": {
    "totals": {
     "videos": 184,
-    "views": 6364,
-    "likes": 120,
+    "views": 6367,
+    "likes": 121,
     "subs": 10,
     "est_watch_hours": 55.1
    },
@@ -534,7 +534,7 @@
      "id": "6tz6Hvcipk0",
      "title": "Your Kids Expect Shock",
      "views": 1023,
-     "vpd": 62.32,
+     "vpd": 62.21,
      "age_days": 16.4,
      "avg_percent": 41.98,
      "subs": 0
@@ -543,7 +543,7 @@
      "id": "cBB0YRBbwPU",
      "title": "Why Goat Tail Wagging Signals Joy \ud83d\ude04",
      "views": 110,
-     "vpd": 34.3,
+     "vpd": 33.99,
      "age_days": 3.2,
      "avg_percent": 39.66,
      "subs": 0
@@ -551,9 +551,9 @@
     {
      "id": "5VsGb5G4mYA",
      "title": "Why Your Eyebrows Twitch On Surprises \ud83d\ude32",
-     "views": 99,
-     "vpd": 32.55,
-     "age_days": 3.0,
+     "views": 100,
+     "vpd": 32.57,
+     "age_days": 3.1,
      "avg_percent": 31.010000000000005,
      "subs": 0
     },
@@ -561,8 +561,8 @@
      "id": "FbGgdJnT26E",
      "title": "Why Your Curiosity Powers Story Twists \ud83d\ude32",
      "views": 107,
-     "vpd": 17.71,
-     "age_days": 6.0,
+     "vpd": 17.63,
+     "age_days": 6.1,
      "avg_percent": 49.62,
      "subs": 0
     },
@@ -570,8 +570,8 @@
      "id": "esyld-j420I",
      "title": "Your Face Reacts",
      "views": 251,
-     "vpd": 14.73,
-     "age_days": 17.0,
+     "vpd": 14.7,
+     "age_days": 17.1,
      "avg_percent": 31.480000000000004,
      "subs": 0
     }
@@ -629,8 +629,8 @@
      "feature": "hook style",
      "value": "you-statement",
      "n": 17,
-     "median_vpd": 2.0,
-     "lift": 2.35,
+     "median_vpd": 1.99,
+     "lift": 2.34,
      "rest_median_vpd": 0.79
     },
     {
@@ -638,8 +638,8 @@
      "feature": "title length",
      "value": "medium title (6-8 words)",
      "n": 41,
-     "median_vpd": 1.27,
-     "lift": 1.49,
+     "median_vpd": 1.26,
+     "lift": 1.48,
      "rest_median_vpd": 0.47
     },
     {
@@ -680,21 +680,21 @@
     },
     {
      "metric": "vpd",
-     "feature": "hook style",
-     "value": "statement",
-     "n": 62,
-     "median_vpd": 0.91,
-     "lift": 1.07,
-     "rest_median_vpd": 0.48
-    },
-    {
-     "metric": "vpd",
      "feature": "short length",
      "value": "46-75s",
      "n": 101,
      "median_vpd": 0.9,
      "lift": 1.06,
      "rest_median_vpd": 0.24
+    },
+    {
+     "metric": "vpd",
+     "feature": "hook style",
+     "value": "statement",
+     "n": 62,
+     "median_vpd": 0.91,
+     "lift": 1.06,
+     "rest_median_vpd": 0.48
     },
     {
      "metric": "vpd",
@@ -935,14 +935,14 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": -32,
-    "likes": 3,
+    "views": -29,
+    "likes": 4,
     "subs": 0,
     "videos": 5
    },
    "change_7d": {
-    "views": 317,
-    "likes": 6,
+    "views": 320,
+    "likes": 7,
     "subs": 0,
     "videos": 13
    }
@@ -962,7 +962,7 @@
      "id": "vz_gR7GgfU0",
      "title": "The Confidence Curve",
      "views": 211,
-     "vpd": 7.7,
+     "vpd": 7.69,
      "age_days": 27.4,
      "avg_percent": 24.06,
      "subs": 1
@@ -971,8 +971,8 @@
      "id": "a9y0zHRRqKM",
      "title": "Your First Day Shakes \ud83d\ude2c",
      "views": 54,
-     "vpd": 4.48,
-     "age_days": 12.0,
+     "vpd": 4.47,
+     "age_days": 12.1,
      "avg_percent": 57.36,
      "subs": 0
     },
@@ -989,8 +989,8 @@
      "id": "h4ZDNIp1JyY",
      "title": "Why a Pastry Triggers Drama \ud83c\udfc6 | Leo & Mia",
      "views": 6,
-     "vpd": 0.75,
-     "age_days": 8.0,
+     "vpd": 0.74,
+     "age_days": 8.1,
      "avg_percent": 18.67,
      "subs": 0
     },
@@ -999,7 +999,7 @@
      "title": "Why Studio Chairs Spark Turf Wars \ud83d\ude24 | Leo & Mia",
      "views": 3,
      "vpd": 0.74,
-     "age_days": 4.0,
+     "age_days": 4.1,
      "avg_percent": null,
      "subs": 0
     }
@@ -1057,8 +1057,8 @@
      "feature": "short length",
      "value": "up to 30s",
      "n": 11,
-     "median_vpd": 0.47,
-     "lift": 1.81,
+     "median_vpd": 0.46,
+     "lift": 1.77,
      "rest_median_vpd": 0.24
     },
     {
@@ -1066,8 +1066,8 @@
      "feature": "emoji",
      "value": "has emoji",
      "n": 15,
-     "median_vpd": 0.4,
-     "lift": 1.54,
+     "median_vpd": 0.39,
+     "lift": 1.5,
      "rest_median_vpd": 0.24
     },
     {
@@ -1075,8 +1075,8 @@
      "feature": "command/hook opener",
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 17,
-     "median_vpd": 0.4,
-     "lift": 1.54,
+     "median_vpd": 0.39,
+     "lift": 1.5,
      "rest_median_vpd": 0.24
     },
     {
@@ -1149,7 +1149,7 @@
      "n": 43,
      "median_vpd": 0.24,
      "lift": 0.92,
-     "rest_median_vpd": 0.4
+     "rest_median_vpd": 0.39
     },
     {
      "metric": "vpd",
@@ -1158,7 +1158,7 @@
      "n": 41,
      "median_vpd": 0.24,
      "lift": 0.92,
-     "rest_median_vpd": 0.4
+     "rest_median_vpd": 0.39
     },
     {
      "metric": "vpd",
@@ -1175,7 +1175,7 @@
      "value": "46-75s",
      "n": 30,
      "median_vpd": 0.23,
-     "lift": 0.9,
+     "lift": 0.88,
      "rest_median_vpd": 0.33
     },
     {

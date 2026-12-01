@@ -1,25 +1,27 @@
 {
  "short": {
   "do_more": [
-   "Lead with high-stakes absurdity: Frame mundane psychology concepts as dramatic life-or-death events (e.g., 'Boss Fight', 'Terror', 'Drama') rather than dry explanations.",
-   "Use 'Leo & Mia' in the title for brand recognition, but keep the hook focused on a specific, visceral physical reaction or emotional ambush (e.g., 'Shakes', 'Cried', 'Panic').",
-   "Prioritize 'micro' or 'tight' variants (under 35s) for high-energy, single-joke concepts to maximize retention percentage and shareability.",
-   "Focus on universal, low-context relatable moments (first day anxiety, sleep struggles, group chat silence) that require no backstory to understand."
+   "Use a personal hook that starts with \"Your\" to create immediate relevance",
+   "Include a relatable everyday scenario that can be exaggerated for humor",
+   "Add an emoji that matches the emotional tone of the video",
+   "Keep the video length around 42\u202fseconds (standard variant) to maximize retention",
+   "Begin the first 10 seconds with a quick punchline or visual to hook the viewer"
   ],
   "avoid": [
-   "Do not use numbered episode titles (e.g., '#6', 'Ep. 3') or 'Leo vs.' framing, as these perform poorly and feel like series filler rather than standalone clips.",
-   "Avoid dry, academic, or passive titles like 'The Planning Fallacy' or 'The Nodding Trap'; these lack the immediate emotional hook needed for short-form discovery.",
-   "Steer clear of overly specific or niche scenarios that require too much context (e.g., 'Studio Chairs', 'Inbox Snare') which limit the relatable audience."
+   "Avoid generic, abstract concepts that lack immediate context",
+   "Refrain from using a serious or academic tone\u2014keep it light and funny",
+   "Skip titles without emojis or emotional cues",
+   "Do not make the video too short (under 30\u202fseconds) or too long (over 45\u202fseconds)"
   ],
-  "title_style": "Use punchy, second-person or character-driven hooks that promise an immediate emotional payoff or absurd escalation (e.g., 'Your First Day Shakes', 'Why a Pastry Triggers Drama').",
+  "title_style": "Start with a personal, relatable hook (e.g., \"Your First Day Shakes\") that promises humor, add a clear emotional emoji, and keep the wording concise and punchy",
   "next_tests": [
-   "Test a 'micro' variant (<30s) of 'The Sleep Effort Trap' but reframe it as 'Why You Can't Sleep When You're Tired' with a faster, punchier animation style.",
-   "Create a new 'tight' script on 'Decision Fatigue' titled 'Why You Can't Choose A Movie' featuring Leo and Mia staring blankly at a streaming screen until they pass out.",
-   "Experiment with a 'standard' length (40-45s) on 'Imposter Syndrome' but title it 'Why You Feel Like A Fake In Every Room' to test if the 'You' perspective outperforms the 'Leo' perspective in slightly longer formats."
+   "Test videos with a \"Your\" hook versus a \"Why\" hook and compare vpd and retention",
+   "Experiment with standard (42\u202fs) versus micro (30\u202fs) lengths to see which yields higher average percent watched",
+   "Add a second, complementary emoji to the title and measure any change in click\u2011through and engagement"
   ],
-  "n": 60,
-  "best_vpd": 7.76,
+  "n": 62,
+  "best_vpd": 7.69,
   "best_title": "The Confidence Curve"
  },
- "updated": "2026-11-30"
+ "updated": "2026-12-01"
 }
