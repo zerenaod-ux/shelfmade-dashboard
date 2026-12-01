@@ -2546,6 +2546,74 @@
     "live"
    ],
    "props": []
+  },
+  {
+   "id": "st-261201-29f4b",
+   "look": "live-demo",
+   "title": "Why Hugs Heal Your Brain \ud83e\udd17",
+   "theme": "touch and hugs",
+   "acts": [
+    "before_after",
+    "brain",
+    "clock",
+    "countdown",
+    "counter",
+    "icon_burst",
+    "reaction",
+    "search",
+    "slots",
+    "title_slam"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261201-2d2b3",
+   "look": "live-demo",
+   "title": "Why Your Trust Shapes Success \ud83e\udd1d",
+   "theme": "trust",
+   "acts": [
+    "brain",
+    "checklist",
+    "countdown",
+    "crowd",
+    "icon_burst",
+    "meter",
+    "reaction",
+    "search",
+    "timeline",
+    "title_slam",
+    "versus"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261201-80a3c",
+   "look": "live-demo",
+   "title": "Why Storytelling Shapes Your Mind \ud83e\udde0",
+   "theme": "storytelling",
+   "acts": [
+    "brain",
+    "chat",
+    "countdown",
+    "icon_burst",
+    "meter",
+    "reaction",
+    "scale",
+    "search",
+    "timeline",
+    "versus",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
   }
  ]
 }
