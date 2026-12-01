@@ -23,8 +23,8 @@
   {
    "id": "battery",
    "text": "Mia's phone is always at 3% battery at the worst moment",
-   "uses": 13,
-   "last": 73
+   "uses": 14,
+   "last": 79
   },
   {
    "id": "minute",
@@ -981,6 +981,18 @@
    "milestone": false,
    "season": 7,
    "date": "2026-11-30"
+  },
+  {
+   "n": 11,
+   "kind": "full",
+   "id": "leos-dinner-party-disaster",
+   "title": "Leo's 6-Stranger Dinner Chaos \ud83c\udf72",
+   "concept": "Leo hosts a dinner party for six strangers-turned-friends",
+   "gag": "battery",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-01"
   }
  ]
 }
