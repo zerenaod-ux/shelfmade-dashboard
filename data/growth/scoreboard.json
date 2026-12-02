@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02T11:54:36+00:00",
+ "updated": "2026-12-02T15:42:25+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
     "videos": 207,
-    "views": 3906,
+    "views": 3920,
     "likes": 126,
     "subs": 11,
     "est_watch_hours": 22.5
@@ -16,8 +16,8 @@
      "id": "PA7XX-tKRLc",
      "title": "How Children Shift Accents When They Move \ud83d\udde3",
      "views": 47,
-     "vpd": 12.55,
-     "age_days": 3.7,
+     "vpd": 12.04,
+     "age_days": 3.9,
      "avg_percent": 23.31,
      "subs": 0
     },
@@ -25,8 +25,8 @@
      "id": "318wFWISd8c",
      "title": "Studies In Pessimism",
      "views": 415,
-     "vpd": 8.53,
-     "age_days": 48.6,
+     "vpd": 8.5,
+     "age_days": 48.8,
      "avg_percent": 59.81000000000001,
      "subs": 3
     },
@@ -34,8 +34,8 @@
      "id": "T_kbgjhQxpU",
      "title": "How Tiny Molecules Light the Sea \ud83c\udf0a",
      "views": 44,
-     "vpd": 7.66,
-     "age_days": 5.7,
+     "vpd": 7.46,
+     "age_days": 5.9,
      "avg_percent": 43.21,
      "subs": 0
     },
@@ -43,8 +43,8 @@
      "id": "o8pUXAmKaOE",
      "title": "Why City Streets Look Like Spaghetti \ud83c\udf5d",
      "views": 33,
-     "vpd": 6.14,
-     "age_days": 5.4,
+     "vpd": 5.97,
+     "age_days": 5.5,
      "avg_percent": 38.59,
      "subs": 0
     },
@@ -52,8 +52,8 @@
      "id": "c2RncDhV5iw",
      "title": "Why Your Brain Lies About Spanish \ud83e\udde0",
      "views": 42,
-     "vpd": 5.7,
-     "age_days": 7.4,
+     "vpd": 5.58,
+     "age_days": 7.5,
      "avg_percent": 34.58,
      "subs": 0
     }
@@ -64,7 +64,7 @@
      "title": "What happens when you run directly toward your biggest problems instead of hiding?",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 5.5,
+     "age_days": 5.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -73,7 +73,7 @@
      "title": "Lao Tzu would hate how you live.",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 13.5,
+     "age_days": 13.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -82,7 +82,7 @@
      "title": "Think before you fight | The Art of War",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 21.5,
+     "age_days": 21.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -91,7 +91,7 @@
      "title": "For in those things that properly belong unto the mind, she cannot be hindered by any man",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 22.7,
+     "age_days": 22.9,
      "avg_percent": null,
      "subs": 0
     },
@@ -100,7 +100,7 @@
      "title": "Is faith rational?",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 170.7,
+     "age_days": 170.9,
      "avg_percent": null,
      "subs": 0
     }
@@ -113,7 +113,7 @@
      "n": 5,
      "median_vpd": 1.47,
      "lift": 3.67,
-     "rest_median_vpd": 0.35
+     "rest_median_vpd": 0.36
     },
     {
      "metric": "vpd",
@@ -138,8 +138,8 @@
      "feature": "hook style",
      "value": "statement",
      "n": 72,
-     "median_vpd": 0.71,
-     "lift": 1.77,
+     "median_vpd": 0.7,
+     "lift": 1.76,
      "rest_median_vpd": 0.08
     },
     {
@@ -147,8 +147,8 @@
      "feature": "short length",
      "value": "46-75s",
      "n": 42,
-     "median_vpd": 0.71,
-     "lift": 1.77,
+     "median_vpd": 0.7,
+     "lift": 1.76,
      "rest_median_vpd": 0.31
     },
     {
@@ -156,8 +156,8 @@
      "feature": "publish time (Chicago)",
      "value": "midday (11-17)",
      "n": 47,
-     "median_vpd": 0.7,
-     "lift": 1.75,
+     "median_vpd": 0.69,
+     "lift": 1.72,
      "rest_median_vpd": 0.22
     },
     {
@@ -166,17 +166,8 @@
      "value": "long title (9+ words)",
      "n": 40,
      "median_vpd": 0.55,
-     "lift": 1.38,
-     "rest_median_vpd": 0.24
-    },
-    {
-     "metric": "vpd",
-     "feature": "title length",
-     "value": "medium title (6-8 words)",
-     "n": 44,
-     "median_vpd": 0.55,
      "lift": 1.36,
-     "rest_median_vpd": 0.38
+     "rest_median_vpd": 0.24
     },
     {
      "metric": "vpd",
@@ -189,11 +180,20 @@
     },
     {
      "metric": "vpd",
+     "feature": "title length",
+     "value": "medium title (6-8 words)",
+     "n": 44,
+     "median_vpd": 0.54,
+     "lift": 1.35,
+     "rest_median_vpd": 0.38
+    },
+    {
+     "metric": "vpd",
      "feature": "number in title",
      "value": "no number",
      "n": 124,
      "median_vpd": 0.51,
-     "lift": 1.27,
+     "lift": 1.26,
      "rest_median_vpd": 0.02
     },
     {
@@ -201,8 +201,8 @@
      "feature": "emoji",
      "value": "no emoji",
      "n": 113,
-     "median_vpd": 0.51,
-     "lift": 1.27,
+     "median_vpd": 0.5,
+     "lift": 1.25,
      "rest_median_vpd": 0.03
     },
     {
@@ -210,8 +210,8 @@
      "feature": "command/hook opener",
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 56,
-     "median_vpd": 0.49,
-     "lift": 1.24,
+     "median_vpd": 0.48,
+     "lift": 1.21,
      "rest_median_vpd": 0.27
     },
     {
@@ -221,7 +221,7 @@
      "n": 84,
      "median_vpd": 0.27,
      "lift": 0.68,
-     "rest_median_vpd": 0.49
+     "rest_median_vpd": 0.48
     },
     {
      "metric": "vpd",
@@ -230,15 +230,15 @@
      "n": 88,
      "median_vpd": 0.24,
      "lift": 0.61,
-     "rest_median_vpd": 0.69
+     "rest_median_vpd": 0.68
     },
     {
      "metric": "vpd",
      "feature": "title length",
      "value": "short title (1-5 words)",
      "n": 56,
-     "median_vpd": 0.2,
-     "lift": 0.49,
+     "median_vpd": 0.19,
+     "lift": 0.47,
      "rest_median_vpd": 0.55
     },
     {
@@ -284,7 +284,7 @@
      "n": 27,
      "median_vpd": 0.03,
      "lift": 0.07,
-     "rest_median_vpd": 0.51
+     "rest_median_vpd": 0.5
     },
     {
      "metric": "vpd",
@@ -507,13 +507,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 145,
+    "views": 159,
     "likes": 3,
     "subs": 0,
     "videos": 9
    },
    "change_7d": {
-    "views": 369,
+    "views": 383,
     "likes": 4,
     "subs": 1,
     "videos": 16
@@ -522,7 +522,7 @@
   "mindlore": {
    "totals": {
     "videos": 187,
-    "views": 6572,
+    "views": 6584,
     "likes": 117,
     "subs": 10,
     "est_watch_hours": 55.7
@@ -534,8 +534,8 @@
      "id": "6tz6Hvcipk0",
      "title": "Your Kids Expect Shock",
      "views": 1023,
-     "vpd": 57.65,
-     "age_days": 17.7,
+     "vpd": 57.14,
+     "age_days": 17.9,
      "avg_percent": 41.98,
      "subs": 0
     },
@@ -543,8 +543,8 @@
      "id": "cBB0YRBbwPU",
      "title": "Why Goat Tail Wagging Signals Joy \ud83d\ude04",
      "views": 113,
-     "vpd": 24.91,
-     "age_days": 4.5,
+     "vpd": 24.07,
+     "age_days": 4.7,
      "avg_percent": 39.72,
      "subs": 0
     },
@@ -552,8 +552,8 @@
      "id": "5VsGb5G4mYA",
      "title": "Why Your Eyebrows Twitch On Surprises \ud83d\ude32",
      "views": 100,
-     "vpd": 22.88,
-     "age_days": 4.4,
+     "vpd": 22.08,
+     "age_days": 4.5,
      "avg_percent": 31.010000000000005,
      "subs": 0
     },
@@ -561,8 +561,8 @@
      "id": "FbGgdJnT26E",
      "title": "Why Your Curiosity Powers Story Twists \ud83d\ude32",
      "views": 107,
-     "vpd": 14.52,
-     "age_days": 7.4,
+     "vpd": 14.21,
+     "age_days": 7.5,
      "avg_percent": 49.62,
      "subs": 0
     },
@@ -570,8 +570,8 @@
      "id": "esyld-j420I",
      "title": "Your Face Reacts",
      "views": 252,
-     "vpd": 13.72,
-     "age_days": 18.4,
+     "vpd": 13.6,
+     "age_days": 18.5,
      "avg_percent": 31.480000000000004,
      "subs": 0
     }
@@ -582,7 +582,7 @@
      "title": "Why do we accept suggestions?",
      "views": 1,
      "vpd": 0.02,
-     "age_days": 41.4,
+     "age_days": 41.6,
      "avg_percent": 2.11,
      "subs": 0
     },
@@ -591,7 +591,7 @@
      "title": "Psychology and Industrial Efficiency: The Book That Changed Work Forever",
      "views": 1,
      "vpd": 0.01,
-     "age_days": 166.3,
+     "age_days": 166.5,
      "avg_percent": null,
      "subs": 0
     },
@@ -600,7 +600,7 @@
      "title": "How many explanations do you try before you choose one? | John Dewey",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 3.5,
+     "age_days": 3.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -609,7 +609,7 @@
      "title": "How many explanations do you try before you choose one? | John Dewey",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 3.5,
+     "age_days": 3.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -618,7 +618,7 @@
      "title": "\ud83e\udde0 Human Nature and the Social Order",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 161.4,
+     "age_days": 161.6,
      "avg_percent": null,
      "subs": 0
     }
@@ -629,18 +629,18 @@
      "feature": "hook style",
      "value": "you-statement",
      "n": 14,
-     "median_vpd": 1.45,
+     "median_vpd": 1.43,
      "lift": 1.81,
-     "rest_median_vpd": 0.77
+     "rest_median_vpd": 0.76
     },
     {
      "metric": "vpd",
      "feature": "title length",
      "value": "medium title (6-8 words)",
      "n": 39,
-     "median_vpd": 1.21,
-     "lift": 1.51,
-     "rest_median_vpd": 0.57
+     "median_vpd": 1.2,
+     "lift": 1.52,
+     "rest_median_vpd": 0.56
     },
     {
      "metric": "vpd",
@@ -648,25 +648,25 @@
      "value": "has emoji",
      "n": 26,
      "median_vpd": 1.07,
-     "lift": 1.34,
-     "rest_median_vpd": 0.79
+     "lift": 1.35,
+     "rest_median_vpd": 0.78
     },
     {
      "metric": "vpd",
      "feature": "command/hook opener",
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 59,
-     "median_vpd": 1.03,
+     "median_vpd": 1.02,
      "lift": 1.29,
-     "rest_median_vpd": 0.57
+     "rest_median_vpd": 0.56
     },
     {
      "metric": "vpd",
      "feature": "question title",
      "value": "not a question",
      "n": 80,
-     "median_vpd": 0.98,
-     "lift": 1.22,
+     "median_vpd": 0.97,
+     "lift": 1.23,
      "rest_median_vpd": 0.21
     },
     {
@@ -674,9 +674,9 @@
      "feature": "speaks to \"you\"",
      "value": "title says you/your",
      "n": 41,
-     "median_vpd": 0.96,
+     "median_vpd": 0.95,
      "lift": 1.2,
-     "rest_median_vpd": 0.77
+     "rest_median_vpd": 0.76
     },
     {
      "metric": "vpd",
@@ -684,7 +684,7 @@
      "value": "statement",
      "n": 66,
      "median_vpd": 0.91,
-     "lift": 1.14,
+     "lift": 1.15,
      "rest_median_vpd": 0.46
     },
     {
@@ -693,7 +693,7 @@
      "value": "46-75s",
      "n": 102,
      "median_vpd": 0.84,
-     "lift": 1.06,
+     "lift": 1.07,
      "rest_median_vpd": 0.24
     },
     {
@@ -702,7 +702,7 @@
      "value": "evening (17-23)",
      "n": 71,
      "median_vpd": 0.82,
-     "lift": 1.02,
+     "lift": 1.04,
      "rest_median_vpd": 0.74
     },
     {
@@ -710,7 +710,7 @@
      "feature": "emoji",
      "value": "no emoji",
      "n": 86,
-     "median_vpd": 0.79,
+     "median_vpd": 0.78,
      "lift": 0.99,
      "rest_median_vpd": 1.07
     },
@@ -719,17 +719,17 @@
      "feature": "speaks to \"you\"",
      "value": "no you/your",
      "n": 71,
-     "median_vpd": 0.77,
+     "median_vpd": 0.76,
      "lift": 0.96,
-     "rest_median_vpd": 0.96
+     "rest_median_vpd": 0.95
     },
     {
      "metric": "vpd",
      "feature": "publish time (Chicago)",
      "value": "midday (11-17)",
      "n": 40,
-     "median_vpd": 0.76,
-     "lift": 0.94,
+     "median_vpd": 0.75,
+     "lift": 0.95,
      "rest_median_vpd": 0.82
     },
     {
@@ -738,17 +738,17 @@
      "value": "short title (1-5 words)",
      "n": 65,
      "median_vpd": 0.58,
-     "lift": 0.72,
-     "rest_median_vpd": 0.97
+     "lift": 0.73,
+     "rest_median_vpd": 0.96
     },
     {
      "metric": "vpd",
      "feature": "command/hook opener",
      "value": "other opener",
      "n": 53,
-     "median_vpd": 0.57,
+     "median_vpd": 0.56,
      "lift": 0.71,
-     "rest_median_vpd": 1.03
+     "rest_median_vpd": 1.02
     },
     {
      "metric": "vpd",
@@ -765,7 +765,7 @@
      "value": "long title (9+ words)",
      "n": 8,
      "median_vpd": 0.22,
-     "lift": 0.27,
+     "lift": 0.28,
      "rest_median_vpd": 0.82
     },
     {
@@ -775,7 +775,7 @@
      "n": 32,
      "median_vpd": 0.21,
      "lift": 0.26,
-     "rest_median_vpd": 0.98
+     "rest_median_vpd": 0.97
     },
     {
      "metric": "vpd",
@@ -784,7 +784,7 @@
      "n": 32,
      "median_vpd": 0.21,
      "lift": 0.26,
-     "rest_median_vpd": 0.98
+     "rest_median_vpd": 0.97
     }
    ],
    "retention_lifts": [
@@ -935,13 +935,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 213,
+    "views": 225,
     "likes": -4,
     "subs": 0,
     "videos": 5
    },
    "change_7d": {
-    "views": 436,
+    "views": 448,
     "likes": 1,
     "subs": 0,
     "videos": 13
@@ -950,7 +950,7 @@
   "doodles": {
    "totals": {
     "videos": 75,
-    "views": 1080,
+    "views": 1117,
     "likes": 44,
     "subs": 2,
     "est_watch_hours": 4.3
@@ -962,8 +962,8 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 234,
-     "vpd": 69.44,
-     "age_days": 3.4,
+     "vpd": 66.32,
+     "age_days": 3.5,
      "avg_percent": 21.93,
      "subs": 1
     },
@@ -971,8 +971,8 @@
      "id": "vz_gR7GgfU0",
      "title": "The Confidence Curve",
      "views": 211,
-     "vpd": 7.34,
-     "age_days": 28.7,
+     "vpd": 7.3,
+     "age_days": 28.9,
      "avg_percent": 24.06,
      "subs": 1
     },
@@ -980,8 +980,8 @@
      "id": "a9y0zHRRqKM",
      "title": "Your First Day Shakes \ud83d\ude2c",
      "views": 54,
-     "vpd": 4.04,
-     "age_days": 13.4,
+     "vpd": 3.99,
+     "age_days": 13.5,
      "avg_percent": 57.36,
      "subs": 0
     },
@@ -989,18 +989,18 @@
      "id": "EWhebXioXqQ",
      "title": "The Sleep Effort Trap",
      "views": 21,
-     "vpd": 0.97,
-     "age_days": 21.7,
+     "vpd": 0.96,
+     "age_days": 21.9,
      "avg_percent": 34.33,
      "subs": 0
     },
     {
-     "id": "h4ZDNIp1JyY",
-     "title": "Why a Pastry Triggers Drama \ud83c\udfc6 | Leo & Mia",
-     "views": 6,
-     "vpd": 0.64,
-     "age_days": 9.4,
-     "avg_percent": 18.67,
+     "id": "C0CTlw4ue8A",
+     "title": "The 'K' Text Trap | Leo & Mia #11",
+     "views": 11,
+     "vpd": 0.63,
+     "age_days": 17.5,
+     "avg_percent": 14.69,
      "subs": 0
     }
    ],
@@ -1010,7 +1010,7 @@
      "title": "How a Plant Became a Weeklong Crisis \ud83c\udf31 | Leo & Mia",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 4.5,
+     "age_days": 4.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -1019,7 +1019,7 @@
      "title": "How Hoodie Stink Becomes Crime Scene \ud83d\ude37 | Leo & Mia",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 6.7,
+     "age_days": 6.9,
      "avg_percent": null,
      "subs": 0
     },
@@ -1028,7 +1028,7 @@
      "title": "Why Your Stapler Is Revolting \ud83d\udd87\ufe0f | Leo & Mia",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 9.7,
+     "age_days": 9.9,
      "avg_percent": null,
      "subs": 0
     },
@@ -1037,7 +1037,7 @@
      "title": "The 40-Minute Pizza Call | Leo & Mia #9",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 19.7,
+     "age_days": 19.9,
      "avg_percent": null,
      "subs": 0
     },
@@ -1046,7 +1046,7 @@
      "title": "The Sunday Spiral",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 23.7,
+     "age_days": 23.9,
      "avg_percent": null,
      "subs": 0
     }
@@ -1057,8 +1057,8 @@
      "feature": "short length",
      "value": "up to 30s",
      "n": 11,
-     "median_vpd": 0.41,
-     "lift": 1.71,
+     "median_vpd": 0.4,
+     "lift": 1.67,
      "rest_median_vpd": 0.23
     },
     {
@@ -1067,7 +1067,7 @@
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 18,
      "median_vpd": 0.35,
-     "lift": 1.48,
+     "lift": 1.46,
      "rest_median_vpd": 0.23
     },
     {
@@ -1075,8 +1075,8 @@
      "feature": "emoji",
      "value": "has emoji",
      "n": 16,
-     "median_vpd": 0.35,
-     "lift": 1.46,
+     "median_vpd": 0.34,
+     "lift": 1.44,
      "rest_median_vpd": 0.23
     },
     {
@@ -1093,8 +1093,8 @@
      "feature": "publish time (Chicago)",
      "value": "evening (17-23)",
      "n": 33,
-     "median_vpd": 0.26,
-     "lift": 1.08,
+     "median_vpd": 0.25,
+     "lift": 1.04,
      "rest_median_vpd": 0.22
     },
     {
@@ -1102,8 +1102,8 @@
      "feature": "number in title",
      "value": "no number",
      "n": 46,
-     "median_vpd": 0.26,
-     "lift": 1.06,
+     "median_vpd": 0.24,
+     "lift": 1.02,
      "rest_median_vpd": 0.23
     },
     {
@@ -1112,7 +1112,7 @@
      "value": "no you/your",
      "n": 52,
      "median_vpd": 0.24,
-     "lift": 1.02,
+     "lift": 1.0,
      "rest_median_vpd": 0.21
     },
     {
@@ -1140,7 +1140,7 @@
      "n": 43,
      "median_vpd": 0.23,
      "lift": 0.96,
-     "rest_median_vpd": 0.35
+     "rest_median_vpd": 0.34
     },
     {
      "metric": "vpd",
@@ -1158,7 +1158,7 @@
      "n": 13,
      "median_vpd": 0.23,
      "lift": 0.96,
-     "rest_median_vpd": 0.26
+     "rest_median_vpd": 0.24
     },
     {
      "metric": "vpd",
@@ -1176,7 +1176,7 @@
      "n": 26,
      "median_vpd": 0.22,
      "lift": 0.94,
-     "rest_median_vpd": 0.26
+     "rest_median_vpd": 0.25
     },
     {
      "metric": "vpd",
@@ -1318,13 +1318,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 245,
+    "views": 282,
     "likes": 4,
     "subs": 0,
     "videos": 5
    },
    "change_7d": {
-    "views": 516,
+    "views": 553,
     "likes": 8,
     "subs": 0,
     "videos": 13
