@@ -29,8 +29,8 @@
   {
    "id": "minute",
    "text": "Leo says 'just one more minute' and it is never one minute",
-   "uses": 13,
-   "last": 74
+   "uses": 14,
+   "last": 80
   },
   {
    "id": "gerald",
@@ -993,6 +993,18 @@
    "milestone": false,
    "season": 2,
    "date": "2026-12-01"
+  },
+  {
+   "n": 12,
+   "kind": "full",
+   "id": "mias-secret-birthday-dash",
+   "title": "Your Brain On Birthday Secrets! \ud83c\udf82",
+   "concept": "Mia's surprise birthday: Leo has to keep a secret and plan it in one day",
+   "gag": "minute",
+   "callback": true,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-02"
   }
  ]
 }
