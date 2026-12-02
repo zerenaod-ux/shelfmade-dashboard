@@ -8909,5 +8909,173 @@
   "style": "v2",
   "format": "ARGUMENT",
   "improv": false
+ },
+ {
+  "id": "your-stolen-signature-laugh-crisis",
+  "title": "Your Stolen Signature Laugh Crisis \ud83d\ude31",
+  "concept": "Leo accuses Mia of stealing his exact signature laugh, leading to a hilarious dispute over sound rights.",
+  "insight": "Friends spend so much time together they start stealing each other's weirdest habits.",
+  "caption": "When your best friend straight up steals your signature laugh and denies it.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Podcast desk with a glowing red alarm clock, Leo shaking a coffee mug while glaring at Mia.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Your laugh is literally my trademark sound now!"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You invented that weird noise in my bedroom, drama king."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with a ringing digital clock showing 3 PM, Mia sipping a cup of tea while pointing at Leo.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "My bedroom was a collaborative art space, okay so chill out."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "You had a duck nightlight in there, Leo. That is not art."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with an open coffee mug, Leo tapping the desk while leaning forward defensively.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "That was a tactical glow orb for my artistic vibe!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "A tactical glow orb is literally just a fancy nightlight."
+     },
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "beat": "pause",
+      "text": "Wait, are you trying to ruin my entire life right now?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with a small houseplant, Mia leaning in close with a smirk and shaking her head.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "No, you are the certified sound thief here, buddy."
+     },
+     {
+      "who": "leo",
+      "feel": "curious",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "So why does my laugh sound exactly like your soul?"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Because we share the same brain cell and snack stash."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with a ringing digital clock, Leo pacing his side of the desk with a confused expression.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "quick",
+      "text": "Okay so my soul is just a duck nightlight now?"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "It is a very personal glow orb, yes it is."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with a half-empty tea cup, Mia giving Leo a direct knowing look as he sits back down.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "Alright, I am literally gaslighting myself right now over a duck."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "You are completely off the map."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 8,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It has sharp banter about the duck nightlight and flows naturally between the two friends.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 8,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "CONFESSION",
+  "improv": true
  }
 ]
