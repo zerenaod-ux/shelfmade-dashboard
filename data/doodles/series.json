@@ -995,6 +995,7 @@
    "date": "2026-12-01"
   },
   {
+<<<<<<< Updated upstream
    "n": 12,
    "kind": "full",
    "id": "mias-secret-birthday-dash",
@@ -1004,6 +1005,17 @@
    "callback": true,
    "milestone": false,
    "season": 2,
+=======
+   "n": 69,
+   "kind": "short",
+   "id": "your-stolen-signature-laugh-crisis",
+   "title": "Your Stolen Signature Laugh Crisis \ud83d\ude31",
+   "concept": "Leo accuses Mia of stealing his exact signature laugh, leading to a hilarious dispute over sound rights.",
+   "gag": "minute",
+   "callback": false,
+   "milestone": false,
+   "season": 7,
+>>>>>>> Stashed changes
    "date": "2026-12-02"
   }
  ]
