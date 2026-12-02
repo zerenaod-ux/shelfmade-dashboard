@@ -1,15 +1,15 @@
-# Daily numbers 2026-12-01
+# Daily numbers 2026-12-02
 
-Real data only (YouTube API and Buffer). n/a = the platform does not give that number. In brackets = change since 2026-11-30.
+Real data only (YouTube API and Buffer). n/a = the platform does not give that number. In brackets = change since 2026-12-01.
 
 | Channel | Platform | Views | Likes | Comments | Subscribers | Posts | Data from |
 |---|---|---|---|---|---|---|---|
-| doodles | instagram | 3,451 (-115) | 23 (+1) | 0 (0) | n/a | 17 | 2026-12-01 |
-| doodles | tiktok | 2,223 (+41) | 15 (0) | 0 (0) | n/a | 24 | 2026-12-01 |
-| doodles | youtube | 892 (+3) | 41 (0) | 67 (+2) | 2 (0) | 72 | 2026-12-01 |
-| mindlore | instagram | 282 (-21) | 2 (0) | 0 (0) | n/a | 26 | 2026-12-01 |
-| mindlore | tiktok | 1,577 (+135) | 7 (+1) | 0 (0) | n/a | 27 | 2026-12-01 |
-| mindlore | youtube | 6,393 (+102) | 121 (+1) | 81 (+2) | 10 (0) | 184 | 2026-12-01 |
-| shelfmade | instagram | 645 (+29) | 0 (0) | 0 (0) | n/a | 22 | 2026-12-01 |
-| shelfmade | tiktok | 1,190 (-186) | 6 (0) | 0 (0) | n/a | 13 | 2026-12-01 |
-| shelfmade | youtube | 3,829 (+54) | 125 (0) | 79 (+5) | 11 (0) | 202 | 2026-12-01 |
+| doodles | instagram | 3,773 (+322) | 25 (+2) | 0 (0) | n/a | 20 | 2026-12-02 |
+| doodles | tiktok | 2,141 (-82) | 12 (-3) | 0 (0) | n/a | 24 | 2026-12-02 |
+| doodles | youtube | 1,080 (+188) | 44 (+3) | 67 (0) | 2 (0) | 75 | 2026-12-02 |
+| mindlore | instagram | 340 (+58) | 2 (0) | 0 (0) | n/a | 23 | 2026-12-02 |
+| mindlore | tiktok | 1,325 (-252) | 5 (-2) | 0 (0) | n/a | 23 | 2026-12-02 |
+| mindlore | youtube | 6,572 (+179) | 117 (-4) | 81 (0) | 10 (0) | 187 | 2026-12-02 |
+| shelfmade | instagram | 645 (0) | 0 (0) | 0 (0) | n/a | 22 | 2026-12-02 |
+| shelfmade | tiktok | 998 (-192) | 6 (0) | 0 (0) | n/a | 11 | 2026-12-02 |
+| shelfmade | youtube | 3,906 (+77) | 126 (+1) | 79 (0) | 11 (0) | 207 | 2026-12-02 |
