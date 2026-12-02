@@ -52,6 +52,16 @@ def free_slots(platform, taken, now):
     return [s for s in sorted(out) if s not in taken]
 
 
+def fair_daily_plan(plan, room):
+    """Choose the soonest due posts across networks before applying the daily cap.
+
+    Sorting by due time prevents the dictionary/network iteration order from
+    consuming the whole daily allowance on YouTube before TikTok gets a slot.
+    """
+    ordered = sorted(plan, key=lambda row: (row[2], row[0]))
+    return ordered[:max(0, int(room))]
+
+
 def main():
     q = load(B / 'publish' / 'queue.json', {'items': []}) if BRAND == 'shelfmade' else {'items': []}
     q['items'] = list(q.get('items', [])) + list(load(B / 'publish' / ('approved%s.json' % SUF), {'items': []}).get('items', []))
@@ -101,9 +111,13 @@ def main():
             taken.add(due)
             plan.append((plat, item, due))
     if len(plan) > _room:
-        print('DAILY CAP: only %d of %d planned posts allowed today for %s' % (_room, len(plan), BRAND)); plan = plan[:_room]
+        print('DAILY CAP: only %d of %d planned posts allowed today for %s' % (_room, len(plan), BRAND))
+    plan = fair_daily_plan(plan, _room)
+    selected = {p: sum(1 for network, _, _ in plan if network == p) for p in CHANNELS}
+    print('Selected by network:', selected)
     print('%s: Buffer holds %s | queue %d | would schedule %d' % (
         'LIVE' if LIVE else 'DRY-RUN', {k: len(v) for k, v in held.items()}, len(q['items']), len(plan)))
+    failures = []
     for plat, item, due in plan:
         print('  ', plat, due, (item['title'] or '')[:50])
         if not LIVE or creates >= MAX_CREATES:
@@ -120,11 +134,16 @@ def main():
             print('    sent', cp['post']['id'])
             STATE.write_text(json.dumps(state, indent=1))   # remember at once: a crash must never cause a double post
         else:
-            print('    NOT sent:', json.dumps(r)[:200])
-            if 'limit' in json.dumps(r).lower() or 'allowance' in json.dumps(r).lower():
+            message = json.dumps(r)[:300]
+            failures.append((plat, item.get('title', ''), message))
+            print('    NOT sent:', message)
+            if 'limit' in message.lower() or 'allowance' in message.lower():
                 break
     if LIVE:
         STATE.write_text(json.dumps(state, indent=1))
+    if failures:
+        print('PUBLISHER HANDOFF FAILED: %d post(s) were rejected by Buffer' % len(failures))
+        sys.exit(1)
 
 
 if __name__ == '__main__':
