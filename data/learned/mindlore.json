@@ -1,50 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Start titles with \"Why\" or \"Your\" followed by a surprising behavior and add a relevant emoji",
-   "Keep videos tight (~30 seconds) and deliver the hook within the first 3 seconds",
-   "Focus on everyday psychological triggers like surprise, joy, curiosity, and animal analogies",
-   "Use fast-paced narration and visual demos that illustrate the concept"
+   "Use specific, curiosity\u2011sparking hooks like \"Why\" questions about a particular behavior or brain function",
+   "Add emojis to titles to signal emotional appeal and visual interest",
+   "Keep titles short (\u226410 words) and start with a personal pronoun such as \"Your\"",
+   "Aim for a video length of ~30\u202fs for higher engagement",
+   "Highlight a surprising fact or counter\u2011intuitive insight in the first 3\u202fs"
   ],
   "avoid": [
-   "Abstract or overly academic phrasing in titles",
-   "Longer runtimes (~42 seconds) without a strong early hook",
-   "Titles without an emotional or curiosity cue",
-   "Topics that are too niche or lack a clear personal relevance"
+   "Avoid vague or generic topics that do not specify a behavior or outcome",
+   "Do not use overly long titles or sentences that read like a headline",
+   "Skip titles with no emojis or emotional cues",
+   "Refrain from overly academic or jargon\u2011heavy language"
   ],
-  "title_style": "Begin with a curiosity\u2011driven hook (e.g., \"Why Your Eyebrows Twitch on Surprises \ud83e\udd2f\") that promises a quick, surprising insight about a relatable behavior",
+  "title_style": "Start with a sharp question or statement that promises a surprising insight into a specific human or animal behavior, using a personal pronoun and an emoji for visual hook",
   "next_tests": [
-   "A/B test tight (30\u202fs) vs standard (42\u202fs) lengths on the same script",
-   "Create duplicate shorts, one with an emoji in the title and one without, to measure click\u2011through impact",
-   "Swap a \"Why\" statement for a direct question (\"Why do goats wag their tails?\" vs \"Why Goat Tail Wagging Signals Joy \ud83e\udd23\") and compare VPD"
+   "Experiment with a 30\u202fs vs 42\u202fs video length to measure drop\u2011off rates",
+   "Test adding a second emoji or a playful twist in the title to see if click\u2011through increases",
+   "Run A/B on titles that use \"Your\" vs \"The\" to assess personal engagement"
   ],
-  "n": 131,
-  "best_vpd": 62.21,
+  "n": 133,
+  "best_vpd": 54.09,
   "best_title": "Your Kids Expect Shock"
  },
  "full": {
   "do_more": [
-   "Use a question hook that starts with \"Why do you...\" or \"Why...?\"",
-   "Mention a well-known psychologist or public\u2011domain author in the title",
-   "Keep titles short (\u22648 words) and specific to a phenomenon",
-   "Use the standard 42s length rather than the 30s tight variant",
-   "Focus on concrete, relatable topics rather than abstract concepts"
+   "Start each script with a clear, curiosity\u2011driven question that promises a surprising answer",
+   "Feature a well\u2011known public\u2011domain psychologist or thinker in the title and opening line",
+   "Keep the hook segment tight \u2013 aim for about 30 seconds before diving deeper",
+   "Tie the concept to everyday personal experience to trigger emotion",
+   "Use a punchy \u201cWhy/What/How \u2026?\u201d phrasing followed by \u201c| Famous Name\u201d in the title"
   ],
   "avoid": [
-   "Avoid overly long titles (>10 words)",
-   "Skip generic phrases like \"How we think\" or \"What does\"",
-   "Do not omit the psychologist\u2019s name if possible",
-   "Refrain from using obscure or niche topics"
+   "Generic, abstract titles without a recognizable name",
+   "Long, lecture\u2011style intros that exceed 40 seconds before the main point",
+   "Purely academic reading without personal relevance or hook"
   ],
-  "title_style": "Start with a concise question, highlight a specific psychological phenomenon, and name a famous psychologist to hook viewers",
+  "title_style": "Use a provocative question plus a famous name, e.g., \u201cWhy do we dream about falling? | Sigmund Freud\u201d, to grab curiosity and authority",
   "next_tests": [
-   "Compare 30s versus 42s video lengths for the same topic",
-   "Test click\u2011through of titles using \"Why do you\" vs \"What is\"",
-   "Add a numeric element (e.g., \"3 reasons why\") to see if it boosts engagement"
+   "Compare a 30\u2011second hook vs a 45\u2011second hook on the same topic to see impact on VPD",
+   "A/B test titles that start with \u201cWhy\u201d versus \u201cWhat if\u201d while keeping the same psychologist name",
+   "Add a brief personal anecdote in the first 20 seconds and measure changes in average watch percent"
   ],
-  "n": 34,
-  "best_vpd": 4.39,
+  "n": 35,
+  "best_vpd": 3.93,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-01"
+ "updated": "2026-12-03"
 }
