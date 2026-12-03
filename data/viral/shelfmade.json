@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "A provocative question or paradox in the first 2\u20113 seconds that promises a single, timeless lesson from a classic work.",
-  "A quick list tease (e.g., \u201c3\u201d, \u201c5\u201d, \u201c10\u201d) that signals bite\u2011size wisdom, keeping the video under 30 seconds.",
-  "Contrast: ancient philosophy vs. modern problem, using a striking quote to bridge the gap.",
-  "Visually\u2011driven hook \u2013 a close\u2011up of an old manuscript or illustration that immediately draws curiosity.",
-  "Emotional payoff: end with a concise, actionable \u201ctry this today\u201d statement that feels personal and empowering."
+  "Hook uses a bold imperative + age or number to create urgency",
+  "Title combines a numeric list with an emoji and niche hashtags",
+  "Videos are under 60 seconds, delivering one clear takeaway quickly",
+  "Emotionally charged language (hope, gratitude, empowerment) paired with stoic/philosophical framing",
+  "First 3 seconds promise a surprising fact or vivid visual that ties to the core lesson"
  ],
  "title_formulas": [
-  "\"[Number] SURPRISING LESSONS FROM [PUBLIC\u2011DOMAIN CLASSIC] YOU\u2019LL USE TODAY\"",
-  "\"WHAT [FAMOUS PHILOSOPHER] REALLY MEANT BY \u2018[SHORT QUOTE]\u2019\"",
-  "\"[ONE\u2011WORD EMOTION]: THE [PUBLIC\u2011DOMAIN BOOK] QUOTE THAT WILL CHANGE YOUR [NOUN]\""
+  "{Number} {Powerful Verb} You Must {Action} After {Age} \ud83d\ude80 #{Keyword}",
+  "Why {Group/Animal} {Verb} {Lesson} | {Adjective} {Topic} Insight",
+  "The {Number} Rules for a {Desired Outcome} | {PublicDomainAuthor}"
  ],
  "opening_3s": [
-  "A rapid flip of a parchment page with a voice\u2011over: \u201cWhat if a 19th\u2011century novel could solve your biggest stress?\u201d",
-  "Show a stark black\u2011and\u2011white silhouette of a philosopher with text appearing: \u201cEver wondered why this ancient line still hurts?\u201d",
-  "Begin with a bold on\u2011screen question: \u201cAre you living the life you\u2019re reading about?\u201d followed by a flash of the original title page."
+  "A rapid\u2011fire question that flips a common belief, e.g., \u201cWhat if everything you\u2019ve been told about aging is wrong?\u201d",
+  "A striking visual metaphor paired with a one\u2011sentence promise, e.g., \u201cWatch a lone wolf hunt \u2013 the secret to fearless living is right here.\u201d",
+  "A bold, concise statement of benefit, e.g., \u201cIn the next 5 seconds you\u2019ll learn the habit that adds years to your life.\u201d"
  ],
  "comment_themes": [
-  "Viewers ask for deeper context about the author\u2019s life and why the quote matters.",
-  "Requests for more concrete, daily\u2011action tips linked to the classic lesson.",
-  "Appreciation of the visual style that makes old texts feel fresh.",
-  "Desire for longer \u201clist\u201d videos that compile multiple short lessons."
+  "Expressions of gratitude and spiritual thanks",
+  "Requests for more actionable, everyday tips",
+  "Appreciation of concise, relatable wisdom from classic sources",
+  "Desire for deeper explanations of specific rules or quotes"
  ],
  "avoid": [
-  "Any medical, financial or dietary claims that sound like a miracle cure.",
-  "Quoting modern, copyrighted works or using other creators\u2019 compilations.",
-  "Overly sensational language that promises unrealistic results (e.g., \u201close 10\u202fkg in a week\u201d)."
+  "Medical or financial guarantees that can\u2019t be substantiated",
+  "Any copyrighted text or modern author quotes",
+  "Over\u2011generic clickbait that doesn\u2019t deliver a concrete lesson"
  ],
  "try_next": [
-  "A 20\u2011second montage of Marcus Aurelius\u2019 \u201cMeditations\u201d verses over city\u2011rush footage, ending with a one\u2011sentence daily stoic practice.",
-  "A \u201cOne\u2011Page\u2011ADay\u201d series using public\u2011domain novels like\u202f\u2018Pride and Prejudice\u2019, each short revealing a single actionable habit.",
-  "A split\u2011screen debate where Socrates and Confucius (text excerpts) argue a current social issue, with captions guiding the viewer\u2019s own stance."
+  "5 Stoic Practices for Better Sleep (using Epictetus, public\u2011domain)",
+  "How Ancient Philosophers Would Handle Social Media Drama \u2013 3 Timeless Lessons",
+  "The 4 Rules of Resilience from Marcus Aurelius for Mid\u2011Life Challenges"
  ],
- "updated": "2026-11-25",
+ "updated": "2026-12-03",
  "n_hits": 30,
  "shares": {
-  "question title": 10,
-  "speaks to \"you\"": 30,
-  "number in title": 17,
-  "has emoji": 20,
+  "question title": 7,
+  "speaks to \"you\"": 40,
+  "number in title": 40,
+  "has emoji": 23,
   "ALL-CAPS word": 13,
-  "title <= 6 words": 10,
-  "video <= 30s": 77,
-  "video 30-60s": 3,
-  "video > 60s": 20
+  "title <= 6 words": 7,
+  "video <= 30s": 43,
+  "video 30-60s": 7,
+  "video > 60s": 50
  },
- "median_hit_views": 93864
+ "median_hit_views": 277113
 }

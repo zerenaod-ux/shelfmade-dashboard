@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "Interactive sensory illusions that trick the viewer's visual or cognitive processing within seconds",
-  "Relatable anthropomorphic framing of daily brain functions (e.g., fatigue, focus, caffeine response)",
-  "Counter-intuitive neurological phenomena featuring sudden, surprising real-world trade-offs",
-  "Micro-visualizations of internal neural mechanics using simple everyday analogies (e.g., car brakes, filtering networks)",
-  "Ultra-concise high-concept visual demonstrations optimized for immediate loopability under 40 seconds"
+  "Surprising brain fact + emoji hook",
+  "Second\u2011person \"you\" creates personal relevance",
+  "Brief (<30s) visual demo of concept",
+  "Emotionally charged contrast (e.g., danger vs. cute)",
+  "Clear payoff promise in first seconds"
  ],
  "title_formulas": [
-  "How Your Brain [Surprising Everyday Function] Without You Knowing",
-  "Why Your Brain [Unexpected Cognitive Habit] Under Stress",
-  "What Really Happens Inside Your Brain When You [Common Daily Action]"
+  "What ___ Does to Your Brain \ud83e\udd2f",
+  "Why ___ Is Bad for Your Mind \ud83e\udde0",
+  "The Surprising Reason ___ Affects You"
  ],
  "opening_3s": [
-  "Display an immediate optical trick on screen and prompt the viewer to test their perception right away",
-  "Show a fast visual metaphor comparing a daily sensation to a mechanical lock or barrier inside the head",
-  "State a common mental habit and visually cut to a stylized neural map responding instantly"
+  "Ask a direct question the viewer wonders about the brain",
+  "Show a quick, eye\u2011catching animation of the brain reacting",
+  "State a bold fact and promise a simple explanation"
  ],
  "comment_themes": [
-  "Appreciation for vivid, easy-to-understand physical metaphors and everyday analogies",
-  "Strong positive reaction to charming, expressive visual representations of psychological concepts",
-  "Humorous self-deprecating confirmation that their own mind experiences the exact same quirk",
-  "Curiosity about practical everyday applications for focus, learning, and daily habits"
+  "Requests for study/exam tips",
+  "Love of cute/animated brain visuals",
+  "Appreciation of analogies and metaphors",
+  "Desire for deeper source references"
  ],
  "avoid": [
-  "Exaggerated medical claims, dramatic injury shock-bait, or promising instant mental cures",
-  "Overly clinical, jargon-heavy lectures that lack immediate visual demonstrations or relatable metaphors",
-  "Intrusive ambient audio or overly alarming music cues that distract from simple educational clarity"
+  "Making medical diagnoses or miracle claims",
+  "Shock\u2011bait about injuries or graphic gore",
+  "Using all\u2011caps hype without substance"
  ],
  "try_next": [
-  "A 30-second breakdown on the psychological illusion of attention based on early 20th-century perception studies, using a quick visual spot-the-change test",
-  "A 35-second visual metaphor exploring how memory consolidation works during sleep, framed as a librarian organizing index cards",
-  "A 40-second clip on why selective listening occurs under sensory overload, grounded in classic attention theories with a simple audio-visual exercise"
+  "Animate a classic experiment (e.g., Pavlov) with a modern twist under 45s",
+  "Explain a common cognitive bias using everyday scenarios and a \"you\" hook",
+  "Combine a popular emoji with a sleep\u2011or\u2011memory tip, promising a quick payoff"
  ],
- "updated": "2026-11-25",
+ "updated": "2026-12-03",
  "n_hits": 30,
  "shares": {
   "question title": 30,
   "speaks to \"you\"": 63,
-  "number in title": 13,
-  "has emoji": 57,
+  "number in title": 20,
+  "has emoji": 60,
   "ALL-CAPS word": 7,
   "title <= 6 words": 20,
-  "video <= 30s": 37,
-  "video 30-60s": 47,
-  "video > 60s": 17
+  "video <= 30s": 27,
+  "video 30-60s": 50,
+  "video > 60s": 23
  },
- "median_hit_views": 9578554
+ "median_hit_views": 9999590
 }
