@@ -2683,6 +2683,74 @@
     "live"
    ],
    "props": []
+  },
+  {
+   "id": "st-261204-62a69",
+   "look": "live-demo",
+   "title": "Why Multitasking Slows Your Brain \ud83e\udde0",
+   "theme": "multitasking",
+   "acts": [
+    "before_after",
+    "brain",
+    "chart",
+    "clock",
+    "countdown",
+    "notif",
+    "reaction",
+    "scale",
+    "title_slam",
+    "versus",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261204-cd19b",
+   "look": "live-demo",
+   "title": "Why Mimicry Builds Your Tribe \ud83e\udd1d",
+   "theme": "community and belonging",
+   "acts": [
+    "brain",
+    "chart",
+    "checklist",
+    "countdown",
+    "crowd",
+    "icon_burst",
+    "notif",
+    "quote",
+    "reaction",
+    "search",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261204-d753e",
+   "look": "live-demo",
+   "title": "Why Loneliness Feels Real \ud83d\ude14",
+   "theme": "loneliness",
+   "acts": [
+    "chart",
+    "chat",
+    "clock",
+    "counter",
+    "crowd",
+    "meter",
+    "reaction",
+    "scale",
+    "slots",
+    "versus"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
   }
  ]
 }
