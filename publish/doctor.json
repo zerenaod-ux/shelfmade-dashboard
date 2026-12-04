@@ -5,18 +5,20 @@
   "blender-test": 2,
   "scene-factory": 1,
   "playlists": 2,
-  "doodles": 1
+  "doodles": 1,
+  "yt-publish-shelfmade": 1
  },
- "pending": [],
+ "pending": [
+  {
+   "wf": "yt-publish-shelfmade",
+   "commit": "db0810639d9a53f761fce2582a3e714a3cfd4035",
+   "what": "AI patch in yt_publish.py: Prevents AttributeError when duration is missing or malformed by safely handling None matches.",
+   "at": "2026-12-04T07:36:21Z",
+   "ts": 1796369775.9991426,
+   "log": "oad approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4048028Z     main()\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4048499Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/yt_publish.py\", line 115, in main\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4049074Z     taken = taken_days(access) | {datetime.date.fromisoformat(v['day']) for v in state['done'].values() if v.get('day')}\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4049532Z             ^^^^^^^^^^^^^^^^^^\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4049942Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/yt_publish.py\", line 58, in taken_days\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4050554Z     m = re.match(r'PT(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?', v['contentDetails']['duration']); h_, m_, s_ = [int(x or 0) for x in m.groups()]\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4051316Z                                                                                                                               ^^^^^^^^\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4051786Z AttributeError: 'NoneType' object has no attribute 'groups'\nupload\tUpload approved ShelfMade full videos to YouTube\t2026-12-04T07:35:59.4150304Z ##[error]Process completed with exit code 1."
+  }
+ ],
  "log": [
-  {
-   "t": "11-18 20:52Z",
-   "msg": "shelfmade-story-short: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "11-18 22:03Z",
-   "msg": "shelfmade-story-short: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "11-19 02:47Z",
    "msg": "shelfmade-story-short: no safe automatic fix found"
@@ -248,9 +250,17 @@
   {
    "t": "12-04 04:46Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-04 07:36Z",
+   "msg": "yt-publish-shelfmade: AI patch in yt_publish.py: Prevents AttributeError when duration is missing or malformed by safely handling None matches. -> re-run started"
+  },
+  {
+   "t": "12-04 07:36Z",
+   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-04T04:46:39Z",
+ "at": "2026-12-04T07:36:27Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
