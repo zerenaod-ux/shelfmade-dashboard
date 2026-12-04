@@ -55,7 +55,7 @@ def taken_days(access):
             for v in json.load(r).get('items', []):
                 pa = v.get('status', {}).get('publishAt')
                 if not pa and v.get('status', {}).get('privacyStatus') == 'public':   # a full video already live holds its day too (2026-11-11: two fulls went out on one day)
-                    duration = v['contentDetails'].get('duration'); m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', duration) if duration else None; h_, m_, s_ = [int(x or 0) for x in m.groups()] if m else (0,0,0)
+                    duration = v['contentDetails'].get('duration'); m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', duration) if duration else None; h_, m_, s_ = (0,0,0) if not m else [int(x or 0) for x in m.groups()]
                     if h_ * 3600 + m_ * 60 + s_ >= 120:
                         pa = v['snippet']['publishedAt']
                 if pa:
