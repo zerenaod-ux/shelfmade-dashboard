@@ -2,7 +2,7 @@
  "brand": "doodles",
  "channel": "Animation Doodles Studio",
  "subscribers": "2",
- "collected": "2026-12-03",
+ "collected": "2026-12-04",
  "note": "",
  "videos": [
   {
@@ -11,9 +11,12 @@
    "published": "2026-12-01T18:06:36Z",
    "duration": "PT1M6S",
    "privacy": "public",
-   "views": 276,
+   "views": 278,
    "likes": 5,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 32,
+   "avgPercent": 49.7,
+   "subsGained": 0
   },
   {
    "id": "v_MZ7ysXqVI",
@@ -42,6 +45,16 @@
    "subsGained": 1
   },
   {
+   "id": "3wIJUofQ6eE",
+   "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
+   "published": "2026-12-03T18:06:07Z",
+   "duration": "PT1M6S",
+   "privacy": "public",
+   "views": 82,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "Kv17uQhceY4",
    "title": "Why Your Dinner Gets Low Rating \ud83d\ude15 | Leo & Mia",
    "published": "2026-11-29T18:04:12Z",
@@ -62,7 +75,10 @@
    "privacy": "public",
    "views": 68,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 9,
+   "avgPercent": 14.330000000000002,
+   "subsGained": 0
   },
   {
    "id": "a9y0zHRRqKM",
@@ -572,6 +588,16 @@
    "subsGained": 0
   },
   {
+   "id": "5x22GJr8m8w",
+   "title": "How to Choose Milk or Cereal First \ud83e\udd63 | Leo & Mia",
+   "published": "2026-12-03T03:01:43Z",
+   "duration": "PT1M",
+   "privacy": "public",
+   "views": 3,
+   "likes": 0,
+   "comments": 1
+  },
+  {
    "id": "DGHcu0ZV3ao",
    "title": "How Winning Feels Like A Sigh \ud83d\ude05 | Leo & Mia",
    "published": "2026-11-30T03:01:48Z",
@@ -715,16 +741,6 @@
    "subsGained": 0
   },
   {
-   "id": "5x22GJr8m8w",
-   "title": "How to Choose Milk or Cereal First \ud83e\udd63 | Leo & Mia",
-   "published": "2026-12-03T03:01:43Z",
-   "duration": "PT1M",
-   "privacy": "public",
-   "views": 2,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "4FQAAKF7xbU",
    "title": "Why Friends Blame Drivers Everywhere \ud83d\ude02 | Leo & Mia",
    "published": "2026-12-02T18:06:51Z",
@@ -732,7 +748,7 @@
    "privacy": "public",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 1
   },
   {
    "id": "ReItH_E2k60",
@@ -826,6 +842,16 @@
    "subsGained": 0
   },
   {
+   "id": "m4YQc8e8_ak",
+   "title": "How A Dinner Disaster Makes Friends \ud83e\udd1d | Leo & Mia",
+   "published": "2026-12-03T00:00:10Z",
+   "duration": "PT3M16S",
+   "privacy": "public",
+   "views": 1,
+   "likes": 0,
+   "comments": 1
+  },
+  {
    "id": "KHpstdHHj5Q",
    "title": "Why Pigeon Hair Smells Bad \ud83d\udc26 | Leo & Mia",
    "published": "2026-11-30T18:05:38Z",
@@ -849,6 +875,19 @@
    "comments": 1,
    "avgSeconds": 9,
    "avgPercent": 4.99,
+   "subsGained": 0
+  },
+  {
+   "id": "8jvQed5dbAA",
+   "title": "How a Plant Became a Weeklong Crisis \ud83c\udf31 | Leo & Mia",
+   "published": "2026-11-28T00:00:00Z",
+   "duration": "PT2M58S",
+   "privacy": "public",
+   "views": 1,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
    "subsGained": 0
   },
   {
@@ -904,20 +943,20 @@
    "subsGained": 0
   },
   {
-   "id": "uFMFNprmEX8",
-   "title": "How Secrets Stress Your Brain \ud83c\udf88 | Leo & Mia",
-   "published": "2026-12-03T01:18:59Z",
-   "duration": "PT2M52S",
-   "privacy": "private",
+   "id": "ZS85CSEvhss",
+   "title": "Why Leo Tried His Hoodie \ud83e\udd14 | Leo & Mia",
+   "published": "2026-12-04T03:01:51Z",
+   "duration": "PT1M10S",
+   "privacy": "public",
    "views": 0,
    "likes": 0,
    "comments": 0
   },
   {
-   "id": "m4YQc8e8_ak",
-   "title": "How A Dinner Disaster Makes Friends \ud83e\udd1d | Leo & Mia",
-   "published": "2026-12-03T00:00:10Z",
-   "duration": "PT3M16S",
+   "id": "uFMFNprmEX8",
+   "title": "How Secrets Stress Your Brain \ud83c\udf88 | Leo & Mia",
+   "published": "2026-12-04T00:00:03Z",
+   "duration": "PT2M52S",
    "privacy": "public",
    "views": 0,
    "likes": 0,
@@ -928,19 +967,6 @@
    "title": "How Friends Steal Your Laugh \ud83d\ude02 | Leo & Mia",
    "published": "2026-11-28T03:02:02Z",
    "duration": "PT59S",
-   "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0
-  },
-  {
-   "id": "8jvQed5dbAA",
-   "title": "How a Plant Became a Weeklong Crisis \ud83c\udf31 | Leo & Mia",
-   "published": "2026-11-28T00:00:00Z",
-   "duration": "PT2M58S",
    "privacy": "public",
    "views": 0,
    "likes": 0,

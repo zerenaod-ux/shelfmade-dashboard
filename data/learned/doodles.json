@@ -1,49 +1,48 @@
 {
  "short": {
   "do_more": [
-   "Lead with high-stakes emotional vulnerability or physical discomfort (e.g., 'Shakes', 'Hurts', 'Sigh') rather than abstract cognitive biases; the top performer 'How Honest Feedback Hurts Cooking' outperformed all intellectual concepts because it tapped into immediate social pain.",
-   "Use second-person 'You' in the title to create direct address and relatability, as seen in the top two videos ('Why Your Dinner...', 'How Honest Feedback...'), which contrasts with the third-person or abstract titles of the bottom performers.",
-   "Focus on universal, low-friction social micro-moments (cooking ratings, first-day nerves, winning feelings) rather than niche office dynamics (whiteboard nods, inbox snares) or specific object-based metaphors (jacket, stapler) that failed to resonate.",
-   "Prioritize the 'standard' duration (~42s) over 'micro' or 'tight' for these specific topics; the top 3 videos were all standard, suggesting the audience needs time for the skit setup and punchline to land, whereas micro videos underperformed despite high retention rates."
+   "Prioritize 'shared social experience' topics where both Leo and Mia are visibly present and reacting (like cooking feedback or first-day nerves) over abstract internal monologues.",
+   "Use direct second-person address in the title ('Your', 'How Honest...') to create immediate personal relevance, avoiding passive or third-person narrative titles.",
+   "Focus on high-stakes low-cost scenarios (e.g., rating a friend's food, failing on day one) that trigger universal anxiety or humor about social judgment.",
+   "Keep the 'standard' length (~42s) as the default, but ensure the hook lands within the first 3 seconds with a visual gag or sharp statement rather than a slow setup."
   ],
   "avoid": [
-   "Do not use abstract psychological terms (e.g., 'Planning Fallacy', 'Rehearsal Trap', 'Scripting Spiral') as the primary hook; these titles performed poorly because they signal a lecture rather than a funny skit.",
-   "Avoid 'object-personification' hooks (e.g., 'Stapler Is Revolting', 'Plant Became a Crisis', 'Jacket He Never Wears') which consistently resulted in near-zero views, indicating the audience does not connect with inanimate objects as protagonists.",
-   "Steer clear of generic 'trap' or 'spiral' naming conventions (e.g., 'Sunday Spiral', 'Rest Trap') which appear overused in the bottom tier and fail to differentiate from the rejected scripts' style."
+   "Do not reuse 'Trap', 'Spiral', or 'Nod' as primary title hooks; these patterns correlate with bottom-tier performance and have been explicitly rejected by the owner.",
+   "Avoid abstract psychological concepts (e.g., 'Planning Fallacy', 'Unearned Rest') without a vivid, immediate physical or social consequence attached in the title.",
+   "Stop using emojis that feel generic or disconnected from the core conflict (e.g., random pizza or phone icons) unless they are central to the visual gag."
   ],
-  "title_style": "Use visceral, second-person emotional verbs ('Hurts', 'Shakes', 'Feels Like') combined with a universal social scenario, avoiding abstract nouns or jargon.",
+  "title_style": "Titles should frame a specific social awkwardness or emotional reaction as an external problem the viewer can recognize immediately, using active verbs and direct address ('Your', 'How') rather than abstract nouns.",
   "next_tests": [
-   "Create a 'Physical Symptom of Anxiety' skit (e.g., 'Why Your Knees Jitter Before Small Talk') to test if physical metaphors outperform emotional ones in the standard format.",
-   "Test a 'Social Betrayal' angle (e.g., 'When They Say \"I'm Fine\" But They're Not') using the standard duration to see if conflict/interpersonal tension drives higher shares than passive observation.",
-   "Experiment with a 'Failure Celebration' concept (e.g., 'The Joy of Doing Nothing Productive') to see if positive/negative outcome reversal hooks perform better than the current 'pain' hooks."
+   "Test a 'micro' variant (30s) on a high-stakes social scenario like 'The First Date Text Panic' to see if brevity boosts completion rate compared to standard length.",
+   "Create a video titled 'Why You Can't Stop Checking Their Story' focusing on digital social anxiety, using a split-screen visual gag to maintain pacing.",
+   "Experiment with a title that starts with a specific number or time constraint (e.g., 'The 5-Second Rule for Saying No') to test curiosity-driven hooks."
   ],
-  "n": 65,
-  "best_vpd": 51.76,
+  "n": 66,
+  "best_vpd": 44.92,
   "best_title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia"
  },
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "full": {
   "do_more": [
-   "Use a concise 'How to' hook that names a clear psychological problem and an eye\u2011catching emoji",
-   "Keep the video under 4 minutes and focus on one actionable takeaway",
-   "Start with a quick problem statement to hook viewers in the first 10 seconds",
-   "Add a brief, punchy anecdote only to illustrate, not drive the narrative",
-   "End with a clear call\u2011to\u2011action that reinforces the psychological lesson"
+   "Use a 'How' hook that promises a solution or explanation.",
+   "Focus on universal psychological topics that many viewers care about.",
+   "Frame titles as a clear problem and a how-to fix, not personal failure.",
+   "Add emojis sparingly to signal humor but keep the title concise.",
+   "Keep length around 42s; stick with standard variant."
   ],
   "avoid": [
-   "Avoid personal anecdote\u2011heavy titles like 'The 4:30 AM Panic'",
-   "Skip titles that start with 'The' or include episode numbers",
-   "Refrain from long, meandering intros before getting to the point",
-   "Don\u2019t use overly long videos that drop engagement early"
+   "Personal failure or niche scenarios that limit audience reach.",
+   "Using 'The' or vague titles without clear angle.",
+   "Too long or ambiguous titles that don't promise a payoff."
   ],
-  "title_style": "Use a concise 'How to' hook with a clear psychological problem and an eye\u2011catching emoji",
+  "title_style": "Start with 'How' followed by a universal problem and a promise of a fix, keeping it concise and curiosity\u2011driven.",
   "next_tests": [
-   "Create 2\u2011minute full\u2011length videos titled with 'How to' and a benefit subtitle",
-   "Add a subtitle that specifies a measurable outcome, e.g., 'in 5 Minutes'",
-   "Compare emojis vs no emoji in titles to gauge click\u2011through impact"
+   "Try a series of how\u2011to titles on common workplace myths.",
+   "Experiment with 30\u2011second tight variant for high\u2011engagement topics.",
+   "Test titles that start with a question like 'Why does\u2026?' to gauge click\u2011through."
   ],
   "n": 6,
-  "best_vpd": 0.26,
+  "best_vpd": 0.24,
   "best_title": "How Overthinking Messes Up Interviews \ud83d\ude30 | Leo & Mia"
  }
 }

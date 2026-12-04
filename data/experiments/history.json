@@ -16,5 +16,80 @@
   },
   "ended": "2026-11-26",
   "winner": "calm"
+ },
+ {
+  "key": "shelfmade:short",
+  "factor": "hook_style",
+  "variants": [
+   "question",
+   "claim"
+  ],
+  "n": {
+   "question": 0,
+   "claim": 0
+  },
+  "ended": "2026-12-04",
+  "winner": null,
+  "note": "not enough videos"
+ },
+ {
+  "key": "mindlore:short",
+  "factor": "hook_style",
+  "variants": [
+   "claim",
+   "question"
+  ],
+  "n": {
+   "claim": 0,
+   "question": 0
+  },
+  "ended": "2026-12-04",
+  "winner": null,
+  "note": "not enough videos"
+ },
+ {
+  "key": "doodles:short",
+  "factor": "music_energy",
+  "variants": [
+   "calm",
+   "lively"
+  ],
+  "n": {
+   "calm": 4,
+   "lively": 2
+  },
+  "ended": "2026-12-04",
+  "winner": null,
+  "note": "not enough videos"
+ },
+ {
+  "key": "mindlore:full",
+  "factor": "music_energy",
+  "variants": [
+   "calm",
+   "lively"
+  ],
+  "n": {
+   "calm": 0,
+   "lively": 0
+  },
+  "ended": "2026-12-04",
+  "winner": null,
+  "note": "not enough videos"
+ },
+ {
+  "key": "doodles:full",
+  "factor": "music_energy",
+  "variants": [
+   "calm",
+   "lively"
+  ],
+  "n": {
+   "calm": 0,
+   "lively": 0
+  },
+  "ended": "2026-12-04",
+  "winner": null,
+  "note": "not enough videos"
  }
 ]

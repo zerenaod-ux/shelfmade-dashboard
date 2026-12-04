@@ -1,50 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Open with a curiosity hook using \"Why\", \"How\", \"What\" or a direct \"You\" statement that addresses the viewer.",
-   "Add a relevant emoji or visual cue at the end of the title to boost click\u2011through.",
-   "Keep titles concise \u2013 under 8 words (\u224850\u202fcharacters) and include a surprising or contrarian claim.",
-   "Focus each short on a single bite\u2011sized fact or lesson; aim for a tight runtime (~30\u202fseconds).",
-   "Use list or \u201cPart\u202f1/2\u201d framing when possible (e.g., \"3 ways\u2026\", \"Lesson\u00a01\")."
+   "Start titles with a concrete \"How/Why/What\" hook and add a relevant emoji",
+   "Pick a specific, surprising fact or visual phenomenon from the source book",
+   "Keep the script tight (~30\u202fs) with a fast\u2011paced intro that promises the answer",
+   "Use a clear, curiosity\u2011driving opening line and deliver the punchline early",
+   "Add a single striking visual or animation that illustrates the concept"
   ],
   "avoid": [
-   "Generic \"in 60 seconds\" or textbook\u2011style titles without a hook.",
-   "Long, descriptive titles that exceed 10 words or lack a clear curiosity angle.",
-   "Publishing videos longer than ~45\u202fseconds without a strong narrative structure."
+   "Vague motivational or philosophical statements without a concrete hook",
+   "Long, multi\u2011part titles (e.g., \u201cPart\u202f1\u201d) or titles lacking emojis",
+   "Intros that exceed 5\u202fseconds before the main point",
+   "Overly dense narration that exceeds ~45\u202fs"
   ],
-  "title_style": "Begin with a bold \u2018Why/How/You\u2026\u2019 hook, embed a surprising claim, and finish with a relevant emoji \u2013 a short, curiosity\u2011driven sentence that feels like a personal invitation.",
+  "title_style": "Begin with a \"How/Why/What\" question, keep it under 60\u202fchars, and end with a relevant emoji to signal curiosity",
   "next_tests": [
-   "Create two versions of the same script: a 30\u2011second tight cut vs. a 45\u2011second standard cut, then compare VPD and watch\u2011through rates.",
-   "A/B test titles that are identical except for the presence of an emoji to measure its effect on click\u2011through.",
-   "Experiment with adding a numeric cue (e.g., \"3 ways\u2026\", \"Part\u00a01\") versus a plain statement to see which drives higher engagement."
+   "A/B test 30\u2011second tight scripts vs 45\u2011second standard scripts to see impact on avg watch %",
+   "Compare titles with emojis versus without emojis while keeping the hook identical",
+   "Swap a question\u2011based hook for a bold statement hook on similar topics to measure VPD"
   ],
-  "n": 152,
-  "best_vpd": 9.56,
-  "best_title": "How Children Shift Accents When They Move \ud83d\udde3"
+  "n": 156,
+  "best_vpd": 16.37,
+  "best_title": "How Kids Flip Languages Instantly \ud83e\udde9"
  },
  "full": {
   "do_more": [
-   "Start titles with a question or \"Why\" statement that promises a surprising benefit",
-   "Add an emoji or vivid visual cue in the title",
-   "Reference a known historical/philosophical figure or familiar concept",
-   "Keep the opening hook under 30\u201145 seconds and deliver a clear takeaway",
-   "Use direct\u2011address language (you/your) to create personal relevance"
+   "Lead with a direct, personal challenge or counter-intuitive truth (e.g., 'Why Sleep Drives Your Daily Drive', 'Ruskin had a warning for you') rather than abstract concepts.",
+   "Use short, punchy titles under 15 words that promise a specific, uncomfortable, or surprising insight.",
+   "Focus on high-resonance, universal life issues like sleep, stress, suffering, and memory, rather than niche historical trivia.",
+   "Ensure the first 30 seconds deliver the core tension or 'hook' to secure an average retention rate above 20%."
   ],
   "avoid": [
-   "Vague or generic titles without a clear promise",
-   "Long, abstract statements that don\u2019t hint at a specific benefit",
-   "Overly negative or purely instructional phrasing",
-   "Titles longer than 60 characters"
+   "Do not use long, interrogative titles that sound like academic questions (e.g., 'What is Ambition and Success really about?').",
+   "Avoid overly broad or generic self-help phrasing that lacks a specific 'twist' or public-domain anchor (e.g., 'Put effort into practice').",
+   "Never publish videos discussing dry phenomena without a clear emotional or personal stake for the viewer (e.g., 'Why The Horizon Moon Looks Giant').",
+   "Avoid titles that imply a lecture or correction ('You were taught...') without an immediate, tangible benefit."
   ],
-  "title_style": "Use a concise, curiosity\u2011driven question or \"Why\u2026\" statement, add an emoji, and address the viewer directly.",
+  "title_style": "Use a short, declarative statement or a direct call-out that challenges a common belief or addresses a personal failing, keeping it under 10 words.",
   "next_tests": [
-   "A/B test titles that start with \"Why\" vs \"How\" for the same video topic",
-   "Create two intro versions: a 30\u2011second tight hook and a 45\u2011second standard hook, compare vpd",
-   "Add an emoji to half of the titles and leave the other half plain, measure watch\u2011through rates"
+   "Test 5 videos using the 'Warning/Uncomfortable Truth' angle: 'This [Author] line will hurt.', 'Why your [Habit] is actually [Negative Outcome].'",
+   "Compare retention on titles starting with 'Why [Action] [Result]' versus 'You are doing [Action] wrong' to see which framing drives better 30-second retention.",
+   "Create a series of 3-part deep dives on one specific theme (e.g., 'The Cost of Ambition') to test if binge-watching behavior increases with thematic continuity."
   ],
   "n": 43,
-  "best_vpd": 0.74,
+  "best_vpd": 0.69,
   "best_title": "Why Sleep Drives Your Daily Drive \ud83d\ude80"
  },
- "updated": "2026-12-03"
+ "updated": "2026-12-04"
 }

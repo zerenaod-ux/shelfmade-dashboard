@@ -1,50 +1,47 @@
 {
  "short": {
   "do_more": [
-   "Use specific, curiosity\u2011sparking hooks like \"Why\" questions about a particular behavior or brain function",
-   "Add emojis to titles to signal emotional appeal and visual interest",
-   "Keep titles short (\u226410 words) and start with a personal pronoun such as \"Your\"",
-   "Aim for a video length of ~30\u202fs for higher engagement",
-   "Highlight a surprising fact or counter\u2011intuitive insight in the first 3\u202fs"
+   "Focus hooks on hyper-specific physical or behavioral quirks ('Eyebrows Twitch', 'Mouth Dry', 'Otter Pebble Juggling', 'Goat Tail Wagging') rather than abstract philosophy.",
+   "Frame titles with direct, curiosity-driven 'Why [Subject] [Action]' phrasing that promises an immediate, tangible explanation.",
+   "Keep video length standard (approx. 42s); longer engagement formats are helping sustain higher retention (>45%) compared to ultra-short snippets.",
+   "Connect animal behaviors or instinctual biological reactions to human psychological benefits (e.g., play, joy, story twists)."
   ],
   "avoid": [
-   "Avoid vague or generic topics that do not specify a behavior or outcome",
-   "Do not use overly long titles or sentences that read like a headline",
-   "Skip titles with no emojis or emotional cues",
-   "Refrain from overly academic or jargon\u2011heavy language"
+   "Vague, open-ended question titles starting with 'Can you...', 'Does...', or 'What if...' which perform worst across the board.",
+   "Generic book titles or academic phrasing without a clear curiosity hook (e.g., 'The Art Of Public Speaking' or namedrop hooks like 'Did James predict this?').",
+   "Overly broad academic psychology concepts that lack an immediate visual or visceral anchor (e.g., 'task conditions boost efficiency')."
   ],
-  "title_style": "Start with a sharp question or statement that promises a surprising insight into a specific human or animal behavior, using a personal pronoun and an emoji for visual hook",
+  "title_style": "Winning titles use a direct 'Why Your/Animals [Specific Bodily Action or Behavior]' format paired with a single relevant emoji to promise a quick, relatable answer.",
   "next_tests": [
-   "Experiment with a 30\u202fs vs 42\u202fs video length to measure drop\u2011off rates",
-   "Test adding a second emoji or a playful twist in the title to see if click\u2011through increases",
-   "Run A/B on titles that use \"Your\" vs \"The\" to assess personal engagement"
+   "Test 'Why Your Body Does X' bodily reaction hooks (e.g., 'Why Your Palms Sweat On Heights') using the 42s standard format.",
+   "Test comparative animal vs. human psychology hooks (e.g., 'Why Cats Purr When Stressed vs Why Humans Laugh')."
   ],
-  "n": 133,
-  "best_vpd": 54.09,
-  "best_title": "Your Kids Expect Shock"
+  "n": 136,
+  "best_vpd": 17.66,
+  "best_title": "Why Goat Tail Wagging Signals Joy \ud83d\ude04"
  },
  "full": {
   "do_more": [
-   "Start each script with a clear, curiosity\u2011driven question that promises a surprising answer",
-   "Feature a well\u2011known public\u2011domain psychologist or thinker in the title and opening line",
-   "Keep the hook segment tight \u2013 aim for about 30 seconds before diving deeper",
-   "Tie the concept to everyday personal experience to trigger emotion",
-   "Use a punchy \u201cWhy/What/How \u2026?\u201d phrasing followed by \u201c| Famous Name\u201d in the title"
+   "Feature a well\u2011known psychologist or thinker in every title",
+   "Open with a direct curiosity\u2011driving question that ties to everyday life",
+   "Deliver the core hook within the first ~30\u202fseconds (tight intro)",
+   "Focus on one emotionally resonant concept and promise a surprising answer",
+   "Use \u201cWhy/How/Do\u201d phrasing and include the expert\u2019s name in the title"
   ],
   "avoid": [
-   "Generic, abstract titles without a recognizable name",
-   "Long, lecture\u2011style intros that exceed 40 seconds before the main point",
-   "Purely academic reading without personal relevance or hook"
+   "Generic, abstract titles lacking a recognizable name",
+   "Delaying the main question beyond 30\u202fseconds",
+   "Academic jargon or juggling multiple topics in one video"
   ],
-  "title_style": "Use a provocative question plus a famous name, e.g., \u201cWhy do we dream about falling? | Sigmund Freud\u201d, to grab curiosity and authority",
+  "title_style": "Start with a concise \"Why/How/Do you\u2026?\" question followed by \"| Famous Psychologist\" (e.g., \"Why do we fear falling? | Sigmund Freud\")",
   "next_tests": [
-   "Compare a 30\u2011second hook vs a 45\u2011second hook on the same topic to see impact on VPD",
-   "A/B test titles that start with \u201cWhy\u201d versus \u201cWhat if\u201d while keeping the same psychologist name",
-   "Add a brief personal anecdote in the first 20 seconds and measure changes in average watch percent"
+   "Create a 30\u2011second tight\u2011hook video on a new classic thinker (e.g., William James) and track VPD",
+   "A/B test title order: question first vs. psychologist name first",
+   "Produce a 42\u2011second standard\u2011length version of a high\u2011performing hook and compare audience retention"
   ],
-  "n": 35,
-  "best_vpd": 3.93,
+  "n": 34,
+  "best_vpd": 3.82,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-03"
+ "updated": "2026-12-04"
 }
