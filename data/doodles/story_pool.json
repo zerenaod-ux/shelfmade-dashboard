@@ -9077,5 +9077,189 @@
   "style": "v2",
   "format": "CONFESSION",
   "improv": true
+ },
+ {
+  "id": "foot-in-the-door-detective",
+  "title": "Leo & Mia are Investigating a Missing Door",
+  "concept": "Leo investigates a mysterious tiny favor that turns out to be a massive trap.",
+  "insight": "Getting someone to say yes to a tiny request makes them trapped for a huge one.",
+  "caption": "When a tiny favor becomes a total trap.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Cozy podcast desk, Leo holds a coffee mug while Mia adjusts her headphones.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "suspicious",
+      "beat": "snap",
+      "text": "Why are you looking at me like that?"
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Because you owe me a tiny favor, dude."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Mia taps a metal keyring on the wooden surface while Leo narrows his eyes.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "Define tiny. Is this a real favor or a trap?"
+     },
+     {
+      "who": "mia",
+      "feel": "innocent",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Small, honest. Just hold this cup of tea for me, okay?"
+     },
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "That feels like a trick, Mia. You never give up your tea."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Leo crosses his arms tightly as Mia slides a digital clock showing an alarm time toward him.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "cheerful",
+      "beat": "snap",
+      "text": "Fine, just watch my stuff while I deal with an alarm going off."
+     },
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Wait, what alarm? Why are you leaving?"
+     },
+     {
+      "who": "mia",
+      "feel": "calm",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "I just need you to hold the fort for five minutes."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Leo points an accusing finger at Mia as she pretends to be walking down the hallway.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "victorious",
+      "beat": "snap",
+      "text": "You are just testing if I will say yes to anything."
+     },
+     {
+      "who": "mia",
+      "feel": "smirking",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Maybe. Or maybe you just love being a helpful friend."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Leo shakes his head while Mia acts out pulling a blanket from a bed.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "You already said yes, so you are basically committed now."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "I did not agree to anything involving my weekend!"
+     },
+     {
+      "who": "mia",
+      "feel": "serious",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Anyway. My told you so scoreboard is now at eight."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk, Leo throws his hands up in defeat as Mia taps the wooden desk triumphantly.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "snap",
+      "text": "Eight? Seriously? That was totally unfair, even for you."
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "It is just strategy, Leo. You should try it sometime!"
+     },
+     {
+      "who": "leo",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Next time: I am definitely bringing my own snacks."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 6,
+   "hook": 7,
+   "spoken": 7,
+   "relatable": 6,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue flows well with classic banter, though the missing door premise is never really addressed.",
+   "scores": {
+    "i": 0,
+    "funny": 6,
+    "hook": 7,
+    "spoken": 7,
+    "relatable": 6,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "foot-in-the-door",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": true
  }
 ]
