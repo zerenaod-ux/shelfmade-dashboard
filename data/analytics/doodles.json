@@ -14,8 +14,8 @@
    "views": 278,
    "likes": 5,
    "comments": 1,
-   "avgSeconds": 32,
-   "avgPercent": 49.7,
+   "avgSeconds": 28,
+   "avgPercent": 43.7,
    "subsGained": 0
   },
   {
@@ -50,7 +50,7 @@
    "published": "2026-12-03T18:06:07Z",
    "duration": "PT1M6S",
    "privacy": "public",
-   "views": 99,
+   "views": 142,
    "likes": 2,
    "comments": 0
   },
@@ -76,8 +76,8 @@
    "views": 68,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 9,
-   "avgPercent": 14.330000000000002,
+   "avgSeconds": 8,
+   "avgPercent": 12.97,
    "subsGained": 0
   },
   {
@@ -595,7 +595,10 @@
    "privacy": "public",
    "views": 3,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
   },
   {
    "id": "DGHcu0ZV3ao",
@@ -741,6 +744,16 @@
    "subsGained": 0
   },
   {
+   "id": "ZS85CSEvhss",
+   "title": "Why Leo Tried His Hoodie \ud83e\udd14 | Leo & Mia",
+   "published": "2026-12-04T03:01:51Z",
+   "duration": "PT1M10S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "4FQAAKF7xbU",
    "title": "Why Friends Blame Drivers Everywhere \ud83d\ude02 | Leo & Mia",
    "published": "2026-12-02T18:06:51Z",
@@ -748,7 +761,23 @@
    "privacy": "public",
    "views": 2,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 7,
+   "avgPercent": 11.12,
+   "subsGained": 0
+  },
+  {
+   "id": "8jvQed5dbAA",
+   "title": "How a Plant Became a Weeklong Crisis \ud83c\udf31 | Leo & Mia",
+   "published": "2026-11-28T00:00:00Z",
+   "duration": "PT2M58S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
   },
   {
    "id": "ReItH_E2k60",
@@ -842,16 +871,6 @@
    "subsGained": 0
   },
   {
-   "id": "ZS85CSEvhss",
-   "title": "Why Leo Tried His Hoodie \ud83e\udd14 | Leo & Mia",
-   "published": "2026-12-04T03:01:51Z",
-   "duration": "PT1M10S",
-   "privacy": "public",
-   "views": 1,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "m4YQc8e8_ak",
    "title": "How A Dinner Disaster Makes Friends \ud83e\udd1d | Leo & Mia",
    "published": "2026-12-03T00:00:10Z",
@@ -871,7 +890,7 @@
    "likes": 0,
    "comments": 1,
    "avgSeconds": 0,
-   "avgPercent": 0,
+   "avgPercent": 1.36,
    "subsGained": 0
   },
   {
@@ -885,19 +904,6 @@
    "comments": 1,
    "avgSeconds": 9,
    "avgPercent": 4.99,
-   "subsGained": 0
-  },
-  {
-   "id": "8jvQed5dbAA",
-   "title": "How a Plant Became a Weeklong Crisis \ud83c\udf31 | Leo & Mia",
-   "published": "2026-11-28T00:00:00Z",
-   "duration": "PT2M58S",
-   "privacy": "public",
-   "views": 1,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
    "subsGained": 0
   },
   {
@@ -951,6 +957,16 @@
    "avgSeconds": 10,
    "avgPercent": 28.46,
    "subsGained": 0
+  },
+  {
+   "id": "HEG-NL08T1I",
+   "title": "Why Medium Popcorn Is A Scam \ud83c\udf7f | Leo & Mia",
+   "published": "2026-12-04T18:06:51Z",
+   "duration": "PT1M6S",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "uFMFNprmEX8",
