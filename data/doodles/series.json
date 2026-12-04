@@ -64,10 +64,17 @@
  "episodes": [
   {
    "n": 1,
+<<<<<<< Updated upstream
    "kind": "full",
    "id": "gerald-the-seven-day-plant-quest",
    "title": "How to Keep a Plant Alive for 7 Days \ud83c\udf3f",
    "concept": "Leo adopts a plant named Gerald and tries to keep him alive for a week (told as seven days)",
+=======
+   "kind": "short",
+   "id": "foot-in-the-door-detective",
+   "title": "Leo & Mia are Investigating a Missing Door",
+   "concept": "Leo investigates a mysterious tiny favor that turns out to be a massive trap.",
+>>>>>>> Stashed changes
    "gag": "battery",
    "callback": false,
    "milestone": false,
