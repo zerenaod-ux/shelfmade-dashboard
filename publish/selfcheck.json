@@ -1,26 +1,26 @@
 {
- "at": "2026-12-04T15:22:09+00:00",
+ "at": "2026-12-04T22:02:30+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 7 h ago"
+   "text": "updated 0 h ago"
   },
   {
    "name": "Doodles daily run",
-   "ok": false,
-   "text": "last: failure 2026-12-04T09:53"
+   "ok": true,
+   "text": "last: success 2026-12-04T16:21"
   },
   {
    "name": "Best-of-3 judge",
    "ok": true,
-   "text": "42 stories carry a judge note"
+   "text": "43 stories carry a judge note"
   },
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 56 h ago"
+   "text": "ok=True, checked 3 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -65,7 +65,7 @@
   {
    "name": "Retitle campaign",
    "ok": true,
-   "text": "last: success 2026-12-03"
+   "text": "last: success 2026-12-04"
   },
   {
    "name": "Access check (logins)",
@@ -80,17 +80,17 @@
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 12 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 12 h ago"
+   "text": "newest public video 0 h ago"
   },
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 12 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": false,
-   "text": "37.0 h used in 7 days, stories/day cap 2"
+   "text": "38.9 h used in 7 days, stories/day cap 2"
   },
   {
    "name": "No module shadowing",
