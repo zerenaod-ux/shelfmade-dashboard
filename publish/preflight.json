@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T21:09:29+00:00",
+ "at": "2026-12-05T20:50:58+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "Jobs",
    "level": "warn",
-   "text": "last run failed: blender-test, mindlore-live-redo, playlists, watchdog"
+   "text": "last run failed: blender-test, doodles, mindlore-live-redo, playlists, watchdog"
   },
   {
    "name": "Alerts",
@@ -20,7 +20,7 @@
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 3 days ago"
+   "text": "weekly key test success, 4 days ago"
   },
   {
    "name": "Doodles stories",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "1 videos open (autopilot clears them when ON)"
+   "text": "0 videos open (autopilot clears them when ON)"
   }
  ]
 }
