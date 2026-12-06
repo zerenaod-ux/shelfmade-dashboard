@@ -2810,6 +2810,81 @@
     "live"
    ],
    "props": []
+  },
+  {
+   "id": "st-261206-bcfde",
+   "look": "live-demo",
+   "title": "Why You Pick The Middle Option \ud83c\udfaf",
+   "theme": "why you pick the middle option",
+   "acts": [
+    "before_after",
+    "brain",
+    "chart",
+    "chat",
+    "checklist",
+    "headline",
+    "icon_burst",
+    "notif",
+    "reaction",
+    "search",
+    "slots",
+    "title_slam"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261206-ee1b2",
+   "look": "live-demo",
+   "title": "Why You Stare Inside The Fridge \ud83e\uddca",
+   "theme": "why you open the fridge and stare",
+   "acts": [
+    "before_after",
+    "chat",
+    "counter",
+    "crowd",
+    "headline",
+    "notif",
+    "quote",
+    "reaction",
+    "timeline",
+    "title_slam",
+    "versus",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261206-fd222",
+   "look": "live-demo",
+   "title": "Why Small Mistakes Cause Heavy Guilt \ud83d\ude14",
+   "theme": "why you feel guilty over small things",
+   "acts": [
+    "before_after",
+    "brain",
+    "countdown",
+    "counter",
+    "crowd",
+    "flow",
+    "meter",
+    "notif",
+    "quote",
+    "reaction",
+    "scale",
+    "search",
+    "timeline",
+    "title_slam",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
   }
  ]
 }
