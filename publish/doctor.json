@@ -10,14 +10,6 @@
  "pending": [],
  "log": [
   {
-   "t": "11-21 19:09Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "11-21 19:44Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
-  {
    "t": "11-21 20:35Z",
    "msg": "bio-page: no safe automatic fix found"
   },
@@ -248,9 +240,17 @@
   {
    "t": "12-06 18:12Z",
    "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-06 20:13Z",
+   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-06 20:13Z",
+   "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-06T18:12:16Z",
+ "at": "2026-12-06T20:13:42Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
