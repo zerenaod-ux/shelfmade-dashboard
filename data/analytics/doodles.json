@@ -27,9 +27,9 @@
    "views": 266,
    "likes": 4,
    "comments": 1,
-   "avgSeconds": 10,
-   "avgPercent": 15.73,
-   "subsGained": 0
+   "avgSeconds": 13,
+   "avgPercent": 20.03,
+   "subsGained": 1
   },
   {
    "id": "v_MZ7ysXqVI",
@@ -106,7 +106,7 @@
    "likes": 0,
    "comments": 1,
    "avgSeconds": 33,
-   "avgPercent": 34.33,
+   "avgPercent": 34.52,
    "subsGained": 0
   },
   {
@@ -195,7 +195,10 @@
    "privacy": "public",
    "views": 9,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 9,
+   "avgPercent": 13.900000000000002,
+   "subsGained": 0
   },
   {
    "id": "B1Xmi2FOMmY",
@@ -459,7 +462,10 @@
    "privacy": "public",
    "views": 5,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
   },
   {
    "id": "CKqSjL7j5YU",
@@ -787,6 +793,16 @@
    "subsGained": 0
   },
   {
+   "id": "vFsgAmS38IQ",
+   "title": "How Leo and Mia Find Door \ud83e\udd14 | Leo & Mia",
+   "published": "2026-12-06T18:03:19Z",
+   "duration": "PT1M6S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "4FQAAKF7xbU",
    "title": "Why Friends Blame Drivers Everywhere \ud83d\ude02 | Leo & Mia",
    "published": "2026-12-02T18:06:51Z",
@@ -808,8 +824,8 @@
    "views": 2,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
+   "avgSeconds": 34,
+   "avgPercent": 19.13,
    "subsGained": 0
   },
   {
@@ -904,6 +920,16 @@
    "subsGained": 0
   },
   {
+   "id": "PrsMpgpwMRc",
+   "title": "Why Ordering Tap Water Feels Extreme \ud83d\ude02 | Leo & Mia",
+   "published": "2026-12-05T18:04:50Z",
+   "duration": "PT1M5S",
+   "privacy": "public",
+   "views": 1,
+   "likes": 0,
+   "comments": 1
+  },
+  {
    "id": "m4YQc8e8_ak",
    "title": "How A Dinner Disaster Makes Friends \ud83e\udd1d | Leo & Mia",
    "published": "2026-12-03T00:00:10Z",
@@ -995,16 +1021,6 @@
    "subsGained": 0
   },
   {
-   "id": "PrsMpgpwMRc",
-   "title": "Why Ordering Tap Water Feels Extreme \ud83d\ude02 | Leo & Mia",
-   "published": "2026-12-05T18:04:50Z",
-   "duration": "PT1M5S",
-   "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 1
-  },
-  {
    "id": "uFMFNprmEX8",
    "title": "How Secrets Stress Your Brain \ud83c\udf88 | Leo & Mia",
    "published": "2026-12-04T00:00:03Z",
@@ -1012,7 +1028,10 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
   },
   {
    "id": "zXz54yXshuQ",
