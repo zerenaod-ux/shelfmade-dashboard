@@ -1,47 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Focus hooks on hyper-specific physical or behavioral quirks ('Eyebrows Twitch', 'Mouth Dry', 'Otter Pebble Juggling', 'Goat Tail Wagging') rather than abstract philosophy.",
-   "Frame titles with direct, curiosity-driven 'Why [Subject] [Action]' phrasing that promises an immediate, tangible explanation.",
-   "Keep video length standard (approx. 42s); longer engagement formats are helping sustain higher retention (>45%) compared to ultra-short snippets.",
-   "Connect animal behaviors or instinctual biological reactions to human psychological benefits (e.g., play, joy, story twists)."
+   "Prioritize 'Why [X] happens' titles that explain a specific, counter-intuitive or visceral physical reaction (e.g., 'Why Stress Makes You Hungry', 'Why Panic Dries Your Mouth').",
+   "Focus on immediate, observable behaviors or bodily sensations (eating, eye twitching, sleep, face freezing) rather than abstract philosophical concepts or broad personality traits.",
+   "Keep the core topic relatable to daily human discomforts or curiosities (stress, sleep, surprise, social anxiety) to maximize shareability and binge-ability.",
+   "Use concrete, sensory language in the hook that promises a quick mechanical explanation for a feeling the viewer already has."
   ],
   "avoid": [
-   "Vague, open-ended question titles starting with 'Can you...', 'Does...', or 'What if...' which perform worst across the board.",
-   "Generic book titles or academic phrasing without a clear curiosity hook (e.g., 'The Art Of Public Speaking' or namedrop hooks like 'Did James predict this?').",
-   "Overly broad academic psychology concepts that lack an immediate visual or visceral anchor (e.g., 'task conditions boost efficiency')."
+   "Never use abstract, philosophical, or 'big picture' questions like 'Do others define you?' or 'Can thoughts shape reality?' as primary hooks.",
+   "Avoid referencing specific authors, book titles, or historical figures (e.g., 'Did Munsterberg predict this?', 'The Art Of Public Speaking') in the title; the source material should be irrelevant to the viewer's immediate curiosity.",
+   "Steer clear of broad, vague psychosocial concepts like 'belonging,' 'ego,' 'subconscious,' or 'consciousness' which fail to generate immediate click-through interest.",
+   "Do not use titles that sound like academic lectures or self-help platitudes (e.g., 'Is self-consciousness a trap?')."
   ],
-  "title_style": "Winning titles use a direct 'Why Your/Animals [Specific Bodily Action or Behavior]' format paired with a single relevant emoji to promise a quick, relatable answer.",
+  "title_style": "Winning titles follow the pattern 'Why [Specific Physical/Social Phenomenon] [Happens/Feels This Way]' using simple, direct language that addresses a universal experience without jargon or references.",
   "next_tests": [
-   "Test 'Why Your Body Does X' bodily reaction hooks (e.g., 'Why Your Palms Sweat On Heights') using the 42s standard format.",
-   "Test comparative animal vs. human psychology hooks (e.g., 'Why Cats Purr When Stressed vs Why Humans Laugh')."
+   "Create a batch of 3-5 Shorts focusing exclusively on 'Body Snaps' (e.g., 'Why Your Stomach Growls When Nervous', 'Why You Get Goosebumps on New Music') to test if visceral physical reactions drive engagement better than emotional states.",
+   "A/B test one title that uses a negative constraint ('Why You Can't [Desired Action]') against a standard explanatory title ('Why [Action] Feels Hard') to see if framing the struggle performs better.",
+   "Produce one Short on a highly specific animal behavior with a human parallel (e.g., 'Why Dogs Spin Before Lying Down') to see if the 'animal psychology' angle retains the high retention of the top-performing 'Animal' videos without the low performance of general 'Nature' topics."
   ],
-  "n": 136,
-  "best_vpd": 17.66,
-  "best_title": "Why Goat Tail Wagging Signals Joy \ud83d\ude04"
+  "n": 141,
+  "best_vpd": 44.65,
+  "best_title": "Your Kids Expect Shock"
  },
  "full": {
   "do_more": [
-   "Feature a well\u2011known psychologist or thinker in every title",
-   "Open with a direct curiosity\u2011driving question that ties to everyday life",
-   "Deliver the core hook within the first ~30\u202fseconds (tight intro)",
-   "Focus on one emotionally resonant concept and promise a surprising answer",
-   "Use \u201cWhy/How/Do\u201d phrasing and include the expert\u2019s name in the title"
+   "Start with a direct question linking personal experience to a famous psychologist's theory",
+   "Include a well\u2011known historical figure in the title for authority and searchability",
+   "Deliver the hook within the first 10 seconds using vivid, relatable scenarios",
+   "Use the title format \"Question? | Famous Name\" for clarity and curiosity",
+   "Target a 5\u20117 minute runtime that keeps at least 30\u201140% of viewers engaged"
   ],
   "avoid": [
-   "Generic, abstract titles lacking a recognizable name",
-   "Delaying the main question beyond 30\u202fseconds",
-   "Academic jargon or juggling multiple topics in one video"
+   "Vague or purely academic titles lacking a curiosity hook",
+   "Repeating the same topic or phrasing across videos",
+   "Long intros before the main hook",
+   "Heavy jargon without everyday relevance"
   ],
-  "title_style": "Start with a concise \"Why/How/Do you\u2026?\" question followed by \"| Famous Psychologist\" (e.g., \"Why do we fear falling? | Sigmund Freud\")",
+  "title_style": "Curiosity\u2011driven question followed by a pipe and the renowned author's name (e.g., \"Do you choose your face, or does it choose you? | Charles Darwin\")",
   "next_tests": [
-   "Create a 30\u2011second tight\u2011hook video on a new classic thinker (e.g., William James) and track VPD",
-   "A/B test title order: question first vs. psychologist name first",
-   "Produce a 42\u2011second standard\u2011length version of a high\u2011performing hook and compare audience retention"
+   "Compare a 30\u2011second tight intro vs a 45\u2011second standard intro on the same video to measure avgPercent impact",
+   "Swap the order of question and name in titles to see which yields higher VPD",
+   "Add a myth\u2011busting hook (e.g., \"What most people get wrong about dreams\") with a famous psychologist tag"
   ],
-  "n": 34,
-  "best_vpd": 3.82,
+  "n": 38,
+  "best_vpd": 3.4,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-07"
 }

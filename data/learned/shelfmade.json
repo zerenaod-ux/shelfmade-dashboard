@@ -1,50 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Start titles with a concrete \"How/Why/What\" hook and add a relevant emoji",
-   "Pick a specific, surprising fact or visual phenomenon from the source book",
-   "Keep the script tight (~30\u202fs) with a fast\u2011paced intro that promises the answer",
-   "Use a clear, curiosity\u2011driving opening line and deliver the punchline early",
-   "Add a single striking visual or animation that illustrates the concept"
+   "Use a clear, specific hook like \"How\" or \"Why\" that promises a surprising fact or actionable tip",
+   "Keep titles concise (\u22647 words) and add a relevant emoji",
+   "Focus on one tangible benefit or question that sparks curiosity",
+   "Aim for a video length of ~30\u202fs to maximize retention",
+   "Emphasize a single, unique angle that connects common knowledge to a lesser\u2011known truth"
   ],
   "avoid": [
-   "Vague motivational or philosophical statements without a concrete hook",
-   "Long, multi\u2011part titles (e.g., \u201cPart\u202f1\u201d) or titles lacking emojis",
-   "Intros that exceed 5\u202fseconds before the main point",
-   "Overly dense narration that exceeds ~45\u202fs"
+   "Avoid vague titles such as \"What book shaped every culture?\" or \"Is love just a lost memory?\"",
+   "Skip overly generic or question\u2011only titles without a hook",
+   "Do not overload titles with more than 10 words or unrelated keywords",
+   "Refrain from using emojis that don\u2019t relate to the content"
   ],
-  "title_style": "Begin with a \"How/Why/What\" question, keep it under 60\u202fchars, and end with a relevant emoji to signal curiosity",
+  "title_style": "Hook titles that start with \"How\" or \"Why\", promise a surprising fact, keep under 7 words, and include a relevant emoji to capture curiosity",
   "next_tests": [
-   "A/B test 30\u2011second tight scripts vs 45\u2011second standard scripts to see impact on avg watch %",
-   "Compare titles with emojis versus without emojis while keeping the hook identical",
-   "Swap a question\u2011based hook for a bold statement hook on similar topics to measure VPD"
+   "Test a 30\u202fs vs 45\u202fs version of a high\u2011performing title to see which retains more viewers",
+   "Run a split test between \"How to\" and \"Why\" hooks for the same topic",
+   "Experiment with adding a brief subtitle or tagline beneath the main title to enhance clarity"
   ],
-  "n": 156,
-  "best_vpd": 16.37,
-  "best_title": "How Kids Flip Languages Instantly \ud83e\udde9"
+  "n": 160,
+  "best_vpd": 17.15,
+  "best_title": "How Woodpeckers Beat Brain Shocks \u26a1"
  },
  "full": {
   "do_more": [
-   "Lead with a direct, personal challenge or counter-intuitive truth (e.g., 'Why Sleep Drives Your Daily Drive', 'Ruskin had a warning for you') rather than abstract concepts.",
-   "Use short, punchy titles under 15 words that promise a specific, uncomfortable, or surprising insight.",
-   "Focus on high-resonance, universal life issues like sleep, stress, suffering, and memory, rather than niche historical trivia.",
-   "Ensure the first 30 seconds deliver the core tension or 'hook' to secure an average retention rate above 20%."
+   "Lead with visceral, relatable pain points (sleep, stress, suffering) rather than abstract philosophical concepts to trigger click-through.",
+   "Use direct, challenging second-person hooks ('Ruskin had a warning for you') that promise specific personal stakes or uncomfortable truths.",
+   "Prioritize topics with immediate physical or emotional resonance (sleep, phone battery, daily drive) over generic self-help advice.",
+   "Keep the average watch time high by structuring the narrative around a single, clear 'uncomfortable truth' or mechanism rather than broad overviews."
   ],
   "avoid": [
-   "Do not use long, interrogative titles that sound like academic questions (e.g., 'What is Ambition and Success really about?').",
-   "Avoid overly broad or generic self-help phrasing that lacks a specific 'twist' or public-domain anchor (e.g., 'Put effort into practice').",
-   "Never publish videos discussing dry phenomena without a clear emotional or personal stake for the viewer (e.g., 'Why The Horizon Moon Looks Giant').",
-   "Avoid titles that imply a lecture or correction ('You were taught...') without an immediate, tangible benefit."
+   "Do not use generic, passive titles like 'Put effort into practice' or 'What is Ambition really about?' which signal low value.",
+   "Avoid abstract, high-level philosophical questions ('Do your thoughts create your reality?') that lack immediate tangible payoff.",
+   "Stop using corporate or mundane metaphors ('Savings Snowball', 'Work Sprints') that feel disconnected from the emotional core of the public-domain source.",
+   "Avoid titles that describe the book's content ('Forget what you know about Self-Reliance') instead of the viewer's problem."
   ],
-  "title_style": "Use a short, declarative statement or a direct call-out that challenges a common belief or addresses a personal failing, keeping it under 10 words.",
+  "title_style": "Winning titles combine a direct second-person address or a specific 'warning' with a tangible, relatable modern struggle (sleep, stress, phone) to create immediacy.",
   "next_tests": [
-   "Test 5 videos using the 'Warning/Uncomfortable Truth' angle: 'This [Author] line will hurt.', 'Why your [Habit] is actually [Negative Outcome].'",
-   "Compare retention on titles starting with 'Why [Action] [Result]' versus 'You are doing [Action] wrong' to see which framing drives better 30-second retention.",
-   "Create a series of 3-part deep dives on one specific theme (e.g., 'The Cost of Ambition') to test if binge-watching behavior increases with thematic continuity."
+   "Test a 'Counter-Intuitive Physical Benefit' angle: e.g., 'Why Doing Nothing Makes You Rich' using slow-living public domain texts.",
+   "Test a 'Direct Confrontation' title: e.g., 'Your Anxiety Is Lying to You | Marcus Aurelius' to see if naming a specific emotion boosts CTR.",
+   "Test a 'Hidden Mechanism' title: e.g., 'The Real Reason You Feel Tired (It\u2019s Not Sleep)' to hook on a misconception."
   ],
-  "n": 43,
-  "best_vpd": 0.69,
+  "n": 47,
+  "best_vpd": 0.52,
   "best_title": "Why Sleep Drives Your Daily Drive \ud83d\ude80"
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-07"
 }

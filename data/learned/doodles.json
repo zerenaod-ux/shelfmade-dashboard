@@ -1,48 +1,51 @@
 {
  "short": {
   "do_more": [
-   "Prioritize 'shared social experience' topics where both Leo and Mia are visibly present and reacting (like cooking feedback or first-day nerves) over abstract internal monologues.",
-   "Use direct second-person address in the title ('Your', 'How Honest...') to create immediate personal relevance, avoiding passive or third-person narrative titles.",
-   "Focus on high-stakes low-cost scenarios (e.g., rating a friend's food, failing on day one) that trigger universal anxiety or humor about social judgment.",
-   "Keep the 'standard' length (~42s) as the default, but ensure the hook lands within the first 3 seconds with a visual gag or sharp statement rather than a slow setup."
+   "Start every script with a clear \"How\" or \"Why\" hook that frames a common, relatable moment (e.g., a panic attack, a rude comment, a cooking mishap).",
+   "Keep the runtime around 40\u201145 seconds (standard) unless the hook is ultra\u2011strong, then a tight 30\u2011second version can work.",
+   "Use a vivid, funny visual gag in the first 3\u20115 seconds to grab attention, then segue into the psychology explanation.",
+   "Write titles of 5\u20118 words, beginning with \"How\" or \"Why\", include an emoji that signals the emotion (\ud83d\ude05, \ud83d\ude21, \ud83e\udd14).",
+   "Tie the anecdote to a single, well\u2011known psychological bias or concept and deliver the punchline in a single, memorable line."
   ],
   "avoid": [
-   "Do not reuse 'Trap', 'Spiral', or 'Nod' as primary title hooks; these patterns correlate with bottom-tier performance and have been explicitly rejected by the owner.",
-   "Avoid abstract psychological concepts (e.g., 'Planning Fallacy', 'Unearned Rest') without a vivid, immediate physical or social consequence attached in the title.",
-   "Stop using emojis that feel generic or disconnected from the core conflict (e.g., random pizza or phone icons) unless they are central to the visual gag."
+   "Obscure or niche topics that lack an immediate emotional hook (e.g., pigeon hair, secret birthday catastrophes).",
+   "Generic \"The X Trap\" or \"Episode #\" phrasing without a clear benefit for the viewer.",
+   "Titles longer than 8 words or lacking a curiosity\u2011driving question.",
+   "Overly long intros that delay the core scenario; aim for instant engagement."
   ],
-  "title_style": "Titles should frame a specific social awkwardness or emotional reaction as an external problem the viewer can recognize immediately, using active verbs and direct address ('Your', 'How') rather than abstract nouns.",
+  "title_style": "Lead with a short \"How/Why\" question about a everyday trigger, add a playful emoji, and hint at the surprising psychological twist.",
   "next_tests": [
-   "Test a 'micro' variant (30s) on a high-stakes social scenario like 'The First Date Text Panic' to see if brevity boosts completion rate compared to standard length.",
-   "Create a video titled 'Why You Can't Stop Checking Their Story' focusing on digital social anxiety, using a split-screen visual gag to maintain pacing.",
-   "Experiment with a title that starts with a specific number or time constraint (e.g., 'The 5-Second Rule for Saying No') to test curiosity-driven hooks."
+   "A/B test a 30\u2011second tight version vs. a 45\u2011second standard version for the same hook to see which retains higher avg watch %.",
+   "Try a \"What Happens When You\u2026\" format (e.g., \"What Happens When You Rate Your Panic?\") and compare VPD to the classic \"How/Why\" titles.",
+   "Add a bold text overlay in the first 2 seconds summarizing the hook (e.g., \"Rude comment = ruined day?\") and measure click\u2011through and watch\u2011through rates."
   ],
-  "n": 66,
-  "best_vpd": 44.92,
-  "best_title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia"
+  "n": 73,
+  "best_vpd": 68.01,
+  "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "full": {
   "do_more": [
-   "Use a 'How' hook that promises a solution or explanation.",
-   "Focus on universal psychological topics that many viewers care about.",
-   "Frame titles as a clear problem and a how-to fix, not personal failure.",
-   "Add emojis sparingly to signal humor but keep the title concise.",
-   "Keep length around 42s; stick with standard variant."
+   "Pick hyper\u2011specific, relatable mishaps and frame them as a \u201cHow \u2026\u201d hook with a punchy emoji",
+   "Show the absurd outcome within the first 5 seconds to grab attention",
+   "Keep the script tight around a single psychology concept illustrated through the gag",
+   "Use Leo\u2019s over\u2011the\u2011top reactions and Mia\u2019s snarky commentary as the comedic engine",
+   "End with a quick, actionable takeaway that ties back to the psychology insight"
   ],
   "avoid": [
-   "Personal failure or niche scenarios that limit audience reach.",
-   "Using 'The' or vague titles without clear angle.",
-   "Too long or ambiguous titles that don't promise a payoff."
+   "Broad, abstract topics like \u201coverthinking\u201d or \u201cpanic\u201d without a concrete visual gag",
+   "Episode numbers or milestone tags in the title",
+   "Longer intros that delay the funny premise",
+   "Overly serious tone; keep it light and absurd"
   ],
-  "title_style": "Start with 'How' followed by a universal problem and a promise of a fix, keeping it concise and curiosity\u2011driven.",
+  "title_style": "Start with \u201cHow \u2026\u201d followed by a bizarre result, add a single emoji and the \u201cLeo & Mia\u201d tag for instant recognizability",
   "next_tests": [
-   "Try a series of how\u2011to titles on common workplace myths.",
-   "Experiment with 30\u2011second tight variant for high\u2011engagement topics.",
-   "Test titles that start with a question like 'Why does\u2026?' to gauge click\u2011through."
+   "Try a \u201cHow My Coffee Spill Became a Brain\u2011Hack\u201d video using the same title formula",
+   "Experiment with 30\u2011second \u201ctight\u201d variants while keeping the same hook to see if VPD rises",
+   "Swap Leo\u2019s reaction style: one video with silent pantomime, another with rapid\u2011fire dialogue, and compare retention"
   ],
-  "n": 6,
-  "best_vpd": 0.24,
-  "best_title": "How Overthinking Messes Up Interviews \ud83d\ude30 | Leo & Mia"
+  "n": 7,
+  "best_vpd": 0.26,
+  "best_title": "How A Shortcut Turned Muddy \ud83d\ude05 | Leo & Mia"
  }
 }
