@@ -9261,5 +9261,198 @@
   "style": "v2",
   "format": "MINI MYSTERY",
   "improv": true
+ },
+ {
+  "id": "zero-chill-llama-debate",
+  "title": "The BEST ridiculous party lie I've seen this month",
+  "concept": "Mia challenges Leo to stop exaggerating his party stories after he claims he was wide awake during a wild night.",
+  "insight": "Exaggerating a terrible excuse only drags you deeper into the mess.",
+  "caption": "When your party alibi completely falls apart.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo and Mia sit at the cozy desk with coffee mugs, Leo crossing his arms with wide worried eyes.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "You have absolutely zero chill, Mia."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Wait, zero? That is not even how numbers work."
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Have you even met me during a crisis?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward with a smirk, tapping a coffee mug on the desk while Leo rolls his eyes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "teasing",
+      "beat": "snap",
+      "text": "I met you once at that totally weird rooftop party."
+     },
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Which party? I went to three different ones that night."
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "beat": "normal",
+      "text": "Okay, which one specifically had you hiding by the snacks?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo gestures wildly with his hands, pointing at Mia with a raised eyebrow.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "The one featuring the giant inflatable party llama right by the door."
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "The llama party! Oh wow, I remember that disaster."
+     },
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "pause",
+      "text": "You are officially dead to me right now."
+     }
+    ]
+   },
+   {
+    "scene": "Mia sips from her coffee mug, raising an eyebrow with a smug closed-mouth smile.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "You were definitely not awake the whole night."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Hold up, I was totally wide awake and guarding the fort."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Then why were you sleeping inside the llama plush?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans back defensively, gripping his coffee mug tightly with a worried frown.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "It was a tactical safe zone, okay?"
+     },
+     {
+      "who": "mia",
+      "feel": "mocking",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "A tactical safe zone? That is the worst excuse ever."
+     },
+     {
+      "who": "leo",
+      "feel": "stubborn",
+      "beat": "quick",
+      "text": "No, it was technically an engineered nest."
+     }
+    ]
+   },
+   {
+    "scene": "Mia points at Leo with a smirk while Leo slumps forward in defeat, hands near his face.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Engineered nest? You fell asleep in a toy."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "It was completely artisanal, you absolute peasant."
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "beat": "pause",
+      "text": "You are literally making up words now."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Fast, sharp banter with a hilarious and vivid punchline about sleeping inside a party llama.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": true
  }
 ]
