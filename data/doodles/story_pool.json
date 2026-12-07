@@ -9454,5 +9454,568 @@
   "style": "v2",
   "format": "ARGUMENT",
   "improv": true
+ },
+ {
+  "id": "tip-of-the-tongue",
+  "title": "The Worst Word I've Forgotten This Month",
+  "concept": "tip-of-the-tongue",
+  "insight": "Leo struggles to name a simple object and spirals into a full mental breakdown while Mia refuses to help.",
+  "caption": "When your own brain completely abandons you.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo and Mia sit at the podcast desk; Leo stares at a coffee mug, gripping his head with both hands while Mia sips tea.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "You know that word I'm trying to say?"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "No, I absolutely do not."
+     },
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You literally just guessed it, Mia."
+     }
+    ]
+   },
+   {
+    "scene": "Leo points a finger at Mia with wide eyes; Mia raises one eyebrow, leaning back with a coffee mug.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Did I? What did I guess?"
+     },
+     {
+      "who": "leo",
+      "feel": "urgent",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "That thing that goes inside the other thing on the table!"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "That is the most specific clue anyone has ever given."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slams his hand on the desk, pointing at a wooden coaster; Mia covers her mouth to hide a smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "desperate",
+      "beat": "snap",
+      "text": "The flat round thing! The actual wood piece under my drink!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "surprised",
+      "beat": "pause",
+      "text": "That is legally a crime against the English language."
+     },
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Wait, where do I even start fixing my life?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo shivers slightly with wide eyes; Mia leans in close, walking a hand slowly across the table.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "concerned",
+      "beat": "snap",
+      "text": "Okay, you're actually shaking over a piece of wood."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Okay but stop, I'm shaking because my memory is failing me!"
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Failing you? By forgetting a coaster?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo grips his hair in mock despair; Mia shakes her head with a tiny smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "My own brain is actively fighting me every single day."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "That is the most dramatic thing I've heard all week."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Dramatic is my brand, okay?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo gestures wildly with his hands; Mia looks straight at the camera and delivers the punchline.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "Brand? You can't brand a total memory blackout, Leo."
+     },
+     {
+      "who": "leo",
+      "feel": "urgent",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "No, it means I'm dramatic on purpose for the show!"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Congratulations, that is the definition of losing your mind."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 7,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It perfectly captures the classic chaotic best-friend dynamic over something ridiculously trivial.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 7,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "tip-of-the-tongue",
+  "style": "v2",
+  "format": "CONFESSION",
+  "improv": true
+ },
+ {
+  "id": "did-you-steal-my-laugh",
+  "title": "Did You Just Steal My Laugh?",
+  "concept": "Leo accuses Mia of stealing his signature laugh and gasp for ransom.",
+  "insight": "Friends will hold even minor habits hostage if premium snacks are involved.",
+  "caption": "When your best friend takes your signature laugh hostage. Next time: the ultimate laugh heist resolution!",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo taps a coffee mug on the podcast desk, glaring while Mia takes a sip from her cup of tea, angled toward camera.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "snap",
+      "text": "Did you just steal my signature giggle?"
+     },
+     {
+      "who": "mia",
+      "feel": "smirk",
+      "beat": "quick",
+      "listener_feel": "skeptical",
+      "text": "My giggle is older and far superior, bro."
+     },
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Older? You literally invented the snort-gasp!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia places a coffee mug down, leaning back comfortably while Leo knocks on the desk dramatically with closed-mouth focus.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "proud",
+      "beat": "snap",
+      "listener_feel": "curious",
+      "text": "That snort-gasp was yours, I admit it."
+     },
+     {
+      "who": "leo",
+      "feel": "confused",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Wait, so you stole my gasp back?"
+     },
+     {
+      "who": "mia",
+      "feel": "smirk",
+      "beat": "quick",
+      "listener_feel": "surprised",
+      "text": "I'm keeping it. It's my hostage now."
+     }
+    ]
+   },
+   {
+    "scene": "Leo is pacing the hallway behind the desk with a cup of tea while Mia adjusts headphones with raised eyebrows.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "Are you gonna ransom my sound for snacks?"
+     },
+     {
+      "who": "mia",
+      "feel": "neutral",
+      "beat": "quick",
+      "listener_feel": "skeptical",
+      "text": "Only if they are extremely premium snacks, Leo."
+     },
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "quick",
+      "listener_feel": "curious",
+      "text": "Okay but hear me out, Gerald the plant thrives on my gasps!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points at a digital clock showing a time on the studio wall while Leo sets his mug down quietly.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "listener_feel": "concerned",
+      "text": "Gerald is dramatic. Plus, my told-you-so score hits twelve!"
+     },
+     {
+      "who": "leo",
+      "feel": "outraged",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Twelve? You counted eating gold foil at the party!"
+     },
+     {
+      "who": "mia",
+      "feel": "proud",
+      "beat": "quick",
+      "listener_feel": "skeptical",
+      "text": "That was edible garnish, educate yourself."
+     }
+    ]
+   },
+   {
+    "scene": "Leo starts pulling the blanket around his shoulders at the podcast desk as an alarm goes off nearby.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "It was chocolate wrapper foil! I saw it!"
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "beat": "quick",
+      "listener_feel": "surprised",
+      "text": "Where did you get gold foil anyway?"
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Boss Greg emailed 'Noted' when I bought it."
+     }
+    ]
+   },
+   {
+    "scene": "Mia hugs a pillow on her desk chair tightly with a victory smirk as Leo shakes his head with worried eyes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "frustrated",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "So you stole my gasp and my snacks!"
+     },
+     {
+      "who": "mia",
+      "feel": "smirk",
+      "beat": "quick",
+      "listener_feel": "warm",
+      "text": "Next time: I steal your sneeze too, sneaky muffin!"
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 8,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 has much faster, funnier banter and a coherent, natural resolution compared to candidate 1's weaker ending.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 8,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "CALLBACK",
+  "improv": true
+ },
+ {
+  "id": "peak-end-rule-trip-rescue",
+  "title": "The BEST worst road trip confession I've seen this month",
+  "concept": "Leo tries to convince Mia that a disastrous road trip was actually amazing just because of one free waffle.",
+  "insight": "The brain judges an entire experience only by its peak and its end, ignoring all the miserable middle parts.",
+  "caption": "When a free waffle saves a five-hour traffic jam disaster.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Cozy podcast desk. Leo slams a giant greasy paper plate between them, glaring at Mia with wide, stressed eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "I need you to never leave this room."
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Wait, are you holding me hostage with a soggy waffle?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia crosses her arms, leaning back from the desk while looking down at the wooden surface with narrowed, suspicious eyes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "warm",
+      "beat": "quick",
+      "text": "You'd only let me hug you if I brought maple syrup."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "You're literally dead weight after six hours in that tiny car."
+     }
+    ]
+   },
+   {
+    "scene": "Leo rests his chin in both hands on the podcast desk, flashing a mischievous smirk directly at Mia across the table.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "warm",
+      "beat": "quick",
+      "text": "But I'm a very warm dead weight."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "You're embarrassing me in front of everyone."
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "That is literally the whole point of our friendship."
+     }
+    ]
+   },
+   {
+    "scene": "Mia rolls her eyes, tapping her fingers impatiently on the wooden desk surface right beside a steaming ceramic cup.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "Okay, let me actually think about this traffic nightmare."
+     },
+     {
+      "who": "leo",
+      "feel": "amused",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Think about what? I am just vibing in the passenger seat."
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "You cried because the gas station ran out of cheese puffs!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo sits up straight, pointing an accusing finger toward Mia while raising his eyebrows in sudden dramatic defense.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Yeah, but the last five minutes of the trip had free parking!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "So you are deliberately forgetting the four flat tires?"
+     },
+     {
+      "who": "leo",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "Strategically maximum cozy memory editing, yes."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward with a triumphant smirk, pointing right at Leo to deliver her final punchline.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Congratulations, that is the best excuse for bad planning ever."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures their chaotic friendship dynamics perfectly with sharp banter and a great natural flow.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "peak-end rule",
+  "style": "v2",
+  "format": "CONFESSION",
+  "improv": true
  }
 ]
