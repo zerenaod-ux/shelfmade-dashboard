@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T02:32:14+00:00",
+ "at": "2026-12-08T23:44:56+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -10,22 +10,22 @@
   {
    "name": "Jobs",
    "level": "warn",
-   "text": "last run failed: bio-page, blender-test, mindlore-live-redo, playlists, watchdog"
+   "text": "last run failed: blender-test, doodles-full, mindlore-live-redo, playlists, watchdog"
   },
   {
    "name": "Alerts",
    "level": "bad",
-   "text": "4 open: ALERT: playlist problem; ALERT: system problem; ALERT: Doodles daily run not succeeding"
+   "text": "5 open: ALERT: playlist problem; ALERT: system problem; ALERT: Doodles using too much free GPU"
   },
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 6 days ago"
+   "text": "weekly key test success, 0 days ago"
   },
   {
    "name": "Doodles stories",
    "level": "ok",
-   "text": "3 unused saved (more are written automatically)"
+   "text": "4 unused saved (more are written automatically)"
   },
   {
    "name": "ShelfMade posts waiting",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "1 videos open (autopilot clears them when ON)"
+   "text": "0 videos open (autopilot clears them when ON)"
   }
  ]
 }
