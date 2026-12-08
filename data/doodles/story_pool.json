@@ -10017,5 +10017,377 @@
   "style": "v2",
   "format": "CONFESSION",
   "improv": true
+ },
+ {
+  "id": "hoodie-divorce-drama-therapy",
+  "title": "Why Leo's Hoodie Filed For Divorce \ud83e\udde5",
+  "concept": "Leo and Mia argue over his deteriorating, smelly hoodie, treating the inanimate object like a cheating partner in a failed relationship.",
+  "insight": "We often project our own relationship anxieties onto our oldest, most worn-out possessions when we are not ready to let them go.",
+  "caption": "My hoodie is officially seeing other people, and I am the one paying for therapy. Have you ever broken up with an item of clothing?",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits at the desk, nervously clutching a torn grey hoodie sleeve while staring at the floor.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "beat": "snap",
+      "text": "Mia, my favorite hoodie just filed for divorce."
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "beat": "quick",
+      "text": "Okay, explain that to me real quick."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward with a skeptical eyebrow, poking the shredded fabric of the sleeve with a pen.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "beat": "snap",
+      "text": "It is frayed, Mia. It is a total cheater."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "Cheating is tearing the sleeves, Leo. You are dramatic."
+     },
+     {
+      "who": "leo",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "So in a way, maybe it is leaving me?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo pulls the hood over his head, looking dejected while Mia gestures at the fabric.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Wait, so you are admitting to the affair?"
+     },
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "beat": "quick",
+      "text": "No! I am the one who got hurt here."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "So the hoodie cheated on you?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo slams his hand on the desk, accidentally knocking a coffee mug; he catches it just in time.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "beat": "snap",
+      "text": "What? It was my hoodie! It belonged to me."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "quick",
+      "text": "Technically, it has been wearing you back."
+     }
+    ]
+   },
+   {
+    "scene": "Leo sighs loudly, staring at the sleeve, while Mia checks a imaginary score on her fingers.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "beat": "snap",
+      "text": "It does not even have a soul, Mia."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "It smells like a gym, which means it has layers."
+     },
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "beat": "quick",
+      "text": "That is not layers, that is just straight yeast."
+     }
+    ]
+   },
+   {
+    "scene": "Mia rolls her eyes and leans back, smiling at Leo who finally starts to smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "Yeast gets dramatic. It clearly needs therapy like you."
+     },
+     {
+      "who": "leo",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "So we are both failing at relationships now?"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "At least the hoodie is honest about leaving you."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue delivers sharp, absurd banter about worn-out clothes with Mia landing hilarious savage punchlines.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": true
+ },
+ {
+  "id": "curse-of-knowledge-toaster-mystery",
+  "title": "Why Leo Investigates A Toaster \ud83d\udd25",
+  "concept": "Leo investigates a glowing toaster like a high-stakes crime scene while Mia just wants her socks back.",
+  "insight": "When someone knows too much about a random topic, they forget nobody else has any idea what they are talking about.",
+  "caption": "When your friend turns breakfast into a murder mystery.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Podcast desk with a glowing vintage toaster and a coffee mug; Leo leans in with narrowed eyes while Mia rolls hers.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "snap",
+      "beat": "quick",
+      "text": "Okay, so weird glowing orb? You see it?"
+     },
+     {
+      "who": "mia",
+      "feel": "neutral",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "Wait, it's just my charger light, Leo."
+     },
+     {
+      "who": "leo",
+      "feel": "smirk",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You're deflecting right now. I can literally smell the weirdness in this room."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk where Mia holds up a pair of old socks; Leo points dramatically at them with a pencil.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "Bro, do not smell the LED light."
+     },
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "LED lights don't smell like burnt socks."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Okay, but is it my vintage socks causing this?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with Leo holding a sock by the corner; Mia reaches across to grab her coffee mug.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "snap",
+      "beat": "quick",
+      "text": "Vintage socks are basically just aged cheese."
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Okay, I am literally dumping these socks right now."
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "No! Don't touch those socks, they are prime evidence!"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk where Mia drops the socks onto the wooden surface; Leo cups his chin in deep detective thought.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "These socks smell like death, not any kind of evidence."
+     },
+     {
+      "who": "leo",
+      "feel": "smirk",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Thermal evidence, genius."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Thermal evidence? You've completely lost your mind today."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with Leo tapping the side of the toaster; Mia staring blankly straight ahead at the camera.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "snap",
+      "beat": "quick",
+      "text": "I\u2019m just thermal balancing."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "Thermal balancing isn't a phrase you just breathe out."
+     },
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "listener_feel": "surprised",
+      "beat": "pause",
+      "text": "Technically it is a real thing. Wait, is that smoke?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk with both leaning away from the smoking toaster; Mia staring deadpan at Leo.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "neutral",
+      "beat": "snap",
+      "text": "Is it an oven?"
+     },
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "No, it's a toaster."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Congratulations, that is the curse of knowledge."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 7,
+   "spoken": 8,
+   "relatable": 7,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue captures their fast friend dynamic and natural banter perfectly.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 7,
+    "spoken": 8,
+    "relatable": 7,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "curse of knowledge",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": true
  }
 ]
