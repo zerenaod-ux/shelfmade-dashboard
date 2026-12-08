@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T03:05:28+00:00",
+ "updated": "2026-12-08T03:30:41+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
     "videos": 225,
-    "views": 4307,
+    "views": 4312,
     "likes": 127,
     "subs": 11,
     "est_watch_hours": 27.2
@@ -16,7 +16,7 @@
      "id": "V3bz_E0Yg6g",
      "title": "How Ants Build Living Bridges \ud83d\udee4",
      "views": 71,
-     "vpd": 23.65,
+     "vpd": 23.51,
      "age_days": 3.0,
      "avg_percent": 45.96,
      "subs": 0
@@ -25,7 +25,7 @@
      "id": "ziyOF2DL1IE",
      "title": "How Woodpeckers Beat Brain Shocks \u26a1",
      "views": 95,
-     "vpd": 15.83,
+     "vpd": 15.78,
      "age_days": 6.0,
      "avg_percent": 247.01,
      "subs": 0
@@ -34,7 +34,7 @@
      "id": "--E5tyZauE0",
      "title": "How Kids Flip Languages Instantly \ud83e\udde9",
      "views": 61,
-     "vpd": 8.27,
+     "vpd": 8.25,
      "age_days": 7.4,
      "avg_percent": 72.51,
      "subs": 0
@@ -43,7 +43,7 @@
      "id": "wIEiePPaDvY",
      "title": "How to Read Office Cues Fast \ud83d\udd75",
      "views": 40,
-     "vpd": 8.0,
+     "vpd": 7.97,
      "age_days": 5.0,
      "avg_percent": 52.66,
      "subs": 0
@@ -52,7 +52,7 @@
      "id": "318wFWISd8c",
      "title": "Studies In Pessimism",
      "views": 415,
-     "vpd": 7.65,
+     "vpd": 7.64,
      "age_days": 54.3,
      "avg_percent": 59.81000000000001,
      "subs": 3
@@ -121,7 +121,7 @@
      "value": "not a question",
      "n": 88,
      "median_vpd": 0.84,
-     "lift": 2.28,
+     "lift": 2.27,
      "rest_median_vpd": 0.06
     },
     {
@@ -507,13 +507,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 99,
+    "views": 104,
     "likes": -1,
     "subs": 0,
     "videos": 7
    },
    "change_7d": {
-    "views": 478,
+    "views": 483,
     "likes": 2,
     "subs": 0,
     "videos": 23
@@ -522,7 +522,7 @@
   "mindlore": {
    "totals": {
     "videos": 206,
-    "views": 7626,
+    "views": 7670,
     "likes": 133,
     "subs": 11,
     "est_watch_hours": 62.8
@@ -534,7 +534,7 @@
      "id": "6tz6Hvcipk0",
      "title": "Your Kids Expect Shock",
      "views": 1023,
-     "vpd": 43.76,
+     "vpd": 43.73,
      "age_days": 23.4,
      "avg_percent": 41.98,
      "subs": 0
@@ -543,7 +543,7 @@
      "id": "4BqcpCnDMac",
      "title": "Why Curiosity Feels Like Fear \ud83e\udde0",
      "views": 77,
-     "vpd": 25.65,
+     "vpd": 25.5,
      "age_days": 3.0,
      "avg_percent": 44.78,
      "subs": 1
@@ -552,7 +552,7 @@
      "id": "E1K-cmyQVMA",
      "title": "Why Stress Makes You Hungry \ud83c\udf54",
      "views": 92,
-     "vpd": 22.07,
+     "vpd": 21.98,
      "age_days": 4.2,
      "avg_percent": 45.32,
      "subs": 0
@@ -561,7 +561,7 @@
      "id": "XgHBLzFAv78",
      "title": "Why Petting Animals Calms You \ud83d\udc36",
      "views": 72,
-     "vpd": 17.99,
+     "vpd": 17.91,
      "age_days": 4.0,
      "avg_percent": 26.170000000000005,
      "subs": 0
@@ -570,7 +570,7 @@
      "id": "TqwxpVRk41w",
      "title": "Why You Can't Sleep When Tired \ud83e\udd14",
      "views": 109,
-     "vpd": 17.67,
+     "vpd": 17.62,
      "age_days": 6.2,
      "avg_percent": 35.63,
      "subs": 0
@@ -591,7 +591,7 @@
      "title": "Psychology and Industrial Efficiency: The Book That Changed Work Forever",
      "views": 1,
      "vpd": 0.01,
-     "age_days": 171.9,
+     "age_days": 172.0,
      "avg_percent": null,
      "subs": 0
     },
@@ -618,7 +618,7 @@
      "title": "\ud83e\udde0 Human Nature and the Social Order",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 167.0,
+     "age_days": 167.1,
      "avg_percent": null,
      "subs": 0
     }
@@ -629,8 +629,8 @@
      "feature": "emoji",
      "value": "has emoji",
      "n": 39,
-     "median_vpd": 1.47,
-     "lift": 1.97,
+     "median_vpd": 1.46,
+     "lift": 1.96,
      "rest_median_vpd": 0.68
     },
     {
@@ -721,7 +721,7 @@
      "n": 81,
      "median_vpd": 0.68,
      "lift": 0.91,
-     "rest_median_vpd": 1.47
+     "rest_median_vpd": 1.46
     },
     {
      "metric": "vpd",
@@ -962,13 +962,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 432,
+    "views": 476,
     "likes": 13,
     "subs": 1,
     "videos": 8
    },
    "change_7d": {
-    "views": 1233,
+    "views": 1277,
     "likes": 12,
     "subs": 1,
     "videos": 22
@@ -989,7 +989,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 266,
-     "vpd": 60.81,
+     "vpd": 60.56,
      "age_days": 4.4,
      "avg_percent": 20.03,
      "subs": 1
@@ -998,7 +998,7 @@
      "id": "qGad1uVq6Bw",
      "title": "Why One Rude Comment Ruins Your Day \ud83d\ude20 | Leo & Mia",
      "views": 277,
-     "vpd": 43.46,
+     "vpd": 43.34,
      "age_days": 6.4,
      "avg_percent": 43.7,
      "subs": 0
@@ -1007,7 +1007,7 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 235,
-     "vpd": 26.1,
+     "vpd": 26.05,
      "age_days": 9.0,
      "avg_percent": 21.93,
      "subs": 1
@@ -1016,7 +1016,7 @@
      "id": "tK13vyf72nA",
      "title": "How Your Friend Blames Drivers \ud83d\ude02 | Leo & Mia",
      "views": 66,
-     "vpd": 11.0,
+     "vpd": 10.96,
      "age_days": 6.0,
      "avg_percent": 12.97,
      "subs": 0
@@ -1025,7 +1025,7 @@
      "id": "Kv17uQhceY4",
      "title": "Why Your Dinner Gets Low Rating \ud83d\ude15 | Leo & Mia",
      "views": 77,
-     "vpd": 9.19,
+     "vpd": 9.17,
      "age_days": 8.4,
      "avg_percent": 23.75,
      "subs": 0

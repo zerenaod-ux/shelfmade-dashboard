@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "styles": {
-  "sm_library": {
-   "n": 1,
-   "vpd": 0.85,
-   "bias": 0.0
-  },
   "sm_candle": {
    "n": 3,
    "vpd": 0.42,
    "bias": 0.16
+  },
+  "sm_library": {
+   "n": 1,
+   "vpd": 0.84,
+   "bias": 0.0
   },
   "dd_chill": {
    "n": 1,

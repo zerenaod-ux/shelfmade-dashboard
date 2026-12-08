@@ -1,51 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Start every script with a clear \"How\" or \"Why\" hook that frames a common, relatable moment (e.g., a panic attack, a rude comment, a cooking mishap).",
-   "Keep the runtime around 40\u201145 seconds (standard) unless the hook is ultra\u2011strong, then a tight 30\u2011second version can work.",
-   "Use a vivid, funny visual gag in the first 3\u20115 seconds to grab attention, then segue into the psychology explanation.",
-   "Write titles of 5\u20118 words, beginning with \"How\" or \"Why\", include an emoji that signals the emotion (\ud83d\ude05, \ud83d\ude21, \ud83e\udd14).",
-   "Tie the anecdote to a single, well\u2011known psychological bias or concept and deliver the punchline in a single, memorable line."
+   "Focus on everyday psychological moments viewers can relate to (e.g., panic, rude comment, feedback, dinner rating, confidence).",
+   "Use a clear cause\u2011effect structure in titles: \"How X does Y\" or \"Why X happens\", paired with a single matching emoji.",
+   "Keep videos around 42\u202fseconds (standard variant) and avoid micro/tight cuts.",
+   "Start the first 3\u202fseconds with a relatable scenario or question to hook viewers.",
+   "Prompt viewers to share their own experiences in the comments to boost engagement."
   ],
   "avoid": [
-   "Obscure or niche topics that lack an immediate emotional hook (e.g., pigeon hair, secret birthday catastrophes).",
-   "Generic \"The X Trap\" or \"Episode #\" phrasing without a clear benefit for the viewer.",
-   "Titles longer than 8 words or lacking a curiosity\u2011driving question.",
-   "Overly long intros that delay the core scenario; aim for instant engagement."
+   "Pick overly niche or obscure topics that lack immediate emotional resonance.",
+   "Use long, multi\u2011sentence titles that confuse the hook.",
+   "Make videos shorter than 30\u202fseconds (micro or tight) unless the content absolutely requires it."
   ],
-  "title_style": "Lead with a short \"How/Why\" question about a everyday trigger, add a playful emoji, and hint at the surprising psychological twist.",
-  "next_tests": [
-   "A/B test a 30\u2011second tight version vs. a 45\u2011second standard version for the same hook to see which retains higher avg watch %.",
-   "Try a \"What Happens When You\u2026\" format (e.g., \"What Happens When You Rate Your Panic?\") and compare VPD to the classic \"How/Why\" titles.",
-   "Add a bold text overlay in the first 2 seconds summarizing the hook (e.g., \"Rude comment = ruined day?\") and measure click\u2011through and watch\u2011through rates."
-  ],
-  "n": 73,
-  "best_vpd": 68.01,
+  "n": 75,
+  "best_vpd": 60.58,
   "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "full": {
   "do_more": [
-   "Pick hyper\u2011specific, relatable mishaps and frame them as a \u201cHow \u2026\u201d hook with a punchy emoji",
-   "Show the absurd outcome within the first 5 seconds to grab attention",
-   "Keep the script tight around a single psychology concept illustrated through the gag",
-   "Use Leo\u2019s over\u2011the\u2011top reactions and Mia\u2019s snarky commentary as the comedic engine",
-   "End with a quick, actionable takeaway that ties back to the psychology insight"
+   "Focus on specific, relatable life events (5K runs, digital clutter, shortcuts) rather than abstract workplace or early-morning scenarios.",
+   "Incorporate physical comedy or tangible props (dying plants, mud, running gear) to visualize the psychological concept.",
+   "Use 'How to' or 'How [Character] [Action]' title structures that promise a clear narrative arc or lesson.",
+   "Ensure the hook sets up a visible consequence or failure state immediately (e.g., 'turns muddy', 'fails') to create tension.",
+   "Maintain a tone of 'savage commentary' or sharp observational humor from Mia, as implied by the rejected/reviewed context, to drive engagement."
   ],
   "avoid": [
-   "Broad, abstract topics like \u201coverthinking\u201d or \u201cpanic\u201d without a concrete visual gag",
-   "Episode numbers or milestone tags in the title",
-   "Longer intros that delay the funny premise",
-   "Overly serious tone; keep it light and absurd"
+   "Skip topics related to office work, slide decks, or general morning panic; these underperform significantly.",
+   "Do not use milestone markers (e.g., 'Ep. 5') or generic descriptive hooks that lack a specific visual punchline.",
+   "Avoid abstract psychological concepts without a strong, funny narrative wrapper or physical prop.",
+   "Stay away from 'standard' explanatory hooks that read like a summary rather than a scene description."
   ],
-  "title_style": "Start with \u201cHow \u2026\u201d followed by a bizarre result, add a single emoji and the \u201cLeo & Mia\u201d tag for instant recognizability",
+  "title_style": "Use action-oriented, outcome-focused titles that highlight a specific, funny failure or transformation (e.g., 'How Leo Fails...', 'How A Shortcut Turned Muddy') rather than generic descriptive labels.",
   "next_tests": [
-   "Try a \u201cHow My Coffee Spill Became a Brain\u2011Hack\u201d video using the same title formula",
-   "Experiment with 30\u2011second \u201ctight\u201d variants while keeping the same hook to see if VPD rises",
-   "Swap Leo\u2019s reaction style: one video with silent pantomime, another with rapid\u2011fire dialogue, and compare retention"
+   "Test a 'Physical Prop' episode: Leo tries to do yoga or exercise using the wrong equipment, with Mia commenting on his form while a psychology concept (like cognitive dissonance) is explained through his struggle.",
+   "Test a 'Social Blunder' episode: Leo attempts a simple social interaction (like buying coffee) but overthinks it due to anxiety, with the humor coming from the mundane nature of the task vs. his internal chaos.",
+   "Test a 'Domestic Chaos' episode: Leo tries to organize his life using a productivity app, but it leads to a physical mess (e.g., dropping everything), visualizing the concept of 'analysis paralysis'."
   ],
   "n": 7,
-  "best_vpd": 0.26,
+  "best_vpd": 0.25,
   "best_title": "How A Shortcut Turned Muddy \ud83d\ude05 | Leo & Mia"
  }
 }

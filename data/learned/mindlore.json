@@ -1,50 +1,37 @@
 {
  "short": {
   "do_more": [
-   "Prioritize 'Why [X] happens' titles that explain a specific, counter-intuitive or visceral physical reaction (e.g., 'Why Stress Makes You Hungry', 'Why Panic Dries Your Mouth').",
-   "Focus on immediate, observable behaviors or bodily sensations (eating, eye twitching, sleep, face freezing) rather than abstract philosophical concepts or broad personality traits.",
-   "Keep the core topic relatable to daily human discomforts or curiosities (stress, sleep, surprise, social anxiety) to maximize shareability and binge-ability.",
-   "Use concrete, sensory language in the hook that promises a quick mechanical explanation for a feeling the viewer already has."
+   "Lead with visceral, universal physical sensations (e.g., dry mouth, hunger, sleeplessness, frozen face) rather than abstract concepts; 'Why Stress Makes You Hungry' and 'Why Panic Makes Your Mouth Dry' significantly outperform conceptual titles like 'Is self-consciousness a trap?'.",
+   "Frame the video as a solution to a specific, relatable daily frustration or confusion (e.g., 'Why You Can't Sleep When Tired', 'Why Curiosity Feels Like Fear'); the 'Why [Common Experience] Happens' structure consistently generates 2-4x higher VPD than open-ended questions or book summaries.",
+   "Incorporate tangible, visual elements or animals into the hook where possible (e.g., 'Petting Animals', 'Goat Tail Wagging'); these create immediate visual curiosity and higher retention compared to purely internal mental states.",
+   "Keep the emotional register light, curious, and slightly playful (indicated by emojis like \ud83c\udf54, \ud83d\ude34, \ud83d\udc36) rather than heavy, academic, or existential; the top performers use emojis that match the specific sensory experience, not just a generic brain icon."
   ],
   "avoid": [
-   "Never use abstract, philosophical, or 'big picture' questions like 'Do others define you?' or 'Can thoughts shape reality?' as primary hooks.",
-   "Avoid referencing specific authors, book titles, or historical figures (e.g., 'Did Munsterberg predict this?', 'The Art Of Public Speaking') in the title; the source material should be irrelevant to the viewer's immediate curiosity.",
-   "Steer clear of broad, vague psychosocial concepts like 'belonging,' 'ego,' 'subconscious,' or 'consciousness' which fail to generate immediate click-through interest.",
-   "Do not use titles that sound like academic lectures or self-help platitudes (e.g., 'Is self-consciousness a trap?')."
+   "Avoid titles that reference specific book titles, authors, or academic contexts (e.g., 'The Principles Of Psychology', 'Did Munsterberg predict this?'); these have the lowest VPD and suggest an audience mismatch for short-form discovery.",
+   "Avoid abstract, philosophical, or existential questions (e.g., 'Do others define you?', 'Can thoughts shape reality?'); these fail to hook the viewer in the first 3 seconds and result in near-zero daily views.",
+   "Do not use vague, self-referential titles like 'Your Face Reacts' or 'Your Joy Is Wild' without a specific 'Why' or concrete trigger; specificity drives the click, vagueness kills it."
   ],
-  "title_style": "Winning titles follow the pattern 'Why [Specific Physical/Social Phenomenon] [Happens/Feels This Way]' using simple, direct language that addresses a universal experience without jargon or references.",
+  "title_style": "Use the 'Why [Specific Physical/Emotional Sensation] [Verb] [Common Cause]' formula paired with a high-relevance emoji to promise an immediate, relatable explanation.",
   "next_tests": [
-   "Create a batch of 3-5 Shorts focusing exclusively on 'Body Snaps' (e.g., 'Why Your Stomach Growls When Nervous', 'Why You Get Goosebumps on New Music') to test if visceral physical reactions drive engagement better than emotional states.",
-   "A/B test one title that uses a negative constraint ('Why You Can't [Desired Action]') against a standard explanatory title ('Why [Action] Feels Hard') to see if framing the struggle performs better.",
-   "Produce one Short on a highly specific animal behavior with a human parallel (e.g., 'Why Dogs Spin Before Lying Down') to see if the 'animal psychology' angle retains the high retention of the top-performing 'Animal' videos without the low performance of general 'Nature' topics."
+   "Test 'Why [Negative Emotion] Feels Like [Unexpected Physical Sensation]' (e.g., 'Why Anxiety Feels Like Nausea') to replicate the success of 'Why Curiosity Feels Like Fear' and 'Why Stress Makes You Hungry'.",
+   "Create 2-3 Shorts focused on animal psychology with clear behavioral hooks (e.g., 'Why Dogs Spin Before Sleeping') to see if the higher retention of 'Goat Tail Wagging' and 'Petting Animals' can be scaled to a consistent niche sub-theme.",
+   "Compare a 30-second tight script vs. a 42-second standard script for a single topic (e.g., 'Why You Yawn When Sleepy') to determine if the shorter duration improves the avgPercent retention rate for the 'Why' format."
   ],
-  "n": 141,
-  "best_vpd": 44.65,
+  "n": 142,
+  "best_vpd": 43.73,
   "best_title": "Your Kids Expect Shock"
  },
  "full": {
   "do_more": [
-   "Start with a direct question linking personal experience to a famous psychologist's theory",
-   "Include a well\u2011known historical figure in the title for authority and searchability",
-   "Deliver the hook within the first 10 seconds using vivid, relatable scenarios",
-   "Use the title format \"Question? | Famous Name\" for clarity and curiosity",
-   "Target a 5\u20117 minute runtime that keeps at least 30\u201140% of viewers engaged"
+   "Ask a direct, curiosity\u2011driving question in the title (e.g., \u2018Why do you dream about falling?\u2019).",
+   "Keep the hook personal\u2014use \u2018you\u2019 or \u2018your\u2019 to create immediacy.",
+   "Shorten the intro to ~30\u202fs; tighter pacing keeps viewers watching longer.",
+   "Use a well\u2011known psychologist\u2019s name to lend authority and instant recognition.",
+   "Add an emotional angle\u2014hint at a surprising or counterintuitive truth."
   ],
-  "avoid": [
-   "Vague or purely academic titles lacking a curiosity hook",
-   "Repeating the same topic or phrasing across videos",
-   "Long intros before the main hook",
-   "Heavy jargon without everyday relevance"
-  ],
-  "title_style": "Curiosity\u2011driven question followed by a pipe and the renowned author's name (e.g., \"Do you choose your face, or does it choose you? | Charles Darwin\")",
-  "next_tests": [
-   "Compare a 30\u2011second tight intro vs a 45\u2011second standard intro on the same video to measure avgPercent impact",
-   "Swap the order of question and name in titles to see which yields higher VPD",
-   "Add a myth\u2011busting hook (e.g., \"What most people get wrong about dreams\") with a famous psychologist tag"
-  ],
-  "n": 38,
-  "best_vpd": 3.4,
+  "n": 40,
+  "best_vpd": 3.38,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }
