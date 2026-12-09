@@ -47,8 +47,8 @@
   {
    "id": "dev",
    "text": "the barista writes Leo's name wrong on the cup, again",
-   "uses": 0,
-   "last": 0
+   "uses": 1,
+   "last": 5
   },
   {
    "id": "scoreboard",
@@ -109,6 +109,18 @@
    "milestone": false,
    "season": 1,
    "date": "2026-12-07"
+  },
+  {
+   "n": 5,
+   "kind": "short",
+   "id": "how-it-felt-to-get-two-stars",
+   "title": "How It Felt to Get Two Stars \ud83c\udf5d",
+   "concept": "Overreacting to feedback by treating a minor family rating like a dramatic trial.",
+   "gag": "dev",
+   "callback": false,
+   "milestone": true,
+   "season": 1,
+   "date": "2026-12-09"
   }
  ]
 }
