@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "Surprising brain fact + emoji hook",
-  "Second\u2011person \"you\" creates personal relevance",
-  "Brief (<30s) visual demo of concept",
-  "Emotionally charged contrast (e.g., danger vs. cute)",
-  "Clear payoff promise in first seconds"
+  "Paradoxical biological or mental phenomena framed around direct viewer experience ('Your Brain')",
+  "Demonstrations of perceptual illusions that immediately expose cognitive glitches or sensory blind spots",
+  "Concrete, visceral metaphors explaining abstract internal mechanics (e.g., pedals, menus, physical barriers)",
+  "Bite-sized narrative case studies of unusual psychological adaptations or historical savants",
+  "Pacing sweet-spot between 30 and 50 seconds balancing an immediate sensory hook with an educational resolution"
  ],
  "title_formulas": [
-  "What ___ Does to Your Brain \ud83e\udd2f",
-  "Why ___ Is Bad for Your Mind \ud83e\udde0",
-  "The Surprising Reason ___ Affects You"
+  "Why Your Brain Can't Resist [Classic Psychological Phenomenon] [Emoji]",
+  "This 100-Year-Old Test Tricks Your Mind Every Time [Emoji]",
+  "What Really Happens In Your Head When You [Common Habit/Thought] [Emoji]"
  ],
  "opening_3s": [
-  "Ask a direct question the viewer wonders about the brain",
-  "Show a quick, eye\u2011catching animation of the brain reacting",
-  "State a bold fact and promise a simple explanation"
+  "Immediate interactive command challenging the viewer's immediate sensory perception (e.g., 'Stare at this point and do not blink')",
+  "Sudden counter-intuitive fact derived from classic psychology experiments stated without preamble",
+  "A direct question highlighting a universal mental quirk the viewer experienced today"
  ],
  "comment_themes": [
-  "Requests for study/exam tips",
-  "Love of cute/animated brain visuals",
-  "Appreciation of analogies and metaphors",
-  "Desire for deeper source references"
+  "Self-relatable humor regarding cognitive lapses and daily mental fatigue",
+  "Fascination with how easily high-level human perception can be deceived",
+  "Appreciation for grounded metaphors and clear, plain-language mechanical breakdowns",
+  "Requests for explanations of other everyday mind-body oddities and sensory quirks"
  ],
  "avoid": [
-  "Making medical diagnoses or miracle claims",
-  "Shock\u2011bait about injuries or graphic gore",
-  "Using all\u2011caps hype without substance"
+  "Sensationalized head trauma, gross physical injury, or shock-factor medical oddities",
+  "Unverified health tips, miracle brain diets, or clinical diagnosis claims",
+  "Vague 'dark psychology' tricks detached from foundational psychological literature"
  ],
  "try_next": [
-  "Animate a classic experiment (e.g., Pavlov) with a modern twist under 45s",
-  "Explain a common cognitive bias using everyday scenarios and a \"you\" hook",
-  "Combine a popular emoji with a sleep\u2011or\u2011memory tip, promising a quick payoff"
+  "The 19th-Century Optical Illusion That Breaks Visual Attention (explaining Helmholtz's theory of unconscious inference)",
+  "Why You Forget What You Walked Into A Room For (grounded in classic cognitive boundary and habit-loop concepts from William James)",
+  "Can Your Mind Feel What Isn't There? The Psychology of Phantom Sensations (using classic sensory adaptation experiments)"
  ],
- "updated": "2026-12-03",
+ "updated": "2026-12-09",
  "n_hits": 30,
  "shares": {
-  "question title": 30,
-  "speaks to \"you\"": 63,
+  "question title": 37,
+  "speaks to \"you\"": 60,
   "number in title": 20,
-  "has emoji": 60,
-  "ALL-CAPS word": 7,
-  "title <= 6 words": 20,
-  "video <= 30s": 27,
+  "has emoji": 57,
+  "ALL-CAPS word": 3,
+  "title <= 6 words": 17,
+  "video <= 30s": 23,
   "video 30-60s": 50,
-  "video > 60s": 23
+  "video > 60s": 27
  },
- "median_hit_views": 9999590
+ "median_hit_views": 10000921
 }

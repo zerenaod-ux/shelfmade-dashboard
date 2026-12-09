@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "Hook uses a bold imperative + age or number to create urgency",
-  "Title combines a numeric list with an emoji and niche hashtags",
-  "Videos are under 60 seconds, delivering one clear takeaway quickly",
-  "Emotionally charged language (hope, gratitude, empowerment) paired with stoic/philosophical framing",
-  "First 3 seconds promise a surprising fact or vivid visual that ties to the core lesson"
+  "Age-anchored wisdom: Framing timeless Stoic principles around specific life stages (60+, 70+) creates intense personal relevance and urgency.",
+  "Relational boundaries and self-preservation: Content addressing toxic people, setting home/life boundaries, and avoiding unnecessary chaos drives high comment engagement.",
+  "Contrarian life rules: Numbered rule-sets that promise protection or character strength through silence, restraint, or self-mastery.",
+  "Longer-form short videos (>60s): High-performing shorts in this niche lean toward 60-110 seconds, allowing enough narrative depth for emotional payoff.",
+  "Spiritual and reflective alignment: Audiences frequently map classical philosophical lessons onto faith, gratitude, and personal survival stories."
  ],
  "title_formulas": [
-  "{Number} {Powerful Verb} You Must {Action} After {Age} \ud83d\ude80 #{Keyword}",
-  "Why {Group/Animal} {Verb} {Lesson} | {Adjective} {Topic} Insight",
-  "The {Number} Rules for a {Desired Outcome} | {PublicDomainAuthor}"
+  "[Public Domain Author]'s [Number] Rules for [Desirable Trait/Age Milestone]",
+  "Why Wise People Stay Silent When [Challenging Situation Occurs]",
+  "[Number] Things You Must Protect After [Age/Life Stage] | [Philosophical School]"
  ],
  "opening_3s": [
-  "A rapid\u2011fire question that flips a common belief, e.g., \u201cWhat if everything you\u2019ve been told about aging is wrong?\u201d",
-  "A striking visual metaphor paired with a one\u2011sentence promise, e.g., \u201cWatch a lone wolf hunt \u2013 the secret to fearless living is right here.\u201d",
-  "A bold, concise statement of benefit, e.g., \u201cIn the next 5 seconds you\u2019ll learn the habit that adds years to your life.\u201d"
+  "A striking statement on why protecting your peace in old age requires ruthless boundaries.",
+  "A direct question asking if keeping quiet in conflict is actually your greatest power.",
+  "A bold premise contrasting how fools react under pressure versus how Marcus Aurelius approached it."
  ],
  "comment_themes": [
-  "Expressions of gratitude and spiritual thanks",
-  "Requests for more actionable, everyday tips",
-  "Appreciation of concise, relatable wisdom from classic sources",
-  "Desire for deeper explanations of specific rules or quotes"
+  "Deep resonance with boundary-setting and removing toxic relationships without guilt.",
+  "Expressions of personal gratitude, faith, and finding peace in later years.",
+  "Debates around moral nuances, such as whether anger or silence signifies true strength.",
+  "Appreciation for practical, realistic life lessons rather than abstract theory."
  ],
  "avoid": [
-  "Medical or financial guarantees that can\u2019t be substantiated",
-  "Any copyrighted text or modern author quotes",
-  "Over\u2011generic clickbait that doesn\u2019t deliver a concrete lesson"
+  "Attributing modern influencer advice or copyrighted self-help books to classic philosophers.",
+  "Making false medical, financial, or lifespan promises tied to reaching specific ages.",
+  "Ultra-short 5-second text-only clips that lack narrative context and emotional payoff."
  ],
  "try_next": [
-  "5 Stoic Practices for Better Sleep (using Epictetus, public\u2011domain)",
-  "How Ancient Philosophers Would Handle Social Media Drama \u2013 3 Timeless Lessons",
-  "The 4 Rules of Resilience from Marcus Aurelius for Mid\u2011Life Challenges"
+  "A 70-second Short based on Epictetus on the 4 personal boundaries needed to preserve peace after 50.",
+  "A 90-second Short using Seneca's letters on why keeping your own counsel builds true mental strength.",
+  "A 60-second Short based on Marcus Aurelius exploring why forgiving others is an act of self-preservation."
  ],
- "updated": "2026-12-03",
+ "updated": "2026-12-09",
  "n_hits": 30,
  "shares": {
   "question title": 7,
-  "speaks to \"you\"": 40,
+  "speaks to \"you\"": 47,
   "number in title": 40,
-  "has emoji": 23,
-  "ALL-CAPS word": 13,
-  "title <= 6 words": 7,
-  "video <= 30s": 43,
+  "has emoji": 13,
+  "ALL-CAPS word": 7,
+  "title <= 6 words": 10,
+  "video <= 30s": 30,
   "video 30-60s": 7,
-  "video > 60s": 50
+  "video > 60s": 63
  },
- "median_hit_views": 277113
+ "median_hit_views": 209269
 }
