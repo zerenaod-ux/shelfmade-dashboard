@@ -9,9 +9,10 @@ from pathlib import Path
 import cv2,numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import fastlip
-POLICY='doodles-eye-stability-v1'
+POLICY='doodles-eye-stability-v2'
 D=64                                        # every face is measured at the same size: 64 px between the eyes
-LIMITS={'bridge':13.0,'unsettled':0.06,'open':9.0,'blink_seconds':0.5,'bad_bridge_frames':2}
+LIMITS={'bridge':13.0,'unsettled':0.06,'open':14.0,   # open: 9 sat on Mia's normal slight head turn (steady eyes score up to 11.1, a blink 50+; measured 2026-12-09)
+        'blink_seconds':0.5,'bad_bridge_frames':3}   # frames in a row
 X0,Y0,CW,CH=-1.15,-0.75,2.3,1.75            # crop around the midpoint of the eyes, in eye distances
 
 def _crop(rgb,mid,ang,d):
@@ -56,8 +57,11 @@ def track(crops,fps):
         while j<len(eye) and moved[j]:j+=1
         if (j-i)/fps>LIMITS['blink_seconds']:loose[i:j]=True
         i=j
-    r={'frames':len(eye),'unsettled':round(float(loose.mean()),4),'bridge_peak':round(float(max(bridge)),2),'bridge_frames':int(sum(b>LIMITS['bridge'] for b in bridge)),'open_level':round(float(np.median(eye)),2),'lost':lost}
-    r['problems']=(['changes over the nose between the eyes'] if r['bridge_frames']>=LIMITS['bad_bridge_frames'] else [])+(['eyes do not keep their shape'] if r['unsettled']>LIMITS['unsettled'] else [])
+    over=[b>LIMITS['bridge'] for b in bridge];run=best=0
+    for o in over:run=run+1 if o else 0;best=max(best,run)
+    r={'frames':len(eye),'unsettled':round(float(loose.mean()),4),'bridge_peak':round(float(max(bridge)),2),'bridge_frames':int(sum(over)),'bridge_run':best,'open_level':round(float(np.median(eye)),2),'lost':lost}
+    # 2026-12-09: a moving eyebrow touches the bridge zone for single frames; paint over the nose lasts. Count runs.
+    r['problems']=(['changes over the nose between the eyes'] if best>=LIMITS['bad_bridge_frames'] else [])+(['eyes do not keep their shape'] if r['unsettled']>LIMITS['unsettled'] else [])
     return r
 def audit_video(path,shots,step=2):
     """shots: [(start,end)] seconds. Returns a report with 'errors'; raises when the video cannot be measured at all."""
@@ -65,23 +69,33 @@ def audit_video(path,shots,step=2):
     for si,(a,b) in enumerate(shots):
         f0,f1=int(math.ceil(a*fps))+2,int(b*fps)-2
         if f1-f0<int(fps*0.6):continue
-        # The detector runs on a few frames; the median landmark ignores one caught mid-blink.
+        # 2026-12-09: follow the face through the shot. A single crop from the median landmark could not follow a head
+        # that drifts or a camera that pushes in, so steady eyes slid out of the window and read as unstable.
+        # The detector runs every few frames; a running median ignores a detection caught mid-blink, and positions in
+        # between are interpolated.
+        n=max(5,int((f1-f0)/max(1,int(fps*0.4))))
         pts={'leo':[],'mia':[]}
-        for k in np.linspace(f0,f1-1,5):
+        for k in np.linspace(f0,f1-1,n):
             cap.set(cv2.CAP_PROP_POS_FRAMES,int(k));ok,f=cap.read()
             if not ok:continue
             rgb=cv2.cvtColor(f,cv2.COLOR_BGR2RGB);s=720/rgb.shape[1];faces=fastlip.detect(cv2.resize(rgb,None,fx=s,fy=s,interpolation=cv2.INTER_AREA))
             for who in pts:
                 q=fastlip.pick(faces,who,720)
-                if q:pts[who].append(np.array(sorted(q['eyes']))/s)
-        eyes={w:np.median(np.array(p),axis=0) for w,p in pts.items() if len(p)>=2}
-        if not eyes:continue
-        crops={w:[] for w in eyes};cap.set(cv2.CAP_PROP_POS_FRAMES,f0)
+                if q:pts[who].append((int(k),np.array(sorted(q['eyes']))/s))
+        tracks={}
+        for w,p in pts.items():
+            if len(p)<2:continue
+            ks=np.array([k for k,_ in p],float);xy=np.array([e for _,e in p]).reshape(len(p),4)
+            sm=np.array([np.median(xy[max(0,i-2):i+3],axis=0) for i in range(len(xy))])   # running median of 5 detections
+            tracks[w]=(ks,sm)
+        if not tracks:continue
+        crops={w:[] for w in tracks};cap.set(cv2.CAP_PROP_POS_FRAMES,f0)
         for k in range(f0,f1):
             if not cap.grab():break
             if (k-f0)%step:continue
             rgb=cv2.cvtColor(cap.retrieve()[1],cv2.COLOR_BGR2RGB)
-            for w,e in eyes.items():
+            for w,(ks,sm) in tracks.items():
+                e=np.array([np.interp(k,ks,sm[:,j]) for j in range(4)]).reshape(2,2)
                 v=e[1]-e[0];crops[w].append(_crop(rgb,e.mean(0),math.atan2(v[1],v[0]),max(20.,float(np.hypot(*v)))))
         for w,c in crops.items():
             if len(c)<8:continue
