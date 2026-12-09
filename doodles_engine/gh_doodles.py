@@ -25,8 +25,12 @@ def _state_push(msg, fn):
         subprocess.run(['git', 'add', '-f', *files])
         if not subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode: return
         subprocess.run(['git', 'commit', '-qm', msg])
+        from git_heal import heal
         for _ in range(4):
-            if subprocess.run('git pull --rebase --autostash -q && git push -q', shell=True).returncode == 0: return
+            heal()
+            ok = subprocess.run('git pull --rebase --autostash -q', shell=True).returncode == 0
+            heal()   # 2026-12-09: an autostash that cannot be re-applied must not leave the repo stuck
+            if ok and subprocess.run('git push -q', shell=True).returncode == 0: return
             subprocess.run('git rebase --abort', shell=True, stderr=subprocess.DEVNULL)
             pool = POOL.read_text() if POOL.exists() else None; fails = jl(FAILS, {}); kst = KSTAT.read_text() if KSTAT.exists() else None
             subprocess.run('git fetch -q origin', shell=True)

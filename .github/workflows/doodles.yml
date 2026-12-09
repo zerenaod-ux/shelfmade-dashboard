@@ -74,9 +74,11 @@ jobs:
         if: always()
         run: |
           git config user.name "doodles-bot"; git config user.email "bot@users.noreply.github.com"
+          # 2026-12-09: a failed autostash earlier in the run must not block saving the state.
+          python3 doodles_engine/git_heal.py
           git add -f data/doodles/used.json data/doodles/story_pool.json data/doodles/series.json data/doodles/fails.json data/doodles/kaggle-status.json 2>/dev/null || true
           git add -f data/doodles/comment_ideas.json data/doodles/mouth_flags.json data/doodles/format_history.json 2>/dev/null || true
           git add -f data/doodles/held.json 2>/dev/null || true
           git diff --cached --quiet && { echo "no state change"; exit 0; }
           git commit -qm "doodles: state"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; python3 doodles_engine/git_heal.py; sleep 5; done
