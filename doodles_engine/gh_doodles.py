@@ -63,6 +63,10 @@ def release_used(sid, why):
     USED.write_text(json.dumps(fn(jl(USED, [])))); _state_push('doodles: release ' + sid + ' (' + why + ')', fn)
 
 
+def note_held(sid, why):
+    f = ROOT / 'data/doodles/held.json'; cur = jl(f, []); cur.append({'id': sid, 'date': datetime.date.today().isoformat(), 'why': why}); f.write_text(json.dumps(cur[-60:], indent=1))
+
+
 def run(*a, **k): return subprocess.run([sys.executable, *map(str, a)], **k)
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
@@ -94,7 +98,13 @@ def main():
         except Exception as error:
             log('dialogue duration held before lip-sync:',str(error));release_used(s['id'],'dialogue duration');continue
         if run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
-        if run(HERE / 'render.py', work).returncode or not (work / 'short.mp4').is_file(): log('render failed for', s['id']); release_used(s['id'], 'render failed'); continue
+        def render_once(safe):
+            (work / 'short.mp4').unlink(missing_ok=True)
+            return run(HERE / 'render.py', work, env={**os.environ, 'DOODLES_SAFE_EYES': '1' if safe else '0'}).returncode == 0 and (work / 'short.mp4').is_file()
+        import eye_audit
+        hold = eye_audit.gate(work, render_once, log)
+        if hold:   # never reaches the review app; the story goes back and gets new pictures (3 tries, see release_used)
+            log('HELD before review:', s['id'], hold); note_held(s['id'], hold); release_used(s['id'], 'render failed' if hold == 'render failed' else 'held: eyes or mouths'); continue
         try:
             import series; title = series.title(s['id'], s['title'], 'short')
         except Exception:
@@ -104,6 +114,7 @@ def main():
         with zipfile.ZipFile(z, 'w', zipfile.ZIP_STORED) as f:
             f.write(work / 'short.mp4', 'final.mp4'); f.writestr('POST_THIS.txt', post)
             f.write(work / 'dialogue-quality.json','DIALOGUE-QUALITY.json')
+            if (work / 'eye-audit.json').is_file(): f.write(work / 'eye-audit.json', 'EYE-AUDIT.json')
             if os.environ.get('DOODLES_PERFORMANCE')=='1':f.write(work/'performance-report.json','PERFORMANCE.json')
             if (work / 'bed.music.json').is_file(): f.write(work / 'bed.music.json', 'MUSIC.json')
         try:

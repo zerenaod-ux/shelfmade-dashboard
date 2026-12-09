@@ -7,6 +7,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 try:
     import eyes
+    if os.environ.get('DOODLES_SAFE_EYES')=='1':eyes=None;print('eyes stay exactly as drawn for this render',flush=True)   # second try after eye_audit found unstable eyes
 except Exception as _e:
     eyes=None;print('eyes unavailable:',_e,flush=True)
 try:
@@ -195,6 +196,7 @@ def variant_mask(base,vp,face):
     return {'mask':m.astype('float32'),'open':op,'core':core.astype('float32')}
 def render(work):
     work=Path(work);st,timeline,total,env,wav_path=build(work)
+    (work/'shot-times.json').write_text(json.dumps([[sh['start'],sh['end']] for sh in timeline]))
     imgs=[Image.open(work/f'shot_{i:02d}.png').convert('RGB') for i in range(len(timeline))]
     lips=load_lips(work,timeline);mflags=[];mgeo={};rigs={};performance_samples=[];outside_delta=0
     if PERFORMANCE:import performance
@@ -370,11 +372,7 @@ def render(work):
                 if not _E:continue
                 if _arr is None:_arr=np.array(img)
                 _ex=[ln['start']+0.04 for ln in sh['lines'] if ln['who']==_who and (ln['li']%2==1 or ln['si']%3==0)]
-                _bl=life[_who].blink(tt,_ex);_tw=0.0
-                if active and active['who']!=_who:_tw=1.0 if FOCUS[active['who']]>FOCUS[_who] else -1.0
-                elif active:_tw=0.0
-                _gz=life[_who].gaze(tt,_tw,away=(not active and u>0.6))
-                eyes.apply(_arr,_E,_bl,_gz)
+                eyes.apply(_arr,_E,life[_who].blink(tt,_ex))
             if _arr is not None:img=Image.fromarray(_arr)
         if PERFORMANCE:
             before=np.asarray(img);after=before;states={}

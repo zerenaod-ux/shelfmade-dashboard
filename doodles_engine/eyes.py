@@ -1,149 +1,128 @@
-"""Natural eye life for the still-picture Shorts: blinks (eyelid closes over the eye) and eye movement (iris glances, listener looks at the speaker).
-Free, no AI model, milliseconds per frame. Landmarks come from fastlip.detect (YuNet). Works on the shot picture at its own resolution."""
+"""Natural eye life for the still-picture Shorts: clean blinks made from the character's own eyelid. Free, no AI model.
+Landmarks come from fastlip.detect (YuNet). Works on the shot picture at its own resolution.
+
+2026-12-08 rewrite (owner: Mia's eyes are not stable, not normal). Evidence from two skipped Shorts: on Mia's turned face the far eye could not be
+measured because her lashes meet her hair, so the near eye's wider shape was copied onto it. Each blink then painted a lid over the bridge of the
+nose, with a slanted lash line and hair-coloured smears. The glance effect slid the whole eye, outline included, so her eyelid edges kept changing.
+Now: each eye is measured on its own; both must fit or NEITHER is touched; a blink lowers a lid in the character's own skin tone along the
+measured opening, so nothing outside the eye is painted; the drawn glance is never moved."""
 import math,random
 import numpy as np,cv2
-def _skin(rgb,cx,cy,d):
-    H,W=rgb.shape[:2];r=int(0.9*d);x0,x1=max(0,int(cx-r)),min(W,int(cx+r));y0,y1=max(0,int(cy-r)),min(H,int(cy+0.9*r))
-    b=rgb[y0:y1,x0:x1].reshape(-1,3).astype('int');
-    if len(b)==0:return np.array([222,160,140],'float32')
-    m=(b[:,0]>b[:,1])&(b[:,1]>b[:,2])&(b[:,0]-b[:,2]>35)&(b.sum(1)>360)
-    if m.sum()<20:return np.array([222,160,140],'float32')
-    return np.median(b[m],axis=0).astype('float32')
-def _eye_mask(rgb,E,x0,y0,x1,y1):
-    """Measure the real eye opening from the picture (the landmark can sit off the eye). Seed = the iris (dark compact blob nearest the landmark);
-    GrabCut grows it to the sclera/outline, bright-white sclera touching it is added, then hull + grow ~1.5px so the lid covers the outline too.
-    Returns a float mask for the box, or None when the shape is implausible (the ellipse fallback is used then)."""
-    d=E['d'];a=E['a'];b=E['b'];cx=E['cx']-x0;cy=E['cy']-y0
-    roi=np.ascontiguousarray(rgb[y0:y1,x0:x1]);h,w=roi.shape[:2]
-    hsv=cv2.cvtColor(roi,cv2.COLOR_RGB2HSV);V=hsv[...,2]/255.0;S=hsv[...,1]/255.0
-    dark=cv2.morphologyEx((V<0.32).astype('uint8'),cv2.MORPH_OPEN,np.ones((3,3),'uint8'))
-    n,lab,st,ce=cv2.connectedComponentsWithStats(dark,connectivity=8);best=None;bs=1e9
+U=np.linspace(0,1,41)
+def _hsv(roi):
+    h=cv2.cvtColor(np.ascontiguousarray(roi),cv2.COLOR_RGB2HSV).astype('float32');return h[...,1]/255,h[...,2]/255
+def _pupil(V,cx,cy,d):
+    """Centre of the thickest dark disc near the landmark. Distance keeps hair and headphones out."""
+    dark=(V<0.36).astype('uint8');dt=np.minimum(cv2.distanceTransform(dark,cv2.DIST_L2,5),0.13*d)
+    ys,xs=np.mgrid[0:V.shape[0],0:V.shape[1]].astype('float32');r=np.hypot(xs-cx,ys-cy)
+    sc=dt-0.18*r;sc[r>0.34*d]=-9
+    y,x=np.unravel_index(int(np.argmax(sc)),sc.shape)
+    if dt[y,x]<0.03*d:return None
+    m=(np.hypot(xs-x,ys-y)<0.12*d)&(dark>0)
+    return (float(xs[m].mean()),float(ys[m].mean())) if m.sum()>6 else None
+def _measure(rgb,x,y,d):
+    """Eye opening as upper and lower lid curves between two corners, or None when the eye cannot be read with confidence."""
+    H,W=rgb.shape[:2];R=int(0.62*d)+2;X0,X1=max(0,int(x-R)),min(W,int(x+R));Y0,Y1=max(0,int(y-R)),min(H,int(y+R))
+    roi=rgb[Y0:Y1,X0:X1];h,w=roi.shape[:2]
+    if h<12 or w<12:return None
+    S,V=_hsv(cv2.GaussianBlur(np.ascontiguousarray(roi),(0,0),0.6));pc=_pupil(V,x-X0,y-Y0,d)
+    if pc is None:return None
+    px,py=pc;ys,xs=np.mgrid[0:h,0:w].astype('float32')
+    near=(np.abs(xs-px)<0.60*d)&(np.abs(ys-py)<0.30*d)
+    white=((V>0.58)&(S<0.27)&near).astype('uint8')
+    n,lab,st,_=cv2.connectedComponentsWithStats(white,connectivity=8)
+    disc=(np.hypot(xs-px,ys-py)<0.26*d);sclera=np.zeros((h,w),bool)
     for i in range(1,n):
-        ww,hh,ar=st[i,2],st[i,3],st[i,4]
-        if ar<0.012*d*d or ar>0.30*d*d or max(ww,hh)/max(1,min(ww,hh))>2.2:continue
-        dist=math.hypot(ce[i][0]-cx,ce[i][1]-cy)
-        if dist<bs:bs=dist;best=i
-    if best is None or bs>0.6*d:return None
-    ix,iy=ce[best];ir=math.sqrt(st[best,4]/3.14159)
-    ys,xs=np.mgrid[0:h,0:w].astype('float32')
-    m=np.full((h,w),cv2.GC_BGD,'uint8')
-    m[(((xs-ix)/(0.58*d))**2+((ys-iy)/(0.34*d))**2)<=1]=cv2.GC_PR_BGD
-    m[(((xs-ix)/(0.58*d))**2+((ys-iy)/(0.26*d))**2)<=1]=cv2.GC_PR_FGD
-    m[((xs-ix)**2+(ys-iy)**2)<=(0.8*ir)**2]=cv2.GC_FGD
-    cv2.grabCut(roi,m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK)
-    r=((m==cv2.GC_FGD)|(m==cv2.GC_PR_FGD)).astype('uint8')
-    # bright white sclera right next to the iris (GrabCut often keeps only the iris on big white eyes)
-    white=((V>0.78)&(S<0.28)).astype('uint8');white=cv2.morphologyEx(white,cv2.MORPH_OPEN,np.ones((3,3),'uint8'))
-    nw,lw,sw,cw=cv2.connectedComponentsWithStats(white,connectivity=8)
-    near=cv2.dilate(r,np.ones((2*int(0.10*d)+1,)*2,'uint8'))>0
-    for i in range(1,nw):
-        comp=(lw==i)
-        if (comp&near).any() and sw[i,cv2.CC_STAT_AREA]<2.2*3.14*a*b:r=r|comp.astype('uint8')
-    r=cv2.morphologyEx(r,cv2.MORPH_CLOSE,np.ones((3,3),'uint8'),iterations=2)
-    nn,l2,s2,_=cv2.connectedComponentsWithStats(r,connectivity=8)
-    k=l2[min(h-1,int(iy)),min(w-1,int(ix))]
-    if k==0:return None
-    cnt,_=cv2.findContours((l2==k).astype('uint8'),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-    if not cnt:return None
-    hull=cv2.convexHull(max(cnt,key=cv2.contourArea));mk=np.zeros((h,w),'uint8');cv2.fillPoly(mk,[hull],1)
-    area=float(mk.sum());ell=3.14159*a*b
-    xx=np.where(mk.any(0))[0];yy=np.where(mk.any(1))[0];W_=xx[-1]-xx[0]+1;H_=yy[-1]-yy[0]+1
-    if area<0.55*ell or area>3.0*ell or W_>1.2*d or H_>0.75*d or W_/max(1,H_)<0.9 or W_/max(1,H_)>3.2:return None
-    # a real eye differs clearly from the skin around it; a skin patch picked up by mistake does not
-    lab_=cv2.cvtColor(roi,cv2.COLOR_RGB2LAB).astype('float32');inner=cv2.erode(mk,np.ones((3,3),'uint8'),iterations=1)>0
-    ringm=(cv2.dilate(mk,np.ones((3,3),'uint8'),iterations=max(3,int(0.10*d)))>0)&(cv2.dilate(mk,np.ones((3,3),'uint8'),iterations=2)==0)
-    if inner.sum()<8 or ringm.sum()<8:return None
-    if float(np.linalg.norm(lab_[inner].mean(0)-lab_[ringm].mean(0)))<16:return None
-    mk=cv2.dilate(mk,np.ones((3,3),'uint8'),iterations=max(1,int(round(0.03*d))))
-    return mk.astype('float32')
+        c=lab==i
+        if st[i,4]>=0.004*d*d and (c&disc).any():sclera|=c
+    if sclera.sum()<0.012*d*d:return None
+    sx=np.where(sclera.any(0))[0]
+    # The iris is darker than the skin around the eye, whatever its brown; skin brightness comes from just under the eye.
+    cheek=V[(ys>py+0.26*d)&(ys<py+0.40*d)&(np.abs(xs-px)<0.18*d)];lim=min(0.70,0.80*float(np.median(cheek))) if cheek.size>10 else 0.62
+    iris=(V<lim)&(np.hypot((xs-px)/1.0,(ys-py)/1.2)<0.20*d)
+    ix=np.where(iris[int(max(0,py-2)):int(py+3)].any(0))[0]
+    if len(ix)<4:return None
+    body=sclera|iris
+    # Columns outside the iris and the white belong to lashes, hair or skin, never to the eye opening.
+    lo=int(min(sx[0],ix[0]));hi=int(max(sx[-1],ix[-1]))
+    nw=hi-lo+1
+    if not 0.26*d<=nw<=0.80*d:return None
+    c0=np.arange(lo,hi+1);col=body[:,c0];ok=col.any(0)
+    if ok.mean()<0.9:return None
+    top=np.where(ok,col.argmax(0),np.nan);bot=np.where(ok,h-1-col[::-1].argmax(0),np.nan);c0=c0[ok];top=top[ok];bot=bot[ok]
+    u=(c0-lo)/max(1,nw-1)
+    # A lid is a smooth arc: cubic fit with outliers removed; a poor fit means the shape was not an eye.
+    def arc(v,deg):
+        k=np.ones(len(v),bool)
+        for _ in range(3):
+            p=np.polyfit(u[k],v[k],deg);e=np.abs(np.polyval(p,u)-v);k=e<=max(1.2,0.045*d)
+            if k.sum()<0.6*len(v):return None
+        return np.polyval(p,U),float(e[k].mean())
+    a,b=arc(top,2),arc(bot,2)
+    if a is None or b is None:return None
+    T,B=a[0],b[0];mid=(T+B)/2;hh=np.maximum(0,B-T);env=np.clip(4*U*(1-U),0,1)**0.36;hh=np.minimum(hh,hh.max()*env*1.08)   # corners close to a point
+    T,B=mid-hh/2,mid+hh/2;height=float(hh.max())
+    if not 0.17*d<=height<=0.52*d or not 0.75<=nw/height<=3.2:return None
+    if a[1]>0.03*d+0.6 or b[1]>0.03*d+0.6:return None
+    line=np.median(np.asarray(roi)[(V<0.30)&disc],axis=0) if ((V<0.30)&disc).any() else np.array([52,30,28])
+    return {'x0':X0+lo-0.035*d,'x1':X0+hi+0.035*d,'top':(T+Y0).astype('float32'),'bot':(B+Y0).astype('float32'),'h':height,'lash':np.minimum(line,70).astype('float32')}
 def geom(rgb,face):
-    """Two eyes: landmark centre, nominal half-width a / half-height b, skin colour, and the MEASURED eye-opening mask + lid texture."""
-    (x1,y1),(x2,y2)=face['eyes']
-    if x1>x2:(x1,y1),(x2,y2)=(x2,y2),(x1,y1)
-    d=max(10.0,math.hypot(x2-x1,y2-y1));out=[];H,W=rgb.shape[:2]
-    for (x,y) in ((x1,y1),(x2,y2)):
-        E={'cx':x,'cy':y,'a':0.31*d,'b':0.24*d,'d':d,'skin':_skin(rgb,x,y,d)}
-        R=int(0.95*d)+3;X0,X1=max(0,int(x-R)),min(W,int(x+R));Y0,Y1=max(0,int(y-R)),min(H,int(y+R));E['box']=(X0,Y0,X1,Y1)
-        try:mk=_eye_mask(rgb,E,X0,Y0,X1,Y1)
-        except Exception:mk=None
-        E['measured']=mk is not None
-        if mk is None:   # not measurable (extreme angle, shadow): leave this eye alone rather than paint a lid that does not fit
-            E['mask']=None;E['tex']=None;out.append(E);continue
-        E['mask']=mk
-        try:   # lid texture = the surrounding skin continued across the eye (inpaint), so shading and colour match
-            roi=np.ascontiguousarray(rgb[Y0:Y1,X0:X1]);hole=(cv2.dilate(mk.astype('uint8'),np.ones((3,3),'uint8'),iterations=2)*255).astype('uint8')
-            inp=cv2.inpaint(roi,hole,max(3,int(0.12*d)),cv2.INPAINT_TELEA).astype('float32')
-            E['tex']=cv2.GaussianBlur(inp,(0,0),max(1.5,0.05*d))
-        except Exception:E['tex']=None
-        out.append(E)
-    # ONE EYE MEASURED, THE OTHER NOT (2026-11-26 owner: Mia and Leo each blinked with one eye only): the second eye got no lid at all.
-    # Cartoon eyes are the same shape, so reuse the measured eye's opening mask, moved onto the other eye's landmark.
-    if len(out)==2:
-        for i in (0,1):
-            E,P=out[i],out[1-i]
-            if E.get('mask') is not None or P.get('mask') is None:continue
-            try:
-                px0,py0,px1,py1=P['box'];dx=int(round(E['cx']-P['cx']));dy=int(round(E['cy']-P['cy']))
-                X0,Y0,X1,Y1=px0+dx,py0+dy,px1+dx,py1+dy
-                if X0<0 or Y0<0 or X1>W or Y1>H:continue
-                E['box']=(X0,Y0,X1,Y1);E['mask']=P['mask'].copy();E['measured']=False;E['copied']=True
-                mk=E['mask'];roi=np.ascontiguousarray(rgb[Y0:Y1,X0:X1]);hole=(cv2.dilate(mk.astype('uint8'),np.ones((3,3),'uint8'),iterations=2)*255).astype('uint8')
-                inp=cv2.inpaint(roi,hole,max(3,int(0.12*d)),cv2.INPAINT_TELEA).astype('float32')
-                E['tex']=cv2.GaussianBlur(inp,(0,0),max(1.5,0.05*d))
-            except Exception:E['mask']=None;E['tex']=None
+    """Two eyes. 'fit' is the measured opening; if either eye is unreadable or they do not look like a pair, both stay exactly as drawn."""
+    (x1,y1),(x2,y2)=sorted(face['eyes']);d=max(10.0,math.hypot(x2-x1,y2-y1));out=[]
+    for x,y in ((x1,y1),(x2,y2)):
+        try:fit=_measure(rgb,x,y,d)
+        except Exception:fit=None
+        out.append({'cx':x,'cy':y,'d':d,'fit':fit,'measured':fit is not None})
+    a,b=out[0]['fit'],out[1]['fit']
+    if a and b:
+        wa,wb=a['x1']-a['x0'],b['x1']-b['x0'];tilt=(y2-y1)/max(1.0,x2-x1)
+        level=abs((a['bot'][20]-b['bot'][20])+tilt*(x2-x1))
+        pair=0.62<=a['h']/b['h']<=1.6 and 0.5<=wa/wb<=2.0 and a['x1']+0.10*d<b['x0'] and level<0.20*d
+    else:pair=False
+    if not pair:
+        for E in out:E['fit']=None
     return out
-def apply(arr,eyes,blink,gaze):
-    """arr: HxWx3 uint8 (modified in place). blink 0 open..1 closed. gaze (gx,gy) in units of eye distance d."""
+def apply(arr,eyes,blink):
+    """arr: HxWx3 uint8 (modified in place). blink 0 open..1 closed. Both eyes always get the same lid."""
+    if blink<=0.02 or len(eyes)!=2 or any(E.get('fit') is None for E in eyes):return arr
+    b=float(min(1.0,blink));b=b*b*(3-2*b);H,W=arr.shape[:2]
     for E in eyes:
-        cx,cy,d=E['cx'],E['cy'],E['d'];x0,y0,x1,y1=E['box']
-        if x1-x0<8 or y1-y0<8:continue
-        mk=E.get('mask')
-        if mk is None:continue
-        roi=arr[y0:y1,x0:x1].astype('float32');h,w=roi.shape[:2]
-        if mk.shape!=(h,w):continue
-        ys,xs=np.mgrid[0:h,0:w].astype('float32')
-        gx,gy=gaze[0]*d,gaze[1]*d
-        if abs(gx)>0.05 or abs(gy)>0.05:
-            M=np.float32([[1,0,gx],[0,1,gy]]);sh=cv2.warpAffine(roi,M,(w,h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-            m=cv2.erode(mk,np.ones((3,3),'uint8'),iterations=1);m=cv2.GaussianBlur(m,(0,0),max(0.8,0.04*d))[...,None]
-            roi=roi*(1-m)+sh*m
-        if blink>0.02:
-            bl=float(min(1.0,blink));bl_s=bl*bl*(3-2*bl)
-            on=mk>0.5
-            if not on.any():continue
-            col=on.any(0);top=np.where(on.any(0),on.argmax(0),0).astype('float32');bot=np.where(col,h-1-on[::-1].argmax(0),0).astype('float32')
-            # smooth the top/bottom edge curves along x so the lid line is a clean arc
-            def sm(a_):
-                idx=np.where(col)[0]
-                if len(idx)<5:return a_
-                o=a_.copy();o[idx]=np.convolve(np.pad(a_[idx],2,mode='edge'),np.ones(5)/5,mode='valid');return o
-            top=sm(top);bot=sm(bot);hh=bot-top
-            up=top+bl_s*0.64*hh;lo=bot-bl_s*0.36*hh
-            Y=ys;soft=max(1.0,0.04*d)
-            below=np.clip((up[None,:]-Y)/soft+0.5,0,1);above=np.clip((Y-lo[None,:])/soft+0.5,0,1)
-            cov=np.maximum(below,above)
-            cover=cv2.GaussianBlur(mk*cov*col[None,:],(0,0),0.6)[...,None]
-            tex=E.get('tex')
-            lidtex=(tex if tex is not None and tex.shape[:2]==(h,w) else E['skin'][None,None,:]*np.ones((h,w,1),'float32'))
-            lidtex=lidtex*(0.98-0.03*bl)
-            roi=roi*(1-cover)+lidtex*cover
-            thick=max(1.1,0.04*d);dist=np.abs(Y-up[None,:])
-            lash=np.clip(1-dist/thick,0,1)*mk*min(1.0,bl*2.5)*col[None,:]
-            lash=cv2.GaussianBlur(lash,(0,0),0.6)[...,None]*0.80
-            roi=roi*(1-lash)+np.array([52,30,28],'float32')*lash
-        arr[y0:y1,x0:x1]=np.clip(roi,0,255).astype('uint8')
+        F=E['fit'];d=E['d'];m=0.10*d;x0=max(0,int(F['x0']-m));x1=min(W,int(F['x1']+m)+1)
+        y0=max(0,int(F['top'].min()-0.34*d));y1=min(H,int(F['bot'].max()+0.12*d)+1);roi=arr[y0:y1,x0:x1].copy();h,w=roi.shape[:2]
+        if h<6 or w<6:continue
+        xs=np.arange(x0,x1,dtype='float32');u=(xs-F['x0'])/max(1.0,F['x1']-F['x0']);uc=np.clip(u,0,1)
+        # Past the corners the lid travel fades to nothing, so no edge can appear on the nose or the hair.
+        fade=np.clip(1-np.maximum(np.maximum(-u,u-1),0)*(F['x1']-F['x0'])/m,0,1);fade=fade*fade*(3-2*fade)
+        top=np.interp(uc,U,F['top'])-y0;bot=np.interp(uc,U,F['bot'])-y0;lid=0.055*d
+        up=top-lid                                   # skin edge just above the drawn lash line
+        edge=up+(np.maximum(bot+0.012*d-up,0))*b*fade
+        ys,_=np.mgrid[0:h,0:w].astype('float32');f=roi.astype('float32')
+        # Lid skin = this character's own skin just above and just below the eye, averaged smoothly along the eye.
+        # Lashes, brows and hair are darker than skin and get no weight, so they can never smear into the lid.
+        S_,V_=_hsv(roi);ref=float(np.median(V_[ys>bot+0.03*d])) if (ys>bot+0.03*d).sum()>10 else 0.8;isskin=((V_>0.66*ref)&(S_>0.14)).astype('float32')
+        def tone(band):
+            wt=(band*isskin).sum(0)+1e-4;c=(f*(band*isskin)[...,None]).sum(0);k=max(1.5,0.16*(F['x1']-F['x0']))
+            g=cv2.GaussianBlur(np.concatenate([c,wt[:,None]],axis=1).reshape(1,w,4).astype('float32'),(0,0),k,borderType=cv2.BORDER_REPLICATE)[0];return g[:,:3]/np.maximum(g[:,3:],1e-4),float(wt.sum())
+        hi,nh=tone((ys>up-0.14*d)&(ys<up));lo,nl=tone((ys>bot+0.03*d)&(ys<bot+0.12*d))
+        if nl<6:continue
+        if nh<6:hi=lo
+        v=np.clip((ys-up)/np.maximum(bot-up,1),0,1)[...,None];skin=(0.55*hi+0.45*lo)[None]*(1-v)+(0.20*hi+0.80*lo)[None]*v   # mostly the bright skin below: the crease above is in shadow and made the lid look like a patch
+        skin=skin*(1.0-0.05*np.sin(math.pi*v))                                # a lid is round: a little darker across its middle
+        cov=np.clip(edge-ys+0.5,0,1)*np.clip((ys-up)/max(1.5,0.12*d)+0.5,0,1)*np.clip((edge-up)/1.5,0,1);cov=cv2.GaussianBlur(cov.astype('float32'),(0,0),0.5)[...,None]
+        res=f*(1-cov)+skin*cov
+        thick=max(0.9,0.026*d)*(0.55+0.45*np.sqrt(np.clip(4*uc*(1-uc),0,1)));inside=np.clip(np.minimum(u-0.03,0.97-u)/0.14,0,1)
+        lash=np.clip(1.15-np.abs(ys-edge)/thick,0,1)*inside*min(1.0,b*3)*0.85;lash=cv2.GaussianBlur(lash.astype('float32'),(0,0),0.5)[...,None]
+        res=res*(1-lash)+F['lash']*lash
+        arr[y0:y1,x0:x1]=np.clip(np.rint(res),0,255).astype('uint8')
     return arr
 class Life:
-    """Per-character timeline: blink(t) in 0..1 and gaze(t) in eye-distance units; deterministic from a seed."""
+    """Per-character blink timeline, 0 open..1 closed; deterministic from a seed."""
     def __init__(self,seed,total):
         r=random.Random(seed);self.blinks=[];t=r.uniform(0.6,1.6)
         while t<total:
             self.blinks.append(t)
             if r.random()<0.14:self.blinks.append(t+0.30)
             t+=r.uniform(2.3,5.0)
-        self.r=r;self.sac=[];t=0.0;g=(0.0,0.0)
-        while t<total+3:
-            self.sac.append((t,r.uniform(-0.028,0.028),r.uniform(-0.016,0.02)));t+=r.uniform(0.9,2.4)
     def blink(self,t,extra=()):
         v=0.0
         for b in list(self.blinks)+list(extra):
@@ -151,15 +130,3 @@ class Life:
             if x<0 or x>0.30:continue
             v=max(v,x/0.07 if x<0.07 else (1.0 if x<0.10 else max(0.0,1-(x-0.10)/0.15)))
         return v
-    def gaze(self,t,toward=0.0,away=False):
-        """toward: horizontal look direction (-1 left .. +1 right) at strength 0.09 d; micro saccades on top."""
-        gx=gy=0.0
-        cur=None
-        for s in self.sac:
-            if s[0]<=t:cur=s
-            else:break
-        if cur:
-            k=min(1.0,(t-cur[0])/0.10);k=k*k*(3-2*k)
-            idx=self.sac.index(cur);prev=self.sac[idx-1] if idx>0 else (0,0,0)
-            gx=prev[1]+(cur[1]-prev[1])*k;gy=prev[2]+(cur[2]-prev[2])*k
-        return (gx+0.085*toward,gy+(0.04 if away else 0.0))

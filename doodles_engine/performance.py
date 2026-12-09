@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 
 POLICY='dialogue-performance-v1'
-# brow lift, inner brow, eye aperture, head tilt, nod, shoulder lift.
+# brow lift, inner brow, eye aperture (kept as acting data, not drawn), head tilt, nod, shoulder lift.
 PROFILES={
  'neutral':(0,0,0,0,0,0), 'confident':(.25,-.15,.02,-.6,.25,.05),
  'deadpan':(-.12,-.1,-.22,.65,.05,.05), 'sheepish':(.2,.45,-.06,.8,.1,.3),
@@ -27,6 +27,9 @@ ALIASES={'dramatic':'excited','smug':'confident','surprised':'excited',
 
 def smooth(x):
  x=max(0.,min(1.,x));return x*x*(3-2*x)
+
+def smoothstep(x):
+ x=np.clip(x,0,1);return x*x*(3-2*x)
 
 def state(t,who,timeline):
  """Blend overlapping onset/release envelopes, including the listening character."""
@@ -96,9 +99,10 @@ def apply(rgb,R,S):
   # Move existing brow artwork; do not paint a second eyebrow or alter the lips.
   brow=np.exp(-((X-ex)/(.43*d))**4-((Y-(ey-.33*d))/(.22*d))**4)
   toward=1-np.clip(abs(X-mid)/(.65*d),0,1)
-  dy+=brow*d*(.10*S['brow']+.09*S['inner']*toward)
-  eye=np.exp(-((X-ex)/(.34*d))**4-((Y-ey)/(.24*d))**4)
-  dy-=eye*(Y-ey)*S['eye']*.6
+  # The warp ends above the eyelid. Stretching an eye around a landmark that is off-centre (always on a turned face) made it
+  # change shape with every emotion, so eyes keep their drawn outline and only blink (eyes.py).
+  # Small lift with a long ramp: a big lift next to a hard stop tore the eyebrow in two (Leo, 'panicked').
+  dy+=brow*d*(.045*S['brow']+.035*S['inner']*toward)*smoothstep((ey-.20*d-Y)/(.20*d))
  upper=(Y<max(p[1] for p in R['eyes'])+.30*d).astype('float32')
  expression=cv2.remap(original,xx+dx*upper,yy+dy*upper,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
  expression=original*(1-R['alpha'][...,None])+expression*R['alpha'][...,None]

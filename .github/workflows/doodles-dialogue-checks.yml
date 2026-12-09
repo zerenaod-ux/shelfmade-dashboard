@@ -22,4 +22,5 @@ jobs:
       - run: python -m unittest discover -s tests -p test_doodles_performance.py -v
       - run: python -m unittest discover -s tests -p test_doodles_performance_audit.py -v
       - run: python -m unittest discover -s tests -p test_doodles_pacing.py -v
-      - run: python -m py_compile doodles_engine/dialogue_pacing.py doodles_engine/performance_audit.py doodles_engine/performance.py doodles_engine/dialogue_quality.py doodles_engine/story_writer.py doodles_engine/render.py doodles_engine/gh_doodles.py doodles_engine/gh_doodles_episode.py
+      - run: python -m unittest discover -s tests -p test_doodles_eyes.py -v
+      - run: python -m py_compile doodles_engine/eyes.py doodles_engine/eye_audit.py doodles_engine/dialogue_pacing.py doodles_engine/performance_audit.py doodles_engine/performance.py doodles_engine/dialogue_quality.py doodles_engine/story_writer.py doodles_engine/render.py doodles_engine/gh_doodles.py doodles_engine/gh_doodles_episode.py

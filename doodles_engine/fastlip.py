@@ -59,7 +59,9 @@ def is_open(rgb,g):
     H,W=rgb.shape[:2];cx,cy,mw=int(g['cx']),int(g['cy']),g['mw']
     b=rgb[max(0,int(cy-.25*mw)):int(cy+.35*mw),max(0,int(cx-.4*mw)):int(cx+.4*mw)]
     if b.size==0:return False
-    L=cv2.cvtColor(b,cv2.COLOR_RGB2GRAY);return float((L<80).mean())>0.30 or float((L>205).mean())>0.04
+    L=cv2.cvtColor(b,cv2.COLOR_RGB2GRAY);sat=cv2.cvtColor(np.ascontiguousarray(b),cv2.COLOR_RGB2HSV)[...,1]
+    # Teeth are bright AND nearly colourless. Bright skin alone is not teeth: it flagged Mia's closed mouth in every shot (2026-12-08).
+    return float((L<80).mean())>0.30 or float(((L>190)&(sat<50)).mean())>0.04
 def apply(rgb,g,o):
     """Return a copy of rgb with the mouth opened by o (0 closed .. 1 wide). Works in the mouth's own tilted frame."""
     if o<=0.05:return rgb
