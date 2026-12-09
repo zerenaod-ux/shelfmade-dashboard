@@ -20,6 +20,6 @@
 ## Plan
 
 1. Watch the next daily run: it should save its state even if the pull conflicts.
-2. If the Kaggle queue keeps timing out, stop waiting after about 45 minutes and retry later the same day, so the
-   runner is not held for 3 hours.
+2. Done (Dec 9 evening): the GPU job gives up after 45 minutes in the Kaggle queue (`DOODLES_QUEUE_LIMIT_MIN`), and
+   a 1:37 PM Chicago run retries the same day, but only when the morning Kaggle stage failed (`retry_needed`).
 3. Connect the Doodles channel to vidIQ (on hold by the owner) to see what viewers share.

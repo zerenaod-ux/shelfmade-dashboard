@@ -4,6 +4,7 @@ on:
     paths: ['publish/doodles.trigger']   # on-demand single-short check; scheduled runs keep three
   schedule:
     - cron: '37 7 * * *'   # 1:30 AM Chicago (CST)
+    - cron: '37 19 * * *'  # 1:37 PM Chicago: same-day retry, runs only if the morning Kaggle stage failed
   workflow_dispatch:
     inputs:
       count:
@@ -20,6 +21,7 @@ jobs:
     timeout-minutes: 340
     env:
       DOODLES_PERFORMANCE: '1'
+      DOODLES_RETRY_ONLY: ${{ github.event.schedule == '37 19 * * *' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

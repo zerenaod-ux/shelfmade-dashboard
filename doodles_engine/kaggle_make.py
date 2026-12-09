@@ -46,10 +46,14 @@ def main(work):
     log('starting the free GPU...'); r = kg('kernels', 'push', '-p', str(kd)); log(r[-200:])
     if 'not valid' in r: raise SystemExit('Kaggle rejected the dataset: ' + r[-200:])
     t0 = time.time()
+    # 2026-12-09: on Dec 9 the kernel sat "queued" for 3 hours (no free GPU) and held the runner. A queue that long
+    # means Kaggle has no GPU for us now: give up after DOODLES_QUEUE_LIMIT_MIN (45) and let the same-day retry run.
+    queue_limit = float(os.environ.get('DOODLES_QUEUE_LIMIT_MIN', '45')) * 60
     while True:
         time.sleep(40); s = kg('kernels', 'status', f'{USER}/{KERNEL}').lower(); log(s[-60:])
         if 'complete' in s: break
         if 'error' in s or 'cancel' in s or 'fail' in s: raise SystemExit('kernel failed')
+        if 'queued' in s and time.time() - t0 > queue_limit: raise SystemExit('kernel queued too long: no free GPU right now')
         if time.time() - t0 > 3 * 3600: raise SystemExit('kernel timeout')
     tmp = work / 'k1_dl'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(); kg('kernels', 'output', f'{USER}/{KERNEL}', '-p', str(tmp))
     got = 0

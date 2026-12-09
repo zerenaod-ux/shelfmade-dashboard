@@ -1,0 +1,22 @@
+"""2026-12-09: Kaggle queue limit and the same-day retry run."""
+import json, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "doodles_engine"))
+import gh_doodles
+
+
+def test_retry_runs_only_after_a_failed_kaggle_stage_today(tmp_path, monkeypatch):
+    k = tmp_path / "kaggle-status.json"
+    monkeypatch.setattr(gh_doodles, "KSTAT", k)
+    k.write_text(json.dumps({"at": "2026-12-09T08:28:37Z", "ok": False, "fails_in_row": 1}))
+    assert gh_doodles.retry_needed("2026-12-09")
+    k.write_text(json.dumps({"at": "2026-12-09T08:28:37Z", "ok": True, "fails_in_row": 0}))
+    assert not gh_doodles.retry_needed("2026-12-09")
+    k.write_text(json.dumps({"at": "2026-12-08T08:28:37Z", "ok": False, "fails_in_row": 1}))
+    assert not gh_doodles.retry_needed("2026-12-09")  # yesterday's failure is not today's
+
+
+def test_queue_limit_is_in_the_wait_loop():
+    src = (Path(__file__).resolve().parents[1] / "doodles_engine/kaggle_make.py").read_text()
+    assert "DOODLES_QUEUE_LIMIT_MIN" in src and "kernel queued too long" in src

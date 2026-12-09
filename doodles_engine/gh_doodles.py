@@ -72,7 +72,16 @@ def note_held(sid, why):
 
 
 def run(*a, **k): return subprocess.run([sys.executable, *map(str, a)], **k)
+def retry_needed(today=None):
+    """2026-12-09: the afternoon run is a same-day retry only. It works when today's Kaggle stage failed."""
+    k = jl(KSTAT, {})
+    today = today or time.strftime('%Y-%m-%d', time.gmtime())
+    return str(k.get('at', '')).startswith(today) and not k.get('ok', True)
+
+
 def main():
+    if os.environ.get('DOODLES_RETRY_ONLY') == '1' and not retry_needed():
+        log('same-day retry not needed: the morning run did not fail on Kaggle'); return
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     try:
         n = min(n, int(json.loads(open('publish/guard.json').read()).get('doodles_count', n)))   # selfcheck lowers this when the free Kaggle GPU runs short
