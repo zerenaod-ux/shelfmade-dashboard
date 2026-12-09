@@ -99,7 +99,9 @@ def main():
             log('dialogue duration held before lip-sync:',str(error));release_used(s['id'],'dialogue duration');continue
         if run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
         def render_once(safe):
-            (work / 'short.mp4').unlink(missing_ok=True)
+            if (work / 'short.mp4').is_file():   # keep the first render and its eye report for diagnosis (2026-12-08)
+                (work / 'short.mp4').replace(work / 'short-first.mp4')
+                if (work / 'eye-audit.json').is_file(): (work / 'eye-audit.json').replace(work / 'eye-audit-first.json')
             return run(HERE / 'render.py', work, env={**os.environ, 'DOODLES_SAFE_EYES': '1' if safe else '0'}).returncode == 0 and (work / 'short.mp4').is_file()
         import eye_audit
         hold = eye_audit.gate(work, render_once, log)
