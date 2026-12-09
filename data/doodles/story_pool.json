@@ -10592,5 +10592,169 @@
   "style": "v2",
   "format": "FAKE NEWS REPORT",
   "improv": true
+ },
+ {
+  "id": "guitar-soul-sellout-rating",
+  "title": "Why Your Hobby Dies When You Get Paid \ud83d\udcb8",
+  "concept": "Leo starts charging for guitar gigs and suddenly hates playing.",
+  "insight": "Adding external rewards to an internal passion often ruins the joy.",
+  "caption": "Rate your latest hobby sellout move out of ten. #LeoAndMia",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits at the podcast desk holding a guitar. He taps it nervously.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Rate my new thousand dollar guitar, Mia!"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Leo, you are seriously just playing this for the money now."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans in, eyebrows raised. Leo adjusts the guitar strap on his shoulder.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "quick",
+      "text": "That is the whole point, genius. I am a professional artist!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "So you literally just sold your soul for a shiny Stratocaster?"
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "quick",
+      "text": "Okay but hear me out, my sound is refined now."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stands up and walks around the desk while Mia holds a cup of tea.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "beat": "snap",
+      "text": "Refined? You sound like a blender having a midlife crisis."
+     },
+     {
+      "who": "leo",
+      "feel": "intense",
+      "beat": "quick",
+      "text": "Wait, what? I practiced for six hours straight yesterday!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "And how many gigs did that professional practice actually get you?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo paces the hallway behind the desk, looking frustrated and checking his watch.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "Zero, but the potential is massive, okay? I need more gear."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "text": "You hate it, Leo. You literally told me that yesterday."
+     },
+     {
+      "who": "leo",
+      "feel": "serious",
+      "beat": "quick",
+      "text": "I said I hated the setup, not the music itself!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points to a digital clock showing a time on the wall. Leo sits back down.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "pause",
+      "text": "Anyway, your scoreboard is currently sitting at eighteen."
+     },
+     {
+      "who": "leo",
+      "feel": "upset",
+      "beat": "snap",
+      "text": "Eighteen? You are counting my failed creative choices now?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia pulls a pillow onto her lap and smiles at Leo. Everything settles down.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "I told you so. Next time: the gym."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The script features sharp banter and a relatable premise about monetizing hobbies.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "overjustification",
+  "style": "v2",
+  "format": "RATING GAME",
+  "improv": true
  }
 ]
