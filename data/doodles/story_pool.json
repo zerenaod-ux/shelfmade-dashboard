@@ -10756,5 +10756,189 @@
   "style": "v2",
   "format": "RATING GAME",
   "improv": true
+ },
+ {
+  "id": "rehearsed-fake-argument-trap",
+  "title": "Why Leo Rehearses Fake Fights in the Kitchen \ud83c\udf73",
+  "concept": "Leo practicing his winning comeback lines out loud to an empty room, only to get completely caught by Mia.",
+  "insight": "We all script imaginary arguments in the mirror so we can finally win a debate that already ended yesterday.",
+  "caption": "POV: Your friend is caught practicing a comeback in the mirror",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits leaning over the podcast desk, furiously whispering angry hand gestures into a plastic spatula while Mia sips a cup of tea.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "You\u2019re holding a spatula like a microphone?!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Only because you were pacing the hallway yelling at nothing."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stops mid-gesture, eyes wide with panic, dropping the spatula onto the desk while Mia watches calmly.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "beat": "snap",
+      "text": "Wait, why were you even listening to me?"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Because it was louder than the alarm going off!"
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "I was making a very valid point to Greg."
+     }
+    ]
+   },
+   {
+    "scene": "Leo throws his head back dramatically, clutching his headphones in fake despair as Mia smirks across the desk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "I didn't even say his name out loud!"
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "You definitely did, and my scoreboard just went up again."
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "skeptical",
+      "beat": "normal",
+      "text": "You owe me for major emotional labor right now."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward with a raised eyebrow, tapping a coffee mug on the desk while Leo crosses his arms.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "curious",
+      "beat": "snap",
+      "text": "Sure, what's the hourly rate per fake argument?"
+     },
+     {
+      "who": "leo",
+      "feel": "serious",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Twelve dollars. And a real hug."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Say less, here is exactly one hug."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stiffens up completely as Mia gives him a quick, stiff side-hug across the desk, then pulls back instantly.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "uncomfortable",
+      "beat": "snap",
+      "text": "That was a hug made of pure wire."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "It was a bear hug, you absolute flake."
+     },
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "A bear hug is literally illegal in here."
+     }
+    ]
+   },
+   {
+    "scene": "Both look down at a digital clock showing a time, shaking their heads at each other over the desk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "smug",
+      "beat": "snap",
+      "text": "Twelve dollars, plus the wire hug is coming due."
+     },
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "listener_feel": "warm",
+      "beat": "pause",
+      "text": "Next time, I am using the kitchen."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures the chaotic, hilarious reality of pacing and rehearsing fake arguments at home with your best friend.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": true
  }
 ]
