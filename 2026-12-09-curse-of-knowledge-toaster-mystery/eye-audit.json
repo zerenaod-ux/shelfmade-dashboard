@@ -1,0 +1,154 @@
+{
+ "policy": "doodles-eye-stability-v1",
+ "limits": {
+  "bridge": 13.0,
+  "unsettled": 0.06,
+  "open": 9.0,
+  "blink_seconds": 0.5,
+  "bad_bridge_frames": 2
+ },
+ "rows": [
+  {
+   "frames": 156,
+   "unsettled": 0.0,
+   "bridge_peak": 8.67,
+   "bridge_frames": 0,
+   "open_level": 1.09,
+   "lost": 0,
+   "problems": [],
+   "shot": 1,
+   "who": "leo"
+  },
+  {
+   "frames": 156,
+   "unsettled": 0.0,
+   "bridge_peak": 10.67,
+   "bridge_frames": 0,
+   "open_level": 4.51,
+   "lost": 0,
+   "problems": [],
+   "shot": 1,
+   "who": "mia"
+  },
+  {
+   "frames": 147,
+   "unsettled": 0.0,
+   "bridge_peak": 9.47,
+   "bridge_frames": 0,
+   "open_level": 3.58,
+   "lost": 0,
+   "problems": [],
+   "shot": 2,
+   "who": "leo"
+  },
+  {
+   "frames": 147,
+   "unsettled": 0.0,
+   "bridge_peak": 10.47,
+   "bridge_frames": 0,
+   "open_level": 2.54,
+   "lost": 0,
+   "problems": [],
+   "shot": 2,
+   "who": "mia"
+  },
+  {
+   "frames": 146,
+   "unsettled": 0.0,
+   "bridge_peak": 13.67,
+   "bridge_frames": 4,
+   "open_level": 1.73,
+   "lost": 0,
+   "problems": [
+    "changes over the nose between the eyes"
+   ],
+   "shot": 3,
+   "who": "leo"
+  },
+  {
+   "frames": 146,
+   "unsettled": 0.0,
+   "bridge_peak": 7.67,
+   "bridge_frames": 0,
+   "open_level": 3.0,
+   "lost": 0,
+   "problems": [],
+   "shot": 3,
+   "who": "mia"
+  },
+  {
+   "frames": 171,
+   "unsettled": 0.0,
+   "bridge_peak": 13.67,
+   "bridge_frames": 1,
+   "open_level": 2.37,
+   "lost": 0,
+   "problems": [],
+   "shot": 4,
+   "who": "leo"
+  },
+  {
+   "frames": 171,
+   "unsettled": 0.3743,
+   "bridge_peak": 8.33,
+   "bridge_frames": 0,
+   "open_level": 3.3,
+   "lost": 0,
+   "problems": [
+    "eyes do not keep their shape"
+   ],
+   "shot": 4,
+   "who": "mia"
+  },
+  {
+   "frames": 228,
+   "unsettled": 0.0,
+   "bridge_peak": 18.0,
+   "bridge_frames": 1,
+   "open_level": 2.6,
+   "lost": 0,
+   "problems": [],
+   "shot": 5,
+   "who": "leo"
+  },
+  {
+   "frames": 228,
+   "unsettled": 0.0,
+   "bridge_peak": 9.0,
+   "bridge_frames": 0,
+   "open_level": 3.17,
+   "lost": 0,
+   "problems": [],
+   "shot": 5,
+   "who": "mia"
+  },
+  {
+   "frames": 101,
+   "unsettled": 0.0,
+   "bridge_peak": 11.8,
+   "bridge_frames": 0,
+   "open_level": 1.85,
+   "lost": 0,
+   "problems": [],
+   "shot": 6,
+   "who": "leo"
+  },
+  {
+   "frames": 101,
+   "unsettled": 0.0,
+   "bridge_peak": 9.33,
+   "bridge_frames": 0,
+   "open_level": 4.14,
+   "lost": 0,
+   "problems": [],
+   "shot": 6,
+   "who": "mia"
+  }
+ ],
+ "errors": [
+  "shot 3 leo: changes over the nose between the eyes",
+  "shot 4 mia: eyes do not keep their shape"
+ ],
+ "pass": false,
+ "mouth_errors": []
+}

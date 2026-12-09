@@ -1,0 +1,1792 @@
+{
+  "policy": "dialogue-performance-v1",
+  "performance_source_sha256": "38ebcf5c2b053b9b67b6b1263011738f2268ddb44da1040e01bf0bed2edf4468",
+  "source": "dialogue feel and listener reaction",
+  "frames": 1962,
+  "samples": [
+    {
+      "time": 0.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "rest",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "rest",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 1.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.14579999999999999,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 2.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 3.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 4.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.18420830278929617,
+          "inner": 0.033492418688962945,
+          "eye": 0.033492418688962945,
+          "tilt": 0.23444693082274057,
+          "nod": 0.0508464915071141,
+          "shrug": 0.016746209344481473,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.21179169721070387,
+          "inner": 0.03850758131103706,
+          "eye": 0.03850758131103706,
+          "tilt": 0.2695530691772594,
+          "nod": 0.05776137196655559,
+          "shrug": 0.01925379065551853,
+          "role": "speaker",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 5.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.11693432862558457,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 6.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 7.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.07514253603263268,
+          "inner": 0.013662279278660486,
+          "eye": 0.013662279278660486,
+          "tilt": 0.09563595495062341,
+          "nod": 0.020493418917990728,
+          "shrug": 0.006831139639330243,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.17501316216401855,
+          "inner": -0.05833772072133951,
+          "eye": -0.05833772072133951,
+          "tilt": -0.32085746396736736,
+          "nod": 0.3143962072976175,
+          "shrug": 0.08750658108200927,
+          "role": "listener",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 8.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 9.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 10.0,
+      "shot": 0,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 11.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.22441278595144015,
+          "inner": 0.04080232471844367,
+          "eye": 0.04080232471844367,
+          "tilt": 0.28561627302910564,
+          "nod": 0.06307956975108217,
+          "shrug": 0.020401162359221833,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.1785978690080933,
+          "inner": -0.14453746616612206,
+          "eye": -0.10486853935652407,
+          "tilt": 0.3101068972108445,
+          "nod": 0.1539942056406152,
+          "shrug": 0.13180135608575883,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 12.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.11355389051207578,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.15,
+          "inner": -0.2,
+          "eye": -0.13,
+          "tilt": 0.85,
+          "nod": 0.052571245607442495,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 13.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.15,
+          "inner": -0.2,
+          "eye": -0.13,
+          "tilt": 0.85,
+          "nod": 0.05,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 14.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.39330689331167334,
+          "inner": 0.07151034423848605,
+          "eye": 0.07151034423848605,
+          "tilt": 0.5005724096694024,
+          "nod": 0.10726551635772909,
+          "shrug": 0.03575517211924303,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.14971436747245018,
+          "inner": -0.1996191566299336,
+          "eye": -0.12975245180945685,
+          "tilt": 0.8483814156772177,
+          "nod": 0.0499047891574834,
+          "shrug": 0.14971436747245018,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 15.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.006161986161445885,
+          "inner": 0.001120361120262888,
+          "eye": 0.001120361120262888,
+          "tilt": 0.007842527841840216,
+          "nod": 0.0016805416803943318,
+          "shrug": 0.000560180560131444,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.10865354398682003,
+          "inner": -0.14487139198242668,
+          "eye": -0.09416640478857737,
+          "tilt": 0.6157034159253135,
+          "nod": 0.04554126145555158,
+          "shrug": 0.10865354398682003,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 16.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.108,
+          "inner": -0.144,
+          "eye": -0.0936,
+          "tilt": 0.612,
+          "nod": 0.036,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 17.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "rest",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.08563491264670282,
+          "inner": -0.1141798835289371,
+          "eye": -0.0742169242938091,
+          "tilt": 0.4852645049979826,
+          "nod": 0.028544970882234275,
+          "shrug": 0.08563491264670282,
+          "role": "rest",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 18.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.3832173248039169,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.5322462844498846,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 19.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 20.0,
+      "shot": 1,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 21.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.08856840267975377,
+          "inner": -0.02952280089325126,
+          "eye": -0.02952280089325126,
+          "tilt": -0.16237540491288194,
+          "nod": 0.11809120357300504,
+          "shrug": 0.044284201339876886,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.356636265475665,
+          "inner": 0.0014733089772330974,
+          "eye": 0.0014733089772330974,
+          "tilt": 0.07181899803490516,
+          "nod": 0.2308860971589923,
+          "shrug": 0.08274443474764782,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 22.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.11147802782164182,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 23.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 24.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.30557400928673956,
+          "inner": -0.05641366325293653,
+          "eye": 0.06111480185734791,
+          "tilt": -0.28206831626468265,
+          "nod": 0.38923352679399165,
+          "shrug": 0.14103415813234133,
+          "role": "listener",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.561845722988957,
+          "inner": -0.053363696117636736,
+          "eye": 0.10987028320220278,
+          "tilt": -0.21684125267641127,
+          "nod": 0.5780850414810399,
+          "shrug": 0.20837508216175052,
+          "role": "speaker",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 25.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.46799999999999997,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 26.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.46799999999999997,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 27.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.5565631186110048,
+          "inner": -0.10275011420510859,
+          "eye": 0.11131262372220099,
+          "tilt": -0.513750571025543,
+          "nod": 0.5614746474834238,
+          "shrug": 0.2568752855127715,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.4037750658397335,
+          "inner": 0.09605508056750657,
+          "eye": 0.08075501316794671,
+          "tilt": -0.13285387985403985,
+          "nod": 0.3763991541610944,
+          "shrug": 0.19605998826752385,
+          "role": "listener",
+          "feel": "concerned"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 28.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.6989271661703129,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.144,
+          "inner": 0.324,
+          "eye": 0.0288,
+          "tilt": 0.36,
+          "nod": 0.09290354947248466,
+          "shrug": 0.08639999999999999,
+          "role": "listener",
+          "feel": "concerned"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 29.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.144,
+          "inner": 0.324,
+          "eye": 0.0288,
+          "tilt": 0.36,
+          "nod": 0.08639999999999999,
+          "shrug": 0.08639999999999999,
+          "role": "listener",
+          "feel": "concerned"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 30.0,
+      "shot": 2,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.144,
+          "inner": 0.324,
+          "eye": 0.0288,
+          "tilt": 0.36,
+          "nod": 0.08639999999999999,
+          "shrug": 0.08639999999999999,
+          "role": "listener",
+          "feel": "concerned"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 31.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.4839513301793888,
+          "inner": 0.005517104746288783,
+          "eye": 0.09208337460789193,
+          "tilt": 0.1217233522911605,
+          "nod": 0.30472556635701986,
+          "shrug": 0.12741398097385292,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.14792240952332153,
+          "inner": -0.01855709837007981,
+          "eye": -0.07501310538390968,
+          "tilt": 0.6803301110712578,
+          "nod": 0.06679381430715693,
+          "shrug": 0.12797754094720815,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 32.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.10808173540049247,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.15,
+          "inner": -0.2,
+          "eye": -0.13,
+          "tilt": 0.85,
+          "nod": 0.05003784046319096,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 33.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.15,
+          "inner": -0.2,
+          "eye": -0.13,
+          "tilt": 0.85,
+          "nod": 0.05,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 34.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.15,
+          "inner": -0.2,
+          "eye": -0.13,
+          "tilt": 0.85,
+          "nod": 0.05,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 35.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.12461199895767294,
+          "inner": 0.022656727083213264,
+          "eye": 0.022656727083213264,
+          "tilt": 0.15859708958249283,
+          "nod": 0.03398509062481989,
+          "shrug": 0.011328363541606632,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.1212164241318744,
+          "inner": -0.1616218988424992,
+          "eye": -0.10505423424762449,
+          "tilt": 0.6868930700806215,
+          "nod": 0.047129514259475855,
+          "shrug": 0.1212164241318744,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 36.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.108,
+          "inner": -0.144,
+          "eye": -0.0936,
+          "tilt": 0.612,
+          "nod": 0.036,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 37.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.108,
+          "inner": -0.144,
+          "eye": -0.0936,
+          "tilt": 0.612,
+          "nod": 0.036,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 38.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.181169384013484,
+          "inner": -0.06038979467116134,
+          "eye": -0.06038979467116134,
+          "tilt": -0.3321438706913874,
+          "nod": 0.25384369021461317,
+          "shrug": 0.090584692006742,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.26903945245643024,
+          "inner": -0.10709512547873475,
+          "eye": -0.09896798174854768,
+          "tilt": -0.3626241862206872,
+          "nod": 0.35836578351804876,
+          "shrug": 0.1432273802248441,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 39.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.2969594103753108,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.41244362552126507,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 40.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 41.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 42.0,
+      "shot": 3,
+      "states": {
+        "leo": {
+          "brow": 0.216,
+          "inner": -0.072,
+          "eye": -0.072,
+          "tilt": -0.396,
+          "nod": 0.288,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "amused"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 43.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.0035880010699578507,
+          "inner": -0.001196000356652617,
+          "eye": -0.001196000356652617,
+          "tilt": -0.006578001961589393,
+          "nod": 0.004784001426610468,
+          "shrug": 0.0017940005349789253,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.3944053328577965,
+          "inner": 0.06914288803688541,
+          "eye": 0.06914288803688541,
+          "tilt": 0.48649188366789087,
+          "nod": 0.1487409071993187,
+          "shrug": 0.03789366723136664,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 44.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 45.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 46.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 47.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 48.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 49.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.06955108209709773,
+          "inner": 0.012645651290381405,
+          "eye": 0.012645651290381405,
+          "tilt": 0.08851955903266982,
+          "nod": 0.018968476935572104,
+          "shrug": 0.006322825645190703,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.3527940247578636,
+          "inner": 0.024227539569670248,
+          "eye": 0.03652192276865217,
+          "tilt": 0.5647693798121106,
+          "nod": 0.09781322534941499,
+          "shrug": 0.05602228120977055,
+          "role": "listener",
+          "feel": "curious"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 50.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.39370530510331175,
+          "inner": 0.07158278274605667,
+          "eye": 0.07158278274605667,
+          "tilt": 0.5010794792223967,
+          "nod": 0.1286921306805452,
+          "shrug": 0.035791391373028336,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.1514254922843064,
+          "inner": -0.19842384592954745,
+          "eye": -0.12882947381532567,
+          "tilt": 0.8479950393074391,
+          "nod": 0.060205516010797044,
+          "shrug": 0.14933940601458973,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 51.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.396,
+          "inner": 0.072,
+          "eye": 0.072,
+          "tilt": 0.504,
+          "nod": 0.108,
+          "shrug": 0.036,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.15,
+          "inner": -0.2,
+          "eye": -0.13,
+          "tilt": 0.85,
+          "nod": 0.05,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 52.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.393943081651912,
+          "inner": 0.07162601484580218,
+          "eye": 0.07162601484580218,
+          "tilt": 0.5013821039206152,
+          "nod": 0.10743902226870328,
+          "shrug": 0.03581300742290109,
+          "role": "rest",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.1492208642620879,
+          "inner": -0.19896115234945053,
+          "eye": -0.12932474902714283,
+          "tilt": 0.8455848974851646,
+          "nod": 0.04974028808736263,
+          "shrug": 0.1492208642620879,
+          "role": "rest",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 53.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.8426603861303059,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.6067154780138202,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 54.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.46799999999999997,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 55.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.46799999999999997,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 56.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.46799999999999997,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 57.0,
+      "shot": 4,
+      "states": {
+        "leo": {
+          "brow": 0.65,
+          "inner": -0.12,
+          "eye": 0.13,
+          "tilt": -0.6,
+          "nod": 0.65,
+          "shrug": 0.3,
+          "role": "speaker",
+          "feel": "excited"
+        },
+        "mia": {
+          "brow": 0.46799999999999997,
+          "inner": -0.08639999999999999,
+          "eye": 0.0936,
+          "tilt": -0.432,
+          "nod": 0.46799999999999997,
+          "shrug": 0.216,
+          "role": "listener",
+          "feel": "excited"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 58.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.46292847921683344,
+          "inner": 0.02140839366286609,
+          "eye": 0.0872828810810092,
+          "tilt": 0.21309826356148004,
+          "nod": 0.2731964616736562,
+          "shrug": 0.10556345871355913,
+          "role": "listener",
+          "feel": "curious"
+        },
+        "mia": {
+          "brow": 0.1233170404467639,
+          "inner": -0.022766222851710254,
+          "eye": 0.024663408089352783,
+          "tilt": -0.11383111425855129,
+          "nod": 0.1233170404467639,
+          "shrug": 0.056915557129275644,
+          "role": "speaker",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 59.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.17404649860649007,
+          "inner": 0.031644817928452744,
+          "eye": 0.031644817928452744,
+          "tilt": 0.22151372549916917,
+          "nod": 0.047467226892679105,
+          "shrug": 0.015822408964226372,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.06053277310732089,
+          "inner": -0.08071036414309453,
+          "eye": -0.05246173669301145,
+          "tilt": 0.3430190476081517,
+          "nod": 0.021992807201788693,
+          "shrug": 0.06053277310732089,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 60.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.108,
+          "inner": -0.144,
+          "eye": -0.0936,
+          "tilt": 0.612,
+          "nod": 0.03633307687718869,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 61.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.0,
+          "inner": 0.0,
+          "eye": 0.0,
+          "tilt": 0.0,
+          "nod": 0.0,
+          "shrug": 0.0,
+          "role": "speaker",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.108,
+          "inner": -0.144,
+          "eye": -0.0936,
+          "tilt": 0.612,
+          "nod": 0.036,
+          "shrug": 0.108,
+          "role": "listener",
+          "feel": "skeptical"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 62.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.12000346141451068,
+          "inner": 0.06666858967472816,
+          "eye": -0.040001153804836896,
+          "tilt": 0.30000865353627676,
+          "nod": 0.3459558893686021,
+          "shrug": 0.040001153804836896,
+          "role": "listener",
+          "feel": "warm"
+        },
+        "mia": {
+          "brow": 0.28578290579927507,
+          "inner": -0.10325808408766612,
+          "eye": -0.09952609685997585,
+          "tilt": -0.4639569611393629,
+          "nod": 0.4831599959523611,
+          "shrug": 0.14689001064359142,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 63.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.1296,
+          "inner": 0.072,
+          "eye": -0.043199999999999995,
+          "tilt": 0.324,
+          "nod": 0.288,
+          "shrug": 0.043199999999999995,
+          "role": "listener",
+          "feel": "warm"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 64.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.1296,
+          "inner": 0.072,
+          "eye": -0.043199999999999995,
+          "tilt": 0.324,
+          "nod": 0.288,
+          "shrug": 0.043199999999999995,
+          "role": "listener",
+          "feel": "warm"
+        },
+        "mia": {
+          "brow": 0.3,
+          "inner": -0.1,
+          "eye": -0.1,
+          "tilt": -0.55,
+          "nod": 0.4,
+          "shrug": 0.15,
+          "role": "speaker",
+          "feel": "amused"
+        }
+      },
+      "outside_mask_delta": 0
+    },
+    {
+      "time": 65.0,
+      "shot": 5,
+      "states": {
+        "leo": {
+          "brow": 0.031425462611722306,
+          "inner": 0.017458590339845727,
+          "eye": -0.010475154203907435,
+          "tilt": 0.07856365652930576,
+          "nod": 0.06983436135938291,
+          "shrug": 0.010475154203907435,
+          "role": "rest",
+          "feel": "neutral"
+        },
+        "mia": {
+          "brow": 0.07274412641602386,
+          "inner": -0.02424804213867462,
+          "eye": -0.02424804213867462,
+          "tilt": -0.13336423176271042,
+          "nod": 0.09699216855469849,
+          "shrug": 0.03637206320801193,
+          "role": "rest",
+          "feel": "neutral"
+        }
+      },
+      "outside_mask_delta": 0
+    }
+  ],
+  "outside_masks_max_delta": 0,
+  "human_visual_review_completed": false
+}

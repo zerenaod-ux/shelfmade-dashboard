@@ -1,0 +1,151 @@
+{
+ "policy": "doodles-eye-stability-v1",
+ "limits": {
+  "bridge": 13.0,
+  "unsettled": 0.06,
+  "open": 9.0,
+  "blink_seconds": 0.5,
+  "bad_bridge_frames": 2
+ },
+ "rows": [
+  {
+   "frames": 156,
+   "unsettled": 0.0,
+   "bridge_peak": 9.13,
+   "bridge_frames": 0,
+   "open_level": 1.69,
+   "lost": 0,
+   "problems": [],
+   "shot": 1,
+   "who": "leo"
+  },
+  {
+   "frames": 156,
+   "unsettled": 0.0,
+   "bridge_peak": 9.67,
+   "bridge_frames": 0,
+   "open_level": 4.83,
+   "lost": 0,
+   "problems": [],
+   "shot": 1,
+   "who": "mia"
+  },
+  {
+   "frames": 147,
+   "unsettled": 0.0,
+   "bridge_peak": 12.67,
+   "bridge_frames": 0,
+   "open_level": 2.94,
+   "lost": 0,
+   "problems": [],
+   "shot": 2,
+   "who": "leo"
+  },
+  {
+   "frames": 147,
+   "unsettled": 0.0,
+   "bridge_peak": 7.33,
+   "bridge_frames": 0,
+   "open_level": 2.98,
+   "lost": 0,
+   "problems": [],
+   "shot": 2,
+   "who": "mia"
+  },
+  {
+   "frames": 146,
+   "unsettled": 0.0,
+   "bridge_peak": 13.67,
+   "bridge_frames": 1,
+   "open_level": 1.62,
+   "lost": 0,
+   "problems": [],
+   "shot": 3,
+   "who": "leo"
+  },
+  {
+   "frames": 146,
+   "unsettled": 0.0,
+   "bridge_peak": 17.47,
+   "bridge_frames": 1,
+   "open_level": 3.69,
+   "lost": 0,
+   "problems": [],
+   "shot": 3,
+   "who": "mia"
+  },
+  {
+   "frames": 171,
+   "unsettled": 0.0,
+   "bridge_peak": 12.33,
+   "bridge_frames": 0,
+   "open_level": 2.77,
+   "lost": 0,
+   "problems": [],
+   "shot": 4,
+   "who": "leo"
+  },
+  {
+   "frames": 171,
+   "unsettled": 0.3743,
+   "bridge_peak": 14.67,
+   "bridge_frames": 1,
+   "open_level": 3.57,
+   "lost": 0,
+   "problems": [
+    "eyes do not keep their shape"
+   ],
+   "shot": 4,
+   "who": "mia"
+  },
+  {
+   "frames": 228,
+   "unsettled": 0.0,
+   "bridge_peak": 16.0,
+   "bridge_frames": 1,
+   "open_level": 2.88,
+   "lost": 0,
+   "problems": [],
+   "shot": 5,
+   "who": "leo"
+  },
+  {
+   "frames": 228,
+   "unsettled": 0.0,
+   "bridge_peak": 7.67,
+   "bridge_frames": 0,
+   "open_level": 3.32,
+   "lost": 0,
+   "problems": [],
+   "shot": 5,
+   "who": "mia"
+  },
+  {
+   "frames": 101,
+   "unsettled": 0.0,
+   "bridge_peak": 11.33,
+   "bridge_frames": 0,
+   "open_level": 1.88,
+   "lost": 0,
+   "problems": [],
+   "shot": 6,
+   "who": "leo"
+  },
+  {
+   "frames": 101,
+   "unsettled": 0.0,
+   "bridge_peak": 7.0,
+   "bridge_frames": 0,
+   "open_level": 4.85,
+   "lost": 0,
+   "problems": [],
+   "shot": 6,
+   "who": "mia"
+  }
+ ],
+ "errors": [
+  "shot 4 mia: eyes do not keep their shape"
+ ],
+ "pass": false,
+ "mouth_errors": []
+}
