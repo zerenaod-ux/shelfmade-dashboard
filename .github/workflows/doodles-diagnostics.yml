@@ -1,0 +1,30 @@
+name: doodles-diagnostics
+# Copies a held Short's diagnosis files (artifact of a doodles run) to the doodles-diagnostics branch, so they can be
+# read with git. Never posts anything.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: 'Doodles run id', required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: doodles-held-${{ github.event.inputs.run_id }}
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: held
+      - name: Push to the diagnostics branch
+        run: |
+          cd held
+          ffmpeg -version >/dev/null 2>&1 || sudo apt-get install -y -qq ffmpeg >/dev/null
+          for v in $(find . -name 'short*.mp4'); do d=$(dirname "$v"); b=$(basename "$v" .mp4)
+            ffmpeg -v error -y -i "$v" -vf "fps=4,scale=360:-2" "$d/${b}-%03d.jpg"; done
+          git init -q; git checkout -q -b doodles-diagnostics
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "held short ${{ github.event.inputs.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:doodles-diagnostics
