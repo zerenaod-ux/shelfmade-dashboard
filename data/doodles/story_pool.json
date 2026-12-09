@@ -10389,5 +10389,208 @@
   "style": "v2",
   "format": "MINI MYSTERY",
   "improv": true
+ },
+ {
+  "id": "how-it-felt-to-get-two-stars",
+  "title": "How It Felt to Get Two Stars \ud83c\udf5d",
+  "concept": "Overreacting to feedback by treating a minor family rating like a dramatic trial.",
+  "insight": "We process small personal rejections much faster when we turn them into a public spectacle.",
+  "caption": "When your cooking gets reviewed by the group chat jury.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo and Mia sit angled toward each other. A coffee mug sits on the desk while Leo points dramatically at Mia.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "Breaking news: my life is literally over."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "Who is the lead anchor here?",
+      "listener_feel": "skeptical"
+     },
+     {
+      "who": "leo",
+      "feel": "serious",
+      "beat": "quick",
+      "text": "I am. You are the prime suspect.",
+      "listener_feel": "curious"
+     }
+    ]
+   },
+   {
+    "scene": "Mia rests her elbows on the desk where a digital clock showing a time glows brightly.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "playful",
+      "beat": "snap",
+      "text": "Okay, but where is our news ticker?",
+      "listener_feel": "skeptical"
+     },
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "quick",
+      "text": "At the bottom of your tiny brain!",
+      "listener_feel": "excited"
+     },
+     {
+      "who": "mia",
+      "feel": "calm",
+      "beat": "quick",
+      "text": "Super rude. I object to that.",
+      "listener_feel": "amused"
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans toward his mic while a cup of tea sits near his hand.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "stern",
+      "beat": "snap",
+      "text": "Objection overruled by the Supreme Court of Leo!",
+      "listener_feel": "amused"
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "beat": "quick",
+      "text": "Wait, so you are the judge now?",
+      "listener_feel": "curious"
+     },
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "quick",
+      "text": "Guilty! You rated my pasta two out of ten!",
+      "listener_feel": "concerned"
+     }
+    ]
+   },
+   {
+    "scene": "An alarm going off flashes silently on the news desk between them.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "I deny the felony of bad noodles.",
+      "listener_feel": "skeptical"
+     },
+     {
+      "who": "leo",
+      "feel": "offended",
+      "beat": "quick",
+      "text": "Felony? I am the real victim here!",
+      "listener_feel": "amused"
+     },
+     {
+      "who": "mia",
+      "feel": "teasing",
+      "beat": "quick",
+      "text": "You are just a dramatic prosecutor, bro.",
+      "listener_feel": "skeptical"
+     }
+    ]
+   },
+   {
+    "scene": "Leo shifts back in his seat as a coffee mug sits near his notebook.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "intense",
+      "beat": "snap",
+      "text": "And the jury is your own mom!",
+      "listener_feel": "excited"
+     },
+     {
+      "who": "mia",
+      "feel": "serious",
+      "beat": "quick",
+      "text": "She will literally cut off your Wi-Fi.",
+      "listener_feel": "concerned"
+     },
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "quick",
+      "text": "Then she is a totally malicious witness!",
+      "listener_feel": "amused"
+     }
+    ]
+   },
+   {
+    "scene": "A digital clock showing a time sits on the desk while Mia smiles dryly.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "dry",
+      "beat": "quick",
+      "text": "That makes score sixteen on my told-you-so board.",
+      "listener_feel": "concerned"
+     },
+     {
+      "who": "leo",
+      "feel": "outraged",
+      "beat": "snap",
+      "text": "Wait, your mom voted too?",
+      "listener_feel": "excited"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "Her news alert rated your cooking one star.",
+      "listener_feel": "skeptical"
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "complete-conversation-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 6,
+   "hook": 7,
+   "spoken": 7,
+   "relatable": 6,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It has fun banter about the pasta rating, but the back-and-forth gets slightly repetitive toward the middle.",
+   "scores": {
+    "i": 0,
+    "funny": 6,
+    "hook": 7,
+    "spoken": 7,
+    "relatable": 6,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": true
  }
 ]
