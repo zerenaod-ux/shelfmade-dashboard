@@ -30,8 +30,13 @@ def pages(tok, path):
 
 
 def secs(d):
-    m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', d)
-    return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
+    """ISO 8601 length in seconds, or None when YouTube has no length yet.
+    2026-12-10: 'P0D' (a scheduled or still processing upload) and day lengths like 'P1DT2H' crashed the whole channel run every day since 2026-12-04."""
+    m = re.fullmatch(r'P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?', d or '')
+    if not m:
+        return None
+    total = int(m.group(1) or 0) * 86400 + int(m.group(2) or 0) * 3600 + int(m.group(3) or 0) * 60 + int(m.group(4) or 0)
+    return total or None
 
 
 def run(b, budget):
@@ -43,7 +48,10 @@ def run(b, budget):
     vids = {}
     for i in range(0, len(ids), 50):
         for v in call(tok, 'videos?part=contentDetails&id=' + ','.join(ids[i:i + 50]))['items']:
-            vids[v['id']] = 'Shorts' if secs(v['contentDetails']['duration']) <= 180 else 'Full videos'
+            n = secs(v.get('contentDetails', {}).get('duration'))
+            if n is None:
+                continue   # no length yet: it is sorted on a later day
+            vids[v['id']] = 'Shorts' if n <= 180 else 'Full videos'
     have = {p['snippet']['title']: p['id'] for p in pages(tok, 'playlists?part=snippet&mine=true&maxResults=50')}
     added = 0
     for kind in ('Full videos', 'Shorts'):
@@ -69,12 +77,13 @@ def run(b, budget):
     return budget
 
 
-bad, budget = [], CAP
-for b in ('mindlore', 'shelfmade', 'doodles'):
-    try:
-        budget = run(b, budget)
-    except Exception as e:
-        bad.append('%s: %s' % (b, str(e)[:120]))
-open('alert.md', 'w').write('\n'.join('- ' + x for x in bad))
-if bad:
-    print('PROBLEMS', bad); sys.exit(1)
+if __name__ == '__main__':
+    bad, budget = [], CAP
+    for b in ('mindlore', 'shelfmade', 'doodles'):
+        try:
+            budget = run(b, budget)
+        except Exception as e:
+            bad.append('%s: %s' % (b, str(e)[:120]))
+    open('alert.md', 'w').write('\n'.join('- ' + x for x in bad))
+    if bad:
+        print('PROBLEMS', bad); sys.exit(1)
