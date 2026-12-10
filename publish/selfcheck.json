@@ -1,26 +1,26 @@
 {
- "at": "2026-12-09T22:50:37+00:00",
+ "at": "2026-12-10T05:05:06+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 7 h ago"
+   "text": "updated 1 h ago"
   },
   {
    "name": "Doodles daily run",
-   "ok": false,
-   "text": "last: failure 2026-12-09T12:46"
+   "ok": true,
+   "text": "last: success 2026-12-09T22:42"
   },
   {
    "name": "Best-of-3 judge",
    "ok": true,
-   "text": "51 stories carry a judge note"
+   "text": "52 stories carry a judge note"
   },
   {
    "name": "Kaggle GPU",
-   "ok": false,
-   "text": "ok=False, checked 4 h ago"
+   "ok": true,
+   "text": "ok=True, checked 5 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -75,22 +75,22 @@
   {
    "name": "Viral DNA study",
    "ok": true,
-   "text": "last: success 2026-12-03"
+   "text": "last: success 2026-12-09"
   },
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 3 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 1 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Posting: doodles",
-   "ok": true,
-   "text": "newest public video 27 h ago"
+   "ok": false,
+   "text": "newest public video 33 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": false,
-   "text": "50.8 h used in 7 days, stories/day cap 2"
+   "text": "52.9 h used in 7 days, stories/day cap 2"
   },
   {
    "name": "No module shadowing",
