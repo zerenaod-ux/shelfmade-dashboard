@@ -43,3 +43,4 @@ No paid services: vidIQ free account per channel, YouTube, free tools only.
 - Dec 9, built: MindLore S12 micro test (3 per 14 days), belief-flip hooks, 30 s default, search titles, send line.
   ShelfMade back to classic books, 20 to 30 s Shorts, quote titles, long video paused. Check on Dec 23.
 - Dec 9, built: Doodles 25 to 35 s Shorts, feeling hook and titles, feelings topic pool, sendable last line, long episodes paused.
+- Dec 10, study 2 (How It Ticks, machine Shorts): build-up videos won ("How Two Simple Wheels Led to the Invention of Modern Gearboxes" 2.4M; "How a Kettle Becomes a Steam Engine" 445k on a 4.4k channel). Built: build-up hook style and "How X Becomes Y" titles. Details: content-engine docs/vidiq/how-it-ticks-viral-study-2026-12-10.md.
