@@ -9,7 +9,7 @@ Real data only (YouTube API and Buffer). n/a = the platform does not give that n
 | doodles | youtube | 1,572 (+3) | 54 (0) | 81 (0) | 3 (0) | 86 | 2026-12-10 |
 | mindlore | instagram | 271 (-23) | 0 (0) | 0 (0) | n/a | 22 | 2026-12-10 |
 | mindlore | tiktok | 863 (-147) | 22 (0) | 0 (-1) | n/a | 22 | 2026-12-10 |
-| mindlore | youtube | 8,005 (+106) | 139 (0) | 114 (+2) | 12 (0) | 213 | 2026-12-10 |
+| mindlore | youtube | 8,115 (+216) | 140 (+1) | 121 (+9) | 12 (0) | 213 | 2026-12-10 |
 | shelfmade | instagram | 597 (+42) | 0 (0) | 0 (0) | n/a | 27 | 2026-12-10 |
 | shelfmade | tiktok | 1,127 (-31) | 9 (0) | 0 (0) | n/a | 15 | 2026-12-10 |
-| shelfmade | youtube | 4,257 (+74) | 130 (+2) | 102 (-1) | 11 (0) | 233 | 2026-12-10 |
+| shelfmade | youtube | 4,214 (+31) | 130 (+2) | 106 (+3) | 11 (0) | 234 | 2026-12-10 |
