@@ -29,6 +29,23 @@ CONTRAST = re.compile(r"\b(ancient|past|years? ago|centur(?:y|ies)|then|once|use
 YEAR = re.compile(r"\b(1[0-9]{3}|20[0-2][0-9])s?\b")
 STOP = set('a an the and or but of to in on at for with from by is are was were be been it its this that these those you your we our they their he she his her i me my as if so than then there here do does did not no yes can could would should will just very really also about into over under up down out more most some any all each every one what why how who when'.split())
 
+MICRO = ('\nMICRO SHORT (8-15 seconds, STRICT): ONE narration of 30-45 words, 3-5 short sentences. ONE bold, true, surprising claim about the viewer\'s mind, '
+         'then who found it (a real named researcher or institution and a year, with a number), then one line that loops back to the first words. '
+         'Use ONLY findings you are certain are real and well known. Never invent a study, a name or a number. Return the "claims" field with at least 2 real claims.\n')
+
+def check_micro(d):
+    """Lighter rules for the 8-15 s single-claim test (S12): you/your opening, a year, a number, a named source, no filler."""
+    narr = str(d.get('narration', '')); sents = sentences(narr); bad = []
+    if not 3 <= len(sents) <= 6: bad.append('use 3-5 short sentences')
+    if not re.search(r"\b(you|your|you're)\b", sents[0] if sents else '', re.I): bad.append('the FIRST sentence must speak to the viewer with you/your')
+    if not YEAR.search(narr): bad.append('name the year of the research')
+    if not re.search(r"\d|percent|million|billion|hours|times", narr): bad.append('include at least one real number')
+    if BANNED.search(narr): bad.append('remove filler: "%s"' % BANNED.search(narr).group(0))
+    cl = [c for c in (d.get('claims') or []) if isinstance(c, dict) and c.get('who')]
+    if len(cl) < 2: bad.append('add "claims": at least 2 real checkable claims with who/year/place')
+    elif not any((re.findall(r"[A-Za-z!'-]+", str(c['who'])) or [''])[-1].lower() in narr.lower() for c in cl): bad.append('name the researcher or institution from "claims" in the narration')
+    return bad
+
 def sentences(t): return [s.strip() for s in re.split(r'(?<=[.!?])\s+', re.sub(r'\s+', ' ', t).strip()) if s.strip()]
 def toks(t): return [w for w in re.findall(r"[a-z']+", t.lower()) if w not in STOP and len(w) > 2]
 

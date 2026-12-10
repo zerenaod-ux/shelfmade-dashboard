@@ -31,7 +31,15 @@ plus 9 minute long videos that get 0 to 4 views.
 Check around Dec 23. Success: average watched above 60%, shares above zero, at least one Short above 500 views.
 
 ## Status
-- Data pulled and saved: done. Changes 1 to 6: next, in the ShelfMade generator.
+- Data pulled and saved: done.
+- Built Dec 9 (shelfmade-whiteboard, the daily ShelfMade builder):
+  - Changes 1 and 6: `WB_BOOKS=1`. `wb_auto.pick_book` picks a classic book from books.json not used in the last 30 videos; philosophy, stoicism and strategy authors 70% of the time.
+  - Change 2: Shorts are 2 panels of 3 sentences (about 60 words). Length rule 18 to 38 s (was 40 to 59 s).
+  - Change 3: the first sentence names the author and the book's boldest claim.
+  - Change 4: title is "Author: the claim" with one emoji; the How/Why rule is off in book mode.
+  - Share line in the post text: "Send this to someone who needs this line today."
+  - Change 5: the daily 9 minute video is off. A manual run with only=long still builds one.
+- Tests: tests/test_vidiq_plan_2026_12_09.py.
 
 ---
 

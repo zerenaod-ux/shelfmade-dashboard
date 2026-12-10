@@ -49,6 +49,9 @@ def pick_theme(h):
         best = sorted(cand, key=lambda t: -float(w.get(t, 0)))
         if w.get(best[0]): return best[0]
     return random.choice(cand)
+# vidIQ 2026-12-09: the one MindLore hit (1,023 views, "Your Kids Expect Shock") opened by breaking a belief the viewer holds.
+HOOK_FLIP = ('\nHOOK (STRICT): the first sentence states a common belief the viewer holds, starting with "You think" or "You believe" '
+             '(for example "You think kids love happy endings."). The second sentence breaks it with what research actually found. The surprise must arrive by second 3.\n')
 def one(llm_call):
     import story_rules
     h = hist(); theme = pick_theme(h)
@@ -56,14 +59,14 @@ def one(llm_call):
     recent = [i['title'] for i in h['items'][-15:]]
     _recent_words = set(w for t in recent[-10:] for w in re.findall(r'[a-z]{4,}', t.lower()))   # DIVERSITY (owner 2026-11-15: topics and openings repeated)
     # H1b TEST: our data says <=30s Shorts win ~7x; make the first 3 of every 14 days short (~30s), measured later by the scoreboard
-    _lo, _hi, exp = 140, 200, ''
-    try:
+    # vidIQ 2026-12-09 (docs/vidiq/mindlore-2026-12-09.md): viewers left after about 23 s of 50-70 s Shorts. MindLore is now about 30 s by default (70-90 words).
+    # S12 TEST (docs/vidiq/VIRAL-STUDY-LOOP.md): small psychology channels got 300k-1.5M views with 8-12 s single-claim Shorts. 3 of every 14 days are 30-45 word micro Shorts, measured later.
+    _lo, _hi, exp, _words = 60, 100, '', '70-90'
+    if not SM:
         try:
-            import exp_eval; _q = exp_eval.quota(BRAND)   # H1c verdict: win -> 7, lose -> 0, else 3 per 14 days
-        except Exception: _q = 3
-        _cut = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
-        if sum(1 for i in h['items'] if i.get('exp') == 's30' and i.get('date', '') >= _cut) < _q: exp = 's30'; _lo, _hi = 60, 100
-    except Exception: pass
+            _cut = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
+            if sum(1 for i in h['items'] if i.get('exp') == 's12' and i.get('date', '') >= _cut) < 3: exp = 's12'; _lo, _hi, _words = 25, 50, '30-45'
+        except Exception: pass
     radar = ''
     try:
         r = load(B / 'data/radar/mindlore.json', {}); radar = '\nToday\'s winning pattern on YouTube (borrow the pattern, never the words): %s' % ((r.get('hook_patterns') or [''])[0])
@@ -73,11 +76,11 @@ def one(llm_call):
     except Exception: pass
     chan = ('ShelfMade, a channel that explains classic books for modern readers: the Short is "a classic book vs today", what this old book said and what later research found. THEME BOOK' if SM else 'MindLore, a psychology channel about how your mind works, explained with real research and how people lived long ago. THEME')
     base = ('You write a 60-70 second vertical Short for %s: %s.%s\n'
-            'Titles already used, do not repeat: %s.\nDIVERSITY (STRICT): the subject must be clearly DIFFERENT from every one of the last 10 titles above (different body part, animal, event or habit; no repeated key words such as face, shock, surprise, play, joy, kids if they appear above). Also vary the opening angle: study, history fact or everyday habit.\n' % (chan, theme, radar, recent) + (story_rules.rules('shelfmade' if SM else 'mindlore', short=True).replace('ONE narration of 150-190 words (about 60-70 seconds)', 'ONE narration of 70-90 words (about 30 seconds, ONE idea only, hook in the first 5 words)') if exp else story_rules.rules('shelfmade' if SM else 'mindlore', short=True)) +
-            'Return JSON: {"public_title": "a \"How X works\" or \"Why X ...\" title, 4-8 words, plain words, ending with ONE fitting emoji (for example How Habits Really Form 🤔, Why Your Stomach Knots Up 😬); owner decision 2026-11-11: this style is what people want to hear; never a yes/no question, no hashtags", "hook": "the exact first sentence of the narration", "thumb": "2-5 WORD CAPS HEADLINE", '
-            '"narration": "'+("70-90" if exp else "150-190")+' words, first sentence EXACTLY the hook", "claims": [{"claim":"...","who":"...","year":"...","place":"..."}]}.')
+            'Titles already used, do not repeat: %s.\nDIVERSITY (STRICT): the subject must be clearly DIFFERENT from every one of the last 10 titles above (different body part, animal, event or habit; no repeated key words such as face, shock, surprise, play, joy, kids if they appear above). Also vary the opening angle: study, history fact or everyday habit.\n' % (chan, theme, radar, recent) + (story_rules.MICRO if exp == 's12' else story_rules.rules('shelfmade' if SM else 'mindlore', short=True).replace('ONE narration of 150-190 words (about 60-70 seconds)', 'ONE narration of 70-90 words (about 30 seconds, ONE idea only, hook in the first 5 words)')) + HOOK_FLIP +
+            'Return JSON: {"public_title": "the exact words a curious person would type into YouTube search, starting with Why or How, 4-9 words, plain words, ending with ONE fitting emoji (for example Why Songs Get Stuck In Your Head 🎶, Why You Forget Why You Walked In 🚪); never a yes/no question, no hashtags", "send_line": "one short line that makes the viewer send this to a friend, e.g. Send this to the friend who always does this.", "hook": "the exact first sentence of the narration", "thumb": "2-5 WORD CAPS HEADLINE", '
+            '"narration": "'+_words+' words, first sentence EXACTLY the hook", "claims": [{"claim":"...","who":"...","year":"...","place":"..."}]}.')
     if SM: base += '\nSERIES: this is Part %d of 3 about the same book. %s Put "Part %d" at the end of public_title. Use a different famous line or idea than the earlier parts (titles so far: %s).\n' % (part, 'Start with the most famous idea of the book.' if part == 1 else 'End with a hook that makes the viewer want Part %d.' % min(part + 1, 3) if part < 3 else 'Close the series with the takeaway.', part, recent[-3:])
-    base += '\nONE OPTIONAL STYLE (use it ONLY if none of the last 5 titles used a body feeling; our best MindLore Short, 2026-11-09, "Why a deadline makes your stomach knot"): start from an everyday BODY FEELING the viewer has had (knot in the stomach, racing heart, sweaty hands, chills), speak straight to them ("You feel..."), give a surprising reason from real research with TWO real numbers, and keep it about 55 seconds. When the theme allows, a title like "Why a deadline makes your stomach knot" (Why + everyday thing + makes your + body feeling) is welcome; it is a statement about the viewer, not a yes/no question.\n'
+    base += '\nONE OPTIONAL STYLE (use it ONLY if none of the last 5 titles used a body feeling; our best MindLore Short, 2026-11-09, "Why a deadline makes your stomach knot"): start from an everyday BODY FEELING the viewer has had (knot in the stomach, racing heart, sweaty hands, chills), speak straight to them ("You feel..."), give a surprising reason from real research with TWO real numbers, and keep it about 30 seconds. When the theme allows, a title like "Why a deadline makes your stomach knot" (Why + everyday thing + makes your + body feeling) is welcome; it is a statement about the viewer, not a yes/no question.\n'
     prompt = base; bad = ['no usable answer']; d = None
     for attempt in range(4):
         try: d = llm_call(prompt)
@@ -86,13 +89,13 @@ def one(llm_call):
         nar = re.sub(r'\s+', ' ', str(d.get('narration', ''))).strip(); d['narration'] = nar; d['hook'] = str(d.get('hook', '')).strip()
         d['sections'] = [{'title': 'Story', 'narration': nar}]
         n = len(nar.split()); bad = []
-        if not (_lo <= n <= _hi): bad.append('narration must be %s words (now %d)' % ('70-90' if exp else '150-190', n))
+        if not (_lo <= n <= _hi): bad.append('narration must be %s words (now %d)' % (_words, n))
         if d['hook'] and not nar.startswith(d['hook']): bad.append('the narration must start with exactly the hook sentence')
         if re.search(r'[_#*]', nar): bad.append('no underscores, hashtags or stage directions')
         _tw = set(re.findall(r'[a-z]{4,}', str(d.get('public_title', '')).lower())) - {'your', 'why', 'how', 'what', 'that', 'this', 'with', 'from', 'when'}
         _hit = sorted(_tw & _recent_words)
         if not SM and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
-        if not bad: bad = story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
+        if not bad: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
         if not bad:
             v, rep = story_rules.verify_claims(d); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
         if not bad: break
@@ -103,7 +106,7 @@ def one(llm_call):
     sid = 'st-%s-%s' % (datetime.date.today().strftime('%y%m%d'), hashlib.md5(d['hook'].encode()).hexdigest()[:5])
     bk = theme.split(' by ') if SM else ['', '']
     out = {'book_id': sid, 'title': bk[0], 'author': bk[-1] if SM else '', 'brand': BRAND, 'story_short': True, 'public_title': str(d.get('public_title') or d['hook'])[:95], 'hook': d['hook'], 'thumbnail_headline': str(d.get('thumb', ''))[:40].upper(),
-           'sections': d['sections'], 'claims': d.get('claims', []), 'source_url': '', 'theme': theme, 'exp': exp}
+           'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp}
     OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))

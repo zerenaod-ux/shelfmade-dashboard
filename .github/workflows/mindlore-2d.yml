@@ -2,8 +2,9 @@ name: mindlore-2d
 on:
   push:
     paths: ['publish/ml2d.trigger']   # on-demand build (cloud sessions cannot press the Run button)
-  schedule:
-    - cron: '20 11 * * 3,6'   # ML2D_TWICE: MindLore full video, 2D stick-man, Wed+Sat 6:20 AM Chicago (was daily; cut 2026-11-05: full videos got ~5 views)
+  # schedule paused 2026-12-09 (docs/vidiq/mindlore-2026-12-09.md): long videos got 0-1 views each. Manual runs still work.
+  # schedule:
+  #   - cron: '20 11 * * 3,6'   # ML2D_TWICE: MindLore full video, 2D stick-man, Wed+Sat 6:20 AM Chicago (was daily; cut 2026-11-05: full videos got ~5 views)
   workflow_dispatch:
     inputs:
       count:

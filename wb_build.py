@@ -89,7 +89,8 @@ def make_spec(script, timings):
     return {'duration': t0 + 1.5, 'gap': GAP, 'panels': panels, 'moods': moods, 'punches': sorted(punches), 'captions': caps}
 
 
-RULES = {'short': {'min': 40.0, 'max': 59.0, 'vertical': True}, 'long': {'min': 480.0, 'max': 598.0, 'vertical': False}}   # owner 2026-11-22: Short 40-60 s, long 8-10 min (total incl. name intro + subscribe card)
+RULES = {'short': {'min': 18.0, 'max': 38.0, 'vertical': True},   # vidIQ 2026-12-09: winners 19-26 s kept 60-70% watched; was 40-59 s
+          'long': {'min': 480.0, 'max': 598.0, 'vertical': False}}   # owner 2026-11-22: Short 40-60 s, long 8-10 min (total incl. name intro + subscribe card)
 HASH = '#ShelfMade #learn #explained #didyouknow'
 
 
@@ -98,7 +99,8 @@ def fix_title(t):
     t = _re.sub(r'\s+', ' ', str(t)).strip().strip('"')
     emo = _re.findall(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', t)
     t = _re.sub(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]', '', t).strip(' -:')
-    if not _re.match(r'(?i)^(how|why)\b', t): t = 'Why ' + t[0].lower() + t[1:] if t else 'Why it works'
+    import wb_writer as _w
+    if not _w.book_mode() and not _re.match(r'(?i)^(how|why)\b', t): t = 'Why ' + t[0].lower() + t[1:] if t else 'Why it works'
     return (t[:88] + ' ' + (emo[0] if emo else '\U0001F4A1')).strip()
 
 
@@ -114,6 +116,9 @@ def parent_line(script):
 def post_text(script, spec, kind):
     title = fix_title(script['title']); sents = [s['say'] for p in script['panels'] for s in p['sentences']]
     if kind == 'short':
+        import wb_writer as _w
+        if _w.book_mode():   # vidIQ 2026-12-09: give a reason to share (0 shares on most Shorts)
+            return title + '\n\n' + ' '.join(sents[:2]) + '\n\nSend this to someone who needs this line today.\nFollow ShelfMade: one classic book, one bold line, every day.\n\n#books #philosophy #classicbooks #ShelfMade #shorts\n'
         return title + '\n\n' + ' '.join(sents[:2]) + parent_line(script) + '\nFollow ShelfMade for a new idea every day.\n\n' + HASH + '\n'
     ch, k = [], 0
     for pi, (p, sp) in enumerate(zip(script['panels'], spec['panels'])):

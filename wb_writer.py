@@ -12,6 +12,17 @@ STYLE = ('Voice: an energetic, warm friend talking to ONE person, spoken English
          'No greetings, no "in this video", no filler. One recurring symbol that returns several times. '
          'TRUTH RULE: only facts you are sure are real; round numbers; never invent statistics, studies, quotes or experts; if unsure, say it in a general way or use a clearly imaginary example ("picture 1,000 emails"). ')
 ICON_LIST = ', '.join(NAMES)
+import os as _os
+
+
+def book_mode():
+    """vidIQ 2026-12-09 (docs/vidiq/shelfmade-2026-12-09.md): every ShelfMade winner was a bold line from a classic book, 19-26 s long. WB_BOOKS=1 turns this on."""
+    return _os.environ.get('WB_BOOKS', '0') == '1'
+
+
+BOOK_TITLE = ('the bold claim or famous line itself, 3-9 words, starting with the author surname and a colon, ends with ONE emoji, '
+              'e.g. Schopenhauer: Suffering Proves You Are Alive 🌫 or Sun Tzu: Know Your Enemy ⚔')
+PLAIN_TITLE = 'starts with How or Why, 4-8 words, no question mark, ends with ONE emoji, e.g. How A Small Jar Saves Your Month 🫙'
 
 
 def words(s): return re.findall(r"[A-Za-z0-9$%']+", s)
@@ -80,9 +91,9 @@ def clean_panel(p, max_items=5):
 def outline(topic, minutes, llm):
     n = max(1, round(minutes * 60 / 80))
     p = (STYLE + 'Topic: %s\nPlan a %d-minute explainer in %d chapters (each about 90-100 seconds). '
-         'Return {"title":"starts with How or Why, 4-8 words, no question mark, ends with ONE emoji, e.g. How A Small Jar Saves Your Month 🫙","symbol":"one recurring everyday symbol and what it stands for",'
+         'Return {"title":"%s","symbol":"one recurring everyday symbol and what it stands for",'
          '"chapters":[{"title":"plain 2-4 word title","job":"what this chapter says, one sentence","analogy":"one real-life picture used to explain it"}]}. '
-         'Chapter 1 opens with a short true story with numbers and ends by opening a question the viewer wants answered; the answer comes in the last chapters (curiosity loop). A chapter near the middle states the thesis in one line. Every chapter ends with a one-line teaser of the next. The last chapter gives one direct action the viewer does today.' % (topic, minutes, n))
+         'Chapter 1 opens with a short true story with numbers and ends by opening a question the viewer wants answered; the answer comes in the last chapters (curiosity loop). A chapter near the middle states the thesis in one line. Every chapter ends with a one-line teaser of the next. The last chapter gives one direct action the viewer does today.' % (topic, minutes, n, BOOK_TITLE if book_mode() else PLAIN_TITLE))
     d = llm.json_call(SYSTEM, p, temperature=0.7, max_tokens=2500)
     ch = d.get('chapters')
     if not isinstance(ch, list) or len(ch) < 1:
@@ -94,9 +105,12 @@ def write_chapter(topic, out, i, llm, previous_say='', short=False):
     c = out['chapters'][i]
     last = i == len(out['chapters']) - 1
     if short:
-        shape = ('with exactly 3 panels. Each panel has exactly 4 sentences of 11-15 words (about 55 words) and EVERY sentence has an item (never null). '
-                 'The FIRST sentence (max 11 words) hooks in 2 seconds with ONE of: a contradiction ("Everything you know about X is backwards."), a pointed question to the viewer, a mid-action start, or a promise with a number ("Three seconds. That is all it takes."). '
-                 'Never start with "Did you know". The last sentence closes the loop: it answers the hook and echoes its words, so the video replays smoothly. Include one direct action for today.')
+        # vidIQ 2026-12-09: ShelfMade winners ran 19-26 s and kept 60-70% watched; 40-60 s Shorts kept about 40%. Now 2 panels x 3 sentences (about 60 words, 20-30 s).
+        hook = ('The FIRST sentence (max 12 words) names the author and states the book\'s boldest claim as a fact, e.g. "Schopenhauer said suffering is the only proof you are alive." '
+                'The next sentences say what it means for the viewer\'s life today, in plain words. ' if book_mode() else
+                'The FIRST sentence (max 11 words) hooks in 2 seconds with ONE of: a contradiction ("Everything you know about X is backwards."), a pointed question to the viewer, a mid-action start, or a promise with a number ("Three seconds. That is all it takes."). ')
+        shape = ('with exactly 2 panels. Each panel has exactly 3 sentences of 8-12 words (about 30 words) and EVERY sentence has an item (never null). ' + hook +
+                 'Never start with "Did you know". The last sentence closes the loop: it answers the hook and echoes its words, so the video replays smoothly.')
     else:
         shape = ('with 3 panels. Each panel has exactly 5 sentences (about 55-70 words) and EVERY sentence has an item (never null): '
                  'the pen draws what each sentence says, so there is never talking without drawing.')
@@ -119,7 +133,7 @@ def write_chapter(topic, out, i, llm, previous_say='', short=False):
             panels.append(clean_panel(raw))
         except ValueError:
             continue
-    if len(panels) < (3 if short else 2):
+    if len(panels) < 2:
         raise ValueError('chapter %d gave too few usable panels' % (i + 1))
     try:
         import wb_check; panels, _ok = wb_check.review(topic, panels, llm); print('chapter %d reviewed: %s' % (i + 1, 'fixed/confirmed' if _ok else 'kept as written'), flush=True)

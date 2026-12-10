@@ -40,6 +40,8 @@ jobs:
             if [ "$J" = "long" ]; then PAT='^full-wb-'; else PAT="^shorts-wb-.*-$J\$"; fi
             if gh api "repos/${{ github.repository }}/releases?per_page=30" --jq ".[]|select(.created_at|startswith(\"$TODAY\"))|.tag_name" | grep -Eq "$PAT"; then echo "today's $J video already exists; skipping this scheduled run"; echo "go=0" >> $GITHUB_OUTPUT; fi
           fi
+          # vidIQ 2026-12-09 (docs/vidiq/shelfmade-2026-12-09.md): 9-minute videos got 0-4 views each. Long video paused (schedule and self-kick runs); a manual run with only=long still builds one.
+          if [ "$J" = "long" ] && [ "$O" != "long" ]; then echo "long video paused (0-4 views each)"; echo "go=0" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == '1'
       - uses: actions/setup-python@v5
@@ -61,6 +63,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           CE_VOICE_ENGINE: edge
+          WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
         run: |
           mkdir -p out

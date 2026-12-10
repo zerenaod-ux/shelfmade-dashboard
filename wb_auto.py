@@ -25,7 +25,28 @@ def pick_cat(h):
     return random.choices(pool, weights=[wt.get(c, 1.0) for c in pool])[0]
 
 
+BOOK_FAVORITES = ('schopenhauer', 'sun tzu', 'seneca', 'marcus aurelius', 'epictetus', 'machiavelli', 'nietzsche', 'aurelius', 'bennett', 'allen', 'franklin', 'thoreau', 'emerson')
+
+
+def pick_book(h, books=None):
+    """Book mode (WB_BOOKS=1, vidIQ 2026-12-09): a classic public-domain book not used in the last 30 videos.
+    Philosophy, stoicism and strategy authors come first because those were the channel's winners (Schopenhauer 415 views, Sun Tzu 138)."""
+    if books is None:
+        try: books = json.loads((Path(__file__).parent / 'books.json').read_text())
+        except Exception: books = []
+    used = {x.get('book') for x in h[-30:]}
+    pool = [b for b in books if b['title'] not in used] or books
+    fav = [b for b in pool if any(k in b.get('author', '').lower() for k in BOOK_FAVORITES)]
+    return random.choice(fav if fav and random.random() < 0.7 else pool)
+
+
 def pick(llm=None):
+    import os
+    if os.environ.get('WB_BOOKS', '0') == '1':
+        h = history(); b = pick_book(h)
+        t = 'The boldest, most surprising line in the classic book "%s" by %s, and what it means for your life today' % (b['title'], b['author'])
+        HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': b['title']}); HIST.write_text(json.dumps(h[-300:], indent=1))
+        return t
     if llm is None:
         import llm as _l; llm = _l
     h = history(); cat = pick_cat(h); extra = ''

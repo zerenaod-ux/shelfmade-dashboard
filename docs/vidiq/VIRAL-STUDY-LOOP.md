@@ -40,3 +40,5 @@ No paid services: vidIQ free account per channel, YouTube, free tools only.
   ("The human brain has no pain receptors"). The Real Facts: "5 psychology facts" at 32 s, 176k to 280k each.
   Lesson: one bold claim, very short, stated in the title. Copy for MindLore: test 10 to 15 s single-claim Shorts
   next to the 25 to 35 s format. Our twist: name the real study on screen.
+- Dec 9, built: MindLore S12 micro test (3 per 14 days), belief-flip hooks, 30 s default, search titles, send line.
+  ShelfMade back to classic books, 20 to 30 s Shorts, quote titles, long video paused. Check on Dec 23.
