@@ -1,102 +1,5 @@
 [
  {
-  "title": "Why Panic Makes Your Mouth Dry 💧",
-  "kinds": [
-   "before_after",
-   "chart",
-   "chat",
-   "clock",
-   "countdown",
-   "icon_burst",
-   "meter",
-   "notif",
-   "reaction",
-   "slots"
-  ],
-  "tone": "a deadpan stand-up comedian who underreacts to wild facts",
-  "end": "loop back to the very first image so it replays smoothly",
-  "pace": 1.6,
-  "pals": [
-   [
-    [
-     226,
-     247,
-     211
-    ],
-    [
-     251,
-     28,
-     210
-    ],
-    [
-     22,
-     22,
-     34
-    ]
-   ],
-   [
-    [
-     205,
-     216,
-     249
-    ],
-    [
-     195,
-     69,
-     232
-    ],
-    [
-     22,
-     22,
-     34
-    ]
-   ],
-   [
-    [
-     230,
-     215,
-     186
-    ],
-    [
-     81,
-     31,
-     228
-    ],
-    [
-     22,
-     22,
-     34
-    ]
-   ],
-   [
-    [
-     38,
-     28,
-     9
-    ],
-    [
-     38,
-     226,
-     161
-    ],
-    [
-     255,
-     255,
-     255
-    ]
-   ]
-  ],
-  "tr": [
-   "slide",
-   "flash",
-   "wipe_v"
-  ],
-  "cam": [
-   "tilt",
-   "punch"
-  ]
- },
- {
   "title": "Why Your Brain Limits Friend Groups 🧠",
   "kinds": [
    "before_after",
@@ -3949,6 +3852,104 @@
    "tilt",
    "push",
    "punch"
+  ]
+ },
+ {
+  "title": "Why Boredom Sparks Creative Ideas 💡",
+  "kinds": [
+   "before_after",
+   "chat",
+   "clock",
+   "countdown",
+   "crowd",
+   "headline",
+   "meter",
+   "notif",
+   "reaction",
+   "scale",
+   "search",
+   "title_slam"
+  ],
+  "tone": "a detective solving a case where the culprit is your own brain",
+  "end": "end on a direct question the viewer will want to answer in the comments",
+  "pace": 2.39,
+  "pals": [
+   [
+    [
+     7,
+     35,
+     32
+    ],
+    [
+     224,
+     117,
+     20
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   [
+    [
+     63,
+     13,
+     27
+    ],
+    [
+     30,
+     223,
+     169
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   [
+    [
+     202,
+     252,
+     244
+    ],
+    [
+     212,
+     41,
+     248
+    ],
+    [
+     22,
+     22,
+     34
+    ]
+   ],
+   [
+    [
+     46,
+     58,
+     13
+    ],
+    [
+     59,
+     181,
+     223
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ]
+  ],
+  "tr": [
+   "flash",
+   "wipe_v"
+  ],
+  "cam": [
+   "tilt",
+   "push"
   ]
  }
 ]
