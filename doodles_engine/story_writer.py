@@ -7,21 +7,35 @@ sys.path.insert(0,str(HERE));import stories
 TOPICS=[   # DRAMA_TOPICS (owner 2026-11-14): funny, dramatic, attention-grabbing face-to-face situations; no texting/email/phone-message plots
 "Leo finds out Mia secretly rated his cooking 2 out of 10 on a family group poll","a petty war over who gets the good chair at the podcast desk","Leo accuses Mia of stealing his signature laugh","Mia catches Leo rehearsing a fake argument he plans to win later","Leo brings a lawyer-style 'evidence folder' to prove Mia ate his fries","the dramatic breakup between Leo and his favorite hoodie","Leo swears he is a morning person, live on air, at 4 AM","Mia reveals Leo cried at a cartoon about a toaster","a fake award show where Leo wins 'most dramatic sigh'","Leo is convinced the plant on the desk hates him","Mia challenges Leo to go 60 seconds without exaggerating","Leo's dramatic villain monologue about people who clap when planes land","the great cereal-first-or-milk-first trial, with Mia as judge","Leo confesses he has never actually seen the movie he quotes daily","Mia exposes Leo's 'secret talent' and it is terrible","Leo plans a revenge prank and it backfires on him in real time","a jealous rivalry with Mia's new houseplant","Leo tries to win an argument using only famous movie lines","Mia makes Leo choose: lose all snacks forever or lose his opinions","Leo's dramatic apology to a chair he bumped into","the podcast guest who never showed up and Leo plays both parts","Leo insists he could survive a week in the wild, then a moth lands on him","Mia reads Leo's childhood diary out loud","a heated debate about whether a hot dog is a sandwich","Leo tries to look mysterious and keeps knocking things over","Mia bets Leo cannot keep a secret for one episode","Leo dramatically quits the podcast and comes back 10 seconds later","the battle over the last donut, slow-motion style","Leo is sure the coffee machine is plotting against him","Mia asks one simple question and Leo spirals into a full conspiracy theory"]
 RULES="""You write 40-second funny animated skits starring LEO (goofy, dramatic, makes everything bigger than it is, yellow hoodie) and MIA (quick-witted best friend, teasing but kind, teal sweater). They talk like REAL people: fast, casual, simple words. NOT a lesson. NOT psychology. No big words, no science words, no concept names, no studies, no statistics.
-Return ONE JSON object: {"id":"kebab-slug","title":"funny title in the form 'Why ...' or 'How ...' (4-8 words) ending with ONE fitting emoji, never a yes/no question","concept":"UPPERCASE FUNNY LABEL (2-4 words)","mood":"one of curious|warm|mysterious|reflective|dramatic|calm - pick by the feel of THIS story (dramatic for fights and panic, warm for sweet moments, curious for mystery)","insight":"one funny line that sums it up (max 70 chars)","caption":"1-2 sentence hook for social media, simple words",
+Return ONE JSON object: {"id":"kebab-slug","title":"names the everyday FEELING plainly, the way a viewer would say it, 4-9 words, ending with ONE fitting emoji, e.g. When One Rude Comment Ruins Your Day 😤 (vidIQ 2026-12-09: feeling titles won); never a yes/no question","concept":"UPPERCASE FUNNY LABEL (2-4 words)","mood":"one of curious|warm|mysterious|reflective|dramatic|calm - pick by the feel of THIS story (dramatic for fights and panic, warm for sweet moments, curious for mystery)","insight":"one funny line that sums it up (max 70 chars)","caption":"1-2 sentence hook for social media, simple words",
 "explain_shot":3,"shots":[ exactly 6 of {"scene":"...","focus":"both|leo|mia","lines":[{"who":"leo|mia","feel":"confident|deadpan|sheepish|panicked|warm|tired|excited|hopeful|amused|anxious","beat":"snap|quick|normal|pause","text":"..."}]} ]}
 BEAT = how fast this line comes AFTER the previous line. snap = jumps in right away, even cuts in (use for comebacks, 'wait-', 'excuse me?'); quick = answers fast; normal = a normal reply; pause = a real beat of silence first (use ONLY when the line needs it: shock, awkward truth, thinking, sad-funny). Use snap or quick for most lines, at most 2 pauses in the whole video, and put each pause where the silence itself is funny.
 STRUCTURE (a tiny story, not a lecture): shot 1 HOOK starts in the middle of the problem, no intro; shot 2 the problem gets bigger because of what Leo does; shot 3 it gets even funnier (a twist or a rule-of-three joke); shot 4 the BIG funny moment or reveal; shot 5 the last twist, a comeback or a sweet little moment; shot 6 LOOP: ONE line only, it is the LAST line of the whole video and is a question or unfinished thought that the very FIRST line of shot 1 naturally answers or continues, so it replays like one endless chat. No moral, no tip, no sign-off, no 'follow'. Pick explain_shot=3 (just the index of the big funny moment).
 SIZE: whole video 70 to 88 spoken words (never more than 50 seconds). 1-2 lines per shot, each line 2 to 9 words, often just 2 to 5. The FIRST line is 8 words or fewer and starts instantly with a bold funny claim, confession, accusation or question (never a greeting, never 'Did you know').
 SCENE rules (very important, pictures are AI-made): describe an everyday setting + props + body language. PODCAST SET (owner 2026-11-14): both sit at a cozy podcast desk with big microphones and headphones, bodies angled a little toward each other, faces turned three-quarters toward the camera and fully visible; props from the story sit on the desk or in their hands. Faces never hidden by hands, props or hair. Describe closed-mouth expressions only (worried eyes, smirk, raised eyebrow) - NEVER shouting, screaming, laughing with open mouth or anything with teeth. No text, signs, screens with writing or logos in the scene. ONLY Leo and Mia appear: never put any other person (boss, neighbour, roommate, waiter) in a scene; they are only talked about. Do not describe microphones or clothes (the look is added automatically). Max 30 words per scene."""
 BASE_RULES=RULES
-SHORT_RULES="""Write a complete 50–60-second animated conversation between best friends Leo and Mia, with 125–165 spoken words across exactly six shots. Actual finished media must be 40–70 seconds. Keep the existing characters, podcast setting and picture safety rules.
-Use exactly these machine values: who is lowercase leo or mia; focus is both, leo or mia; explain_shot is integer 3. Use the same JSON shape: id, title, concept (short everyday topic, no lecture), insight, caption, explain_shot, shots with scene, focus and lines (who, feel, beat, text). Each shot has one to three turns; each turn is one to sixteen words. First line is at most eight words.
-Story progression: immediate everyday problem, believable response, escalation, revealing twist, consequences, final resolved comeback or warm payoff. The LAST spoken line is a complete sentence ending with a period or exclamation. No dangling question, unfinished sentence, mandatory replay loop, cliffhanger, part-two promise, lecture, moral or follow request.
+SHORT_RULES="""Write a complete 25–35-second animated conversation between best friends Leo and Mia, with 60–95 spoken words across exactly six shots. Actual finished media must be 22–40 seconds (vidIQ 2026-12-09: 66-second Shorts were swiped away). Keep the existing characters, podcast setting and picture safety rules.
+Use exactly these machine values: who is lowercase leo or mia; focus is both, leo or mia; explain_shot is integer 3. Use the same JSON shape: id, title, concept (short everyday topic, no lecture), insight, caption, explain_shot, shots with scene, focus and lines (who, feel, beat, text). Each shot has one to two turns; each turn is two to ten words. First line is at most eight words and IS the feeling or the problem itself, said out loud in the first 2 seconds (for example 'One rude comment. My whole day is ruined.').
+Story progression: immediate everyday problem, believable response, escalation, revealing twist, consequences, final resolved comeback or warm payoff. The LAST spoken line is a complete sentence ending with a period or exclamation, and it is a line a viewer would send to a friend (it names the shared feeling, for example 'Admit it. You do this too.'). No dangling question, unfinished sentence, mandatory replay loop, cliffhanger, part-two promise, lecture, moral or follow request.
 Performance cues: each line's feel must match its intended delivery and expression. Optionally add listener_feel for the other friend: neutral, curious, skeptical, concerned, warm, amused or surprised (use excited for surprise). Give the listener a believable reaction to that exact line; do not make both characters mirror the speaker. Do not speak these directions aloud.
 Naturalness: react specifically to what the friend just said; use contractions, varied sentence lengths, brief acknowledgements, occasional hesitation or interruption only where meaningful. Give each character their own motive and viewpoint. Let jokes arise from specific everyday details and reactions. Avoid polished speeches, random absurdity, forced slang, filler, repetitive roasts and identical comeback patterns. Teasing can be sharp but remains playful; cruelty and insults are not required. Do not pad time with repeated lines or long silence.
 Use snap, quick, normal and occasional pause naturally. Most replies are quick without overlapping or cutting off the final words. Preserve the existing visual style and the original scene safety rules below.
 """
+SHORT_RULES+="TITLE: name the everyday FEELING plainly, the way a viewer would say it, 4-9 words, ending with ONE fitting emoji, for example 'When One Rude Comment Ruins Your Day 😤' or 'When Someone Rates Your Cooking 😬'. Never a yes/no question.\n"
 SHORT_RULES+=BASE_RULES[BASE_RULES.index('SCENE rules'):]
+# vidIQ 2026-12-09: the only Doodles that took off were everyday feelings everyone knows (rude comment 277 views, panic 266, honest feedback 235). Gags got 0-5.
+FEELINGS=["one rude comment ruins Leo's whole day even after ten nice ones","Leo rates his own panic out of ten while it is happening","Mia gives Leo honest feedback on his cooking and he takes it personally",
+"Leo replays an embarrassing thing he said five years ago at 2 AM","Leo waves back at someone who was waving at the person behind him","Leo says 'you too' when the waiter says enjoy your meal",
+"Leo pretends he is fine when Mia asks what is wrong","Leo rehearses a simple phone order ten times before calling","Leo walks into a room and forgets why he came",
+"Leo laughs at a joke he did not hear and gets asked what was funny","Leo keeps saying 'five more minutes' and loses the whole evening","Leo cleans the whole room instead of doing the one task",
+"Leo feels guilty for resting on a day off","Leo cannot stop thinking about the one person who did not like his idea","Leo checks if the door is locked three times",
+"Leo gets a compliment and does not know what to do with his hands","Leo says 'I'm almost there' while still at home","Leo feels watched after one small mistake in public",
+"Leo cannot choose what to eat and says 'anything' then rejects everything","Leo reads 'we need to talk' and imagines the worst","Leo feels proud of finishing one small chore and wants an award"]
+def pick_feeling(pool):
+    import random
+    used=' '.join(str(p.get('topic',''))+' '+str(p.get('title','')) for p in pool[-30:]).lower()
+    fresh=[f for f in FEELINGS if f.lower()[:30] not in used]
+    return random.choice(fresh or FEELINGS)
 
 def secret():
     return json.loads((ROOT/'data/secrets.json').read_text())['GEMINI_API_KEY']
@@ -137,8 +151,8 @@ def valid(s,taken,variant='standard',reasons=None):
             for l in sh['lines']:assert l['who'] in('leo','mia') and 1<=len(l['text'].split())<=16, 'each turn must have Leo/Mia and one to sixteen words'; l['beat']=l.get('beat') if l.get('beat') in ('snap','quick','normal','pause') else 'quick'
         alll=[l['text'] for sh in s['shots'] for l in sh['lines']]
         assert len(alll[0].split())<=8, 'hook too long'
-        lo,hi=125,165
-        assert lo<=sum(len(t.split()) for t in alll)<=hi, 'dialogue needs 125–165 spoken words'
+        from dialogue_quality import MIN_WORDS as lo,MAX_WORDS as hi
+        assert lo<=sum(len(t.split()) for t in alll)<=hi, 'dialogue needs %d–%d spoken words'%(lo,hi)
         from dialogue_quality import story_errors
         assert not story_errors(s), '; '.join(story_errors(s))
         s['explain_shot']=int(s.get('explain_shot',3));assert 0<=s['explain_shot']<=5
@@ -208,7 +222,7 @@ def pick_best(topic, taken, variant, vnote):
     i, info = judge(cands)
     if i is None:return None
     best = cands[i]
-    best['dialogue_policy']='complete-conversation-v1'
+    from dialogue_quality import POLICY;best['dialogue_policy']=POLICY
     best['dialogue_review']=info['scores']
     from dialogue_quality import story_errors
     if story_errors(best,True):return None
@@ -268,7 +282,7 @@ def improv(topic,fmt,turns=18):
         if len(chat)<6:return ''
         raw='\n'.join(f"{n.upper()}: {t}" for n,t in chat)
         print('improv:',len(chat),'turns')
-        return (" RAW IMPROV: two actors really talked this out with no script. This is the natural flow you must keep. Build the final episode FROM it: keep their best lines, words and rhythm in their natural order (keep the strongest exchanges, add believable reactions where needed to reach 125–165 words, cut weak filler, and add one complete payoff that resolves the original situation). Do not replace their human phrasing with polished writing. "+"\nRAW IMPROV TRANSCRIPT:\n"+raw)
+        return (" RAW IMPROV: two actors really talked this out with no script. This is the natural flow you must keep. Build the final episode FROM it: keep their best lines, words and rhythm in their natural order (keep the strongest exchanges, add believable reactions where needed to reach 60–95 words, cut weak filler, and add one complete payoff that resolves the original situation). Do not replace their human phrasing with polished writing. "+"\nRAW IMPROV TRANSCRIPT:\n"+raw)
     except BaseException as e:
         print('improv skipped:',str(e)[:100]);return ''
 
@@ -292,20 +306,21 @@ def main():
         topic=_viewer_topic() or next((t for t in TOPICS if re.sub(r'[^a-z]+','-',t.lower()).strip('-')[:20] not in ' '.join(taken)),TOPICS[attempt%len(TOPICS)])
         TOPICS.remove(topic) if topic in TOPICS else None
         variant='complete'
-        vnote=' COMPLETE SHORT: 125–165 spoken words; target 50–60 seconds, complete final reply and resolved situation. Never use micro/tight length variants or a dangling replay loop.'
+        vnote=' COMPLETE SHORT: 60–95 spoken words; target 25–35 seconds, complete final reply and resolved situation. Never use micro/tight length variants or a dangling replay loop.'
         # owner 2026-11-23: half the episodes are a FAMOUS IDEA shown as a skit (our best Doodles video, The Confidence Curve, was one); the other half a plain everyday situation.
         import random
         used_ideas=' '.join(str(p.get('idea','')) for p in pool[-25:]);idea=None
         if len(pool)%2==0:
             fresh=[i for i in IDEAS if i.split(' (')[0] not in used_ideas]
             if fresh:idea=random.choice(fresh);topic=idea;vnote+=IDEA_NOTE.format(idea=idea)
+        if not idea and random.random()<0.75:topic=pick_feeling(pool)   # feelings first (vidIQ 2026-12-09)
         tstyle='idea' if idea else 'plain'
         vnote+=CRAFT+_viral()
         fmt,fnote=pick_format()
         raw=improv(topic,fmt)
         s=pick_best(topic,taken,variant,vnote+fnote+raw)
         if s is None:continue
-        if valid(s,taken,variant):s['variant']=variant;s['tstyle']=tstyle;s['idea']=(idea or '').split(' (')[0];s['style']='v2';s['format']=fmt;s['improv']=bool(raw);pool.append(s);_rec(s);taken.add(s['id']);made+=1;POOL.write_text(json.dumps(pool,indent=1));print('wrote',s['id'])
+        if valid(s,taken,variant):s['variant']=variant;s['tstyle']=tstyle;s['idea']=(idea or '').split(' (')[0];s['style']='v2';s['format']=fmt;s['improv']=bool(raw);s['topic']=topic;pool.append(s);_rec(s);taken.add(s['id']);made+=1;POOL.write_text(json.dumps(pool,indent=1));print('wrote',s['id'])
         else:print('rejected a story (format)')
     print('pool size',len(pool))
 if __name__=='__main__':main()

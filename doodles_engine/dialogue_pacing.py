@@ -7,12 +7,12 @@ def duration(path):
 
 def prepare(work):
  from render import dialogue_timeline
- from dialogue_quality import require_duration
+ from dialogue_quality import require_duration,MIN_SECONDS,MAX_SECONDS
  work=Path(work);story,timeline,total=dialogue_timeline(work)
- if 40<=total<=70:return {'changed':False,'before':total,'after':total}
+ if MIN_SECONDS<=total<=MAX_SECONDS:return {'changed':False,'before':total,'after':total}
  # Natural pacing is allowed; silence padding, trimming spoken words and extreme
  # time compression are not. Larger failures go back to script/voice repair.
- target=65. if total>70 else 44.
+ target=MAX_SECONDS-3. if total>MAX_SECONDS else MIN_SECONDS+4.
  speech=sum(line['end']-line['start'] for shot in timeline for line in shot['lines'])
  overhead=total-speech;factor=speech/(target-overhead)
  if not .88<=factor<=1.20:raise ValueError('Dialogue needs script/voice repair beyond bounded natural pacing')

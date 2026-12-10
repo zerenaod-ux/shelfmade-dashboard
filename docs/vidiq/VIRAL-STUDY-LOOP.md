@@ -42,3 +42,4 @@ No paid services: vidIQ free account per channel, YouTube, free tools only.
   next to the 25 to 35 s format. Our twist: name the real study on screen.
 - Dec 9, built: MindLore S12 micro test (3 per 14 days), belief-flip hooks, 30 s default, search titles, send line.
   ShelfMade back to classic books, 20 to 30 s Shorts, quote titles, long video paused. Check on Dec 23.
+- Dec 9, built: Doodles 25 to 35 s Shorts, feeling hook and titles, feelings topic pool, sendable last line, long episodes paused.

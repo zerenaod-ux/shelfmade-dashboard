@@ -5,7 +5,7 @@ import json, subprocess, datetime, sys, time, random
 GRACE = 100   # minutes: GitHub delays of ~2.5 h were observed; after that we start it ourselves
 MAXLATE = 14 * 60
 JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=daily
-    ('radar.yml', 7, 7, None), ('doodles.yml', 7, 37, None), ('doodles-full.yml', 6, 40, (1, 4)),
+    ('radar.yml', 7, 7, None), ('doodles.yml', 7, 37, None), 
     ('shelfmade-whiteboard.yml', 12, 10, None),   # mindlore-2d removed 2026-12-09: long MindLore videos paused (0-1 views each, docs/vidiq/mindlore-2026-12-09.md)
     ('analytics.yml', 13, 30, None), ('ml-scripts.yml', 7, 30, None), ('ml-scripts.yml', 13, 30, None), ('ml-scripts.yml', 19, 30, None), ('first-comment.yml', 16, 17, None), ('daily-summary.yml', 14, 25, None), ('mindlore-story-short.yml', 13, 40, None), ('learn.yml', 14, 12, (0, 3)),
 ]

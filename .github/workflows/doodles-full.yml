@@ -1,7 +1,8 @@
 name: doodles-full
 on:
-  schedule:
-    - cron: '40 6 * * 2,5'   # Tue + Fri ~1:40 AM Chicago; GitHub may delay it, gh_kick starts it if overdue
+  # schedule paused 2026-12-09 (docs/vidiq/doodles-2026-12-09.md): long episodes got 1-4 views each; GPU time goes to Shorts. Manual runs still work.
+  # schedule:
+  #   - cron: '40 6 * * 2,5'   # Tue + Fri ~1:40 AM Chicago; GitHub may delay it, gh_kick starts it if overdue
   workflow_dispatch:
     inputs:
       test_scenes:

@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'doodles_engine'))
 import dialogue_quality as q
 def story():
-    line="I moved your chair because you keep leaving snacks on mine."
+    line="I moved your chair. Snacks were everywhere."
     return {'id':'fixture-story','title':'Why You Moved My Chair','concept':'chair','caption':'fixture','dialogue_policy':q.POLICY,
       'dialogue_review':{'complete':True,'natural':True,'spoken':8,'ending':8},
       'shots':[{'scene':'A desk with a plain mug.','focus':'both','lines':[{'who':'leo','feel':'amused','beat':'quick','text':line},{'who':'mia','feel':'deadpan','beat':'normal','text':line}]} for _ in range(6)]}
@@ -23,18 +23,18 @@ class DialogueTests(unittest.TestCase):
     for review in [{},{'complete':False,'natural':True,'spoken':8,'ending':8},{'complete':True,'natural':True,'spoken':float('nan'),'ending':8}]:
      s=story();s['dialogue_review']=review;self.assertTrue(q.story_errors(s,True))
  def test_duration_boundaries_and_reaction(self):
-    q.require_duration(40,39);q.require_duration(70,69)
-    for seconds in (39.9,70.1,float('nan')):
+    q.require_duration(22,21);q.require_duration(40,39)
+    for seconds in (21.9,40.1,float('nan')):
      with self.assertRaises(ValueError):q.require_duration(seconds)
-    with self.assertRaises(ValueError):q.require_duration(50,49.8)
+    with self.assertRaises(ValueError):q.require_duration(30,29.8)
  def test_encoded_video_requires_both_tracks_and_full_ending(self):
     with tempfile.TemporaryDirectory() as p:
-     media={'format':{'duration':'52'},'streams':[{'codec_type':'video','duration':'52'},{'codec_type':'audio','duration':'52'}]}
+     media={'format':{'duration':'32'},'streams':[{'codec_type':'video','duration':'32'},{'codec_type':'audio','duration':'32'}]}
      with patch.object(q.subprocess,'check_output',return_value=json.dumps(media).encode()),patch.object(q.subprocess,'run') as decode:
-      report=q.verify_encoded(p,52,50.9);self.assertGreater(report['reaction_seconds'],.7);decode.assert_called_once()
-     media['streams'][1]['duration']='50'
+      report=q.verify_encoded(p,32,30.9);self.assertGreater(report['reaction_seconds'],.7);decode.assert_called_once()
+     media['streams'][1]['duration']='30'
      with patch.object(q.subprocess,'check_output',return_value=json.dumps(media).encode()):
-      with self.assertRaises(ValueError):q.verify_encoded(p,52,50.9)
+      with self.assertRaises(ValueError):q.verify_encoded(p,32,30.9)
  def test_writer_requires_real_resolution_review_even_for_one_candidate(self):
     import types
     spec=importlib.util.spec_from_file_location('dialogue_writer_under_test',ROOT/'doodles_engine/story_writer.py')
@@ -90,7 +90,7 @@ class DialogueTests(unittest.TestCase):
     import render as renderer
     with tempfile.TemporaryDirectory() as p,patch.dict(os.environ,{'DOODLES_SFX':'0'}),patch.object(renderer,'LAND',False):
      p=Path(p);(p/'story.json').write_text(json.dumps(story()))
-     samples=(np.sin(np.arange(4*24000)*.1)*.04).astype('float32')
+     samples=(np.sin(np.arange(int(2.4*24000))*.1)*.04).astype('float32')
      quiet=samples.copy();quiet[-12000:]*=.08
      for si in range(6):
       for li in range(2):
@@ -98,7 +98,7 @@ class DialogueTests(unittest.TestCase):
        with wave.open(str(p/f'line_{si:02d}_{li:02d}.wav'),'wb') as w:
         w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes((a*32767).astype('<i2').tobytes())
      _,timeline,total,_,_=renderer.build(p)
-     self.assertAlmostEqual(timeline[-1]['lines'][-1]['end']-timeline[-1]['lines'][-1]['start'],4,places=3)
+     self.assertAlmostEqual(timeline[-1]['lines'][-1]['end']-timeline[-1]['lines'][-1]['start'],2.4,places=3)
      self.assertGreater(total-timeline[-1]['lines'][-1]['end'],.8)
      with wave.open(str(p/'line_00_00.wav'),'wb') as w:
       w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(bytes(24000*2))

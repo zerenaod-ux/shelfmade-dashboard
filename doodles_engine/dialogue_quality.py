@@ -1,9 +1,12 @@
 """Short-only dialogue and measured-media gates; no model or media generation."""
 import json,math,re,subprocess
 from pathlib import Path
-POLICY='complete-conversation-v1'
-MIN_SECONDS=40.0
-MAX_SECONDS=70.0
+POLICY='short-feeling-v1'   # was complete-conversation-v1 (40-70 s); older stories in the pool are skipped, new ones are written
+# vidIQ 2026-12-09 (docs/vidiq/doodles-2026-12-09.md): 66 s Shorts kept 18-27% watched. Shorts are now 22-40 s (target 25-35 s).
+MIN_SECONDS=22.0
+MAX_SECONDS=40.0
+MIN_WORDS=60
+MAX_WORDS=95
 REACTION_SECONDS=0.9
 def story_errors(story,require_review=False):
     errors=[];shots=story.get('shots',[])
@@ -13,7 +16,7 @@ def story_errors(story,require_review=False):
     if any(not 1<=len(shot.get('lines',[]))<=3 for shot in shots):errors.append('Each shot needs one to three conversational turns')
     if any(not 1<=len(str(line.get('text','')).split())<=16 for line in lines):errors.append('Each turn needs one to sixteen words')
     words=sum(len(str(line.get('text','')).split()) for line in lines)
-    if not 125<=words<=165:errors.append('Short dialogue needs 125–165 spoken words; measured duration remains authoritative')
+    if not MIN_WORDS<=words<=MAX_WORDS:errors.append('Short dialogue needs %d–%d spoken words; measured duration remains authoritative'%(MIN_WORDS,MAX_WORDS))
     final=str(lines[-1].get('text','')).strip().rstrip('"\'')
     if not final or re.search(r'(?:\.\.\.|…|—|-)$',final) or not final.endswith(('.','!')):errors.append('Final reply must be a complete sentence, not a dangling loop')
     if re.search(r'\b(to be continued|part two tomorrow|find out next time)\b',final,re.I):errors.append('Resolve this short instead of postponing its ending')
@@ -31,7 +34,7 @@ def require_story(story):
     if errors:raise ValueError('; '.join(errors))
 def require_duration(seconds,last_line_end=None):
     if not math.isfinite(seconds) or not MIN_SECONDS<=seconds<=MAX_SECONDS:
-        raise ValueError('Animation Doodles short must measure 40–70 seconds; repair dialogue, never pad silence or cut speech')
+        raise ValueError('Animation Doodles short must measure %d–%d seconds; repair dialogue, never pad silence or cut speech'%(MIN_SECONDS,MAX_SECONDS))
     if last_line_end is not None and seconds-last_line_end<0.7:
         raise ValueError('Final spoken reply needs a brief reaction before the video ends')
 def verify_encoded(work,total,last_line_end):

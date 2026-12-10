@@ -112,5 +112,28 @@ class MindLoreShorts(unittest.TestCase):
         self.assertNotIn('150-190 words', seen['p'])
 
 
+class DoodlesShorts(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / 'doodles_engine'))
+
+    def test_short_length_is_22_to_40_seconds_and_60_to_95_words(self):
+        import dialogue_quality as q
+        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (22.0, 40.0, 60, 95))
+        self.assertEqual(q.POLICY, 'short-feeling-v1')
+
+    def test_writer_asks_for_feeling_hook_feeling_title_and_sendable_end(self):
+        src = (ROOT / 'doodles_engine/story_writer.py').read_text()
+        self.assertIn('25–35-second', src)
+        self.assertIn('in the first 2 seconds', src)
+        self.assertIn('name the everyday FEELING plainly', src)
+        self.assertIn('send to a friend', src)
+        self.assertIn('def pick_feeling', src)
+
+    def test_long_doodles_paused(self):
+        wf = (ROOT / '.github/workflows/doodles-full.yml').read_text()
+        self.assertFalse(re.search(r'^\s+- cron:', wf, re.M))
+        self.assertNotIn("'doodles-full.yml'", (ROOT / 'kick.py').read_text())
+
+
 if __name__ == '__main__':
     unittest.main()
