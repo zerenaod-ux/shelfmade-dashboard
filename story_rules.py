@@ -31,7 +31,21 @@ STOP = set('a an the and or but of to in on at for with from by is are was were 
 
 MICRO = ('\nMICRO SHORT (8-15 seconds, STRICT): ONE narration of 30-45 words, 3-5 short sentences. ONE bold, true, surprising claim about the viewer\'s mind, '
          'then who found it (a real named researcher or institution and a year, with a number), then one line that loops back to the first words. '
-         'Use ONLY findings you are certain are real and well known. Never invent a study, a name or a number. Return the "claims" field with at least 2 real claims.\n')
+         'Use ONLY findings you are certain are real and well known, from a named researcher or research institution (never a journalist, magazine or blog). Never invent a study, a name or a number. Return the "claims" field with at least 2 real claims.\n')
+
+# 2026-12-10 test: a micro Short cited a magazine piece by a journalist (Jonah Lehrer, The New Yorker) and said "1990s" while the claim said 2012.
+WEAK_SOURCE = re.compile(r"\b(new yorker|magazine|newspaper|blog|forbes|huffington|buzzfeed|medium\.com|the (?:new york )?times|washington post|guardian|daily mail|article|podcast|ted talk|jonah lehrer|malcolm gladwell)\b", re.I)
+
+def source_errors(d, narr):
+    """Evidence must come from researchers or institutions, and the narration's year must match a claimed year."""
+    bad = []; cl = [c for c in (d.get('claims') or []) if isinstance(c, dict)]
+    if any(WEAK_SOURCE.search('%s %s' % (c.get('who', ''), c.get('place', ''))) for c in cl):
+        bad.append('use a named researcher or research institution as the source, not a journalist, magazine, newspaper, blog or talk')
+    said = set(m.group(1) for m in re.finditer(r"\b(1[0-9]{3}|20[0-2][0-9])s?\b", narr))
+    claimed = set(m.group(1) for c in cl for m in re.finditer(r"\b(1[0-9]{3}|20[0-2][0-9])s?\b", str(c.get('year', ''))))
+    if said and claimed and not (said & claimed) and not any(a[:3] == b[:3] for a in said for b in claimed):
+        bad.append('the year said in the narration must match the year of a claim')
+    return bad
 
 def check_micro(d):
     """Lighter rules for the 8-15 s single-claim test (S12): you/your opening, a year, a number, a named source, no filler."""
@@ -44,7 +58,7 @@ def check_micro(d):
     cl = [c for c in (d.get('claims') or []) if isinstance(c, dict) and c.get('who')]
     if len(cl) < 2: bad.append('add "claims": at least 2 real checkable claims with who/year/place')
     elif not any((re.findall(r"[A-Za-z!'-]+", str(c['who'])) or [''])[-1].lower() in narr.lower() for c in cl): bad.append('name the researcher or institution from "claims" in the narration')
-    return bad
+    return bad + source_errors(d, narr)
 
 def sentences(t): return [s.strip() for s in re.split(r'(?<=[.!?])\s+', re.sub(r'\s+', ' ', t).strip()) if s.strip()]
 def toks(t): return [w for w in re.findall(r"[a-z']+", t.lower()) if w not in STOP and len(w) > 2]
@@ -88,7 +102,7 @@ def check(d, brand='mindlore', short=False):
             last_w = re.findall(r"[A-Za-z!'À-ɏ-]+", who)[-1].lower() if re.findall(r"[A-Za-z!'À-ɏ-]+", who) else ''
             if last_w and last_w in narr.lower(): used += 1
         if used < 1 and not bad: bad.append('the researchers/groups in "claims" must be named in the narration')
-    return bad
+    return bad + source_errors(d, narr)
 
 def _wiki(query):
     url = 'https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=5&srsearch=' + urllib.parse.quote(query)

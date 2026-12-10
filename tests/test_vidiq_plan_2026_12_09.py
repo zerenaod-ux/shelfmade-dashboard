@@ -113,6 +113,14 @@ class MindLoreShorts(unittest.TestCase):
         bad = story_rules.check_micro(self._draft('You think songs stick. They do. Nobody knows why. Really.'))
         self.assertTrue(any('year' in b for b in bad))
 
+    def test_journalist_source_and_year_mismatch_are_rejected(self):
+        import story_rules
+        d = self._draft('You think boredom kills focus. Jonah Lehrer reports 1990s research found 20 minutes helped. Your idle time is a gift.')
+        d['claims'] = [{'claim': 'c', 'who': 'Jonah Lehrer', 'year': '2012', 'place': 'The New Yorker'}, {'claim': 'c', 'who': 'University of East Anglia', 'year': '2014', 'place': 'UK'}]
+        bad = story_rules.check_micro(d)
+        self.assertTrue(any('journalist' in b for b in bad))
+        self.assertTrue(any('year said' in b for b in bad))
+
     def test_writer_prompt_has_belief_flip_search_title_and_send_line(self):
         import story_short
         seen = {}
