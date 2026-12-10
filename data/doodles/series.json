@@ -23,32 +23,32 @@
   {
    "id": "battery",
    "text": "Mia's phone is always at 3% battery at the worst moment",
-   "uses": 1,
-   "last": 1
+   "uses": 2,
+   "last": 7
   },
   {
    "id": "minute",
    "text": "Leo says 'just one more minute' and it is never one minute",
-   "uses": 1,
-   "last": 2
+   "uses": 2,
+   "last": 8
   },
   {
    "id": "gerald",
    "text": "a quick status update on Gerald the plant (thriving, dramatic, or dying)",
-   "uses": 1,
-   "last": 3
+   "uses": 2,
+   "last": 9
   },
   {
    "id": "greg",
    "text": "Greg's one-word email arrives at the worst possible moment ('Noted.')",
-   "uses": 1,
-   "last": 4
+   "uses": 2,
+   "last": 10
   },
   {
    "id": "dev",
    "text": "the barista writes Leo's name wrong on the cup, again",
-   "uses": 1,
-   "last": 5
+   "uses": 2,
+   "last": 11
   },
   {
    "id": "scoreboard",
@@ -133,6 +133,66 @@
    "milestone": false,
    "season": 1,
    "date": "2026-12-09"
+  },
+  {
+   "n": 7,
+   "kind": "short",
+   "id": "ben-franklin-pen-theft",
+   "title": "When Your Pen Gets Stolen \ud83d\ude31",
+   "concept": "Leo overreacts to Mia borrowing his pen, but ends up liking her more because she did him a 'favor'.",
+   "gag": "battery",
+   "callback": false,
+   "milestone": false,
+   "season": 1,
+   "date": "2026-12-10"
+  },
+  {
+   "n": 8,
+   "kind": "short",
+   "id": "socks-inheritance-crisis",
+   "title": "When Your Sock Obsession Becomes A Legal Issue \ud83e\udde6",
+   "concept": "Leo finally admits he owns forty-seven pairs of socks and tries to include them in his will, leading to Mia questioning his sanity.",
+   "gag": "minute",
+   "callback": true,
+   "milestone": false,
+   "season": 1,
+   "date": "2026-12-10"
+  },
+  {
+   "n": 9,
+   "kind": "short",
+   "id": "door-in-the-face-outfit-rate",
+   "title": "When Someone Rates Your Sad Jacket Ten Out Of Ten \ud83d\ude12",
+   "concept": "Leo demands a clothing rating from Mia, but her extreme first score tricks him into lowering his standards completely.",
+   "gag": "gerald",
+   "callback": false,
+   "milestone": false,
+   "season": 1,
+   "date": "2026-12-10"
+  },
+  {
+   "n": 10,
+   "kind": "short",
+   "id": "four-am-coffee-boat-delusion",
+   "title": "When You Try To Convince Everyone You Love Mornings \ud83c\udf05",
+   "concept": "Leo tries to prove he is a morning person at 4 AM by drinking hot soup with a spoon, and Mia destroys his logic.",
+   "gag": "greg",
+   "callback": false,
+   "milestone": true,
+   "season": 1,
+   "date": "2026-12-10"
+  },
+  {
+   "n": 11,
+   "kind": "short",
+   "id": "streisand-effect-secret-jacket",
+   "title": "When You Try To Hide A Boring Jacket \ud83d\udc40",
+   "concept": "Leo wears a plain jacket and tries to hide it, making Mia investigate it.",
+   "gag": "dev",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-10"
   }
  ]
 }
