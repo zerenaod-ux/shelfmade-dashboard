@@ -1,37 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Start titles with a curiosity\u2011driven \"How\" or \"Why\" statement that pinpoints a specific phenomenon.",
-   "Keep the title short\u2014ideally 5\u20136 words, no more than 30 characters.",
-   "Add an eye\u2011catching emoji to the title to boost click\u2011through.",
-   "Target concrete, surprising facts (science, behavior, hacks) rather than generic philosophical quotes.",
-   "Aim for a tight video length of ~30\u202fs to match the winning pattern."
+   "Use curiosity\u2011driven hooks like \"How\" or \"Why\" that promise a surprising fact or useful hack.",
+   "Keep titles short, punchy, and emoji\u2011rich to catch eye in feed.",
+   "Aim for a tight video length of about 30\u202fs, which correlates with higher retention and VPD.",
+   "Focus on concrete, observable phenomena (science, nature, life hacks) rather than abstract philosophical questions.",
+   "Maintain high average watch percentage by ending with a clear takeaway or question that encourages viewers to watch till the end."
   ],
-  "n": 161,
-  "best_vpd": 23.52,
-  "best_title": "How Ants Build Living Bridges \ud83d\udee4"
+  "avoid": [
+   "Avoid generic, vague titles such as \"What book shaped every culture?\" or \"Do you fear death like Socrates?\".",
+   "Skip the over\u2011used \"in 60 seconds\" phrasing which dilutes urgency.",
+   "Do not make videos longer than 45\u202fs; longer runtimes see lower retention.",
+   "Refrain from using overly philosophical or ambiguous angles that don't hook curiosity."
+  ],
+  "title_style": "Start with an active verb (\u201cHow\u201d, \u201cWhy\u201d) followed by a concise, intriguing claim, and sprinkle an emoji for extra visual appeal.",
+  "next_tests": [
+   "Run A/B on 30\u2011s vs 45\u2011s tight videos to confirm retention advantage.",
+   "Compare titles using \"How\" vs \"Why\" to see which yields higher click\u2011through.",
+   "Experiment with adding a single emoji vs none in the title to measure impact on views."
+  ],
+  "n": 160,
+  "best_vpd": 18.61,
+  "best_title": "How a Pen Flows Ink Smoothly \ud83d\udd8a"
  },
  "full": {
   "do_more": [
-   "Use direct 'Why [relatable problem] [unexpected cause]' titles for tangible topics like sleep, stress, or memory, as these outperform abstract philosophical questions.",
-   "Prioritize high-retention content (avgPercent > 20%) by using specific, quoted lines or 'uncomfortable truths' from the source text rather than broad summaries.",
-   "Focus on practical, everyday dilemmas (sleep, phone battery, work sprints) rather than niche financial or astronomical topics which show zero traction.",
-   "Maintain a personal, slightly confrontational tone ('Ruskin had a warning for you') but ensure the subject matter is immediately recognizable to the viewer's daily life."
+   "Start every title with a direct hook (Why, How, Can you, What if) that promises a concrete benefit or surprise.",
+   "Mention a specific, everyday problem or curiosity (sleep, phone battery, stress, memory) to make the video feel immediately useful.",
+   "Add a relevant emoji in the title to catch the eye in the feed.",
+   "Introduce a known historical figure with a \"warning\" or \"tip\" angle (e.g., \"Seneca warned\", \"Ruskin had a warning for you\").",
+   "Lead with a tight, high\u2011energy hook in the first ~30 seconds before expanding into the longer content."
   ],
   "avoid": [
-   "Avoid generic self-help platitudes like 'Put effort into practice' or 'Do your thoughts create your reality?' which have near-zero retention and views.",
-   "Stop using clickbait-heavy titles for obscure topics ('Lao Tzu would hate how you live', 'Nietzsche had a warning') that fail to deliver on the promise or lack a clear hook.",
-   "Avoid deep-dive summaries of classic philosophy (e.g., 'Forget what you know about Self-Reliance') unless tied to a very specific, modern pain point."
+   "Vague philosophical or abstract titles without a clear actionable hook.",
+   "Long, meandering intros that exceed ~45 seconds before delivering the main point.",
+   "Omitting emojis or visual cues that make the thumbnail/title stand out."
   ],
-  "title_style": "Winning titles frame a common modern annoyance or confusion ('Why Sleep Drives...', 'Why Work Sprints...') as a direct question or warning, avoiding abstract philosophical nouns in favor of concrete nouns like sleep, stress, and battery.",
+  "title_style": "Use a concise, curiosity\u2011driven question or warning phrase plus a relevant emoji (e.g., \"Why Your Bedroom Light Ruins Sleep \ud83d\udca1\").",
   "next_tests": [
-   "Create a 3-minute video titled 'Why Your Motivation Is a Lie (Stoic View)' testing the 'confrontational warning + common problem' angle.",
-   "Produce a video on 'Why You Can't Focus (Young Man's Guide)' to test if applying a classic text to a modern productivity pain point improves retention.",
-   "Test a 'Uncomfortable Line' format specifically for a popular book like *The Art of War*, focusing on one specific, counter-intuitive quote about conflict or negotiation."
+   "A/B test two title versions for the same video: one with an emoji and one without, measuring VPD over 7 days.",
+   "Create two edit cuts of a new video: a 30\u2011second tight intro vs. a 45\u2011second standard intro, then compare average watch percent and daily views.",
+   "Produce a series that alternates between \"[Historical figure] had a warning for you\" and plain \"How to\u2026\" hooks to see which drives higher click\u2011through and retention."
   ],
-  "n": 49,
-  "best_vpd": 0.5,
-  "best_title": "Why Sleep Drives Your Daily Drive \ud83d\ude80"
+  "n": 56,
+  "best_vpd": 0.86,
+  "best_title": "Why Your Bedroom Light Ruins Sleep \ud83d\udca1"
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-10"
 }

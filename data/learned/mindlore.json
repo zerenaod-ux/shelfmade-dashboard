@@ -1,37 +1,46 @@
 {
  "short": {
   "do_more": [
-   "Lead with visceral, universal physical sensations (e.g., dry mouth, hunger, sleeplessness, frozen face) rather than abstract concepts; 'Why Stress Makes You Hungry' and 'Why Panic Makes Your Mouth Dry' significantly outperform conceptual titles like 'Is self-consciousness a trap?'.",
-   "Frame the video as a solution to a specific, relatable daily frustration or confusion (e.g., 'Why You Can't Sleep When Tired', 'Why Curiosity Feels Like Fear'); the 'Why [Common Experience] Happens' structure consistently generates 2-4x higher VPD than open-ended questions or book summaries.",
-   "Incorporate tangible, visual elements or animals into the hook where possible (e.g., 'Petting Animals', 'Goat Tail Wagging'); these create immediate visual curiosity and higher retention compared to purely internal mental states.",
-   "Keep the emotional register light, curious, and slightly playful (indicated by emojis like \ud83c\udf54, \ud83d\ude34, \ud83d\udc36) rather than heavy, academic, or existential; the top performers use emojis that match the specific sensory experience, not just a generic brain icon."
+   "Use a \"Why\" or \"How\" question about a relatable everyday phenomenon",
+   "Add a relevant emoji to the title to grab attention",
+   "Keep the script tight (~30\u202fs) focusing on one clear explanation",
+   "Open with a surprising fact or statistic in the first 3\u202fseconds",
+   "Use second\u2011person language (\"Your\", \"You\") to personalize"
   ],
   "avoid": [
-   "Avoid titles that reference specific book titles, authors, or academic contexts (e.g., 'The Principles Of Psychology', 'Did Munsterberg predict this?'); these have the lowest VPD and suggest an audience mismatch for short-form discovery.",
-   "Avoid abstract, philosophical, or existential questions (e.g., 'Do others define you?', 'Can thoughts shape reality?'); these fail to hook the viewer in the first 3 seconds and result in near-zero daily views.",
-   "Do not use vague, self-referential titles like 'Your Face Reacts' or 'Your Joy Is Wild' without a specific 'Why' or concrete trigger; specificity drives the click, vagueness kills it."
+   "Abstract or academic titles without a clear hook",
+   "Scripts longer than ~45\u202fs with multiple points",
+   "Titles lacking emojis or curiosity phrasing"
   ],
-  "title_style": "Use the 'Why [Specific Physical/Emotional Sensation] [Verb] [Common Cause]' formula paired with a high-relevance emoji to promise an immediate, relatable explanation.",
+  "title_style": "Lead with a concise \"Why/How\" question about a relatable phenomenon, include a single emoji, and keep the wording under seven words",
   "next_tests": [
-   "Test 'Why [Negative Emotion] Feels Like [Unexpected Physical Sensation]' (e.g., 'Why Anxiety Feels Like Nausea') to replicate the success of 'Why Curiosity Feels Like Fear' and 'Why Stress Makes You Hungry'.",
-   "Create 2-3 Shorts focused on animal psychology with clear behavioral hooks (e.g., 'Why Dogs Spin Before Sleeping') to see if the higher retention of 'Goat Tail Wagging' and 'Petting Animals' can be scaled to a consistent niche sub-theme.",
-   "Compare a 30-second tight script vs. a 42-second standard script for a single topic (e.g., 'Why You Yawn When Sleepy') to determine if the shorter duration improves the avgPercent retention rate for the 'Why' format."
+   "Produce two versions of the same short: a 30\u2011second tight cut vs a 45\u2011second standard cut to compare VPD",
+   "Create paired titles, one with an emoji and one without, to measure click\u2011through impact",
+   "Add a personal hook (\"Your ...\") to half of the titles and track audience retention"
   ],
-  "n": 142,
-  "best_vpd": 43.73,
-  "best_title": "Your Kids Expect Shock"
+  "n": 148,
+  "best_vpd": 50.77,
+  "best_title": "Why Songs Get Stuck \ud83c\udfb6"
  },
  "full": {
   "do_more": [
-   "Ask a direct, curiosity\u2011driving question in the title (e.g., \u2018Why do you dream about falling?\u2019).",
-   "Keep the hook personal\u2014use \u2018you\u2019 or \u2018your\u2019 to create immediacy.",
-   "Shorten the intro to ~30\u202fs; tighter pacing keeps viewers watching longer.",
-   "Use a well\u2011known psychologist\u2019s name to lend authority and instant recognition.",
-   "Add an emotional angle\u2014hint at a surprising or counterintuitive truth."
+   "Prioritize universal, visceral human experiences (dreaming, facial expressions) over abstract social/philosophical concepts.",
+   "Feature top-tier public-domain authors (Freud, Darwin) in the title to leverage their inherent cultural recognition and curiosity.",
+   "Use high-stakes rhetorical questions or binary choices in titles (e.g., 'Do you choose X, or does X choose you?') to create immediate personal relevance.",
+   "Aim for titles that promise a specific mechanism or explanation for a common, unexplained phenomenon (e.g., 'Why do you dream about...')."
   ],
-  "n": 40,
-  "best_vpd": 3.38,
+  "avoid": [
+   "Avoid abstract, academic, or 'guided reading' style titles that signal a lecture rather than a revelation.",
+   "Do not use Gustave Le Bon for current production; his recent content has consistently underperformed and was explicitly rejected by the owner.",
+   "Avoid titles that pose general philosophical questions without a clear psychological 'payoff' or specific behavioral focus."
+  ],
+  "title_style": "Use direct, second-person rhetorical questions that challenge a common assumption or explain a universal physical/mental experience, citing a famous author.",
+  "next_tests": [
+   "Test a Freud or Darwin topic focused on a specific, weird bodily behavior (e.g., 'Why does your stomach drop?')."
+  ],
+  "n": 44,
+  "best_vpd": 3.1,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-10"
 }
