@@ -10940,5 +10940,779 @@
   "style": "v2",
   "format": "MISUNDERSTANDING",
   "improv": true
+ },
+ {
+  "id": "ben-franklin-pen-theft",
+  "title": "When Your Pen Gets Stolen \ud83d\ude31",
+  "concept": "Leo overreacts to Mia borrowing his pen, but ends up liking her more because she did him a 'favor'.",
+  "insight": "The Ben Franklin Effect: doing a favor for someone makes you like them more.",
+  "caption": "Leo thinks he's safe. Mia knows better. The pen was just the excuse.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Cozy podcast desk, Leo slams a hand on the table, eyes wide with fake shock, body leaning forward aggressively.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "Give me my pen, you little vampire."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "Wait, it\u2019s a marker, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Mia holds the blue marker up, tilting it in the light, Leo points a finger at her with a mock-offended grimace.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "confused",
+      "beat": "quick",
+      "text": "So now I\u2019m a thirsty vampire?"
+     },
+     {
+      "who": "mia",
+      "feel": "playful",
+      "beat": "snap",
+      "text": "No, I just drained your ink, buddy."
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans back, crossing his arms, looking devastated. Mia uncaps the marker and dabs it on her own sleeve, ignoring him.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "accusing",
+      "beat": "normal",
+      "text": "So my ink literally had a flavor?"
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "beat": "quick",
+      "text": "Wait, does yours taste like rusty metal?"
+     },
+     {
+      "who": "leo",
+      "feel": "firm",
+      "beat": "snap",
+      "text": "Only if you are a vampire, obviously."
+     }
+    ]
+   },
+   {
+    "scene": "Mia stops writing, stares at him with a raised eyebrow. Leo clutches his chest as if physically injured by the logic.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "pause",
+      "text": "That\u2019s the most dramatic thing I\u2019ve ever heard."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "quick",
+      "text": "What about dying of ink dryness?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia slaps the marker on the desk, tapping it twice. Leo flinches, looking genuinely hurt by the rejection of his sacrifice.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "mock-serious",
+      "beat": "snap",
+      "text": "It's a five dollar marker, Leo. Stop bleeding."
+     },
+     {
+      "who": "leo",
+      "feel": "shocked",
+      "beat": "quick",
+      "text": "You knew the price in a death scene?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans in close to the camera, winking. Leo sits back, realizing he actually feels weirdly comfortable about the theft, shrugging with a smirk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "knowing",
+      "beat": "normal",
+      "text": "I labeled it, genius. You like me more now."
+     },
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "pause",
+      "text": "That is the Ben Franklin effect, Mia."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 7,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 features sharper banter and a funnier, more coherent flow about the marker and the Ben Franklin effect.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 7,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "Ben Franklin effect",
+  "style": "v2",
+  "format": "CALLBACK",
+  "improv": true,
+  "topic": "Ben Franklin effect (Leo likes Mia more after she borrows his pen)"
+ },
+ {
+  "id": "socks-inheritance-crisis",
+  "title": "When Your Sock Obsession Becomes A Legal Issue \ud83e\udde6",
+  "concept": "Leo finally admits he owns forty-seven pairs of socks and tries to include them in his will, leading to Mia questioning his sanity.",
+  "insight": "Over-committing to a minor obsession reveals how quickly best friends can turn a confession into an absurd argument.",
+  "caption": "I literally have no words for this, just watch. Do you have a weird collection like this? Let us know below! #socks #funny #bestfriends",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits at the desk, nervously tapping his fingers, while Mia leans in, looking skeptical.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "embarrassed",
+      "beat": "snap",
+      "text": "I came here to confess my embarrassing secret."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "listener_feel": "curious",
+      "text": "Oh no, please don't say it's socks."
+     }
+    ]
+   },
+   {
+    "scene": "Leo sighs, pulling a single mismatched sock out of his pocket and holding it up.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "snap",
+      "text": "Actually, it was the socks. I own forty-seven."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "listener_feel": "surprised",
+      "text": "Forty-seven? That is a mental health crisis, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo frantically grabs a pen from the desk and starts scribbling on a napkin.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "urgent",
+      "beat": "snap",
+      "text": "Give me a pen, I'm writing my will."
+     },
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "You are writing a legal will for socks?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia rests her chin on her hand, watching him write with a concerned expression.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "serious",
+      "beat": "snap",
+      "text": "For the socks and my houseplant, obviously."
+     },
+     {
+      "who": "mia",
+      "feel": "concerned",
+      "beat": "quick",
+      "listener_feel": "skeptical",
+      "text": "Does the plant get the socks too?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo stops writing and looks at a coffee mug on the desk, then back to Mia.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "thoughtful",
+      "beat": "pause",
+      "text": "It needs warmth, Mia. It is simple math."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "listener_feel": "warm",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   },
+   {
+    "scene": "Leo puts his head down on the desk in shame as Mia stares directly at the camera.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Next time: Leo tries to tax his own houseplant."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 9,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 has a stronger comedic escalation and a complete resolution about the socks and plant.",
+   "scores": {
+    "i": 0,
+    "funny": 9,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "CONFESSION",
+  "improv": true,
+  "topic": "Leo walks into a room and forgets why he came"
+ },
+ {
+  "id": "door-in-the-face-outfit-rate",
+  "title": "When Someone Rates Your Sad Jacket Ten Out Of Ten \ud83d\ude12",
+  "concept": "Leo demands a clothing rating from Mia, but her extreme first score tricks him into lowering his standards completely.",
+  "insight": "Asking for something massive first makes the smaller demand feel like a win.",
+  "caption": "Rate my style, judge.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits at the podcast desk holding up a coffee mug, leaning forward with narrowed eyes and a dramatic pout.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "snap",
+      "text": "Rate my outfit, judge, go."
+     }
+    ]
+   },
+   {
+    "scene": "Mia sits opposite, sipping a cup of tea while giving the jacket a harsh, skeptical side-eye.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Nah, that jacket looks like a sad pillow."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "It\u2019s minimalist! It\u2019s a mood!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo gestures wildly with his hands while pacing the hallway behind the desk, looking completely offended.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "annoyed",
+      "beat": "quick",
+      "text": "Minimalist pillow, yeah, that tracks."
+     },
+     {
+      "who": "leo",
+      "feel": "stubborn",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "You\u2019re just jealous of the vibe."
+     }
+    ]
+   },
+   {
+    "scene": "Mia taps a digital clock showing a time on the desk, crossing her arms with a fake sweet smile.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "playful",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Jealous? Yeah, absolutely reeeeeal."
+     },
+     {
+      "who": "leo",
+      "feel": "loud",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Stop being jealous of my chic."
+     }
+    ]
+   },
+   {
+    "scene": "Leo rests his chin on his fist, staring down at a coffee mug with a miserable frown.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "bored",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Ten out of ten, obviously."
+     },
+     {
+      "who": "leo",
+      "feel": "confused",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Wait, why you rating yourself now?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points firmly across the desk, smiling brightly as Leo slumps back in defeat.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "confident",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "Because the pillow needs confidence, baby."
+     },
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 1,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 1,
+   "why": "Candidate 1 has a sharper opening hook and funnier everyday banter about outfit insecurity.",
+   "scores": {
+    "i": 1,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "door-in-the-face",
+  "style": "v2",
+  "format": "RATING GAME",
+  "improv": true,
+  "topic": "door-in-the-face (Mia asks huge first so small feels easy)"
+ },
+ {
+  "id": "four-am-coffee-boat-delusion",
+  "title": "When You Try To Convince Everyone You Love Mornings \ud83c\udf05",
+  "concept": "Leo tries to prove he is a morning person at 4 AM by drinking hot soup with a spoon, and Mia destroys his logic.",
+  "insight": "Denying sleep deprivation with aggressive enthusiasm always backfires.",
+  "caption": "Admit it. You do this too.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Podcast desk at 4 AM with a digital clock showing a time, Leo aggressively stirring a steaming coffee mug while squinting.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Wake up guys, I'm already making coffee."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Bro, it is four in the morning."
+     }
+    ]
+   },
+   {
+    "scene": "Leo pointing wildly at a dark window holding his heavy ceramic coffee mug with both hands.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "Wait, the sun is literally up, right?"
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "listener_feel": "neutral",
+      "beat": "quick",
+      "text": "The sun is a liar, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leaning back crossing her arms with a raised eyebrow while looking at Leo's messy hair.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "It has a personal grudge against me."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "It's just the streetlight having a nervous breakdown."
+     }
+    ]
+   },
+   {
+    "scene": "Leo tapping his coffee mug with a spoon, glaring at the dark room around them.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "stubborn",
+      "beat": "snap",
+      "text": "Streetlights don't have nerves, that's illegal."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Okay, I'm legally blind right now."
+     }
+    ]
+   },
+   {
+    "scene": "Leo lifting the spoon high up out of the giant mug like a ship's mast.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "snap",
+      "text": "It's a spoon boat! I can sail!"
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "You're not sailing, you're drowning in lukewarm regret."
+     }
+    ]
+   },
+   {
+    "scene": "Both leaning forward, Leo looking defeated while Mia smirks.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "pause",
+      "text": "No, I'm just aggressively normal."
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Aggressively normal is just a fancy word for weird."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 1,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 1,
+   "why": "Candidate 1 has the strongest comedic timing, natural conversational flow, and a fully resolved ending.",
+   "scores": {
+    "i": 1,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 3
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "FUNNY EXPLAINER",
+  "improv": true,
+  "topic": "Leo swears he is a morning person, live on air, at 4 AM"
+ },
+ {
+  "id": "streisand-effect-secret-jacket",
+  "title": "When You Try To Hide A Boring Jacket \ud83d\udc40",
+  "concept": "Leo wears a plain jacket and tries to hide it, making Mia investigate it.",
+  "insight": "The more you tell people not to look, the more obsessed they become.",
+  "caption": "Why do we always make things worse by hiding them? Admit it. You do this too.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits at the desk wearing a huge blanket over his coat, gripping a coffee mug tightly with worried eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Don't look at my shoulders!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward with raised eyebrows, holding a cup of tea and staring hard at Leo.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "curious",
+      "listener_feel": "suspicious",
+      "beat": "quick",
+      "text": "Wait, what's on your shoulders?"
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "Nothing! Absolutely nothing to see here!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo pulls the blanket tighter around his neck while walking down the hallway outside.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You are hiding something huge under there."
+     },
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Stop talking about the blanket right now!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia stands up halfway, pointing at Leo with wide eyes, a digital clock showing a time on the desk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Now I have to rip it off!"
+     },
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "No no no, don't touch the fabric!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia yanks the blanket away, revealing Leo wearing a jacket inside out with the price tag still on.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "You wore your coat inside out."
+     },
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "I thought nobody would notice!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps back in his chair smiling weakly, while Mia sips her tea and points at him.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Congratulations, that is the Streisand effect."
+     },
+     {
+      "who": "leo",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "Next time: just pretend you saw nothing."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 7,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The opening hook is instantly gripping and the dialogue snaps back fast with a great punchline.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 7,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "Streisand effect",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": false,
+  "topic": "Streisand effect (the more Leo hides it the more people look)"
  }
 ]
