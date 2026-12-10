@@ -269,9 +269,11 @@ def d_notif(c, b, lt, T, bg, acc, ink):
     for i, s_ in enumerate(it):
         u = ease((lt - .1 - i * .55) / .25)
         if u <= 0: continue
-        y = 330 + i * 170 - 120 * (1 - u); sh = 5 * math.sin(lt * 40) * (1 - ease((lt - i * .55 - .35) / .3)) if lt > i * .55 + .1 else 0
-        c.rr(50 + sh, y - 65, 670 + sh, y + 65, 30, (255, 255, 255), INK, 4); emo(c, b.get('emoji') or '🔔', 120 + sh, y, 70); ctext(c, 400 + sh, y, s_, 36, INK, 420)
-    c.ell(650, 300, 28 * back(lt / .3), 28 * back(lt / .3), (230, 50, 50), INK, 3)
+        # 2026-12-10: cards centred and larger, so the first frame fills the phone screen (was the top 40% only)
+        y = 640 - (len(it) - 1) * 105 + i * 210 - 120 * (1 - u); sh = 5 * math.sin(lt * 40) * (1 - ease((lt - i * .55 - .35) / .3)) if lt > i * .55 + .1 else 0
+        c.rr(36 + sh, y - 82, 684 + sh, y + 82, 36, (255, 255, 255), INK, 5); emo(c, b.get('emoji') or '🔔', 116 + sh, y, 88); ctext(c, 410 + sh, y, s_, 42, INK, 440)
+    y0 = 640 - (len(it) - 1) * 105
+    c.ell(664, y0 - 78, 32 * back(lt / .3), 32 * back(lt / .3), (230, 50, 50), INK, 3)
 def d_zoom(c, b, lt, T, bg, acc, ink):
     z = 1.8 - .8 * ease(lt / .7); lb = _l(b.get('labels'), 4, 18); emo(c, b.get('emoji'), 360, 640, 380 * z * (1 + .03 * math.sin(lt * 5)))
     pts = [(150, 400), (580, 440), (150, 900), (580, 880)]
@@ -391,7 +393,7 @@ def llm_director(words, total, title='', opening=True, pace=2.2, min_react=3, mo
         usr = ('Plan a fast, funny, creative explainer video whose pictures ACT OUT the narration live, in sync with the words.\nNarration with word indexes (index:word):\n%s\n\n'
                'Toolkit (kind: params):\n%s\n\nRules: about %d beats; each beat has "at" = word index where it starts (strictly increasing, first is 0; a new visual every %.1f-%.1f seconds). %s'
                'Be SMART and creative: pick the kind that literally shows what the words say (a question being typed into a search bar, a text-message exchange, a newspaper headline, a balance scale for trade-offs, a crowd with one standing out, a checklist of steps, a timeline of stages, before/after, phone notifications for distraction, a clock for time, zoom with callouts for an object, flow for something travelling, slots for limits). '
-               'Use MANY different kinds (never the same kind twice in a row; at least %d different kinds besides the opening); at least %d reaction beats starring the mascot %s: relatable, self-aware, exaggerated jokes in the style of a witty friend (<=7 words, e.g. \"Me, opening my 47th tab.\"), clean, never mocking people or groups; the emoji field sets the mascot mood (😳 😅 🤯 🙃 😬 🤨 💀 😮 😂). '
+               'Use MANY different kinds (never the same kind twice in a row; at least %d different kinds besides the opening); at least %d reaction beats starring the mascot %s: relatable, self-aware, exaggerated jokes in the style of a witty friend (<=7 words, e.g. \"Me, opening my 47th tab.\"; never write the mascot name in the line), clean, never mocking people or groups; the emoji field sets the mascot mood (😳 😅 🤯 🙃 😬 🤨 💀 😮 😂). '
                'Numbers/stats in counter/chart/meter/timeline/checklist MUST come from the narration and keep the SAME meaning (never put two different quantities together or compare them); never invent facts or statistics. Do NOT use chart shape bars. Emoji fields must be single emoji characters; text fields use plain letters only%s. Every beat may also have "tag" (<=3 word label) and "sticker" (one emoji popped on a key word). %s'
                'RETENTION CRAFT (important): open a curiosity gap in the first 3 seconds and pay it off later; every ~10 seconds add a surprise (a twist, a sudden reaction, a visual that breaks the pattern); speak to the viewer ("you") with relatable everyday moments; escalate (small to big, normal to absurd); end with a loop or a question that makes people replay. Never let two beats feel alike; never explain with a bullet-list look; show, do not tell. '
                'Output {"beats":[{"at":0,"kind":"...", ...params}, ...]}'
@@ -405,12 +407,23 @@ def llm_director(words, total, title='', opening=True, pace=2.2, min_react=3, mo
             if a <= last or a >= len(words): continue
             if out and words[a]['s'] - words[out[-1]['at']]['s'] < 1.0: continue
             if out and out[-1]['kind'] == b['kind'] and b['kind'] != 'reaction': continue
-            b['at'] = a; out.append(b); last = a
+            b['at'] = a; out.append(no_name(b)); last = a
         if out: out[0]['at'] = 0
         kinds = {b['kind'] for b in out}
         return out if len(out) >= total / (pace * 2.2) and len(kinds) >= (3 if total > 25 else 2) else None
     except Exception as e:
         print('llm_director failed:', str(e)[:200]); return None
+def no_name(b):
+    """2026-12-10: the director wrote the mascot's name into its lines ("Brainy Your focus"). Strip it from every text field."""
+    name = MASCOT.split(' ')[0]
+    pat = re.compile(r'^\s*' + re.escape(name) + r'\b[\s:,\-]*', re.I)
+    for k, v in list(b.items()):
+        if isinstance(v, str) and k not in ('kind', 'emoji', 'sticker'):
+            new = pat.sub('', v)
+            b[k] = (new[:1].upper() + new[1:]) if new and new != v else (new or v)
+        elif isinstance(v, list):
+            b[k] = [pat.sub('', x) or x if isinstance(x, str) else x for x in v]
+    return b
 def clean(w): return B.clean(w)
 def nums_in(text):
     s = set()
