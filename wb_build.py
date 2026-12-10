@@ -129,6 +129,8 @@ def post_text(script, spec, kind):
 
 
 def build(script, outdir, fps=30, kind='long'):
+    global GAP
+    GAP = 0.8 if kind == 'short' else 1.4   # 2026-12-10: a 1.4 s pause is 5% of a 28 s Short; keep Shorts moving
     rule = RULES[kind]; vertical = rule['vertical']
     out = Path(outdir); work = out / 'work'; work.mkdir(parents=True, exist_ok=True)
     timings, wavs = voice(script['panels'], work)
@@ -149,7 +151,7 @@ def build(script, outdir, fps=30, kind='long'):
         raise SystemExit('LENGTH %.0f s outside the %s rule %.0f-%.0f s: try again' % (total, kind, rule['min'], rule['max']))
     audio = work / 'narration.wav'; concat_audio(wavs, GAP, audio)
     import wb_sound
-    canvas_whiteboard.configure(vertical)
+    canvas_whiteboard.configure(vertical, max((len(p.get('items', [])) for p in spec.get('panels', [])), default=6))
     _r = canvas_whiteboard.Renderer(spec)
     import cv2; cv2.imwrite(str(out / 'cover.jpg'), _r.frame(canvas_whiteboard.INTRO - 0.05), [cv2.IMWRITE_JPEG_QUALITY, 92])
     ev = [(x['start'], x['dur'], x['kind']) for x in _r.items if x['kind'] != 'frame']

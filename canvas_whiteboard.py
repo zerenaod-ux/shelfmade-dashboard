@@ -31,11 +31,19 @@ ROOM_ACC = []   # per panel accent colour (BGR): every room has its own colour
 DOORS = True    # panels are rooms; a door at the end of each room opens into the next one
 
 
-def configure(vertical=False):
-    """vertical=True: portrait Short (world cells 720x1280, 2x3 slots, output 1080x1920)."""
-    global W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT, VERT
-    VERT = bool(vertical)
-    if vertical:
+ICON_S = 1.9   # icon drawing scale (an icon is 100 units wide)
+
+
+def configure(vertical=False, max_items=6):
+    """vertical=True: portrait Short (world cells 720x1280, 2x3 slots, output 1080x1920).
+    2026-12-10 visual upgrade: a Short whose panels hold 3 items or fewer gets ONE big column (icons about 40% larger),
+    so the phone screen is filled instead of leaving the bottom third empty."""
+    global W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT, VERT, ICON_S
+    VERT = bool(vertical); ICON_S = 1.9
+    if vertical and max_items <= 3:
+        W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 720, 1280, 1, (40, 150, 640, 330, 320, 150), 560, (92, 150), 1.5, 0.42, (1080, 1920)
+        ICON_S = 2.6
+    elif vertical:
         W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 720, 1280, 2, (40, 140, 320, 340, 160, 130), 290, (92, 110), 1.5, 0.42, (1080, 1920)
     else:
         W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 1280, 720, 3, (80, 150, 373, 270, 186, 105), 360, (125, 110), 2.2, 0.5, (1280, 720)
@@ -77,7 +85,7 @@ def build_item(panel_idx, slot, it):
                 ic = None
         if ic is None:
             ic = ICONS['paper']
-        S = 1.9; ox, oy = cx - 50 * S, cy - 50 * S
+        S = ICON_S; ox, oy = cx - 50 * S, cy - 50 * S
         tr = lambda p: [(ox + x * S, oy + y * S) for x, y in p]
         for col, pts in ic['strokes']:
             parts.append(('s', col, tr(pts), 5))
@@ -86,7 +94,7 @@ def build_item(panel_idx, slot, it):
             lay = text_layer(str(it['label']), 1.5, 2)
             if lay.shape[1] > GEOM[2] - 20:
                 f = (GEOM[2] - 20) / lay.shape[1]; lay = cv2.resize(lay, (GEOM[2] - 20, max(8, int(lay.shape[0] * f))), interpolation=cv2.INTER_AREA)
-            parts.append(('t', it.get('lcolor', 'k'), lay, cx - lay.shape[1] / 2, cy + 105 + 6))
+            parts.append(('t', it.get('lcolor', 'k'), lay, cx - lay.shape[1] / 2, cy + 55 * S + 6))
     elif kind in ('text', 'number'):
         lay = text_layer(str(it['text']), 2.3 if kind == 'text' else 3.0, 3 if kind == 'text' else 4)
         h, w = lay.shape
@@ -483,7 +491,7 @@ class Renderer:
 
 
 def render(spec, out_mp4, audio=None, fps=FPS, progress=None, vertical=False):
-    configure(vertical); r = Renderer(spec); dur = float(spec['duration']) + END
+    configure(vertical, max((len(p.get('items', [])) for p in spec.get('panels', [])), default=6)); r = Renderer(spec); dur = float(spec['duration']) + END
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(fps), '-i', '-']
     if audio: cmd += ['-i', str(audio)]
     if OUT != (W, H): cmd += ['-vf', 'scale=%d:%d:flags=lanczos' % OUT]
