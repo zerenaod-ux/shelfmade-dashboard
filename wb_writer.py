@@ -20,8 +20,9 @@ def book_mode():
     return _os.environ.get('WB_BOOKS', '0') == '1'
 
 
-BOOK_TITLE = ('the bold claim or famous line itself, 3-9 words, starting with the author surname and a colon, ends with ONE emoji, '
-              'e.g. Schopenhauer: Suffering Proves You Are Alive 🌫 or Sun Tzu: Know Your Enemy ⚔')
+BOOK_TITLE = ('the bold claim itself, 3-9 words, starting with the author surname and a colon, ends with ONE emoji, '
+              'e.g. Schopenhauer: Suffering Proves You Are Alive 🌫 or Sun Tzu: Know Your Enemy ⚔. TRUTH: the claim must be an idea that is really in THIS book and widely known to be from it; '
+              'if you are not sure of an exact quote, state the idea in your own plain words, never invent a quote and never borrow a line from another author or book')
 PLAIN_TITLE = 'starts with How or Why, 4-8 words, no question mark, ends with ONE emoji, e.g. How A Small Jar Saves Your Month 🫙'
 
 
@@ -88,6 +89,20 @@ def clean_panel(p, max_items=5):
     return out
 
 
+def check_book_title(topic, title, llm):
+    """Second opinion on a book-mode title: is the claim really from that book and author? Returns a corrected title, or the original on any problem."""
+    try:
+        d = llm.json_call('You are a strict literature fact-checker. Return ONLY JSON.',
+                          'Topic: %s\nTitle: %s\nIs the claim in this title an idea that is really in this book and widely known to be from this author? '
+                          'If yes return {"ok":true}. If not, return {"ok":false,"title":"a corrected title in the same format (Surname: claim, 3-9 words, ONE emoji) stating an idea that truly is in this book"}.' % (topic, title),
+                          temperature=0.1, max_tokens=300)
+        if d.get('ok') is False and ':' in str(d.get('title', '')):
+            print('book title corrected:', title, '->', d['title'], flush=True); return str(d['title'])[:90]
+    except Exception as e:
+        print('book title check skipped:', str(e)[:100], flush=True)
+    return title
+
+
 def outline(topic, minutes, llm):
     n = max(1, round(minutes * 60 / 80))
     p = (STYLE + 'Topic: %s\nPlan a %d-minute explainer in %d chapters (each about 90-100 seconds). '
@@ -95,6 +110,8 @@ def outline(topic, minutes, llm):
          '"chapters":[{"title":"plain 2-4 word title","job":"what this chapter says, one sentence","analogy":"one real-life picture used to explain it"}]}. '
          'Chapter 1 opens with a short true story with numbers and ends by opening a question the viewer wants answered; the answer comes in the last chapters (curiosity loop). A chapter near the middle states the thesis in one line. Every chapter ends with a one-line teaser of the next. The last chapter gives one direct action the viewer does today.' % (topic, minutes, n, BOOK_TITLE if book_mode() else PLAIN_TITLE))
     d = llm.json_call(SYSTEM, p, temperature=0.7, max_tokens=2500)
+    if book_mode() and d.get('title'):
+        d['title'] = check_book_title(topic, d['title'], llm)
     ch = d.get('chapters')
     if not isinstance(ch, list) or len(ch) < 1:
         raise ValueError('outline too short')
@@ -106,7 +123,8 @@ def write_chapter(topic, out, i, llm, previous_say='', short=False):
     last = i == len(out['chapters']) - 1
     if short:
         # vidIQ 2026-12-09: ShelfMade winners ran 19-26 s and kept 60-70% watched; 40-60 s Shorts kept about 40%. Now 2 panels x 3 sentences (about 60 words, 20-30 s).
-        hook = ('The FIRST sentence (max 12 words) names the author and states the book\'s boldest claim as a fact, e.g. "Schopenhauer said suffering is the only proof you are alive." '
+        hook = ('The FIRST sentence (max 12 words) names the author and states the SAME claim as the video title "' + str(out.get('title', '')).replace('"', '') + '", e.g. "Schopenhauer said suffering is the only proof you are alive." '
+                'Only ideas that are really in this book; never invent a quote. '
                 'The next sentences say what it means for the viewer\'s life today, in plain words. ' if book_mode() else
                 'The FIRST sentence (max 11 words) hooks in 2 seconds with ONE of: a contradiction ("Everything you know about X is backwards."), a pointed question to the viewer, a mid-action start, or a promise with a number ("Three seconds. That is all it takes."). ')
         shape = ('with exactly 2 panels. Each panel has exactly 3 sentences of 8-12 words (about 30 words) and EVERY sentence has an item (never null). ' + hook +

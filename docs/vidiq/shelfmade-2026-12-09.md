@@ -40,6 +40,10 @@ Check around Dec 23. Success: average watched above 60%, shares above zero, at l
   - Share line in the post text: "Send this to someone who needs this line today."
   - Change 5: the daily 9 minute video is off. A manual run with only=long still builds one.
 - Tests: tests/test_vidiq_plan_2026_12_09.py.
+- Test build Dec 10 (run 48471651869, test only, not posted): two book Shorts, 28.5 s and 29.5 s. The cover shows the line big in the first second.
+  Found: one title did not match its first line (Plato), and one line was wrongly put on Booker T. Washington ("bootstraps").
+  Fixed: the topic now asks for a real, well-known idea from the book; the first sentence must state the same claim as the title;
+  a second AI check corrects a title whose claim is not from that book; the reviewer now also fixes ideas put on the wrong author.
 
 ---
 

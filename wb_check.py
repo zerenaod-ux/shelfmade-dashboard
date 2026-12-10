@@ -15,6 +15,7 @@ def review(topic, panels, llm):
              'Never invent numbers, studies, quotes or experts. Keep real, well-known facts.\n'
              '2. PICTURES: each sentence has an item that must show what the sentence names. If an icon name/emoji/text does not match, replace it with one that does '
              '(icon names allowed: %s; or {"kind":"emoji","char":"ONE emoji","label":"..","anchor":".."}). Keep arrows/crosses valid.\n'
+             '2b. AUTHORS: if a sentence puts an idea or quote on an author or book that is not really theirs, rewrite it to an idea that truly is in that book, in plain words.\n'
              '3. VOICE: keep it energetic, friendly, spoken English with contractions; keep every sentence 5-24 words; keep the same number of sentences and panels.\n'
              'Return the SAME JSON shape {"panels":[...]} with fixes applied and nothing else.\n\n%s' % (topic, ', '.join(NAMES), payload))
         d = llm.json_call(SYSTEM, p, temperature=0.2, max_tokens=4500)

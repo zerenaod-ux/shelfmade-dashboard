@@ -44,7 +44,8 @@ def pick(llm=None):
     import os
     if os.environ.get('WB_BOOKS', '0') == '1':
         h = history(); b = pick_book(h)
-        t = 'The boldest, most surprising line in the classic book "%s" by %s, and what it means for your life today' % (b['title'], b['author'])
+        # test 2026-12-10: "boldest line" invited invented quotes (a bootstraps line put on Booker T. Washington). Ask for a real, well-known idea instead.
+        t = 'The best-known, boldest idea that is truly in the classic book "%s" by %s, and what it means for your life today' % (b['title'], b['author'])
         HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': b['title']}); HIST.write_text(json.dumps(h[-300:], indent=1))
         return t
     if llm is None:

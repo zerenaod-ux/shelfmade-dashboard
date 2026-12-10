@@ -65,6 +65,21 @@ class ShelfMadeBooks(unittest.TestCase):
         with mock.patch.dict(os.environ, {'WB_BOOKS': '1'}):
             wb_writer.outline('topic', 1, L())
         self.assertIn('author surname and a colon', seen['p'])
+        self.assertIn('never invent a quote', seen['p'])
+
+    def test_wrong_book_title_is_corrected(self):
+        import wb_writer
+        class L:
+            def json_call(self, system, p, **k):
+                return {'ok': False, 'title': 'Washington: Work With Your Hands 🛠'}
+        self.assertEqual(wb_writer.check_book_title('Up From Slavery', 'Washington: Lift Your Bootstraps 🥾', L()), 'Washington: Work With Your Hands 🛠')
+
+    def test_title_check_failure_keeps_original(self):
+        import wb_writer
+        class L:
+            def json_call(self, *a, **k):
+                raise RuntimeError('quota')
+        self.assertEqual(wb_writer.check_book_title('t', 'Seneca: Time Is Wealth ⏳', L()), 'Seneca: Time Is Wealth ⏳')
 
 
 class LongVideosPaused(unittest.TestCase):
