@@ -30,9 +30,13 @@ No paid services: vidIQ free account per channel, YouTube, free tools only.
 |---|---|---|
 | Animation Doodles | everyday feelings animation | doodles-2026-12-09.md |
 | MindLore | psychology facts Shorts | mindlore-2026-12-09.md |
-| ShelfMade | (after vidIQ data) | shelfmade doc, next |
+| ShelfMade | classic book quotes philosophy | shelfmade-2026-12-09.md |
 | How It Ticks | how machines work 3D | content-engine repo docs |
 
 ## Log
-- Dec 9: loop written. First study run (MindLore) blocked: vidIQ connector asked to sign in again.
-  Runs as soon as the connector is signed in.
+- Dec 9: loop written.
+- Dec 9, study 1 (psychology Shorts, small channels, 100k+ views): FactVault (5.5k subs) got 1.5M views
+  with a 12 s Short ("Your brain creates the reality you think you see") and 297k with an 8 s one
+  ("The human brain has no pain receptors"). The Real Facts: "5 psychology facts" at 32 s, 176k to 280k each.
+  Lesson: one bold claim, very short, stated in the title. Copy for MindLore: test 10 to 15 s single-claim Shorts
+  next to the 25 to 35 s format. Our twist: name the real study on screen.

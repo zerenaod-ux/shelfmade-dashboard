@@ -1,0 +1,55 @@
+# ShelfMade: the problem and the plan (Dec 9, 2026)
+
+Source: vidIQ connected as the ShelfMade account, channel UCI4dLh_Uz4HrNq7NOetzbxQ (@shelfmadedaily).
+Channel: 224 videos, 4,434 views, 11 subscribers. Data: Sep 1 to Dec 10, 2026.
+
+## The problem in one line
+ShelfMade drifted away from what worked. Its best videos were short, bold lines from classic books (19 to 26 s).
+Today it posts generic science Shorts (41 to 55 s, "How Mangroves Outsmart Salt Water") that get 0 to 20 views,
+plus 9 minute long videos that get 0 to 4 views.
+
+## Why it happens
+1. **Lost its identity.** The name says books. All 5 best videos are classic books: Schopenhauer (415 views, 4 shares, 3 subs),
+   Sun Tzu "Know your enemy" (138), Art of War 3 lessons (106), Arnold Bennett (98). Recent videos cover sleep, ants,
+   coffee, QR codes: topics MindLore and How It Ticks already cover, and other channels do better.
+2. **Twice as long as the winners.** Winners ran 19 to 26 s and kept 60 to 70% watched. New Shorts run 41 to 55 s.
+3. **The hit opened with a dark, bold claim.** "Schopenhauer said suffering is the only thing that proves you are alive."
+   Plain quote titles ("Know your enemy") also worked better than "How X Does Y" titles.
+4. **Long videos get nothing.** One 9 minute video a day, 0 to 4 views each.
+
+## The plan (free tools only)
+| # | Change | Why |
+|---|---|---|
+| 1 | Back to classic books only (public domain, Project Gutenberg) | Every top video is a classic book |
+| 2 | Shorts 15 to 25 seconds: one bold line from the book, then why it matters today | Winners were 19 to 26 s, 60 to 70% watched |
+| 3 | Open with the author and the boldest claim in the first 2 seconds | The Schopenhauer hook got 4 shares and 3 subs |
+| 4 | Title is the quote or the claim, not "How X works" | Quote titles beat the new style |
+| 5 | Pause the 9 minute videos | 0 to 4 views each |
+| 6 | Favor philosophy, stoicism, strategy (Schopenhauer, Sun Tzu, Seneca, Marcus Aurelius) | Matches the hits and the #philosophy audience |
+
+## How we will know it works
+Check around Dec 23. Success: average watched above 60%, shares above zero, at least one Short above 500 views.
+
+## Status
+- Data pulled and saved: done. Changes 1 to 6: next, in the ShelfMade generator.
+
+---
+
+# Evidence: vidIQ numbers
+
+## Where views come from (Sep 1 to Dec 10)
+| Source | Views | Avg watched |
+|---|---|---|
+| Shorts feed | 3,134 (74%) | 42% |
+| YouTube search | 540 | 49% |
+| Channel page | 225 | 33% |
+
+## Best videos
+| Video | Length | Views | Avg watched | Shares |
+|---|---|---|---|---|
+| Studies In Pessimism (Schopenhauer) | 26 s | 415 | 60% | 4 |
+| Know your enemy (Sun Tzu) | 23 s | 138 | 70% | 0 |
+| The Art of War: 3 Lessons | 19 s | 106 | 63% | 0 |
+| Turn over a new leaf (Arnold Bennett) | 31 s | 98 | 31% | 0 |
+| Forage on the enemy (Sun Tzu) | 24 s | 87 | 63% | 0 |
+Recent science Shorts (Dec): 0 to 73 views. Long videos (9 min): 0 to 4 views.
