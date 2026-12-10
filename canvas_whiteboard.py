@@ -72,6 +72,15 @@ def text_layer(text, scale, thick):
     return img  # 255 background, dark ink
 
 
+def fit_font(words, sized, room, start=54, least=30):
+    """Largest caption font (start..least) whose line fits in `room` pixels."""
+    d = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    for n in range(start, least - 1, -2):
+        f = sized(n)
+        if sum(d.textlength(w + ' ', font=f) for w in words) <= room: return f
+    return sized(least)
+
+
 def build_item(panel_idx, slot, it):
     """Return {'parts': [...], 'fills': [...], 'kind':...}; parts are ('s', colour, pts) or ('t', colour, layer, x, y)."""
     kind = it['kind']; cx, cy = slot_center(panel_idx, slot)
@@ -350,10 +359,12 @@ class Renderer:
         """caps = [{'t0','t1','words':[w,..]}]: each chunk is pre-drawn once per highlighted word (white text, dark outline, current word in yellow)."""
         from PIL import ImageFont
         import wb_cover
-        font = next((ImageFont.truetype(f, 54) for f in wb_cover.FONTS if __import__('os').path.exists(f)), ImageFont.load_default())
+        path = next((f for f in wb_cover.FONTS if __import__('os').path.exists(f)), None)
+        sized = lambda n: ImageFont.truetype(path, n) if path else ImageFont.load_default()
         out = []
         for cp in caps:
             words = cp['words']; variants = []
+            font = fit_font(words, sized, W - 40)   # 2026-12-10: long words ran off the screen ("xpecting anything back")
             for hi in range(len(words)):
                 im = Image.new('RGBA', (W, 96), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
                 total = sum(d.textlength(w + ' ', font=font) for w in words); x = (W - total) / 2

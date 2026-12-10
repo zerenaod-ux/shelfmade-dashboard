@@ -25,5 +25,18 @@ class VerticalLayout(unittest.TestCase):
         self.assertEqual((cw.SC, cw.ICON_S, cw.W), (3, 1.9, 1280))
 
 
+    def test_long_caption_shrinks_to_fit(self):
+        from PIL import ImageFont, ImageDraw, Image
+        import wb_cover, os
+        path = next((f for f in wb_cover.FONTS if os.path.exists(f)), None)
+        if not path: self.skipTest('no caption font here')
+        sized = lambda n: ImageFont.truetype(path, n)
+        words = ['expecting', 'anything', 'back']
+        f = cw.fit_font(words, sized, 680)
+        d = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+        self.assertLessEqual(sum(d.textlength(w + ' ', font=f) for w in words), 680)
+        self.assertEqual(cw.fit_font(['hi'], sized, 680).size, 54)
+
+
 if __name__ == '__main__':
     unittest.main()
