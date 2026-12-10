@@ -17,6 +17,10 @@
 - **Kaggle GPU queue.** On Dec 9 the GPU job waited in the queue for 3 hours and timed out. Outage mode gave the story
   back so nothing was wasted. This is free GPU capacity, not a code fault.
 
+## Growth: problem and plan
+
+See [vidiq/doodles-2026-12-09.md](vidiq/doodles-2026-12-09.md): viewers swipe away in the first 10 to 15 seconds and nobody shares; the fix is 25 to 35 second Shorts that open on an everyday feeling.
+
 ## Plan
 
 1. Watch the next daily run: it should save its state even if the pull conflicts.
