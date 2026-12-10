@@ -53,8 +53,8 @@
   {
    "id": "scoreboard",
    "text": "Mia announces her 'I told you so' scoreboard",
-   "uses": 0,
-   "last": 0
+   "uses": 1,
+   "last": 6
   }
  ],
  "catch": {
@@ -119,6 +119,18 @@
    "gag": "dev",
    "callback": false,
    "milestone": true,
+   "season": 1,
+   "date": "2026-12-09"
+  },
+  {
+   "n": 6,
+   "kind": "short",
+   "id": "rehearsed-fake-argument-trap",
+   "title": "Why Leo Rehearses Fake Fights in the Kitchen \ud83c\udf73",
+   "concept": "Leo practicing his winning comeback lines out loud to an empty room, only to get completely caught by Mia.",
+   "gag": "scoreboard",
+   "callback": true,
+   "milestone": false,
    "season": 1,
    "date": "2026-12-09"
   }
