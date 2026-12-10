@@ -65,3 +65,8 @@ Check around Dec 23. Success: average watched above 60%, shares above zero, at l
 | Turn over a new leaf (Arnold Bennett) | 31 s | 98 | 31% | 0 |
 | Forage on the enemy (Sun Tzu) | 24 s | 87 | 63% | 0 |
 Recent science Shorts (Dec): 0 to 73 views. Long videos (9 min): 0 to 4 views.
+
+## Visual upgrade, Dec 10
+- Found in test builds: Short panels now hold 3 items, so the 2-by-3 grid left the bottom third empty and icons looked small; a 1.4 s pause between panels; long captions ran off the screen.
+- Built: Shorts with 3 items or fewer per panel use one big centred column (icons about 40% larger, clear of the caption band); the pause is 0.8 s in Shorts;
+  captions shrink to fit. Test build 48480016611: "Seneca: Give Without Expecting Return", 24.5 s, the new column fills the screen. Test: tests/test_wb_vertical_layout.py.

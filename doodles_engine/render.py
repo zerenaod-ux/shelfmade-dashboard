@@ -59,6 +59,18 @@ def head_move(img,tt,e,fg,who_active):
     return Image.fromarray(out) if out is not arr else img
 COLOR={'leo':(255,214,90),'mia':(127,224,208)}
 FOCUS={'leo':0.30,'mia':0.70,'both':0.50}
+
+
+def performance_camera(cam,si,tt,active):
+    """Framing that keeps BOTH faces visible (zoom at most 1.20, lean at most 0.03 of the width; faces reach about 0.18-0.86 of the image) while still moving."""
+    base=1.12 if si%2==0 else 1.17
+    side={'leo':-1,'mia':1}.get(active['who'] if active else None,0)
+    punch=0.03*max(0.0,1-(tt-active['start'])/0.4)**2 if active else 0.0
+    want_x=0.5+0.03*side;want_z=base+(0.02 if active else 0.0)
+    if cam.get('psi')!=si:cam['psi']=si;cam['pz']=want_z;cam['px']=want_x   # a new shot is a clean cut
+    cam['px']=cam.get('px',0.5)+(want_x-cam.get('px',0.5))*0.12
+    cam['pz']=cam.get('pz',base)+(want_z-cam.get('pz',base))*0.12
+    return min(1.20,cam['pz']+punch),cam['px'],0.5
 def read_wav(p):
     with wave.open(str(p)) as w:
         n=w.getnframes();sr=w.getframerate();a=np.frombuffer(w.readframes(n),dtype='<i2').astype('float32')/32768.0
@@ -393,7 +405,9 @@ def render(work):
         elif MOVE and facegeo.get(si):img=head_move(img,tt,e,facegeo[si],active['who'] if active else None)
         if PERFORMANCE:
             # Keep both faces on screen so the listener's acting can be judged.
-            z=1.12;fx=.5;fy=.5
+            # 2026-12-10 (vidIQ: 66 s of one locked wide shot lost viewers): both faces stay in frame, but every shot cuts to its
+            # own framing, the camera leans a little toward the speaker, and each line starts with a small punch-in.
+            z,fx,fy=performance_camera(cam,si,tt,active)
         iw,ih=img.size;bw,bh=iw/z,ih/z
         cx=min(max(fx*iw,bw/2),iw-bw/2);cy=min(max(fy*ih,bh/2),ih-bh/2)
         frame=img.resize((W,H),Image.BICUBIC,box=(cx-bw/2,cy-bh/2,cx+bw/2,cy+bh/2)).convert('RGBA')
