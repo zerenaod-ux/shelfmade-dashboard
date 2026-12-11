@@ -15,7 +15,7 @@ def prepare(work):
  target=MAX_SECONDS-3. if total>MAX_SECONDS else MIN_SECONDS+4.
  speech=sum(line['end']-line['start'] for shot in timeline for line in shot['lines'])
  overhead=total-speech;factor=speech/(target-overhead)
- if not .88<=factor<=1.20:raise ValueError('Dialogue needs script/voice repair beyond bounded natural pacing')
+ if not .88<=factor<=1.20:raise ValueError('Dialogue needs script/voice repair beyond bounded natural pacing (total %.2fs, speech %.2fs, overhead %.2fs, target %.1fs, factor %.3f, allowed 0.88-1.20, words %d, lines %d)'%(total,speech,overhead,target,factor,sum(len(str(l.get('text','')).split()) for sh in story.get('shots',[]) for l in sh.get('lines',[])),sum(len(sh['lines']) for sh in timeline)))  # 2026-12-11: numbers logged; held artifacts can't be downloaded from every session
  if any(work.glob('ls_out/*.mp4')) or any(work.glob('lip_*.npz')):raise ValueError('Pacing must finish before lip-sync assets exist')
  originals=work/'voice-originals';originals.mkdir(exist_ok=True)
  changes=[]

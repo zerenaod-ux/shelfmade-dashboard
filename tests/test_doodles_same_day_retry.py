@@ -19,6 +19,10 @@ def test_retry_runs_only_after_a_failed_kaggle_stage_today(tmp_path, monkeypatch
     assert gh_doodles.retry_needed("2026-12-11")  # last attempt was before the 07:37 UTC morning slot
     k.write_text(json.dumps({"at": "2026-12-11T08:40:00Z", "ok": True, "fails_in_row": 0}))
     assert not gh_doodles.retry_needed("2026-12-11")  # the morning attempt ran and worked
+    k.write_text(json.dumps({"at": "2026-12-11T09:25:40Z", "ok": True, "fails_in_row": 0, "made": 0}))
+    assert gh_doodles.retry_needed("2026-12-11")  # Kaggle worked but every story was held: try again
+    k.write_text(json.dumps({"at": "2026-12-11T09:25:40Z", "ok": True, "fails_in_row": 0, "made": 2}))
+    assert not gh_doodles.retry_needed("2026-12-11")
 
 
 def test_queue_limit_is_in_the_wait_loop():

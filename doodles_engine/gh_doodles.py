@@ -89,7 +89,13 @@ def retry_needed(today=None):
         return True
     # 2026-12-11: GitHub dropped the 07:37 UTC morning run, and the retry then skipped too because
     # nothing had failed. Retry also when no Kaggle attempt was recorded since today's morning slot.
-    return at < today + 'T07:00:00Z'
+    if at < today + 'T07:00:00Z':
+        return True
+    # 2026-12-11: the 08:31 UTC run worked on Kaggle but every story was held, so the day had 0 Doodles.
+    return k.get('made') == 0
+
+
+RUN_START = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
 
 def main():
@@ -154,6 +160,9 @@ def main():
         made.append(s['id']); log('DONE', s['id'], round(time.time() - t), 's')
         for junk in ('k1_in', 'k1_kernel', 'k1_dl', 'ls_in', 'ls_kernel', 'ls_dl', 'silent.mp4'):
             p = work / junk; shutil.rmtree(p, ignore_errors=True) if p.is_dir() else (p.unlink() if p.exists() else None)
+    k = jl(KSTAT, {})
+    if str(k.get('at', '')) >= RUN_START:   # this run reached Kaggle: record how many Shorts it made (retry_needed reads it)
+        k['made'] = len(made); KSTAT.write_text(json.dumps(k))
     (OUT / 'made.txt').write_text('\n'.join(made)); log('made', made)
     if n>0 and not made:raise SystemExit('No compliant Doodles shorts were produced; inspect retained dialogue and service diagnostics')
 if __name__ == '__main__': main()

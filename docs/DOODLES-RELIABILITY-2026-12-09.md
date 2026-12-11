@@ -58,3 +58,11 @@ Fix: retry_needed() now also returns true when no Kaggle attempt was recorded si
 Also checked: the whiteboard topic history fix works. The 07:10 UTC run saved short1 and short2 entries with no conflict.
 
 Then the hand-started run crashed: ben-franklin-pen-theft (92 words) was picked first and require_story() raised, stopping the run. My 85-word change caused this. Fix: unused() now skips stories that break the dialogue rules (fits_rules), so the writer refills the pool instead. Test: test_story_over_the_word_limit_is_skipped_not_fatal.
+
+## 2026-12-11 08:31 UTC run: both stories held again
+
+door-in-the-face-outfit-rate (62 words) and four-am-coffee-boat-delusion were both held by the pacing check, so the day had 0 Doodles. The held artifact is stored on a host this session cannot reach, so the cause still needs numbers.
+
+Changes:
+- The pacing hold now logs its numbers: total, speech, overhead, target, factor, words and lines. The next held story shows the cause in the plain run log.
+- kaggle-status.json now records how many Shorts a run made. The 13:37 CT retry also runs when the morning reached Kaggle but made 0 Shorts. Today's status was set to made 0 by hand, so today's retry runs.
