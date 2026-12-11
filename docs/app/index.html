@@ -997,7 +997,8 @@ function renderScanner(host,d){
   var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=6&&d.state==='scanning';
   var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
   function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
-  tile(live?'Live':(d?'Off':'–'),d?(live?'Scanning now':'Last update '+age+' min ago'):'No update yet');
+  var waiting=d&&age<=40&&/^waiting/.test(d.state||'');
+  tile(live?'Live':(waiting?'Closed':(d?'Off':'–')),d?(live?'Scanning now':(waiting?'Market closed. Scans 3 AM to 3 PM CT':'Last update '+age+' min ago. Is the Mac awake?')):'No update yet');
   var sm=(d&&d.summary)||{};tile(String(sm.alarms==null?'–':sm.alarms),'Alarms today');
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
