@@ -23,26 +23,26 @@
   {
    "id": "battery",
    "text": "Mia's phone is always at 3% battery at the worst moment",
-   "uses": 2,
-   "last": 7
+   "uses": 3,
+   "last": 13
   },
   {
    "id": "minute",
    "text": "Leo says 'just one more minute' and it is never one minute",
-   "uses": 2,
-   "last": 8
+   "uses": 3,
+   "last": 14
   },
   {
    "id": "gerald",
    "text": "a quick status update on Gerald the plant (thriving, dramatic, or dying)",
-   "uses": 2,
-   "last": 9
+   "uses": 3,
+   "last": 15
   },
   {
    "id": "greg",
    "text": "Greg's one-word email arrives at the worst possible moment ('Noted.')",
-   "uses": 2,
-   "last": 10
+   "uses": 3,
+   "last": 16
   },
   {
    "id": "dev",
@@ -53,8 +53,8 @@
   {
    "id": "scoreboard",
    "text": "Mia announces her 'I told you so' scoreboard",
-   "uses": 1,
-   "last": 6
+   "uses": 2,
+   "last": 12
   }
  ],
  "catch": {
@@ -193,6 +193,66 @@
    "milestone": false,
    "season": 2,
    "date": "2026-12-10"
+  },
+  {
+   "n": 12,
+   "kind": "short",
+   "id": "risotto-two-star-betrayal",
+   "title": "Rating Your Best Friend's Cooking - Leo & Mia \ud83c\udf5d",
+   "concept": "Leo confronts Mia after catching her rating his homemade dinner two out of ten on a family poll.",
+   "gag": "scoreboard",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-11"
+  },
+  {
+   "n": 13,
+   "kind": "short",
+   "id": "reciprocity-free-cheese-report",
+   "title": "When Free Samples Force You To Buy \ud83e\uddc0 Leo & Mia",
+   "concept": "Leo feels forced to buy expensive cheese after eating a tiny free sample at the store.",
+   "gag": "battery",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-11"
+  },
+  {
+   "n": 14,
+   "kind": "short",
+   "id": "five-more-minutes-nightmare",
+   "title": "When Five More Minutes Ruins Your Whole Evening \ud83c\udf19",
+   "concept": "Leo tries to defend sleeping all day by calling it advanced nap phases, pushing Mia to her absolute limit.",
+   "gag": "minute",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-11"
+  },
+  {
+   "n": 15,
+   "kind": "short",
+   "id": "pratfall-effect-torn-seam-crisis",
+   "title": "When A Torn Seam Makes You A King \ud83d\udc51 Leo & Mia",
+   "concept": "Leo's pants rip right down the seam, turning his day into an accidental fashion disaster that somehow boosts his ego.",
+   "gag": "gerald",
+   "callback": false,
+   "milestone": true,
+   "season": 2,
+   "date": "2026-12-11"
+  },
+  {
+   "n": 16,
+   "kind": "short",
+   "id": "guilty-couch-day-off-panic",
+   "title": "When Sitting On The Couch Feels Like A Crime \ud83d\udecb\ufe0f Leo & Mia",
+   "concept": "Leo feels extremely guilty for taking a full day off to rest, while Mia points out his strange pacing habits.",
+   "gag": "greg",
+   "callback": true,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-11"
   }
  ]
 }
