@@ -1,50 +1,49 @@
 {
  "short": {
   "do_more": [
-   "Use curiosity\u2011driven hooks like \"How\" or \"Why\" that promise a surprising fact or useful hack.",
-   "Keep titles short, punchy, and emoji\u2011rich to catch eye in feed.",
-   "Aim for a tight video length of about 30\u202fs, which correlates with higher retention and VPD.",
-   "Focus on concrete, observable phenomena (science, nature, life hacks) rather than abstract philosophical questions.",
-   "Maintain high average watch percentage by ending with a clear takeaway or question that encourages viewers to watch till the end."
+   "Lead with high-stakes physical phenomena or immediate practical hacks (e.g., 'Brain Shocks', 'Ruins Sleep', 'Flip Languages') rather than abstract philosophical concepts or book titles.",
+   "Use a second-person, direct-address hook ('Why Your...', 'How You...') that implies the viewer is currently making a mistake or missing a hidden mechanism.",
+   "Keep the focus on a single, visualizable scientific or mechanical process within the first 3 seconds to maximize initial retention.",
+   "Select topics with broad, universal appeal (biology, engineering, daily habits) that do not require prior knowledge of a specific author or text."
   ],
   "avoid": [
-   "Avoid generic, vague titles such as \"What book shaped every culture?\" or \"Do you fear death like Socrates?\".",
-   "Skip the over\u2011used \"in 60 seconds\" phrasing which dilutes urgency.",
-   "Do not make videos longer than 45\u202fs; longer runtimes see lower retention.",
-   "Refrain from using overly philosophical or ambiguous angles that don't hook curiosity."
+   "Do not use titles that simply name a book or author (e.g., 'Tao Te Ching in 60 seconds', 'Machiavelli would hate...') as they perform poorly unless the hook is a specific, provocative claim about the content.",
+   "Avoid abstract, open-ended questions about morality, faith, or 'what is X' without a concrete, tangible consequence or story attached.",
+   "Stop using the 'X would hate how you live' or 'You were taught X wrong' pattern, as the owner has explicitly rejected this style and the data shows mixed-to-poor performance compared to physical/scientific hooks.",
+   "Never start with a quote or a direct reference to a public domain text; the book is the source material, not the hook."
   ],
-  "title_style": "Start with an active verb (\u201cHow\u201d, \u201cWhy\u201d) followed by a concise, intriguing claim, and sprinkle an emoji for extra visual appeal.",
+  "title_style": "Use a concrete, curiosity-driven 'How/Why' statement about a universal human experience or physical mechanism, often accompanied by a relevant emoji, avoiding any mention of the source book in the title itself.",
   "next_tests": [
-   "Run A/B on 30\u2011s vs 45\u2011s tight videos to confirm retention advantage.",
-   "Compare titles using \"How\" vs \"Why\" to see which yields higher click\u2011through.",
-   "Experiment with adding a single emoji vs none in the title to measure impact on views."
+   "Test a 'Myth-Busting' angle: 'You've been cleaning [Common Object] wrong' using a scientific explanation from a public domain text on chemistry or biology.",
+   "Test a 'Hidden Mechanism' angle: 'The secret inside [everyday object]' focusing on the engineering or biological process, ensuring the visual hook is the object itself.",
+   "Test a 'Urgent Warning' angle: 'Stop doing this before [common action]' based on a lesson from a self-help or philosophical text, but framed as a biological or psychological fact rather than a moral lesson."
   ],
-  "n": 160,
-  "best_vpd": 18.61,
+  "n": 164,
+  "best_vpd": 16.07,
   "best_title": "How a Pen Flows Ink Smoothly \ud83d\udd8a"
  },
  "full": {
   "do_more": [
-   "Start every title with a direct hook (Why, How, Can you, What if) that promises a concrete benefit or surprise.",
-   "Mention a specific, everyday problem or curiosity (sleep, phone battery, stress, memory) to make the video feel immediately useful.",
-   "Add a relevant emoji in the title to catch the eye in the feed.",
-   "Introduce a known historical figure with a \"warning\" or \"tip\" angle (e.g., \"Seneca warned\", \"Ruskin had a warning for you\").",
-   "Lead with a tight, high\u2011energy hook in the first ~30 seconds before expanding into the longer content."
+   "Start titles with a direct question or \u201cWhy/How/Can\u201d hook that promises a surprising fact.",
+   "Include a relatable \u201cyou\u201d or personal address and an emoji to boost clickability.",
+   "Keep the video script tight (~30\u202fs) focusing on one clear takeaway.",
+   "Feature a recognizable historical figure or warning to add authority.",
+   "Show the practical impact early (e.g., sleep, stress, battery life)."
   ],
   "avoid": [
-   "Vague philosophical or abstract titles without a clear actionable hook.",
-   "Long, meandering intros that exceed ~45 seconds before delivering the main point.",
-   "Omitting emojis or visual cues that make the thumbnail/title stand out."
+   "Long, abstract titles without a clear hook.",
+   "Generic statements that don\u2019t promise a specific benefit.",
+   "Videos longer than ~45\u202fs that wander before the main point."
   ],
-  "title_style": "Use a concise, curiosity\u2011driven question or warning phrase plus a relevant emoji (e.g., \"Why Your Bedroom Light Ruins Sleep \ud83d\udca1\").",
+  "title_style": "Use a concise, curiosity\u2011driven hook (\u201cWhy \u2026?\u201d, \u201cCan you \u2026?\u201d) followed by a concrete benefit or surprise, often with an emoji and a direct \u2018you\u2019 address.",
   "next_tests": [
-   "A/B test two title versions for the same video: one with an emoji and one without, measuring VPD over 7 days.",
-   "Create two edit cuts of a new video: a 30\u2011second tight intro vs. a 45\u2011second standard intro, then compare average watch percent and daily views.",
-   "Produce a series that alternates between \"[Historical figure] had a warning for you\" and plain \"How to\u2026\" hooks to see which drives higher click\u2011through and retention."
+   "Create two 30\u2011second versions of the same script: one with a \u201cWhy\u2026\u201d title and one with a neutral title; compare VPD.",
+   "Add an emoji to half of the titles and leave the others plain; measure click\u2011through.",
+   "Introduce a recognizable figure (e.g., \u201cSeneca warned\u2026\u201d) in new titles and track engagement vs. titles without a figure."
   ],
-  "n": 56,
-  "best_vpd": 0.86,
+  "n": 55,
+  "best_vpd": 0.76,
   "best_title": "Why Your Bedroom Light Ruins Sleep \ud83d\udca1"
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }

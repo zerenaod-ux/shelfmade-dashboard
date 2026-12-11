@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "styles": {
   "sm_candle": {
    "n": 8,
-   "vpd": 0.21,
-   "bias": -0.01
-  },
-  "sm_adventure": {
-   "n": 16,
-   "vpd": 0.21,
-   "bias": -0.01
+   "vpd": 0.2,
+   "bias": 0.01
   },
   "sm_library": {
    "n": 3,
-   "vpd": 0.27,
-   "bias": 0.15
+   "vpd": 0.26,
+   "bias": 0.17
+  },
+  "sm_adventure": {
+   "n": 15,
+   "vpd": 0.19,
+   "bias": -0.02
   },
   "sm_tender": {
-   "n": 10,
-   "vpd": 0.21,
-   "bias": 0.0
+   "n": 9,
+   "vpd": 0.19,
+   "bias": -0.02
   },
   "sm_gothic": {
    "n": 2,
-   "vpd": 0.17,
+   "vpd": 0.16,
    "bias": 0.0
   }
  }

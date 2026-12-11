@@ -1,46 +1,48 @@
 {
  "short": {
   "do_more": [
-   "Use a \"Why\" or \"How\" question about a relatable everyday phenomenon",
-   "Add a relevant emoji to the title to grab attention",
-   "Keep the script tight (~30\u202fs) focusing on one clear explanation",
-   "Open with a surprising fact or statistic in the first 3\u202fseconds",
-   "Use second\u2011person language (\"Your\", \"You\") to personalize"
+   "Use hyper-relatable 'Why You / Why Your [Physical Body Reaction]' title hooks (e.g., songs stuck, room purpose, dry mouth, pupils expanding) that target instant bodily self-awareness.",
+   "Focus on concrete physiological triggers and everyday micro-experiences rather than abstract academic concepts or dry book titles.",
+   "Format titles cleanly using standard Title Case and ending with a single relevant emoji to boost visual clickability.",
+   "Target tight scripts under 35 seconds (aim for ~30s) to maximize average percentage viewed and viewer retention."
   ],
   "avoid": [
-   "Abstract or academic titles without a clear hook",
-   "Scripts longer than ~45\u202fs with multiple points",
-   "Titles lacking emojis or curiosity phrasing"
+   "Avoid vague, philosophical questions like 'Do others define you?' or 'Can the mind be measured?'",
+   "Avoid using raw book titles or academic author names (e.g., 'Munsterberg', 'The Art Of Public Speaking') as video titles.",
+   "Avoid abstract corporate, work-efficiency, or sociology-heavy topics like eugenics, business task conditions, or class consciousness."
   ],
-  "title_style": "Lead with a concise \"Why/How\" question about a relatable phenomenon, include a single emoji, and keep the wording under seven words",
+  "title_style": "Winning titles start with 'Why You...' or 'Why Your [Body Part/Sensory Experience]' paired with a specific action or reaction, concluding with a single descriptive emoji.",
   "next_tests": [
-   "Produce two versions of the same short: a 30\u2011second tight cut vs a 45\u2011second standard cut to compare VPD",
-   "Create paired titles, one with an emoji and one without, to measure click\u2011through impact",
-   "Add a personal hook (\"Your ...\") to half of the titles and track audience retention"
+   "Test a 30-second Short titled 'Why Your Palms Sweat When Nervous \ud83d\udca6' to see if bodily threat reactions out-perform positive emotions.",
+   "Test contrasting a book-sourced psychology term against a relatable bodily reaction (e.g., 'Why Your Eyes Twitch When Stressed \ud83d\udc41\ufe0f' instead of academic stress theories)."
   ],
-  "n": 148,
-  "best_vpd": 50.77,
+  "n": 150,
+  "best_vpd": 44.68,
   "best_title": "Why Songs Get Stuck \ud83c\udfb6"
  },
  "full": {
   "do_more": [
-   "Prioritize universal, visceral human experiences (dreaming, facial expressions) over abstract social/philosophical concepts.",
-   "Feature top-tier public-domain authors (Freud, Darwin) in the title to leverage their inherent cultural recognition and curiosity.",
-   "Use high-stakes rhetorical questions or binary choices in titles (e.g., 'Do you choose X, or does X choose you?') to create immediate personal relevance.",
-   "Aim for titles that promise a specific mechanism or explanation for a common, unexplained phenomenon (e.g., 'Why do you dream about...')."
+   "Use a provocative, personal\u2011experience question as the opening hook",
+   "Lead the title with a curiosity\u2011driving phrase then add a famous author\u2019s name after a pipe",
+   "Keep the script tight (~30\u202fseconds) focusing on one clear insight",
+   "Start with a vivid scenario in the first 5\u202fseconds to grab attention",
+   "End with a surprising takeaway that prompts viewers to share"
   ],
   "avoid": [
-   "Avoid abstract, academic, or 'guided reading' style titles that signal a lecture rather than a revelation.",
-   "Do not use Gustave Le Bon for current production; his recent content has consistently underperformed and was explicitly rejected by the owner.",
-   "Avoid titles that pose general philosophical questions without a clear psychological 'payoff' or specific behavioral focus."
+   "Opening with generic or academic jargon",
+   "Running longer than ~40\u202fseconds without a strong hook",
+   "Titles lacking a name\u2011drop or curiosity phrasing",
+   "Choosing overly broad topics that don\u2019t promise personal benefit"
   ],
-  "title_style": "Use direct, second-person rhetorical questions that challenge a common assumption or explain a universal physical/mental experience, citing a famous author.",
+  "title_style": "Begin with a hook\u2011question or bold claim, then add a well\u2011known author\u2019s name after a pipe (e.g., \u201cWhy do you dream about falling?\u202f|\u202fSigmund Freud\u201d).",
   "next_tests": [
-   "Test a Freud or Darwin topic focused on a specific, weird bodily behavior (e.g., 'Why does your stomach drop?')."
+   "Create two script lengths for the same topic: a tight 30\u2011second version vs a standard 45\u2011second version and compare retention",
+   "Swap author name placement (author first vs after the hook) to see click impact",
+   "Add a striking visual metaphor in the first 3 seconds and measure change in VPD"
   ],
   "n": 44,
-  "best_vpd": 3.1,
+  "best_vpd": 3.07,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }

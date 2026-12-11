@@ -1,50 +1,50 @@
 {
  "short": {
   "do_more": [
-   "Lead with visceral, immediate emotional reactions (panic, hurt, confusion) rather than abstract psychological concepts; the top performers all start with a specific feeling or micro-conflict.",
-   "Use concrete, low-stakes domestic scenarios (cooking, driving, texting) as the vehicle for the psychology lesson, ensuring the viewer recognizes the situation instantly.",
-   "Frame the character's internal state as the protagonist of the opening hook (e.g., 'How I Rate My Panic') to create immediate empathy and shareability.",
-   "Keep the visual narrative tightly coupled to the character's physical reaction to the stressor, avoiding long expository setups in the first 3 seconds."
+   "Use a clear 'Why' or 'How' hook that frames a relatable everyday conflict",
+   "Add a punchy emoji right after the hook to grab attention",
+   "Include the brand name 'Leo & Mia' at the end of the title for instant recognition",
+   "Keep the video length in the standard 42\u2011second slot, which shows higher engagement",
+   "Blend a quick psychological insight with a comedic twist to keep viewers laughing"
   ],
   "avoid": [
-   "Do not use titles that sound like academic papers or therapy worksheets (e.g., 'The Planning Fallacy', 'The Sleep Effort Trap') as they have the lowest engagement.",
-   "Avoid passive or observational hooks where the character is just 'doing' something; the top videos require the character to be actively reacting to a trigger.",
-   "Do not rely on 'meta' humor about the animation style or production process (e.g., 'Toaster Cartoon Destroyed Us'), which performed poorly.",
-   "Avoid complex multi-step plot setups; the winning videos have a very immediate cause-and-effect structure visible in the title."
+   "Avoid overly obscure or niche topics that feel too specific to a small audience",
+   "Skip titles that are too long or contain multiple clauses; keep them concise",
+   "Refrain from using the micro (30\u2011second) format unless the content is extremely tight",
+   "Don\u2019t over\u2011crowd the title with hashtags or extra text; keep it clean"
   ],
-  "title_style": "Use first-person or second-person direct address combined with a specific, relatable emotional trigger or action (e.g., 'How I Rate My Panic', 'Why One Rude Comment Ruins Your Day') instead of naming the psychological concept directly.",
+  "title_style": "Hook titles that start with a strong 'Why' or 'How' phrase, present a relatable conflict, use a punchy emoji, and close with the brand name to maximize curiosity and shareability",
   "next_tests": [
-   "Test a 'rating' format where Leo/Mia rate mundane daily tasks on a 1-10 scale of anxiety, mimicking the top performer 'How I Rate My Panic'.",
-   "Create a short focused on a single, very specific social micro-aggression (like a rude text reply) and visualize the internal spiral immediately, avoiding any backstory.",
-   "Experiment with a title that poses a rhetorical question about a common annoyance (e.g., 'Why Is Your Neighbor's Dog So Loud?') to see if it outperforms statement-based titles."
+   "Try a question\u2011style hook, e.g., 'Why Do We Panic When\u2026?'",
+   "Experiment with removing the brand from the title to test pure hook power",
+   "Swap out the emoji for a different one or no emoji to gauge impact on click\u2011through"
   ],
   "n": 78,
-  "best_vpd": 38.43,
+  "best_vpd": 35.4,
   "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "full": {
   "do_more": [
-   "Start titles with a clear \"How...\" or \"Why...\" hook that promises a specific psychology insight",
-   "Lead the first 5 seconds with an exaggerated, relatable scenario that teases the payoff",
-   "Add a relevant emoji in the title to boost visual appeal",
-   "Keep the runtime around the proven ~42\u2011second standard length but tighten the intro to 3\u20115 seconds",
-   "Inject a punchy, funny commentary from Leo or Mia that directly ties to the lesson"
+   "Start every script with a \"How/Why\" hook that promises a concrete, funny takeaway (e.g., \"How to Beat Procrastination with a Pizza Slice\").",
+   "Keep the video length in the standard range (~42\u202fseconds) to allow a quick setup, punchline, and brief recap.",
+   "Lead with a relatable everyday dilemma and flip it into a bizarre, psychology\u2011based experiment within the first 5 seconds.",
+   "Use a single, eye\u2011catching emoji in the title that matches the mood of the sketch (\ud83d\ude02, \ud83e\udd2f, \ud83d\ude05).",
+   "End with a one\u2011sentence \u201ctakeaway\u201d that ties the gag back to a real\u2011world tip."
   ],
   "avoid": [
-   "Vague story\u2011only titles like \"Dinner Disaster\" without an explicit \"how\" promise",
-   "Opening with long setups before the hook appears",
-   "Skipping the emoji or visual cue in the title",
-   "Running videos significantly shorter than 30\u202fs or much longer than 45\u202fs"
+   "Vague episode titles like \"Ep.\u202f5\" or generic story summaries.",
+   "Overly long intros that spend more than 8\u202fseconds setting the scene.",
+   "Tight (\u224830\u202fs) runtimes for concepts that need a quick setup and payoff."
   ],
-  "title_style": "Use a concise \"How/Why + surprising situation = clear psychology takeaway\" format with an emoji (e.g., \"How a Broken Umbrella Teaches Decision Fatigue \ud83c\udf02 | Leo & Mia\")",
+  "title_style": "Use a concise \"How/Why + surprising outcome\" formula with a single emoji to signal humor and a clear benefit.",
   "next_tests": [
-   "Create a 30\u2011second \"tight\" version of a high\u2011performing \"How\" script and compare VPD",
-   "Swap the \"How\" hook for a \"Why does X happen?\" hook on a similar topic to test curiosity pull",
-   "Add a bold question (e.g., \"Ever wondered why\u2026?\") as the first line of the video and track retention"
+   "A/B test a tight\u2011format (30\u202fs) version of a high\u2011performing \"How\" script versus the standard 42\u202fs version.",
+   "Create a \"Why does X happen?\" hook (e.g., \"Why Your Brain Loves Bad Jokes\") and compare VPD to the \"How\" style.",
+   "Add a surprise twist in the first 10\u202fseconds (e.g., an unexpected sound effect) and measure its impact on average watch percent."
   ],
   "n": 7,
-  "best_vpd": 0.34,
+  "best_vpd": 0.33,
   "best_title": "How Leo Fails His First 5K \ud83d\ude05 | Leo & Mia"
  }
 }
