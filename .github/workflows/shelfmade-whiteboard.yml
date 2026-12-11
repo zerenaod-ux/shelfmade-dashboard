@@ -96,9 +96,19 @@ jobs:
           if ls out/clipzip/*.zip >/dev/null 2>&1; then CT="${TAG/full-wb-/shorts-wb-}-clip"; gh release create "$CT" out/clipzip/*.zip --title "ShelfMade whiteboard clip ${{ github.run_id }}" --notes "Extra Short cut from the long video."; fi
           gh release create "$TAG" out/sm-wb-*.zip --title "ShelfMade whiteboard $JOB ${{ github.run_id }}" --notes "Built automatically in the whiteboard style. Review before posting."
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
-          git add data/wb-history.json
-          git commit -qm "whiteboard topic history ($JOB)" || true
-          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin master && break; sleep 8; done
+          # 2026-12-10: short1, short2 and long run side by side and all edit this list, so a rebase
+          # conflicted and history entries were lost (topics could repeat). Now: keep this job's new
+          # entries, take the latest file from master, append ours (no duplicates), push. Retry on races.
+          cp data/wb-history.json /tmp/wb-mine.json
+          git show HEAD:data/wb-history.json > /tmp/wb-base.json 2>/dev/null || echo '[]' > /tmp/wb-base.json
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin master && git reset -q --hard origin/master
+            python3 .github/scripts/wb_history_merge.py /tmp/wb-base.json /tmp/wb-mine.json data/wb-history.json
+            git add data/wb-history.json
+            git diff --cached --quiet && { echo "topic history already up to date"; break; }
+            git commit -qm "whiteboard topic history ($JOB)" && git push -q origin master && break
+            sleep $((5 + i * 3))
+          done
   kick-review:
     # GitHub's schedule/workflow_run triggers are often hours late (seen 2026-11-25: videos waited 3 h for review). Start review-publish ourselves.
     needs: build
