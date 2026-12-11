@@ -66,3 +66,11 @@ door-in-the-face-outfit-rate (62 words) and four-am-coffee-boat-delusion were bo
 Changes:
 - The pacing hold now logs its numbers: total, speech, overhead, target, factor, words and lines. The next held story shows the cause in the plain run log.
 - kaggle-status.json now records how many Shorts a run made. The 13:37 CT retry also runs when the morning reached Kaggle but made 0 Shorts. Today's status was set to made 0 by hand, so today's retry runs.
+
+## 2026-12-11 09:52 UTC run: the logged numbers
+
+four-am-coffee-boat-delusion (83 words) was held again: total 48.35 s, speech 45.53 s, target 37 s, pacing factor 1.33 (limit 1.20). This voice spoke 1.82 words per second, slower than the 2 words per second the 85 word ceiling assumed.
+
+Done: the story is retired now (marked used, fails 3) so the 19:37 UTC retry does not spend a third GPU run on it.
+
+Open: 85 words can still be too long when the voice is slow. About 75 words fits at 1.82 words per second. Lowering MAX_WORDS needs the dialogue test fixtures (about 76 to 85 words) and the writer prompt text ("60–85") changed too, so it was left for a reviewed change.
