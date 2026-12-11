@@ -82,7 +82,7 @@ class DialogueTests(unittest.TestCase):
     helper=Mock(side_effect=lambda s:s['shots'][-1].update(scene='A worried mom in the background.'))
     with patch.dict(sys.modules,{'stories':types.SimpleNamespace(STORIES=[],show_people=helper)}):spec.loader.exec_module(writer)
     s=story();s['shots'][0]['lines'][0]['text']='I moved your chair. You left snacks.'
-    s['shots'][-1]['lines'][-1]['text']='Your mom said those chairs were a terrible idea for our kitchen.'
+    s['shots'][-1]['lines'][-1]['text']='Your mom said those chairs were terrible.'
     with patch.object(writer,'_recent_scripts',return_value=[]):
      self.assertTrue(writer.valid(s,set(),'complete'));self.assertTrue(writer.valid(s,set(),'complete'))
     helper.assert_not_called()

@@ -27,3 +27,16 @@ See [vidiq/doodles-2026-12-09.md](vidiq/doodles-2026-12-09.md): viewers swipe aw
 2. Done (Dec 9 evening): the GPU job gives up after 45 minutes in the Kaggle queue (`DOODLES_QUEUE_LIMIT_MIN`), and
    a 1:37 PM Chicago run retries the same day, but only when the morning Kaggle stage failed (`retry_needed`).
 3. Connect the Doodles channel to vidIQ (on hold by the owner) to see what viewers share.
+
+## 2026-12-10: word ceiling lowered to 85
+
+What happened: the 00:34 UTC run on Dec 11 made no video. Both stories were held by the pacing check ("Dialogue needs script/voice repair beyond bounded natural pacing"). Each one used about 10 minutes of free Kaggle GPU first.
+
+Evidence from logs:
+- socks-inheritance-crisis, 84 words: voice measured 42.2 s, paced 1.15x to 37 s. Passed and published.
+- ben-franklin-pen-theft, 92 words: voice measured 43.7 s, needed 1.198x on Dec 10 and more than the 1.20 limit on Dec 11. Held twice.
+- The voice speaks about 2 words per second, so 95 words cannot fit 40 s with the 1.20 pacing limit.
+
+Change: MAX_WORDS is now 85 (dialogue_quality.py), and the writer prompts say 60 to 85 words. Stories over 85 words are skipped before the GPU runs. The pool still has 5 stories in range (60 to 83 words); the writer adds new ones.
+
+Not solved yet: door-in-the-face-outfit-rate (62 words) was also held. The held artifact could not be downloaded from this session, so the cause is unknown. Check its duration in the next held artifact.
