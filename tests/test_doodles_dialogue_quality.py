@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'doodles_engine'))
 import dialogue_quality as q
 def story():
-    line="I moved your chair. Snacks were everywhere."
+    line="I moved your chair, sorry."   # 5 words x 12 lines = 60; tests that lengthen a line stay under MAX_WORDS 72 (2026-12-11)
     return {'id':'fixture-story','title':'Why You Moved My Chair','concept':'chair','caption':'fixture','dialogue_policy':q.POLICY,
       'dialogue_review':{'complete':True,'natural':True,'spoken':8,'ending':8},
       'shots':[{'scene':'A desk with a plain mug.','focus':'both','lines':[{'who':'leo','feel':'amused','beat':'quick','text':line},{'who':'mia','feel':'deadpan','beat':'normal','text':line}]} for _ in range(6)]}

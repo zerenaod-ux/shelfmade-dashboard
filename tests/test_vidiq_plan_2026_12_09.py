@@ -139,9 +139,9 @@ class DoodlesShorts(unittest.TestCase):
     def setUp(self):
         sys.path.insert(0, str(ROOT / 'doodles_engine'))
 
-    def test_short_length_is_22_to_40_seconds_and_60_to_85_words(self):
+    def test_short_length_is_22_to_40_seconds_and_60_to_72_words(self):
         import dialogue_quality as q
-        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (22.0, 40.0, 60, 85))
+        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (22.0, 40.0, 60, 72))
         self.assertEqual(q.POLICY, 'short-feeling-v1')
 
     def test_writer_asks_for_feeling_hook_feeling_title_and_sendable_end(self):

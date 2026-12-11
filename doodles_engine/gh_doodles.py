@@ -111,7 +111,11 @@ def main():
     if len(unused()) < n + (2 if reserve else 0):
         log('writing new stories...'); run(HERE / 'story_writer.py', n + int(os.environ.get('DOODLES_STORY_RESERVE','3')))
     made = []
-    for s in unused()[:n]:
+    tries = 0
+    for s in unused():
+        # 2026-12-11: try the next story when one is held for length, but never spend more than n+1 Kaggle GPU runs.
+        if len(made) >= n or tries >= n + 1: break
+        tries += 1
         from dialogue_quality import require_story
         require_story(s)
         if s['id'] in set(jl(USED, [])): log('already used, skip', s['id']); continue
@@ -128,7 +132,7 @@ def main():
             from render import build as measure_dialogue
             measure_dialogue(work)
         except Exception as error:
-            log('dialogue duration held before lip-sync:',str(error));release_used(s['id'],'dialogue duration');continue
+            log('dialogue duration held before lip-sync:',str(error));note_held(s['id'],'dialogue too long: '+str(error)[:160]);continue   # 2026-12-11: stays used. Giving a too-long story back made the same story fail run after run (Dec 10-11).
         if run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
         def render_once(safe):
             if (work / 'short.mp4').is_file():   # keep the first render and its eye report for diagnosis (2026-12-08)

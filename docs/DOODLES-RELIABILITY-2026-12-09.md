@@ -74,3 +74,11 @@ four-am-coffee-boat-delusion (83 words) was held again: total 48.35 s, speech 45
 Done: the story is retired now (marked used, fails 3) so the 19:37 UTC retry does not spend a third GPU run on it.
 
 Open: 85 words can still be too long when the voice is slow. About 75 words fits at 1.82 words per second. Lowering MAX_WORDS needs the dialogue test fixtures (about 76 to 85 words) and the writer prompt text ("60–85") changed too, so it was left for a reviewed change.
+
+## 2026-12-11 2:15 PM CT: permanent fix for the dialogue length holds
+- Evidence (run 48758190065, new log line): the held story had 83 words and 12 lines; speech 45.53 s, overhead 2.82 s, target 37 s, pacing factor 1.332 (allowed 0.88 to 1.20). The voice speaks about 1.8 words per second, so 83 words cannot fit.
+- Root cause of the repeats: a story held for length was given back (`release_used`), so the same too-long story was picked again the next run and failed again (held 4 runs in a row, Dec 10 to 11), each time after spending the free Kaggle GPU.
+- Fix 1: `MAX_WORDS` 85 to 72 (`doodles_engine/dialogue_quality.py`), and the writer asks for 60 to 72 words. Stories over 72 words are skipped before any GPU work (`fits_rules`).
+- Fix 2: a story held for length now stays used and is written to `data/doodles/held.json`; it is never retried.
+- Fix 3: when a story is held, the run tries the next story instead of ending with nothing, capped at n+1 Kaggle runs per day to protect the free GPU.
+- Tests: the shared dialogue fixture is now 60 words. 93 Doodles and dialogue tests pass; the 3 `test_minddoodles_bridge` failures existed before this change.
