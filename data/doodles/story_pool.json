@@ -11714,5 +11714,773 @@
   "format": "MISUNDERSTANDING",
   "improv": false,
   "topic": "Streisand effect (the more Leo hides it the more people look)"
+ },
+ {
+  "id": "risotto-two-star-betrayal",
+  "title": "Rating Your Best Friend's Cooking - Leo & Mia \ud83c\udf5d",
+  "concept": "Leo confronts Mia after catching her rating his homemade dinner two out of ten on a family poll.",
+  "insight": "We crave honest feedback until our best friend actually gives it to us.",
+  "caption": "Friends do not let friends cook risotto without honesty. Next time: Leo investigates who drank his iced cold brew.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo taps a coffee mug on the desk with furrowed brows and tight lips, staring deadpan at Mia.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "A two out of ten for my risotto?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia grips a cup of tea on the desk, smirking with a raised eyebrow and tight lips.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "guilty",
+      "beat": "quick",
+      "text": "I meant seven! Okay, maybe three."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "My grandma gave it a nine!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo nudges a coffee mug aside with wide skeptical eyes and closed lips as Mia watches.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "beat": "snap",
+      "text": "Nana lied to save your fragile feelings."
+     },
+     {
+      "who": "leo",
+      "feel": "pleading",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Okay but hear me out, it had saffron."
+     }
+    ]
+   },
+   {
+    "scene": "Mia sets down a cup of tea on the desk, rolling her eyes with closed lips.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "beat": "snap",
+      "text": "It tasted like wet gravel and sadness."
+     }
+    ]
+   },
+   {
+    "scene": "Leo points near a coffee mug with narrowed eyes and tight lips while Mia smirks.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "indignant",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "I literally cried making that dish!"
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "beat": "quick",
+      "text": "Scoreboard thirty for brutal honesty. Anyway."
+     }
+    ]
+   },
+   {
+    "scene": "Mia takes a slow sip from a cup of tea with an amused smirk and closed lips.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "listener_feel": "neutral",
+      "beat": "pause",
+      "text": "So my tears added nothing?"
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "beat": "snap",
+      "text": "Your tears were the only seasoning, bro."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Snappy banter with punchy roasts that lands on a hilarious final punchline about his tears being the only seasoning.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "CALLBACK",
+  "improv": true,
+  "topic": "Leo finds out Mia secretly rated his cooking 2 out of 10 on a family group poll"
+ },
+ {
+  "id": "reciprocity-free-cheese-report",
+  "title": "When Free Samples Force You To Buy \ud83e\uddc0 Leo & Mia",
+  "concept": "Leo feels forced to buy expensive cheese after eating a tiny free sample at the store.",
+  "insight": "When someone gives us something small for free, our brain feels a subconscious urge to give something back.",
+  "caption": "Why can nobody say no to free samples? \ud83e\uddc0 Next time: Mia's 3% battery disaster! #leoandmia #relatable #humor #animation",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo sits at the podcast desk clutching a coffee mug with a deadpan face while Mia turns three-quarters with raised eyebrows.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "serious",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "Free cheese ruined my life."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Did a tiny sample brainwash your wallet?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia sits at the desk with skeptical eyes near a digital clock showing twelve o'clock while Leo stays still with pressed lips.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "I ate it. Now I must buy."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "neutral",
+      "beat": "quick",
+      "text": "You bought ten pounds of sharp cheddar?"
+     }
+    ]
+   },
+   {
+    "scene": "Both sit at the desk looking serious while walking past the hallway background.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "My wallet was legally obligated, Mia!"
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Nobody held you at gunpoint for cheese!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo sits at the podcast desk holding a cup of tea with a guilty smirk while Mia watches with narrow eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "The seller stared directly into my soul!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "So you surrendered your whole paycheck?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans back at the podcast desk looking stressed while an alarm goes off softly.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "I felt bad! I had no choice!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points toward Leo with a knowing smirk while both faces are angled nicely.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "neutral",
+      "beat": "snap",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue captures Leo's dramatic guilt over free samples with fast, hilarious banter.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "reciprocity",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": true,
+  "topic": "reciprocity (a free sample makes Leo buy)"
+ },
+ {
+  "id": "five-more-minutes-nightmare",
+  "title": "When Five More Minutes Ruins Your Whole Evening \ud83c\udf19",
+  "concept": "Leo tries to defend sleeping all day by calling it advanced nap phases, pushing Mia to her absolute limit.",
+  "insight": "Denial is just a cozy blanket you refuse to wash.",
+  "caption": "Admit it. You do this too.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Podcast desk at midnight. Leo yawns, resting his chin heavily on his hand next to a cold cup of tea.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "Dude, I literally just woke up."
+     }
+    ]
+   },
+   {
+    "scene": "Same podcast desk. Mia stares blankly at Leo, holding a digital clock showing 12:00 flashing red.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "unimpressed",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "It is midnight, Leo."
+     },
+     {
+      "who": "leo",
+      "feel": "stubborn",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "You're mad that's midnight?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Leo rubs his eyes while Mia gestures wildly toward the dark window behind them.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "confused",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Who are you, a vampire?"
+     },
+     {
+      "who": "leo",
+      "feel": "proud",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "No, a very tired unicorn."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Mia pinches the bridge of her nose while Leo plays absentmindedly with his tea cup.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "exasperated",
+      "listener_feel": "concerned",
+      "beat": "pause",
+      "text": "A tired unicorn? That sounds like a nightmare."
+     },
+     {
+      "who": "leo",
+      "feel": "shocked",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Wait, you calling me a nightmare?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Mia leans closer across the desk, pointing a finger as Leo slumps lower in his seat.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "done",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Says the guy sleeping until noon."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "Insane is just nap phase two."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Leo slides completely down out of frame while Mia shakes her head at the empty chair.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "desperate",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "I'm begging you, five more minutes."
+     },
+     {
+      "who": "mia",
+      "feel": "firm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Leo, go to sleep before I call your mom."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue flows naturally with great comedic timing and a satisfying resolution.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": true,
+  "topic": "Leo keeps saying 'five more minutes' and loses the whole evening"
+ },
+ {
+  "id": "pratfall-effect-torn-seam-crisis",
+  "title": "When A Torn Seam Makes You A King \ud83d\udc51 Leo & Mia",
+  "concept": "Leo's pants rip right down the seam, turning his day into an accidental fashion disaster that somehow boosts his ego.",
+  "insight": "Minor public failures make us surprisingly more charming to others.",
+  "caption": "When a wardrobe malfunction turns you into royalty.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Podcast desk. Leo sits clutching his knees with worried eyes while Mia points and smirks.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "listener_feel": "curious",
+      "text": "Dude, my pants just died."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Did they actually bleed out?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Leo gestures dramatically with his hands while Mia leans in with a raised eyebrow.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "listener_feel": "skeptical",
+      "text": "Well, they definitely lost all their dignity."
+     },
+     {
+      "who": "mia",
+      "feel": "teasing",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Are you crying over a zipper?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Leo crosses his arms defensively.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "listener_feel": "curious",
+      "text": "It was a torn seam."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Okay but is it a hole or a vibe?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Leo straightens up with a smug grin while Mia covers her mouth with a closed-mouth smile.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "snap",
+      "listener_feel": "surprised",
+      "text": "More of a vibe, honestly."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "So you're walking around in a state now?"
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Leo points proudly at himself with wide eyes while Mia shakes her head slowly.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "confident",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "State? I am a king."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "listener_feel": "warm",
+      "text": "A king in a state? No."
+     }
+    ]
+   },
+   {
+    "scene": "Podcast desk. Both lean forward smiling together.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "smug",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "A king with a view."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "pause",
+      "listener_feel": "warm",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 7,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It has snappy pacing and sharp banter that feels like a real conversation between close friends.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 7,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "pratfall effect",
+  "style": "v2",
+  "format": "CONFESSION",
+  "improv": true,
+  "topic": "pratfall effect (a small clumsy moment makes Leo more likable)"
+ },
+ {
+  "id": "guilty-couch-day-off-panic",
+  "title": "When Sitting On The Couch Feels Like A Crime \ud83d\udecb\ufe0f Leo & Mia",
+  "concept": "Leo feels extremely guilty for taking a full day off to rest, while Mia points out his strange pacing habits.",
+  "insight": "Resting feels illegal when your brain measures worth by how fast you move.",
+  "caption": "Doing nothing is harder than working.",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Cozy podcast desk with a digital clock showing 2:15 PM and big mugs of hot cocoa, Leo pacing nervously behind his seat.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "beat": "snap",
+      "text": "My couch is staring at me."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "curious",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "Then close your eyes, dude."
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk with a steaming coffee mug, Mia tapping her desk while Leo sits down stiffly.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "I sat down for five seconds!"
+     },
+     {
+      "who": "mia",
+      "listener_feel": "skeptical",
+      "feel": "smirk",
+      "beat": "quick",
+      "text": "And you timed it with your watch?"
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk with an alarm clock ringing loudly, Leo jumping slightly while Mia crosses her arms.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "pause",
+      "text": "My alarm told me to be productive!"
+     },
+     {
+      "who": "mia",
+      "listener_feel": "amused",
+      "feel": "warm",
+      "beat": "quick",
+      "text": "You set an alarm to relax?"
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk with a cup of tea rattling in Leo's shaking hands as he tries to relax.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "shocked",
+      "beat": "snap",
+      "text": "Was that the noise? Are we working?"
+     },
+     {
+      "who": "mia",
+      "listener_feel": "curious",
+      "feel": "smirk",
+      "beat": "quick",
+      "text": "Nobody's there, Leo. Breathe."
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk with a digital clock showing 2:30 PM, Leo holding his cup of tea with both hands.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "pause",
+      "text": "I just feel so useless right now."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "warm",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "Scoreboard is thirty-eight. Sit down."
+     }
+    ]
+   },
+   {
+    "scene": "Cozy podcast desk with a steaming coffee mug, Leo finally melting into his chair and Mia smiling beside him.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "relieved",
+      "beat": "pause",
+      "text": "Okay. Ten more minutes."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "amused",
+      "feel": "warm",
+      "beat": "snap",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It nails the relatable anxiety of feeling guilty for resting and captures their dynamic perfectly.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false,
+  "topic": "Leo feels guilty for resting on a day off"
  }
 ]
