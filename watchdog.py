@@ -46,8 +46,19 @@ def main():
     except Exception as e:
         problems.append('could not read releases (%s)' % str(e)[:60])
     try:
+        # 2026-12-10: the publisher reads queue.json (old Mac export) PLUS approved.json (auto-approved
+        # Shorts). Count what is approved and not yet posted, so the alert is not false.
         q = json.load(open('publish/queue.json'))
-        left = len(q.get('items', []))
+        items = list(q.get('items', []))
+        try:
+            items += json.load(open('publish/approved.json')).get('items', [])
+        except Exception:
+            pass
+        try:
+            done = set(json.load(open('publish/state.json')).get('done', {}))
+        except Exception:
+            done = set()
+        left = len({i.get('id') for i in items if i.get('id') not in done})
         notes.append('publish queue: %d posts' % left)
         if left < 6:
             problems.append('ShelfMade publish queue is low (%d posts): approve more videos' % left)

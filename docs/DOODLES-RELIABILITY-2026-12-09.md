@@ -40,3 +40,9 @@ Evidence from logs:
 Change: MAX_WORDS is now 85 (dialogue_quality.py), and the writer prompts say 60 to 85 words. Stories over 85 words are skipped before the GPU runs. The pool still has 5 stories in range (60 to 83 words); the writer adds new ones.
 
 Not solved yet: door-in-the-face-outfit-rate (62 words) was also held. The held artifact could not be downloaded from this session, so the cause is unknown. Check its duration in the next held artifact.
+
+## 2026-12-10: watchdog "ShelfMade publish queue is low (0 posts)" was a false alarm
+
+The watchdog read only publish/queue.json (the old Mac export, now empty). The publisher also reads publish/approved.json, where auto-approved Shorts go. On Dec 10, 61 approved posts were waiting (YouTube 15, Instagram 17, TikTok 29). The watchdog now counts queue.json plus approved.json, minus posts already done in state.json.
+
+Also seen: the whiteboard short jobs build and upload their videos, but saving data/wb-history.json hits a merge conflict when the parallel jobs push at the same time. Videos are not lost (they are in the releases and get reviewed). Topic history may miss an entry, so a topic could repeat. Not fixed yet.
