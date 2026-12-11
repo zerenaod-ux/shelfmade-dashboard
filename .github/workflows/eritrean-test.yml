@@ -1,0 +1,24 @@
+name: eritrean-test
+# Owner idea 2026-12-11: one short Tigrinya test clip with two original Eritrean characters, for review only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install --quiet numpy pillow transformers uroman && pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python eritrean_test/make_test.py
+      - name: Save the clip and previews to the repo for review (small files)
+        run: |
+          mkdir -p eritrean_test/result
+          cp eritrean_test/out/test.mp4 eritrean_test/out/preview_*.png eritrean_test/out/dialogue.wav eritrean_test/result/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f eritrean_test/result
+          git commit -m "eritrean test: clip for owner review [skip ci]" && git pull --rebase -q && git push -q
