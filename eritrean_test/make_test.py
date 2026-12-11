@@ -1,5 +1,5 @@
 """Eritrean Doodles test clip (owner idea, Dec 11 2026).
-Two original Eritrean characters, Selam and Dawit, at a home coffee ceremony, speaking Tigrinya.
+Two animal characters (owner: "big animal, tiny animal"): Dawit the camel and Selam the mouse, at a home coffee ceremony, speaking Tigrinya.
 Voice: Meta MMS Tigrinya TTS (facebook/mms-tts-tir, CC-BY-NC-4.0: test only, not for a monetized channel).
 Picture: flat 2D drawing with Pillow; the speaker's mouth follows the loudness of the voice, both blink,
 heads bob, incense and coffee steam rise. Output: test.mp4 (1080x1920) plus preview frames."""
@@ -167,6 +167,66 @@ def smoke(d, t, x, y, n, col):
         ell(d, x + 22 * math.sin(ph * 6 + k), y - ph * 260, 10 + ph * 22, 10 + ph * 22,
             tuple(int(c + (255 - c) * ph) for c in col))
 
+
+OUT_L = (40, 26, 20)
+def outlined_ell(d, cx, cy, rx, ry, fill, w=5):
+    ell(d, cx, cy, rx + w, ry + w, OUT_L); ell(d, cx, cy, rx, ry, fill)
+
+def camel(d, cx, cy, t, m, blink, speak):
+    """Dawit: a big, calm camel lying on the mat (camels are part of daily life in Eritrea)."""
+    bob = math.sin(t * 1.6 + 1) * 5 + (7 * math.sin(t * 8) if speak else 0)
+    FUR = (196, 150, 98); DARK = (150, 106, 64)
+    outlined_ell(d, cx + 40, cy + 560, 250, 150, FUR)                  # body
+    outlined_ell(d, cx + 60, cy + 420, 110, 90, FUR)                    # hump
+    for lx in (-120, 30, 170):                                           # folded legs
+        outlined_ell(d, cx + lx, cy + 690, 55, 30, DARK)
+    hy = cy + bob
+    poly(d, [(cx - 120, cy + 480), (cx - 60, cy + 470), (cx - 120, hy + 140), (cx - 190, hy + 150)], OUT_L)  # neck outline
+    poly(d, [(cx - 126, cy + 476), (cx - 68, cy + 468), (cx - 126, hy + 146), (cx - 184, hy + 152)], FUR)
+    outlined_ell(d, cx - 170, hy + 60, 105, 85, FUR)                    # head
+    outlined_ell(d, cx - 255, hy + 105, 70, 52, (214, 172, 124))        # muzzle
+    jaw = 6 + 30 * m
+    ell(d, cx - 270, hy + 140 + jaw / 2, 44, 10 + jaw / 2, (90, 40, 36))   # mouth opens down
+    ell(d, cx - 265, hy + 130, 48, 14, (214, 172, 124))                 # upper lip
+    ell(d, cx - 290, hy + 92, 8, 5, OUT_L); ell(d, cx - 255, hy + 90, 8, 5, OUT_L)   # nostrils
+    for ex, ang in ((-130, -.3), (-210, .3)):                            # ears twitch
+        a = ang + .15 * math.sin(t * 3)
+        poly(d, [(cx + ex - 18, hy + 0), (cx + ex + 18, hy + 0), (cx + ex + 60 * math.sin(a), hy - 55)], DARK)
+    if blink: line(d, [(cx - 200, hy + 40), (cx - 160, hy + 40)], OUT_L, 7)
+    else:
+        ell(d, cx - 180, hy + 40, 24, 22, (255, 255, 255)); ell(d, cx - 186, hy + 43, 12, 13, OUT_L)
+        ell(d, cx - 190, hy + 38, 4, 4, (255, 255, 255))
+        line(d, [(cx - 210, hy + 18), (cx - 150, hy + 22)], OUT_L, 7)   # heavy lid
+    # a red and green woven saddle blanket
+    rect(d, cx - 30, cy + 470, cx + 170, cy + 540, (200, 60, 70), 14); rect(d, cx - 30, cy + 500, cx + 170, cy + 512, (40, 140, 90))
+
+def mouse(d, cx, cy, t, m, blink, speak):
+    """Selam: a tiny, lively mouse sitting on a cushion, wearing a little white netsela."""
+    bob = math.sin(t * 3.0) * 4 + (8 * abs(math.sin(t * 10)) if speak else 0)
+    FUR = (150, 150, 158); PINK = (236, 160, 170)
+    rect(d, cx - 110, cy + 620, cx + 110, cy + 680, (200, 60, 70), 26)   # cushion
+    rect(d, cx - 110, cy + 640, cx + 110, cy + 652, (230, 180, 40))
+    tx = cx + 70; sway = 25 * math.sin(t * 2.4)
+    line(d, [(tx, cy + 600), (tx + 70, cy + 560 + sway), (tx + 120, cy + 590 - sway)], PINK, 9)   # tail
+    y = cy + bob
+    outlined_ell(d, cx, y + 540, 70, 80, FUR)                            # body
+    poly(d, [(cx - 75, y + 490), (cx + 75, y + 490), (cx + 95, y + 600), (cx - 95, y + 600)], (252, 252, 248))   # netsela shawl
+    rect(d, cx - 95, y + 588, cx + 95, y + 600, (40, 140, 90))
+    for ex in (-62, 62):                                                  # big round ears
+        outlined_ell(d, cx + ex, y + 380, 42, 42, FUR); ell(d, cx + ex, y + 380, 26, 26, PINK)
+    outlined_ell(d, cx, y + 440, 62, 56, FUR)                             # head
+    ell(d, cx, y + 470, 9, 7, PINK)                                       # nose
+    for sx in (-1, 1):                                                    # whiskers twitch
+        for k in (-1, 0, 1):
+            line(d, [(cx + sx * 14, y + 474), (cx + sx * 70, y + 466 + k * 12 + 3 * math.sin(t * 12 + k))], OUT_L, 2)
+    if blink:
+        for sx in (-22, 22): line(d, [(cx + sx - 10, y + 432), (cx + sx + 10, y + 432)], OUT_L, 4)
+    else:
+        for sx in (-22, 22):
+            ell(d, cx + sx, y + 432, 10, 12, OUT_L); ell(d, cx + sx + 3, y + 428, 3, 3, (255, 255, 255))
+    o = 3 + 14 * m
+    ell(d, cx, y + 488 + o / 2, 12, 3 + o / 2, (110, 40, 50))
+
 # ---------- 4. render ----------
 def render(segs, dur):
     bg = background(); fg = foreground(); frames = OUT / 'frames'; frames.mkdir(exist_ok=True)
@@ -175,11 +235,11 @@ def render(segs, dur):
         t = f / FPS; im = bg.copy(); d = ImageDraw.Draw(im)
         sp = speaking(segs, t)
         bl_s = (t % 3.7) < .12; bl_d = ((t + 1.3) % 4.1) < .12
-        for fn, who, x, bl in ((netsela_woman, 'selam', 250, bl_s), (man, 'dawit', 830, bl_d)):
-            lay = Image.new('RGBA', (S(600), S(1100)), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-            fn(ld, 300, 260, t, mouth(segs, who, t), bl, sp == who)
-            lay = lay.resize((int(lay.width * .72), int(lay.height * .72)), Image.LANCZOS)
-            im.paste(lay, (S(x) - lay.width // 2, S(700)), lay)
+        for fn, who, x, bl in ((mouse, 'selam', 230, bl_s), (camel, 'dawit', 720, bl_d)):
+            lay = Image.new('RGBA', (S(700), S(1100)), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+            fn(ld, 380, 160, t, mouth(segs, who, t), bl, sp == who)
+            lay = lay.resize((int(lay.width * .9), int(lay.height * .9)), Image.LANCZOS)
+            im.paste(lay, (S(x) - lay.width // 2, S(640)), lay)
         im.paste(fg, (0, 0), fg); d = ImageDraw.Draw(im)
         smoke(d, t, 540, 1300, 5, (200, 200, 200))
         im = im.resize((W, H), Image.LANCZOS)
@@ -192,7 +252,11 @@ def render(segs, dur):
 
 if __name__ == '__main__':
     spec = json.loads((HERE / 'lines.json').read_text())
-    if len(sys.argv) > 1 and sys.argv[1] == 'silent':     # local picture check without the voice model
+    if len(sys.argv) > 2 and sys.argv[1] == 'reuse':     # reuse a voice track made earlier (durations of each line given)
+        a = read_wav(sys.argv[2]); t = .7; clips = []
+        for dsec in map(float, sys.argv[3].split(',')):
+            clips.append(a[int(t * SR): int((t + dsec) * SR)]); t += dsec + .45
+    elif len(sys.argv) > 1 and sys.argv[1] == 'silent':     # local picture check without the voice model
         clips = [np.sin(np.arange(int(SR * 1.6)) * 2 * np.pi * 180 / SR).astype(np.float32) * .3 * (np.sin(np.arange(int(SR * 1.6)) / SR * 18) > 0) for _ in spec['lines']]
     else:
         clips = synth(spec['lines'])
