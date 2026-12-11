@@ -21,3 +21,6 @@ Owner idea, Dec 11, 2026, 2:10 PM CT: copy the Doodles system into a new channel
 4. Write one short Tigrinya story; the owner checks it.
 5. Render one test video into the review app; the owner checks voice, words and look.
 6. If approved, set up the channel, schedule and publishing.
+
+## Status: parked (Dec 11, 3:10 PM CT)
+Two test clips were made (flat-drawn people, then a big camel and a tiny mouse). The owner found the flat drawing not good enough and wants real AI video animation. AI video costs vidIQ credits that the channel checks need, so the owner parked the idea to focus on the five existing systems. The test code stays in `eritrean_test/`.

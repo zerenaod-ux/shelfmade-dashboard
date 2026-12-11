@@ -339,6 +339,11 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
     <div class="card" id="x-jobs" data-pane="jobs"><p class="lab">Automatic jobs</p><div class="skel"></div></div>
   </section>
 
+  <!-- SCANNER (Scanner V2, the fifth system, 2026-12-11) -->
+  <section class="tab" id="t-scanner">
+    <div id="sc-body"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
   <!-- CHANNELS -->
   <section class="tab" id="t-channels">
     <div id="c-list"><div class="skel"></div><div class="skel"></div></div>
@@ -351,6 +356,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
   <button type="button" data-tab="review"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Review<span class="cnt" id="n-wait" hidden>0</span></button>
   <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Status</button>
   <button type="button" data-tab="channels"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Channels</button>
+  <button type="button" data-tab="scanner"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/><path d="M3 21h18"/></svg>Scanner</button>
 </nav>
 
 <div class="sheet" id="sheet">
@@ -426,7 +432,7 @@ function stripKind(t){return t.replace(/^Review\s*/i,'').replace(/^(DOODLES FULL
 function setTab(name){
   document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+name)});
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name)});
-  var titles={home:'Home',review:'Review',health:'Status',channels:'Channels'};$('ttl').textContent=titles[name];
+  var titles={home:'Home',review:'Review',health:'Status',channels:'Channels',scanner:'Scanner V2'};$('ttl').textContent=titles[name];
   window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+name)}catch(e){}
   if(!cache[name]) loadTab(name);
@@ -963,12 +969,61 @@ function loadTab(name){
   else if(name==='review')loadReview();
   else if(name==='health')loadHealth();
   else if(name==='channels')loadChannels();
+  else if(name==='scanner')loadScanner();
 }
 $('rf').onclick=function(){cache={};loadTab(currentTab())};
 
+
+/* ---------- Scanner V2 (fifth system, 2026-12-11) ----------
+   The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
+   this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
+(function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
+var SCAN_TIMER=null;
+function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
+function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
+function loadScanner(){
+  var host=$('sc-body'),topic=scanFeed();
+  if(SCAN_TIMER){clearTimeout(SCAN_TIMER);SCAN_TIMER=null}
+  if(!topic){host.textContent='';var b=el('div','banner');b.style.setProperty('--c','var(--warn)');
+    b.appendChild(el('b','','Scanner not linked yet'));b.appendChild(el('span','',' Open the one-time Scanner link from Claude on this phone. It saves the private feed here.'));host.appendChild(b);return}
+  fetch('https://ntfy.sh/'+topic+'-feed/json?poll=1&since=12h').then(function(r){return r.text()}).then(function(t){
+    var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});
+    renderScanner(host,last?JSON.parse(last.message):null);
+  }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
+  SCAN_TIMER=setTimeout(function(){if(currentTab()==='scanner')loadScanner()},60000);
+}
+function renderScanner(host,d){
+  host.textContent='';
+  var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=6&&d.state==='scanning';
+  var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
+  function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
+  tile(live?'Live':(d?'Off':'–'),d?(live?'Scanning now':'Last update '+age+' min ago'):'No update yet');
+  var sm=(d&&d.summary)||{};tile(String(sm.alarms==null?'–':sm.alarms),'Alarms today');
+  tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
+  host.appendChild(tiles);
+  if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 2 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
+  if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
+  var rule=el('div','card');rule.appendChild(el('p','lab','Test rule (from Dec 11)'));
+  rule.appendChild(el('p','muted','Climb alarm, under $1, $140K+ traded in 5 minutes, no red flag. Green cards fit it. Not financial advice.'));host.appendChild(rule);
+  var ev=d.events||[];
+  if(!ev.length)host.appendChild(el('div','card','No alarms yet today.'));
+  ev.forEach(function(a){
+    var c=el('div','card');if(a.fit)c.style.borderColor='var(--ok)';
+    var top=el('p','');top.appendChild(el('b','',a.s+'  $'+a.p));top.appendChild(el('span','muted','  '+(a.k||'').toUpperCase()+(a.fit?' · FITS RULE':'')+(a.sil?' · silent':'')));c.appendChild(top);
+    c.appendChild(el('p','muted',ctTime(a.t)+' · $'+Math.round((a.d||0)/1000)+'K in 5 min · stop '+a.stop));
+    var res=a.r||'open';var line=el('p','');var chip=el('span','chip',res);
+    if(/^hit/.test(res))chip.style.color='var(--ok)';else if(/stop/.test(res))chip.style.color='var(--bad)';
+    line.appendChild(chip);line.appendChild(el('span','muted','  best '+(a.up==null?'–':'+'+a.up+'%')+' · worst '+(a.dn==null?'–':a.dn+'%')));c.appendChild(line);
+    if(a.f){var f=el('p','');f.style.color='var(--warn)';f.textContent='Red flag: '+a.f;c.appendChild(f)}
+    host.appendChild(c)});
+  if((d.missed||[]).length){var m=el('div','card');m.appendChild(el('p','lab','Big movers with no alarm (being studied)'));
+    d.missed.forEach(function(x){m.appendChild(el('p','muted',x.s+' · up '+x.g+'% · seen '+x.t+' ET'))});host.appendChild(m)}
+  host.appendChild(el('p','note','Updates every 2 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
+}
+
 /* ---------- Start ---------- */
 $('sub').textContent=hello();
-var start=(location.hash||'#home').slice(1);if(['home','review','health','channels'].indexOf(start)<0)start='home';
+var start=(location.hash||'#home').slice(1);if(['home','review','health','channels','scanner'].indexOf(start)<0)start='home';
 setTab(start);
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   var hadController=!!navigator.serviceWorker.controller;
