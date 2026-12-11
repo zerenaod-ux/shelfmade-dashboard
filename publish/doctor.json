@@ -10,10 +10,6 @@
  "pending": [],
  "log": [
   {
-   "t": "11-26 03:45Z",
-   "msg": "bio-page: no safe automatic fix found"
-  },
-  {
    "t": "11-26 08:08Z",
    "msg": "bio-page: no safe automatic fix found"
   },
@@ -248,9 +244,13 @@
   {
    "t": "12-11 00:55Z",
    "msg": "doodles: no safe automatic fix found"
+  },
+  {
+   "t": "12-11 03:02Z",
+   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-11T00:55:21Z",
+ "at": "2026-12-11T03:02:48Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
