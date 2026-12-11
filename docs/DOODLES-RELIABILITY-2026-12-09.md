@@ -56,3 +56,5 @@ GitHub did not start the scheduled 07:37 UTC Doodles run (other schedules ran). 
 Fix: retry_needed() now also returns true when no Kaggle attempt was recorded since 07:00 UTC today. Tests: tests/test_doodles_same_day_retry.py.
 
 Also checked: the whiteboard topic history fix works. The 07:10 UTC run saved short1 and short2 entries with no conflict.
+
+Then the hand-started run crashed: ben-franklin-pen-theft (92 words) was picked first and require_story() raised, stopping the run. My 85-word change caused this. Fix: unused() now skips stories that break the dialogue rules (fits_rules), so the writer refills the pool instead. Test: test_story_over_the_word_limit_is_skipped_not_fatal.

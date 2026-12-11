@@ -24,3 +24,17 @@ def test_retry_runs_only_after_a_failed_kaggle_stage_today(tmp_path, monkeypatch
 def test_queue_limit_is_in_the_wait_loop():
     src = (Path(__file__).resolve().parents[1] / "doodles_engine/kaggle_make.py").read_text()
     assert "DOODLES_QUEUE_LIMIT_MIN" in src and "kernel queued too long" in src
+
+
+def test_story_over_the_word_limit_is_skipped_not_fatal(tmp_path, monkeypatch):
+    """2026-12-11: a 92-word story crashed the run after MAX_WORDS became 85."""
+    import dialogue_quality
+    good = {"id": "ok", "style": "v2", "dialogue_policy": dialogue_quality.POLICY}
+    bad = {"id": "long", "style": "v2", "dialogue_policy": dialogue_quality.POLICY}
+    pool = tmp_path / "pool.json"; pool.write_text(json.dumps([bad, good]))
+    used = tmp_path / "used.json"; used.write_text("[]")
+    monkeypatch.setattr(gh_doodles, "POOL", pool); monkeypatch.setattr(gh_doodles, "USED", used)
+    def fake_require(s):
+        if s["id"] == "long": raise ValueError("Short dialogue needs 60-85 spoken words")
+    monkeypatch.setattr(dialogue_quality, "require_story", fake_require)
+    assert [s["id"] for s in gh_doodles.unused()] == ["ok"]

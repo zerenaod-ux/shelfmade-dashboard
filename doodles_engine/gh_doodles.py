@@ -12,8 +12,16 @@ def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 def jl(p, d):
     try: return json.loads(Path(p).read_text())
     except (OSError, ValueError): return d
+def fits_rules(s):
+    """2026-12-11: a story outside the current dialogue rules (e.g. over MAX_WORDS) is skipped, not allowed to crash the run."""
+    try:
+        __import__('dialogue_quality').require_story(s); return True
+    except Exception:
+        return False
+
+
 def unused():
-    used = set(jl(USED, [])); return [s for s in jl(POOL, []) if s.get('style') == 'v2' and s.get('dialogue_policy') == __import__('dialogue_quality').POLICY and s['id'] not in used]   # owner 2026-11-10: only the new simple/funny style is produced (old stories archived in story_pool_old.json)
+    used = set(jl(USED, [])); return [s for s in jl(POOL, []) if s.get('style') == 'v2' and s.get('dialogue_policy') == __import__('dialogue_quality').POLICY and s['id'] not in used and fits_rules(s)]   # owner 2026-11-10: only the new simple/funny style is produced (old stories archived in story_pool_old.json)
 FAILS = DATA / 'fails.json'; KSTAT = DATA / 'kaggle-status.json'
 
 
