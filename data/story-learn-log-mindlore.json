@@ -3091,6 +3091,64 @@
     "live"
    ],
    "props": []
+  },
+  {
+   "id": "st-261211-16be7",
+   "look": "live-demo",
+   "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
+   "theme": "why your heart pounds before you speak",
+   "acts": [
+    "chat",
+    "flow",
+    "headline",
+    "meter",
+    "reaction",
+    "slots"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261211-cc7d4",
+   "look": "live-demo",
+   "title": "Why Stress Makes Your Body Freeze \ud83e\uddca",
+   "theme": "Understanding Stress: Why Our Brains React",
+   "acts": [
+    "counter",
+    "flow",
+    "reaction",
+    "timeline",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261211-d3d74",
+   "look": "live-demo",
+   "title": "Why You Avoid What You Love \ud83c\udfa8",
+   "theme": "why you avoid the thing you love to do",
+   "acts": [
+    "brain",
+    "countdown",
+    "counter",
+    "flow",
+    "headline",
+    "meter",
+    "notif",
+    "reaction",
+    "slots",
+    "title_slam",
+    "versus"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
   }
  ]
 }
