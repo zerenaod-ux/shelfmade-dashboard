@@ -48,3 +48,11 @@ The watchdog read only publish/queue.json (the old Mac export, now empty). The p
 Also seen: the whiteboard short jobs build and upload their videos, but saving data/wb-history.json hits a merge conflict when the parallel jobs push at the same time. Videos are not lost (they are in the releases and get reviewed). Topic history could miss an entry, so a topic could repeat.
 
 Fixed the same day: each job now keeps its own new entries, takes the latest list from master, appends them with no duplicates, and pushes, retrying up to 6 times (.github/scripts/wb_history_merge.py, tests/test_wb_history_merge.py).
+
+## 2026-12-11: the 1:37 AM CT run never started
+
+GitHub did not start the scheduled 07:37 UTC Doodles run (other schedules ran). The 19:37 UTC retry only ran after a failed Kaggle stage, so a dropped morning run meant no Doodles all day. Started it by hand at 08:31 UTC.
+
+Fix: retry_needed() now also returns true when no Kaggle attempt was recorded since 07:00 UTC today. Tests: tests/test_doodles_same_day_retry.py.
+
+Also checked: the whiteboard topic history fix works. The 07:10 UTC run saved short1 and short2 entries with no conflict.

@@ -76,7 +76,12 @@ def retry_needed(today=None):
     """2026-12-09: the afternoon run is a same-day retry only. It works when today's Kaggle stage failed."""
     k = jl(KSTAT, {})
     today = today or time.strftime('%Y-%m-%d', time.gmtime())
-    return str(k.get('at', '')).startswith(today) and not k.get('ok', True)
+    at = str(k.get('at', ''))
+    if at.startswith(today) and not k.get('ok', True):
+        return True
+    # 2026-12-11: GitHub dropped the 07:37 UTC morning run, and the retry then skipped too because
+    # nothing had failed. Retry also when no Kaggle attempt was recorded since today's morning slot.
+    return at < today + 'T07:00:00Z'
 
 
 def main():

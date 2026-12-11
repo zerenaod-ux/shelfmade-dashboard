@@ -14,7 +14,11 @@ def test_retry_runs_only_after_a_failed_kaggle_stage_today(tmp_path, monkeypatch
     k.write_text(json.dumps({"at": "2026-12-09T08:28:37Z", "ok": True, "fails_in_row": 0}))
     assert not gh_doodles.retry_needed("2026-12-09")
     k.write_text(json.dumps({"at": "2026-12-08T08:28:37Z", "ok": False, "fails_in_row": 1}))
-    assert not gh_doodles.retry_needed("2026-12-09")  # yesterday's failure is not today's
+    assert gh_doodles.retry_needed("2026-12-09")  # no attempt today: the morning run never happened
+    k.write_text(json.dumps({"at": "2026-12-11T00:54:45Z", "ok": True, "fails_in_row": 0}))
+    assert gh_doodles.retry_needed("2026-12-11")  # last attempt was before the 07:37 UTC morning slot
+    k.write_text(json.dumps({"at": "2026-12-11T08:40:00Z", "ok": True, "fails_in_row": 0}))
+    assert not gh_doodles.retry_needed("2026-12-11")  # the morning attempt ran and worked
 
 
 def test_queue_limit_is_in_the_wait_loop():
