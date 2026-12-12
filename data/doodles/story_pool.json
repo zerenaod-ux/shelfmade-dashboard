@@ -12482,5 +12482,477 @@
   "format": "ARGUMENT",
   "improv": false,
   "topic": "Leo feels guilty for resting on a day off"
+ },
+ {
+  "id": "goldilocks-pillow-snob-couch",
+  "title": "When Absolutely Nothing Is Just Right \ud83d\udecb\ufe0f",
+  "concept": "The Goldilocks effect makes someone impossible to please because everything feels either too extreme or slightly off.",
+  "insight": "We often mistake our own extreme pickiness for a flaw in our surroundings.",
+  "caption": "Too hard, too soft, or just Leo being impossible? \ud83e\udd63 Scoreboard: Mia 40. Next time: Leo battles an automated customer service bot.",
+  "place": "a bright cozy living room",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo holds a coffee mug scrawled with Lyle, slumping dramatically while pulling the blanket off the armchair with a frown.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "tired",
+      "beat": "normal",
+      "text": "This couch is actively judging my spine.",
+      "listener_feel": "skeptical"
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "beat": "quick",
+      "text": "Your spine? It has higher standards.",
+      "listener_feel": "amused"
+     }
+    ]
+   },
+   {
+    "scene": "Mia sets down a cup of tea on the side table, crossing her arms with a deadpan stare as Leo shifts awkwardly.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "quick",
+      "text": "The cushion is rock hard. It hates me.",
+      "listener_feel": "curious"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "snap",
+      "text": "Wait, you think my apartment hates you?",
+      "listener_feel": "surprised"
+     }
+    ]
+   },
+   {
+    "scene": "Leo jumps up, walking and pacing the hallway behind the couch while clutching a soft pillow against his chest.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "No! The pillow is entirely too mushy!",
+      "listener_feel": "skeptical"
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "beat": "quick",
+      "text": "Okay, but you said I'm too soft.",
+      "listener_feel": "annoyed"
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs the doorframe, knocking on the door in frustration before spinning around with narrowed, weary eyes.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "frustrated",
+      "beat": "snap",
+      "text": "I was talking about the pillow, Mia!",
+      "listener_feel": "curious"
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "beat": "quick",
+      "text": "And the tea is boiling lava?",
+      "listener_feel": "neutral"
+     }
+    ]
+   },
+   {
+    "scene": "An alarm going off makes Leo duck down quickly, checking a digital clock showing a time of three afternoon hours.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "exhausted",
+      "beat": "snap",
+      "text": "Yes! Nothing here is just right!",
+      "listener_feel": "amused"
+     }
+    ]
+   },
+   {
+    "scene": "Mia slumps back onto the sofa cushion, smiling faintly with a tired smirk as she shrugs both shoulders playfully.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "normal",
+      "text": "Congratulations, you have the Goldilocks effect.",
+      "listener_feel": "amused"
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 1,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 8,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 1,
+   "why": "Script 1 has much sharper banter and a coherent, snappy comedic escalation compared to Script 0's confusing non sequiturs.",
+   "scores": {
+    "i": 1,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 8,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "goldilocks effect",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": true,
+  "topic": "goldilocks effect (not too hot, not too cold, Leo is picky)"
+ },
+ {
+  "id": "saying-you-too-waiter-news-disaster",
+  "title": "When You Say You Too To Waiters \ud83d\ude2c Leo & Mia",
+  "concept": "Leo accidentally says 'you too' after the waiter tells him to enjoy his meal, spiraling into total social anxiety.",
+  "insight": "Automatic social scripts can make us offer our own food to the waiter before our brain catches up.",
+  "caption": "When your brain auto-pilots the worst response possible \ud83d\ude2c Next time: Mia's tragic coffee order meltdown.",
+  "explain_shot": 3,
+  "place": "a news anchor studio desk",
+  "shots": [
+   {
+    "scene": "Leo and Mia stand together behind a news anchor studio desk. Leo hides behind a hand with worried eyes while holding a coffee mug. Mia points at him with a smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "I said you too to the waiter."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "BREAKING NEWS: Local man ruins everything!"
+     }
+    ]
+   },
+   {
+    "scene": "At the news anchor studio desk, a digital clock showing a time rests nearby. Leo slumps dramatically over the desk as Mia waves both arms with a raised eyebrow.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "listener_feel": "skeptical",
+      "beat": "snap",
+      "text": "He said enjoy your meal!"
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "So you offered him your soup?"
+     }
+    ]
+   },
+   {
+    "scene": "At the news anchor studio desk, Leo paces back and forth behind the desk with worried eyes. Mia turns around and points at him with a mischievous smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "I was pacing the floor forever."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Canada will not take you now."
+     }
+    ]
+   },
+   {
+    "scene": "At the news anchor studio desk, Leo ducks under the counter. Mia grabs his arm and celebrates with a smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "listener_feel": "excited",
+      "beat": "snap",
+      "text": "My coffee mug hid my face."
+     },
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Scoreboard update: forty two for Mia!"
+     }
+    ]
+   },
+   {
+    "scene": "At the news anchor studio desk, Leo holds a small travel blanket up near his chin with worried eyes. Mia gently pats his shoulder, then suddenly slumps in exasperation.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "concerned",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "I am hiding forever."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "concerned",
+      "beat": "pause",
+      "text": "Aw, buddy... you still messed up."
+     }
+    ]
+   },
+   {
+    "scene": "At the news anchor studio desk, an alarm going off on a small clock makes Leo jump back in surprise. Mia points directly at the camera with a confident smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "That alarm saved nobody."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "concerned",
+      "beat": "quick",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures the universally relatable cringe of social awkwardness with sharp, snappy banter between true friends.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": true,
+  "topic": "Leo says 'you too' when the waiter says enjoy your meal"
+ },
+ {
+  "id": "sunk-cost-cinema-trap",
+  "title": "When You Keep Watching A Terrible Movie Because You Paid \ud83c\udf9f\ufe0f Leo & Mia",
+  "concept": "Leo watches a terrible movie just because he paid for it, and Mia calls him out on his sunk cost fallacy.",
+  "insight": "People will suffer through hours of pure boredom simply because they refuse to waste their ticket money.",
+  "caption": "This is why you never let Leo pick the movie.",
+  "explain_shot": 3,
+  "place": "a cozy home living room",
+  "shots": [
+   {
+    "scene": "Leo and Mia stand side by side in a cozy home living room; Leo throws both arms up defensively while glaring at Mia.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "Twenty bucks gone!"
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "So you sit and stare at a blank wall."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stomps his foot hard on the floor and points aggressively at the TV, while Mia leans back with raised eyebrows.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "angry",
+      "beat": "snap",
+      "text": "I am NOT wasting my ticket!"
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You are wasting your actual life instead."
+     }
+    ]
+   },
+   {
+    "scene": "Leo waves both hands in front of his face and ducks his head down, while Mia points a finger right at him.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "They promised action!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Bro, the lead actor hasn't moved in ten minutes."
+     }
+    ]
+   },
+   {
+    "scene": "Leo crosses his arms tightly and turns away in fake disgust, while Mia steps closer with a wide grin.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "stubborn",
+      "beat": "snap",
+      "text": "It's building tension."
+     },
+     {
+      "who": "mia",
+      "feel": "teasing",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "It's building a nap for you."
+     }
+    ]
+   },
+   {
+    "scene": "Leo spins around to face Mia and grabs his own hair in disbelief, while Mia bursts into a quiet smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "stressed",
+      "beat": "snap",
+      "text": "You just want to leave!"
+     },
+     {
+      "who": "mia",
+      "feel": "confident",
+      "listener_feel": "warm",
+      "beat": "pause",
+      "text": "Because we are suffering together for no reason."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps his shoulders completely and drops his head, while Mia points a triumphant figure straight at the camera.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "snap",
+      "text": "Okay fine, it was terrible."
+     },
+     {
+      "who": "mia",
+      "feel": "victorious",
+      "listener_feel": "excited",
+      "beat": "quick",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It hits a painfully relatable daily habit with fast, snappy banter that resolves naturally at the end.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "sunk cost",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": true,
+  "topic": "sunk cost (Leo keeps watching a terrible movie because he paid)"
  }
 ]
