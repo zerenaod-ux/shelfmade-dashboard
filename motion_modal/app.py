@@ -8,8 +8,8 @@ import modal
 app = modal.App('doodles-infinitetalk')
 vol = modal.Volume.from_name('infinitetalk-weights', create_if_missing=True)
 W = '/weights'
-FA = 'https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl'
-image = (modal.Image.debian_slim(python_version='3.10')
+FA = 'https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp311-cp311-linux_x86_64.whl'
+image = (modal.Image.debian_slim(python_version='3.11')
          .apt_install('git', 'ffmpeg', 'libgl1', 'libglib2.0-0')
          .run_commands('git clone --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git /it')
          .pip_install('opencv-python>=4.9.0.80', 'diffusers>=0.31.0', 'transformers==4.49.0', 'tokenizers>=0.20.3', 'accelerate>=1.1.1', 'tqdm', 'imageio', 'easydict',
