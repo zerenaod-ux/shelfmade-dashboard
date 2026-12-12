@@ -1078,8 +1078,20 @@ function renderScanner(host,d){
     host.appendChild(rr)}
   if((d.missed||[]).length){host.appendChild(el('h3','sc-h','Missed movers'));var m=el('div','card');m.appendChild(el('p','sc-rule','Big moves today with no alarm. The scanner studies these to improve.'));
     d.missed.forEach(function(x){m.appendChild(el('p','muted',x.s+' · up '+x.g+'% · seen '+x.t+' ET'))});host.appendChild(m)}
+  // Done for today (2026-12-11): one tap quiets the rings until tomorrow; alarms still arrive silently
+  var etDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+  var mute=el('div','card');var mrow=el('div','sc-top');
+  mrow.appendChild(el('b','',d.muted?'Rings are off for today':'Rings are on'));
+  var mb=el('button','chip'+(d.muted?'':' sc-on'),d.muted?'Turn rings back on':'Done for today');mb.type='button';
+  mb.onclick=function(){mb.disabled=true;mb.textContent='Saving\u2026';
+    fetch('https://ntfy.sh/'+scanFeed()+'-ctl',{method:'POST',body:(d.muted?'unmute ':'mute ')+etDay})
+      .then(function(){d.muted=!d.muted;mb.disabled=false;mb.textContent=d.muted?'Turn rings back on':'Done for today';mrow.firstChild.textContent=d.muted?'Rings are off for today':'Rings are on'})
+      .catch(function(){mb.disabled=false;mb.textContent='Try again'})};
+  mrow.appendChild(mb);mute.appendChild(mrow);
+  mute.appendChild(el('p','sc-rule','The scanner picks this up within a minute. Rings come back by themselves tomorrow.'));
+  host.insertBefore(mute,host.children[1]||null);
   host.appendChild(el('h3','sc-h','Settings'));var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
-  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings only for alarms that fit the test rule'+(d.ring?', between '+ctOnly(d.ring)+' your time':'')+'. Other alarms arrive quietly. The evening recap comes too.'));
+  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings for alarms that fit the test rule, and gives a softer heads-up ring when a stock starts heating up'+(d.ring?', '+ctOnly(d.ring)+' your time':'')+'. Other alarms arrive quietly. The evening recap comes too.'));
   var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
   rg.appendChild(cp);host.appendChild(rg);
   host.appendChild(el('p','note','Updates every 2 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
