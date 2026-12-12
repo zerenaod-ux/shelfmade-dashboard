@@ -9,7 +9,8 @@ w=HERE/'work'; shutil.rmtree(w,ignore_errors=True); ins=w/'in'; ins.mkdir(parent
 shutil.copy(ROOT/'data/production/reference-v1/Opening-frame.png',ins/'ref.png')
 slug='doodles-motion-'+time.strftime('%d%H%M%S')
 (ins/'dataset-metadata.json').write_text(json.dumps({'title':slug.replace('-',' '),'id':f'{USER}/{slug}','licenses':[{'name':'CC0-1.0'}]}))
-log(kg('datasets','create','-p',str(ins))[-150:])
+r=kg('datasets','create','-p',str(ins)); log(r[-150:])
+if 'No module' in r or 'Traceback' in r: sys.exit('kaggle tool broken: '+r[-200:])
 for _ in range(60):
     if 'ready' in kg('datasets','status',f'{USER}/{slug}').lower(): break
     time.sleep(10)
@@ -18,6 +19,7 @@ kd=w/'k'; kd.mkdir(); shutil.copy(HERE/'kernel.py',kd/'kernel.py')
 log(kg('kernels','push','-p',str(kd))[-200:]); t0=time.time()
 while True:
     time.sleep(60); s=kg('kernels','status',f'{USER}/{KERNEL}').lower(); log(s[-70:])
+    if 'no module' in s or 'traceback' in s: sys.exit('kaggle tool broken: '+s[-200:])
     if 'complete' in s or 'error' in s or 'cancel' in s: break
     if time.time()-t0>5.5*3600: sys.exit('timeout')
 dl=w/'dl'; dl.mkdir(); kg('kernels','output',f'{USER}/{KERNEL}','-p',str(dl))
