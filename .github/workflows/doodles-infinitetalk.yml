@@ -1,0 +1,34 @@
+name: doodles-infinitetalk
+# Owner 2026-12-12: Leo and Mia move AND talk (InfiniteTalk on the free Modal credit). Test clip for review only.
+on:
+  workflow_dispatch:
+    inputs:
+      skip_download: {description: 'weights already in the Modal volume', default: 'false'}
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet modal qwen-tts soundfile numpy && pip install --quiet --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: python motion_modal/voices.py
+      - name: Make the clip on Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          mkdir -p motion_modal/result
+          SKIP=""; [ "${{ inputs.skip_download }}" = "true" ] && SKIP="--skip-download"
+          modal run motion_modal/app.py --image data/production/reference-v1/Opening-frame.png --leo motion_modal/leo.wav --mia motion_modal/mia.wav \
+            --prompt "Pixar style 3D cartoon. In a cozy room, the boy in the yellow hoodie and oven mitts jumps up proudly and waves his mitts while he talks, the girl in the green sweater raises an eyebrow, uncrosses her arms and leans toward him as she answers. Lively full body acting, natural talking mouths, the camera holds still." \
+            --bbox '{"person1":[0,420,560,1110],"person2":[545,200,941,1110]}' --out motion_modal/result/infinitetalk-test.mp4 $SKIP 2>&1 | tail -80
+      - name: Save the clip for review
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f motion_modal/result || true
+          git commit -m "doodles InfiniteTalk test clip [skip ci]" && git pull --rebase -q && git push -q || true
