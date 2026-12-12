@@ -5,14 +5,10 @@
   "blender-test": 2,
   "scene-factory": 1,
   "doodles-full": 2,
-  "doodles": 2
+  "publisher-mindlore": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "11-27 13:04Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "11-27 20:39Z",
    "msg": "shelfmade-whiteboard: no safe automatic fix found"
@@ -248,9 +244,13 @@
   {
    "t": "12-11 08:31Z",
    "msg": "doodles: no safe automatic fix found"
+  },
+  {
+   "t": "12-12 01:02Z",
+   "msg": "publisher-mindlore: no safe automatic fix found"
   }
  ],
- "at": "2026-12-11T21:31:44Z",
+ "at": "2026-12-12T01:02:45Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
