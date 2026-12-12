@@ -27,7 +27,3 @@ Data: `data/analytics/shelfmade.json`, `data/analytics/mindlore.json` (collected
 ## Test window
 Two weeks, Dec 12 to Dec 26. Success = ShelfMade Shorts median above 20 views and MindLore December median holding above 40. Review on Dec 26.
 
-## Update 16:00 CT: MindLore posting pace
-- Before (YouTube, Dec 1 to 11): about 2 Shorts and 1 to 2 long videos a day.
-- Owner asked for one a day. Shorts now post once a day at 5 PM Chicago (`posting-slots-mindlore.json`), the best slot by median views (59.5 at 5 PM, 56 at 9 PM, 20.5 at noon). Posts Buffer already scheduled keep their times.
-- Long videos are scheduled separately (`yt_publish.py`, one per free day at 6 PM).

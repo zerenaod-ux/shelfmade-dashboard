@@ -4,7 +4,9 @@
  "min_lead_minutes": 10,
  "slots": {
   "youtube": [
-   "17:00"
+   "12:00",
+   "17:00",
+   "21:00"
   ],
   "instagram": [
    "12:00",
@@ -17,6 +19,5 @@
    "21:30"
   ]
  },
- "buffer_queue_limit": 10,
- "note": "2026-12-12 owner: MindLore posts ONE YouTube Short a day. 5 PM Chicago had the best median views (59.5 vs 20.5 at noon, Nov 15 to Dec 11)."
+ "buffer_queue_limit": 10
 }
