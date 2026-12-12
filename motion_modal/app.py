@@ -9,8 +9,10 @@ app = modal.App('doodles-infinitetalk')
 vol = modal.Volume.from_name('infinitetalk-weights', create_if_missing=True)
 W = '/weights'
 FA = 'https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp311-cp311-linux_x86_64.whl'
-image = (modal.Image.debian_slim(python_version='3.11')
-         .apt_install('git', 'ffmpeg', 'libgl1', 'libglib2.0-0')
+# CUDA devel base: the fp8 weights use optimum-quanto Marlin kernels, which compile once with nvcc (cached in the volume).
+image = (modal.Image.from_registry('nvidia/cuda:12.1.1-devel-ubuntu22.04', add_python='3.11')
+         .apt_install('git', 'ffmpeg', 'libgl1', 'libglib2.0-0', 'build-essential')
+         .env({'CUDA_HOME': '/usr/local/cuda', 'TORCH_EXTENSIONS_DIR': '/weights/torch_ext', 'TORCH_CUDA_ARCH_LIST': '8.9'})
          .run_commands('git clone --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git /it', "sed -i 's/^from inspect import ArgSpec/# py3.11 removed ArgSpec (unused here)/' /it/wan/multitalk.py")
          .pip_install('opencv-python>=4.9.0.80', 'diffusers==0.33.1', 'transformers==4.49.0', 'tokenizers>=0.20.3', 'accelerate==1.1.1', 'tqdm', 'imageio', 'easydict',
                       'ftfy', 'imageio-ffmpeg', 'scikit-image', 'loguru', 'numpy>=1.23.5,<2', 'pyloudnorm', 'optimum-quanto==0.2.6', 'scenedetect', 'moviepy==1.0.3',
@@ -48,6 +50,7 @@ def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int
            '--input_json', '/job/in.json', '--size', 'infinitetalk-480', '--sample_steps', str(steps), '--sample_text_guide_scale', '1.0',
            '--sample_audio_guide_scale', '2.0', '--sample_shift', '2', '--mode', 'streaming', '--motion_frame', '9', '--save_file', '/job/out']
     r = subprocess.run(cmd, capture_output=True, text=True)
+    vol.commit()   # keep the compiled kernels for the next run
     log = (r.stdout + r.stderr)[-6000:]
     mp4 = '/job/out.mp4'
     return {'ok': os.path.exists(mp4), 'seconds': round(time.time() - t0), 'log': log, 'video': open(mp4, 'rb').read() if os.path.exists(mp4) else b''}
