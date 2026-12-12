@@ -1,0 +1,17 @@
+name: kaggle-status
+# Read-only: shows the state of every Kaggle notebook on the free account (which ones hold the 2 GPU slots).
+on:
+  workflow_dispatch:
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode kaggle
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels list --mine --page-size 30 || true
+          for k in $(kaggle kernels list --mine --page-size 30 --csv 2>/dev/null | tail -n +2 | cut -d, -f1); do echo "$k: $(kaggle kernels status $k 2>&1 | tail -1)"; done
