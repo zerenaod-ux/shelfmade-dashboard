@@ -11,7 +11,7 @@ W = '/weights'
 FA = 'https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp311-cp311-linux_x86_64.whl'
 image = (modal.Image.debian_slim(python_version='3.11')
          .apt_install('git', 'ffmpeg', 'libgl1', 'libglib2.0-0')
-         .run_commands('git clone --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git /it')
+         .run_commands('git clone --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git /it', "sed -i 's/^from inspect import ArgSpec/# py3.11 removed ArgSpec (unused here)/' /it/wan/multitalk.py")
          .pip_install('opencv-python>=4.9.0.80', 'diffusers==0.31.0', 'transformers==4.49.0', 'tokenizers>=0.20.3', 'accelerate==1.1.1', 'tqdm', 'imageio', 'easydict',
                       'ftfy', 'imageio-ffmpeg', 'scikit-image', 'loguru', 'numpy>=1.23.5,<2', 'pyloudnorm', 'optimum-quanto==0.2.6', 'scenedetect', 'moviepy==1.0.3',
                       'decord', 'librosa', 'soundfile', 'huggingface_hub[hf_transfer]', 'safetensors', 'einops', 'sentencepiece', 'dashscope')
