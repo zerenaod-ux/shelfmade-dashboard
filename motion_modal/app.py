@@ -12,10 +12,10 @@ FA = 'https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post
 image = (modal.Image.debian_slim(python_version='3.11')
          .apt_install('git', 'ffmpeg', 'libgl1', 'libglib2.0-0')
          .run_commands('git clone --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git /it', "sed -i 's/^from inspect import ArgSpec/# py3.11 removed ArgSpec (unused here)/' /it/wan/multitalk.py")
-         .pip_install('opencv-python>=4.9.0.80', 'diffusers==0.31.0', 'transformers==4.49.0', 'tokenizers>=0.20.3', 'accelerate==1.1.1', 'tqdm', 'imageio', 'easydict',
+         .pip_install('opencv-python>=4.9.0.80', 'diffusers==0.33.1', 'transformers==4.49.0', 'tokenizers>=0.20.3', 'accelerate==1.1.1', 'tqdm', 'imageio', 'easydict',
                       'ftfy', 'imageio-ffmpeg', 'scikit-image', 'loguru', 'numpy>=1.23.5,<2', 'pyloudnorm', 'optimum-quanto==0.2.6', 'scenedetect', 'moviepy==1.0.3',
                       'decord', 'librosa', 'soundfile', 'huggingface_hub[hf_transfer]', 'safetensors', 'einops', 'sentencepiece', 'dashscope')
-         .pip_install('xfuser==0.4.1', 'diffusers==0.31.0', 'misaki[en]', 'psutil', 'ninja')
+         .pip_install('xfuser==0.4.1', 'diffusers==0.33.1', 'misaki[en]', 'psutil', 'ninja')
          # torch last, so nothing installed later swaps its CUDA libraries (nccl mismatch broke the first GPU run)
          .pip_install('torch==2.4.1', 'torchvision==0.19.1', 'torchaudio==2.4.1', 'xformers==0.0.28', 'nvidia-nccl-cu12==2.20.5', index_url='https://download.pytorch.org/whl/cu121', extra_options='--force-reinstall --no-cache-dir')
          .pip_install(FA)
