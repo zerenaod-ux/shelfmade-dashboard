@@ -984,8 +984,20 @@ function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return 
 function loadScanner(){
   var host=$('sc-body'),topic=scanFeed();
   if(SCAN_TIMER){clearTimeout(SCAN_TIMER);SCAN_TIMER=null}
-  if(!topic){host.textContent='';var b=el('div','banner');b.style.setProperty('--c','var(--warn)');
-    b.appendChild(el('b','','Scanner not linked yet'));b.appendChild(el('span','',' Open the one-time Scanner link from Claude on this phone. It saves the private feed here.'));host.appendChild(b);return}
+  if(!topic){host.textContent='';
+    // 2026-12-11: a link opened from chat lands in Safari, and the home-screen app keeps separate storage,
+    // so the app itself takes the code: paste it (or tap Paste) and tap Link.
+    var b=el('div','card');b.appendChild(el('p','lab','Link the scanner'));
+    b.appendChild(el('p','muted','Copy the scanner code from Claude (it starts with sv2-), then tap Paste and Link.'));
+    var inp=document.createElement('input');inp.type='text';inp.placeholder='sv2-...';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;
+    inp.style.cssText='width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);margin:8px 0';
+    var row=el('p','');var pb=el('button','chip','Paste');pb.type='button';var lb=el('button','chip','Link');lb.type='button';lb.style.marginLeft='8px';
+    var msg=el('p','muted','');
+    pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){inp.value=(t||'').trim()}).catch(function(){msg.textContent='Could not read the clipboard. Long-press the box and paste.'});else msg.textContent='Long-press the box and paste.'};
+    lb.onclick=function(){var v=(inp.value||'').trim().replace(/^.*scanner-feed=/,'');
+      if(!/^[A-Za-z0-9-]{12,64}$/.test(v)){msg.textContent='That code does not look right. It starts with sv2-.';return}
+      try{localStorage.setItem('scanfeed',v)}catch(e){}loadScanner()};
+    row.appendChild(pb);row.appendChild(lb);b.appendChild(inp);b.appendChild(row);b.appendChild(msg);host.appendChild(b);return}
   fetch('https://ntfy.sh/'+topic+'-feed/json?poll=1&since=12h').then(function(r){return r.text()}).then(function(t){
     var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});
     renderScanner(host,last?JSON.parse(last.message):null);
