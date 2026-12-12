@@ -35,7 +35,7 @@ def download():
     vol.commit(); print('weights ready', round(time.time() - t), 's', flush=True)
 
 
-@app.function(image=image, volumes={W: vol}, gpu='L40S', memory=65536, timeout=3600)
+@app.function(image=image, volumes={W: vol}, gpu=os.environ.get('DOODLES_GPU', 'L4'), memory=49152, timeout=3600)
 def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int = 4) -> dict:
     t0 = time.time(); os.chdir('/it'); os.makedirs('/job', exist_ok=True)
     open('/job/ref.png', 'wb').write(img); open('/job/leo.wav', 'wb').write(leo); open('/job/mia.wav', 'wb').write(mia)
