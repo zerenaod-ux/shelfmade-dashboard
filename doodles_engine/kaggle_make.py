@@ -53,7 +53,12 @@ def main(work):
         time.sleep(40); s = kg('kernels', 'status', f'{USER}/{KERNEL}').lower(); log(s[-60:])
         if 'complete' in s: break
         if 'error' in s or 'cancel' in s or 'fail' in s: raise SystemExit('kernel failed')
-        if 'queued' in s and time.time() - t0 > queue_limit: raise SystemExit('kernel queued too long: no free GPU right now')
+        if 'queued' in s and time.time() - t0 > queue_limit:
+            # 2026-12-12: a queued notebook keeps holding one of the 2 Kaggle GPU slots for hours after we give up. Release it.
+            try:
+                import kaggle_free; kaggle_free.free(USER, KERNEL, log)
+            except Exception as e: log('could not release the queued notebook:', e)
+            raise SystemExit('kernel queued too long: no free GPU right now')
         if time.time() - t0 > 3 * 3600: raise SystemExit('kernel timeout')
     tmp = work / 'k1_dl'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(); kg('kernels', 'output', f'{USER}/{KERNEL}', '-p', str(tmp))
     got = 0
