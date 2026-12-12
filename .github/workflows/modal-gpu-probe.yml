@@ -1,0 +1,16 @@
+name: modal-gpu-probe
+on: {workflow_dispatch: {}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet modal
+      - env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          echo "T4: $(modal run motion_modal/probe.py::t4 2>&1 | tail -2)"
+          echo "A10G: $(modal run motion_modal/probe.py::a10 2>&1 | tail -2)"
