@@ -2,7 +2,7 @@
  "brand": "mindlore",
  "channel": "MindLore",
  "subscribers": "12",
- "collected": "2026-12-11",
+ "collected": "2026-12-12",
  "note": "",
  "videos": [
   {
@@ -50,8 +50,21 @@
    "published": "2026-12-10T03:02:20Z",
    "duration": "PT53S",
    "privacy": "public",
-   "views": 279,
+   "views": 283,
    "likes": 3,
+   "comments": 1,
+   "avgSeconds": 14,
+   "avgPercent": 28.199999999999996,
+   "subsGained": 0
+  },
+  {
+   "id": "YXhEij7lpgo",
+   "title": "Why You Stare Inside The Fridge \ud83e\uddca",
+   "published": "2026-12-10T23:03:14Z",
+   "duration": "PT51S",
+   "privacy": "public",
+   "views": 253,
+   "likes": 0,
    "comments": 1
   },
   {
@@ -66,16 +79,6 @@
    "avgSeconds": 22,
    "avgPercent": 31.480000000000004,
    "subsGained": 0
-  },
-  {
-   "id": "YXhEij7lpgo",
-   "title": "Why You Stare Inside The Fridge \ud83e\uddca",
-   "published": "2026-12-10T23:03:14Z",
-   "duration": "PT51S",
-   "privacy": "public",
-   "views": 247,
-   "likes": 0,
-   "comments": 1
   },
   {
    "id": "THxILKUHd50",
@@ -117,6 +120,16 @@
    "subsGained": 0
   },
   {
+   "id": "n76zWeDgRaU",
+   "title": "Why Small Mistakes Cause Heavy Guilt \ud83d\ude14",
+   "published": "2026-12-11T03:02:26Z",
+   "duration": "PT1M5S",
+   "privacy": "public",
+   "views": 125,
+   "likes": 1,
+   "comments": 1
+  },
+  {
    "id": "9WzReCi_1lc",
    "title": "Your Joy Triggers Ancient Brain Networks",
    "published": "2026-11-14T23:01:41Z",
@@ -128,16 +141,6 @@
    "avgSeconds": 20,
    "avgPercent": 40.65,
    "subsGained": 0
-  },
-  {
-   "id": "n76zWeDgRaU",
-   "title": "Why Small Mistakes Cause Heavy Guilt \ud83d\ude14",
-   "published": "2026-12-11T03:02:26Z",
-   "duration": "PT1M5S",
-   "privacy": "public",
-   "views": 116,
-   "likes": 1,
-   "comments": 1
   },
   {
    "id": "cBB0YRBbwPU",
@@ -176,19 +179,6 @@
    "comments": 1,
    "avgSeconds": 24,
    "avgPercent": 35.63,
-   "subsGained": 0
-  },
-  {
-   "id": "FbGgdJnT26E",
-   "title": "Why Your Curiosity Powers Story Twists \ud83d\ude32",
-   "published": "2026-11-25T03:00:47Z",
-   "duration": "PT1M4S",
-   "privacy": "public",
-   "views": 109,
-   "likes": 2,
-   "comments": 1,
-   "avgSeconds": 31,
-   "avgPercent": 49.62,
    "subsGained": 0
   },
   {
@@ -239,8 +229,8 @@
    "views": 95,
    "likes": 2,
    "comments": 1,
-   "avgSeconds": 25,
-   "avgPercent": 49.19,
+   "avgSeconds": 24,
+   "avgPercent": 48.49,
    "subsGained": 0
   },
   {
@@ -395,6 +385,16 @@
    "avgSeconds": 15,
    "avgPercent": 27.54,
    "subsGained": 0
+  },
+  {
+   "id": "1-RCXZAFSjM",
+   "title": "Why Yawning Is Contagious \ud83e\udd14",
+   "published": "2026-12-11T23:03:33Z",
+   "duration": "PT1M6S",
+   "privacy": "public",
+   "views": 68,
+   "likes": 0,
+   "comments": 1
   },
   {
    "id": "md9q--G7er8",
@@ -573,6 +573,19 @@
    "subsGained": 0
   },
   {
+   "id": "4qzeT6uxt3A",
+   "title": "Memory: How to Develop, Train, and Use It",
+   "published": "2026-10-23T04:10:17Z",
+   "duration": "PT48S",
+   "privacy": "public",
+   "views": 52,
+   "likes": 0,
+   "comments": 0,
+   "avgSeconds": 21,
+   "avgPercent": 44.36,
+   "subsGained": 0
+  },
+  {
    "id": "3ULgPsJpiV0",
    "title": "Why Mimicry Builds Your Tribe \ud83e\udd1d",
    "published": "2026-12-08T23:03:21Z",
@@ -581,21 +594,8 @@
    "views": 51,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 17,
-   "avgPercent": 28.470000000000002,
-   "subsGained": 0
-  },
-  {
-   "id": "4qzeT6uxt3A",
-   "title": "Memory: How to Develop, Train, and Use It",
-   "published": "2026-10-23T04:10:17Z",
-   "duration": "PT48S",
-   "privacy": "public",
-   "views": 51,
-   "likes": 0,
-   "comments": 0,
-   "avgSeconds": 21,
-   "avgPercent": 44.36,
+   "avgSeconds": 16,
+   "avgPercent": 25.95,
    "subsGained": 0
   },
   {
@@ -882,6 +882,19 @@
    "comments": 1,
    "avgSeconds": 28,
    "avgPercent": 51.81,
+   "subsGained": 0
+  },
+  {
+   "id": "Y2dnDEONRD0",
+   "title": "Is blushing a sign of confusion?",
+   "published": "2026-11-06T03:01:33Z",
+   "duration": "PT57S",
+   "privacy": "public",
+   "views": 32,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 14,
+   "avgPercent": 25.28,
    "subsGained": 0
   },
   {
@@ -1181,6 +1194,16 @@
    "subsGained": 0
   },
   {
+   "id": "VrzeqqTVbe8",
+   "title": "Why You Pick The Middle Option \ud83c\udfaf",
+   "published": "2026-12-10T18:06:52Z",
+   "duration": "PT52S",
+   "privacy": "public",
+   "views": 23,
+   "likes": 1,
+   "comments": 1
+  },
+  {
    "id": "9yF9rKW9KlU",
    "title": "Why Rain Causes Mood Slumps \ufe0f \ud83e\udd14",
    "published": "2026-12-01T18:06:45Z",
@@ -1227,19 +1250,6 @@
    "comments": 0,
    "avgSeconds": 318,
    "avgPercent": 64.78,
-   "subsGained": 0
-  },
-  {
-   "id": "BeQ1CnMVAns",
-   "title": "Are strong sensations always painful?",
-   "published": "2026-11-08T18:03:11Z",
-   "duration": "PT58S",
-   "privacy": "public",
-   "views": 22,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 17,
-   "avgPercent": 30.36,
    "subsGained": 0
   },
   {
@@ -1355,16 +1365,6 @@
    "avgSeconds": 80,
    "avgPercent": 21.9,
    "subsGained": 0
-  },
-  {
-   "id": "VrzeqqTVbe8",
-   "title": "Why You Pick The Middle Option \ud83c\udfaf",
-   "published": "2026-12-10T18:06:52Z",
-   "duration": "PT52S",
-   "privacy": "public",
-   "views": 19,
-   "likes": 1,
-   "comments": 1
   },
   {
    "id": "UbddSXgqSCk",
@@ -1566,7 +1566,10 @@
    "privacy": "public",
    "views": 15,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 18,
+   "avgPercent": 33.69,
+   "subsGained": 0
   },
   {
    "id": "xMiiYg7wQiM",
@@ -2271,7 +2274,7 @@
    "id": "8lmhT2wqPj8",
    "title": "What to do when you cannot tell which road is right | John Dewey",
    "published": "2026-11-04T00:00:13Z",
-   "duration": "PT7M39S",
+   "duration": "PT7M40S",
    "privacy": "public",
    "views": 3,
    "likes": 1,
@@ -2549,7 +2552,10 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 2
+   "comments": 2,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
   },
   {
    "id": "E7C0S1zqKl0",
@@ -2652,7 +2658,10 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 2
+   "comments": 2,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
   },
   {
    "id": "D2VOAPsZqKw",
@@ -2666,6 +2675,16 @@
    "avgSeconds": 0,
    "avgPercent": 0,
    "subsGained": 0
+  },
+  {
+   "id": "X3V_PUpkS_M",
+   "title": "Why do you feel dizzy when standing still? | William James",
+   "published": "2026-11-22T06:50:24Z",
+   "duration": "PT7M4S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "Djn2cCJZsfs",
