@@ -279,6 +279,16 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 #x-brands>.stsys[data-hit] .qstats{margin:12px 0 6px}
 #x-brands>.stsys .btnline.pri{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));color:#07101a}
 @media(min-width:900px){#st-sub{top:112px}}
+.sc-h{font-size:15px;font-weight:800;letter-spacing:.2px;margin:18px 4px 6px}
+.sc-rule{font-size:13px;color:var(--mut);margin:0 4px 6px;line-height:1.4}
+.sc-card{padding:14px 16px}.sc-fit{border-color:var(--ok)!important;box-shadow:0 0 0 1px var(--ok) inset}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline}.sc-sym{font-size:22px;letter-spacing:.3px}.sc-px{font-size:20px}
+.sc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sc-tag{font-size:11px;font-weight:800;letter-spacing:.4px;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.sc-ok{color:var(--ok);border-color:var(--ok)}.sc-bad{color:var(--bad);border-color:var(--bad)}
+.sc-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 10px}.sc-grid>div{display:flex;flex-direction:column}
+.sc-k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sc-v{font-size:14px;font-weight:700}
+.sc-on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.sc-flag{color:var(--warn);font-size:13px;margin:10px 0 0}.sc-act{display:flex;gap:8px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -978,7 +988,7 @@ $('rf').onclick=function(){cache={};loadTab(currentTab())};
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null;
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all';
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
 function loadScanner(){
@@ -1002,7 +1012,7 @@ function loadScanner(){
     var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});
     renderScanner(host,last?JSON.parse(last.message):null);
   }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
-  SCAN_TIMER=setTimeout(function(){if(currentTab()==='scanner')loadScanner()},60000);
+  SCAN_TIMER=setTimeout(function tick(){var a=document.activeElement;if(currentTab()!=='scanner')return;if(a&&a.type==='search')SCAN_TIMER=setTimeout(tick,60000);else loadScanner()},60000);
 }
 function renderScanner(host,d){
   host.textContent='';
@@ -1015,29 +1025,46 @@ function renderScanner(host,d){
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
   if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 2 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
-  if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Recap '+(d.recap_day||'')));
+  if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
   if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
-  var rule=el('div','card');rule.appendChild(el('p','lab','Test rule (from Dec 11)'));
-  rule.appendChild(el('p','muted','Climb alarm, under $1, $140K+ traded in 5 minutes, no red flag. Green cards fit it. Not financial advice.'));host.appendChild(rule);
+  host.appendChild(el('h3','sc-h','Today\u2019s alarms ('+(d.events||[]).length+')'));
+  host.appendChild(el('p','sc-rule','Green = fits the test rule: climb, under $1, $140K+ in 5 min, no red flag. Not financial advice.'));
   var ev=d.events||[];
   if(!ev.length)host.appendChild(el('div','card','No alarms yet today.'));
+  else{ // 2026-12-11 owner: search a stock instead of scrolling the whole list
+    var q=document.createElement('input');q.type='search';q.placeholder='Search a stock (e.g. GVH)';q.value=SCAN_Q;
+    q.autocapitalize='characters';q.autocomplete='off';q.spellcheck=false;
+    q.style.cssText='width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);margin:4px 0 8px';
+    var none=el('p','muted','No alarm matches.');none.style.display='none';
+    // quick filters (2026-12-11): All, Fits rule, Winners (hit +10% first)
+    var fl=el('div','sc-tags');[['all','All'],['fit','Fits rule'],['win','Winners']].forEach(function(f){
+      var b=el('button','chip'+(SCAN_F===f[0]?' sc-on':''),f[1]);b.type='button';
+      b.onclick=function(){SCAN_F=f[0];fl.querySelectorAll('button').forEach(function(x){x.classList.remove('sc-on')});b.classList.add('sc-on');q.oninput()};fl.appendChild(b)});
+    q.oninput=function(){SCAN_Q=q.value.trim().toUpperCase();var shown=0;
+      host.querySelectorAll('[data-sym]').forEach(function(c){var ok=(!SCAN_Q||c.getAttribute('data-sym').indexOf(SCAN_Q)===0)&&(SCAN_F==='all'||(SCAN_F==='fit'&&c.getAttribute('data-fit')==='1')||(SCAN_F==='win'&&c.getAttribute('data-win')==='1'));
+        c.style.display=ok?'':'none';if(ok)shown++});
+      none.style.display=shown?'none':''};
+    host.appendChild(q);host.appendChild(fl);host.appendChild(none);setTimeout(function(){q.oninput()},0)}
   ev.forEach(function(a){
-    var c=el('div','card');if(a.fit)c.style.borderColor='var(--ok)';
-    var top=el('p','');top.appendChild(el('b','',a.s+'  $'+a.p));top.appendChild(el('span','muted','  '+(a.k||'').toUpperCase()+(a.fit?' · FITS RULE':'')+(a.sil?' · silent':'')));c.appendChild(top);
-    c.appendChild(el('p','muted',ctTime(a.t)+' · $'+Math.round((a.d||0)/1000)+'K in 5 min · stop '+a.stop));
-    var res=a.r||'open';var line=el('p','');var chip=el('span','chip',res);
-    if(/^hit/.test(res))chip.style.color='var(--ok)';else if(/stop/.test(res))chip.style.color='var(--bad)';
-    line.appendChild(chip);line.appendChild(el('span','muted','  best '+(a.up==null?'–':'+'+a.up+'%')+' · worst '+(a.dn==null?'–':a.dn+'%')));c.appendChild(line);
-    if(a.f){var f=el('p','');f.style.color='var(--warn)';f.textContent='Red flag: '+a.f;c.appendChild(f)}
-    var act=el('p','');var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(a.s)+'-US';ch.target='_blank';ch.rel='noopener';
-    var lg=el('button','chip','Log trade');lg.type='button';lg.style.marginLeft='8px';lg.onclick=function(){tradeForm(c,a,lg)};
+    var c=el('div','card sc-card'+(a.fit?' sc-fit':''));c.setAttribute('data-sym',String(a.s||'').toUpperCase());c.setAttribute('data-fit',a.fit?'1':'0');c.setAttribute('data-win',/^hit/.test(a.r||'')?'1':'0');
+    var top=el('div','sc-top');top.appendChild(el('b','sc-sym',a.s));top.appendChild(el('b','sc-px','$'+a.p));c.appendChild(top);
+    var tags=el('div','sc-tags');tags.appendChild(el('span','sc-tag',(a.k||'').toUpperCase()));
+    if(a.fit)tags.appendChild(el('span','sc-tag sc-ok','FITS RULE'));if(a.sil)tags.appendChild(el('span','sc-tag','SILENT'));
+    var res=a.r||'open',rt=el('span','sc-tag '+(/^hit/.test(res)?'sc-ok':(/stop/.test(res)?'sc-bad':'')),res);tags.appendChild(rt);c.appendChild(tags);
+    var g=el('div','sc-grid');
+    [['Time',ctTime(a.t).replace(' ET · ',' ET\n')],['Traded 5 min','$'+Math.round((a.d||0)/1000)+'K'],['Best',a.up==null?'–':'+'+a.up+'%'],['Worst',a.dn==null?'–':a.dn+'%'],['Stop','$'+a.stop]].forEach(function(x){
+      var cell=el('div','');cell.appendChild(el('span','sc-k',x[0]));var v=el('span','sc-v',x[1]);v.style.whiteSpace='pre-line';cell.appendChild(v);g.appendChild(cell)});
+    c.appendChild(g);
+    if(a.f)c.appendChild(el('p','sc-flag','\u26a0 '+a.f));
+    var act=el('div','sc-act');var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(a.s)+'-US';ch.target='_blank';ch.rel='noopener';
+    var lg=el('button','chip','Log trade');lg.type='button';lg.onclick=function(){tradeForm(c,a,lg)};
     act.appendChild(ch);act.appendChild(lg);c.appendChild(act);
     host.appendChild(c)});
-  if((d.missed||[]).length){var m=el('div','card');m.appendChild(el('p','lab','Big movers with no alarm (being studied)'));
+  if((d.missed||[]).length){host.appendChild(el('h3','sc-h','Missed movers'));var m=el('div','card');m.appendChild(el('p','sc-rule','Big moves today with no alarm. The scanner studies these to improve.'));
     d.missed.forEach(function(x){m.appendChild(el('p','muted',x.s+' · up '+x.g+'% · seen '+x.t+' ET'))});host.appendChild(m)}
-  var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
+  host.appendChild(el('h3','sc-h','Settings'));var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
   rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings only for alarms that fit the test rule, and sends the evening recap.'));
   var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
   rg.appendChild(cp);host.appendChild(rg);
