@@ -16,7 +16,13 @@ for _ in range(60):
     time.sleep(10)
 kd=w/'k'; kd.mkdir(); shutil.copy(HERE/'kernel.py',kd/'kernel.py')
 (kd/'kernel-metadata.json').write_text(json.dumps({'id':f'{USER}/{KERNEL}','title':'doodles motion test','code_file':'kernel.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[f'{USER}/{slug}'],'competition_sources':[],'kernel_sources':[],'model_sources':[]}))
-log(kg('kernels','push','-p',str(kd))[-200:]); t0=time.time()
+for k in ('doodles-make','doodles-motion-test'): log(k,kg('kernels','status',f'{USER}/{k}')[-80:])
+log(kg('kernels','list','--mine','--page-size','20')[-1500:])
+for attempt in range(40):   # Kaggle allows 2 GPU sessions at once; wait for a free one (up to ~4 hours)
+    r=kg('kernels','push','-p',str(kd)); log(r[-200:])
+    if 'Maximum batch GPU session' not in r: break
+    time.sleep(360)
+t0=time.time()
 while True:
     time.sleep(60); s=kg('kernels','status',f'{USER}/{KERNEL}').lower(); log(s[-70:])
     if 'no module' in s or 'traceback' in s: sys.exit('kaggle tool broken: '+s[-200:])
