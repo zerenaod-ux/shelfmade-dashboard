@@ -32,3 +32,9 @@ The review-filing display polls durable closure and disables repeated decisions 
 - New bottom tab "Scanner" shows Scanner V2: Live or Off with the last update time, alarms today, hit +10% first vs stopped out, then each alarm as a card (time in ET and CT, type, price, dollars in 5 minutes, stop, result, best and worst move, red flag). Cards that fit the Dec 11 test rule (climb, under $1, $140K+ in 5 minutes, no red flag) get a green border. Big movers with no alarm are listed at the bottom.
 - Data: the scanner on the Mac sends a compact status message every 2 minutes to a private ntfy.sh topic (`<topic>-feed`). The tab reads the latest message and refreshes every minute while open. The topic name is never in this public repo: it is saved on the phone once, inside the app: the Scanner tab shows a "Link the scanner" box (Paste, then Link). A `#scanner-feed=<topic>` link also works, but on iPhone a link opens Safari, whose storage is separate from the home-screen app, so the box is the reliable way (fixed 2026-12-11), and on the Mac in Scanner V2's `.env` (`SCANNER_PHONE_TOPIC`).
 - Alarms also go to `<topic>` itself, so the free ntfy app can ring on the phone if the owner subscribes.
+
+### Scanner tab features (2026-12-11, owner: keep it clean and simple)
+- Recap card: the scanner's evening summary (alarms, hit vs stopped, test-rule score, best moves), sent once after 4 PM ET.
+- Each alarm card has two buttons: Chart (opens the stock on moomoo) and Log trade (Buy, Sell, Shares, Save).
+- My trades card: total profit or loss, trade count and wins, the last 10 trades with a delete button. Trades stay on this phone only (localStorage `trades`).
+- Ring for good alarms: the ntfy app rings only for alarms that fit the test rule (priority 5); other alarms arrive quietly (priority 2); silent (bankruptcy/delisting) alarms are not sent. A Copy scanner code button helps subscribe.
