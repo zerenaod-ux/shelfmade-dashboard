@@ -22,3 +22,16 @@ Each video uses one AI painting of Leo and Mia. Nothing is hidden behind them (l
 2. Mouths closed in the clip prompt; existing lip sync on top.
 3. Face check per clip; a bad clip falls back to the still shot.
 4. Watch the free Hugging Face daily GPU time (a few minutes a day); Kaggle as the second source.
+
+## Update 12:10 CT: full one-minute test failed review
+- Owner review: the 3 moving shots were "ugly and messed up", noses off the face. The two silent clips were "perfect".
+- Cause: our own mouth drawing (fastlip) re-found the face on every moving frame. On fast, blurry frames it found the face in the wrong place and bent the cheek and nose. The video model was not the cause.
+- Also: the free Hugging Face ZeroGPU quota gave only 3 clips (about 5 GPU minutes a day). Owner needs 3 to 4 videos a day, about 30 to 40 moving shots.
+- Rule from now on: no hand-drawn mouths on moving video.
+
+## New direction: one model that moves AND talks
+- InfiniteTalk / MultiTalk (MeiGen, Apache-2.0, Wan 2.1 I2V 14B base): image + each character's voice -> video with lip sync, face, head and body movement together. Supports two speakers in one picture and cartoon characters. The prompt still steers the action.
+- Speed: lightx2v LoRA cuts 40 steps to 4. Low-VRAM mode (`--num_persistent_param_in_dit 0`) and int8/FP8 weights make it fit a 16 GB GPU.
+- Compute, free only: Kaggle about 30 GPU hours a week (P100 or 2x T4, 12 h sessions). Backup free sources if Kaggle is too slow: Modal Starter credit ($30 a month, resets), Lightning AI free credits. Both need an owner account.
+- Plan: (1) test one 10-second Leo and Mia scene on Kaggle and measure minutes and face quality; (2) if good, make it the Doodles video stage; (3) keep the face check; (4) add a second free GPU source only if the daily volume does not fit.
+- Blocker: Kaggle still reports 2 GPU sessions in use with none visible (since about 15:14Z).
