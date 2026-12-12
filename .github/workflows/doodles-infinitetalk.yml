@@ -20,6 +20,7 @@ jobs:
         env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          DOODLES_GPU: L40S
         run: |
           mkdir -p motion_modal/result
           SKIP=""; [ "${{ inputs.skip_download }}" = "true" ] && SKIP="--skip-download"
