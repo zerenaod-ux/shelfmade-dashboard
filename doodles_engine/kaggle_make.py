@@ -14,6 +14,20 @@ FRONT = (" IMPORTANT FRAMING: both characters sit at the podcast desk, bodies an
          "faces well lit, both characters fully in frame at equal size (medium two-shot, not a close-up), mouths ALWAYS CLOSED (lips together, no open mouth, no teeth showing, even when shouting or explaining), hands and props never covering the faces.")
 WIDE = (" WIDE CINEMATIC 16:9 COMPOSITION: the two characters stand close together in the centre-left and centre-right of the frame, filling about half the height, in a realistic, detailed, lived-in location with depth, specific props and everyday clutter (not an empty room). "
         "Any other person mentioned in the scene (boss, barista, neighbour, ex) is visible in the background or at the edge, smaller, never in front of the two faces.")
+MOTION_NEG = ('static, frozen, still image, blurry, deformed face, face changes, different person, extra fingers, extra limbs, morphing, '
+              'new room, scene change, text, watermark, open mouth, talking, teeth')
+def motion_jobs(st, single_img=None):
+    """MOTION (owner 2026-12-12): one moving clip per shot. The shot's own action line (the story writer writes one physical action per shot)
+    becomes the movement; the room and the faces stay as in the picture; mouths stay closed so the lip sync does the talking."""
+    if os.environ.get('DOODLES_MOTION', '0') != '1': return []
+    out = []
+    for i, sh in enumerate(st['shots']):
+        act = (sh.get('scene') or '').strip().rstrip('.')
+        out.append({'si': i, 'img': single_img or f'shot_{i:02d}.png', 'out': f'motion_{i:02d}.mp4', 'neg': MOTION_NEG,
+                    'prompt': 'Pixar style 3D cartoon animation of the boy Leo in the yellow hoodie and the girl Mia in the green sweater, in this same room. '
+                              + act + '. Big, lively cartoon body acting with arms, heads and shoulders, both stay large and fully visible with their faces toward the camera, '
+                              'mouths closed, the camera holds still.'})
+    return out
 def main(work):
     work = Path(work).resolve(); st = json.loads((work / 'story.json').read_text())
     if (work / 'kaggle_stage1.DONE').exists(): log('stage 1 already done'); return
@@ -29,7 +43,8 @@ def main(work):
         pj = [{'prompt': stories.look_for(st.get('id') or st.get('title')) + sh['scene'] + FRONT + (WIDE if wide else ''), 'out': f'shot_{i:02d}.png', 'seed': 100 + i, **({'w': 1024, 'h': 576} if wide else {})} for i, sh in enumerate(st['shots'])]
     ins = work / 'k1_in'; shutil.rmtree(ins, ignore_errors=True); ins.mkdir()
     shutil.copy(ROOT / 'data/production/reference-v1/Opening-frame.png', ins / 'ref.png'); shutil.copy(HERE / 'voices.py', ins / 'voices.py'); shutil.copy(ROOT / 'data/engines/yunet/face_detection_yunet_2023mar.onnx', ins / 'yunet.onnx'); shutil.copy(HERE / 'align.py', ins / 'align.py')
-    (ins / 'jobs.json').write_text(json.dumps({'story': st, 'prompts': pj, 'voice_jobs': vj}))
+    mj = motion_jobs(st, 'shot_00.png' if SINGLE else None)
+    (ins / 'jobs.json').write_text(json.dumps({'story': st, 'prompts': pj, 'voice_jobs': vj, 'motion': mj, 'motion_minutes': float(os.environ.get('DOODLES_MOTION_MINUTES', '100'))}))
     slug = 'doodles-make-' + time.strftime('%d%H%M%S'); (ins / 'dataset-metadata.json').write_text(json.dumps({'title': slug.replace('-', ' '), 'id': f'{USER}/{slug}', 'licenses': [{'name': 'CC0-1.0'}]}))
     for attempt in range(5):
         r = kg('datasets', 'create', '-p', str(ins)); log(r[-120:])
@@ -62,6 +77,9 @@ def main(work):
         if time.time() - t0 > 3 * 3600: raise SystemExit('kernel timeout')
     tmp = work / 'k1_dl'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(); kg('kernels', 'output', f'{USER}/{KERNEL}', '-p', str(tmp))
     got = 0
+    moving = [f for f in tmp.rglob('motion_*.mp4') if f.stat().st_size > 20000]
+    for f in moving: shutil.copy(f, work / f.name)
+    log('moving shots:', len(moving), 'of', len(mj))
     for f in list(tmp.rglob('shot_*.png')) + list(tmp.rglob('line_*.wav')) + list(tmp.rglob('align_*.json')):
         shutil.copy(f, work / f.name); got += 1
     _miss = [v['wav'] for v in vj if not (work / v['wav']).is_file()] + [j['out'] for j in pj if not (work / j['out']).is_file()]   # every voice line and picture must really be there
