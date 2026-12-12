@@ -1,0 +1,24 @@
+name: kaggle-free-slots
+# 2026-12-12: Kaggle said "Maximum batch GPU session count of 2" with no running notebook visible (old queued versions of doodles-make).
+# Deleting a notebook ends all of its sessions; the Doodles run creates it again on the next push. Then a tiny GPU probe checks the slots.
+on:
+  workflow_dispatch:
+    inputs:
+      kernels: {description: 'notebooks to delete (space separated)', default: 'doodles-make'}
+jobs:
+  free:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet -U kaggle
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          for k in ${{ inputs.kernels }}; do echo "== delete $k"; yes | kaggle kernels delete minddoodles/$k -y 2>&1 || yes | kaggle kernels delete minddoodles/$k 2>&1 || true; done
+          sleep 20
+          mkdir p && cd p && echo 'print("probe ok")' > probe.py
+          echo '{"id":"minddoodles/gpu-slot-probe","title":"gpu slot probe","code_file":"probe.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":false,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}' > kernel-metadata.json
+          echo "PROBE: $(kaggle kernels push -p . 2>&1 | tail -1)"
+          sleep 60; echo "PROBE STATUS: $(kaggle kernels status minddoodles/gpu-slot-probe 2>&1 | tail -1)"
