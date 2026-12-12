@@ -14,4 +14,5 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           kaggle kernels list --mine --page-size 30 || true
+          for k in doodles-make doodles-motion-test doodles-ls-run; do echo "CHECK $k: $(kaggle kernels status minddoodles/$k 2>&1 | tail -1)"; done
           for k in $(kaggle kernels list --mine --page-size 30 --csv 2>/dev/null | tail -n +2 | cut -d, -f1); do echo "$k: $(kaggle kernels status $k 2>&1 | tail -1)"; done
