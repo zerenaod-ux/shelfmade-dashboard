@@ -35,3 +35,10 @@ Each video uses one AI painting of Leo and Mia. Nothing is hidden behind them (l
 - Compute, free only: Kaggle about 30 GPU hours a week (P100 or 2x T4, 12 h sessions). Backup free sources if Kaggle is too slow: Modal Starter credit ($30 a month, resets), Lightning AI free credits. Both need an owner account.
 - Plan: (1) test one 10-second Leo and Mia scene on Kaggle and measure minutes and face quality; (2) if good, make it the Doodles video stage; (3) keep the face check; (4) add a second free GPU source only if the daily volume does not fit.
 - Blocker: Kaggle still reports 2 GPU sessions in use with none visible (since about 15:14Z).
+
+## InfiniteTalk on Modal: first clip (14:05 CT)
+- Modal needs a card on file for any GPU (T4, L4, L40S all refused without one). Owner added a card and set the spend limit to $0, so only the $30 monthly credit is used.
+- Code: `motion_modal/app.py` (Modal app, weights in volume `infinitetalk-weights`), `motion_modal/voices.py` (Qwen3-TTS tracks, CPU), workflow `doodles-infinitetalk`.
+- Setup fixes: Python 3.11 image, torch 2.4.1 installed last (nccl), diffusers 0.33.1, inspect.ArgSpec import removed, CUDA devel image so the fp8 Marlin kernels compile (cached in the volume).
+- Result: 12.9 s, 448x832, 25 fps, voices included. Faces stay clean in every checked frame; mouths match each speaker; heads turn and hands gesture. Movement is moderate (no big jumps yet).
+- First GPU job: 1721 s on L40S, including the one-time kernel compile and model load. A second run measures the real per-clip time.
