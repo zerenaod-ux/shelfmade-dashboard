@@ -4,7 +4,6 @@
  "min_lead_minutes": 10,
  "slots": {
   "youtube": [
-   "12:00",
    "17:00",
    "21:00"
   ],
@@ -19,5 +18,6 @@
    "21:30"
   ]
  },
- "buffer_queue_limit": 10
+ "buffer_queue_limit": 10,
+ "note": "2026-12-12 owner: Buffer allows only 2 YouTube posts a day per channel; the 3rd (noon) slot was rejected every day. Kept 5 PM and 9 PM (best median views). Long videos post separately through yt_publish.py, not Buffer."
 }
