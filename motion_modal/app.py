@@ -15,9 +15,11 @@ image = (modal.Image.debian_slim(python_version='3.11')
          .pip_install('opencv-python>=4.9.0.80', 'diffusers>=0.31.0', 'transformers==4.49.0', 'tokenizers>=0.20.3', 'accelerate>=1.1.1', 'tqdm', 'imageio', 'easydict',
                       'ftfy', 'imageio-ffmpeg', 'scikit-image', 'loguru', 'numpy>=1.23.5,<2', 'pyloudnorm', 'optimum-quanto==0.2.6', 'scenedetect', 'moviepy==1.0.3',
                       'decord', 'librosa', 'soundfile', 'huggingface_hub[hf_transfer]', 'safetensors', 'einops', 'sentencepiece', 'dashscope')
-         .pip_install('torch==2.4.1', 'torchvision==0.19.1', 'torchaudio==2.4.1', 'xformers==0.0.28', index_url='https://download.pytorch.org/whl/cu121')
+         .pip_install('xfuser>=0.4.1', 'misaki[en]', 'psutil', 'ninja')
+         # torch last, so nothing installed later swaps its CUDA libraries (nccl mismatch broke the first GPU run)
+         .pip_install('torch==2.4.1', 'torchvision==0.19.1', 'torchaudio==2.4.1', 'xformers==0.0.28', 'nvidia-nccl-cu12==2.20.5', index_url='https://download.pytorch.org/whl/cu121', extra_options='--force-reinstall --no-cache-dir')
          .pip_install(FA)
-         .pip_install('xfuser>=0.4.1', 'misaki[en]', 'psutil', 'ninja'))
+         .run_commands('python -c "import torch,xformers,flash_attn;print(torch.__version__,torch.cuda.is_available())"'))
 
 FILES = [('Wan-AI/Wan2.1-I2V-14B-480P', ['config.json', 'Wan2.1_VAE.pth', 'models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth', 'google/umt5-xxl/*', 'xlm-roberta-large/*'], 'Wan2.1-I2V-14B-480P'),
          ('TencentGameMate/chinese-wav2vec2-base', ['*.json', '*.bin', '*.txt'], 'chinese-wav2vec2-base'),
