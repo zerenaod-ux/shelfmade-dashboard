@@ -41,6 +41,8 @@ def download():
 
 @app.function(image=image, volumes={W: vol}, gpu=os.environ.get('DOODLES_GPU', 'L4'), memory=49152, timeout=3600)
 def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int = 4) -> dict:
+    # bbox per person is [top, left, bottom, right] in picture pixels (InfiniteTalk indexes rows first).
+    # 2026-12-12: given as [left, top, right, bottom] the masks landed on the wrong person and the voices swapped.
     t0 = time.time(); os.chdir('/it'); os.makedirs('/job', exist_ok=True)
     open('/job/ref.png', 'wb').write(img); open('/job/leo.wav', 'wb').write(leo); open('/job/mia.wav', 'wb').write(mia)
     json.dump({'prompt': prompt, 'cond_video': '/job/ref.png', 'audio_type': 'para', 'cond_audio': {'person1': '/job/leo.wav', 'person2': '/job/mia.wav'}, 'bbox': bbox}, open('/job/in.json', 'w'))

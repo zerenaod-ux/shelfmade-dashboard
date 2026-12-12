@@ -26,7 +26,7 @@ jobs:
           SKIP=""; [ "${{ inputs.skip_download }}" = "true" ] && SKIP="--skip-download"
           modal run motion_modal/app.py --image data/production/reference-v1/Opening-frame.png --leo motion_modal/leo.wav --mia motion_modal/mia.wav \
             --prompt "Pixar style 3D cartoon. In a cozy room, the boy in the yellow hoodie and oven mitts jumps up proudly and waves his mitts while he talks, the girl in the green sweater raises an eyebrow, uncrosses her arms and leans toward him as she answers. Lively full body acting, natural talking mouths, the camera holds still." \
-            --bbox '{"person1":[0,420,560,1110],"person2":[545,200,941,1110]}' --out motion_modal/result/infinitetalk-test.mp4 $SKIP 2>&1 | tail -120; test ${PIPESTATUS[0]} -eq 0
+            --bbox '{"person1":[420,0,1110,560],"person2":[200,545,1110,941]}' --out motion_modal/result/infinitetalk-test.mp4 $SKIP 2>&1 | tail -120; test ${PIPESTATUS[0]} -eq 0
       - name: Save the clip for review
         if: always()
         run: |
