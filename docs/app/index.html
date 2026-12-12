@@ -990,6 +990,7 @@ $('rf').onclick=function(){cache={};loadTab(currentTab())};
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
 var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all';
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
+function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
 function loadScanner(){
   var host=$('sc-body'),topic=scanFeed();
@@ -1028,9 +1029,14 @@ function renderScanner(host,d){
   if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
+  // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
+  if((d.heat||[]).length){host.appendChild(el('h3','sc-h','Heating up'));
+    var hc=el('div','card');hc.appendChild(el('p','sc-rule','Building momentum, no alarm yet. Watch only.'));
+    d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.appendChild(el('b','',x.s+'  $'+x.p));
+      r.appendChild(el('span','sc-tag sc-ok','+'+x.g+'% · '+x.x+'x vol'));hc.appendChild(r)});host.appendChild(hc)}
   if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
   host.appendChild(el('h3','sc-h','Today\u2019s alarms ('+(d.events||[]).length+')'));
-  host.appendChild(el('p','sc-rule','Green = fits the test rule: climb, under $1, $140K+ in 5 min, no red flag. Not financial advice.'));
+  host.appendChild(el('p','sc-rule','Green = fits the test rule: climb, under $1, $140K+ in 5 min, not silent. Read any red flag first. Not financial advice.'));
   var ev=d.events||[];
   if(!ev.length)host.appendChild(el('div','card','No alarms yet today.'));
   else{ // 2026-12-11 owner: search a stock instead of scrolling the whole list
@@ -1062,10 +1068,18 @@ function renderScanner(host,d){
     var lg=el('button','chip','Log trade');lg.type='button';lg.onclick=function(){tradeForm(c,a,lg)};
     act.appendChild(ch);act.appendChild(lg);c.appendChild(act);
     host.appendChild(c)});
+  // Test rule record across days (2026-12-11)
+  var sc=(d.score||[]).filter(function(r){return r.fit>0});
+  if((d.score||[]).length){host.appendChild(el('h3','sc-h','Test rule record'));var rr=el('div','card');
+    var f=0,fh=0;(d.score||[]).forEach(function(r){f+=r.fit;fh+=r.fit_hit});
+    var big=el('p','');var b=el('b','',fh+' of '+f);b.style.fontSize='22px';big.appendChild(b);
+    big.appendChild(el('span','muted','  fitting alarms hit +10% first, over '+d.score.length+(d.score.length==1?' day':' days')));rr.appendChild(big);
+    d.score.slice().reverse().forEach(function(r){rr.appendChild(el('p','muted',r.day.slice(5)+' · rule '+r.fit_hit+'/'+r.fit+' · all alarms '+r.hit+' hit, '+r.stop+' stopped'))});
+    host.appendChild(rr)}
   if((d.missed||[]).length){host.appendChild(el('h3','sc-h','Missed movers'));var m=el('div','card');m.appendChild(el('p','sc-rule','Big moves today with no alarm. The scanner studies these to improve.'));
     d.missed.forEach(function(x){m.appendChild(el('p','muted',x.s+' · up '+x.g+'% · seen '+x.t+' ET'))});host.appendChild(m)}
   host.appendChild(el('h3','sc-h','Settings'));var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
-  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings only for alarms that fit the test rule, and sends the evening recap.'));
+  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings only for alarms that fit the test rule'+(d.ring?', between '+ctOnly(d.ring)+' your time':'')+'. Other alarms arrive quietly. The evening recap comes too.'));
   var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
   rg.appendChild(cp);host.appendChild(rg);
   host.appendChild(el('p','note','Updates every 2 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
