@@ -33,8 +33,8 @@ def test_queue_limit_is_in_the_wait_loop():
 def test_story_over_the_word_limit_is_skipped_not_fatal(tmp_path, monkeypatch):
     """2026-12-11: a 92-word story crashed the run after MAX_WORDS became 85."""
     import dialogue_quality
-    good = {"id": "ok", "style": "v2", "dialogue_policy": dialogue_quality.POLICY}
-    bad = {"id": "long", "style": "v2", "dialogue_policy": dialogue_quality.POLICY}
+    good = {"id": "ok", "style": "v2", "dialogue_policy": dialogue_quality.POLICY, "place": "a kitchen"}
+    bad = {"id": "long", "style": "v2", "dialogue_policy": dialogue_quality.POLICY, "place": "a park"}
     pool = tmp_path / "pool.json"; pool.write_text(json.dumps([bad, good]))
     used = tmp_path / "used.json"; used.write_text("[]")
     monkeypatch.setattr(gh_doodles, "POOL", pool); monkeypatch.setattr(gh_doodles, "USED", used)
@@ -42,3 +42,18 @@ def test_story_over_the_word_limit_is_skipped_not_fatal(tmp_path, monkeypatch):
         if s["id"] == "long": raise ValueError("Short dialogue needs 60-85 spoken words")
     monkeypatch.setattr(dialogue_quality, "require_story", fake_require)
     assert [s["id"] for s in gh_doodles.unused()] == ["ok"]
+
+
+def test_talk_mode_skips_old_podcast_stories(tmp_path, monkeypatch):
+    """2026-12-12: with the talk engine only the new action stories (they name a place) are made."""
+    import dialogue_quality
+    old = {"id": "pod", "style": "v2", "dialogue_policy": dialogue_quality.POLICY}
+    new = {"id": "act", "style": "v2", "dialogue_policy": dialogue_quality.POLICY, "place": "a sunny park"}
+    pool = tmp_path / "pool.json"; pool.write_text(json.dumps([old, new]))
+    used = tmp_path / "used.json"; used.write_text("[]")
+    monkeypatch.setattr(gh_doodles, "POOL", pool); monkeypatch.setattr(gh_doodles, "USED", used)
+    monkeypatch.setattr(dialogue_quality, "require_story", lambda s: None)
+    monkeypatch.setenv("DOODLES_TALK", "1")
+    assert [s["id"] for s in gh_doodles.unused()] == ["act"]
+    monkeypatch.setenv("DOODLES_TALK", "0")
+    assert [s["id"] for s in gh_doodles.unused()] == ["pod", "act"]

@@ -23,6 +23,15 @@ def set_for(key=''):
     """ONE_SET (owner 2026-11-15): one podcast room per video (different from video to video); the camera, not the background, changes."""
     import zlib
     return SETS[zlib.crc32(('set' + str(key)).encode()) % len(SETS)]
+ACTION_SETS=["a bright home kitchen with fruit bowls, pots and a fridge covered in magnets","a sunny city park with trees, a bench and a path",
+ "a busy supermarket aisle with colorful shelves","a small home gym with mats, dumbbells and a mirror","a cozy living room with a sofa, cushions and a TV",
+ "a backyard with a grill, string lights and a lawn","a small office with desks, plants and a coffee machine","a sunny beach with sand, umbrellas and waves",
+ "a laundry room with a washing machine and a pile of clothes","a hallway of an apartment building with doors and a doormat"]
+def place_for(st):
+    """TALK (owner 2026-12-12): no podcast set. The story's own place, else an everyday place picked from the story id."""
+    import zlib
+    p=str((st or {}).get('place') or '').strip()
+    return p if p else ACTION_SETS[zlib.crc32(('place'+str((st or {}).get('id',''))).encode())%len(ACTION_SETS)]
 LOOK=look_for('')
 def S(scene,*lines,focus='both',mood=None):
     return {'scene':scene,'lines':[{'who':w,'text':t,'feel':f} for w,f,t in lines],'focus':focus}

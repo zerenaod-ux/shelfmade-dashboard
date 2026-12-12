@@ -51,9 +51,12 @@ def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int
            '--quant_dir', f'{W}/InfiniteTalk/quant_models/infinitetalk_multi_fp8_lora.safetensors',
            '--input_json', '/job/in.json', '--size', 'infinitetalk-480', '--sample_steps', str(steps), '--sample_text_guide_scale', '1.0',
            '--sample_audio_guide_scale', '2.0', '--sample_shift', '2', '--mode', 'streaming', '--motion_frame', '9', '--save_file', '/job/out']
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    t1 = time.time(); r = subprocess.run(cmd, capture_output=True, text=True)
+    full = r.stdout + r.stderr
+    keep = [ln for ln in full.splitlines() if ('INFO' in ln or 'it]' in ln or 'Error' in ln or 'Traceback' in ln) and 'ffmpeg' not in ln.lower()]
+    print('generate took', round(time.time() - t1), 's', flush=True)
     vol.commit()   # keep the compiled kernels for the next run
-    log = (r.stdout + r.stderr)[-6000:]
+    log = '\n'.join(keep[-120:]) + '\n---tail---\n' + full[-2500:]
     mp4 = '/job/out.mp4'
     return {'ok': os.path.exists(mp4), 'seconds': round(time.time() - t0), 'log': log, 'video': open(mp4, 'rb').read() if os.path.exists(mp4) else b''}
 

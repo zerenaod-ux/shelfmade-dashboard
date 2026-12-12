@@ -21,7 +21,9 @@ def fits_rules(s):
 
 
 def unused():
-    used = set(jl(USED, [])); return [s for s in jl(POOL, []) if s.get('style') == 'v2' and s.get('dialogue_policy') == __import__('dialogue_quality').POLICY and s['id'] not in used and fits_rules(s)]   # owner 2026-11-10: only the new simple/funny style is produced (old stories archived in story_pool_old.json)
+    used = set(jl(USED, [])); ok = [s for s in jl(POOL, []) if s.get('style') == 'v2' and s.get('dialogue_policy') == __import__('dialogue_quality').POLICY and s['id'] not in used and fits_rules(s)]
+    if os.environ.get('DOODLES_TALK', '1') == '1': ok = [s for s in ok if s.get('place')]   # TALK (2026-12-12): only the new action-comedy stories (they name their place); old podcast stories wait
+    return ok   # owner 2026-11-10: only the new simple/funny style is produced (old stories archived in story_pool_old.json)
 FAILS = DATA / 'fails.json'; KSTAT = DATA / 'kaggle-status.json'
 
 
@@ -133,14 +135,22 @@ def main():
             measure_dialogue(work)
         except Exception as error:
             log('dialogue duration held before lip-sync:',str(error));note_held(s['id'],'dialogue too long: '+str(error)[:160]);continue   # 2026-12-11: stays used. Giving a too-long story back made the same story fail run after run (Dec 10-11).
-        if run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
+        # TALK (owner 2026-12-12): Leo and Mia move and talk in one model on the free Modal credit. Any failure falls back to the old render.
+        talked = False
+        tc = jl(str(DATA / 'talk-count.json'), {}); today = datetime.date.today().isoformat()
+        cap = int(os.environ.get('DOODLES_TALK_PER_DAY', '1'))   # the free $30 a month must last the whole month
+        if os.environ.get('DOODLES_TALK', '1') == '1' and os.environ.get('MODAL_TOKEN_ID') and tc.get(today, 0) < cap:
+            talked = run(HERE / 'talk_make.py', work).returncode == 0 and (work / 'short.mp4').is_file()
+            tc[today] = tc.get(today, 0) + 1; (DATA / 'talk-count.json').write_text(json.dumps({k: v for k, v in tc.items() if k >= today}))
+            log('TALK engine', 'made the video' if talked else 'failed; using the old render')
+        if not talked and run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
         def render_once(safe):
             if (work / 'short.mp4').is_file():   # keep the first render and its eye report for diagnosis (2026-12-08)
                 (work / 'short.mp4').replace(work / 'short-first.mp4')
                 if (work / 'eye-audit.json').is_file(): (work / 'eye-audit.json').replace(work / 'eye-audit-first.json')
             return run(HERE / 'render.py', work, env={**os.environ, 'DOODLES_SAFE_EYES': '1' if safe else '0'}).returncode == 0 and (work / 'short.mp4').is_file()
         import eye_audit
-        hold = eye_audit.gate(work, render_once, log)
+        hold = None if talked else eye_audit.gate(work, render_once, log)   # the talk clip already passed the mouth match check
         if hold:   # never reaches the review app; the story goes back and gets new pictures (3 tries, see release_used)
             log('HELD before review:', s['id'], hold); note_held(s['id'], hold); release_used(s['id'], 'render failed' if hold == 'render failed' else 'held: eyes or mouths'); continue
         try:
@@ -155,6 +165,7 @@ def main():
             if (work / 'eye-audit.json').is_file(): f.write(work / 'eye-audit.json', 'EYE-AUDIT.json')
             if os.environ.get('DOODLES_PERFORMANCE')=='1':f.write(work/'performance-report.json','PERFORMANCE.json')
             if (work / 'bed.music.json').is_file(): f.write(work / 'bed.music.json', 'MUSIC.json')
+            if (work / 'talk-report.json').is_file(): f.write(work / 'talk-report.json', 'TALK.json')
         try:
             mf = jl(str(work / 'mouth_flags.json'), [])
             if mf:

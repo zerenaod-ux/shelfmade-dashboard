@@ -42,3 +42,12 @@ Each video uses one AI painting of Leo and Mia. Nothing is hidden behind them (l
 - Setup fixes: Python 3.11 image, torch 2.4.1 installed last (nccl), diffusers 0.33.1, inspect.ArgSpec import removed, CUDA devel image so the fp8 Marlin kernels compile (cached in the volume).
 - Result: 12.9 s, 448x832, 25 fps, voices included. Faces stay clean in every checked frame; mouths match each speaker; heads turn and hands gesture. Movement is moderate (no big jumps yet).
 - First GPU job: 1721 s on L40S, including the one-time kernel compile and model load. A second run measures the real per-clip time.
+
+## Production: the TALK engine (owner 2026-12-12 15:20 CT)
+Owner: "implement with the system... not just a podcast... funny things that go with the movement". Every Modal clip is now a real video that goes to the review app, then YouTube on approval. No more test-only spend.
+- `doodles_engine/talk_make.py`: after Kaggle makes the voices and the picture, it builds Leo's and Mia's voice tracks on the same timeline as the old render, finds each face, sends picture + tracks + the shots' actions to InfiniteTalk on Modal, runs the mouth match check, then adds the real sounds and writes `short.mp4`. On any failure, `gh_doodles.py` falls back to the old render.
+- Mouth match check (`motion_modal/check_sync.py`): Leo's mouth must follow Leo's voice and Mia's must follow Mia's. If they are swapped, the clip is made once more with the faces swapped; if it still fails, the video is not made with this engine.
+- Face boxes are `[top, left, bottom, right]`. The first clip used the wrong order and swapped the voices.
+- Stories: not a podcast any more. One real everyday place per video (new field `place`), a big visible body action in every shot. Old podcast stories are skipped while TALK is on (`DOODLES_TALK=0` brings them back).
+- Picture: Leo left, Mia right, standing, knees up, room to move, no desk, no microphones.
+- Budget: `DOODLES_TALK_PER_DAY` (default 1 until the speed fix) so the free $30 lasts the month; the Modal spend limit is $0, so a used-up credit stops the engine and the old render takes over.
