@@ -39,7 +39,7 @@ def download():
     vol.commit(); print('weights ready', round(time.time() - t), 's', flush=True)
 
 
-@app.function(image=image, volumes={W: vol}, gpu=os.environ.get('DOODLES_GPU', 'L4'), memory=49152, timeout=3600)
+@app.function(image=image, volumes={W: vol}, gpu=os.environ.get('DOODLES_GPU', 'L4'), memory=49152, timeout=5400)
 def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int = 4) -> dict:
     # bbox per person is [top, left, bottom, right] in picture pixels (InfiniteTalk indexes rows first).
     # 2026-12-12: given as [left, top, right, bottom] the masks landed on the wrong person and the voices swapped.
@@ -50,7 +50,7 @@ def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int
            '--infinitetalk_dir', f'{W}/InfiniteTalk/multi/infinitetalk.safetensors', '--quant', 'fp8',
            '--quant_dir', f'{W}/InfiniteTalk/quant_models/infinitetalk_multi_fp8_lora.safetensors',
            '--input_json', '/job/in.json', '--size', 'infinitetalk-480', '--sample_steps', str(steps), '--sample_text_guide_scale', '1.0',
-           '--sample_audio_guide_scale', '2.0', '--sample_shift', '2', '--mode', 'streaming', '--motion_frame', '9', '--save_file', '/job/out']
+           '--sample_audio_guide_scale', '2.0', '--offload_model', 'False', '--sample_shift', '2', '--mode', 'streaming', '--motion_frame', '9', '--save_file', '/job/out']
     t1 = time.time(); r = subprocess.run(cmd, capture_output=True, text=True)
     full = r.stdout + r.stderr
     keep = [ln for ln in full.splitlines() if ('INFO' in ln or 'it]' in ln or 'Error' in ln or 'Traceback' in ln) and 'ffmpeg' not in ln.lower()]
