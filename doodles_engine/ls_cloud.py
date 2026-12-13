@@ -48,7 +48,7 @@ def main(work):
         m=re.search(r'status\s+"?([a-z_.]+)',s);st=(m.group(1) if m else s[-60:])
         if st!=last:log('kaggle status:',st);last=st
         if 'complete' in s:break
-        if 'error' in s or 'cancel' in s or 'fail' in s:raise RuntimeError('kernel failed: '+s[-300:])
+        if any(w in s for w in ('error','cancel','fail','not found','404','denied','cannot access')):raise RuntimeError('kernel failed or gone: '+s[-300:])   # 2026-12-13: a deleted notebook kept the run polling
         if time.time()-t0>5*3600:raise RuntimeError('kernel timeout')
         # 2026-12-13: the free lip-sync GPU often sits queued for hours. After this wait the talking shots use the built-in
         # mouth sync on still frames instead (safe there), so the video still reaches the owner the same morning.
