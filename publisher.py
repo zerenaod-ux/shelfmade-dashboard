@@ -38,7 +38,27 @@ def load(p, d):
         return d
 
 
-def free_slots(platform, taken, now):
+DAILY_MAX = {'youtube': 2}   # Buffer allows only 2 YouTube posts per channel per day
+
+
+def _days(iso):
+    """The UTC day and the local day of a slot. Buffer's day may be either, so a slot must fit both."""
+    t = datetime.datetime.strptime(iso[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc)
+    return ('u' + t.date().isoformat(), 'l' + t.astimezone(ZoneInfo(CFG.get('timezone', 'America/Chicago'))).date().isoformat())
+
+
+def day_full(platform, slot, taken, full=()):
+    """True when the slot's day already holds the most posts Buffer allows (or Buffer said that day is full)."""
+    cap = DAILY_MAX.get(platform)
+    if not cap:
+        return False
+    days = _days(slot)
+    if any(d in full for d in days):
+        return True
+    return any(sum(1 for x in taken if d in _days(x)) >= cap for d in days)
+
+
+def free_slots(platform, taken, now, full=()):
     tz = ZoneInfo(CFG.get('timezone', 'America/Chicago'))
     earliest = now.astimezone(tz) + datetime.timedelta(minutes=int(CFG.get('min_lead_minutes', 10)))
     out = []
@@ -49,7 +69,7 @@ def free_slots(platform, taken, now):
             s = datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
             if s >= earliest:
                 out.append(s.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'))
-    return [s for s in sorted(out) if s not in taken]
+    return [s for s in sorted(out) if s not in taken and not day_full(platform, s, taken, full)]
 
 
 def fair_daily_plan(plan, room):
@@ -99,9 +119,10 @@ def main():
         print('No BUFFER_TOKEN: planning without Buffer data (slot list may differ).')
     cap = int(CFG.get('buffer_queue_limit', 9))
     plan, creates = [], 0
+    taken_all, full_days = {}, {}
     for plat in CHANNELS:
         waiting = [i for i in q['items'] if i['platform'] == plat and i['id'] not in state['done']]
-        taken = set(held[plat])
+        taken = taken_all[plat] = set(held[plat])
         room = max(0, cap - len(held[plat]))
         for item in waiting[:room]:
             slots = free_slots(plat, taken, now)
@@ -129,6 +150,21 @@ def main():
         r = api('mutation($input:CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}', {'input': inp})
         cp = ((r.get('data') or {}).get('createPost') or {})
         creates += 1
+        # 2026-12-13: Buffer said "maximum number of posts YouTube allows in a day". That day is full: move the post to the
+        # next free day instead of failing the whole run (it failed 6 runs in a row before this).
+        tries = 0
+        while not cp.get('post') and 'maximum number of posts' in json.dumps(r) and tries < 4 and creates < MAX_CREATES:
+            tries += 1
+            full_days.setdefault(plat, set()).update(_days(due))
+            nxt = free_slots(plat, taken_all[plat], now, full_days[plat])
+            if not nxt:
+                break
+            print('    day full in Buffer, moving to', nxt[0])
+            due = inp['dueAt'] = nxt[0]
+            taken_all[plat].add(due)
+            r = api('mutation($input:CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}', {'input': inp})
+            cp = ((r.get('data') or {}).get('createPost') or {})
+            creates += 1
         if cp.get('post'):
             state['done'][item['id']] = {'remote': cp['post']['id'], 'due': due, 'at': now.isoformat(timespec='seconds')}
             print('    sent', cp['post']['id'])
