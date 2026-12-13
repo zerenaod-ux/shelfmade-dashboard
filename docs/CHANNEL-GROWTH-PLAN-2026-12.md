@@ -36,3 +36,13 @@ Two weeks, Dec 12 to Dec 26. Success = ShelfMade Shorts median above 20 views an
   "Why Altruism Makes Your Chest Warm" (745), "Why Old Scents Unlock Deep Memories" (348) and "Your Kids Expect Shock" (1,024).
   The other half stay brand new ideas. The no-repeat rules still apply (different from the last 10 titles).
 - Each history item records `proven` (the Short it built on), so the review can compare proven vs new views.
+
+## First-second rule for ALL systems (owner, Dec 13, 5:12 PM CT)
+From the How It Ticks research (content-engine docs/vidiq/WHY-WE-STOP-AT-1300-2026-12-13.md): Shorts are tested on a small
+audience first and stop when people swipe in the first 1-2 seconds. The voice stays on; the PICTURE must also make sense to
+someone scrolling with the sound off.
+- How It Ticks: moving at frame 1, visible problem, each part as the fix, kid words, payoff ending, loop (director and machine
+  writer prompts; three test videos building).
+- MindLore and ShelfMade (`story_short.py`): SILENT HOOK rule: the hook is shown big from frame 1, so it names an everyday
+  moment viewers picture at once; explained like to a curious 10-year-old; payoff ending.
+- Doodles (`story_writer.py`): shot 1 shows the funny problem with the body; it plays silently first (action beat).
