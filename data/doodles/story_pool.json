@@ -14298,5 +14298,548 @@
   "format": "MISUNDERSTANDING",
   "improv": false,
   "topic": "Leo waves back at someone who was waving at the person behind him"
+ },
+ {
+  "id": "optimism-bias-news-desk-spill",
+  "title": "When You Think Bad Things Won't Happen \ud83e\udd26\u200d\u2642\ufe0f",
+  "concept": "Leo acts like disaster is impossible right before causing one.",
+  "insight": "We convince ourselves bad luck only happens to other people until reality hits.",
+  "caption": "Why do we always jinx ourselves right before a disaster? \ud83d\ude02 Next time: Leo discovers the scary cost of moving boxes.",
+  "explain_shot": 3,
+  "place": "a cluttered hallway by the front door",
+  "shots": [
+   {
+    "scene": "Leo struts while pacing the hallway with dramatic swagger, as Mia steps aside with a raised eyebrow.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "listener_feel": "skeptical",
+      "text": "Bad things never happen to me!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "listener_feel": "annoyed",
+      "text": "Scoot over, Lyle."
+     }
+    ]
+   },
+   {
+    "scene": "Leo raises a coffee mug high, waving both arms wide beside Mia.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "snap",
+      "listener_feel": "skeptical",
+      "text": "Okay but hear me out, I'm invincible."
+     }
+    ]
+   },
+   {
+    "scene": "An alarm going off makes Leo jump back quickly, wobbling awkwardly beside Mia.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "listener_feel": "defensive",
+      "text": "Scoreboard fifty-two, remember our couch disaster?"
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "I never spill anything!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo spills drops while walking past Mia, who jumps back sideways with worried eyes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "beat": "quick",
+      "listener_feel": "shocked",
+      "text": "You just dripped on our new lease!"
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "listener_feel": "skeptical",
+      "text": "It was a tiny splash!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia hugs a pillow to block him as Leo lunges forward with a smirk.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "warm",
+      "beat": "normal",
+      "listener_feel": "curious",
+      "text": "Wait, I still love you, roomie."
+     },
+     {
+      "who": "mia",
+      "feel": "annoyed",
+      "beat": "quick",
+      "listener_feel": "amused",
+      "text": "Don't wipe coffee on me!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia helps by pulling the blanket over the damp lease while Leo slumps playfully with a smirk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "listener_feel": "warm",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 6,
+   "hook": 7,
+   "spoken": 7,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures relatable roommate panic with snappy dialogue and a quick punchy resolution.",
+   "scores": {
+    "i": 0,
+    "funny": 6,
+    "hook": 7,
+    "spoken": 7,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "optimism bias",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": true,
+  "topic": "optimism bias (Leo thinks bad things only happen to others)"
+ },
+ {
+  "id": "fake-laugh-caught-goldfish",
+  "title": "When You Fake Laugh At The Wrong Time \ud83d\ude2c Leo & Mia",
+  "concept": "Nodding along to something you didn't actually hear.",
+  "insight": "Polite fake laughing often turns a tiny lapse into instant chaos.",
+  "caption": "Never fake laugh unless you are ready for the reveal. #relatable #friendship #humor",
+  "explain_shot": 3,
+  "place": "a cozy studio apartment",
+  "shots": [
+   {
+    "scene": "Leo is pacing the hallway gripping a coffee mug, showing worried eyes while Mia stands nearby with a smirk.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "anxious",
+      "beat": "snap",
+      "text": "I just fake laughed. I am trapped.",
+      "listener_feel": "amused"
+     }
+    ]
+   },
+   {
+    "scene": "Mia sips from a cup of tea and steps forward with an excited raised eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "beat": "quick",
+      "text": "So you loved my deep love poem?",
+      "listener_feel": "concerned"
+     }
+    ]
+   },
+   {
+    "scene": "Leo jumps back, waving both arms with closed-mouth panic near the wall.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "quick",
+      "text": "Okay but hear me out, the falling clown was hilarious!",
+      "listener_feel": "skeptical"
+     }
+    ]
+   },
+   {
+    "scene": "Mia ducks down slightly, staring with skeptical closed-mouth disbelief.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "beat": "snap",
+      "text": "Clown? Leo, my poem was about my goldfish passing away!",
+      "listener_feel": "concerned"
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps down and points forward with guilty eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "sheepish",
+      "beat": "quick",
+      "text": "Wait, what? I smiled because I heard bowling trick!",
+      "listener_feel": "neutral"
+     }
+    ]
+   },
+   {
+    "scene": "Mia stands pulling a blanket across the armchair, offering a smug closed-mouth grin.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "victorious",
+      "beat": "snap",
+      "text": "Told-you-so scoreboard fifty-four. Admit it. You do this too.",
+      "listener_feel": "concerned"
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 9,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 delivers a much funnier misunderstanding with the dead goldfish poem and the falling clown.",
+   "scores": {
+    "i": 0,
+    "funny": 9,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": false,
+  "topic": "Leo laughs at a joke he did not hear and gets asked what was funny"
+ },
+ {
+  "id": "mere-exposure-song-rating",
+  "title": "When You End Up Loving The Worst Song Leo & Mia \ud83c\udfa7",
+  "concept": "Leo caught humming the worst song ever.",
+  "insight": "Hearing garbage enough times makes you love it.",
+  "caption": "Rate this tune out of ten right now.",
+  "explain_shot": 3,
+  "place": "a cluttered vintage record shop",
+  "shots": [
+   {
+    "scene": "Leo stomps his foot loudly near a rack of old vinyl records while Mia drops her coffee mug on the counter in shock.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Ten out of ten! Best song ever!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points both arms at Leo with wide eyes, backing away from the record bins.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "surprised",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "You literally called it sonic trash yesterday."
+     }
+    ]
+   },
+   {
+    "scene": "Leo spins around in a circle, holding a dusty record sleeve up to the ceiling.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "Okay but hear me out."
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "quick",
+      "text": "It grows on you instantly, I promise."
+     }
+    ]
+   },
+   {
+    "scene": "Mia crosses her arms tightly, leaning against the counter and shaking her head.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "normal",
+      "text": "It played fifty times."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "quick",
+      "text": "That is not a song choice."
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs a pair of headphones from the stand and puts them on backward.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "My brain loves repetition."
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "quick",
+      "text": "I rate it twelve now."
+     }
+    ]
+   },
+   {
+    "scene": "Mia taps Leo on the shoulder, pointing straight at the camera with a smug grin.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It perfectly captures the relatable absurdity of suddenly defending a song you previously hated.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "mere exposure",
+  "style": "v2",
+  "format": "RATING GAME",
+  "improv": false,
+  "topic": "mere exposure (Leo likes the song he hated)"
+ },
+ {
+  "id": "fake-award-show-dramatic-sigh",
+  "title": "When You Win An Award For Sighing Too Much \ud83d\ude44 Leo & Mia",
+  "concept": "Leo is presented with a fake homemade trophy for his heavy sighing habit, leading to an over-the-top acceptance speech.",
+  "insight": "Everyone has that one friend whose theatrical breathing could power a wind turbine.",
+  "caption": "Winning an award nobody asked for. \ud83d\ude44",
+  "explain_shot": 3,
+  "place": "a cluttered living room",
+  "shots": [
+   {
+    "scene": "Leo stands by the sofa, holding a coffee mug and letting out a loud, exaggerated breath.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "That sigh just broke the sound barrier."
+     }
+    ]
+   },
+   {
+    "scene": "Mia paces the carpet, holding a shiny golden potato wrapped in foil like a trophy.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "beat": "quick",
+      "text": "And the winner for most dramatic sigh goes to..."
+     },
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Wait, me? Seriously?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo drops his mug onto the coffee table and thrusts both arms up in fake victory.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "quick",
+      "text": "I'd like to thank my lungs and my bad posture."
+     }
+    ]
+   },
+   {
+    "scene": "Mia steps forward, shaking her head and pointing at the foil potato trophy.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "neutral",
+      "beat": "snap",
+      "text": "You practiced that speech in the mirror."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "curious",
+      "beat": "pause",
+      "text": "Okay but hear me out."
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs a decorative throw pillow, hugs it tight, and glares at the wall.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "quick",
+      "text": "Art takes suffering, Mia."
+     }
+    ]
+   },
+   {
+    "scene": "Mia crosses her arms, smirking and shaking the foil trophy right in front of him.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Next time, try breathing quietly."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It features snappy, relatable banter with a strong hook and a solid punchline to resolve the bit.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false,
+  "topic": "a fake award show where Leo wins 'most dramatic sigh'"
  }
 ]
