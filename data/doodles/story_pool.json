@@ -15337,5 +15337,494 @@
   "format": "ARGUMENT",
   "improv": false,
   "topic": "Leo cannot stop thinking about the one person who did not like his idea"
+ },
+ {
+  "id": "overjustification-hobby-pay-disaster",
+  "title": "When Getting Paid Ruins Your Favorite Hobby \ud83d\udcb8",
+  "concept": "Leo stops enjoying his favorite hobby the second someone starts paying him real money for it.",
+  "insight": "External rewards destroy intrinsic motivation faster than a bad review.",
+  "caption": "Leo found out the hard way why making money from your passion is a trap.",
+  "explain_shot": 3,
+  "place": "a bright home kitchen with a tall wooden stool",
+  "shots": [
+   {
+    "scene": "Leo stands by a coffee mug on the kitchen counter, pacing the hallway back and forth with wide, panicked eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "My hobby just paid me actual cash."
+     }
+    ]
+   },
+   {
+    "scene": "Mia sits on the tall wooden stool, holding a cup of tea while giving Leo a curious look.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "curious",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Wait, that's literally amazing. Isn't it?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo stops pacing, grabs his own hair with both hands, and stomps his foot on the floor in absolute dread.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "No! It's work now!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward on the stool, resting her chin on her hand with a skeptical smirk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "You loved doing it yesterday."
+     }
+    ]
+   },
+   {
+    "scene": "Leo throws both arms straight up in the air and spins around in a complete circle.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Yesterday it was art! Today it's a job!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points directly at Leo with a triumphant grin while sitting upright on the stool.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Congratulations, that is the overjustification effect."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It nails the hyper-relatable anxiety of turning a passion project into a corporate chore.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "overjustification",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false,
+  "topic": "overjustification (Leo stops enjoying a hobby once it pays)"
+ },
+ {
+  "id": "public-stumble-detective-panic",
+  "title": "When Everyone Saw You Trip Leo & Mia \ud83e\udee3",
+  "concept": "Leo investigates who is still watching him after a clumsy public fall.",
+  "insight": "We think people care about our tiny mistakes, but they forgot instantly.",
+  "caption": "Detective Leo is on the case. Admit it. You do this too.",
+  "explain_shot": 3,
+  "place": "a cluttered hallway with a coat rack",
+  "shots": [
+   {
+    "scene": "Leo inspecting the hallway floor with a magnifying glass while walking pacing the hallway.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "Everyone saw me trip."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leaning against the wall holding a coffee mug and sipping slowly.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Mate, it was hours ago."
+     }
+    ]
+   },
+   {
+    "scene": "Leo pacing the hallway again, waving both arms frantically.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "curious",
+      "beat": "snap",
+      "text": "They have group chats, Mia! They're discussing my ankles!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia pointing a finger at Leo with raised eyebrows.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "teasing",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Nobody knows who you are."
+     }
+    ]
+   },
+   {
+    "scene": "Leo gripping his own head in despair, jumping back slightly.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "warm",
+      "beat": "pause",
+      "text": "The barista looked right at me."
+     }
+    ]
+   },
+   {
+    "scene": "Mia closing her eyes with a smirk, holding the coffee mug steady.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "He just wanted your order, Leo."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It features sharp, snappy banter that immediately captures Leo's dramatic anxiety and Mia's savage reassurance.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": false,
+  "topic": "Leo feels watched after one small mistake in public"
+ },
+ {
+  "id": "decoy-effect-medium-popcorn-trap",
+  "title": "When You Fall For The Medium Popcorn Trap Leo & Mia",
+  "concept": "Leo wastes money on a fake medium popcorn size that only exists to trick him into buying the giant bucket.",
+  "insight": "Adding an absurdly priced decoy option makes the most expensive choice feel like a smart bargain.",
+  "caption": "Falling for the cinema snack trap every single time.",
+  "explain_shot": 3,
+  "place": "a dim cinema lobby with red velvet ropes",
+  "shots": [
+   {
+    "scene": "Leo points dramatically at a large paper popcorn bucket while Mia crosses her arms and rolls her eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Five extra cents for double butter?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia steps closer, leaning back with a skeptical expression and shaking her head slowly.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "listener_feel": "skeptical",
+      "feel": "annoyed",
+      "beat": "quick",
+      "text": "It's a trap, bro."
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs his own shoulders and paces in a tiny circle, looking panicked about snack math.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "listener_feel": "curious",
+      "feel": "worried",
+      "beat": "quick",
+      "text": "No, the medium is basically free value!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia mimics holding a giant bucket and glares at Leo with narrow eyes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "listener_feel": "amused",
+      "feel": "smug",
+      "beat": "snap",
+      "text": "The medium only exists to sell the giant tub."
+     }
+    ]
+   },
+   {
+    "scene": "Leo hugs the giant popcorn bucket tightly against his chest with a defeated face.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "listener_feel": "concerned",
+      "feel": "defeated",
+      "beat": "pause",
+      "text": "Wait, my popcorn is judging me."
+     }
+    ]
+   },
+   {
+    "scene": "Mia points right at Leo's face with a triumphant smirk while Leo slumps.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "listener_feel": "surprised",
+      "feel": "playful",
+      "beat": "snap",
+      "text": "Congratulations, you just fell for the decoy effect."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It features a universally relatable movie theater debate with fast, sharp banter that resolves satisfyingly.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "decoy effect",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false,
+  "topic": "decoy effect (the medium popcorn trap)"
+ },
+ {
+  "id": "panic-rating-scale-panic",
+  "title": "When Panic Rates Itself Out Of Ten \ud83d\udcc8 Leo & Mia",
+  "concept": "Leo tries to objectively rate his rising panic on a scale of one to ten while physically losing his mind.",
+  "insight": "Attempting to scientifically measure your own freak-out only makes the freak-out exponentially worse.",
+  "caption": "Rating my calm at zero percent.",
+  "explain_shot": 3,
+  "place": "a bright home kitchen",
+  "shots": [
+   {
+    "scene": "Leo is pacing the hallway quickly, waving both arms in the air while Mia stands still eating an apple.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Total panic level eight right now!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia takes a slow bite of her apple, leaning against the counter with a skeptical smirk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Wait. What are you rating?"
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "My pulse! It is a nine!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs his own head with both hands, ducks down, and spins around in a frantic circle.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "concerned",
+      "beat": "pause",
+      "text": "Now it's ten! Full system crash!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points a finger at Leo while stepping closer, raising her eyebrows in amusement.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "You made up this scale."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stops spinning, points wildly at the digital clock on the wall, and gasps.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Science doesn't wait for logic!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia crosses her arms, shakes her head with a smirk, and delivers the final payoff.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You are a twelve out of ten."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures relatable anxiety with sharp banter and a very strong punchline.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": false,
+  "topic": "Leo rates his own panic out of ten while it is happening"
  }
 ]
