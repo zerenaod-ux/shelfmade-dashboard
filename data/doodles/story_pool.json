@@ -14841,5 +14841,501 @@
   "format": "ARGUMENT",
   "improv": false,
   "topic": "a fake award show where Leo wins 'most dramatic sigh'"
+ },
+ {
+  "id": "illusion-of-transparency-cooler-crime",
+  "title": "When You Think Everyone Knows Your Deepest Secret \ud83d\ude05 Leo & Mia",
+  "concept": "Leo is convinced everyone at the office can read his nervous thoughts off his forehead, while Mia investigates a mysterious blue sludge in the cooler.",
+  "insight": "We drastically overestimate how much our internal anxiety is visible to the outside world.",
+  "caption": "True story. Every single time.",
+  "explain_shot": 3,
+  "place": "a bright office breakroom with a buzzing water cooler and a green houseplant",
+  "shots": [
+   {
+    "scene": "Leo stomps his foot by the water cooler, eyes wide and panicking, while Mia casually sips tea.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Everyone is staring right at my forehead!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia turns her head slowly, pointing at the cooler with a raised eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "They are just looking at the cooler."
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans in close, waving both hands frantically near his face.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Then why are they all squinting at me?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points down at the blue sludge inside the clear jug, ducking her head back.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Is it the mystery blue sludge?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs his own hair, spinning around in place.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Wait, what sludge?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia points firmly at the cooler and nods with a smirk, ending the standoff.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Congratulations, that is the illusion of transparency."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 features a funnier misunderstanding and reaches a much more natural, complete resolution than candidate 1.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "illusion of transparency",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": true,
+  "topic": "illusion of transparency (Leo thinks everyone can see he is nervous)"
+ },
+ {
+  "id": "anything-food-rejection-trap",
+  "title": "When You Say Anything For Dinner Leo & Mia \ud83c\udf55",
+  "concept": "Leo tells Mia to pick dinner and rejects every single suggestion he is given.",
+  "insight": "Saying anything means you actually want to guess the one thing your friend hates.",
+  "caption": "Never ask him what he wants to eat.",
+  "explain_shot": 3,
+  "place": "a bright home kitchen",
+  "shots": [
+   {
+    "scene": "Leo and Mia are standing in a bright home kitchen, Leo waving both arms while walking.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Whatever you want. I literally eat anything."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stops walking and Mia holds a cup of tea, pointing at it with a raised eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Sushi?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo jumps back with worried eyes, crossing his arms tightly over his chest.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Raw fish? Are you trying to poison me?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia rolls her eyes, setting the cup of tea down while checking a digital clock showing a time.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Tacos?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo ducks behind his hand, shaking his head rapidly with a smirk.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Shells are too crunchy today."
+     }
+    ]
+   },
+   {
+    "scene": "Mia throws both hands up in defeat, with closed-mouth expressions while Leo slumps against the wall.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "pause",
+      "text": "You said anything!"
+     },
+     {
+      "who": "leo",
+      "feel": "excited",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Okay but hear me out."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Next time just bring the snacks."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It accurately captures the painful universal struggle of trying to pick dinner with an overly picky friend.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": false,
+  "topic": "Leo cannot choose what to eat and says 'anything' then rejects everything"
+ },
+ {
+  "id": "dice-blow-detective-mystery",
+  "title": "When You Think Blowing On Dice Actually Works \ud83c\udfb2",
+  "concept": "Leo investigates who stole his lucky dice roll using serious detective noir logic while Mia holds the rigged board game.",
+  "insight": "People genuinely believe magical rituals can bend random odds until physics proves them wrong.",
+  "caption": "Detective Leo is on the case.",
+  "explain_shot": 3,
+  "place": "a cluttered game night living room",
+  "shots": [
+   {
+    "scene": "Leo holds a magnifying glass over a coffee mug on the table, narrowing his eyes while Mia spins a pair of red dice on the edge.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "The crime scene is completely contaminated."
+     }
+    ]
+   },
+   {
+    "scene": "Mia slams her hand down on the coffee mug, raising both eyebrows in utter disbelief at Leo's fake badge.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "It is just a plastic cup, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo points dramatically at the red dice, leaning in close and waving his arms to warn Mia about the physics.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Those dice were breathed on improperly today."
+     }
+    ]
+   },
+   {
+    "scene": "Mia crosses her arms, shaking her head slowly and tapping her foot against the sofa leg.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "neutral",
+      "beat": "normal",
+      "text": "Oxygen doesn't change basic math, detective."
+     }
+    ]
+   },
+   {
+    "scene": "Leo blows a huge breath directly onto the dice and stomps his foot triumphantly on the rug.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Watch my air magic conquer probability."
+     }
+    ]
+   },
+   {
+    "scene": "Mia points right at Leo with a deadpan smirk as she scoops up the winning board game pieces.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "surprised",
+      "beat": "pause",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 7,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue captures their dynamic well with quick, snappy banter about everyday silly superstitions.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 7,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "illusion of control",
+  "style": "v2",
+  "format": "MINI MYSTERY",
+  "improv": false,
+  "topic": "illusion of control (Leo blows on the dice)"
+ },
+ {
+  "id": "zeigarnik-one-bad-review",
+  "title": "When Nine People Love Your Idea But One Hated It \ud83d\udc80",
+  "concept": "Leo fixates on the single person who disliked his presentation while ignoring everyone else.",
+  "insight": "The human brain obsesses over negative feedback because it treats social rejection like a survival threat.",
+  "caption": "Nine out of ten is failing in Leo's world.",
+  "explain_shot": 3,
+  "place": "a cluttered vintage arcade room",
+  "shots": [
+   {
+    "scene": "Leo stomps in and slams a glowing red joystick down on an old pinball machine while Mia watches.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Nine people cheered. But Dave didn't clap!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia rolls her eyes, tossing a spare token into the coin slot and crossing her arms.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Dave literally hates everything, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo paces frantically back and forth past the glowing arcade cabinet, waving both arms.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "curious",
+      "listener_feel": "concerned",
+      "beat": "normal",
+      "text": "Did you see his left eyebrow? It twitched."
+     }
+    ]
+   },
+   {
+    "scene": "Mia grabs Leo's arm to stop his pacing and points straight at the pinball glass.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "My told you so scoreboard just hit sixty-six."
+     }
+    ]
+   },
+   {
+    "scene": "Leo ducks behind his hands in sudden theatrical defeat, slumping against the machine.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "I need to win him over. Tonight."
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans in close with a smirk, tapping the glass right in front of Leo's face.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "neutral",
+      "beat": "snap",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It perfectly captures the hyper-fixation on a single hater with great comedic pacing.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false,
+  "topic": "Leo cannot stop thinking about the one person who did not like his idea"
  }
 ]
