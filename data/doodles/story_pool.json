@@ -13891,5 +13891,412 @@
   "format": "RATING GAME",
   "improv": true,
   "topic": "decision fatigue (Leo cannot choose dinner after a day of choices)"
+ },
+ {
+  "id": "triple-door-check-panic",
+  "title": "When You Check The Door Three Times And Still Panic \ud83d\udeaa Leo & Mia",
+  "concept": "Leo checks the front door lock three separate times while Mia watches in pure disbelief.",
+  "insight": "Overthinking a simple routine turns a two-second task into an exhausting workout.",
+  "caption": "Check it once. Check it twice. Panic forever. Leo & Mia",
+  "explain_shot": 3,
+  "place": "a cluttered apartment hallway",
+  "shots": [
+   {
+    "scene": "Leo stomps over to the front door, grabs the handle, and shakes it aggressively while walking pacing the hallway back and forth.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Did I lock it? I didn't lock it!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans against the apartment wall, holding a coffee mug and rolling her eyes at Leo's frantic movements.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "listener_feel": "skeptical",
+      "feel": "deadpan",
+      "beat": "quick",
+      "text": "You just locked it twice."
+     }
+    ]
+   },
+   {
+    "scene": "Leo bends down to inspect the keyhole closely, then stands up and paces across the hallway floor.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "quick",
+      "text": "That was check two. This is the official check."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "amused",
+      "feel": "teasing",
+      "beat": "snap",
+      "text": "That makes three."
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs the deadbolt handle again with both hands and twists it back and forth while holding a cup of tea in his other hand.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "stressed",
+      "beat": "quick",
+      "text": "Wait. It felt loose."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "curious",
+      "feel": "deadpan",
+      "beat": "pause",
+      "text": "It's literally a steel bolt."
+     }
+    ]
+   },
+   {
+    "scene": "Mia points at a digital clock showing a time on the wall, tapping her foot while an alarm going off chimes softly.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "quick",
+      "text": "Just one more minute to test the knob."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "surprised",
+      "feel": "flat",
+      "beat": "snap",
+      "text": "We are late."
+     }
+    ]
+   },
+   {
+    "scene": "Leo drops his keys on the floor with a loud clatter, throws his hands up in defeat, while Mia points a finger right at him.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "quick",
+      "text": "Okay fine. Let's check it a fourth time."
+     },
+     {
+      "who": "mia",
+      "listener_feel": "warm",
+      "feel": "smirk",
+      "beat": "snap",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 9,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It perfectly captures the universal anxiety loop of door checking with great fast-paced banter.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 9,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "ADVICE FAIL",
+  "improv": false,
+  "topic": "Leo checks if the door is locked three times"
+ },
+ {
+  "id": "foot-in-the-door-favor-trap",
+  "title": "When A Tiny Favor Becomes Moving Your Sofa \ud83d\udce6",
+  "concept": "Mia tricks Leo into a massive favor by starting with a tiny one.",
+  "insight": "Small yeses lead to massive obligations before you even notice.",
+  "caption": "It always starts with just holding a pen.",
+  "explain_shot": 3,
+  "place": "a cluttered hallway with boxes",
+  "shots": [
+   {
+    "scene": "Leo holds a coffee mug while Mia points at a small notepad on a shelf.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "snap",
+      "text": "Hold my pen for literally two seconds."
+     }
+    ]
+   },
+   {
+    "scene": "Mia walks past Leo, handing him three heavy cardboard boxes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Thanks bestie. Now grab these boxes too."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stumbles back against the hallway wall under a pile of boxes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Wait, you said just the pen!"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "normal",
+      "text": "A tiny step leads to greatness."
+     }
+    ]
+   },
+   {
+    "scene": "Mia pats Leo's shoulder while pointing at a massive sofa blocking the door.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "pause",
+      "text": "Why is the sofa in the hall?"
+     },
+     {
+      "who": "mia",
+      "feel": "excited",
+      "beat": "quick",
+      "text": "Because we are moving apartments today!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo drops his head back in defeat while holding the heavy boxes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "I hate your little brain tricks."
+     }
+    ]
+   },
+   {
+    "scene": "Mia smiles smugly, standing next to a giant stack of packed luggage.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "normal",
+      "text": "Classic foot in the door."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 has a snappier back-and-forth and a much more natural-sounding escalation.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "foot-in-the-door",
+  "style": "v2",
+  "format": "ARGUMENT",
+  "improv": false,
+  "topic": "foot-in-the-door (Mia tricks Leo into a big favor with a small one)"
+ },
+ {
+  "id": "wrong-wave-ghost-panic",
+  "title": "When You Wave Back at a Total Stranger \ud83d\udc4b Leo & Mia",
+  "concept": "Leo proudly claims someone was waving directly at him, while Mia realizes it was meant for the invisible dog behind him.",
+  "insight": "Believing the universe singled you out for a friendly wave is peak main character syndrome until reality crashes in.",
+  "caption": "Admit it. You've waved back at nobody too.",
+  "explain_shot": 3,
+  "place": "a sunlit coffee shop patio with metal chairs",
+  "shots": [
+   {
+    "scene": "Leo jumps back from a metal chair, waving both arms wildly at the sidewalk.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Total VIP treatment. They waved right at me!"
+     }
+    ]
+   },
+   {
+    "scene": "Mia leans forward over a coffee mug, raising one skeptical eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "beat": "quick",
+      "listener_feel": "concerned",
+      "text": "Wait. Who was that?"
+     },
+     {
+      "who": "leo",
+      "feel": "confident",
+      "beat": "quick",
+      "text": "An absolute fan. Hand raised, huge smile."
+     }
+    ]
+   },
+   {
+    "scene": "Mia spins around in her chair, pointing past Leo toward an empty street corner.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Bro, that was a cardboard cutout for a laundry mat."
+     },
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "beat": "pause",
+      "listener_feel": "surprised",
+      "text": "No way. It blinked."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps forward onto the table, hiding his face behind one hand in pure embarrassment.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "quick",
+      "text": "Scoreboard says forty-nine to zero, bestie."
+     }
+    ]
+   },
+   {
+    "scene": "Leo sits up straight, knocking his coffee mug slightly while shaking his head.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "worried",
+      "beat": "quick",
+      "text": "I am officially moving to another country."
+     }
+    ]
+   },
+   {
+    "scene": "Mia points a finger at Leo while giggling softly behind her cup of tea.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "beat": "snap",
+      "text": "Next time, check for a pulse first."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 9,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue is snappy, the premise is universally relatable, and the chemistry captures their friendship perfectly.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 9,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "MISUNDERSTANDING",
+  "improv": false,
+  "topic": "Leo waves back at someone who was waving at the person behind him"
  }
 ]
