@@ -6,19 +6,11 @@
   "scene-factory": 1,
   "doodles-full": 2,
   "publisher-mindlore": 2,
-  "retitle": 2,
-  "shelfmade-whiteboard": 1
+  "shelfmade-whiteboard": 2,
+  "doodles": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "11-30 00:44Z",
-   "msg": "bio-page: no safe automatic fix found"
-  },
-  {
-   "t": "11-30 00:44Z",
-   "msg": "deps: no safe automatic fix found"
-  },
   {
    "t": "11-30 08:07Z",
    "msg": "bio-page: no safe automatic fix found"
@@ -250,9 +242,17 @@
   {
    "t": "12-13 05:13Z",
    "msg": "shelfmade-whiteboard: no safe automatic fix found"
+  },
+  {
+   "t": "12-13 05:27Z",
+   "msg": "shelfmade-whiteboard: no safe automatic fix found"
+  },
+  {
+   "t": "12-13 05:27Z",
+   "msg": "doodles: no safe automatic fix found"
   }
  ],
- "at": "2026-12-13T05:13:27Z",
+ "at": "2026-12-13T05:27:32Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
