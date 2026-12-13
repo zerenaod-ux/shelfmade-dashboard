@@ -23,8 +23,8 @@
   {
    "id": "battery",
    "text": "Mia's phone is always at 3% battery at the worst moment",
-   "uses": 3,
-   "last": 13
+   "uses": 4,
+   "last": 19
   },
   {
    "id": "minute",
@@ -47,14 +47,14 @@
   {
    "id": "dev",
    "text": "the barista writes Leo's name wrong on the cup, again",
-   "uses": 2,
-   "last": 11
+   "uses": 3,
+   "last": 17
   },
   {
    "id": "scoreboard",
    "text": "Mia announces her 'I told you so' scoreboard",
-   "uses": 2,
-   "last": 12
+   "uses": 3,
+   "last": 18
   }
  ],
  "catch": {
@@ -253,6 +253,42 @@
    "milestone": false,
    "season": 2,
    "date": "2026-12-11"
+  },
+  {
+   "n": 17,
+   "kind": "short",
+   "id": "goldilocks-pillow-snob-couch",
+   "title": "When Absolutely Nothing Is Just Right \ud83d\udecb\ufe0f",
+   "concept": "The Goldilocks effect makes someone impossible to please because everything feels either too extreme or slightly off.",
+   "gag": "dev",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-12"
+  },
+  {
+   "n": 18,
+   "kind": "short",
+   "id": "saying-you-too-waiter-news-disaster",
+   "title": "When You Say You Too To Waiters \ud83d\ude2c Leo & Mia",
+   "concept": "Leo accidentally says 'you too' after the waiter tells him to enjoy his meal, spiraling into total social anxiety.",
+   "gag": "scoreboard",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-12"
+  },
+  {
+   "n": 19,
+   "kind": "short",
+   "id": "sunk-cost-cinema-trap",
+   "title": "When You Keep Watching A Terrible Movie Because You Paid \ud83c\udf9f\ufe0f Leo & Mia",
+   "concept": "Leo watches a terrible movie just because he paid for it, and Mia calls him out on his sunk cost fallacy.",
+   "gag": "battery",
+   "callback": false,
+   "milestone": false,
+   "season": 2,
+   "date": "2026-12-12"
   }
  ]
 }
