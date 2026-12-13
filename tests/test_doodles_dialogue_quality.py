@@ -3,6 +3,7 @@ import importlib.util,json,sys,tempfile,unittest,wave,os
 from pathlib import Path
 from unittest.mock import patch,Mock
 import numpy as np
+os.environ["DOODLES_ACTION_STORIES"]="0"   # these writer tests use the older 60-72 word fixture; action stories are tested in ActionStoryLength
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'doodles_engine'))
 import dialogue_quality as q

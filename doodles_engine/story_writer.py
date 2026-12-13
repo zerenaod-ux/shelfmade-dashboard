@@ -1,6 +1,6 @@
 """Writes new AnimationDoodles stories (free Gemini key from data/secrets.json) into data/doodles/story_pool.json.
 Run: <img-lab python> story_writer.py [N]   - adds N new stories (default 3). Uses only the standard library."""
-import json,re,sys,time,urllib.request,urllib.error
+import json,os,re,sys,time,urllib.request,urllib.error
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parent;POOL=ROOT/'data/doodles/story_pool.json'
 sys.path.insert(0,str(HERE));import stories
@@ -151,7 +151,9 @@ def valid(s,taken,variant='standard',reasons=None):
             for l in sh['lines']:assert l['who'] in('leo','mia') and 1<=len(l['text'].split())<=16, 'each turn must have Leo/Mia and one to sixteen words'; l['beat']=l.get('beat') if l.get('beat') in ('snap','quick','normal','pause') else 'quick'
         alll=[l['text'] for sh in s['shots'] for l in sh['lines']]
         assert len(alll[0].split())<=8, 'hook too long'
-        from dialogue_quality import MIN_WORDS as lo,MAX_WORDS as hi
+        if os.environ.get('DOODLES_ACTION_STORIES','1')=='1':s['place']=str(s.get('place') or '').strip()[:80] or __import__('stories').place_for(s)   # action story: its own place, 50-60 words (2026-12-13)
+        from dialogue_quality import MIN_WORDS as lo,MAX_WORDS as hi,ACTION_WORDS
+        if s.get('place'):lo,hi=ACTION_WORDS
         assert lo<=sum(len(t.split()) for t in alll)<=hi, 'dialogue needs %d–%d spoken words'%(lo,hi)
         from dialogue_quality import story_errors
         assert not story_errors(s), '; '.join(story_errors(s))
