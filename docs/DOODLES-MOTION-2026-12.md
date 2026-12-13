@@ -80,3 +80,6 @@ Owner: "implement with the system... not just a podcast... funny things that go 
 - A moving shot now starts with a silent action beat: the clip plays at its own real speed (up to 3 s) while nobody talks. Then that shot's lines start on the lip-synced picture. Every mouth on screen matches the sound.
 - Action prompt asks for natural, calm, human-like movement at real-life speed (fast, jerky and exaggerated motion are in the negative prompt).
 - Action stories: 35 to 45 words in at most 8 turns, so dialogue plus up to three 3 s beats fits 40 s. `action_make.py` only adds as many beats as still fit.
+- 4:15 PM retry: Kaggle ran, but both stories were held before lip-sync at 19 to 21 s of talk: the talk check still wanted
+  22 to 40 s. It now allows talk 9 s shorter for action stories (three 3 s action beats come later), only when the action
+  clips will be made (DOODLES_SPLIT on and Modal set). Test: tests/test_doodles_pacing.py ActionBeatPacing.

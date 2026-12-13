@@ -33,4 +33,22 @@ class PacingTests(unittest.TestCase):
    p=Path(temp);self.assets(p,3.3);(p/'ls_out').mkdir();(p/'ls_out/example.mp4').write_bytes(b'fixture')
    with self.assertRaisesRegex(ValueError,'before lip-sync'):prepare(p)
 
+class ActionBeatPacing(unittest.TestCase):
+ """2026-12-13: an action story's talk may be up to 9 s shorter, because three silent action beats are added later."""
+ def test_short_action_talk_is_accepted_when_beats_will_be_added(self):
+  import os
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as temp:
+   p=Path(temp);PacingTests.assets(None,p,1.6)
+   st=json.loads((p/'story.json').read_text());st['place']='a sunny park';
+   for k,sh in enumerate(st['shots']):
+    sh['lines']=sh['lines'][:2 if k<2 else 1]
+    for l in sh['lines']:l['text']=' '.join(['word']*4)+' done.'
+   (p/'story.json').write_text(json.dumps(st))
+   with patch.dict(os.environ,{'DOODLES_SPLIT':'1','MODAL_TOKEN_ID':'x'}):
+    r=prepare(p)
+   self.assertEqual(r['action_beats_expected'],9.0);self.assertFalse(r['changed'])
+   with patch.dict(os.environ,{'MODAL_TOKEN_ID':''}):
+    with self.assertRaisesRegex(ValueError,'bounded natural pacing'):prepare(p)
+
 if __name__=='__main__':unittest.main()

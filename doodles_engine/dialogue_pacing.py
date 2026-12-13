@@ -1,5 +1,5 @@
 """Bounded pitch-preserving pacing before lip-sync; retains original voice assets."""
-import json,shutil,subprocess,wave
+import json,os,shutil,subprocess,wave
 from pathlib import Path
 
 def duration(path):
@@ -9,7 +9,12 @@ def prepare(work):
  from render import dialogue_timeline
  from dialogue_quality import require_duration,MIN_SECONDS,MAX_SECONDS
  work=Path(work);story,timeline,total=dialogue_timeline(work)
- if MIN_SECONDS<=total<=MAX_SECONDS:return {'changed':False,'before':total,'after':total}
+ # 2026-12-13: an action story gets up to three silent action beats (render.ACTION_BEAT_MAX each) after this check,
+ # so its talk alone may be that much shorter. Without this, 35-45 word action stories were held at 19-20 s of talk.
+ from render import ACTION_BEAT_MAX
+ beats=3*ACTION_BEAT_MAX if story.get('place') and os.environ.get('DOODLES_SPLIT','1')=='1' and os.environ.get('MODAL_TOKEN_ID') else 0.
+ MIN_SECONDS,MAX_SECONDS=MIN_SECONDS-beats,MAX_SECONDS-beats
+ if MIN_SECONDS<=total<=MAX_SECONDS:return {'changed':False,'before':total,'after':total,'action_beats_expected':beats}
  # Natural pacing is allowed; silence padding, trimming spoken words and extreme
  # time compression are not. Larger failures go back to script/voice repair.
  target=MAX_SECONDS-3. if total>MAX_SECONDS else MIN_SECONDS+4.
@@ -36,6 +41,6 @@ def prepare(work):
     data['segs']=[[a*ratio,b*ratio,level] for a,b,level in data['segs']]
     alignment.write_text(json.dumps(data))
    changes.append({'file':path.name,'original_seconds':old,'paced_seconds':new})
- _,new_timeline,actual=dialogue_timeline(work);require_duration(actual,new_timeline[-1]['lines'][-1]['end'])
+ _,new_timeline,actual=dialogue_timeline(work);require_duration(actual+beats,new_timeline[-1]['lines'][-1]['end']+beats)
  report={'changed':True,'before':total,'after':actual,'speed_factor':factor,'method':'pitch-preserving atempo before lip-sync','originals_retained':True,'spoken_words_removed':False,'lines':changes}
  (work/'pacing-report.json').write_text(json.dumps(report,indent=2));return report
