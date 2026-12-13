@@ -63,7 +63,7 @@ def make(work, img, leo, mia, bb, out, L=None, total=0.0):
     t = time.time()
     cmd = ['modal', 'run', str(ROOT / 'motion_modal/app.py'), '--image', str(img), '--leo', str(leo), '--mia', str(mia),
            '--prompt', prompt(json.loads((work / 'story.json').read_text())), '--bbox', json.dumps(bb), '--out', str(out), '--skip-download']
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=3 * 3600); txt = r.stdout + r.stderr; log(txt[-1500:])
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=3 * 3600); txt = r.stdout + r.stderr; log('\n'.join([x for x in txt.splitlines() if x.startswith('[') and 's]' in x[:10]][-40:])); log(txt[-800:])
     import re as _re
     m = _re.search(r'GPU job seconds: (\d+)', txt); gpu_s = int(m.group(1)) if m else int(min(time.time() - t, float(os.environ.get('DOODLES_TALK_TIMEOUT', '1500'))))
     ok = r.returncode == 0 and out.is_file()

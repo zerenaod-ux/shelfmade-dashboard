@@ -51,8 +51,13 @@ def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int
            '--quant_dir', f'{W}/InfiniteTalk/quant_models/infinitetalk_multi_fp8_lora.safetensors',
            '--input_json', '/job/in.json', '--size', 'infinitetalk-480', '--sample_steps', str(steps), '--sample_text_guide_scale', '1.0',
            '--sample_audio_guide_scale', '2.0', '--offload_model', 'False', '--sample_shift', '2', '--mode', 'streaming', '--motion_frame', '9', '--save_file', '/job/out']
-    t1 = time.time(); r = subprocess.run(cmd, capture_output=True, text=True)
-    full = r.stdout + r.stderr
+    # print progress live (with seconds since start) so even a timed-out job shows where the time went
+    t1 = time.time(); p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1); lines = []
+    for ln in p.stdout:
+        lines.append(ln)
+        if 'INFO' in ln or '%|' in ln or 'Error' in ln: print(f'[{time.time() - t0:6.0f}s] {ln.rstrip()[:200]}', flush=True)
+    p.wait(); r = subprocess.CompletedProcess(cmd, p.returncode, ''.join(lines), '')
+    full = r.stdout
     keep = [ln for ln in full.splitlines() if ('INFO' in ln or 'it]' in ln or 'Error' in ln or 'Traceback' in ln) and 'ffmpeg' not in ln.lower()]
     print('generate took', round(time.time() - t1), 's', flush=True)
     vol.commit()   # keep the compiled kernels for the next run
