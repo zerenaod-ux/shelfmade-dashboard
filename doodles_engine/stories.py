@@ -27,6 +27,15 @@ ACTION_SETS=["a bright home kitchen with fruit bowls, pots and a fridge covered 
  "a busy supermarket aisle with colorful shelves","a small home gym with mats, dumbbells and a mirror","a cozy living room with a sofa, cushions and a TV",
  "a backyard with a grill, string lights and a lawn","a small office with desks, plants and a coffee machine","a sunny beach with sand, umbrellas and waves",
  "a laundry room with a washing machine and a pile of clothes","a hallway of an apartment building with doors and a doormat"]
+def action_look_for(sid):
+    """Action stories (2026-12-13): same faces and outfits, but no podcast desk, headphones or microphones, and standing, not sitting.
+    The first action video still showed headphones and mic stands in a hallway because the podcast look was used."""
+    import re as _re
+    t=look_for(sid)
+    t=_re.sub(r'PODCAST SET \(owner 2026-11-14\):.*?background\. ','',t)
+    t=_re.sub(r'MICROPHONES \(owner 2026-11-15\):.*?no microphone on the desk\. ','',t)
+    t=_re.sub(r'MEDIUM TWO-SHOT from the chest up:.*?edge of the picture\. ','',t)
+    return t+' No headphones, no microphones, no desk.'
 def place_for(st):
     """TALK (owner 2026-12-12): no podcast set. The story's own place, else an everyday place picked from the story id."""
     import zlib

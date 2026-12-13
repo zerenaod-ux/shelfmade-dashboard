@@ -39,7 +39,7 @@ def main(work):
               "COMPOSITION: both characters sit at one long podcast desk, Leo near the LEFT edge and Mia near the RIGHT edge with a clear gap of about one shoulder-width of desk between them, bodies angled slightly toward the centre, faces turned three-quarters toward the camera, "
               "chest-up framing, equal size, each head fully inside the picture, both listening calmly with closed mouths and friendly neutral faces, hands resting on the desk, one microphone for each below the mouth, the whole scene tidy with no props that hide faces.")
         if os.environ.get('DOODLES_TALK', '1') == '1':   # TALK (owner 2026-12-12): not a podcast any more; a real place with room to move
-            sc = (stories.look_for(st.get('id') or st.get('title')) + 'SETTING: ' + stories.place_for(st) + '. '
+            sc = (stories.action_look_for(st.get('id') or st.get('title')) + ' SETTING: ' + stories.place_for(st) + '. '
                   "COMPOSITION: Leo on the LEFT and Mia on the RIGHT, both standing, seen from the knees up, side by side with a small gap, bodies angled a little toward each other, "
                   "faces turned three-quarters toward the camera and fully visible, equal size, open space around them to move, closed mouths and friendly faces, "
                   "hands free and away from the faces, no microphones, no desk in front of them.")
