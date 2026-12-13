@@ -7,7 +7,7 @@ import json, os, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.insert(0, str(HERE))
 import talk_make as T
-NEG = ('talking, open mouth, teeth, lip movement, static, frozen, blurry, deformed face, face changes, different person, extra fingers, '
+NEG = ('fast motion, jerky, sped up, exaggerated, talking, open mouth, teeth, lip movement, static, frozen, blurry, deformed face, face changes, different person, extra fingers, '
        'extra limbs, morphing, new room, scene change, text, watermark')
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 
@@ -27,14 +27,20 @@ def pick(st):
 
 def main(work):
     work = Path(work); st = json.loads((work / 'story.json').read_text()); L = T.ledger()
-    shots = pick(st); est_s = 120 + 75 * len(shots); est_usd = est_s * T.PRICE['L40S']
+    # Each action shot adds a silent beat of up to 3 s before its lines; only as many as still fit the 40 s limit.
+    import render, dialogue_quality as Q
+    _st, _tl, total = render.dialogue_timeline(work)
+    room = int(max(0.0, Q.MAX_SECONDS - 0.5 - total) // render.ACTION_BEAT_MAX)
+    shots = pick(st)[:room]
+    if not shots: raise SystemExit(f'no room for action beats ({total:.1f} s of dialogue)')
+    est_s = 120 + 75 * len(shots); est_usd = est_s * T.PRICE['L40S']
     log(f'ACTION plan: shots {shots}, about {est_s / 60:.0f} GPU min (${est_usd:.2f}); month so far ${T.month_spent(L):.2f} of ${T.MONTH_CAP:.0f}')
     if T.month_spent(L) + est_usd > T.MONTH_CAP: raise SystemExit('the free monthly credit would run out; old render only')
     jobs = [{'si': i, 'neg': NEG, 'frames': 81, 'steps': 30,
              'prompt': ('Pixar style 3D cartoon animation of the boy Leo in the yellow hoodie and the girl Mia in the green sweater, in this same place. '
                         + str(st['shots'][i].get('scene', '')).strip().rstrip('.') +
-                        '. Big, lively, readable body acting with arms, heads and shoulders, both stay large and fully visible, faces toward the camera, '
-                        'mouths closed, the camera holds still.')} for i in shots]
+                        '. Natural, calm, human-like movement at normal real-life speed, like real people, smooth and gentle, no fast or jerky motion; '
+                        'both stay large and fully visible with faces toward the camera, mouths closed (nobody talks in this moment), the camera holds still.')} for i in shots]
     (work / 'action-jobs.json').write_text(json.dumps(jobs))
     os.environ['DOODLES_ACTION_TIMEOUT'] = str(int(min(T.MAX_GPU_MIN * 60, est_s * 2 + 300)))
     t = time.time()

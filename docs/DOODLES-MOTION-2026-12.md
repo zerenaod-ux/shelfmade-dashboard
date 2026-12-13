@@ -70,3 +70,13 @@ Owner: "implement with the system... not just a podcast... funny things that go 
 - Fix: Kaggle's free GPU queue often passes 45 min at night; the wait limit is now 90 min (`DOODLES_QUEUE_LIMIT_MIN`).
 - Modal spend so far in December: $6.44 of the $30 free credit (guards cap it at $25).
 - 2026-12-13: the Kaggle lip-sync GPU sat queued for 1.5 to 3 hours on several runs. After 20 min queued (`DOODLES_LS_QUEUE_MIN`), the queued notebook is released and the talking shots use the built-in mouth sync on still frames, which is safe on stills.
+
+## Owner review of the first SPLIT video (2026-12-13 14:16 CT): rejected
+- Headphones and mic stands in a hallway (fixed earlier the same day: action picture has no podcast props).
+- "The movement was just short", and "the lip at some point wasn't syncing": voices played over moving shots whose mouths were closed.
+- Owner: movement must be normal and human-like, not fast; mouths and eyes must always match.
+
+### Change: ACTION BEAT
+- A moving shot now starts with a silent action beat: the clip plays at its own real speed (up to 3 s) while nobody talks. Then that shot's lines start on the lip-synced picture. Every mouth on screen matches the sound.
+- Action prompt asks for natural, calm, human-like movement at real-life speed (fast, jerky and exaggerated motion are in the negative prompt).
+- Action stories: 35 to 45 words in at most 8 turns, so dialogue plus up to three 3 s beats fits 40 s. `action_make.py` only adds as many beats as still fit.

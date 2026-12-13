@@ -109,9 +109,13 @@ if __name__=='__main__':unittest.main()
 
 
 class ActionStoryLength(unittest.TestCase):
- """2026-12-13: an action story with 12 turns and 67 words spoke for 44 s and was held; action stories use 50-60 words, at most 10 turns."""
+ """2026-12-13: action stories add silent 3 s action beats, so the talk is 35-45 words in at most 8 turns."""
  def test_action_story_limits(self):
   s=story();s['place']='a sunny park'
-  self.assertTrue(any('at most 10 turns' in e for e in q.story_errors(s)))
-  for sh in s['shots'][:2]:sh['lines']=sh['lines'][:1]
-  self.assertFalse(any('turns' in e or 'spoken words' in e for e in q.story_errors(s)))
+  self.assertTrue(any('at most 8 turns' in e for e in q.story_errors(s)))
+  for sh in s['shots'][:4]:sh['lines']=sh['lines'][:1]
+  n=sum(len(l['text'].split()) for sh in s['shots'] for l in sh['lines'])
+  self.assertLessEqual(sum(len(sh['lines']) for sh in s['shots']),8)
+  errs=q.story_errors(s)
+  self.assertFalse(any('turns' in e for e in errs))
+  self.assertEqual(any('spoken words' in e for e in errs), not 35<=n<=45)

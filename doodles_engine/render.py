@@ -113,6 +113,14 @@ def chip(text):
     img=Image.new('RGBA',(w,92),(0,0,0,0));dd=ImageDraw.Draw(img)
     dd.rounded_rectangle((0,0,w-1,91),radius=46,fill=(18,32,30,215),outline=(224,189,118,255),width=3)
     dd.text((35,20),text,font=f,fill=(255,236,190));return img
+ACTION_BEAT_MAX=3.0
+def action_beat_seconds(path):
+    """Real length of the action clip (no speed change, so the movement looks natural), at most ACTION_BEAT_MAX seconds."""
+    try:
+        import cv2 as _cv
+        c=_cv.VideoCapture(str(path));n=c.get(_cv.CAP_PROP_FRAME_COUNT);f=c.get(_cv.CAP_PROP_FPS) or 24
+        return round(min(ACTION_BEAT_MAX,max(1.0,n/f)),2)
+    except Exception:return 0.0
 def dialogue_timeline(work):
     work=Path(work);st=json.loads((work/'story.json').read_text())
     if SHORT:
@@ -121,6 +129,10 @@ def dialogue_timeline(work):
     shots=st['shots'];t=LEAD;timeline=[];voice=[];seg=[]
     for si,sh in enumerate(shots):
         s0=t;lines=[]
+        # ACTION BEAT (owner 2026-12-13): a moving shot first plays its clip with nobody talking, then the lines start on the
+        # lip-synced picture. The owner rejected voices over closed mouths; this way every mouth on screen matches the sound.
+        _clip=work/f'motion_{si:02d}.mp4'
+        if _clip.is_file():t+=action_beat_seconds(_clip)
         for li,ln in enumerate(sh['lines']):
             raw=read_wav(work/f'line_{si:02d}_{li:02d}.wav')
             final_line=si==len(shots)-1 and li==len(sh['lines'])-1
@@ -267,7 +279,7 @@ def render(work):
     facegeo={}
     # SPLIT (owner 2026-12-12): action shots play a moving clip of Leo and Mia (motion_SS.mp4, made from this shot's picture).
     # Nothing is drawn on those frames (no mouths, eyes or rig) and the camera holds the full picture; talking shots stay as before.
-    MOTION={}
+    MOTION={};MOTION_FPS={}
     for _si in range(len(imgs)):
         _mp=work/f'motion_{_si:02d}.mp4'
         if not _mp.is_file():continue
@@ -278,7 +290,7 @@ def render(work):
                 _ok,_f=_cap.read()
                 if not _ok:break
                 _fr.append(Image.fromarray(_cv.cvtColor(_f,_cv.COLOR_BGR2RGB)).resize(imgs[_si].size,Image.LANCZOS))
-            if len(_fr)>=12:MOTION[_si]=_fr
+            if len(_fr)>=12:MOTION[_si]=_fr;MOTION_FPS[_si]=_cap.get(_cv.CAP_PROP_FPS) or 24
         except Exception as _e:print('motion clip skipped',_si,_e,flush=True)
     print('moving shots:',sorted(MOTION),flush=True)
     ls_clips={}
@@ -364,7 +376,10 @@ def render(work):
             fx+=0.004*math.sin(2*math.pi*0.35*tt)*0.15
             fy=((_fy-0.02) if _fy is not None else 0.43-(0.03 if active else 0))-0.004*e+0.004*math.sin(2*math.pi*0.27*tt)
         img=imgs[si];_mv=MOTION.get(si)
-        if _mv:img=_mv[min(len(_mv)-1,int((tt-sh['start'])/max(sh['end']-sh['start'],0.01)*len(_mv)))];z,fx,fy=1.0,0.5,0.5
+        if _mv:   # the clip plays at its own speed only during the silent action beat at the start of the shot
+            _k=int((tt-sh['start'])*MOTION_FPS.get(si,24))
+            if _k<len(_mv) and (not sh['lines'] or tt<sh['lines'][0]['start']-0.02):img=_mv[_k];z,fx,fy=1.0,0.5,0.5
+            else:_mv=None
         _real=bool(active) and isinstance(geo.get((si,active['who'])),dict) and 'open' in geo[(si,active['who'])]
         if _mv:pass   # moving shot: the clip is shown as made
         elif active and (active['si'],active['li']) in ls_clips:

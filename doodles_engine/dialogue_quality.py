@@ -7,8 +7,8 @@ MIN_SECONDS=22.0
 MAX_SECONDS=40.0
 MIN_WORDS=60
 MAX_WORDS=72
-ACTION_WORDS=(50,60)   # 2026-12-13: action stories (12 short turns, 67 words) measured 44.3 s of speech (1.51 words/s), factor 1.30, held. 50-60 words and at most 10 turns fit with room for the moves.
-MAX_TURNS=10
+ACTION_WORDS=(35,45)   # 2026-12-13: action stories (12 short turns, 67 words) measured 44.3 s of speech (1.51 words/s), factor 1.30, held. 50-60 words and at most 10 turns fit with room for the moves.
+MAX_TURNS=8   # 2026-12-13: plus up to three silent 3 s action beats, the video still fits 40 s
 # 2026-12-11: 83 words measured 45.5 s of speech (1.82 words/s), factor 1.33, held 4 runs in a row. 72 words at 1.8 words/s fits the 1.20 pacing limit. Earlier note: 2026-12-10: the voice speaks about 2 words/s. 84 words measured 42.2 s (paced to 37 s, OK); 92 words needed more than the 1.20 pacing limit and was held twice, wasting the free GPU.
 REACTION_SECONDS=0.9
 def story_errors(story,require_review=False):
