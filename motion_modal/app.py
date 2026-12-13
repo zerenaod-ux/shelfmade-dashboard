@@ -39,7 +39,7 @@ def download():
     vol.commit(); print('weights ready', round(time.time() - t), 's', flush=True)
 
 
-@app.function(image=image, volumes={W: vol}, gpu=os.environ.get('DOODLES_GPU', 'L4'), memory=49152, timeout=5400)
+@app.function(image=image, volumes={W: vol}, gpu=os.environ.get('DOODLES_GPU', 'L4'), memory=49152, timeout=int(os.environ.get('DOODLES_TALK_TIMEOUT', '1500')))   # hard stop: a slow run can never burn an hour again
 def talk(img: bytes, leo: bytes, mia: bytes, prompt: str, bbox: dict, steps: int = 4) -> dict:
     # bbox per person is [top, left, bottom, right] in picture pixels (InfiniteTalk indexes rows first).
     # 2026-12-12: given as [left, top, right, bottom] the masks landed on the wrong person and the voices swapped.

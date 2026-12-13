@@ -51,3 +51,13 @@ Owner: "implement with the system... not just a podcast... funny things that go 
 - Stories: not a podcast any more. One real everyday place per video (new field `place`), a big visible body action in every shot. Old podcast stories are skipped while TALK is on (`DOODLES_TALK=0` brings them back).
 - Picture: Leo left, Mia right, standing, knees up, room to move, no desk, no microphones.
 - Budget: `DOODLES_TALK_PER_DAY` (default 1 until the speed fix) so the free $30 lasts the month; the Modal spend limit is $0, so a used-up credit stops the engine and the old render takes over.
+
+## Failure and guards (2026-12-12 evening)
+- First daily TALK run: the Modal job timed out after 1 hour (about $2). Cause: InfiniteTalk's default `offload_model=True` moved the 14B model between GPU and CPU on every step. Fix: `--offload_model False` (L40S holds it).
+- Guards so it cannot happen again (`talk_make.py`):
+  1. Spend ledger `data/doodles/talk-spend.json`: every Modal GPU second is recorded by month (L40S $0.000553/s, modal.com/pricing).
+  2. Monthly cap `DOODLES_TALK_MONTH_USD` (default $25): if the next video would pass it, the old render is used, so the free $30 is never exceeded.
+  3. Per-video limit `DOODLES_TALK_MAX_GPU_MIN` (default 25 min). The Modal job's own timeout is set from the measured speed, so a slow run is stopped by Modal itself.
+  4. Video length limit `DOODLES_TALK_MAX_SECONDS` (default 40 s).
+  5. Speed is learned from the last good runs; until one is measured, the job gets at most 25 GPU minutes.
+- Tests: `tests/test_talk_guards.py`.
