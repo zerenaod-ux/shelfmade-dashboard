@@ -10,6 +10,9 @@ on:
       count:
         description: 'How many Doodles Shorts to make'
         default: '2'
+      talk_per_day:
+        description: 'Moving (TALK) videos allowed today'
+        default: '1'
 permissions:
   contents: write
 concurrency:
@@ -50,6 +53,7 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}   # TALK engine (owner 2026-12-12): free Modal credit, spend limit $0
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           DOODLES_GPU: L40S
+          DOODLES_TALK_PER_DAY: ${{ github.event.inputs.talk_per_day || '1' }}
           COUNT: ${{ github.event.inputs.count || (github.event_name == 'push' && '1') || '3' }}
         run: python doodles_engine/gh_doodles.py "$COUNT"
       - name: Keep held Shorts for diagnosis (never posted)
