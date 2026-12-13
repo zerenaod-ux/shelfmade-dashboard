@@ -5,14 +5,10 @@
   "blender-test": 2,
   "scene-factory": 1,
   "doodles-full": 2,
-  "doodles": 1
+  "doodles": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-01 06:05Z",
-   "msg": "yt-publish-shelfmade: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-01 17:17Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
@@ -248,9 +244,13 @@
   {
    "t": "12-13 21:59Z",
    "msg": "doodles: no safe automatic fix found"
+  },
+  {
+   "t": "12-13 22:23Z",
+   "msg": "doodles: no safe automatic fix found"
   }
  ],
- "at": "2026-12-13T21:59:33Z",
+ "at": "2026-12-13T22:23:24Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
