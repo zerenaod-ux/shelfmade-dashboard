@@ -27,3 +27,12 @@ Data: `data/analytics/shelfmade.json`, `data/analytics/mindlore.json` (collected
 ## Test window
 Two weeks, Dec 12 to Dec 26. Success = ShelfMade Shorts median above 20 views and MindLore December median holding above 40. Review on Dec 26.
 
+
+## MindLore: half proven, half new (owner, Dec 13, 4:27 PM CT)
+- Before: only 1 Short in 4 used the learned topic ranking, and that ranking only looked at themes not used lately, so it
+  rarely picked anything proven.
+- Now (`story_short.py` `proven_theme`): half of MindLore's Shorts write a NEW feeling or habit in the same style as one of
+  our own top Shorts (from `data/analytics/summary.json`, 120+ views, titles starting Why/How/You/Your). Today that means
+  "Why Altruism Makes Your Chest Warm" (745), "Why Old Scents Unlock Deep Memories" (348) and "Your Kids Expect Shock" (1,024).
+  The other half stay brand new ideas. The no-repeat rules still apply (different from the last 10 titles).
+- Each history item records `proven` (the Short it built on), so the review can compare proven vs new views.

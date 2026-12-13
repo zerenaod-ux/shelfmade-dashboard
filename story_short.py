@@ -27,6 +27,21 @@ def load(p, d):
     try: return json.loads(Path(p).read_text())
     except Exception: return d
 def hist(): return load(HIST, {'items': []})
+def proven_theme(h):
+    """A theme next to one of MindLore's own best Shorts: same kind of question, a different feeling or habit."""
+    try:
+        top = load(B / 'data/analytics/summary.json', {}).get('top', {}).get(BRAND) or []
+        hits = [x for x in top if int(x.get('views', 0)) >= 120 and re.match(r'(Why|How|Your?)\b', str(x.get('title', '')))]   # our own Shorts, not the old book readings
+        hits = [x for x in hits if not _blocked(str(x.get('title', '')), h)]
+        if not hits: return ''
+        x = random.choice(hits[:4]); title = re.sub(r'[^\w\s\'-]', '', str(x['title'])).strip()
+        _LEARN['on'] = title
+        print('proven theme next to:', title, x.get('views'), flush=True)
+        return ('a NEW everyday feeling or habit in the same style as our proven Short "%s" (%s views): '
+                'the same kind of question, but a different feeling, body part or habit; never repeat or reword that title' % (title, x.get('views')))
+    except Exception:
+        return ''
+_LEARN = {'on': ''}
 def pick_theme(h):
     used = [i.get('theme') for i in h['items'][-30:]]
     try:   # G4: a cloned winner idea goes first (MindLore)
@@ -44,7 +59,13 @@ def pick_theme(h):
         b = random.choice(cand); return '%s by %s' % (b['title'], b['author'])
     used = [i.get('theme') for i in h['items'][-60:]]
     cand = [t for t in THEMES if t not in used and not _blocked(t, h)] or [t for t in THEMES if t not in used] or THEMES
-    w = load(B / ('data/story-learn-%s.json' % BRAND), {}).get('theme') or {}   # learned from real views (story_learn.py); mostly exploration now (owner 2026-11-23: always new ideas)
+    # owner 2026-12-13: half of MindLore's Shorts build on what already got views, half stay brand new ideas.
+    # Before, only 1 in 4 used the learned ranking, and that ranking only looked at unused themes, so it rarely helped.
+    # The proven half writes a NEW feeling next to one of our own top Shorts (data/analytics/summary.json).
+    if random.random() < .5:
+        t = proven_theme(h)
+        if t: return t
+    w = load(B / ('data/story-learn-%s.json' % BRAND), {}).get('theme') or {}   # learned from real views (story_learn.py)
     if w and random.random() > .75:
         best = sorted(cand, key=lambda t: -float(w.get(t, 0)))
         if w.get(best[0]): return best[0]
@@ -108,7 +129,7 @@ def one(llm_call):
     out = {'book_id': sid, 'title': bk[0], 'author': bk[-1] if SM else '', 'brand': BRAND, 'story_short': True, 'public_title': str(d.get('public_title') or d['hook'])[:95], 'hook': d['hook'], 'thumbnail_headline': str(d.get('thumb', ''))[:40].upper(),
            'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp}
     OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
+    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))
     print('story_short: wrote', sid, '-', out['public_title'], flush=True)
     return sid
