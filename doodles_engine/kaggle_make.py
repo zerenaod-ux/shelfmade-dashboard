@@ -68,7 +68,7 @@ def main(work):
     t0 = time.time()
     # 2026-12-09: on Dec 9 the kernel sat "queued" for 3 hours (no free GPU) and held the runner. A queue that long
     # means Kaggle has no GPU for us now: give up after DOODLES_QUEUE_LIMIT_MIN (45) and let the same-day retry run.
-    queue_limit = float(os.environ.get('DOODLES_QUEUE_LIMIT_MIN', '90')   # 2026-12-13: night queues often pass 45 min; the job is free while queued) * 60
+    queue_limit = float(os.environ.get('DOODLES_QUEUE_LIMIT_MIN', '90')) * 60   # 2026-12-13: night queues often pass 45 min; the job is free while queued
     while True:
         time.sleep(40); s = kg('kernels', 'status', f'{USER}/{KERNEL}').lower(); log(s[-60:])
         if 'complete' in s: break
