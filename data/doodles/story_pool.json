@@ -13575,5 +13575,321 @@
   "format": "FAKE NEWS REPORT",
   "improv": false,
   "topic": "placebo effect (Leo feels better after fake medicine)"
+ },
+ {
+  "id": "small-chore-trophy-demand",
+  "title": "When One Tiny Chore Makes You Want A Trophy \ud83c\udfc6 Leo & Mia",
+  "concept": "Leo finishes one tiny chore and demands a gold trophy, while Mia gives him a sarcastic sticky note instead.",
+  "insight": "We all want massive praise for doing the bare minimum human task.",
+  "caption": "Bro thinks he cured disease because he threw away a napkin.",
+  "explain_shot": 3,
+  "place": "a bright home kitchen",
+  "shots": [
+   {
+    "scene": "Leo stands by a kitchen counter, waving both arms in the air while leaning back dramatically in a huff.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "snap",
+      "text": "I need a gold trophy for this."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "No, you just get a sticky note."
+     }
+    ]
+   },
+   {
+    "scene": "Mia steps closer, holding up a small yellow paper and pointing right at it with a smirk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "surprised",
+      "beat": "snap",
+      "text": "That's not a trophy, that's a threat."
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Look closer. It says you're special."
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs his own hair with both hands in mock shock, staring wide-eyed at the paper.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "Wait, who wrote this note?"
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "I did, obviously."
+     }
+    ]
+   },
+   {
+    "scene": "Leo nods firmly, crossing his arms and puffing his chest out in pure satisfaction.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "snap",
+      "text": "I will frame it right now."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "neutral",
+      "beat": "quick",
+      "text": "You are actually getting it matted."
+     }
+    ]
+   },
+   {
+    "scene": "Leo shakes his head side to side, waving one hand dismissively while pointing with the other.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "I need a custom laser cut."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "concerned",
+      "beat": "pause",
+      "text": "Laser cut? Seriously, we are done."
+     }
+    ]
+   },
+   {
+    "scene": "Mia rolls her eyes and throws both hands up, while Leo smirks and points right back at her.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "smug",
+      "beat": "snap",
+      "text": "It says I am a genius."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "You got out of chores today."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "Candidate 0 has a tighter flow and a funnier punchline that naturally resolves the chore argument.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 2
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "CALLBACK",
+  "improv": true,
+  "topic": "Leo feels proud of finishing one small chore and wants an award"
+ },
+ {
+  "id": "decision-fatigue-dinner-trap",
+  "title": "When Choosing Dinner Breaks Your Brain Completely \ud83e\udd2f Leo & Mia",
+  "concept": "Leo cannot choose dinner after a day of choices and loses his mind.",
+  "insight": "Decision fatigue makes even simple food choices feel like life-or-death court trials.",
+  "caption": "When you spend all day making choices and dinner breaks your brain.",
+  "explain_shot": 3,
+  "place": "a bright home kitchen",
+  "shots": [
+   {
+    "scene": "Leo stands leaning against the kitchen counter, rubbing his temples in utter defeat while Mia tosses an apple in the air.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "exhausted",
+      "beat": "snap",
+      "text": "Decision brain is completely cooked."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You picked a shirt. That's it."
+     }
+    ]
+   },
+   {
+    "scene": "Mia steps closer, pointing an accusing finger at Leo, who dramatically throws both hands up in defense.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Shirt is a warm-up event. Dinner is finals."
+     },
+     {
+      "who": "mia",
+      "feel": "confident",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Then I'm picking. Pizza. No debate."
+     }
+    ]
+   },
+   {
+    "scene": "Leo gasps loudly, clutching his chest and stepping back as if physically struck by the pizza suggestion.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "shocked",
+      "beat": "snap",
+      "text": "Wait, but what if I want tacos?"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Tacos are just lazy pizza."
+     }
+    ]
+   },
+   {
+    "scene": "Mia crosses her arms and smirks while Leo paces the kitchen floor, gesturing wildly at the walls.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "offended",
+      "beat": "snap",
+      "text": "That is disrespect against the tortilla."
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Tortilla hate is illegal in here."
+     }
+    ]
+   },
+   {
+    "scene": "Leo points a triumphant finger upward, pausing mid-stride, while Mia rolls her eyes and taps her foot.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "I was going to say sushi."
+     },
+     {
+      "who": "mia",
+      "feel": "unimpressed",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "Fine. Sushi. You're paying."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps back against the counter with wide eyes as Mia smiles smugly, pointing right at him.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "You didn't check the price first."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "pause",
+      "text": "Congratulations, that is decision fatigue."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue snaps back fast with highly relatable banter that resolves naturally at the end.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "decision fatigue",
+  "style": "v2",
+  "format": "RATING GAME",
+  "improv": true,
+  "topic": "decision fatigue (Leo cannot choose dinner after a day of choices)"
  }
 ]
