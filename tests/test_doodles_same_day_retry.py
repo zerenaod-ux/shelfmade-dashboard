@@ -53,7 +53,7 @@ def test_talk_mode_skips_old_podcast_stories(tmp_path, monkeypatch):
     used = tmp_path / "used.json"; used.write_text("[]")
     monkeypatch.setattr(gh_doodles, "POOL", pool); monkeypatch.setattr(gh_doodles, "USED", used)
     monkeypatch.setattr(dialogue_quality, "require_story", lambda s: None)
-    monkeypatch.setenv("DOODLES_TALK", "1")
+    monkeypatch.setenv("DOODLES_ACTION_STORIES", "1")
     assert [s["id"] for s in gh_doodles.unused()] == ["act"]
-    monkeypatch.setenv("DOODLES_TALK", "0")
+    monkeypatch.setenv("DOODLES_ACTION_STORIES", "0")
     assert [s["id"] for s in gh_doodles.unused()] == ["pod", "act"]

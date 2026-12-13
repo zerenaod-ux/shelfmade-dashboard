@@ -265,6 +265,22 @@ def render(work):
         except Exception as ex:print('align file unusable',_p.name,ex,flush=True)
     print('aligned lines:',len(align),flush=True)
     facegeo={}
+    # SPLIT (owner 2026-12-12): action shots play a moving clip of Leo and Mia (motion_SS.mp4, made from this shot's picture).
+    # Nothing is drawn on those frames (no mouths, eyes or rig) and the camera holds the full picture; talking shots stay as before.
+    MOTION={}
+    for _si in range(len(imgs)):
+        _mp=work/f'motion_{_si:02d}.mp4'
+        if not _mp.is_file():continue
+        try:
+            import cv2 as _cv
+            _cap=_cv.VideoCapture(str(_mp));_fr=[]
+            while True:
+                _ok,_f=_cap.read()
+                if not _ok:break
+                _fr.append(Image.fromarray(_cv.cvtColor(_f,_cv.COLOR_BGR2RGB)).resize(imgs[_si].size,Image.LANCZOS))
+            if len(_fr)>=12:MOTION[_si]=_fr
+        except Exception as _e:print('motion clip skipped',_si,_e,flush=True)
+    print('moving shots:',sorted(MOTION),flush=True)
     ls_clips={}
     _lj=work/'ls_in'/'jobs.json'
     if (work/'ls_out').is_dir() and _lj.is_file():
@@ -347,9 +363,11 @@ def render(work):
             z=cam['z']+pun+0.025*cam['pulse']+0.012*e
             fx+=0.004*math.sin(2*math.pi*0.35*tt)*0.15
             fy=((_fy-0.02) if _fy is not None else 0.43-(0.03 if active else 0))-0.004*e+0.004*math.sin(2*math.pi*0.27*tt)
-        img=imgs[si]
+        img=imgs[si];_mv=MOTION.get(si)
+        if _mv:img=_mv[min(len(_mv)-1,int((tt-sh['start'])/max(sh['end']-sh['start'],0.01)*len(_mv)))];z,fx,fy=1.0,0.5,0.5
         _real=bool(active) and isinstance(geo.get((si,active['who'])),dict) and 'open' in geo[(si,active['who'])]
-        if active and (active['si'],active['li']) in ls_clips:
+        if _mv:pass   # moving shot: the clip is shown as made
+        elif active and (active['si'],active['li']) in ls_clips:
             C=ls_clips[(active['si'],active['li'])];_k=min(len(C['fr'])-1,max(0,int((tt-active['start'])*25+0.5)));_wt=max(0.0,min(1.0,(tt-active['start']+0.02)/0.08,(active['end']+0.12-tt)/0.12))
             _a=np.array(img);_x,_y=C['xy'];_hh,_ww2=C['mask'].shape;_m=(C['mask']*_wt)[...,None]
             _a[_y:_y+_hh,_x:_x+_ww2]=(_a[_y:_y+_hh,_x:_x+_ww2].astype('float32')*(1-_m)+C['fr'][_k].astype('float32')*_m).clip(0,255).astype('uint8');img=Image.fromarray(_a)
@@ -377,7 +395,7 @@ def render(work):
                     _o=omap(mouth[_w])
                     if _o>0.01:
                         m_=(_G['mask']*(np.clip((_G['core']-(0.5+0.45*(1-_o))+0.08)/0.08,0,1) if 'core' in _G else min(1.0,_o)))[...,None];img=Image.fromarray((np.asarray(img).astype('float32')*(1-m_)+_G['open']*m_).clip(0,255).astype('uint8'))
-        if eyes and eg:
+        if eyes and eg and not _mv:
             _arr=None
             for _who in ('leo','mia'):
                 _E=eg.get((si,_who))
@@ -386,7 +404,7 @@ def render(work):
                 _ex=[ln['start']+0.04 for ln in sh['lines'] if ln['who']==_who and (ln['li']%2==1 or ln['si']%3==0)]
                 eyes.apply(_arr,_E,life[_who].blink(tt,_ex))
             if _arr is not None:img=Image.fromarray(_arr)
-        if PERFORMANCE:
+        if PERFORMANCE and not _mv:
             before=np.asarray(img);after=before;states={}
             for who in ('leo','mia'):
                 states[who]=performance.state(tt,who,timeline)
@@ -402,8 +420,8 @@ def render(work):
                     Image.fromarray(before).save(work/f'performance-before-{f//FPS:03d}.png')
                     Image.fromarray(after).save(work/f'performance-after-{f//FPS:03d}.png')
             img=Image.fromarray(after)
-        elif MOVE and facegeo.get(si):img=head_move(img,tt,e,facegeo[si],active['who'] if active else None)
-        if PERFORMANCE:
+        elif MOVE and facegeo.get(si) and not _mv:img=head_move(img,tt,e,facegeo[si],active['who'] if active else None)
+        if PERFORMANCE and not _mv:
             # Keep both faces on screen so the listener's acting can be judged.
             # 2026-12-10 (vidIQ: 66 s of one locked wide shot lost viewers): both faces stay in frame, but every shot cuts to its
             # own framing, the camera leans a little toward the speaker, and each line starts with a small punch-in.

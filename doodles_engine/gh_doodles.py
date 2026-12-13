@@ -22,7 +22,7 @@ def fits_rules(s):
 
 def unused():
     used = set(jl(USED, [])); ok = [s for s in jl(POOL, []) if s.get('style') == 'v2' and s.get('dialogue_policy') == __import__('dialogue_quality').POLICY and s['id'] not in used and fits_rules(s)]
-    if os.environ.get('DOODLES_TALK', '1') == '1': ok = [s for s in ok if s.get('place')]   # TALK (2026-12-12): only the new action-comedy stories (they name their place); old podcast stories wait
+    if os.environ.get('DOODLES_ACTION_STORIES', '1') == '1': ok = [s for s in ok if s.get('place')]   # TALK (2026-12-12): only the new action-comedy stories (they name their place); old podcast stories wait
     return ok   # owner 2026-11-10: only the new simple/funny style is produced (old stories archived in story_pool_old.json)
 FAILS = DATA / 'fails.json'; KSTAT = DATA / 'kaggle-status.json'
 
@@ -139,10 +139,13 @@ def main():
         talked = False
         tc = jl(str(DATA / 'talk-count.json'), {}); today = datetime.date.today().isoformat()
         cap = int(os.environ.get('DOODLES_TALK_PER_DAY', '1'))   # the free $30 a month must last the whole month
-        if os.environ.get('DOODLES_TALK', '1') == '1' and os.environ.get('MODAL_TOKEN_ID') and tc.get(today, 0) < cap:
+        if os.environ.get('DOODLES_TALK', '0') == '1' and os.environ.get('MODAL_TOKEN_ID') and tc.get(today, 0) < cap:   # off: too slow (2026-12-12)
             talked = run(HERE / 'talk_make.py', work).returncode == 0 and (work / 'short.mp4').is_file()
             tc[today] = tc.get(today, 0) + 1; (DATA / 'talk-count.json').write_text(json.dumps({k: v for k, v in tc.items() if k >= today}))
             log('TALK engine', 'made the video' if talked else 'failed; using the old render')
+        # SPLIT (owner 2026-12-12, after TALK was too slow 3 times): moving clips for the action shots only; talking shots keep matched mouths.
+        if not talked and os.environ.get('DOODLES_SPLIT', '1') == '1' and os.environ.get('MODAL_TOKEN_ID'):
+            log('SPLIT action clips', 'ready' if run(HERE / 'action_make.py', work).returncode == 0 else 'failed; all shots stay still')
         if not talked and run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
         def render_once(safe):
             if (work / 'short.mp4').is_file():   # keep the first render and its eye report for diagnosis (2026-12-08)
