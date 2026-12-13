@@ -6,14 +6,11 @@
   "scene-factory": 1,
   "doodles-full": 2,
   "publisher-mindlore": 2,
-  "retitle": 2
+  "retitle": 2,
+  "shelfmade-whiteboard": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "11-29 20:27Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "11-30 00:44Z",
    "msg": "bio-page: no safe automatic fix found"
@@ -249,9 +246,13 @@
   {
    "t": "12-13 03:49Z",
    "msg": "retitle: no safe automatic fix found"
+  },
+  {
+   "t": "12-13 05:13Z",
+   "msg": "shelfmade-whiteboard: no safe automatic fix found"
   }
  ],
- "at": "2026-12-13T03:49:54Z",
+ "at": "2026-12-13T05:13:27Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
