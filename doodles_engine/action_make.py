@@ -11,6 +11,16 @@ NEG = ('talking, open mouth, teeth, lip movement, static, frozen, blurry, deform
        'extra limbs, morphing, new room, scene change, text, watermark')
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 
+def faces_ok(path, n=8):
+    import cv2, fastlip
+    cap = cv2.VideoCapture(str(path)); tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1; good = 0
+    for k in range(n):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(k * (tot - 1) / max(1, n - 1))); ok, f = cap.read()
+        if not ok: continue
+        rgb = cv2.cvtColor(f, cv2.COLOR_BGR2RGB); faces = fastlip.detect(rgb); W = rgb.shape[1]
+        good += bool(fastlip.pick(faces, 'leo', W)) and bool(fastlip.pick(faces, 'mia', W))
+    return good >= n - 2
+
 def pick(st):
     """Every other shot is an action shot, starting with the hook; at most 3 per video."""
     return [i for i, _ in enumerate(st['shots']) if i % 2 == 0][:int(os.environ.get('DOODLES_ACTION_SHOTS', '3'))]
@@ -33,6 +43,8 @@ def main(work):
     txt = r.stdout + r.stderr; log('\n'.join(x for x in txt.splitlines() if x.lstrip().startswith('[') or 'GPU job' in x or 'Error' in x)[-3000:])
     import re
     m = re.search(r'GPU job seconds: (\d+)', txt); gpu_s = int(m.group(1)) if m else int(min(time.time() - t, float(os.environ['DOODLES_ACTION_TIMEOUT'])))
+    for p in sorted(work.glob('motion_*.mp4')):   # FACE_CHECK: both faces must be found in most frames, or that shot stays still
+        if not faces_ok(p): log('dropped', p.name, '(faces not steady)'); p.unlink()
     made = sorted(p.name for p in work.glob('motion_*.mp4'))
     T.charge(L, gpu_s, 0.0, bool(made), f'action clips {made}')
     if not made: raise SystemExit('no action clips: ' + txt[-600:])

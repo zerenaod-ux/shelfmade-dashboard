@@ -63,10 +63,11 @@ def track(crops,fps):
     # 2026-12-09: a moving eyebrow touches the bridge zone for single frames; paint over the nose lasts. Count runs.
     r['problems']=(['changes over the nose between the eyes'] if best>=LIMITS['bad_bridge_frames'] else [])+(['eyes do not keep their shape'] if r['unsettled']>LIMITS['unsettled'] else [])
     return r
-def audit_video(path,shots,step=2):
+def audit_video(path,shots,step=2,skip=()):
     """shots: [(start,end)] seconds. Returns a report with 'errors'; raises when the video cannot be measured at all."""
     cap=cv2.VideoCapture(str(path));fps=cap.get(cv2.CAP_PROP_FPS) or 30;rows=[];errors=[];measured=0
     for si,(a,b) in enumerate(shots):
+        if si in skip:continue   # SPLIT 2026-12-12: a moving action clip changes every frame by design; it is checked by action_make instead
         f0,f1=int(math.ceil(a*fps))+2,int(b*fps)-2
         if f1-f0<int(fps*0.6):continue
         # 2026-12-09: follow the face through the shot. A single crop from the median landmark could not follow a head
@@ -111,7 +112,7 @@ def mouth_failures(flags,shots):
         if shots and n*2>=shots and n>=2:out.append(f'{who}: mouth drawn open in {n} of {shots} shots')
     return out
 def check(work):
-    work=Path(work);shots=json.loads((work/'shot-times.json').read_text());report=audit_video(work/'short.mp4',shots)
+    work=Path(work);shots=json.loads((work/'shot-times.json').read_text());skip={i for i in range(len(shots)) if (work/f'motion_{i:02d}.mp4').is_file()};report=audit_video(work/'short.mp4',shots,skip=skip)
     flags=json.loads((work/'mouth_flags.json').read_text()) if (work/'mouth_flags.json').is_file() else []
     report['mouth_errors']=mouth_failures(flags,len(shots));(work/'eye-audit.json').write_text(json.dumps(report,indent=1));return report
 def gate(work,render,log=print,checker=None):
