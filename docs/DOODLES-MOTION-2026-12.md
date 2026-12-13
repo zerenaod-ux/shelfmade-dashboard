@@ -69,3 +69,4 @@ Owner: "implement with the system... not just a podcast... funny things that go 
 - Fix: action stories had 12 short turns and 67 words; the voices took 44 s and the story was held for length. Action stories (they name a `place`) now use 50 to 60 words in at most 10 turns.
 - Fix: Kaggle's free GPU queue often passes 45 min at night; the wait limit is now 90 min (`DOODLES_QUEUE_LIMIT_MIN`).
 - Modal spend so far in December: $6.44 of the $30 free credit (guards cap it at $25).
+- 2026-12-13: the Kaggle lip-sync GPU sat queued for 1.5 to 3 hours on several runs. After 20 min queued (`DOODLES_LS_QUEUE_MIN`), the queued notebook is released and the talking shots use the built-in mouth sync on still frames, which is safe on stills.
