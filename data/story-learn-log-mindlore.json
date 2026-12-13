@@ -3213,6 +3213,65 @@
     "live"
    ],
    "props": []
+  },
+  {
+   "id": "st-261213-09245",
+   "look": "live-demo",
+   "title": "Why You Hear Your Name in Noise \ud83d\udc42",
+   "theme": "why your name catches your ear in a noisy room",
+   "acts": [
+    "before_after",
+    "chat",
+    "icon_burst",
+    "meter",
+    "reaction",
+    "timeline"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261213-429db",
+   "look": "live-demo",
+   "title": "Why We Dream While We Sleep \ud83d\udca4",
+   "theme": "sleep",
+   "acts": [
+    "before_after",
+    "countdown",
+    "counter",
+    "flow",
+    "icon_burst",
+    "notif",
+    "reaction",
+    "scale",
+    "timeline",
+    "versus",
+    "zoom"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
+  },
+  {
+   "id": "st-261213-d49eb",
+   "look": "live-demo",
+   "title": "Why Scrolling Makes Your Head Hurt \ud83d\udcf1",
+   "theme": "social media comparison",
+   "acts": [
+    "countdown",
+    "counter",
+    "meter",
+    "reaction",
+    "scale",
+    "versus"
+   ],
+   "bgs": [
+    "live"
+   ],
+   "props": []
   }
  ]
 }
