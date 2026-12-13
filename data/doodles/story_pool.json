@@ -12954,5 +12954,626 @@
   "format": "ARGUMENT",
   "improv": true,
   "topic": "sunk cost (Leo keeps watching a terrible movie because he paid)"
+ },
+ {
+  "id": "we-need-to-talk-panic",
+  "title": "When Someone Uses The Four Scariest Words Leo & Mia \ud83d\ude31",
+  "concept": "Leo finds a coffee mug with his name horribly misspelled and panics about a barista blacklist",
+  "insight": "Overreacting to a minor typo turns a simple morning coffee run into an imaginary ban",
+  "caption": "When a coffee typo ruins your whole morning",
+  "explain_shot": 3,
+  "place": "a bright home kitchen with a wooden table",
+  "shots": [
+   {
+    "scene": "Leo stands behind the wooden table, holding a coffee mug with wide eyes, and ducks down behind the counter.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Every single time! They spelled my name wrong."
+     }
+    ]
+   },
+   {
+    "scene": "Mia stands next to Leo, tossing a tea bag over her shoulder and crossing her arms.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "bored",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "It's just a cup of tea, dude."
+     }
+    ]
+   },
+   {
+    "scene": "Leo jumps up waving both arms in the air, leaning across the table toward Mia.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "shocked",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Banned from the coffee shop forever!"
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "That's not how a coffee shop works, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps forward, resting his forehead on the edge of the wooden table.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "listener_feel": "concerned",
+      "beat": "pause",
+      "text": "Wait, then who wrote Lyle on the lid?"
+     },
+     {
+      "who": "mia",
+      "feel": "proud",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Dev, because you mumble your order."
+     }
+    ]
+   },
+   {
+    "scene": "Leo pops back up, pointing a finger directly at Mia while spinning halfway around.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "surprised",
+      "beat": "quick",
+      "text": "I do not mumble! Check the receipt!"
+     },
+     {
+      "who": "mia",
+      "feel": "calm",
+      "listener_feel": "neutral",
+      "beat": "snap",
+      "text": "You literally whispered, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo grabs his own hair with both hands and stomps his foot, while Mia smirks at the camera.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "My brain just autocompleted the exile!"
+     },
+     {
+      "who": "mia",
+      "feel": "playful",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures their dynamic instantly with snappy banter about everyday overreactions.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": true,
+  "topic": "Leo reads 'we need to talk' and imagines the worst"
+ },
+ {
+  "id": "spotlight-effect-callback",
+  "title": "When everyone saw your tiny mistake \ud83d\ude33 Leo & Mia",
+  "concept": "Leo is convinced an entire street witnessed his small zipper mishap, and Mia proves nobody cares.",
+  "insight": "We assume we are the main character in everyone else's movie, but people are just extras in their own.",
+  "caption": "Admit it. You do this too.",
+  "explain_shot": 3,
+  "place": "a busy city crosswalk",
+  "shots": [
+   {
+    "scene": "Leo is walking past a coffee shop, suddenly freezing in place and clutching his jacket with wide worried eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "beat": "snap",
+      "text": "Every single person just saw that mistake."
+     }
+    ]
+   },
+   {
+    "scene": "Mia walks up, sipping her tea, looking entirely unbothered while Leo ducks behind a rubbish bin.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "curious",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Saw what? Your shoelace?"
+     },
+     {
+      "who": "leo",
+      "feel": "worried",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "No! My jacket is totally inside out!"
+     }
+    ]
+   },
+   {
+    "scene": "Leo points frantically at a passing pedestrian who completely ignores them and walks past.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "neutral",
+      "beat": "normal",
+      "text": "He didn't even look at you once."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "He was definitely judging my whole life."
+     }
+    ]
+   },
+   {
+    "scene": "Mia steps in front of Leo, waving both arms to block his view of the street.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "surprised",
+      "beat": "pause",
+      "text": "Nobody cares about your jacket, Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slowly straightens up, letting out a massive sigh of relief while fixing his collar.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "relieved",
+      "listener_feel": "warm",
+      "beat": "quick",
+      "text": "Wait. Are you actually sure about that?"
+     },
+     {
+      "who": "mia",
+      "feel": "smug",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Positive they do not."
+     }
+    ]
+   },
+   {
+    "scene": "Mia instantly points a finger at Leo's messy hair with a wicked grin, ruining his peace.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "excited",
+      "listener_feel": "surprised",
+      "beat": "snap",
+      "text": "Oh wait, your messy hair is hilarious."
+     },
+     {
+      "who": "leo",
+      "feel": "panicked",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You just said nobody cares!"
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "neutral",
+      "beat": "snap",
+      "text": "I lied."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 9,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It features a fast, snappy back-and-forth that captures authentic best friend dynamic and a hilarious punchline.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 9,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "spotlight effect",
+  "style": "v2",
+  "format": "CALLBACK",
+  "improv": false,
+  "topic": "spotlight effect (Leo is sure everyone noticed his tiny mistake)"
+ },
+ {
+  "id": "one-rude-comment-ruins-day-mom-photo",
+  "title": "When One Rude Comment Ruins Your Day \ud83d\ude24 Leo & Mia",
+  "concept": "Leo fixates on a single negative comment while ignoring a dozen nice ones.",
+  "insight": "Our brains cling to negativity and ignore praise.",
+  "caption": "Twelve nice messages mean nothing when one guy speaks the truth.",
+  "explain_shot": 3,
+  "place": "a bright home kitchen",
+  "shots": [
+   {
+    "scene": "Leo and Mia are standing in a bright home kitchen with a coffee mug on the counter. Leo stomps his foot in frustration, while Mia crosses her arms and rolls her eyes.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "snap",
+      "text": "Did you hear what that guy just said?"
+     },
+     {
+      "who": "mia",
+      "feel": "curious",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "Wait, which guy?"
+     }
+    ]
+   },
+   {
+    "scene": "In the same kitchen, Leo throws both hands up in the air and groans. Mia leans against the counter, pointing a finger at him with a smirk.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "quick",
+      "text": "You know exactly who."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "The one commenting on your mom's vacation photo?"
+     }
+    ]
+   },
+   {
+    "scene": "Standing together by the counter, Leo ducks his head in embarrassment and ducks behind his hand. Mia waves her hand dismissively and laughs quietly.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "mortified",
+      "beat": "quick",
+      "text": "He said my haircut looks like a hedge."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "warm",
+      "beat": "snap",
+      "text": "Okay but it does look like a hedge."
+     }
+    ]
+   },
+   {
+    "scene": "In the same kitchen, Leo points a finger directly at Mia in mock outrage. Mia grabs the coffee mug and takes a slow sip.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "quick",
+      "text": "Twelve nice comments, one rude one, boom."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "Which nice comments?"
+     }
+    ]
+   },
+   {
+    "scene": "Leo slumps his shoulders downward against the kitchen counter, looking defeated. Mia gestures broadly with the coffee mug in her hand.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "quick",
+      "text": "The hey ones from my grandma."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Grandma doesn't count."
+     }
+    ]
+   },
+   {
+    "scene": "Leo spins around in place with a dramatic sigh. Mia points at him and smiles warmly as the scene freezes.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defeated",
+      "beat": "pause",
+      "text": "My whole day is ruined."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 8,
+   "hook": 8,
+   "spoken": 9,
+   "relatable": 9,
+   "ending": 8,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It perfectly captures the relatable spiral of fixating on one hater over multiple nice comments with fast, natural banter.",
+   "scores": {
+    "i": 0,
+    "funny": 8,
+    "hook": 8,
+    "spoken": 9,
+    "relatable": 9,
+    "ending": 8,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "plain",
+  "idea": "",
+  "style": "v2",
+  "format": "CALLBACK",
+  "improv": true,
+  "topic": "one rude comment ruins Leo's whole day even after ten nice ones"
+ },
+ {
+  "id": "fake-medicine-news-desk",
+  "title": "When Fake Medicine Totally Cures Your Fake Cold \ud83d\udc8a Leo & Mia",
+  "concept": "Leo takes plain sugar pills and acts like he is cured by magic.",
+  "insight": "Fake medicine works wonders when you just want attention.",
+  "caption": "When fake pills cure your fake cold. Admit it. You do this too.",
+  "explain_shot": 3,
+  "place": "a bright TV news studio with a shiny anchor desk",
+  "shots": [
+   {
+    "scene": "Leo and Mia stand behind a shiny news desk with a coffee mug, leaning forward with dramatic reporter faces.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "dramatic",
+      "beat": "snap",
+      "text": "My cold is totally gone. Pure science."
+     },
+     {
+      "who": "mia",
+      "feel": "skeptical",
+      "listener_feel": "curious",
+      "beat": "quick",
+      "text": "It was just a breath mint."
+     }
+    ]
+   },
+   {
+    "scene": "Leo slams both hands flat on the news desk and glares at Mia.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "beat": "snap",
+      "text": "I feel elite."
+     },
+     {
+      "who": "mia",
+      "feel": "amused",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "You basically licked a chalk piece."
+     }
+    ]
+   },
+   {
+    "scene": "Mia points a pen directly at Leo while shaking her head slowly.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "sarcastic",
+      "beat": "pause",
+      "text": "Breaking news. You are completely faking it."
+     },
+     {
+      "who": "leo",
+      "feel": "defensive",
+      "listener_feel": "skeptical",
+      "beat": "quick",
+      "text": "I can run marathons now."
+     }
+    ]
+   },
+   {
+    "scene": "Leo stands up halfway and waves both arms in the air like a proud athlete.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "proud",
+      "beat": "snap",
+      "text": "Zero symptoms left."
+     },
+     {
+      "who": "mia",
+      "feel": "deadpan",
+      "listener_feel": "neutral",
+      "beat": "quick",
+      "text": "You literally coughed five seconds ago."
+     }
+    ]
+   },
+   {
+    "scene": "Mia pinches the bridge of her nose and sighs deeply behind the news desk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "tired",
+      "beat": "pause",
+      "text": "This is ridiculous."
+     },
+     {
+      "who": "leo",
+      "feel": "smug",
+      "listener_feel": "amused",
+      "beat": "quick",
+      "text": "Just call me Dr. Leo."
+     }
+    ]
+   },
+   {
+    "scene": "Leo leans in close to the camera while Mia rolls her eyes and looks away.",
+    "focus": "both",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "excited",
+      "beat": "snap",
+      "text": "The power of the mind is so real."
+     },
+     {
+      "who": "mia",
+      "feel": "warm",
+      "listener_feel": "amused",
+      "beat": "snap",
+      "text": "Congratulations, that is literally just the placebo effect."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 7,
+   "hook": 8,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "It captures the classic dynamic of Leo's dramatic self-delusion meeting Mia's instant reality check.",
+   "scores": {
+    "i": 0,
+    "funny": 7,
+    "hook": 8,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "placebo effect",
+  "style": "v2",
+  "format": "FAKE NEWS REPORT",
+  "improv": false,
+  "topic": "placebo effect (Leo feels better after fake medicine)"
  }
 ]
