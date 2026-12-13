@@ -105,3 +105,12 @@ class DialogueTests(unittest.TestCase):
      # A later shortening changes measured duration; no automatic silent padding is added.
      self.assertLess(renderer.build(p)[2],total)
 if __name__=='__main__':unittest.main()
+
+
+class ActionStoryLength(unittest.TestCase):
+ """2026-12-13: an action story with 12 turns and 67 words spoke for 44 s and was held; action stories use 50-60 words, at most 10 turns."""
+ def test_action_story_limits(self):
+  s=story();s['place']='a sunny park'
+  self.assertTrue(any('at most 10 turns' in e for e in q.story_errors(s)))
+  for sh in s['shots'][:2]:sh['lines']=sh['lines'][:1]
+  self.assertFalse(any('turns' in e or 'spoken words' in e for e in q.story_errors(s)))

@@ -61,3 +61,11 @@ Owner: "implement with the system... not just a podcast... funny things that go 
   4. Video length limit `DOODLES_TALK_MAX_SECONDS` (default 40 s).
   5. Speed is learned from the last good runs; until one is measured, the job gets at most 25 GPU minutes.
 - Tests: `tests/test_talk_guards.py`.
+
+## SPLIT engine (2026-12-12 night) and fixes (2026-12-13)
+- TALK (move + talk in one model) measured: model load 40 s, then about 5 minutes of GPU for every 3 seconds of video (4 steps x 71 s). A 37 s video needs about 75 min (~$2.50). Turned off (`DOODLES_TALK=0`).
+- SPLIT (`action_make.py`, `motion_modal/action.py`): Wan2.2-TI2V-5B makes moving clips for shots 1, 3 and 5 (mouths closed, voices over); the other shots keep the old lip-synced close-ups. First run: 3 clips in 405 GPU seconds, $0.24.
+- Fix: the eye check was built for still pictures and held the first SPLIT video for "eyes changing" in the moving shots. It now skips moving shots; each moving clip must keep both faces in most frames instead, or that shot stays still.
+- Fix: action stories had 12 short turns and 67 words; the voices took 44 s and the story was held for length. Action stories (they name a `place`) now use 50 to 60 words in at most 10 turns.
+- Fix: Kaggle's free GPU queue often passes 45 min at night; the wait limit is now 90 min (`DOODLES_QUEUE_LIMIT_MIN`).
+- Modal spend so far in December: $6.44 of the $30 free credit (guards cap it at $25).
