@@ -23,14 +23,14 @@
   {
    "id": "battery",
    "text": "Mia's phone is always at 3% battery at the worst moment",
-   "uses": 4,
-   "last": 19
+   "uses": 5,
+   "last": 25
   },
   {
    "id": "minute",
    "text": "Leo says 'just one more minute' and it is never one minute",
-   "uses": 4,
-   "last": 20
+   "uses": 5,
+   "last": 26
   },
   {
    "id": "gerald",
@@ -47,14 +47,14 @@
   {
    "id": "dev",
    "text": "the barista writes Leo's name wrong on the cup, again",
-   "uses": 3,
-   "last": 17
+   "uses": 4,
+   "last": 23
   },
   {
    "id": "scoreboard",
    "text": "Mia announces her 'I told you so' scoreboard",
-   "uses": 3,
-   "last": 18
+   "uses": 4,
+   "last": 24
   }
  ],
  "catch": {
@@ -322,6 +322,54 @@
    "concept": "Leo proudly claims someone was waving directly at him, while Mia realizes it was meant for the invisible dog behind him.",
    "gag": "greg",
    "callback": false,
+   "milestone": false,
+   "season": 3,
+   "date": "2026-12-13"
+  },
+  {
+   "n": 23,
+   "kind": "short",
+   "id": "optimism-bias-news-desk-spill",
+   "title": "When You Think Bad Things Won't Happen \ud83e\udd26\u200d\u2642\ufe0f",
+   "concept": "Leo acts like disaster is impossible right before causing one.",
+   "gag": "dev",
+   "callback": true,
+   "milestone": false,
+   "season": 3,
+   "date": "2026-12-13"
+  },
+  {
+   "n": 24,
+   "kind": "short",
+   "id": "fake-laugh-caught-goldfish",
+   "title": "When You Fake Laugh At The Wrong Time \ud83d\ude2c Leo & Mia",
+   "concept": "Nodding along to something you didn't actually hear.",
+   "gag": "scoreboard",
+   "callback": false,
+   "milestone": false,
+   "season": 3,
+   "date": "2026-12-13"
+  },
+  {
+   "n": 25,
+   "kind": "short",
+   "id": "mere-exposure-song-rating",
+   "title": "When You End Up Loving The Worst Song Leo & Mia \ud83c\udfa7",
+   "concept": "Leo caught humming the worst song ever.",
+   "gag": "battery",
+   "callback": true,
+   "milestone": true,
+   "season": 3,
+   "date": "2026-12-13"
+  },
+  {
+   "n": 26,
+   "kind": "short",
+   "id": "fake-award-show-dramatic-sigh",
+   "title": "When You Win An Award For Sighing Too Much \ud83d\ude44 Leo & Mia",
+   "concept": "Leo is presented with a fake homemade trophy for his heavy sighing habit, leading to an over-the-top acceptance speech.",
+   "gag": "minute",
+   "callback": true,
    "milestone": false,
    "season": 3,
    "date": "2026-12-13"
