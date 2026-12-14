@@ -1,0 +1,69 @@
+{
+ "topic": "throttle",
+ "title": "This is not the gas pedal",
+ "style": "toon",
+ "captions": "karaoke",
+ "keywords": [
+  {
+   "word": "THROTTLE",
+   "beat": "reveal",
+   "at": "throttle"
+  },
+  {
+   "word": "AIR",
+   "beat": "press",
+   "at": "air"
+  },
+  {
+   "word": "FUEL",
+   "beat": "fuel",
+   "at": "fuel"
+  }
+ ],
+ "beats": [
+  {
+   "action": "hook",
+   "say": "This is not the gas pedal. Your foot never touches one single drop of gas."
+  },
+  {
+   "action": "reveal",
+   "say": "It only pulls a thin cable, and that cable opens something called the throttle."
+  },
+  {
+   "action": "flap",
+   "say": "The throttle is a round metal flap inside the engine's air pipe. Think of it as a tiny swinging door."
+  },
+  {
+   "action": "press",
+   "say": "Press the pedal, and the flap tips open. Air rushes in, faster and faster!"
+  },
+  {
+   "action": "fuel",
+   "say": "A little computer counts all that air, then squirts in just enough fuel to match it."
+  },
+  {
+   "action": "push",
+   "say": "More air plus more fuel makes a bigger bang, a bigger push on the piston, so the crank spins faster."
+  },
+  {
+   "action": "speed",
+   "say": "Faster crank, faster wheels, and the whole car speeds up."
+  },
+  {
+   "action": "release",
+   "say": "Let go, the flap snaps shut, and the air slows down. So it's really an air pedal, not a gas pedal."
+  }
+ ],
+ "red_x": [
+  {
+   "beat": "hook",
+   "at": "not",
+   "for": 2.6
+  },
+  {
+   "beat": "release",
+   "at": "not",
+   "for": 2.2
+  }
+ ]
+}

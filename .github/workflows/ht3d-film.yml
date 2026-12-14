@@ -17,12 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: test -f "scripts/ht3d/${{ inputs.topic }}.json" && test -f "motion_modal/scenes/${{ inputs.topic }}.py"
-      - run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install --quiet modal kokoro-onnx==0.6.1 soundfile
+      - run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install --quiet modal kokoro-onnx==0.6.1 soundfile pillow numpy
       - run: python tools/ht3d_voice.py "scripts/ht3d/${{ inputs.topic }}.json" work work
       - env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: modal run motion_modal/ht3d_film.py --scene "${{ inputs.topic }}" --timeline work/timeline.json --out work/film.mp4 --samples ${{ inputs.samples }} --chunks ${{ inputs.chunks }}
-      - run: python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
+      - env: {HT3D_TOPIC: "${{ inputs.topic }}"}
+        run: python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) --title "How It Ticks 3D - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted)" --prerelease
