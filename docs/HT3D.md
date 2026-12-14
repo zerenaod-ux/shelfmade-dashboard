@@ -52,3 +52,19 @@ Sound: part names decide the sound (tools/ht3d_parts_foley.py). Dog, books, toas
 | gate_arm, cuckoo_clock | | | | Scripts only; scenes not written. |
 
 Running total for batch 2: 6553 GPU s delivered ($1.35), plus GPU time lost in the runs that the spend limit stopped.
+
+## Free CPU path on GitHub (2026-12-14, after Modal credit ran out)
+- Workflow `ht3d-film-cpu.yml`: Kokoro voice, then N parallel CPU jobs (Blender 4.2.3, Cycles CPU, same samples 40,
+  resolution and denoiser as the Modal L4 path), a motion pass for per-part sounds, then join + sound + title badge,
+  released as `ht3d-<topic>-<run>` titled "(CPU)". Cost $0 (public repo).
+- Look check (frames mode, run 49416342871): toaster frames 120, 600 and 1000 on CPU vs the Modal film differ by
+  1.1 to 7.7 mean pixel levels out of 255 (denoiser noise only); same lighting and materials. Passed.
+- Measured CPU time per frame at 40 samples on a 4-core runner: toaster ~92 s, cuckoo clock ~68 s, gate arm ~33 s.
+  A ~1,200-frame film split over 8 jobs takes about 2 to 4 hours.
+- Chaining: input `next` (comma list) starts the next topic when one finishes, so two chains of 8 jobs run at once
+  and leave room in the free plan's 20 jobs for the daily runs. Started 23:33 UTC: egg_timer > toilet_siphon >
+  dog_leash > disc_brake, and power_window > deadbolt > gate_arm > cuckoo_clock.
+- Delivery: content-engine `ht3d-cpu-deliver.yml` (every 30 min) picks up each "(CPU)" release, checks length
+  (>= 97% of the timeline, 40 to 62 s) and sound, copies it to gh-pages, adds the videos.json entry (topic_key
+  ends in -3d) and opens a scene-review card with labels scene-review and checks-ok only. Queue and titles:
+  content-engine data/scenes/ht3d-cpu-queue.json.
