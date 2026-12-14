@@ -1,9 +1,12 @@
 """How It Ticks 3D (owner 2026-12-14): join the Blender film, the narration and big readable captions.
 Captions are short phrases (up to 3 words, sized to fit the width) timed inside each spoken line; the hook title shows for the first seconds.
 Usage: python tools/ht3d_mux.py film.mp4 voice.wav timeline.json out.mp4"""
-import json, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 
+# Owner rule (2026-12-11, again 2026-12-14): How It Ticks videos carry NO subtitles or title text. The motion itself must
+# grab people in the first 1 to 2 seconds. HT3D_CAPTIONS=1 brings the captions back (same switch idea as CE_SPEECH_CAPTIONS).
+CAPTIONS = os.environ.get("HT3D_CAPTIONS") == "1"
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
 
@@ -24,6 +27,10 @@ def main(film, voice, timeline, out):
         f = d / f'c{k}.txt'; f.write_text(t); k += 1
         filters.append(f"drawtext=fontfile={FONT}:textfile={f}:fontcolor=white:fontsize={size}:borderw=5:bordercolor=black@0.9"
                        f":x=(w-text_w)/2:y={y}:enable='between(t,{a:.2f},{b:.2f})'")
+    if not CAPTIONS:
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', film, '-i', voice, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                        '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
+        print('MUXED (no captions, owner rule)', out); return
     words = tl['title'].split(); half = (len(words) + 1) // 2
     text(' '.join(words[:half]), 0, 2.8, 150, 54); text(' '.join(words[half:]), 0, 2.8, 215, 54)
     for b in tl['beats']:
