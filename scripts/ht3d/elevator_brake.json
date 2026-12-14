@@ -1,0 +1,14 @@
+{
+ "topic": "elevator_brake",
+ "title": "Why an elevator can't just fall",
+ "beats": [
+  {"action": "problem", "say": "This elevator hangs on steel ropes, high up a dark shaft. So what happens if the ropes snap? Does it just fall?"},
+  {"action": "shaft", "say": "Look around the shaft. The car rides on two tall steel rails, one on each side."},
+  {"action": "governor", "say": "Way up top spins a wheel called the governor. A thin cable loops around it, and the car pulls it along."},
+  {"action": "secret", "say": "Here is the secret. On the wheel sit two little weights. The faster it spins, the farther they swing out."},
+  {"action": "fall", "say": "Now the ropes snap! The car speeds up, the wheel spins too fast, and a weight flies out and hooks the frame."},
+  {"action": "grab", "say": "The wheel stops, so the cable stops. It yanks two steel wedges up, and they squeeze the rails."},
+  {"action": "stop", "say": "The car slides a little and stops, safe. No power and no motor needed."},
+  {"action": "loop", "say": "So every elevator carries its own brakes, just waiting for the day it falls."}
+ ]
+}
