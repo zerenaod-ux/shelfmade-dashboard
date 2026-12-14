@@ -35,3 +35,20 @@ Run the `ht3d-film` workflow with `topic=<topic>`. It does four things:
 - 3D only. No 2D or flat cartoon look ("style": "toon" is retired).
 - No subtitles, top or bottom, and no word pop-ins. Only the 3 to 4 word title badge at the top.
 - Next films: 40 to 60 seconds, more creative cameras and faster movement, new ideas never done before.
+
+## Second 3D batch (2026-12-14 evening, owner yes at 4:13 PM CT)
+New helpers in `ht3d_common.py`: `studio` (soft key, rim and fill on a seamless floor), `xray` (see-through shells),
+`brushed`, `plastic`, `slow` (slow-motion window), `orbit` and `dolly` (moving cameras), `tube` (pipes, hoses, water that
+fills along a curve), `place_between`, `shake`, `breathe`. Quick CPU check without the voice:
+`python3 tools/ht3d_fake_timeline.py scripts/ht3d/<t>.json tl.json` (about 3.15 words a second, matches Kokoro).
+Sound: part names decide the sound (tools/ht3d_parts_foley.py). Dog, books, toast, seat and gas specks ('pup', 'book',
+'slice', 'seat', 'mist') are silent; 'gas' hisses; 'bub' gurgles. Avoid 'strip' (rip), 'chain' (rumble), 'dog' (ratchet).
+
+| Topic | Length | GPU s | Cost | Result |
+|---|---|---|---|---|
+| toaster | 49.6 s | 3213 | $0.66 | In the review app (issue 145). |
+| chair_lift | 52.7 s | 3340 | $0.69 | In the review app (issue 146). |
+| toilet_siphon, dog_leash, egg_timer, disc_brake, power_window, deadbolt | | | | Scenes written and CPU-checked; renders failed: Modal workspace disabled at 22:37 UTC (spend limit). |
+| gate_arm, cuckoo_clock | | | | Scripts only; scenes not written. |
+
+Running total for batch 2: 6553 GPU s delivered ($1.35), plus GPU time lost in the runs that the spend limit stopped.

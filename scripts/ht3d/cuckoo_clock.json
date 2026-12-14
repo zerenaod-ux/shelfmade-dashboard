@@ -1,0 +1,40 @@
+{
+ "topic": "cuckoo_clock",
+ "title": "How a cuckoo clock makes its bird sing",
+ "pub_title": "How a Cuckoo Clock Makes the Bird Sing ⚙️",
+ "badge": "Cuckoo Clock Secret",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "On the hour, a little door snaps open, a bird jumps out, and it sings. There is no battery inside."
+  },
+  {
+   "action": "clock",
+   "say": "This carved clock runs on two heavy weights that slowly sink on chains."
+  },
+  {
+   "action": "pendulum",
+   "say": "One weight turns the gears, and the swinging pendulum lets them move one tick at a time."
+  },
+  {
+   "action": "hour",
+   "say": "As the hour comes, a pin on a wheel slowly lifts a long lever, and the bird waits behind the door."
+  },
+  {
+   "action": "secret",
+   "say": "Here is the secret. Inside are two tiny bellows, like small air pumps, each with a whistle on top."
+  },
+  {
+   "action": "cuckoo",
+   "say": "On the hour the lever drops. The door flies open, the bird tips out, and the bellows fall one after the other. Cuck, oo."
+  },
+  {
+   "action": "count",
+   "say": "The second weight runs this part, and it repeats once for every hour."
+  },
+  {
+   "action": "loop",
+   "say": "Then the bird slides back in, the door shuts, and the clock waits for the next hour."
+  }
+ ]
+}

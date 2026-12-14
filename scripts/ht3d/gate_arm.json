@@ -1,0 +1,40 @@
+{
+ "topic": "gate_arm",
+ "title": "How a parking gate knows a car is there",
+ "pub_title": "How a Parking Gate Knows You Are There ⚙️",
+ "badge": "Parking Gate Arm",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "A car rolls up, and the striped arm swings up by itself. Nobody pressed a thing. How does it know?"
+  },
+  {
+   "action": "loop_wire",
+   "say": "Hidden in the road is a loop of wire, sending out a weak magnetic field."
+  },
+  {
+   "action": "detect",
+   "say": "When a big metal car parks over the loop, it changes that field, and a little box in the cabinet notices."
+  },
+  {
+   "action": "motor",
+   "say": "The box starts a motor. The motor turns a crank, like a bicycle pedal."
+  },
+  {
+   "action": "secret",
+   "say": "Here is the secret. The crank pushes a rod that swings the arm up. And a strong spring helps it, because the long arm is heavy."
+  },
+  {
+   "action": "pass",
+   "say": "The car drives under the arm and crosses a second loop on the other side."
+  },
+  {
+   "action": "down",
+   "say": "That loop tells the box the car is gone, and the motor brings the arm gently back down."
+  },
+  {
+   "action": "loop",
+   "say": "So the gate never sees you. It feels the metal of your car."
+  }
+ ]
+}
