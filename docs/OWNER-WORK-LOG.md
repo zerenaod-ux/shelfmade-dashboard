@@ -44,3 +44,4 @@ detailed note in that system's own doc. How It Ticks lives in zerenaod-ux/conten
   - elevator_brake: issue 141, about $0.63
   - bike_freewheel: issue 142, about $0.76
   - coaster_clack (new scene): issue 143, about $0.62
+- 2026-12-14 14:10 CT: Owner: the 3D films had no machine sounds (tick, clack, hum) like the old engine. Fixed: tools/ht3d_foley.py measures motion from the film itself and uses content-engine's foley code (tools/ce_foley.py); ht3d_mux adds it by default (HT3D_FOLEY=off to skip). Re-mixed all 10 new films from their saved film and voice (no new render, $0), replaced them on gh-pages, and updated videos.json and issues 134 to 143. Seatbelt and pen were left as booked.
