@@ -98,12 +98,17 @@ def main(work):
             if not ok: log('dropped', p.name, f'(clothes changed or face blurred: colour change, sharpness {d})'); p.unlink()
     check()
     # FIRST_SHOT (owner 2026-12-13): the video must move in its first second. If shot 1's clip was dropped, make it once more.
-    if 0 in shots and not (work / 'motion_00.mp4').is_file():
-        (work / 'action-jobs.json').write_text(json.dumps([dict(jobs[0], prompt=jobs[0]['prompt'] + ' Keep both characters exactly the same.')]))
+    # 2026-12-14: run 49208819421 lost its opening shot twice to blur (sharpness 0.06). Big whole-body moves blur the faces,
+    # so the remakes (up to 2) ask for a smaller, slower move with the upper body, and a new seed each time.
+    calm = (' For this opening moment keep the movement small and slow: upper body and hands only, feet stay planted, '
+            'faces stay sharp and still in focus. Keep both characters exactly the same.')
+    for k in range(2):
+        if not (0 in shots and not (work / 'motion_00.mp4').is_file()): break
+        (work / 'action-jobs.json').write_text(json.dumps([dict(jobs[0], prompt=jobs[0]['prompt'] + calm, seed=1000 + 17 * (k + 1))]))
         r2 = subprocess.run(['modal', 'run', str(ROOT / 'motion_modal/action.py'), '--image', str(work / 'shot_00.png'), '--jobs', str(work / 'action-jobs.json'),
                              '--outdir', str(work)], capture_output=True, text=True, timeout=3600)
         m2 = re.search(r'GPU job seconds: (\d+)', r2.stdout + r2.stderr); gpu_s += int(m2.group(1)) if m2 else 120
-        log('first shot remade:', 'ok' if (work / 'motion_00.mp4').is_file() else 'failed'); check()
+        check(); log(f'first shot remake {k + 1}:', 'ok' if (work / 'motion_00.mp4').is_file() else 'failed')
     if 0 in shots and not (work / 'motion_00.mp4').is_file():
         T.charge(L, gpu_s, 0.0, False, 'first shot would not move'); raise SystemExit('FIRST_SHOT: the opening shot would not move; held')
     made = sorted(p.name for p in work.glob('motion_*.mp4'))

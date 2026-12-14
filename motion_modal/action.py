@@ -30,7 +30,7 @@ def clips(img: bytes, jobs: list) -> dict:
     for j in jobs:
         t = time.time()
         fr = pipe(image=src, prompt=j['prompt'], negative_prompt=j['neg'], height=832, width=480, num_frames=j.get('frames', 81),
-                  guidance_scale=5.0, num_inference_steps=j.get('steps', 30), generator=torch.Generator('cuda').manual_seed(7 + j['si'])).frames[0]
+                  guidance_scale=5.0, num_inference_steps=j.get('steps', 30), generator=torch.Generator('cuda').manual_seed(int(j.get('seed', 7 + j['si'])))).frames[0]
         p = f'/tmp/a_{j["si"]:02d}.mp4'; export_to_video(fr, p, fps=24); out[j['si']] = open(p, 'rb').read()
         print(f'[{time.time() - t0:5.0f}s] shot {j["si"]} done in {time.time() - t:.0f}s', flush=True)
     return {'clips': out, 'seconds': round(time.time() - t0)}
