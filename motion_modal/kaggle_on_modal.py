@@ -10,8 +10,7 @@ cache = modal.Volume.from_name('doodles-stage1-cache', create_if_missing=True)
 image = (modal.Image.debian_slim(python_version='3.11').apt_install('ffmpeg', 'libgl1', 'libglib2.0-0', 'git', 'build-essential', 'sox')
          # 2026-12-14: Kaggle has these preinstalled. Checked to resolve together (pip --dry-run): torch 2.7.1 (CUDA 12.6 on PyPI),
          # transformers 4.57.3 (qwen-tts pin), diffusers 0.39, numpy 2. torch is pinned so the kernel's own 'pip install -U' can't swap it.
-         .pip_install('torch==2.7.1', 'torchaudio==2.7.1', 'qwen-tts', 'diffusers', 'sentencepiece', 'protobuf>=4', 'ftfy', 'imageio', 'imageio-ffmpeg',
-                      'opencv-python-headless', 'pillow', 'scipy', 'soundfile', 'librosa', 'huggingface_hub[hf_transfer]')
+         .pip_install_from_requirements(str(pathlib.Path(__file__).with_name('kaggle_on_modal-requirements.txt')))
          .run_commands('printf "torch==2.7.1\\ntorchaudio==2.7.1\\n" > /opt/constraints.txt')
          .env({'PIP_CONSTRAINT': '/opt/constraints.txt'})
          .add_local_dir(str(pathlib.Path(__file__).resolve().parents[1] / 'doodles_engine'), '/opt/doodles'))
