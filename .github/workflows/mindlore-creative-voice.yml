@@ -1,0 +1,23 @@
+name: mindlore-creative-voice
+# 2026-12-14 owner test: narration for the MindLore CREATIVE test video on a free runner (same edge-tts Jenny voice as
+# the MindLore pipeline). Test only: the daily MindLore runs never call this. Saves the voices as a test release.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts
+      - run: python mindlore_creative/voice_edge.py mindlore_creative/lines.json out
+      - name: Save the voices as a test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "mindlore-creative-voice-${{ github.run_id }}" out/*.wav out/timings.json --title "MindLore creative test voice ${{ github.run_id }}" --notes "Test only, not posted" --prerelease
