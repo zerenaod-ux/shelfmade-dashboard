@@ -47,8 +47,8 @@
   {
    "id": "dev",
    "text": "the barista writes Leo's name wrong on the cup, again",
-   "uses": 5,
-   "last": 29
+   "uses": 6,
+   "last": 35
   },
   {
    "id": "scoreboard",
@@ -469,6 +469,18 @@
    "milestone": false,
    "season": 4,
    "date": "2026-12-13"
+  },
+  {
+   "n": 35,
+   "kind": "short",
+   "id": "ben-franklin-pen-trick-warm",
+   "title": "Why Doing Someone A Favor Backfires \ud83d\udd8a\ufe0f",
+   "concept": "Doing someone a small favor tricks your brain into liking them more.",
+   "gag": "dev",
+   "callback": true,
+   "milestone": true,
+   "season": 4,
+   "date": "2026-12-14"
   }
  ]
 }

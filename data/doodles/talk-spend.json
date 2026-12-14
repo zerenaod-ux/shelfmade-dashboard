@@ -1,7 +1,7 @@
 {
  "note": "Modal GPU spend for the Doodles TALK engine. December starts with the tests and the failed first run (about $4.50, estimated from logs).",
  "months": {
-  "2026-12": 8.757
+  "2026-12": 9.508
  },
  "runs": [
   {
@@ -120,6 +120,36 @@
    "usd": 0.133,
    "ok": false,
    "note": "stage 1 on Modal L4 (Kaggle queue full)"
+  },
+  {
+   "at": "2026-12-14T19:30",
+   "gpu_s": 290,
+   "usd": 0.064,
+   "ok": true,
+   "note": "stage 1 on Modal L4 (Kaggle queue full)"
+  },
+  {
+   "at": "2026-12-14T19:42",
+   "gpu_s": 649,
+   "video_s": 0.0,
+   "usd": 0.379,
+   "ok": false,
+   "note": "first shot would not move"
+  },
+  {
+   "at": "2026-12-14T19:45",
+   "gpu_s": 150,
+   "usd": 0.033,
+   "ok": true,
+   "note": "stage 1 on Modal L4 (Kaggle queue full)"
+  },
+  {
+   "at": "2026-12-14T19:53",
+   "gpu_s": 461,
+   "video_s": 0.0,
+   "usd": 0.275,
+   "ok": true,
+   "note": "action clips ['motion_00.mp4']"
   }
  ]
 }
