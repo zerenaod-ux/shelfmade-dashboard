@@ -21,6 +21,20 @@ def faces_ok(path, n=8):
         good += bool(fastlip.pick(faces, 'leo', W)) and bool(fastlip.pick(faces, 'mia', W))
     return good >= n - 2
 
+def sharpness(rgb):
+    """Face detail (Laplacian variance on a 128 px face crop) for Leo and Mia."""
+    import cv2, fastlip
+    faces = fastlip.detect(rgb); W = rgb.shape[1]; out = {}
+    for who in ('leo', 'mia'):
+        f = fastlip.pick(faces, who, W)
+        if not f: out[who] = None; continue
+        x, y, w, h = int(f['x']), int(f['y']), int(f['w']), int(f['h'])
+        g = rgb[max(0, y):y + h, max(0, x):x + w]
+        out[who] = None if g.size == 0 else float(cv2.Laplacian(cv2.resize(cv2.cvtColor(g, cv2.COLOR_RGB2GRAY), (128, 128)), cv2.CV_64F).var())
+    return out
+
+SHARP_MIN = 0.2   # measured 2026-12-13: blurred faces 0.04-0.16 of the story picture's detail; a good moving clip stays above 0.3
+
 def torsos(rgb):
     """Median colour (Lab a,b) of each character's top, found below their face."""
     import cv2, numpy as np, fastlip
@@ -38,15 +52,16 @@ CLOTHES_MAX = 18.0   # measured 2026-12-13: a gray hoodie turning yellow = 28; n
 def same_characters(path, still, n=8):
     """CHARACTER_CHECK (owner 2026-12-13): clothes must keep their colours through the clip, compared with the story picture."""
     import cv2, numpy as np
-    ref = torsos(cv2.cvtColor(cv2.imread(str(still)), cv2.COLOR_BGR2RGB))
-    cap = cv2.VideoCapture(str(path)); tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1; worst = 0.0
+    img = cv2.cvtColor(cv2.imread(str(still)), cv2.COLOR_BGR2RGB); ref = torsos(img); ref_sharp = sharpness(img)
+    cap = cv2.VideoCapture(str(path)); tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1; worst = 0.0; blur = 1.0
     for k in range(n):
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(k * (tot - 1) / max(1, n - 1))); ok, f = cap.read()
         if not ok: continue
-        o = torsos(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+        rgb = cv2.cvtColor(f, cv2.COLOR_BGR2RGB); o = torsos(rgb); sh = sharpness(rgb)
         for who in o:
             if o[who] is not None and ref.get(who) is not None: worst = max(worst, float(np.linalg.norm(o[who][1:] - ref[who][1:])))
-    return worst <= CLOTHES_MAX, round(worst, 1)
+            if sh.get(who) is not None and ref_sharp.get(who): blur = min(blur, sh[who] / ref_sharp[who])   # BLUR_CHECK (owner 2026-12-13: blurred Leo)
+    return worst <= CLOTHES_MAX and blur >= SHARP_MIN, (round(worst, 1), round(blur, 2))
 
 def pick(st):
     """Action shots. 2026-12-13 owner: every shot moves (at most 6), each with its own action, so Leo and Mia do more than stand face to face."""
@@ -80,7 +95,7 @@ def main(work):
         for p in sorted(work.glob('motion_*.mp4')):   # FACE_CHECK and CHARACTER_CHECK, or that shot stays still
             if not faces_ok(p): log('dropped', p.name, '(faces not steady)'); p.unlink(); continue
             ok, d = same_characters(p, work / 'shot_00.png')
-            if not ok: log('dropped', p.name, f'(clothes changed colour, {d})'); p.unlink()
+            if not ok: log('dropped', p.name, f'(clothes changed or face blurred: colour change, sharpness {d})'); p.unlink()
     check()
     # FIRST_SHOT (owner 2026-12-13): the video must move in its first second. If shot 1's clip was dropped, make it once more.
     if 0 in shots and not (work / 'motion_00.mp4').is_file():

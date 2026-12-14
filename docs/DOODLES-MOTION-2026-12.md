@@ -97,3 +97,9 @@ mouth sync, used when the Kaggle lip-sync GPU stayed queued); one video opened o
 - Longer and more physical (owner): 40-60 s videos, 45-58 words in at most 10 turns, every one of the six shots moves (about
   $0.30 of Modal credit a video), and the writer must give every shot a different physical action, not two people standing
   face to face.
+- 9:58 PM follow-up (owner rule: fix failures without waiting): "One bad review" also showed a blurred Leo, a garbled
+  line ("My told you so scoreboard just hit sixty-six") and a story about an unseen "Dave".
+  - BLUR_CHECK in `action_make.same_characters`: face detail must stay at least 0.2 of the story picture's. Measured:
+    blurred clips 0.04-0.12 (dropped), a good clip 0.31 (kept).
+  - Writer: only Leo and Mia exist in the story; a line naming anyone else is rejected. The dialogue judge marks any garbled
+    line as not natural, so it never passes.
