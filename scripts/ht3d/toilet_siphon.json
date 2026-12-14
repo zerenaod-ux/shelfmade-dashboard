@@ -1,0 +1,40 @@
+{
+ "topic": "toilet_siphon",
+ "title": "How a toilet flush pulls everything away",
+ "pub_title": "Why a Toilet Flush Pulls Everything Down ⚙️",
+ "badge": "Toilet Flush Siphon",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "One push of this handle, and the whole bowl empties in about three seconds. Watch where the water goes."
+  },
+  {
+   "action": "tank",
+   "say": "Behind the seat sits a tank full of clean water, held back by a rubber flap at the bottom."
+  },
+  {
+   "action": "handle",
+   "say": "The handle lifts a chain, the flap tips open, and the tank dumps its water into the bowl all at once."
+  },
+  {
+   "action": "bend",
+   "say": "Look at the bowl from the side. Its pipe climbs up in a bend before it goes down to the drain."
+  },
+  {
+   "action": "secret",
+   "say": "Here is the secret. The water rises so fast that it fills the whole bend, and the pipe becomes one solid tube of water."
+  },
+  {
+   "action": "siphon",
+   "say": "Now the falling water on the far side pulls the rest along behind it. That pull is called a siphon."
+  },
+  {
+   "action": "gulp",
+   "say": "It sucks until air sneaks into the bend with that loud gurgle, and the pull breaks."
+  },
+  {
+   "action": "loop",
+   "say": "Then a floating valve refills the tank, ready for the next flush."
+  }
+ ]
+}
