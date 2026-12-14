@@ -111,6 +111,18 @@ def main(work):
         check(); log(f'first shot remake {k + 1}:', 'ok' if (work / 'motion_00.mp4').is_file() else 'failed')
     if 0 in shots and not (work / 'motion_00.mp4').is_file():
         T.charge(L, gpu_s, 0.0, False, 'first shot would not move'); raise SystemExit('FIRST_SHOT: the opening shot would not move; held')
+    # 2026-12-14 (run 49365439754): 5 of 6 action clips were dropped (clothes colour or blur), so the Short came out 31 s and
+    # mostly face to face. Remake every dropped action shot ONCE, in one GPU call, with the same action done slower and
+    # closer (the calm version saved the opening shot) and a new seed.
+    gone = [j for j in jobs if j['si'] != 0 and not (work / f"motion_{j['si']:02d}.mp4").is_file()]
+    if gone and os.environ.get('DOODLES_ACTION_REMAKE', '1') == '1' and T.month_spent(L) + 0.06 * len(gone) < T.MONTH_CAP:
+        slow = (' Do the same action but slower and smaller, so faces stay sharp and in focus and the clothes keep exactly the same '
+                'colours as in the picture.')
+        (work / 'action-jobs.json').write_text(json.dumps([dict(j, prompt=j['prompt'] + slow, seed=2000 + 31 * j['si']) for j in gone]))
+        r3 = subprocess.run(['modal', 'run', str(ROOT / 'motion_modal/action.py'), '--image', str(work / 'shot_00.png'), '--jobs', str(work / 'action-jobs.json'),
+                             '--outdir', str(work)], capture_output=True, text=True, timeout=3600)
+        m3 = re.search(r'GPU job seconds: (\d+)', r3.stdout + r3.stderr); gpu_s += int(m3.group(1)) if m3 else 80 * len(gone)
+        check(); log('action remakes:', [j['si'] for j in gone], '->', sorted(p.name for p in work.glob('motion_*.mp4')))
     made = sorted(p.name for p in work.glob('motion_*.mp4'))
     T.charge(L, gpu_s, 0.0, bool(made), f'action clips {made}')
     if not made: raise SystemExit('no action clips: ' + txt[-600:])
