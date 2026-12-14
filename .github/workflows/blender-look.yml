@@ -1,0 +1,23 @@
+name: blender-look
+# LOOK TEST (owner 2026-12-13): a 5-second real-looking 3D clip from Blender on Modal (owner's free credit, spend limit $0).
+on:
+  workflow_dispatch:
+    inputs:
+      frames: {description: 'frames (24 per second)', default: '120'}
+      samples: {description: 'render samples', default: '48'}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet modal
+      - env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal run motion_modal/blender_look.py --out look.mp4 --frames ${{ inputs.frames }} --samples ${{ inputs.samples }}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release create "blender-look-${{ github.run_id }}" look.mp4 --title "Blender look test ${{ github.run_id }}" --notes "Real-looking 3D test (seatbelt)" --prerelease

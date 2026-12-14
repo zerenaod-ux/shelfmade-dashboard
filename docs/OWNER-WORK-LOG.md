@@ -1,0 +1,20 @@
+# Owner work log (all systems)
+Owner rule (Dec 13, 2026, 10:27 PM CT): "make the system always update what we are doing and document everything."
+Every change to ShelfMade, MindLore, Doodles, How It Ticks or Scanner V2 gets one dated line here (newest first), with the
+detailed note in that system's own doc. How It Ticks lives in zerenaod-ux/content-engine; its lines are copied here too.
+
+## 2026-12-13 (Sunday)
+- 10:30 PM How It Ticks: owner skipped the seatbelt video (belt did not follow Tick, no real car interior, secret ball too
+  small and looked like the wheel; "make it look exactly like the real world, in 3D, big objects first, then the micro
+  things"). Started a Blender LOOK TEST (motion_modal/blender_look.py, workflow blender-look): real materials and light,
+  the whole car cabin first, then the camera flies down to the retractor's steel ball. Nothing in the live systems changes.
+- 10:04 PM How It Ticks: secret series, seatbelt video (x-ray sweep, Tick the robot), 40 s. Rated 6.5/10; owner skipped it.
+- 9:56 PM How It Ticks: videos about 45-50 s; scripts reveal the hidden trick (content-engine short_format.py, director.py).
+- 9:58 PM Doodles: blur check, only Leo and Mia in stories, judge rejects garbled lines (docs/DOODLES-MOTION-2026-12.md).
+- 8:35 PM Doodles: clothes check, no clothes in the action prompt, first shot must move, no fast-mouth fallback, 40-60 s,
+  six moving shots with different actions.
+- 8:28 PM How It Ticks: full-screen worlds (THEME: sky, sea, grass) instead of the studio box.
+- 5:12 PM all systems: first-second rule (the picture makes sense with the sound off).
+- 5:05-9:20 PM How It Ticks: three new-style tests (canal lock, submarine, tower crane); owner approved submarine and crane.
+- 4:27 PM MindLore: half of Shorts build on our own top Shorts, half stay new ideas.
+- 3:40 PM MindLore: Buffer's 2 YouTube posts a day: a full day moves the post to the next free day.
