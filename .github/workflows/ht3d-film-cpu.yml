@@ -133,5 +133,6 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}', NEXT: '${{ inputs.next }}'}
         run: |
           FIRST="${NEXT%%,*}"; REST="${NEXT#*,}"; [ "$REST" = "$NEXT" ] && REST=""
-          gh workflow run ht3d-film-cpu.yml -R "${{ github.repository }}" -f topic="$FIRST" -f samples="${{ inputs.samples }}" -f chunks="${{ inputs.chunks }}" -f next="$REST"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/ht3d-film-cpu.yml/dispatches" -f ref="${{ github.ref_name }}" \
+            -f "inputs[topic]=$FIRST" -f "inputs[samples]=${{ inputs.samples }}" -f "inputs[chunks]=${{ inputs.chunks }}" -f "inputs[next]=$REST"
           echo "started $FIRST, then: ${REST:-nothing}"
