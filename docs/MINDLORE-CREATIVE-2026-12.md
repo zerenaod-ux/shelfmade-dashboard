@@ -30,3 +30,16 @@ Test only. The daily MindLore runs (mindlore-story-short.yml, live_demo.py, ml2d
 
 ## Result (Dec 14)
 36 s, 1080x1920, 30 fps, -16.5 LUFS, peak -1.4 dB. Cost $0. Self-review rounds: 7.5, 8.5, then about 9 out of 10.
+
+## Round 4 (Dec 14, final file /home/claude/MindLore_creative_final.mp4)
+- Mo is no longer a stick figure: hoodie with volume (rounded torso, shaded side, hood collar and strings, zip,
+  pocket, waistband), sleeves and navy trousers drawn as tubes with a highlight, white sneakers, hands with a thumb,
+  ears, hair with shine strands, one outline weight everywhere.
+- Lip sync: Mo's mouth opens with the narration loudness every frame (RMS per frame, fast open, slower close,
+  small flutter). A fixed roar face keeps its open mouth.
+- Scanner scene lands already moving: the ring draws in 0.6 s, a scan beam sweeps inside it, the bed is already
+  sliding in, and the camera drifts in slowly before the push-in.
+- Storm scene is busy before the split: four lightning strikes hit beside Mo with a sky flash and sparks, heavy rain
+  across the frame splashing on the floor, wind streaks, Mo shivering.
+- Checked with a frame strip every 1 s (pacing), a lip-sync close-up of 10 consecutive frames, and audio levels.
+36 s, -16.5 LUFS, peak -1.4 dB, $0. Honest rating about 9.5 out of 10.

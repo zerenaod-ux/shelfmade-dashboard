@@ -167,6 +167,19 @@ def limb(ctx, x, y, a1, a2, L1, L2, side, col, w):
     return hx, hy
 
 
+LIPS = {'on': True, 'env': None}
+
+
+def voice_open(t):
+    """0..1 mouth opening from the narration loudness at time t (smoothed, with small viseme flutter)."""
+    env = LIPS['env']
+    if env is None: return 0.0
+    i = int(t * FPS)
+    if i < 0 or i >= len(env): return 0.0
+    v = env[i]
+    return clamp(v * (0.8 + 0.2 * math.sin(t * 31))) if v > 0.08 else 0.0
+
+
 def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
     """Draw Mo: x = centre, feet = ground y, s = scale. face: mood in {nervous, roar, calm, happy, proud, worried}."""
     sh = math.sin(t * 55) * shake * 5 * s
@@ -174,28 +187,67 @@ def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
     hip = (x + sh, feet - 150 * s + bob)
     lean = math.radians(p['lean'])
     neck = (hip[0] + 150 * s * math.sin(lean), hip[1] - 150 * s * math.cos(lean))
-    w = 15 * s
-    # legs
-    limb(ctx, hip[0] - 14 * s, hip[1], p['ll'], p['lk'], 78 * s, 76 * s, -1, col, w)
-    limb(ctx, hip[0] + 14 * s, hip[1], p['rl'], p['rk'], 78 * s, 76 * s, 1, col, w)
-    # body: a rounded jacket shape
-    bw = 46 * s
-    body = [(hip[0] - bw * 0.9, hip[1] + 6 * s), (neck[0] - bw, neck[1] + 22 * s), (neck[0] - bw * 0.55, neck[1] - 4 * s),
-            (neck[0] + bw * 0.55, neck[1] - 4 * s), (neck[0] + bw, neck[1] + 22 * s), (hip[0] + bw * 0.9, hip[1] + 6 * s)]
+    OW = 6 * s                       # one outline weight for every part of Mo
+    PANTS, SHOE, DARK = (0.17, 0.2, 0.45), (0.96, 0.96, 1.0), (col[0] * 0.62, col[1] * 0.62, col[2] * 0.62)
+
+    def tube(pts, c, wd):            # a limb with volume: outline, colour, then a soft highlight along it
+        stroke(ctx, pts, INK, wd + 2 * OW); stroke(ctx, pts, c, wd)
+        stroke(ctx, [(q[0] - wd * 0.18, q[1] - wd * 0.12) for q in pts], WHITE, wd * 0.22, 0.25)
+
+    def joint(x0, y0, a1, a2, L1, L2, side):
+        t1 = math.radians(a1) * side; t2 = t1 + math.radians(a2) * side
+        ex, ey = x0 + L1 * math.sin(t1), y0 + L1 * math.cos(t1)
+        return [(x0, y0), (ex, ey), (ex + L2 * math.sin(t2), ey + L2 * math.cos(t2))]
+
+    # legs: navy trousers and white sneakers
+    for side, a1, a2 in ((-1, p['ll'], p['lk']), (1, p['rl'], p['rk'])):
+        lg = joint(hip[0] + side * 16 * s, hip[1], a1, a2, 78 * s, 74 * s, side)
+        tube(lg, PANTS, 30 * s)
+        fx, fy = lg[2]
+        ctx.save(); ctx.translate(fx + side * 12 * s, fy + 4 * s); ctx.scale(1, 0.55)
+        disc(ctx, 0, 0, 27 * s + OW, INK); disc(ctx, 0, 0, 27 * s, SHOE); ctx.restore()
+        stroke(ctx, [(fx - 14 * s + side * 12 * s, fy + 10 * s), (fx + 26 * s + side * 12 * s, fy + 10 * s)], (0.55, 0.6, 0.9), 4 * s)
+    # torso: a hoodie with volume (rounded shape, darker right side, hood collar, pocket, zip)
+    bw = 52 * s
+    body = [(hip[0] - bw * 0.95, hip[1] + 10 * s), (hip[0] - bw * 1.02, hip[1] - 40 * s), (neck[0] - bw * 1.05, neck[1] + 30 * s),
+            (neck[0] - bw * 0.7, neck[1] - 2 * s), (neck[0] + bw * 0.7, neck[1] - 2 * s), (neck[0] + bw * 1.05, neck[1] + 30 * s),
+            (hip[0] + bw * 1.02, hip[1] - 40 * s), (hip[0] + bw * 0.95, hip[1] + 10 * s)]
     ctx.move_to(*body[0])
     for q in body[1:]: ctx.line_to(*q)
-    ctx.close_path(); rgba(ctx, INK); ctx.set_line_width(10 * s); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve(); rgba(ctx, col); ctx.fill()
-    stroke(ctx, [(neck[0], neck[1] + 8 * s), ((neck[0] + hip[0]) / 2, (neck[1] + hip[1]) / 2 + 6 * s)], WHITE, 4 * s, 0.6)   # zip line
-    # arms from shoulders
-    sl = (neck[0] - bw * 0.75, neck[1] + 14 * s); sr = (neck[0] + bw * 0.75, neck[1] + 14 * s)
-    hl = limb(ctx, sl[0], sl[1], p['la'], p['le'], 66 * s, 62 * s, -1, col, w)
-    hr = limb(ctx, sr[0], sr[1], p['ra'], p['re'], 66 * s, 62 * s, 1, col, w)
-    for hx, hy in (hl, hr):
-        disc(ctx, hx, hy, 15 * s, INK); disc(ctx, hx, hy, 11 * s, SKIN)
+    ctx.close_path(); rgba(ctx, INK); ctx.set_line_width(2 * OW); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve(); rgba(ctx, col); ctx.fill()
+    shade = [((neck[0] + hip[0]) / 2 + 8 * s, neck[1] + 4 * s), (neck[0] + bw * 0.7, neck[1] - 2 * s), (neck[0] + bw * 1.05, neck[1] + 30 * s),
+             (hip[0] + bw * 1.02, hip[1] - 40 * s), (hip[0] + bw * 0.95, hip[1] + 10 * s), (hip[0] + 10 * s, hip[1] + 10 * s)]
+    fill_poly(ctx, shade, DARK, 0.55)
+    fill_poly(ctx, [(hip[0] - bw * 0.95, hip[1] - 4 * s), (hip[0] + bw * 0.95, hip[1] - 4 * s), (hip[0] + bw * 0.95, hip[1] + 10 * s), (hip[0] - bw * 0.95, hip[1] + 10 * s)], DARK, 0.9)   # waistband
+    ctx.save(); ctx.translate(neck[0], neck[1] + 6 * s); ctx.scale(1, 0.45)
+    disc(ctx, 0, 0, bw * 0.72 + OW, INK); disc(ctx, 0, 0, bw * 0.72, DARK); ctx.restore()                       # hood collar
+    zip_ = [(neck[0], neck[1] + 20 * s), ((neck[0] + hip[0]) / 2, (neck[1] + hip[1]) / 2), (hip[0], hip[1] - 6 * s)]
+    stroke(ctx, zip_, WHITE, 3.5 * s, 0.75)
+    for sx in (-1, 1):
+        stroke(ctx, [(neck[0] + sx * 12 * s, neck[1] + 18 * s), (neck[0] + sx * 16 * s, neck[1] + 50 * s)], WHITE, 3 * s, 0.85)   # hood strings
+    pk = [(hip[0] - bw * 0.62, hip[1] - 52 * s), (hip[0] + bw * 0.62, hip[1] - 52 * s), (hip[0] + bw * 0.72, hip[1] - 12 * s), (hip[0] - bw * 0.72, hip[1] - 12 * s)]
+    stroke(ctx, pk + [pk[0]], DARK, 4 * s)                                                                        # front pocket
+    # arms: sleeves in the hoodie colour, hands with a thumb
+    hands = []
+    for side, a1, a2, sh_ in ((-1, p['la'], p['le'], (neck[0] - bw * 0.82, neck[1] + 20 * s)), (1, p['ra'], p['re'], (neck[0] + bw * 0.82, neck[1] + 20 * s))):
+        ar = joint(sh_[0], sh_[1], a1, a2, 64 * s, 58 * s, side)
+        tube(ar, col, 26 * s)
+        cx_, cy_ = ar[2]; ux, uy = ar[2][0] - ar[1][0], ar[2][1] - ar[1][1]; n = math.hypot(ux, uy) or 1; ux, uy = ux / n, uy / n
+        disc(ctx, cx_, cy_, 13 * s, DARK)                                                                         # cuff
+        hx, hy = cx_ + ux * 14 * s, cy_ + uy * 14 * s
+        disc(ctx, hx, hy, 17 * s + OW, INK); disc(ctx, hx, hy, 17 * s, SKIN)
+        tx, ty = hx - uy * side * 13 * s, hy + ux * side * 13 * s
+        disc(ctx, tx, ty, 7 * s + OW * 0.6, INK); disc(ctx, tx, ty, 7 * s, SKIN)                                 # thumb
+        hands.append((hx, hy))
+    hl, hr = hands
+    # neck
+    stroke(ctx, [(neck[0], neck[1] + 4 * s), (neck[0], neck[1] - 14 * s)], INK, 26 * s); stroke(ctx, [(neck[0], neck[1] + 4 * s), (neck[0], neck[1] - 14 * s)], SKIN, 18 * s)
     # head
     tilt = math.radians(p['tilt']); hr_ = 62 * s
     hc = (neck[0] + (hr_ + 4 * s) * math.sin(lean + tilt * 0.3), neck[1] - (hr_ + 4 * s) * math.cos(lean))
     ctx.save(); ctx.translate(*hc); ctx.rotate(tilt)
+    for sx in (-1, 1):
+        disc(ctx, sx * hr_ * 0.98, hr_ * 0.08, hr_ * 0.2 + 6 * s, INK); disc(ctx, sx * hr_ * 0.98, hr_ * 0.08, hr_ * 0.2, SKIN)   # ears
     disc(ctx, 0, 0, hr_ + 6 * s, INK); disc(ctx, 0, 0, hr_, SKIN)
     # hair: a swoopy tuft in the body colour
     hair = [(-hr_ * 0.95, -hr_ * 0.15), (-hr_ * 0.9, -hr_ * 0.75), (-hr_ * 0.35, -hr_ * 1.12), (hr_ * 0.25, -hr_ * 1.18),
@@ -203,6 +255,9 @@ def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
             (-hr_ * 0.4, -hr_ * 0.68), (-hr_ * 0.7, -hr_ * 0.4)]
     fill_poly(ctx, hair, INK)
     stroke(ctx, [(-hr_ * 0.35, -hr_ * 1.05), (-hr_ * 0.1, -hr_ * 1.45), (hr_ * 0.2, -hr_ * 1.15)], INK, 9 * s)   # cowlick
+    for k in range(4):   # hair shine strands
+        x0 = -hr_ * 0.55 + k * hr_ * 0.32
+        stroke(ctx, [(x0, -hr_ * 0.95 + abs(k - 1.5) * hr_ * 0.08), (x0 + hr_ * 0.18, -hr_ * 0.72 + abs(k - 1.5) * hr_ * 0.06)], (0.38, 0.32, 0.62), 4 * s, 0.9)
     # eyes
     blink = 0.12 if (t % 3.1) < 0.12 else 1.0
     mood = face
@@ -218,10 +273,11 @@ def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
         cx, cy = sx * ex, ey - er - 14 * s
         inner = (cx - sx * 20 * s, cy - bt * 0.55 * s); outer = (cx + sx * 20 * s, cy + bt * 0.55 * s)
         stroke(ctx, [inner, outer], INK, 7 * s)
-    # mouth
+    # mouth (lip sync: opens with the voice loudness unless the face is a fixed roar)
     my = hr_ * 0.45
-    if mood in ('roar', 'shock') or talk > 0.05:
-        o = max(talk, 0.55 if mood == 'roar' else 0.3)
+    if LIPS['on'] and mood != 'roar': talk = max(talk, voice_open(t))
+    if mood in ('roar', 'shock') or talk > 0.08:
+        o = max(talk, 0.55) if mood in ('roar', 'shock') else 0.12 + 0.75 * talk
         ctx.save(); ctx.translate(0, my); ctx.scale(1, 0.4 + o)
         disc(ctx, 0, 0, hr_ * (0.22 + 0.12 * o), INK); disc(ctx, 0, hr_ * 0.08, hr_ * 0.12, (0.95, 0.35, 0.45))
         ctx.restore()
@@ -545,15 +601,21 @@ def build_story(T):
         if ps > 0:
             ctx.save(); ctx.translate(830, 420); ctx.rotate(0.15); k = back(ps); ctx.scale(k, k); text(ctx, '2006', 0, 30, 118, CYAN); ctx.restore()
         ring = circle_pts(540, 900, 300, 60)
-        tip = stroke(ctx, ring, CYAN, 22, 1, prog(t, t0 + 0.2, 0.9))
-        if prog(t, t0 + 0.2, 0.9) >= 1:
+        tip = stroke(ctx, ring, CYAN, 22, 1, prog(t, t0, 0.6))
+        # a scan beam already sweeping inside the ring as the page lands
+        a_ = t * 3.2
+        stroke(ctx, [(540, 900), (540 + 285 * math.cos(a_), 900 + 285 * math.sin(a_))], CYAN, 6, 0.55 * prog(t, t0, 0.3))
+        if prog(t, t0, 0.6) >= 1:
             splat(ctx, 540, 900, 360, CYAN, prog(t, t0 + 1.1, 0.3), 51, 0.12)
             disc(ctx, 540, 900, 300, (0.1, 0.09, 0.2), 0.95); stroke(ctx, ring, CYAN, 22)
+            for j in range(6):   # beam with a fading trail
+                aj = a_ - j * 0.09
+                stroke(ctx, [(540, 900), (540 + 285 * math.cos(aj), 900 + 285 * math.sin(aj))], CYAN, 6, 0.6 * (1 - j / 6))
             for i in range(6):
                 a = t * 2.4 + i
                 disc(ctx, 540 + 260 * math.cos(a), 900 + 260 * math.sin(a), 9, WHITE, 0.8)
         # bed sliding in with Mo lying on it (drawn as a sideways Mo)
-        slide = ease_out(prog(t, T.w('l06', 'james') - 0.4, 0.9))   # the bed slides in while the year lands
+        slide = ease_out(prog(t, t0 + 0.15, 1.4))   # the bed is already sliding in as the page lands
         bx = 1400 - 860 * slide
         stroke(ctx, [(bx - 330, 1080), (bx + 330, 1080)], (0.7, 0.7, 0.8), 18, 1)
         ctx.save(); ctx.translate(bx + 170, 1062); ctx.rotate(-math.pi / 2)
@@ -585,7 +647,7 @@ def build_story(T):
                 if r < 400: ctx.arc(330, 1120, r, 0, 2 * math.pi); rgba(ctx, MAG, clamp(1 - r / 400) * 0.7); ctx.set_line_width(6); ctx.stroke()
         if t < t0 + 1.3: pen_tip(ctx, tip, CYAN)
         cam['punch'] = [(t0, 0.06), (tk, 0.1), (thd, 0.12)]; cam['shake'] = [(tk, 0.5)]
-        cam['hold'] = [(tk - 0.2, thd + 0.9, 1.18, 520, 650)]   # push in on Mo while he waits for the shock
+        cam['hold'] = [(t0 + 0.3, tk - 0.5, 1.1, 540, 1000), (tk - 0.2, thd + 0.9, 1.18, 520, 650)]   # slow drift, then push in   # push in on Mo while he waits for the shock
 
     # Scene 8: the brain's alarm goes quieter: a siren on top of a brain, a big volume knob turned down.
     def alarm(ctx, t, cam):
@@ -634,7 +696,7 @@ def build_story(T):
         xs = [140, 330, 540, 750, 940]; cols = [CYAN, ORNG, GREEN, MAG, YEL]
         for i, x in enumerate(xs):
             if i == 2:
-                mo(ctx, x, 1560, 0.82, POSES['idle' if split < 0.5 else 'cheer'], 'worried' if split < 0.5 else 'happy', GREEN, t)
+                mo(ctx, x, 1560, 0.95, POSES['nervous' if split < 0.5 else 'cheer'], 'worried' if split < 0.5 else 'happy', GREEN, t, shake=0.8 * (1 - split))
             else:
                 pb = prog(t, tsh - 0.1 + abs(i - 2) * 0.08, 0.4)
                 if pb > 0:
@@ -642,6 +704,26 @@ def build_story(T):
         big = 1.0 - 0.15 * smooth(prog(t, tsm, 0.5))
         if split < 1:
             a = 1 - split
+            # lightning strikes hit the ground beside Mo, with a sky flash and sparks
+            for k, (ts_, sx) in enumerate(((t0 + 0.55, 330), (t0 + 1.05, 760), (t0 + 1.6, 420), (tsm + 0.15, 690))):
+                q = t - ts_
+                if 0 <= q < 0.45:
+                    fade = 1 - q / 0.45
+                    fill_poly(ctx, [(0, 0), (W, 0), (W, H), (0, H)], (0.75, 0.8, 1), 0.16 * fade * a)
+                    zz = [(540 + (sx - 540) * 0.3, 700)] + [(540 + (sx - 540) * (0.3 + 0.7 * j / 5) + (25 if j % 2 else -25), 700 + j * 170) for j in range(1, 6)]
+                    stroke(ctx, zz, WHITE, 14, fade * a); stroke(ctx, zz, YEL, 7, fade * a)
+                    splat(ctx, zz[-1][0], 1560, 70, YEL, clamp(q / 0.2), 80 + k, 0.4 * fade * a)
+            # heavy rain across the whole frame, splashing on the floor
+            for k in range(26):
+                x = (k * 83 + 37) % W; sp = 900 + (k % 5) * 90
+                yy = 600 + ((t * sp + k * 151) % 960)
+                stroke(ctx, [(x + 8, yy), (x, yy + 40)], CYAN, 4, 0.55 * a)
+                if (t * sp + k * 151) % 960 > 900:
+                    ctx.new_path(); ctx.arc(x, 1556, 16, math.pi, 2 * math.pi); rgba(ctx, CYAN, 0.6 * a); ctx.set_line_width(4); ctx.stroke()
+            # wind streaks
+            for k in range(4):
+                wx = ((t * 900 + k * 320) % 1500) - 200; wy = 1150 + k * 80
+                stroke(ctx, [(wx, wy), (wx + 120, wy - 10), (wx + 170, wy + 8)], WHITE, 4, 0.35 * a)
             cloud(ctx, 540, 560, 2.2 * big, PURP, a, prog(t, t0, 0.6))
             for k in range(5):
                 x = 380 + k * 80; y0 = 700
@@ -796,6 +878,7 @@ def main(voice_dir, out_mp4):
     tail = 2.3
     total = T.end_voice + tail
     scenes = build_story(T)
+    LIPS['env'] = lip_env(voice_track(T, total), total)
     bg = background(); top = chrome(cfg['title'])
     n = int(total * FPS)
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -894,6 +977,28 @@ def noise(dur, vol, lo=0.0, hi=1.0, decay=5.0, rise=0.0):
     return (x * env * vol).astype(np.float32)
 
 
+def voice_track(T, total):
+    n = int(SR * (total + 0.5)); voice = np.zeros(n, np.float32)
+    for wav, t0, dur in T.wavs:
+        with wave.open(str(wav)) as w:
+            sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        a = a[:int(dur * sr)]
+        a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a).astype(np.float32)
+        i = int(t0 * SR); voice[i:i + len(a)] += a[:n - i]
+    return voice
+
+
+def lip_env(voice, total):
+    """Per-frame mouth opening 0..1 from the voice: RMS per frame, normalised, fast open and slower close."""
+    hop = SR // FPS; nf = int(total * FPS) + 2
+    rms = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(voice) else 0 for i in range(nf)])
+    ref = np.percentile(rms[rms > 1e-4], 90) if np.any(rms > 1e-4) else 1
+    v = np.clip(rms / ref, 0, 1); out = np.zeros_like(v); cur = 0.0
+    for i, x in enumerate(v):
+        cur = x if x > cur else cur * 0.55 + x * 0.45; out[i] = cur
+    return out
+
+
 def mix_audio(T, total, scenes, out_mp4):
     n = int(SR * (total + 0.5)); mix = np.zeros(n, np.float32)
 
@@ -901,14 +1006,7 @@ def mix_audio(T, total, scenes, out_mp4):
         i = int(t * SR); j = min(n, i + len(sig))
         if 0 <= i < n: mix[i:j] += sig[:j - i] * g
 
-    # voice
-    voice = np.zeros(n, np.float32)
-    for wav, t0, dur in T.wavs:
-        with wave.open(str(wav)) as w:
-            sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-        a = a[:int(dur * sr)]
-        a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a).astype(np.float32)
-        i = int(t0 * SR); voice[i:i + len(a)] += a[:n - i]
+    voice = voice_track(T, total)
     # sound effects (well under the voice)
     pop = tone(500, 900, 0.12, 0.35, decay=28); whoosh = noise(0.45, 0.22, 0.004, rise=1)
     boom = tone(110, 45, 0.7, 0.5, decay=5); tick = tone(1800, 1800, 0.03, 0.15, decay=90)
