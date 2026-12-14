@@ -141,12 +141,12 @@ class DoodlesShorts(unittest.TestCase):
 
     def test_short_length_is_22_to_40_seconds_and_60_to_72_words(self):
         import dialogue_quality as q
-        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (22.0, 40.0, 60, 72))
+        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (22.0, 60.0, 60, 72))   # 2026-12-13 owner: up to 60 s
         self.assertEqual(q.POLICY, 'short-feeling-v1')
 
     def test_writer_asks_for_feeling_hook_feeling_title_and_sendable_end(self):
         src = (ROOT / 'doodles_engine/story_writer.py').read_text()
-        self.assertIn('25–35-second', src)
+        self.assertIn('40–60-second', src)   # 2026-12-13 owner
         self.assertIn('in the first 2 seconds', src)
         self.assertIn('name the everyday FEELING plainly', src)
         self.assertIn('send to a friend', src)

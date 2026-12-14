@@ -4,11 +4,12 @@ from pathlib import Path
 POLICY='short-feeling-v1'   # was complete-conversation-v1 (40-70 s); older stories in the pool are skipped, new ones are written
 # vidIQ 2026-12-09 (docs/vidiq/doodles-2026-12-09.md): 66 s Shorts kept 18-27% watched. Shorts are now 22-40 s (target 25-35 s).
 MIN_SECONDS=22.0
-MAX_SECONDS=40.0
+MAX_SECONDS=60.0   # 2026-12-13 owner: action Shorts run 40-60 s (talk plus silent action beats)
+ACTION_SECONDS=(40.0,60.0)
 MIN_WORDS=60
 MAX_WORDS=72
-ACTION_WORDS=(35,45)   # 2026-12-13: action stories (12 short turns, 67 words) measured 44.3 s of speech (1.51 words/s), factor 1.30, held. 50-60 words and at most 10 turns fit with room for the moves.
-MAX_TURNS=8   # 2026-12-13: plus up to three silent 3 s action beats, the video still fits 40 s
+ACTION_WORDS=(45,58)   # 2026-12-13 owner: 40-60 s videos. At about 1.5 words/s this is 30-39 s of talk, plus up to six 3 s action beats
+MAX_TURNS=10
 # 2026-12-11: 83 words measured 45.5 s of speech (1.82 words/s), factor 1.33, held 4 runs in a row. 72 words at 1.8 words/s fits the 1.20 pacing limit. Earlier note: 2026-12-10: the voice speaks about 2 words/s. 84 words measured 42.2 s (paced to 37 s, OK); 92 words needed more than the 1.20 pacing limit and was held twice, wasting the free GPU.
 REACTION_SECONDS=0.9
 def story_errors(story,require_review=False):

@@ -83,3 +83,17 @@ Owner: "implement with the system... not just a podcast... funny things that go 
 - 4:15 PM retry: Kaggle ran, but both stories were held before lip-sync at 19 to 21 s of talk: the talk check still wanted
   22 to 40 s. It now allows talk 9 s shorter for action stories (three 3 s action beats come later), only when the action
   clips will be made (DOODLES_SPLIT on and Modal set). Test: tests/test_doodles_pacing.py ActionBeatPacing.
+
+## Owner review of the evening videos (Dec 13, 8:30 PM CT) and fixes (approved)
+Found by frame review: Leo's gray hoodie turned yellow in a moving shot (the action prompt named "yellow hoodie" and "green
+sweater", so the video model repainted the clothes); a face smeared; dark purple smudges round the mouths (the fast built-in
+mouth sync, used when the Kaggle lip-sync GPU stayed queued); one video opened on a still picture (its first clip was dropped).
+- Prompt names no clothes: "the same boy and girl exactly as in the picture". Clothing changes are in the negative prompt.
+- CHARACTER_CHECK (`action_make.same_characters`): top colour below each face must stay within 18 (Lab a,b) of the story
+  picture. Measured: the yellow-hoodie clip 21.6 (dropped), a good clip 9.1 (kept).
+- FIRST_SHOT: if shot 1's clip is dropped it is made once more; if it still fails the video is held (never a still opening).
+- No fast mouths: if the cloud lip-sync does not finish, the video is held (DOODLES_ALLOW_FASTLIP=1 brings the old fallback
+  back). The lip-sync queue wait is now 45 min.
+- Longer and more physical (owner): 40-60 s videos, 45-58 words in at most 10 turns, every one of the six shots moves (about
+  $0.30 of Modal credit a video), and the writer must give every shot a different physical action, not two people standing
+  face to face.

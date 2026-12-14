@@ -24,8 +24,8 @@ class DialogueTests(unittest.TestCase):
     for review in [{},{'complete':False,'natural':True,'spoken':8,'ending':8},{'complete':True,'natural':True,'spoken':float('nan'),'ending':8}]:
      s=story();s['dialogue_review']=review;self.assertTrue(q.story_errors(s,True))
  def test_duration_boundaries_and_reaction(self):
-    q.require_duration(22,21);q.require_duration(40,39)
-    for seconds in (21.9,40.1,float('nan')):
+    q.require_duration(22,21);q.require_duration(60,59)   # 2026-12-13: Shorts may run to 60 s
+    for seconds in (21.9,60.1,float('nan')):
      with self.assertRaises(ValueError):q.require_duration(seconds)
     with self.assertRaises(ValueError):q.require_duration(30,29.8)
  def test_encoded_video_requires_both_tracks_and_full_ending(self):
@@ -109,13 +109,11 @@ if __name__=='__main__':unittest.main()
 
 
 class ActionStoryLength(unittest.TestCase):
- """2026-12-13: action stories add silent 3 s action beats, so the talk is 35-45 words in at most 8 turns."""
+ """2026-12-13 owner: 40-60 s action Shorts: 45-58 words in at most 10 turns (plus up to six 3 s action beats)."""
  def test_action_story_limits(self):
   s=story();s['place']='a sunny park'
-  self.assertTrue(any('at most 8 turns' in e for e in q.story_errors(s)))
-  for sh in s['shots'][:4]:sh['lines']=sh['lines'][:1]
-  n=sum(len(l['text'].split()) for sh in s['shots'] for l in sh['lines'])
-  self.assertLessEqual(sum(len(sh['lines']) for sh in s['shots']),8)
+  n=sum(len(l['text'].split()) for sh in s['shots'] for l in sh['lines']);turns=sum(len(sh['lines']) for sh in s['shots'])
   errs=q.story_errors(s)
-  self.assertFalse(any('turns' in e for e in errs))
-  self.assertEqual(any('spoken words' in e for e in errs), not 35<=n<=45)
+  self.assertEqual(any('turns' in e for e in errs), turns>q.MAX_TURNS)
+  self.assertEqual(any('spoken words' in e for e in errs), not q.ACTION_WORDS[0]<=n<=q.ACTION_WORDS[1])
+  self.assertEqual((q.ACTION_WORDS,q.MAX_TURNS,q.ACTION_SECONDS),((45,58),10,(40.0,60.0)))

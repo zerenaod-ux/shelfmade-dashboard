@@ -52,7 +52,7 @@ def main(work):
         if time.time()-t0>5*3600:raise RuntimeError('kernel timeout')
         # 2026-12-13: the free lip-sync GPU often sits queued for hours. After this wait the talking shots use the built-in
         # mouth sync on still frames instead (safe there), so the video still reaches the owner the same morning.
-        if 'queued' in st and time.time()-t0>float(os.environ.get('DOODLES_LS_QUEUE_MIN','20'))*60:
+        if 'queued' in st and time.time()-t0>float(os.environ.get('DOODLES_LS_QUEUE_MIN','45'))*60:
             try:
                 import kaggle_free;kaggle_free.free(USER,KERNEL,log)
             except Exception as e:log('could not release the queued lip-sync notebook:',e)

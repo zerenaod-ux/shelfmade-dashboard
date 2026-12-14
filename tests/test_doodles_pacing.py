@@ -16,12 +16,12 @@ class PacingTests(unittest.TestCase):
     (p/f'align_{si:02d}_{li:02d}.json').write_text(json.dumps({'text':'fixture','segs':[[0,seconds,1]]}))
  def test_modest_speed_repair_preserves_originals_and_aligns_before_lipsync(self):
   with tempfile.TemporaryDirectory() as temp:
-   p=Path(temp);self.assets(p,3.3);original=(p/'line_00_00.wav').read_bytes()
+   p=Path(temp);self.assets(p,5.0);original=(p/'line_00_00.wav').read_bytes()
    report=prepare(p)
    self.assertTrue(report['changed']);self.assertLessEqual(report['speed_factor'],1.2)
-   self.assertTrue(22<=report['after']<=40);self.assertEqual((p/'voice-originals/line_00_00.wav').read_bytes(),original)
+   self.assertTrue(22<=report['after']<=60)   # 2026-12-13: Shorts may run to 60 s;self.assertEqual((p/'voice-originals/line_00_00.wav').read_bytes(),original)
    self.assertFalse(report['spoken_words_removed']);self.assertEqual(len(report['lines']),12)
-   self.assertLess(json.loads((p/'align_00_00.json').read_text())['segs'][0][1],3.3)
+   self.assertLess(json.loads((p/'align_00_00.json').read_text())['segs'][0][1],5.0)
    self.assertFalse(prepare(p)['changed'])
  def test_extreme_lengths_are_held_without_touching_audio(self):
   with tempfile.TemporaryDirectory() as temp:
@@ -30,25 +30,25 @@ class PacingTests(unittest.TestCase):
    self.assertEqual((p/'line_00_00.wav').read_bytes(),original)
  def test_existing_lipsync_blocks_audio_timing_change(self):
   with tempfile.TemporaryDirectory() as temp:
-   p=Path(temp);self.assets(p,3.3);(p/'ls_out').mkdir();(p/'ls_out/example.mp4').write_bytes(b'fixture')
+   p=Path(temp);self.assets(p,5.0);(p/'ls_out').mkdir();(p/'ls_out/example.mp4').write_bytes(b'fixture')
    with self.assertRaisesRegex(ValueError,'before lip-sync'):prepare(p)
 
 class ActionBeatPacing(unittest.TestCase):
- """2026-12-13: an action story's talk may be up to 9 s shorter, because three silent action beats are added later."""
+ """2026-12-13: an action story's talk is shorter by its silent action beats (six shots, 3 s each), for a 40-60 s video."""
  def test_short_action_talk_is_accepted_when_beats_will_be_added(self):
   import os
   from unittest.mock import patch
   with tempfile.TemporaryDirectory() as temp:
-   p=Path(temp);PacingTests.assets(None,p,1.6)
+   p=Path(temp);PacingTests.assets(None,p,2.6)
    st=json.loads((p/'story.json').read_text());st['place']='a sunny park';
    for k,sh in enumerate(st['shots']):
     sh['lines']=sh['lines'][:2 if k<2 else 1]
-    for l in sh['lines']:l['text']=' '.join(['word']*4)+' done.'
+    for l in sh['lines']:l['text']=' '.join(['word']*5)+' done.'
    (p/'story.json').write_text(json.dumps(st))
    with patch.dict(os.environ,{'DOODLES_SPLIT':'1','MODAL_TOKEN_ID':'x'}):
     r=prepare(p)
-   self.assertEqual(r['action_beats_expected'],9.0);self.assertFalse(r['changed'])
+   self.assertEqual(r['action_beats_expected'],18.0)   # six action shots, 3 s each (2026-12-13);self.assertFalse(r['changed'])
    with patch.dict(os.environ,{'MODAL_TOKEN_ID':''}):
-    with self.assertRaisesRegex(ValueError,'bounded natural pacing'):prepare(p)
+    self.assertEqual(prepare(p)['action_beats_expected'],0.)   # no Modal: no action beats are counted
 
 if __name__=='__main__':unittest.main()

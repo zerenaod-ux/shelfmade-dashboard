@@ -7,7 +7,7 @@ import json, os, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.insert(0, str(HERE))
 import talk_make as T
-NEG = ('fast motion, jerky, sped up, exaggerated, talking, open mouth, teeth, lip movement, static, frozen, blurry, deformed face, face changes, different person, extra fingers, '
+NEG = ('different clothes, clothes change colour, different hoodie, different sweater, fast motion, jerky, sped up, exaggerated, talking, open mouth, teeth, lip movement, static, frozen, blurry, deformed face, face changes, different person, extra fingers, '
        'extra limbs, morphing, new room, scene change, text, watermark')
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 
@@ -21,9 +21,36 @@ def faces_ok(path, n=8):
         good += bool(fastlip.pick(faces, 'leo', W)) and bool(fastlip.pick(faces, 'mia', W))
     return good >= n - 2
 
+def torsos(rgb):
+    """Median colour (Lab a,b) of each character's top, found below their face."""
+    import cv2, numpy as np, fastlip
+    faces = fastlip.detect(rgb); W = rgb.shape[1]; out = {}
+    for who in ('leo', 'mia'):
+        f = fastlip.pick(faces, who, W)
+        if not f: out[who] = None; continue
+        x, y, w, h = int(f['x']), int(f['y']), int(f['w']), int(f['h']); y0 = y + int(1.7 * h)
+        patch = rgb[max(0, y0):y0 + int(1.3 * h), max(0, x):x + w]
+        out[who] = None if patch.size == 0 else np.median(cv2.cvtColor(patch, cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(float), 0)
+    return out
+
+CLOTHES_MAX = 18.0   # measured 2026-12-13: a gray hoodie turning yellow = 28; normal moving frames 0-11
+
+def same_characters(path, still, n=8):
+    """CHARACTER_CHECK (owner 2026-12-13): clothes must keep their colours through the clip, compared with the story picture."""
+    import cv2, numpy as np
+    ref = torsos(cv2.cvtColor(cv2.imread(str(still)), cv2.COLOR_BGR2RGB))
+    cap = cv2.VideoCapture(str(path)); tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1; worst = 0.0
+    for k in range(n):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(k * (tot - 1) / max(1, n - 1))); ok, f = cap.read()
+        if not ok: continue
+        o = torsos(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+        for who in o:
+            if o[who] is not None and ref.get(who) is not None: worst = max(worst, float(np.linalg.norm(o[who][1:] - ref[who][1:])))
+    return worst <= CLOTHES_MAX, round(worst, 1)
+
 def pick(st):
-    """Every other shot is an action shot, starting with the hook; at most 3 per video."""
-    return [i for i, _ in enumerate(st['shots']) if i % 2 == 0][:int(os.environ.get('DOODLES_ACTION_SHOTS', '3'))]
+    """Action shots. 2026-12-13 owner: every shot moves (at most 6), each with its own action, so Leo and Mia do more than stand face to face."""
+    return [i for i, _ in enumerate(st.get('shots', []))][:int(os.environ.get('DOODLES_ACTION_SHOTS', '6'))]
 
 def main(work):
     work = Path(work); st = json.loads((work / 'story.json').read_text()); L = T.ledger()
@@ -37,9 +64,9 @@ def main(work):
     log(f'ACTION plan: shots {shots}, about {est_s / 60:.0f} GPU min (${est_usd:.2f}); month so far ${T.month_spent(L):.2f} of ${T.MONTH_CAP:.0f}')
     if T.month_spent(L) + est_usd > T.MONTH_CAP: raise SystemExit('the free monthly credit would run out; old render only')
     jobs = [{'si': i, 'neg': NEG, 'frames': 81, 'steps': 30,
-             'prompt': ('Pixar style 3D cartoon animation of the boy Leo in the yellow hoodie and the girl Mia in the green sweater, in this same place. '
+             'prompt': ('Pixar style 3D cartoon animation of the same boy (left) and girl (right) exactly as in the picture: the same faces, hair, clothes and colours, in this same place. '
                         + str(st['shots'][i].get('scene', '')).strip().rstrip('.') +
-                        '. Natural, calm, human-like movement at normal real-life speed, like real people, smooth and gentle, no fast or jerky motion; '
+                        '. They act it out with their whole bodies (hands, arms, steps, props), natural human movement at normal real-life speed, smooth, no fast or jerky motion; '
                         'both stay large and fully visible with faces toward the camera, mouths closed (nobody talks in this moment), the camera holds still.')} for i in shots]
     (work / 'action-jobs.json').write_text(json.dumps(jobs))
     os.environ['DOODLES_ACTION_TIMEOUT'] = str(int(min(T.MAX_GPU_MIN * 60, est_s * 2 + 300)))
@@ -49,8 +76,21 @@ def main(work):
     txt = r.stdout + r.stderr; log('\n'.join(x for x in txt.splitlines() if x.lstrip().startswith('[') or 'GPU job' in x or 'Error' in x)[-3000:])
     import re
     m = re.search(r'GPU job seconds: (\d+)', txt); gpu_s = int(m.group(1)) if m else int(min(time.time() - t, float(os.environ['DOODLES_ACTION_TIMEOUT'])))
-    for p in sorted(work.glob('motion_*.mp4')):   # FACE_CHECK: both faces must be found in most frames, or that shot stays still
-        if not faces_ok(p): log('dropped', p.name, '(faces not steady)'); p.unlink()
+    def check():
+        for p in sorted(work.glob('motion_*.mp4')):   # FACE_CHECK and CHARACTER_CHECK, or that shot stays still
+            if not faces_ok(p): log('dropped', p.name, '(faces not steady)'); p.unlink(); continue
+            ok, d = same_characters(p, work / 'shot_00.png')
+            if not ok: log('dropped', p.name, f'(clothes changed colour, {d})'); p.unlink()
+    check()
+    # FIRST_SHOT (owner 2026-12-13): the video must move in its first second. If shot 1's clip was dropped, make it once more.
+    if 0 in shots and not (work / 'motion_00.mp4').is_file():
+        (work / 'action-jobs.json').write_text(json.dumps([dict(jobs[0], prompt=jobs[0]['prompt'] + ' Keep both characters exactly the same.')]))
+        r2 = subprocess.run(['modal', 'run', str(ROOT / 'motion_modal/action.py'), '--image', str(work / 'shot_00.png'), '--jobs', str(work / 'action-jobs.json'),
+                             '--outdir', str(work)], capture_output=True, text=True, timeout=3600)
+        m2 = re.search(r'GPU job seconds: (\d+)', r2.stdout + r2.stderr); gpu_s += int(m2.group(1)) if m2 else 120
+        log('first shot remade:', 'ok' if (work / 'motion_00.mp4').is_file() else 'failed'); check()
+    if 0 in shots and not (work / 'motion_00.mp4').is_file():
+        T.charge(L, gpu_s, 0.0, False, 'first shot would not move'); raise SystemExit('FIRST_SHOT: the opening shot would not move; held')
     made = sorted(p.name for p in work.glob('motion_*.mp4'))
     T.charge(L, gpu_s, 0.0, bool(made), f'action clips {made}')
     if not made: raise SystemExit('no action clips: ' + txt[-600:])

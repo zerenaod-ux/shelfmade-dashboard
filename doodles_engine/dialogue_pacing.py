@@ -12,8 +12,12 @@ def prepare(work):
  # 2026-12-13: an action story gets up to three silent action beats (render.ACTION_BEAT_MAX each) after this check,
  # so its talk alone may be that much shorter. Without this, 35-45 word action stories were held at 19-20 s of talk.
  from render import ACTION_BEAT_MAX
- beats=3*ACTION_BEAT_MAX if story.get('place') and os.environ.get('DOODLES_SPLIT','1')=='1' and os.environ.get('MODAL_TOKEN_ID') else 0.
- MIN_SECONDS,MAX_SECONDS=MIN_SECONDS-beats,MAX_SECONDS-beats
+ action=bool(story.get('place') and os.environ.get('DOODLES_SPLIT','1')=='1' and os.environ.get('MODAL_TOKEN_ID'))
+ from dialogue_quality import ACTION_SECONDS
+ import action_make
+ beats=len(action_make.pick(story))*ACTION_BEAT_MAX if action else 0.
+ if action:MIN_SECONDS,MAX_SECONDS=ACTION_SECONDS   # 2026-12-13 owner: action Shorts are 40-60 s in all
+ MIN_SECONDS,MAX_SECONDS=max(12.,MIN_SECONDS-beats),MAX_SECONDS-beats
  if MIN_SECONDS<=total<=MAX_SECONDS:return {'changed':False,'before':total,'after':total,'action_beats_expected':beats}
  # Natural pacing is allowed; silence padding, trimming spoken words and extreme
  # time compression are not. Larger failures go back to script/voice repair.

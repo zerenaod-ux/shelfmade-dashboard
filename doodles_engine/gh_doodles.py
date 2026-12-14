@@ -145,8 +145,14 @@ def main():
             log('TALK engine', 'made the video' if talked else 'failed; using the old render')
         # SPLIT (owner 2026-12-12, after TALK was too slow 3 times): moving clips for the action shots only; talking shots keep matched mouths.
         if not talked and os.environ.get('DOODLES_SPLIT', '1') == '1' and os.environ.get('MODAL_TOKEN_ID'):
-            log('SPLIT action clips', 'ready' if run(HERE / 'action_make.py', work).returncode == 0 else 'failed; all shots stay still')
-        if not talked and run(HERE / 'ls_cloud.py', work).returncode: log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
+            moved = run(HERE / 'action_make.py', work).returncode == 0
+            log('SPLIT action clips', 'ready' if moved else 'failed')
+            if not moved and s.get('place'):   # owner 2026-12-13: an action Short never opens with a still picture
+                log('HELD before review:', s['id'], 'no moving opening'); note_held(s['id'], 'no moving opening'); release_used(s['id'], 'held: no moving opening'); continue
+        if not talked and run(HERE / 'ls_cloud.py', work).returncode:
+            if os.environ.get('DOODLES_ALLOW_FASTLIP', '0') != '1':   # owner 2026-12-13: the fast mouths left purple smudges; hold instead
+                log('HELD before review:', s['id'], 'cloud lip-sync not done'); note_held(s['id'], 'lip-sync GPU busy'); release_used(s['id'], 'held: lip-sync GPU busy'); continue
+            log('cloud lip-sync incomplete; render falls back to fast mouths'); os.environ['FASTLIP'] = '1'
         def render_once(safe):
             if (work / 'short.mp4').is_file():   # keep the first render and its eye report for diagnosis (2026-12-08)
                 (work / 'short.mp4').replace(work / 'short-first.mp4')
