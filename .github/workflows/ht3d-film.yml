@@ -25,4 +25,4 @@ jobs:
         run: modal run motion_modal/ht3d_film.py --scene "${{ inputs.topic }}" --timeline work/timeline.json --out work/film.mp4 --samples ${{ inputs.samples }} --chunks ${{ inputs.chunks }}
       - run: python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
       - env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav --title "How It Ticks 3D - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted)" --prerelease
+        run: gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) --title "How It Ticks 3D - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted)" --prerelease

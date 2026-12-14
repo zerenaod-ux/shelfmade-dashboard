@@ -29,8 +29,12 @@ def main(film, voice, timeline, out):
                        f":x=(w-text_w)/2:y={y}:enable='between(t,{a:.2f},{b:.2f})'")
     if os.environ.get('HT3D_FOLEY', 'on') != 'off':
         # owner 2026-12-14: the machine sounds (tick, clack, hum) the old engine had; made from the film's own motion
-        mixed = str(Path(tempfile.mkdtemp()) / 'mix.wav')
-        subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_foley.py')), film, voice, mixed], check=True); voice = mixed
+        mixed = str(Path(tempfile.mkdtemp()) / 'mix.wav'); mo = Path(film).with_name('motion.json')
+        if mo.is_file():   # 2026-12-14 owner: each part its own sound, from the scene's real part motion
+            subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_parts_foley.py')), str(mo), voice, mixed], check=True)
+        else:              # fallback: sounds from the picture's motion (three regions)
+            subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_foley.py')), film, voice, mixed], check=True)
+        voice = mixed
     if not CAPTIONS:
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', film, '-i', voice, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)

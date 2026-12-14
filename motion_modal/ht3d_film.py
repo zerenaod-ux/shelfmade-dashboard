@@ -27,6 +27,19 @@ def chunk(args) -> tuple:
     return f0, pathlib.Path('/tmp/part.mp4').read_bytes(), round(time.time() - t), log
 
 
+@app.function(timeout=900, cpu=2)
+def motion(args) -> bytes:
+    """No pictures, CPU only: how every part moves, so each part gets its own sound (owner 2026-12-14)."""
+    import os, subprocess
+    timeline, scene = args
+    pathlib.Path('/tmp/timeline.json').write_text(timeline)
+    env = {**os.environ, 'TIMELINE': '/tmp/timeline.json', 'OUT': '/tmp/mo', 'MOTION_ONLY': '1', 'DEVICE': 'CPU'}
+    r = subprocess.run(['/opt/bl/blender-4.2.3-linux-x64/blender', '-b', '-P', f'/opt/scenes/{scene}.py'], capture_output=True, text=True, env=env)
+    p = pathlib.Path('/tmp/mo/motion.json')
+    if not p.is_file(): raise RuntimeError('motion pass failed:\n' + (r.stdout + r.stderr)[-2000:])
+    return p.read_bytes()
+
+
 @app.local_entrypoint()
 def main(scene: str = 'seatbelt', timeline: str = 'timeline.json', out: str = 'film.mp4', samples: int = 40, chunks: int = 8):
     if not (pathlib.Path(__file__).parent / 'scenes' / f'{scene}.py').is_file(): raise SystemExit(f'no scene module for {scene}')
@@ -34,6 +47,7 @@ def main(scene: str = 'seatbelt', timeline: str = 'timeline.json', out: str = 'f
     tl = pathlib.Path(timeline).read_text(); n = int(json.loads(tl)['seconds'] * 24)
     step = -(-n // chunks); jobs = [(a, min(a + step - 1, n), tl, samples, scene) for a in range(1, n + 1, step)]
     parts, gpu = {}, 0
+    mo = motion.spawn((tl, scene))   # runs beside the GPU chunks
     for f0, data, secs, log in chunk.map(jobs):
         parts[f0] = data; gpu += secs; print(f'chunk {f0}: {secs} s\n{log}', flush=True)
     d = pathlib.Path(tempfile.mkdtemp()); lst = []
@@ -41,4 +55,7 @@ def main(scene: str = 'seatbelt', timeline: str = 'timeline.json', out: str = 'f
         (d / f'{f0:05d}.mp4').write_bytes(parts[f0]); lst.append(f"file '{d / f'{f0:05d}.mp4'}'")
     (d / 'list.txt').write_text('\n'.join(lst))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(d / 'list.txt'), '-c', 'copy', out], check=True)
+    try:
+        pathlib.Path(out).with_name('motion.json').write_bytes(mo.get()); print('motion.json saved (each part gets its own sound)')
+    except Exception as e: print('motion pass failed; the sound falls back to picture motion:', str(e)[:300])
     print(f'GPU job seconds: {gpu}  frames: {n}  saved {out}')

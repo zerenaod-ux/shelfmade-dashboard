@@ -93,7 +93,31 @@ def render(sc, tl, update):
     f0, f1 = int(os.environ.get('F0', '1')), int(os.environ.get('F1', str(int(end * fps))))
     frames = [int(x) for x in os.environ.get('FRAMES', '').split(',') if x] or range(f0, f1 + 1)
     t0 = time.time()
+    if os.environ.get('MOTION_ONLY'):   # 2026-12-14 owner: each part makes ITS OWN sound. No pictures: record how every part moves.
+        return record_motion(sc, tl, update, fps, end, out)
     for f in frames:
         update((f - 1) / fps); sc.frame_set(f); sc.render.filepath = os.path.join(out, 'f_%05d.png' % f)
         bpy.ops.render.render(write_still=True)
     print('RENDER_SECONDS', round(time.time() - t0, 1), 'FRAMES', len(frames), flush=True)
+
+
+def record_motion(sc, tl, update, fps, end, out):
+    """Write OUT/motion.json: for every part that moves on its own (not the camera, lights or people; a child that only rides
+    on its parent stays still in its own local transform), its local position and rotation each frame, plus its name, so the
+    sound tool can give each part its own sound (ratchet, gear, spring, hiss, water ...)."""
+    import json
+    skip = ('cam', 'target', 'light', 'sun', 'key', 'dome', 'fill', 'rim', 'person', 'torso', 'head', 'hair', 'eye', 'arm', 'hand',
+            'leg', 'thigh', 'shin', 'shoe', 'neck', 'pelvis', 'body', 'rider', 'driver')
+    objs = [o for o in sc.objects if o.type in ('MESH', 'EMPTY', 'CURVE') and not any(w in o.name.lower() for w in skip)]
+    n = int(end * fps); rec = {o.name: [] for o in objs}
+    for f in range(1, n + 1):
+        update((f - 1) / fps); sc.frame_set(f); bpy.context.view_layer.update()
+        for o in objs:
+            m = o.matrix_basis; e = m.to_euler()   # its OWN motion: a tooth riding on a gear stays still here
+            rec[o.name].append([round(v, 5) for v in (*m.translation, e.x, e.y, e.z)])
+    def moves(a): return max(max(r[i] for r in a) - min(r[i] for r in a) for i in range(6)) > 1e-4
+    moving = {k for k, v in rec.items() if v and moves(v)}
+    own = {k: v for k, v in rec.items() if k in moving}
+    path = os.path.join(out, 'motion.json')
+    json.dump({'fps': fps, 'seconds': end, 'parts': own}, open(path, 'w'))
+    print('MOTION parts', len(own), 'of', len(objs), '->', path, flush=True)
