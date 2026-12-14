@@ -1,48 +1,46 @@
 {
  "short": {
   "do_more": [
-   "Use hyper-relatable 'Why You / Why Your [Physical Body Reaction]' title hooks (e.g., songs stuck, room purpose, dry mouth, pupils expanding) that target instant bodily self-awareness.",
-   "Focus on concrete physiological triggers and everyday micro-experiences rather than abstract academic concepts or dry book titles.",
-   "Format titles cleanly using standard Title Case and ending with a single relevant emoji to boost visual clickability.",
-   "Target tight scripts under 35 seconds (aim for ~30s) to maximize average percentage viewed and viewer retention."
+   "Focus hooks on hyper-relatable everyday micro-behaviors and somatic sensations (e.g., staring into the fridge, warm cheeks, earworms, doorway forgetting).",
+   "Use direct second-person 'Why You [Verb]' formulations that promise an immediate, concrete biological or psychological explanation.",
+   "Pair specific, mundane physical reactions with emotional payoff (e.g., small mistakes causing heavy guilt, panic making mouth dry).",
+   "Anchor public-domain source material invisibly beneath practical everyday phenomena rather than leading with historical context."
   ],
   "avoid": [
-   "Avoid vague, philosophical questions like 'Do others define you?' or 'Can the mind be measured?'",
-   "Avoid using raw book titles or academic author names (e.g., 'Munsterberg', 'The Art Of Public Speaking') as video titles.",
-   "Avoid abstract corporate, work-efficiency, or sociology-heavy topics like eugenics, business task conditions, or class consciousness."
+   "Avoid academic book titles, historical authors, or archival citations (e.g., M\u00fcnsterberg, 1890 blueprints, book subtitles) in titles and hooks.",
+   "Avoid vague, abstract philosophical questions that open with 'Can you...', 'Does your...', or 'Is [concept] a trap?'.",
+   "Avoid impersonal, clinical efficiency or workplace theory topics."
   ],
-  "title_style": "Winning titles start with 'Why You...' or 'Why Your [Body Part/Sensory Experience]' paired with a specific action or reaction, concluding with a single descriptive emoji.",
+  "title_style": "High-velocity titles strictly follow the pattern 'Why You [Perform Specific Mundane Action / Physical Reflex]' punctuated with a single relevant emoji.",
   "next_tests": [
-   "Test a 30-second Short titled 'Why Your Palms Sweat When Nervous \ud83d\udca6' to see if bodily threat reactions out-perform positive emotions.",
-   "Test contrasting a book-sourced psychology term against a relatable bodily reaction (e.g., 'Why Your Eyes Twitch When Stressed \ud83d\udc41\ufe0f' instead of academic stress theories)."
+   "Test visceral bodily reflex hooks versus social anxiety quirks (e.g., 'Why Your Voice Cracks Under Pressure' vs. 'Why Eye Contact Feels Dangerous').",
+   "Test tight 25-30 second scripts against 45-50 second scripts using identical 'Why You [Action]' concepts to measure retention spikes."
   ],
-  "n": 150,
-  "best_vpd": 44.68,
-  "best_title": "Why Songs Get Stuck \ud83c\udfb6"
+  "n": 158,
+  "best_vpd": 66.76,
+  "best_title": "Why You Stare Inside The Fridge \ud83e\uddca"
  },
  "full": {
   "do_more": [
-   "Use a provocative, personal\u2011experience question as the opening hook",
-   "Lead the title with a curiosity\u2011driving phrase then add a famous author\u2019s name after a pipe",
-   "Keep the script tight (~30\u202fseconds) focusing on one clear insight",
-   "Start with a vivid scenario in the first 5\u202fseconds to grab attention",
-   "End with a surprising takeaway that prompts viewers to share"
+   "Package long-form videos as structured, authoritative studies (e.g. 'Guided reading' or specific practical subtopics like 'Observation and interpretation') which dominate the highest retention rates (20-44%).",
+   "Explore physical, observable psychology and instincts (Darwin's facial expressions and emotional cues) rather than vague sociological theorizing.",
+   "Frame questions around visceral personal autonomy and internal conflict (e.g. 'Do you choose your face, or does it choose you?').",
+   "Anchor concepts to concrete real-world utility like productivity, efficiency, and direct human behavior."
   ],
   "avoid": [
-   "Opening with generic or academic jargon",
-   "Running longer than ~40\u202fseconds without a strong hook",
-   "Titles lacking a name\u2011drop or curiosity phrasing",
-   "Choosing overly broad topics that don\u2019t promise personal benefit"
+   "Generic rhetorical opening hooks that start with 'You notice [x], but why does that happen?' or repetitive crowd psychology themes from Gustave Le Bon.",
+   "Abstract, detached academic questions without personal stakes (e.g. 'Do symbols drive social change?' or 'Why do we accept suggestions?').",
+   "Passive sensory topics that sound like mild cognitive trivia ('Why we notice so little...')."
   ],
-  "title_style": "Begin with a hook\u2011question or bold claim, then add a well\u2011known author\u2019s name after a pipe (e.g., \u201cWhy do you dream about falling?\u202f|\u202fSigmund Freud\u201d).",
+  "title_style": "Combine a direct existential paradox or authoritative work title with high-stakes personal agency (e.g., 'Book Title \u00b7 Guided reading' or 'Do you choose X, or does it choose you? | Author').",
   "next_tests": [
-   "Create two script lengths for the same topic: a tight 30\u2011second version vs a standard 45\u2011second version and compare retention",
-   "Swap author name placement (author first vs after the hook) to see click impact",
-   "Add a striking visual metaphor in the first 3 seconds and measure change in VPD"
+   "Test a 'Guided Reading / Deep Breakdown' format using Darwin's physical biology vs. a direct narrative case study.",
+   "Test an provocative, identity-challenging question hook (e.g., 'Are your habits actually yours?') against a structured academic chapter title.",
+   "Test William James applied to immediate emotional regulation rather than passive attention topics."
   ],
-  "n": 44,
-  "best_vpd": 3.07,
-  "best_title": "Why do you dream about falling? | Sigmund Freud"
+  "n": 43,
+  "best_vpd": 0.61,
+  "best_title": "Psychology: Briefer Course \u00b7 Observation and interpretation \u00b7 Reading 4"
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-14"
 }

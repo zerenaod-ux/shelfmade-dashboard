@@ -1,50 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Use a clear 'Why' or 'How' hook that frames a relatable everyday conflict",
-   "Add a punchy emoji right after the hook to grab attention",
-   "Include the brand name 'Leo & Mia' at the end of the title for instant recognition",
-   "Keep the video length in the standard 42\u2011second slot, which shows higher engagement",
-   "Blend a quick psychological insight with a comedic twist to keep viewers laughing"
+   "Focus topics on interpersonal conflict, social judgment, and panic scale ratings (e.g., rating anxiety, rude comments, driver blame).",
+   "Use standard length scripts (around 42 seconds), which show higher engagement and view velocity than micro or tight formats.",
+   "Hook viewers immediately with highly relatable personal stakes, specific social embarrassments, or emotional reactions rather than abstract psychological terms.",
+   "Structure scripts around direct dialogue debates between Leo and Mia where one character actively calls out the other's behavior."
   ],
   "avoid": [
-   "Avoid overly obscure or niche topics that feel too specific to a small audience",
-   "Skip titles that are too long or contain multiple clauses; keep them concise",
-   "Refrain from using the micro (30\u2011second) format unless the content is extremely tight",
-   "Don\u2019t over\u2011crowd the title with hashtags or extra text; keep it clean"
+   "Avoid academic or dry buzzword titles like 'The Scripting Spiral', 'The Planning Fallacy', or 'The Nodding Trap'.",
+   "Avoid centering stories on inanimate objects (toasters, staplers, hoody stink) or passive corporate scenarios like whiteboard nods.",
+   "Avoid vague or low-stakes situations like tap water ordering or call scripting that lack clear emotional punch."
   ],
-  "title_style": "Hook titles that start with a strong 'Why' or 'How' phrase, present a relatable conflict, use a punchy emoji, and close with the brand name to maximize curiosity and shareability",
+  "title_style": "Use clear 'How/Why' question structures combined with high-emotion verbs, concrete personal situations, and situational emojis (e.g., 'How I Rate My Panic \ud83d\ude2c | Leo & Mia').",
   "next_tests": [
-   "Try a question\u2011style hook, e.g., 'Why Do We Panic When\u2026?'",
-   "Experiment with removing the brand from the title to test pure hook power",
-   "Swap out the emoji for a different one or no emoji to gauge impact on click\u2011through"
+   "Test an extreme interpersonal scenario using an explicit 'rating scale' format (e.g., 'How I Rate My Friend's Apologies \ud83d\ude44 | Leo & Mia').",
+   "Test a hyper-relatable social anxiety topic focusing on public confrontation or misread social cues in the standard 42s format."
   ],
-  "n": 78,
-  "best_vpd": 35.4,
+  "n": 81,
+  "best_vpd": 24.22,
   "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "full": {
   "do_more": [
-   "Start every script with a \"How/Why\" hook that promises a concrete, funny takeaway (e.g., \"How to Beat Procrastination with a Pizza Slice\").",
-   "Keep the video length in the standard range (~42\u202fseconds) to allow a quick setup, punchline, and brief recap.",
-   "Lead with a relatable everyday dilemma and flip it into a bizarre, psychology\u2011based experiment within the first 5 seconds.",
-   "Use a single, eye\u2011catching emoji in the title that matches the mood of the sketch (\ud83d\ude02, \ud83e\udd2f, \ud83d\ude05).",
-   "End with a one\u2011sentence \u201ctakeaway\u201d that ties the gag back to a real\u2011world tip."
+   "Frame skits around active, physical, or chaotic challenges Leo voluntarily takes on (running a 5K, outdoor shortcut, organizing life) rather than passive emotional sitting/waiting.",
+   "Start titles with action-driven 'How...' phrasing paired with an expressive emoji.",
+   "Open in the middle of a self-inflicted physical obstacle or high-energy physical movement rather than an internal mental state.",
+   "Deliver humor through Leo's overconfident physical blunders countered by Mia's practical intervention."
   ],
   "avoid": [
-   "Vague episode titles like \"Ep.\u202f5\" or generic story summaries.",
-   "Overly long intros that spend more than 8\u202fseconds setting the scene.",
-   "Tight (\u224830\u202fs) runtimes for concepts that need a quick setup and payoff."
+   "Titles using 'The [Time/Event] Trap/Panic/Disaster' naming formulas or milestone tags.",
+   "Passive situational angst like workplace slide decks, insomniac early-morning panic, or generic social dates.",
+   "Exposition-heavy hook intros explaining the premise; skip straight to the punchline action."
   ],
-  "title_style": "Use a concise \"How/Why + surprising outcome\" formula with a single emoji to signal humor and a clear benefit.",
+  "title_style": "Use 'How [Character/Action] [Humorous Failure] [Emoji] | Leo & Mia' to set up an active, relatable comedy narrative immediately.",
   "next_tests": [
-   "A/B test a tight\u2011format (30\u202fs) version of a high\u2011performing \"How\" script versus the standard 42\u202fs version.",
-   "Create a \"Why does X happen?\" hook (e.g., \"Why Your Brain Loves Bad Jokes\") and compare VPD to the \"How\" style.",
-   "Add a surprise twist in the first 10\u202fseconds (e.g., an unexpected sound effect) and measure its impact on average watch percent."
+   "Test an active hobby failure title: 'How Leo Ruined Camping \ud83c\udfd5\ufe0f | Leo & Mia' anchored to the sunk cost fallacy.",
+   "Test a DIY disaster scenario: 'How Leo Assembled One Chair Wrong \ud83d\udd28\ud83d\ude05 | Leo & Mia' exploring decision fatigue."
   ],
   "n": 7,
-  "best_vpd": 0.33,
+  "best_vpd": 0.32,
   "best_title": "How Leo Fails His First 5K \ud83d\ude05 | Leo & Mia"
  }
 }
