@@ -603,7 +603,7 @@ class Renderer:
         for te in self.punches:
             u = (t - te) / 0.5
             if 0 <= u <= 1: hop = max(hop, math.sin(math.pi * u))
-        self.buddy.draw(out, W - 112, H - 150, self._mood(t), t, point=newest, hop=hop)
+        self.buddy.draw(out, W - 78, H - 148, self._mood(t), t, point=newest, hop=hop)
 
     def _mood(self, t):
         m = 'idle'

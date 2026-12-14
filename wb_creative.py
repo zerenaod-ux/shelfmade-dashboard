@@ -85,7 +85,7 @@ class Buddy:
 
     def draw(self, out, x, y, mood, t, point=None, hop=0.0):
         """x, y: feet position on the output frame. point: (px, py) target on the output frame or None."""
-        s = self.s * 1.1; k = lambda v: int(round(v * s)); I = self.INK; L = cv2.LINE_AA
+        s = self.s * 0.95; k = lambda v: int(round(v * s)); I = self.INK; L = cv2.LINE_AA
         y = y - hop * k(26)
         sway = math.sin(t * 2.2) * k(3)
         hx, hy = int(x + sway), int(y - k(150))                         # head centre
