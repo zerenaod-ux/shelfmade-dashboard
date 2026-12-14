@@ -1055,7 +1055,7 @@ function renderScanner(host,d){
     if(dh.length){var ar=el('button','chip',(SCAN_HOPEN?'\u25BE ':'\u25B8 ')+dh.length);ar.type='button';ar.setAttribute('aria-label','Earlier heads-ups today');ar.style.marginLeft='auto';
       ar.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};hh.appendChild(ar)}
     host.appendChild(hh);
-    host.appendChild(el('p','sc-rule','Early sign. Not confirmed yet, so no ring. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
+    host.appendChild(el('p','sc-rule','Early sign, not confirmed yet. Under $1 it gives a soft ring. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
     if(!(d.heat||[]).length&&!dh.length)host.appendChild(el('div','card','No heads-ups yet today.'));
     if(SCAN_HOPEN&&dh.length){var hl=el('div','card');hl.appendChild(el('p','sc-rule','Every heads-up and open run today, newest first.'));
       dh.slice().reverse().forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:8px 0;align-items:center';
@@ -1139,7 +1139,7 @@ function renderScanner(host,d){
   rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings for alarms that fit the test rule, and gives a softer heads-up ring when a stock starts heating up'+(d.ring?', '+ctOnly(d.ring)+' your time':'')+'. Other alarms arrive quietly. The evening recap comes too.'));
   var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
   rg.appendChild(cp);host.appendChild(rg);
-  host.appendChild(el('p','note','Updates every 2 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
+  host.appendChild(el('p','note','Updates every 5 to 7 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
 }
 
 
