@@ -1,31 +1,31 @@
 {
- "at": "2026-12-13T05:39:36+00:00",
+ "at": "2026-12-14T02:12:18+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 0 h ago"
+   "text": "updated 8 h ago"
   },
   {
    "name": "Doodles daily run",
-   "ok": false,
-   "text": "last: failure 2026-12-13T03:00"
+   "ok": true,
+   "text": "last: success 2026-12-13T23:03"
   },
   {
    "name": "Best-of-3 judge",
    "ok": true,
-   "text": "69 stories carry a judge note"
+   "text": "86 stories carry a judge note"
   },
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 3 h ago"
+   "text": "ok=True, checked 0 h ago"
   },
   {
    "name": "Approved videos reach the queue",
-   "ok": false,
-   "text": "approved but NOT queued: #551 Review: How Dishwashers Turn Grime into "
+   "ok": true,
+   "text": "all approved Issues are queued"
   },
   {
    "name": "Free-tier room",
@@ -35,7 +35,7 @@
   {
    "name": "GitLab backup",
    "ok": true,
-   "text": "last: success 2026-12-12T20:08"
+   "text": "last: success 2026-12-13T19:31"
   },
   {
    "name": "Safety guard",
@@ -60,12 +60,12 @@
   {
    "name": "Playlist flywheel",
    "ok": true,
-   "text": "ok (shelfmade: added 3 video(s); mindlore: added 2 video(s); doodles: added 1 video(s))"
+   "text": "ok (shelfmade: added 5 video(s); mindlore: added 6 video(s); doodles: added 0 video(s))"
   },
   {
    "name": "Retitle campaign",
    "ok": true,
-   "text": "last: success 2026-12-13"
+   "text": "last: success 2026-12-14"
   },
   {
    "name": "Access check (logins)",
@@ -80,17 +80,17 @@
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 2 h ago"
+   "text": "newest public video 0 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 2 h ago"
+   "text": "newest public video 0 h ago"
   },
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 26 h ago"
+   "text": "newest public video 6 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": false,
-   "text": "63.5 h used in 7 days, stories/day cap 2"
+   "text": "82.0 h used in 7 days, stories/day cap 2"
   },
   {
    "name": "No module shadowing",
