@@ -1,0 +1,40 @@
+{
+ "topic": "deadbolt",
+ "title": "How a deadbolt locks a door",
+ "pub_title": "Why a Deadbolt Can't Be Pushed Back ⚙️",
+ "badge": "Deadbolt Lock Inside",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "Turn the key, and a steel bar shoots into the wall. Then nobody can push it back from outside."
+  },
+  {
+   "action": "door",
+   "say": "Here is the door, and the frame it closes against. Look inside the edge of the door."
+  },
+  {
+   "action": "key",
+   "say": "When the right key turns the cylinder, a flat metal tail behind it starts to turn too."
+  },
+  {
+   "action": "cam",
+   "say": "The tail turns a small arm called a cam. The cam pushes the steel bolt out of the door."
+  },
+  {
+   "action": "strike",
+   "say": "The bolt slides deep into a metal box in the frame, called the strike plate."
+  },
+  {
+   "action": "secret",
+   "say": "Here is the secret. At the end of its turn, the cam lies flat behind the bolt like a doorstop. Push the bolt from outside, and it hits solid steel."
+  },
+  {
+   "action": "unlock",
+   "say": "Only turning the cam back can pull the bolt in. That is why it is called a dead bolt."
+  },
+  {
+   "action": "loop",
+   "say": "So the lock does not trust a spring at all. It trusts solid steel."
+  }
+ ]
+}
