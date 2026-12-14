@@ -1031,9 +1031,12 @@ function renderScanner(host,d){
   renderTrades(host);
   // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
   if((d.heat||[]).length){host.appendChild(el('h3','sc-h','Heating up'));
-    var hc=el('div','card');hc.appendChild(el('p','sc-rule','Building momentum, no alarm yet. Watch only.'));
-    d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.appendChild(el('b','',x.s+'  $'+x.p));
-      r.appendChild(el('span','sc-tag sc-ok','+'+x.g+'% · '+x.x+'x vol'));hc.appendChild(r)});host.appendChild(hc)}
+    var hc=el('div','card');hc.appendChild(el('p','sc-rule','Building momentum, no alarm yet. Watch only. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
+    // 2026-12-14 owner: every heating stock gets a Chart button, like the alarms
+    d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.style.alignItems='center';r.appendChild(el('b','',x.s+'  $'+x.p));
+      r.appendChild(el('span','sc-tag sc-ok',x.open?('Open run +'+x.g+'%'):('+'+x.g+'% \u00b7 '+x.x+'x vol')));
+      var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';ch.style.marginLeft='auto';r.appendChild(ch);
+      hc.appendChild(r)});host.appendChild(hc)}
   if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
   host.appendChild(el('h3','sc-h','Today\u2019s alarms ('+(d.events||[]).length+')'));
   host.appendChild(el('p','sc-rule','Green = fits the test rule: climb, under $1, $140K+ in 5 min, not silent. Read any red flag first. Not financial advice.'));
