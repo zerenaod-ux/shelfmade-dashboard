@@ -18,3 +18,4 @@ detailed note in that system's own doc. How It Ticks lives in zerenaod-ux/conten
 - 5:05-9:20 PM How It Ticks: three new-style tests (canal lock, submarine, tower crane); owner approved submarine and crane.
 - 4:27 PM MindLore: half of Shorts build on our own top Shorts, half stay new ideas.
 - 3:40 PM MindLore: Buffer's 2 YouTube posts a day: a full day moves the post to the next free day.
+- 2026-12-13 22:55 CT: Blender look test v1 (run 49212596434) rendered 5 s in 430 s on a Modal L4 (about $0.10). Smoother light and materials, but it failed: the camera started outside the door, flew into the red door sill, and the last second was black (camera inside the sill). The retractor was hidden behind the sill. Fix: camera now starts inside the cabin (rear seat view), the retractor sits on the pillar's inner face above the sill, plus a roof lamp and a small key light on the ball. Re-dispatched.
