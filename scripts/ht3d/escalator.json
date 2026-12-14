@@ -1,0 +1,14 @@
+{
+ "topic": "escalator",
+ "title": "How escalator stairs fold flat",
+ "beats": [
+  {"action": "problem", "say": "These moving stairs are tall steps. So how do they turn into a flat floor at the top?"},
+  {"action": "xray", "say": "Let's peel off the side wall! Every step rides on two pairs of little wheels."},
+  {"action": "tracks", "say": "The front wheels roll on one track, and the back wheels roll on a second track."},
+  {"action": "climb", "say": "On the slope, the two tracks run far apart, so each step stands up like a stair."},
+  {"action": "flat", "say": "Near the top, the back track rises up to meet the front one. The step tips level and lies flat."},
+  {"action": "comb", "say": "Grooves on the step slide through a metal comb, so nothing gets caught."},
+  {"action": "under", "say": "Then the flat step flips under and rides back down, upside down, to start again."},
+  {"action": "loop", "say": "Two tracks, four little wheels, and the stairs fold flat for you every single time."}
+ ]
+}
