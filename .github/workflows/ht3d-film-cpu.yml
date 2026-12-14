@@ -9,6 +9,7 @@ on:
       samples: {description: 'render samples (Modal used 40)', default: '40'}
       chunks: {description: 'parallel CPU jobs (max 20 at once on the free plan)', default: '18'}
       frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
+      next: {description: 'optional: topics to render after this one, comma list (a chain keeps at most one film per chain running)', default: ''}
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -121,3 +122,16 @@ jobs:
           test -f work/motion.json && echo "motion.json ok" || echo "no motion.json: sound falls back to picture motion"
           python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
           gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
+
+  next:
+    # 2026-12-14: chain the remaining films so only a couple run at once (the free plan shares 20 jobs with the daily runs).
+    needs: [join]
+    if: always() && inputs.next != '' && inputs.frames == ''
+    runs-on: ubuntu-latest
+    permissions: {actions: write}
+    steps:
+      - env: {GH_TOKEN: '${{ github.token }}', NEXT: '${{ inputs.next }}'}
+        run: |
+          FIRST="${NEXT%%,*}"; REST="${NEXT#*,}"; [ "$REST" = "$NEXT" ] && REST=""
+          gh workflow run ht3d-film-cpu.yml -R "${{ github.repository }}" -f topic="$FIRST" -f samples="${{ inputs.samples }}" -f chunks="${{ inputs.chunks }}" -f next="$REST"
+          echo "started $FIRST, then: ${REST:-nothing}"
