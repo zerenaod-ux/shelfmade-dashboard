@@ -17,6 +17,7 @@ def _scratch(n, rng):
 def build(events, duration, out_wav, seed=7):
     rng = np.random.default_rng(seed); n = int((duration + 1) * SR); y = np.zeros(n, np.float32)
     for st, du, kind in events:
+        if st < 0: du, st = du + st, 0.0   # 2026-12-14 hook open: the first picture starts before frame 1
         i0, ln = int(st * SR), int(max(0.2, du) * SR)
         if i0 >= n: continue
         ln = min(ln, n - i0); seg = _scratch(ln, rng).astype(np.float32)

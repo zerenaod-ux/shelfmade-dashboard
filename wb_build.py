@@ -5,6 +5,9 @@ import json, os, re, sys, wave, subprocess
 from pathlib import Path
 
 VOICE0 = 1.0   # narration starts 1 s in, while the pencil writes the ShelfMade name
+# HOOK OPEN (owner 2026-12-14): WB_HOOK_OPEN=1 makes a Short start on its first picture being drawn, the voice at 0.0 s,
+# no title card and no subscribe card (see canvas_whiteboard.HOOK). Off by default until the owner approves the test.
+def hook_open(kind): return kind == 'short' and os.environ.get('WB_HOOK_OPEN', '0') == '1'
 GAP = 1.4   # seconds of quiet between panels: the camera pulls back while the pen rests
 RATE = '+8%'
 
@@ -58,7 +61,7 @@ def concat_audio(wavs, gap, out_wav):
     lst = out_wav.with_name('concat.txt'); lead = out_wav.with_name('lead.wav')
     with wave.open(str(lead), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b'\x00\x00' * int(24000 * VOICE0))
-    lst.write_text("file '%s'\n" % lead.resolve() + ''.join("file '%s'\nfile '%s'\n" % (Path(w).resolve(), sil.resolve()) for w in wavs))
+    lst.write_text(("file '%s'\n" % lead.resolve() if VOICE0 > 0 else '') + ''.join("file '%s'\nfile '%s'\n" % (Path(w).resolve(), sil.resolve()) for w in wavs))
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', str(out_wav)], capture_output=True, text=True)
     if r.returncode: raise RuntimeError('audio join failed: ' + r.stderr[-300:])
 
@@ -129,12 +132,13 @@ def post_text(script, spec, kind):
 
 
 def build(script, outdir, fps=30, kind='long'):
-    global GAP
+    global GAP, VOICE0
+    hook = hook_open(kind); VOICE0 = 0.0 if hook else 1.0
     GAP = 0.8 if kind == 'short' else 1.4   # 2026-12-10: a 1.4 s pause is 5% of a 28 s Short; keep Shorts moving
-    rule = RULES[kind]; vertical = rule['vertical']
+    rule = dict(RULES[kind], min=40.0, max=60.0) if hook else RULES[kind]; vertical = rule['vertical']   # 2026-12-14 hook-open test only: 40-60 s
     out = Path(outdir); work = out / 'work'; work.mkdir(parents=True, exist_ok=True)
     timings, wavs = voice(script['panels'], work)
-    extra = 2.0 + 1.5 + 2.4 + VOICE0      # intro, spec tail, subscribe card
+    extra = (1.5 + 1.2) if hook else (2.0 + 1.5 + 2.4 + VOICE0)      # intro, spec tail, subscribe card (hook: tail and loop only)
     while len(script['panels']) > 2 and VOICE0 + sum(t['duration'] + GAP for t in timings) + extra > rule['max']:
         k = max(1, len(script['panels']) // 2)   # drop a middle panel; hook and ending stay
         for l in (script['panels'], timings, wavs): del l[k]
@@ -146,6 +150,7 @@ def build(script, outdir, fps=30, kind='long'):
     spec['accent'] = list(wb_cover.accent_for(spec['cover']['title']))
     (out / 'spec.json').write_text(json.dumps(spec, indent=1))
     import canvas_whiteboard
+    canvas_whiteboard.configure(vertical, 6, hook=hook)
     total = spec['duration'] + canvas_whiteboard.END
     if not rule['min'] <= total <= rule['max']:
         raise SystemExit('LENGTH %.0f s outside the %s rule %.0f-%.0f s: try again' % (total, kind, rule['min'], rule['max']))
@@ -153,9 +158,10 @@ def build(script, outdir, fps=30, kind='long'):
     import wb_sound
     canvas_whiteboard.configure(vertical, max((len(p.get('items', [])) for p in spec.get('panels', [])), default=6))
     _r = canvas_whiteboard.Renderer(spec)
-    import cv2; cv2.imwrite(str(out / 'cover.jpg'), _r.frame(canvas_whiteboard.INTRO - 0.05), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    import cv2; cv2.imwrite(str(out / 'cover.jpg'), _r.frame(canvas_whiteboard.INTRO - 0.05) if not hook else _r._card(0.0, [(canvas_whiteboard.BRAND, 'k', 0.56)], 0.2, 1.5, cover=True), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    if hook: _r = canvas_whiteboard.Renderer(spec)   # the cover frame advanced the drawing; start the video fresh
     ev = [(x['start'], x['dur'], x['kind']) for x in _r.items if x['kind'] != 'frame']
-    ev += [(0.2, 1.4, 'text'), (spec['duration'] + 0.1, 1.8, 'text')]
+    ev += [] if hook else [(0.2, 1.4, 'text'), (spec['duration'] + 0.1, 1.8, 'text')]
     try:
         audio = wb_sound.mix(audio, ev, total, work / 'mixed.wav')
     except Exception as e:

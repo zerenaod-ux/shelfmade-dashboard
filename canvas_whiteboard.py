@@ -27,6 +27,12 @@ MAXW, AM, TITLE_SCALE, HS = 360, (125, 110), 2.2, 0.5
 OUT = (1280, 720)         # final video size
 BRAND, INTRO, END = 'ShelfMade', 2.0, 2.4   # name written by the pen at the start, small corner mark all video, subscribe card at the end
 VERT = False
+# HOOK OPEN (owner 2026-12-14, first-second rule; switch WB_HOOK_OPEN=1, Shorts only): no title card. Frame 1 is the first drawing
+# already being drawn, the camera close on it (big and clear) and following the pencil; the brand stays a corner mark;
+# no subscribe card: the last second flies back to the opening framing, so the video loops.
+HOOK = False
+HOOK_INTRO, HOOK_END, HOOK_ZOOM = 0.0, 1.2, 0.9
+HOOK_OPEN_ZOOM = 0.6   # frame 1: close on the first picture (it fills about half the screen width)
 ROOM_ACC = []   # per panel accent colour (BGR): every room has its own colour
 DOORS = True    # panels are rooms; a door at the end of each room opens into the next one
 
@@ -34,12 +40,15 @@ DOORS = True    # panels are rooms; a door at the end of each room opens into th
 ICON_S = 1.9   # icon drawing scale (an icon is 100 units wide)
 
 
-def configure(vertical=False, max_items=6):
+def configure(vertical=False, max_items=6, hook=None):
     """vertical=True: portrait Short (world cells 720x1280, 2x3 slots, output 1080x1920).
     2026-12-10 visual upgrade: a Short whose panels hold 3 items or fewer gets ONE big column (icons about 40% larger),
     so the phone screen is filled instead of leaving the bottom third empty."""
-    global W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT, VERT, ICON_S
+    global W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT, VERT, ICON_S, HOOK, INTRO, END
     VERT = bool(vertical); ICON_S = 1.9
+    if hook is not None:
+        HOOK = bool(hook) and VERT
+        INTRO, END = (HOOK_INTRO, HOOK_END) if HOOK else (2.0, 2.4)
     if vertical and max_items <= 3:
         W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 720, 1280, 1, (40, 150, 640, 330, 320, 150), 560, (92, 150), 1.5, 0.42, (1080, 1920)
         ICON_S = 2.6
@@ -47,6 +56,8 @@ def configure(vertical=False, max_items=6):
         W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 720, 1280, 2, (40, 140, 320, 340, 160, 130), 290, (92, 110), 1.5, 0.42, (1080, 1920)
     else:
         W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 1280, 720, 3, (80, 150, 373, 270, 186, 105), 360, (125, 110), 2.2, 0.5, (1280, 720)
+    if HOOK and VERT and SC == 2:   # hook test: a 2x2 room uses the full height (taller rows, icons about 25% bigger)
+        GEOM, ICON_S = (40, 130, 320, 370, 160, 165), 2.35
 
 
 def smooth(x):
@@ -202,6 +213,9 @@ class Renderer:
             if DOORS and pi > 0 and p.get('start') is not None: its[0]['t'] = max(its[0]['t'], p['start'] + 0.05)   # the title is written after we step into the room
             for i, it in enumerate(p.get('items', [])[:(5 if DOORS else SLOTS_PER_PANEL)]):
                 its.append(dict(it, _slot=i))
+            if HOOK and pi == 0 and len(its) > 1:
+                its[1]['t'] = -0.9                                   # frame 1: the first picture is already being drawn
+                its[0]['t'] = (its[2]['t'] if len(its) > 2 else its[1]['t'] + 2.0) - 0.05   # the room title comes after it
             self.items += [(pi, it) for it in its]
             last = max(it['t'] for it in its)
             if DOORS and pi + 1 < self.n and panels[pi + 1].get('start') is not None:
@@ -231,7 +245,7 @@ class Renderer:
             b['start'], b['dur'] = start, nat; prev_end = start + nat
             b['drawn'] = 0.0; b['done'] = False
         self.items = built
-        self.hands = {m: make_hand(m) for m in ('idle', 'wow', 'happy', 'think')}; self.hand, self.hand_a = self.hands['idle']; self.vis = 0.0; self.tip = (W / 2, H / 2)
+        self.hands = {m: make_hand(m) for m in ('idle', 'wow', 'happy', 'think')}; self.hand, self.hand_a = self.hands['idle']; self.vis = 1.0 if HOOK else 0.0; self.tip = (W / 2, H / 2)
         self.moods = sorted((float(a), b) for a, b in spec.get('moods', []))
         self.punches = sorted(float(x) for x in spec.get('punches', []))
         self._caps = self._build_caps(spec.get('captions', [])) if VERT else []
@@ -239,6 +253,7 @@ class Renderer:
         self.logo = (255 - lg).astype(np.float32) / 255.0 * 0.62
         self.logo_xy = (W - lw - 24, 20) if VERT else (W - lw - 30, 26)
         self._camera_keys()
+        self.follow = sorted((b['start'], slot_center(b['panel'], b['it'].get('_slot', 0)), b['panel']) for b in self.items if b['kind'] in ('icon', 'number', 'text')) if HOOK else []
         import wb_scout
         self.scouts = [[wb_scout.make_scout(f, rooms[q]) for f in range(5)] for q in range(self.n)] if DOORS else []
         self.pops = [(b['start'] + b['dur'], slot_center(b['panel'], b['it'].get('_slot', 0))) for b in self.items if b['kind'] in ('icon', 'number', 'text')]
@@ -274,11 +289,42 @@ class Renderer:
                     tin = max(tout + 1.2, first[pi + 1] - 0.6)
                     keys.append(((tout + tin) / 2,) + ov(pi + 1))
         end = float(self.spec.get('duration', 0))
-        if end > keys[-1][0] + 4:
+        if end > keys[-1][0] + 4 and not HOOK:   # hook mode ends on the loop back to the opening instead of the overview
             keys.append((end - 3.0,) + pv(self.n - 1)); keys.append((end - 0.3,) + ov(self.n))
         keys.sort(key=lambda k: k[0]); self.keys = keys
 
     def camera(self, t):
+        base = self._camera_base(t)
+        if not HOOK or not self.follow: return base
+        D = float(self.spec.get('duration', 0))
+        f0 = self.follow[0]
+        if t >= D - HOOK_END * 0.2:                                  # the loop: back to the opening framing
+            u = smooth(min(1.0, (t - (D - HOOK_END * 0.2)) / (HOOK_END * 0.8)))
+            a = self._hook_view(t, base); b = (f0[1][0], f0[1][1], W * HOOK_OPEN_ZOOM)
+            return tuple(a[i] + (b[i] - a[i]) * u for i in range(3))
+        return self._hook_view(t, base)
+
+    def _hook_target(self, t, pi, pts):
+        """Where the hook camera wants to be: close on the first picture at the start, then the whole room, leaning toward the newest picture."""
+        cur = pts[0]
+        for f in pts:
+            if f[0] - 0.3 <= t: cur = f
+        rx, ry = (pi % COLS) * W + W / 2, (pi // COLS) * H + H / 2
+        if pi == 0 and cur is pts[0]: return cur[1][0], cur[1][1], W * HOOK_OPEN_ZOOM
+        return rx + (cur[1][0] - rx) * 0.5, (pi // COLS) * H + H * HOOK_ZOOM / 2, W * HOOK_ZOOM   # top pinned: the room title always shows
+
+    def _hook_view(self, t, base):
+        cx, cy, vw = base
+        if not (W * 0.98 <= vw <= W * 1.05): return base               # overviews and door jumps keep their own camera
+        pi = int(min(self.n - 1, max(0, (cx // W) + COLS * (cy // H))))
+        pts = [f for f in self.follow if f[2] == pi]
+        if not pts: return base
+        a = self._hook_target(t - 0.8, pi, pts); b = self._hook_target(t, pi, pts)
+        if a == b: return b
+        k = [f[0] - 0.3 for f in pts if f[0] - 0.3 <= t]; u = smooth((t - (k[-1] if k else t)) / 0.8)   # ease 0.8 s into each new target
+        return tuple(a[i] + (b[i] - a[i]) * u for i in range(3))
+
+    def _camera_base(self, t):
         k = self.keys
         if t <= k[0][0]: return k[0][1:]
         for a, b in zip(k, k[1:]):
@@ -471,12 +517,15 @@ class Renderer:
         D = float(self.spec.get('duration', 0))
         if t < INTRO:
             return self._card(t, [(BRAND, 'k', 0.30 if not VERT else 0.56)], 0.2, 1.5, cover=True)
-        if t >= D:
+        if t >= D and not HOOK:
             return self._card(t, [('Subscribe', 'k', 0.52 if not VERT else 0.66), ('to ' + BRAND, 'a', 0.74 if not VERT else 0.88)], D + 0.1, 0.95)
         cx, cy, vw = self.camera(t); vh = vw * H / W
         x0, y0 = int(round(cx - vw / 2)), int(round(cy - vh / 2)); w, h = int(round(vw)), int(round(vh))
         x0 = max(0, min(self.world.shape[1] - w, x0)) if w <= self.world.shape[1] else 0
         y0 = max(0, min(self.world.shape[0] - h, y0)) if h <= self.world.shape[0] else 0
+        if HOOK and w < W * 0.99:                                 # close-ups stay inside one room (no neighbour room at the edge)
+            rx = min((int(cx) // W) * W, self.world.shape[1] - W); ry = min((int(cy) // H) * H, self.world.shape[0] - H)
+            x0 = max(rx, min(rx + W - w, x0)); y0 = max(ry, min(ry + H - h, y0))
         crop = self.world[y0:y0 + h, x0:x0 + w]
         out = cv2.resize(crop, (W, H), interpolation=cv2.INTER_AREA if w > W else cv2.INTER_LINEAR)
         if self.vis > 0.03:
@@ -498,6 +547,9 @@ class Renderer:
         lx, ly = self.logo_xy; lh, lw = self.logo.shape
         reg = out[ly:ly + lh, lx:lx + lw].astype(np.float32); a = self.logo[:, :, None]
         out[ly:ly + lh, lx:lx + lw] = (reg * (1 - a) + np.array(INK['k'], np.float32) * a).astype(np.uint8)
+        if HOOK and t > D + END - 0.45:   # the loop: the last frames melt into frame 1, so the replay has no visible jump
+            if getattr(self, '_first', None) is None: self._first = Renderer(self.spec).frame(0.0)
+            a = smooth((t - (D + END - 0.45)) / 0.4); out = (out.astype(np.float32) * (1 - a) + self._first.astype(np.float32) * a).astype(np.uint8)
         return out
 
 
