@@ -999,7 +999,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false;
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms';
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1046,6 +1046,36 @@ function renderScanner(host,d){
   if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
+  // 2026-12-14 owner: the whole day's alarms and heads-ups, sorted into winners and failures (scanner record,
+  // outcomes checked with 1-minute prices). Files: app/scanner/latest.json and app/scanner/day-<day>.json.
+  (function(){
+    var hd=el('h3','sc-h','Full day review');hd.style.cssText='display:flex;align-items:center;gap:8px';
+    var ab=el('button','chip',(SCAN_DOPEN?'▾':'▸')+(SCAN_DAY?' '+SCAN_DAY.day.slice(5).replace('-','/'):''));ab.type='button';ab.style.marginLeft='auto';hd.appendChild(ab);host.appendChild(hd);
+    ab.onclick=function(){SCAN_DOPEN=!SCAN_DOPEN;if(SCAN_DOPEN&&!SCAN_DAY){fetch('./scanner/latest.json?'+Date.now()).then(function(r){return r.json()}).then(function(l){return fetch('./scanner/day-'+l.day+'.json?'+Date.now())}).then(function(r){return r.json()}).then(function(j){SCAN_DAY=j;renderScanner(host,d)}).catch(function(){SCAN_DAY={day:'',alarms:[],heads:[],err:1};renderScanner(host,d)})}else renderScanner(host,d)};
+    if(!SCAN_DOPEN)return;
+    var box=el('div','card');host.appendChild(box);
+    if(!SCAN_DAY){box.appendChild(el('p','muted','Loading…'));return}
+    if(SCAN_DAY.err){box.appendChild(el('p','muted','No full-day review yet.'));return}
+    var list=SCAN_DAY[SCAN_DKIND]||[];
+    function grp(x){return x.x==='w'?'w':(x.x==='l'?'l':'o')}
+    var kinds=el('div','sc-tags');[['alarms','② Alarms ('+SCAN_DAY.alarms.length+')'],['heads','① Heads-ups ('+SCAN_DAY.heads.length+')']].forEach(function(k){
+      var b=el('button','chip'+(SCAN_DKIND===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DKIND=k[0];renderScanner(host,d)};kinds.appendChild(b)});box.appendChild(kinds);
+    var cnt={w:0,l:0,o:0};list.forEach(function(x){cnt[grp(x)]++});
+    var tabs=el('div','sc-tags');[['w','Winners '+cnt.w],['l','Failures '+cnt.l],['o','Neither '+cnt.o]].forEach(function(k){
+      var b=el('button','chip'+(SCAN_DTAB===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DTAB=k[0];renderScanner(host,d)};tabs.appendChild(b)});box.appendChild(tabs);
+    box.appendChild(el('p','sc-rule',{w:'Winner = reached +10% before its stop.',l:'Failure = hit its stop before +10%.',o:'Neither = no +10% and no stop by the close.'}[SCAN_DTAB]+' Times are yours (CT). Best and worst are from the alert price.'));
+    var shown=list.filter(function(x){return grp(x)===SCAN_DTAB});
+    if(SCAN_DTAB==='w')shown.sort(function(a,b){return (b.up||0)-(a.up||0)});
+    if(!shown.length)box.appendChild(el('p','muted','None.'));
+    shown.forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:10px 0;align-items:center;flex-wrap:wrap;gap:6px';
+      r.appendChild(el('span','muted',(ctTime(x.t).split(' · ')[1]||x.t).replace(' CT','')));r.appendChild(el('b','',x.s+'  $'+x.p));
+      r.appendChild(el('span','sc-tag '+(SCAN_DTAB==='w'?'sc-ok':(SCAN_DTAB==='l'?'sc-bad':'')),'best '+(x.up>0?'+':'')+x.up+'% · worst '+x.dn+'%'));
+      if(x.o)r.appendChild(el('span','sc-tag','Open run'));
+      if(SCAN_DKIND==='heads'&&x.a)r.appendChild(el('span','sc-tag sc-ok','→ became alarm'));
+      if(SCAN_DKIND==='alarms'&&x.lead)r.appendChild(el('span','sc-tag','heads-up '+Math.round(x.lead)+' min before'));
+      var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';c.style.marginLeft='auto';r.appendChild(c);
+      box.appendChild(r);if(x.f){var fl=el('p','sc-flag','⚠ '+x.f);fl.style.margin='-6px 0 6px';box.appendChild(fl)}});
+  })();
   // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
   var dh=(SCAN_DAYHEAT&&SCAN_DAYHEAT.items)||[];
   // 2026-12-14 owner: two clear steps. 1 Heads-up = get ready. 2 Alarm = move confirmed.
