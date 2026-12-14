@@ -1,0 +1,40 @@
+{
+ "topic": "chair_lift",
+ "title": "How an office chair goes up and down",
+ "pub_title": "How Your Office Chair Lifts You ⚙️",
+ "badge": "Office Chair Gas Lift",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "Pull this little lever and the whole chair rises by itself. No motor, no pump, no electricity."
+  },
+  {
+   "action": "tube",
+   "say": "The secret hides in this black tube under the seat. It is a gas spring, and it is full of squeezed air."
+  },
+  {
+   "action": "inside",
+   "say": "Inside, a piston splits the tube into two rooms, top and bottom, both packed with high pressure gas."
+  },
+  {
+   "action": "valve",
+   "say": "In the middle sits a tiny valve. Most of the time it stays shut, so the gas cannot move and the seat is locked."
+  },
+  {
+   "action": "lever",
+   "say": "When you pull the lever, it presses a pin, and the valve opens a narrow path between the two rooms."
+  },
+  {
+   "action": "rise",
+   "say": "The gas pushes harder on the big side of the piston, so the rod slides out and lifts the seat."
+  },
+  {
+   "action": "sit",
+   "say": "Sit down while you hold the lever, and your weight squeezes the gas back the other way, so you sink."
+  },
+  {
+   "action": "loop",
+   "say": "Let go, the valve shuts, and the gas holds you right there, all day."
+  }
+ ]
+}
