@@ -1041,8 +1041,8 @@ function renderScanner(host,d){
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
   if(d){var nw=new Date(),sent=new Date(d.at*1000);function hm(x){var h=x.getHours();return (h%12||12)+':'+String(x.getMinutes()).padStart(2,'0')+':'+String(x.getSeconds()).padStart(2,'0')}
-    host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (every 5 to 7 minutes; alarms ring right away)'))}
-  if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 5 to 7 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
+    host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (every 5 to 8 minutes; alarms ring right away)'))}
+  if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 5 to 8 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
   if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
@@ -1085,7 +1085,7 @@ function renderScanner(host,d){
     if(dh.length){var ar=el('button','chip',(SCAN_HOPEN?'\u25BE ':'\u25B8 ')+dh.length);ar.type='button';ar.setAttribute('aria-label','Earlier heads-ups today');ar.style.marginLeft='auto';
       ar.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};hh.appendChild(ar)}
     host.appendChild(hh);
-    host.appendChild(el('p','sc-rule','Early sign, not confirmed yet. Under $1 it gives a soft ring. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
+    host.appendChild(el('p','sc-rule','Early sign, not confirmed yet. Soft ring, $0.01 to $5. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
     if(!(d.heat||[]).length&&!dh.length)host.appendChild(el('div','card','No heads-ups yet today.'));
     if(SCAN_HOPEN&&dh.length){var hl=el('div','card');hl.appendChild(el('p','sc-rule','Every heads-up and open run today, newest first.'));
       dh.slice().reverse().forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:8px 0;align-items:center';
@@ -1108,7 +1108,7 @@ function renderScanner(host,d){
   if(d.quota>=200){var qb=el('div','banner');qb.style.setProperty('--c','var(--bad)');qb.appendChild(el('b','','Phone messages: '+d.quota+' of 250 used today. '));qb.appendChild(el('span','','Rings may stop soon. Watch the Mac.'));host.appendChild(qb)}
   if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
   host.appendChild(el('h3','sc-h','\u2461 Alarm \u00b7 move confirmed ('+(d.events||[]).length+')'));
-  host.appendChild(el('p','sc-rule','Rings. Money and price confirm the move. It is often already up 15 to 30% when it rings, and can still run. Green = fits the test rule. Read any red flag first.'));
+  host.appendChild(el('p','sc-rule','Rings loud, $0.01 to $5. Money and price confirm the move. It is often already up 15 to 30% when it rings, and can still run. Green = fits the test rule. Read any red flag first.'));
   var ev=d.events||[];
   if(!ev.length)host.appendChild(el('div','card','No alarms yet today.'));
   else{ // 2026-12-11 owner: search a stock instead of scrolling the whole list
@@ -1166,10 +1166,10 @@ function renderScanner(host,d){
   mute.appendChild(el('p','sc-rule','The scanner picks this up within a minute. Rings come back by themselves tomorrow.'));
   host.insertBefore(mute,host.children[1]||null);
   host.appendChild(el('h3','sc-h','Settings'));var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
-  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings for alarms that fit the test rule, and gives a softer heads-up ring when a stock starts heating up'+(d.ring?', '+ctOnly(d.ring)+' your time':'')+'. Other alarms arrive quietly. The evening recap comes too.'));
+  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings loud for every alarm from $0.01 to $5, and gives a softer ring when a stock starts heating up'+(d.ring?', '+ctOnly(d.ring)+' your time':'')+'. Bankruptcy and delisting alarms stay quiet. The evening recap comes too.'));
   var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
   rg.appendChild(cp);host.appendChild(rg);
-  host.appendChild(el('p','note','Updates every 5 to 7 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
+  host.appendChild(el('p','note','Updates every 5 to 8 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
 }
 
 
