@@ -999,7 +999,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all';
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false;
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1022,7 +1022,11 @@ function loadScanner(){
     row.appendChild(pb);row.appendChild(lb);b.appendChild(inp);b.appendChild(row);b.appendChild(msg);host.appendChild(b);return}
   fetch('https://ntfy.sh/'+topic+'-feed/json?poll=1&since=12h').then(function(r){return r.text()}).then(function(t){
     var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});
-    renderScanner(host,last?JSON.parse(last.message):null);
+    var d=last?JSON.parse(last.message):null;
+    // 2026-12-14 owner: every heads-up and open run of the day, behind an arrow (its own feed: <topic>-heat)
+    fetch('https://ntfy.sh/'+topic+'-heat/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t2){
+      var h=null;t2.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')h=o}catch(e){}});
+      try{SCAN_DAYHEAT=h?JSON.parse(h.message):null}catch(e){SCAN_DAYHEAT=null}renderScanner(host,d)}).catch(function(){renderScanner(host,d)});
   }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
   SCAN_TIMER=setTimeout(function tick(){var a=document.activeElement;if(currentTab()!=='scanner')return;if(a&&a.type==='search')SCAN_TIMER=setTimeout(tick,60000);else loadScanner()},60000);
 }
@@ -1043,7 +1047,19 @@ function renderScanner(host,d){
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
   // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
-  if((d.heat||[]).length){host.appendChild(el('h3','sc-h','Heating up'));
+  var dh=(SCAN_DAYHEAT&&SCAN_DAYHEAT.items)||[];
+  if((d.heat||[]).length||dh.length){var hh=el('h3','sc-h','Heating up');hh.style.cssText='display:flex;align-items:center;gap:8px';
+    if(dh.length){var ar=el('button','chip',(SCAN_HOPEN?'\u25BE ':'\u25B8 ')+dh.length);ar.type='button';ar.setAttribute('aria-label','Earlier heads-ups today');ar.style.marginLeft='auto';
+      ar.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};hh.appendChild(ar)}
+    host.appendChild(hh);
+    if(SCAN_HOPEN&&dh.length){var hl=el('div','card');hl.appendChild(el('p','sc-rule','Every heads-up and open run today, newest first.'));
+      dh.slice().reverse().forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:8px 0;align-items:center';
+        r.appendChild(el('span','muted',ctTime(x.at).split(' \u00b7 ')[1]||x.at));r.appendChild(el('b','',' '+x.s+'  $'+x.p));
+        r.appendChild(el('span','sc-tag '+(x.o?'sc-ok':''),(x.o?'Open run ':'')+'+'+x.g+'%'));
+        var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';c.style.marginLeft='auto';r.appendChild(c);hl.appendChild(r)});
+      host.appendChild(hl)}
+  }
+  if((d.heat||[]).length){
     var hc=el('div','card');hc.appendChild(el('p','sc-rule','Building momentum, no alarm yet. Watch only. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
     // 2026-12-14 owner: every heating stock gets a Chart button, like the alarms
     d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.style.alignItems='center';r.appendChild(el('b','',x.s+'  $'+x.p));
