@@ -1,0 +1,14 @@
+{
+ "topic": "sewing_machine",
+ "title": "The secret hook under every stitch",
+ "beats": [
+  {"action": "problem", "say": "This needle only goes up and down. So how does it tie a knot in the thread under the cloth?"},
+  {"action": "xray", "say": "Let's look inside the table of the machine! Hiding under the needle is a spinning hook."},
+  {"action": "loop", "say": "The needle pushes the top thread down through the cloth. As it rises, the thread puffs out into a tiny loop."},
+  {"action": "catch", "say": "Right then, the sharp point of the hook zooms past and grabs that loop."},
+  {"action": "wrap", "say": "The hook swings the loop all the way around a little spool of bottom thread."},
+  {"action": "lock", "say": "Then the top thread pulls tight, and the two threads lock together inside the cloth."},
+  {"action": "move", "say": "Tiny teeth push the cloth forward a little, and it all happens again."},
+  {"action": "loop2", "say": "Down, catch, wrap, lock. Fifteen times every second, one stitch at a time."}
+ ]
+}
