@@ -1,0 +1,40 @@
+{
+ "topic": "power_window",
+ "title": "How a car power window goes up",
+ "pub_title": "How a Car Window Goes Up by Itself ⚙️",
+ "badge": "Power Window Lift",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "Press one button and a heavy sheet of glass glides up out of the door. What is lifting it?"
+  },
+  {
+   "action": "door",
+   "say": "Let us look through the door panel. The glass hangs inside the door, down between two rails."
+  },
+  {
+   "action": "motor",
+   "say": "At the bottom sits a small electric motor, about the size of a soda can."
+  },
+  {
+   "action": "worm",
+   "say": "The motor spins a screw called a worm. The worm turns a big gear slowly, but with a lot of force."
+  },
+  {
+   "action": "secret",
+   "say": "Here is the secret. The gear swings two long arms crossed like scissors. As they open, the top of the scissors rises."
+  },
+  {
+   "action": "lift",
+   "say": "The glass rides on top of those arms, so it slides straight up the rails."
+  },
+  {
+   "action": "stop",
+   "say": "When the glass hits the top seal, the motor feels the push and stops. Reverse the power, and it goes back down."
+  },
+  {
+   "action": "loop",
+   "say": "So a tiny motor, a worm gear and a pair of scissors lift your window every time."
+  }
+ ]
+}
