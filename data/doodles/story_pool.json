@@ -15826,5 +15826,126 @@
   "format": "MISUNDERSTANDING",
   "improv": false,
   "topic": "Leo rates his own panic out of ten while it is happening"
+ },
+ {
+  "id": "ben-franklin-pen-trick-warm",
+  "title": "Why Doing Someone A Favor Backfires \ud83d\udd8a\ufe0f",
+  "concept": "Doing someone a small favor tricks your brain into liking them more.",
+  "insight": "We justify helping people by convincing ourselves we genuinely like them.",
+  "caption": "You borrowed my pen and now we are best friends? Make it make sense. #shorts #relatable",
+  "place": "a cozy corner coffee shop",
+  "explain_shot": 3,
+  "shots": [
+   {
+    "scene": "Leo spins around holding a fancy glitter pen, eyes wide in disbelief.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "shocked",
+      "beat": "snap",
+      "text": "You stole my pen and I feel nice?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia takes the coffee mug from Leo with a sly smirk.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "smug",
+      "beat": "quick",
+      "listener_feel": "skeptical",
+      "text": "I didn't steal it, I borrowed it."
+     }
+    ]
+   },
+   {
+    "scene": "Leo points dramatically at Mia while ducking sideways around the tiny cafe counter.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "suspicious",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "Okay but hear me out, I suddenly like you."
+     }
+    ]
+   },
+   {
+    "scene": "Mia waves both arms proudly, mimicking a goofy little dance.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "proud",
+      "beat": "quick",
+      "listener_feel": "curious",
+      "text": "Your brain thinks: I helped her, so she's amazing."
+     }
+    ]
+   },
+   {
+    "scene": "Leo clutches his chest in mock agony and drops dramatically into a wooden chair.",
+    "focus": "leo",
+    "lines": [
+     {
+      "who": "leo",
+      "feel": "annoyed",
+      "beat": "snap",
+      "listener_feel": "amused",
+      "text": "Wait, did you trick my brain on purpose?"
+     }
+    ]
+   },
+   {
+    "scene": "Mia tucks the pen into her pocket, gives a warm nod, and raises an eyebrow.",
+    "focus": "mia",
+    "lines": [
+     {
+      "who": "mia",
+      "feel": "warm",
+      "beat": "quick",
+      "listener_feel": "surprised",
+      "text": "Admit it. You do this too."
+     }
+    ]
+   }
+  ],
+  "dialogue_policy": "short-feeling-v1",
+  "dialogue_review": {
+   "i": 0,
+   "funny": 6,
+   "hook": 7,
+   "spoken": 8,
+   "relatable": 8,
+   "ending": 7,
+   "complete": true,
+   "natural": true
+  },
+  "judge": {
+   "best": 0,
+   "why": "The dialogue captures a quick, relatable psychological joke between friends with a natural snappy rhythm.",
+   "scores": {
+    "i": 0,
+    "funny": 6,
+    "hook": 7,
+    "spoken": 8,
+    "relatable": 8,
+    "ending": 7,
+    "complete": true,
+    "natural": true
+   },
+   "n": 1
+  },
+  "variant": "complete",
+  "tstyle": "idea",
+  "idea": "Ben Franklin effect",
+  "style": "v2",
+  "format": "FUNNY EXPLAINER",
+  "improv": false,
+  "topic": "Ben Franklin effect (Leo likes Mia more after she borrows his pen)"
  }
 ]
