@@ -1032,7 +1032,7 @@ function loadScanner(){
 }
 function renderScanner(host,d){
   host.textContent='';
-  var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=6&&d.state==='scanning';
+  var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=15&&d.state==='scanning';
   var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
   function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
   var waiting=d&&age<=40&&/^waiting/.test(d.state||'');
@@ -1041,8 +1041,8 @@ function renderScanner(host,d){
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
   if(d){var nw=new Date(),sent=new Date(d.at*1000);function hm(x){var h=x.getHours();return (h%12||12)+':'+String(x.getMinutes()).padStart(2,'0')+':'+String(x.getSeconds()).padStart(2,'0')}
-    host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (it sends every 2 minutes)'))}
-  if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 2 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
+    host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (every 5 to 7 minutes; alarms ring right away)'))}
+  if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 5 to 7 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
   if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
@@ -1074,6 +1074,8 @@ function renderScanner(host,d){
       if(alS[x.s])r.appendChild(el('span','sc-tag sc-ok','\u2192 Alarm'));else if(preTag(x.at))r.appendChild(el('span','sc-tag','Premarket'));
       var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';ch.style.marginLeft='auto';r.appendChild(ch);
       hc.appendChild(r)});host.appendChild(hc)}
+  // 2026-12-14: ntfy allows about 250 messages a day; warn when rings are close to running out
+  if(d.quota>=200){var qb=el('div','banner');qb.style.setProperty('--c','var(--bad)');qb.appendChild(el('b','','Phone messages: '+d.quota+' of 250 used today. '));qb.appendChild(el('span','','Rings may stop soon. Watch the Mac.'));host.appendChild(qb)}
   if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
   host.appendChild(el('h3','sc-h','\u2461 Alarm \u00b7 move confirmed ('+(d.events||[]).length+')'));
   host.appendChild(el('p','sc-rule','Rings. Money and price confirm the move. It is often already up 15 to 30% when it rings, and can still run. Green = fits the test rule. Read any red flag first.'));
