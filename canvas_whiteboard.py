@@ -39,6 +39,7 @@ DOORS = True    # panels are rooms; a door at the end of each room opens into th
 # camera, page-flip / pencil-path / dive scene changes instead of the door walk, Pip the doodle buddy. See wb_creative.py.
 CREATIVE = False
 # creative final (owner 2026-12-14): pictures zig-zag down the whole room so no corner is dead; Pip stands bottom right
+CR_COUNT = {}   # panel -> number of pictures (creative layout)
 CR_SLOTS = ((190, 320), (530, 450), (190, 690), (530, 765), (190, 1045))   # round 2: left column of 3, right column of 2; Pip keeps the bottom-right corner, no item overlaps him
 # round 2 (2026-12-14): concrete ICON names are drawn from full-colour emoji (richer pictures), and a repeated picture gets an alternate
 CR_EMOJI = {'alarm': '⏰', 'bag': '👜', 'book': '📖📚', 'boss': '👔', 'brain': '🧠💭',
@@ -48,6 +49,7 @@ CR_EMOJI = {'alarm': '⏰', 'bag': '👜', 'book': '📖📚', 'boss': '👔', '
             'megaphone': '📣', 'money': '💵💸', 'mouse': '🐭', 'people': '👥', 'person': '🧍🙋', 'phone': '📱☎',
             'plant': '🌱🌳', 'scale': '⚖', 'shield': '🛡', 'skull': '💀', 'snow': '❄', 'storm': '⛈🌩', 'sun': '☀🌅',
             'tank': '🛢', 'target': '🎯🏹', 'umbrella': '☂', 'wallet': '👛'}
+CR_EMOJI_ALT = {"🚪": ["🚪", "🏛", "🔓"], "🗳": ["🗳", "📜"], "🔑": ["🔑", "🗝"], "🌱": ["🌱", "🌿", "🌳", "🪴"], "💡": ["💡", "🔦", "✨"], "💰": ["💰", "💵", "🪙"], "⏰": ["⏰", "⏱", "⌛"], "📈": ["📈", "🚀"], "⚖": ["⚖", "🏛"], "🛡": ["🛡", "🏰"], "👷": ["👷", "🧑‍🔧"], "🏭": ["🏭", "🏗"], "❤": ["❤", "💖"], "🧠": ["🧠", "💭"], "🔥": ["🔥", "🕯"], "📚": ["📚", "📖"], "🏠": ["🏠", "🏡"], "🚗": ["🚗", "🚙"], "🌪": ["🌪", "🌀"], "🔍": ["🔍", "🔎"], "✍": ["✍", "🖊"], "🎯": ["🎯", "🏹"], "☀": ["☀", "🌅"], "👤": ["👤", "🧍"], "💼": ["💼", "👔"], "🌧": ["🌧", "☔"], "🏆": ["🏆", "🥇"], "⚠": ["⚠", "🚧"], "📱": ["📱", "☎"], "🕰": ["🕰", "⏳"], "👥": ["👥", "👪"], "💵": ["💵", "💸"], "📜": ["📜", "📄"], "🏛": ["🏛", "🏰"]}   # a repeated emoji gets a related one (round 3)
 
 
 ICON_S = 1.9   # icon drawing scale (an icon is 100 units wide)
@@ -86,7 +88,11 @@ def seg_len(pts):
 
 def slot_center(panel_idx, slot):
     px, py = (panel_idx % COLS) * W, (panel_idx // COLS) * H
-    if CREATIVE and VERT and slot < len(CR_SLOTS): return px + CR_SLOTS[slot][0], py + CR_SLOTS[slot][1]
+    if CREATIVE and VERT and slot < 5:   # round 3: spread the room's pictures evenly top to bottom, zig-zag, never into Pip's corner
+        n = max(slot + 1, min(5, CR_COUNT.get(panel_idx, 5)))
+        y = 345 + (1050 - 345) * (slot / (n - 1) if n > 1 else 0.0)
+        x = 185 if slot % 2 == 0 else (530 if y <= 800 else (425 if y < 950 else 395))
+        return px + x, py + int(y)
     c, r = slot % SC, slot // SC
     x0, y0, cw, ch, dx, dy = GEOM
     return px + x0 + cw * c + dx, py + y0 + ch * r + dy
@@ -171,7 +177,7 @@ def build_item(panel_idx, slot, it):
         lay = text_layer(str(it['text']), TITLE_SCALE, 3)
         lim = px + W - (270 if VERT else 40)
         ty = py + 38
-        if CREATIVE and it.get('tag') and x + lay.shape[1] > lim and (lim - x) / lay.shape[1] < 0.9:   # round 2: a long room name goes on its own line under the tag instead of shrinking
+        if CREATIVE and it.get('tag') and x + lay.shape[1] > lim and (lim - x) / lay.shape[1] < 0.72:   # round 2: a long room name goes on its own line under the tag instead of shrinking
             x, ty, lim = px + 60, py + 38 + lay.shape[0] + 18, px + W - 40
         if x + lay.shape[1] > lim:
             f = (lim - x) / lay.shape[1]; lay = cv2.resize(lay, (int(lay.shape[1] * f), max(8, int(lay.shape[0] * f))), interpolation=cv2.INTER_AREA)
@@ -225,18 +231,23 @@ def make_hand(mood='idle'):
 class Renderer:
     def __init__(self, spec):
         self.spec = spec; panels = spec['panels']; self.n = len(panels)
-        if CREATIVE:   # round 2: richer full-colour pictures, and never the same picture twice in one video
+        if CREATIVE:   # round 2-3: richer full-colour pictures, and never the same picture twice in one video
             seen = {}
-            for p in panels:
+            CR_COUNT.clear()
+            for pi_, p in enumerate(panels):
+                CR_COUNT[pi_] = len(p.get('items', [])[:5])
                 for it in p.get('items', []):
-                    nm = str(it.get('name', ''))
                     if it.get('kind') != 'icon': continue
-                    key = nm if not nm.startswith('emoji:') else nm
-                    n = seen.get(key, 0); seen[key] = n + 1
-                    alts = list(CR_EMOJI.get(nm, ''))
-                    alts = [a for a in alts if a not in ('\ufe0f',)]
+                    nm = str(it.get('name', ''))
+                    if nm.startswith('emoji:'):
+                        ch = nm[6:].replace('\ufe0f', '')
+                        alts = CR_EMOJI_ALT.get(ch, [ch])
+                    else:
+                        ch = nm; alts = [a for a in CR_EMOJI.get(nm, '') if a != '\ufe0f']
+                    n = seen.get(ch, 0); seen[ch] = n + 1
                     if alts:
-                        it['_orig'] = nm; it['name'] = 'emoji:' + alts[n % len(alts)]
+                        if not nm.startswith('emoji:'): it['_orig'] = nm
+                        it['name'] = 'emoji:' + alts[n % len(alts)]
         rows = max(1, math.ceil(self.n / COLS))
         import wb_cover
         cv = spec.get('cover') or {'title': panels[0].get('title', ''), 'emoji': '\U0001F4A1'}
