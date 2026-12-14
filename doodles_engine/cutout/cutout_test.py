@@ -16,7 +16,7 @@ import numpy as np, cv2
 
 W, H, FPS = 1080, 1920, 30
 SR = 24000
-A = Path(sys.argv[1]); VO = Path(sys.argv[2]); OUT = Path(sys.argv[3])
+A = VO = OUT = None   # set by __main__ (lets cutout_final.py import the sound and timing helpers)
 
 # ---------------- puppets ----------------
 RIG = {
@@ -468,4 +468,5 @@ def main():
 
 
 if __name__ == '__main__':
+    A, VO, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     main()

@@ -34,3 +34,24 @@ CPU only, about 2.5 minutes for 45 s. Cost: $0.
 - Arms never move (they are part of the body layer); no walking legs (waist-up framing and bob instead).
 - The drawn mouth is simpler than the 3D-rendered face; close-ups make it visible.
 - Inpainted room areas show as soft blurred shapes when a character leaves its spot.
+
+## Final version (after the owner's 4/10 review, 2026-12-14)
+Code: `doodles_engine/cutout/rig.py` (the rig) and `doodles_engine/cutout/cutout_final.py` (the story).
+Fixes:
+- Neck: the head piece includes the neck down under the collar, and the collar fabric is drawn on top, so
+  the joint is never visible. Head tilt is limited to 3 degrees around the base of the neck.
+- Eyes: blinks slide the character's real upper lid and lash line down over the eye (lash line found per
+  column and fitted to a smooth arc); wide eyes scale the real eye area by at most 6%; looks shift the real
+  iris. Nothing is drawn, so size and place always match. Blinks stop at 78% closed (corners stay clean).
+- Mouth: closed = the original frame. Open = the real lower lip and chin move down under the real mouth line
+  (traced by hand), and the gap shows a mouth inside with top teeth and a tongue.
+- Body: upper body bends at the waist (max 8 degrees, the hoodie hem hides the joint, hands travel with it);
+  legs never slide: characters stay on their spots, travel is shown by the moving chase background.
+- Backgrounds: characters stay in place in the cleaned rooms; floor, office and chase plates are clean.
+- Floor shot: Leo at 0.85 scale, head near the middle.
+- Mia's outer arm is a separate upper arm + forearm (small gestures only).
+Limits that cut-outs from one frame cannot pass (why this is not a 10/10):
+- Leo has no movable arm: his left arm is cut by the frame edge and his right arm is seen edge-on.
+- No real walking legs and no head turns: the source is one front view, so there is no side or back to show.
+- Faces keep their painted smiles; a frown or a shout needs a different drawing of the face.
+- Bigger arm moves would show torso and hand areas that do not exist in the source frame.
