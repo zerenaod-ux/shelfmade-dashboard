@@ -2,24 +2,6 @@
  "topic": "throttle",
  "title": "This is not the gas pedal",
  "style": "toon",
- "captions": "karaoke",
- "keywords": [
-  {
-   "word": "THROTTLE",
-   "beat": "reveal",
-   "at": "throttle"
-  },
-  {
-   "word": "AIR",
-   "beat": "press",
-   "at": "air"
-  },
-  {
-   "word": "FUEL",
-   "beat": "fuel",
-   "at": "fuel"
-  }
- ],
  "beats": [
   {
    "action": "hook",
@@ -65,5 +47,7 @@
    "at": "not",
    "for": 2.2
   }
- ]
+ ],
+ "badge": "Not The Gas Pedal",
+ "note_2026_12_14": "Owner: no subtitles top or bottom, no word pop-ins; only the 3 to 4 word title badge. 3D only from now on."
 }
