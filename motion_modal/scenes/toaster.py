@@ -63,7 +63,7 @@ cyl('rod', (.13, 0, Z0 + .1), .003, .17, STEEL, verts=12)
 # the latch, the two-metal strip and the spring (right end, inside)
 LP = bpy.data.objects.new('latch_pivot', None); sc.collection.objects.link(LP); LP.location = (.128, -.035, Z0 + .07)
 LATCH = box('latch', (0, 0, .02), (.006, .006, .04), BRASS, .002, 0); LATCH.parent = LP; LATCH.matrix_parent_inverse = Matrix()
-BP = bpy.data.objects.new('strip_pivot', None); sc.collection.objects.link(BP); BP.location = (.14, -.05, Z0 + .03)
+BP = bpy.data.objects.new('bimetal_pivot', None); sc.collection.objects.link(BP); BP.location = (.14, -.05, Z0 + .03)
 for i, (m, dx) in enumerate(((COPPER, -.0016), (STEEL, .0016))):
     o = box('bimetal%d' % i, (dx, 0, .04), (.003, .014, .08), m, .001, 0); o.parent = BP; o.matrix_parent_inverse = Matrix()
 SP = bpy.data.objects.new('spring_top', None); sc.collection.objects.link(SP); SP.location = (.128, .03, Z0 + .185)

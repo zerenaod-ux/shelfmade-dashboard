@@ -20,7 +20,7 @@ COLLAR = plastic('collar', (.8, .1, .1), .4)
 
 # ---------- the handle (spool axis along x; cord leaves the nose toward -y) ----------
 HZ = 1.0
-HAND = bpy.data.objects.new('handle', None); sc.collection.objects.link(HAND); HAND.location = (0, 0, HZ)
+HAND = bpy.data.objects.new('pup_handle', None); sc.collection.objects.link(HAND); HAND.location = (0, 0, HZ)
 def on_h(o): o.parent = HAND; o.matrix_parent_inverse = Matrix(); return o
 on_h(box('case', (0, 0, 0), (.06, .13, .13), SHELLM, .03, 2))
 on_h(box('gripbar', (0, .1, -.02), (.05, .05, .13), GRIP, .02, 1))
@@ -43,27 +43,27 @@ SPR = on_h(bpy.data.objects.new('spring_rot', None)); sc.collection.objects.link
 pts = [(0, (.006 + a * .00006) * math.cos(a * .12), (.006 + a * .00006) * math.sin(a * .12)) for a in range(0, 650)]
 sp = tube('spring', pts, .0009, STEEL); sp.parent = SPR; sp.matrix_parent_inverse = Matrix()
 on_h(cyl('springcase', (-.026, 0, 0), .047, .004, xray('sc', (.8, .85, 1.), .2), XA, 48))
-CORD_OUT = cyl('cordout', (0, 0, 0), .0035, 1, CORD, verts=10)
+CORD_OUT = cyl('pup_line', (0, 0, 0), .0035, 1, CORD, verts=10)
 
 # ---------- the dog (simple and friendly) ----------
-DOG = bpy.data.objects.new('dog', None); sc.collection.objects.link(DOG)
+DOG = bpy.data.objects.new('pup', None); sc.collection.objects.link(DOG)
 def on_d(o, p=DOG): o.parent = p; o.matrix_parent_inverse = Matrix(); return o
-body = on_d(ball('dogbody', FUR, 32, 1.)); body.scale = (.12, .24, .12); body.location = (0, 0, .36)
-on_d(ball('dogbelly', FUR2, 24, 1.)).scale = (.1, .18, .08); bpy.data.objects['dogbelly'].location = (0, -.02, .3)
-HEAD = on_d(bpy.data.objects.new('doghead', None)); sc.collection.objects.link(HEAD); HEAD.location = (0, -.26, .5)
-hd = on_d(ball('dogskull', FUR, 32, .1), HEAD); on_d(ball('dogsnout', FUR2, 24, 1.), HEAD).scale = (.055, .08, .05); bpy.data.objects['dogsnout'].location = (0, -.08, -.03)
-on_d(ball('dognose', NOSE, 12, .018), HEAD).location = (0, -.155, -.01)
+body = on_d(ball('pupbody', FUR, 32, 1.)); body.scale = (.12, .24, .12); body.location = (0, 0, .36)
+on_d(ball('pupbelly', FUR2, 24, 1.)).scale = (.1, .18, .08); bpy.data.objects['pupbelly'].location = (0, -.02, .3)
+HEAD = on_d(bpy.data.objects.new('pup_head', None)); sc.collection.objects.link(HEAD); HEAD.location = (0, -.26, .5)
+hd = on_d(ball('pupskull', FUR, 32, .1), HEAD); on_d(ball('pupsnout', FUR2, 24, 1.), HEAD).scale = (.055, .08, .05); bpy.data.objects['pupsnout'].location = (0, -.08, -.03)
+on_d(ball('pupnose', NOSE, 12, .018), HEAD).location = (0, -.155, -.01)
 for s in (1, -1):
-    on_d(ball('dogeye%d' % s, NOSE, 12, .013), HEAD).location = (.04 * s, -.085, .035)
-    e = on_d(ball('dogear%d' % s, FUR, 16, 1.), HEAD); e.scale = (.03, .05, .08); e.location = (.075 * s, .0, .01); e.rotation_euler = (.3, .5 * s, 0)
-on_d(prim('torus', 'dogcollar', (0, -.2, .45), (1, 1, 1), COLLAR, rot=(math.radians(70), 0, 0), major_radius=.07, minor_radius=.012), DOG)
+    on_d(ball('pupeye%d' % s, NOSE, 12, .013), HEAD).location = (.04 * s, -.085, .035)
+    e = on_d(ball('pupear%d' % s, FUR, 16, 1.), HEAD); e.scale = (.03, .05, .08); e.location = (.075 * s, .0, .01); e.rotation_euler = (.3, .5 * s, 0)
+on_d(prim('torus', 'pupcollar', (0, -.2, .45), (1, 1, 1), COLLAR, rot=(math.radians(70), 0, 0), major_radius=.07, minor_radius=.012), DOG)
 LEGS = []
 for i, (x, y) in enumerate(((.07, -.15), (-.07, -.15), (.07, .15), (-.07, .15))):
-    p = on_d(bpy.data.objects.new('hip%d' % i, None)); sc.collection.objects.link(p); p.location = (x, y, .33)
-    l = on_d(cyl('dogleg%d' % i, (0, 0, -.15), .028, .3, FUR, verts=16), p); on_d(ball('dogpaw%d' % i, FUR2, 12, .032), p).location = (0, -.01, -.3)
+    p = on_d(bpy.data.objects.new('pup_hip%d' % i, None)); sc.collection.objects.link(p); p.location = (x, y, .33)
+    l = on_d(cyl('pupleg%d' % i, (0, 0, -.15), .028, .3, FUR, verts=16), p); on_d(ball('puppaw%d' % i, FUR2, 12, .032), p).location = (0, -.01, -.3)
     LEGS.append(p)
-TP = on_d(bpy.data.objects.new('tailroot', None)); sc.collection.objects.link(TP); TP.location = (0, .23, .44)
-tl_ = on_d(cyl('dogtail', (0, 0, .08), .018, .17, FUR, verts=12), TP)
+TP = on_d(bpy.data.objects.new('pup_tail', None)); sc.collection.objects.link(TP); TP.location = (0, .23, .44)
+tl_ = on_d(cyl('puptail', (0, 0, .08), .018, .17, FUR, verts=12), TP)
 cam, tgt = camera(sc, 6.)
 
 # ---------- cord length L(t) ----------

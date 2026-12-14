@@ -47,14 +47,14 @@ for s in (1, -1):
 LP = on_seat(bpy.data.objects.new('lever_pivot', None)); sc.collection.objects.link(LP); LP.location = (.07, -.02, -.01)
 lev = box('lever', (.12, 0, 0), (.24, .02, .012), BLK, .004, 0); lev.parent = LP; lev.matrix_parent_inverse = Matrix()
 tip = box('levertip', (.24, 0, .005), (.05, .03, .02), RED, .006, 0); tip.parent = LP; tip.matrix_parent_inverse = Matrix()
-ROD = cyl('rod', (0, 0, 0), .011, 1., CHROME, verts=32)
+ROD = cyl('piston_rod', (0, 0, 0), .011, 1., CHROME, verts=32)
 PISTON = cyl('piston', (0, 0, 0), .024, .016, BRASS, verts=48, bevel=.002)
 PIN = cyl('pin', (0, 0, 0), .003, .05, BRASS, verts=12)
 
 # gas specks: top room, bottom room, and a stream through the valve and down the sleeve
 R = [(math.sin(i * 12.9898) * 43758.5453) % 1 for i in range(400)]
-SPECKS = [ball('gas%d' % i, GAS, 8, .0028) for i in range(70)]
-FLOW = [ball('flow%d' % i, GASF, 8, .0032) for i in range(26)]
+SPECKS = [ball('mist%d' % i, GAS, 8, .0028) for i in range(70)]
+FLOW = [ball('gasjet%d' % i, GASF, 8, .0032) for i in range(26)]
 BSTACK = bpy.data.objects.new('books', None); sc.collection.objects.link(BSTACK)
 for i, (m, h) in enumerate(zip(BOOKS, (.05, .04, .06))):
     z0 = sum((.05, .04, .06)[:i]) + h / 2

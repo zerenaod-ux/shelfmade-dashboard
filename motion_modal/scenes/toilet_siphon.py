@@ -44,7 +44,7 @@ cyl('drainseat', (0, .28, .515), .05, .012, CHROME, verts=32)
 cyl('overflow', (.08, .33, .65), .015, .24, CHROME, verts=16)
 cyl('fillvalve', (-.15, .3, .64), .015, .22, plastic('gray', (.5, .5, .52), .4), verts=16)
 FLT = cyl('floatcup', (-.15, .3, .6), .03, .05, FLOAT, verts=24)
-CHAIN = cyl('chain', (0, 0, 0), .002, 1, CHROME, verts=6)
+CHAIN = cyl('lift_wire', (0, 0, 0), .002, 1, CHROME, verts=6)
 # bowl water, the bent pipe (trapway) and the water in it
 BW = cyl('bowlwater', (0, -.06, .3), .15, .006, SWIRL, verts=64); BW.scale = (1, 1.25, 1)
 PATH = [(0, -.06, .2), (0, -.02, .16), (0, .05, .17), (0, .1, .26), (0, .13, .33), (0, .17, .35), (0, .21, .32), (0, .23, .22), (0, .23, .1), (0, .23, -.02)]

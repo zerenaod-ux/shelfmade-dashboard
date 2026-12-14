@@ -11,12 +11,13 @@ import numpy as np
 SR = 24000
 KINDS = [  # (sound, name words), first match wins
     ('silent', ('trunk', 'tree', 'crown', 'rock', 'post', 'dash', 'cloud', 'bird', 'mark', 'grass', 'road', 'house', 'level', 'pulse',
-                'arrow', 'label', 'watch', 'fabric', 'sky', 'sun', 'leaf', 'bush', 'fence', 'lamp', 'sign')),   # scenery and helpers make no machine sound
+                'arrow', 'label', 'watch', 'fabric', 'sky', 'sun', 'leaf', 'bush', 'fence', 'lamp', 'sign',
+                'pup', 'book', 'crumb', 'shroud', 'seat', 'slice', 'bread', 'mist')),   # 2026-12-14 batch 2: dog, books, toast   # scenery and helpers make no machine sound
     ('spark', ('spark',)),
     ('ratchet', ('ratchet', 'pawl', 'dog', 'tooth', 'teeth', 'latch', 'catch', 'lever', 'click', 'wedge', 'brake', 'jaw')),
     ('spring', ('spring', 'coil', 'mainspring')),
-    ('hiss', ('piston', 'oil', 'valve', 'fluid', 'cylinder', 'damper', 'closer')),
-    ('water', ('water', 'splash', 'drop', 'stream', 'wave', 'flow', 'pipe', 'tap', 'faucet')),
+    ('hiss', ('piston', 'oil', 'valve', 'fluid', 'cylinder', 'damper', 'closer', 'gas')),
+    ('water', ('water', 'splash', 'drop', 'stream', 'wave', 'flow', 'pipe', 'tap', 'faucet', 'bub')),
     ('rip', ('hook', 'loop', 'velcro', 'strip', 'fuzz', 'burr', 'tab')),
     ('stitch', ('needle', 'thread', 'bobbin', 'stitch', 'shuttle', 'presser')),
     ('gear', ('gear', 'wheel', 'rotor', 'flywheel', 'governor', 'spool', 'sheave', 'pulley', 'hub', 'cog', 'pinion', 'crank', 'axle', 'balance')),
