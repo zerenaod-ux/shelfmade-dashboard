@@ -1063,6 +1063,7 @@ function renderScanner(host,d){
     var hc=el('div','card');hc.appendChild(el('p','sc-rule','Building momentum, no alarm yet. Watch only. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
     // 2026-12-14 owner: every heating stock gets a Chart button, like the alarms
     d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.style.alignItems='center';r.appendChild(el('b','',x.s+'  $'+x.p));
+      if(x.at)r.appendChild(el('span','muted',' '+(ctTime(x.at).split(' \u00b7 ')[1]||x.at).replace(' CT','')));
       r.appendChild(el('span','sc-tag sc-ok',x.open?('Open run +'+x.g+'%'):('+'+x.g+'% \u00b7 '+x.x+'x vol')));
       var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';ch.style.marginLeft='auto';r.appendChild(ch);
       hc.appendChild(r)});host.appendChild(hc)}
@@ -1087,7 +1088,10 @@ function renderScanner(host,d){
     host.appendChild(q);host.appendChild(fl);host.appendChild(none);setTimeout(function(){q.oninput()},0)}
   ev.forEach(function(a){
     var c=el('div','card sc-card'+(a.fit?' sc-fit':''));c.setAttribute('data-sym',String(a.s||'').toUpperCase());c.setAttribute('data-fit',a.fit?'1':'0');c.setAttribute('data-win',/^hit/.test(a.r||'')?'1':'0');
-    var top=el('div','sc-top');top.appendChild(el('b','sc-sym',a.s));top.appendChild(el('b','sc-px','$'+a.p));c.appendChild(top);
+    var top=el('div','sc-top');top.appendChild(el('b','sc-sym',a.s));
+    // 2026-12-14 owner: the alarm time must be easy to see, so it sits on the top line next to the stock
+    var tm=el('span','sc-tag',(ctTime(a.t).split(' \u00b7 ')[1]||a.t||'').replace(' CT',''));tm.style.marginLeft='8px';top.appendChild(tm);
+    top.appendChild(el('b','sc-px','$'+a.p));c.appendChild(top);
     var tags=el('div','sc-tags');tags.appendChild(el('span','sc-tag',(a.k||'').toUpperCase()));
     if(a.fit)tags.appendChild(el('span','sc-tag sc-ok','FITS RULE'));if(a.sil)tags.appendChild(el('span','sc-tag','SILENT'));
     var res=a.r||'open',rt=el('span','sc-tag '+(/^hit/.test(res)?'sc-ok':(/stop/.test(res)?'sc-bad':'')),res);tags.appendChild(rt);c.appendChild(tags);
