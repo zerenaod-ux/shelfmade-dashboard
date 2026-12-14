@@ -1,0 +1,40 @@
+{
+ "topic": "disc_brake",
+ "title": "How a bike disc brake stops the wheel",
+ "pub_title": "How a Bike Disc Brake Stops You ⚙️",
+ "badge": "Bike Disc Brake",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "At full speed, one finger on this lever stops the whole bike in a few meters. How can one finger do that?"
+  },
+  {
+   "action": "wheel",
+   "say": "Look at the front wheel. Bolted to its hub is a shiny steel disc, called the rotor, spinning with it."
+  },
+  {
+   "action": "caliper",
+   "say": "Around the rotor sits a clamp called the caliper. Inside it, two pads wait just a hair away from the disc."
+  },
+  {
+   "action": "lever",
+   "say": "When you squeeze the lever, it pushes a small piston into a hose full of oil."
+  },
+  {
+   "action": "secret",
+   "say": "Here is the secret. Oil cannot be squeezed, so the push travels down the hose, and it gets stronger, because the pistons at the other end are bigger."
+  },
+  {
+   "action": "clamp",
+   "say": "Those big pistons shove the pads onto the spinning rotor from both sides."
+  },
+  {
+   "action": "stop",
+   "say": "Friction turns the wheel's speed into heat, the rotor glows, and the wheel slows to a stop."
+  },
+  {
+   "action": "loop",
+   "say": "Let go, the pads pull back, and the wheel spins free again."
+  }
+ ]
+}
