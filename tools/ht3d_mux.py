@@ -53,11 +53,6 @@ def main(film, voice, timeline, out):
                         '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
         print('MUXED with title badge:', badge, out); return
-    sp = Path(__file__).resolve().parents[1] / 'scripts' / 'ht3d' / (os.environ.get('HT3D_TOPIC', '') + '.json')
-    if os.environ.get('HT3D_TOPIC') and sp.is_file() and json.loads(sp.read_text()).get('captions') == 'karaoke':
-        # owner test 2026-12-14: the flat cartoon explainer look (word-by-word captions, keyword pop-ins, red X)
-        subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_toon_mux.py')), film, voice, timeline, str(sp), out], check=True)
-        return
     if not CAPTIONS:
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', film, '-i', voice, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
