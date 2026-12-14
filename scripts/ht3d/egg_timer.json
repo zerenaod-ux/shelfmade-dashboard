@@ -1,0 +1,40 @@
+{
+ "topic": "egg_timer",
+ "title": "How a wind up kitchen timer counts down",
+ "pub_title": "How a Kitchen Timer Counts Without Batteries ⚙️",
+ "badge": "Kitchen Timer Countdown",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "Twist it, let go, and it starts ticking. Ten minutes later, ding. No battery anywhere."
+  },
+  {
+   "action": "wind",
+   "say": "When you twist the dial, you are winding up a flat steel spring hidden inside."
+  },
+  {
+   "action": "problem",
+   "say": "Let that spring go free and it would spin the dial back in one second. So something has to slow it down."
+  },
+  {
+   "action": "escape",
+   "say": "Here is the secret. A toothed wheel turns, and a little rocking anchor lets it move only one tooth at a time. Tick, tock."
+  },
+  {
+   "action": "gears",
+   "say": "Each tick lets the gears creep forward, so the dial crawls back toward zero, minute by minute."
+  },
+  {
+   "action": "cam",
+   "say": "On the dial shaft sits a bump. As zero gets close, a lever slowly rides up that bump."
+  },
+  {
+   "action": "ding",
+   "say": "At zero, the lever drops off the edge, and a tiny hammer snaps onto the bell. Ding!"
+  },
+  {
+   "action": "loop",
+   "say": "So the timer is really just a spring, held back one tooth at a time."
+  }
+ ]
+}
