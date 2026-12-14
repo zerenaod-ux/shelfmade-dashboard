@@ -25,6 +25,7 @@ header{position:sticky;top:0;z-index:6;background:var(--forest);color:#fff;paddi
 .ibtn{appearance:none;border:0;width:42px;height:42px;border-radius:50%;background:#ffffff1f;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 .ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ibtn:active{background:#ffffff33}
+.ibtn.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}
 .ttl{max-width:680px;margin:14px auto 0;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 h1{margin:0;font-size:28px;letter-spacing:-.6px;line-height:1.1}
 .sub{margin:0;color:#c9ddd3;font-size:13px;font-weight:500;white-space:nowrap}
@@ -981,7 +982,8 @@ function loadTab(name){
   else if(name==='channels')loadChannels();
   else if(name==='scanner')loadScanner();
 }
-$('rf').onclick=function(){cache={};loadTab(currentTab())};
+// 2026-12-14 owner: the refresh felt dead (same data came back with no sign). It now spins and the scanner shows when it was checked.
+$('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(function(){b.classList.remove('spin')},900);cache={};loadTab(currentTab())};
 
 
 /* ---------- Scanner V2 (fifth system, 2026-12-11) ----------
@@ -1025,6 +1027,8 @@ function renderScanner(host,d){
   var sm=(d&&d.summary)||{};tile(String(sm.alarms==null?'–':sm.alarms),'Alarms today');
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
+  if(d){var nw=new Date(),sent=new Date(d.at*1000);function hm(x){var h=x.getHours();return (h%12||12)+':'+String(x.getMinutes()).padStart(2,'0')+':'+String(x.getSeconds()).padStart(2,'0')}
+    host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (it sends every 2 minutes)'))}
   if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 2 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
   if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
