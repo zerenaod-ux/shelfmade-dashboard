@@ -51,7 +51,7 @@ jobs:
         with: {path: ~/bl, key: blender-4.2.3-linux-x64}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
-      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
       - name: Render this job's frames on CPU
         env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU}
         run: |
@@ -82,7 +82,7 @@ jobs:
         with: {path: ~/bl, key: blender-4.2.3-linux-x64}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
-      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 600 sudo apt-get install -y -qq --no-install-recommends libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
       - env: {TIMELINE: work/timeline.json, OUT: mo, MOTION_ONLY: '1', DEVICE: CPU}
         run: ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > mo.log 2>&1 || true; test -f mo/motion.json || tail -40 mo.log
       - uses: actions/upload-artifact@v4
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null && pip install --quiet soundfile pillow numpy
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null && pip install --quiet soundfile pillow numpy
       - uses: actions/download-artifact@v4
         with: {name: voice, path: work}
       - uses: actions/download-artifact@v4
