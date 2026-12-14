@@ -1,0 +1,14 @@
+{
+ "topic": "automatic_watch",
+ "title": "How a watch winds itself",
+ "beats": [
+  {"action": "problem", "say": "This watch has no battery, and nobody winds it. So how does it keep ticking all day?"},
+  {"action": "xray", "say": "Let's flip it over and look through the glass back! Something big is swinging around in there."},
+  {"action": "rotor", "say": "This half moon of heavy metal is the rotor. Every time your wrist moves, it swings around."},
+  {"action": "gears", "say": "As it spins, it turns a chain of tiny gears, each one turning the next, slower and stronger."},
+  {"action": "spring", "say": "The gears slowly wind a long coiled spring inside a little drum, tighter and tighter."},
+  {"action": "secret", "say": "Here's the secret: the spring can't slip back, because a tiny clicker lets the gears turn only one way."},
+  {"action": "power", "say": "Then the spring slowly unwinds all day, pushing the hands around, one tick at a time."},
+  {"action": "loop", "say": "So every swing of your arm is quietly charging the watch on your wrist."}
+ ]
+}

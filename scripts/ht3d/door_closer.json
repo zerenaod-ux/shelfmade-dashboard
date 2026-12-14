@@ -1,0 +1,14 @@
+{
+ "topic": "door_closer",
+ "title": "Why a heavy door never slams",
+ "beats": [
+  {"action": "problem", "say": "This heavy door swings shut on its own. So why doesn't it slam and crush your fingers?"},
+  {"action": "xray", "say": "Look at the metal box at the top of the door. Let's see inside!"},
+  {"action": "spring", "say": "When you push the door open, you squeeze a strong coiled spring. The spring wants to push the door closed again."},
+  {"action": "piston", "say": "But to do that, the spring has to push a piston through a tube full of thick oil."},
+  {"action": "secret", "say": "Here's the secret: the oil can only escape through one tiny hole, much smaller than a straw."},
+  {"action": "slow", "say": "Squeezing through that little hole takes time, so the door can only close slowly and gently."},
+  {"action": "latch", "say": "At the very end, a second hole lets the door give one last push, so it clicks shut."},
+  {"action": "loop", "say": "So every quiet door is really a spring fighting a tiny trickle of oil."}
+ ]
+}
