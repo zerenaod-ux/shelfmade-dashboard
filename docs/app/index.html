@@ -982,6 +982,15 @@ function loadTab(name){
   else if(name==='channels')loadChannels();
   else if(name==='scanner')loadScanner();
 }
+// 2026-12-14 owner: pull down to refresh (any tab). Drag down from the top of the page past the line and let go.
+(function(){var y0=null,dy=0,tip=document.createElement('div');
+  tip.style.cssText='position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:50;padding:8px 14px;border-radius:20px;background:#000c;color:#fff;font:600 14px system-ui;transition:transform .15s;pointer-events:none';
+  document.body.appendChild(tip);
+  function show(t,on,px){tip.textContent=t;tip.style.transform='translate(-50%,'+(on?px:-60)+'px)'}
+  addEventListener('touchstart',function(e){var a=e.target;if(window.scrollY>0||e.touches.length>1||(a&&/INPUT|TEXTAREA|SELECT|VIDEO/.test(a.tagName))){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>12&&window.scrollY<=0)show(dy>80?'Release to refresh':'Pull to refresh',true,Math.min(dy/2,50));else show('',false)},{passive:true});
+  addEventListener('touchend',function(){if(y0!=null&&dy>80&&window.scrollY<=0){show('Refreshing…',true,40);$('rf').onclick();setTimeout(function(){show('',false)},900)}else show('',false);y0=null;dy=0},{passive:true});
+})();
 // 2026-12-14 owner: the refresh felt dead (same data came back with no sign). It now spins and the scanner shows when it was checked.
 $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(function(){b.classList.remove('spin')},900);cache={};loadTab(currentTab())};
 
