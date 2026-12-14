@@ -1,0 +1,40 @@
+{
+ "topic": "dog_leash",
+ "title": "How a retractable dog leash works",
+ "pub_title": "How a Retractable Leash Reels Itself In ⚙️",
+ "badge": "Retractable Leash Inside",
+ "beats": [
+  {
+   "action": "hook",
+   "say": "The dog runs, the cord flies out. The dog comes back, and the cord zips home by itself. How?"
+  },
+  {
+   "action": "handle",
+   "say": "Open up the plastic handle. Inside sits a big spool, with the cord wound around it like thread."
+  },
+  {
+   "action": "pull",
+   "say": "When the dog pulls, the cord unwinds and the spool spins fast."
+  },
+  {
+   "action": "spring",
+   "say": "Here is the secret. Behind the spool hides a long flat spring, coiled like a snail shell. Every turn winds it tighter."
+  },
+  {
+   "action": "brake",
+   "say": "Press this button and a little tooth drops into the spool's notches. The spool stops dead, and so does the dog."
+  },
+  {
+   "action": "release",
+   "say": "Let go of the button, and the tooth lifts out of the way."
+  },
+  {
+   "action": "rewind",
+   "say": "Now the tight spring unwinds, spins the spool backward, and reels the slack cord all the way home."
+  },
+  {
+   "action": "loop",
+   "say": "So the leash is always ready for the next run, and the spring does all the work."
+  }
+ ]
+}
