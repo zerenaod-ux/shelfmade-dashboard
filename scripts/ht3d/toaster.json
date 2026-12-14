@@ -1,0 +1,16 @@
+{
+ "topic": "toaster",
+ "title": "How a toaster knows when to pop",
+ "pub_title": "How a Toaster Knows When to Pop ⚙️",
+ "badge": "Toaster Pop Secret",
+ "beats": [
+  {"action": "hook", "say": "Push this lever, and two minutes later your toast flies up. But there is no clock inside."},
+  {"action": "inside", "say": "Look inside the shiny case. Two slices sit in wire cages, between walls of thin wire."},
+  {"action": "lever", "say": "When you push the lever, the slices ride down on a little carriage, and a metal hook grabs a latch."},
+  {"action": "heat", "say": "Power rushes into the wires. They glow orange, hotter than an oven, and the bread starts to brown."},
+  {"action": "secret", "say": "Here is the secret. A strip made of two metals sits near the heat. One metal grows more than the other, so the strip slowly bends."},
+  {"action": "release", "say": "When it bends far enough, it knocks the latch free."},
+  {"action": "pop", "say": "A spring was stretched the whole time. Now it snaps back and throws the carriage up. Toast!"},
+  {"action": "loop", "say": "So your toaster times breakfast with heat, one bending strip, and a stretched spring."}
+ ]
+}

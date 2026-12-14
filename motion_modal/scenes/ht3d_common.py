@@ -121,3 +121,80 @@ def record_motion(sc, tl, update, fps, end, out):
     path = os.path.join(out, 'motion.json')
     json.dump({'fps': fps, 'seconds': end, 'parts': own}, open(path, 'w'))
     print('MOTION parts', len(own), 'of', len(objs), '->', path, flush=True)
+
+
+# ---------- 2026-12-14 second batch: softer studio, see-through parts, slow motion, moving cameras ----------
+def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), rim=(.55, .7, 1.), size=6., power=1.):
+    """Soft product-film studio: a seamless floor and backdrop, a big soft key, a cool rim and a low fill."""
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = (*back, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = .6
+    F = mat('floor', floor, .55, coat=.15)
+    bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, 0, 0)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(F)
+    bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, size * 1.6, size * 1.5), rotation=(math.radians(90), 0, 0))
+    bk = bpy.context.object; bk.name = 'backdrop'; bk.data.materials.append(mat('backdrop', back, .8))
+    out = []
+    for nm, loc, e, col, sz in (('key', (-size * .8, -size * .9, size * 1.1), 900, key, size * .7),
+                                ('rim', (size * .9, size * .8, size * .9), 700, rim, size * .5),
+                                ('fill', (size * .9, -size, size * .3), 160, (1, 1, 1), size)):
+        bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.object; L.name = nm
+        L.data.energy = e * power * (size / 6) ** 2; L.data.color = col; L.data.size = sz
+        c = L.constraints.new('TRACK_TO'); c.target = fl; out.append(L)
+    return out
+
+
+def xray(name='xray', col=(.75, .85, 1.), alpha=.16):
+    """See-through shell for cutaways: you see the hidden parts move inside, and the shell still reads as a solid object."""
+    m = mat(name, col, .08, coat=.6, alpha=alpha); m.use_backface_culling = False
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: pass
+    return m
+
+
+def brushed(name, col, rough=.3, aniso=.6):
+    m = mat(name, col, rough, 1.); m.node_tree.nodes['Principled BSDF'].inputs['Anisotropic'].default_value = aniso; return m
+
+
+def plastic(name, col, rough=.35): return mat(name, col, rough, coat=.4)
+
+
+def slow(t, a, b, k=.25):
+    """Machine time with a slow-motion window: between a and b the machine runs k times as fast (the key moment)."""
+    return t - (1 - k) * max(0., min(t, b) - a)
+
+
+def orbit(center, r, z, d0, d1, t0, t1, lens):
+    c = Vector(center)
+    def f(t):
+        a = math.radians(d0 + (d1 - d0) * span(t, t0, t1))
+        return (c + Vector((r * math.sin(a), -r * math.cos(a), z)), c, lens)
+    return f
+
+
+def dolly(p0, p1, look, t0, t1, lens0, lens1=None):
+    P0, P1, L = Vector(p0), Vector(p1), Vector(look); lens1 = lens0 if lens1 is None else lens1
+    def f(t):
+        u = span(t, t0, t1); return (P0.lerp(P1, u), L, lens0 + (lens1 - lens0) * u)
+    return f
+
+
+def place_between(o, a, b):
+    """Stretch a unit-height (z) object from point a to point b (ropes, rods, hoses)."""
+    d = b - a; o.location = (a + b) / 2; o.rotation_mode = 'QUATERNION'
+    o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized() if d.length > 1e-6 else Vector((0, 0, 1)))
+    o.scale = (1, 1, max(d.length, 1e-3))
+
+
+def tube(name, pts, r, m, fill=1.):
+    """A bevelled curve through points (hoses, pipes, water in a pipe). obj.data.bevel_factor_end fills it along its length."""
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 6; cu.use_fill_caps = True
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for p, q in zip(sp.points, pts): p.co = (*q, 1)
+    o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m)
+    cu.bevel_factor_end = fill
+    return o
+
+
+def shake(t, amt, f=1.): return Vector((math.sin(t * 59 * f), math.sin(t * 43 * f), math.sin(t * 51 * f))) * amt
+
+
+def breathe(t, d, amt=.004): return Vector((math.sin(t * .7), math.cos(t * .5), math.sin(t * .4) * .6)) * amt * d
