@@ -29,7 +29,7 @@ def main(film, voice, timeline, out):
     for b in tl['beats']:
         ps = phrases(b['say']); total = sum(len(p) for p in ps); t = b['start']; span = b['voice_end'] - b['start']
         for p in ps:
-            dt = span * len(p) / total; text(p, t, t + dt, 'h*0.72', min(62, int(660 / (.64 * len(p))))); t += dt
+            dt = span * len(p) / total; text(p, t, t + dt - .02, 'h*0.72', min(62, int(660 / (.64 * len(p))))); t += dt
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', film, '-i', voice, '-filter_complex', '[0:v]' + ','.join(filters) + '[v]',
                     '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
