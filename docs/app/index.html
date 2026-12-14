@@ -1048,28 +1048,35 @@ function renderScanner(host,d){
   renderTrades(host);
   // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
   var dh=(SCAN_DAYHEAT&&SCAN_DAYHEAT.items)||[];
-  if((d.heat||[]).length||dh.length){var hh=el('h3','sc-h','Heating up');hh.style.cssText='display:flex;align-items:center;gap:8px';
+  // 2026-12-14 owner: two clear steps. 1 Heads-up = get ready. 2 Alarm = move confirmed.
+  var alS={};(d.events||[]).forEach(function(a){alS[String(a.s)]=a.t});
+  function preTag(at){if(!at)return '';var h=+String(at).split(':')[0];return h<9||(h===9&&+String(at).split(':')[1]<30)?'Premarket':''}
+  if(true){var hh=el('h3','sc-h','\u2460 Heads-up \u00b7 get ready');hh.style.cssText='display:flex;align-items:center;gap:8px';
     if(dh.length){var ar=el('button','chip',(SCAN_HOPEN?'\u25BE ':'\u25B8 ')+dh.length);ar.type='button';ar.setAttribute('aria-label','Earlier heads-ups today');ar.style.marginLeft='auto';
       ar.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};hh.appendChild(ar)}
     host.appendChild(hh);
+    host.appendChild(el('p','sc-rule','Early sign. Not confirmed yet, so no ring. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
+    if(!(d.heat||[]).length&&!dh.length)host.appendChild(el('div','card','No heads-ups yet today.'));
     if(SCAN_HOPEN&&dh.length){var hl=el('div','card');hl.appendChild(el('p','sc-rule','Every heads-up and open run today, newest first.'));
       dh.slice().reverse().forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:8px 0;align-items:center';
         r.appendChild(el('span','muted',ctTime(x.at).split(' \u00b7 ')[1]||x.at));r.appendChild(el('b','',' '+x.s+'  $'+x.p));
         r.appendChild(el('span','sc-tag '+(x.o?'sc-ok':''),(x.o?'Open run ':'')+'+'+x.g+'%'));
+        if(alS[x.s])r.appendChild(el('span','sc-tag sc-ok','\u2192 Alarm '+((ctTime(alS[x.s]).split(' \u00b7 ')[1]||'').replace(' CT',''))));else if(preTag(x.at))r.appendChild(el('span','sc-tag','Premarket'));
         var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';c.style.marginLeft='auto';r.appendChild(c);hl.appendChild(r)});
       host.appendChild(hl)}
   }
   if((d.heat||[]).length){
-    var hc=el('div','card');hc.appendChild(el('p','sc-rule','Building momentum, no alarm yet. Watch only. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
+    var hc=el('div','card');hc.appendChild(el('p','sc-rule','Live now. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
     // 2026-12-14 owner: every heating stock gets a Chart button, like the alarms
     d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.style.alignItems='center';r.appendChild(el('b','',x.s+'  $'+x.p));
       if(x.at)r.appendChild(el('span','muted',' '+(ctTime(x.at).split(' \u00b7 ')[1]||x.at).replace(' CT','')));
       r.appendChild(el('span','sc-tag sc-ok',x.open?('Open run +'+x.g+'%'):('+'+x.g+'% \u00b7 '+x.x+'x vol')));
+      if(alS[x.s])r.appendChild(el('span','sc-tag sc-ok','\u2192 Alarm'));else if(preTag(x.at))r.appendChild(el('span','sc-tag','Premarket'));
       var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';ch.style.marginLeft='auto';r.appendChild(ch);
       hc.appendChild(r)});host.appendChild(hc)}
   if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
-  host.appendChild(el('h3','sc-h','Today\u2019s alarms ('+(d.events||[]).length+')'));
-  host.appendChild(el('p','sc-rule','Green = fits the test rule: climb, under $1, $140K+ in 5 min, not silent. Read any red flag first. Not financial advice.'));
+  host.appendChild(el('h3','sc-h','\u2461 Alarm \u00b7 move confirmed ('+(d.events||[]).length+')'));
+  host.appendChild(el('p','sc-rule','Rings. Money and price confirm the move. It is often already up 15 to 30% when it rings, and can still run. Green = fits the test rule. Read any red flag first.'));
   var ev=d.events||[];
   if(!ev.length)host.appendChild(el('div','card','No alarms yet today.'));
   else{ // 2026-12-11 owner: search a stock instead of scrolling the whole list
