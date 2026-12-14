@@ -7,17 +7,14 @@ import modal
 
 app = modal.App('doodles-kaggle-on-modal')
 cache = modal.Volume.from_name('doodles-stage1-cache', create_if_missing=True)
-image = (modal.Image.debian_slim(python_version='3.11').apt_install('ffmpeg', 'libgl1', 'libglib2.0-0', 'git', 'build-essential')
-         .pip_install('torch==2.7.1', 'torchaudio==2.7.1', index_url='https://download.pytorch.org/whl/cu126')
-         .pip_install('numpy<2', 'opencv-python-headless', 'pillow', 'soundfile', 'scipy', 'huggingface_hub[hf_transfer]', 'librosa',
-                      'diffusers', 'transformers', 'accelerate', 'sentencepiece', 'protobuf', 'qwen-tts', 'ftfy', 'imageio', 'imageio-ffmpeg',
-                      'torch==2.7.1', 'torchaudio==2.7.1', extra_index_url='https://download.pytorch.org/whl/cu126')
-         # 2026-12-14: the first Modal run died in 69 s (Kaggle has these preinstalled). Pin torch so the kernel's own
-         # 'pip install -U' can't swap in a CUDA build this machine can't run.
-         .run_commands('printf "torch==2.7.1\\ntorchaudio==2.7.1\\nnumpy<2\\n" > /opt/constraints.txt')
+image = (modal.Image.debian_slim(python_version='3.11').apt_install('ffmpeg', 'libgl1', 'libglib2.0-0', 'git', 'build-essential', 'sox')
+         # 2026-12-14: Kaggle has these preinstalled. Checked to resolve together (pip --dry-run): torch 2.7.1 (CUDA 12.6 on PyPI),
+         # transformers 4.57.3 (qwen-tts pin), diffusers 0.39, numpy 2. torch is pinned so the kernel's own 'pip install -U' can't swap it.
+         .pip_install('torch==2.7.1', 'torchaudio==2.7.1', 'qwen-tts', 'diffusers', 'sentencepiece', 'protobuf>=4', 'ftfy', 'imageio', 'imageio-ffmpeg',
+                      'opencv-python-headless', 'pillow', 'scipy', 'soundfile', 'librosa', 'huggingface_hub[hf_transfer]')
+         .run_commands('printf "torch==2.7.1\\ntorchaudio==2.7.1\\n" > /opt/constraints.txt')
          .env({'PIP_CONSTRAINT': '/opt/constraints.txt'})
          .add_local_dir(str(pathlib.Path(__file__).resolve().parents[1] / 'doodles_engine'), '/opt/doodles'))
-
 
 @app.function(image=image, gpu='L4', volumes={'/cache': cache}, timeout=2400, memory=32768)
 def run(inputs: bytes, kernel: str) -> tuple:
