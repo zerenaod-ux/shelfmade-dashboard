@@ -1,0 +1,123 @@
+name: ht3d-film-cpu
+# How It Ticks 3D on FREE GitHub CPU runners (owner yes 2026-12-14 4:55 PM CT; Modal credit ran out).
+# Same scenes, same Blender 4.2.3, same Cycles samples, resolution and denoiser (OpenImageDenoise) as the Modal L4 path.
+# voice (Kokoro) -> N parallel CPU jobs, each renders a frame range -> motion pass -> join + sound + title badge -> release.
+on:
+  workflow_dispatch:
+    inputs:
+      topic: {description: 'topic (scripts/ht3d/<topic>.json)', default: 'egg_timer'}
+      samples: {description: 'render samples (Modal used 40)', default: '40'}
+      chunks: {description: 'parallel CPU jobs (max 20 at once on the free plan)', default: '18'}
+      frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      idx: ${{ steps.plan.outputs.idx }}
+      n: ${{ steps.plan.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: test -f "scripts/ht3d/${{ inputs.topic }}.json" && test -f "motion_modal/scenes/${{ inputs.topic }}.py"
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet kokoro-onnx==0.6.1 soundfile numpy
+      - run: python tools/ht3d_voice.py "scripts/ht3d/${{ inputs.topic }}.json" work work
+      - id: plan
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          n = int(json.load(open('work/timeline.json'))['seconds'] * 24)
+          c = 1 if "${{ inputs.frames }}" else min(max(int("${{ inputs.chunks }}"), 1), 20)
+          print('n=%d' % n); print('idx=' + json.dumps(list(range(c))))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: {name: voice, path: work/}
+
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.voice.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - id: cache
+        uses: actions/cache@v4
+        with: {path: ~/bl, key: blender-4.2.3-linux-x64}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
+      - run: sudo apt-get install -y -qq ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - name: Render this job's frames on CPU
+        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU}
+        run: |
+          N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; I=${{ matrix.i }}
+          if [ -n "${{ inputs.frames }}" ]; then export FRAMES="${{ inputs.frames }}"; F0=1;
+          else STEP=$(( (N + C - 1) / C )); F0=$(( I * STEP + 1 )); F1=$(( F0 + STEP - 1 )); [ $F1 -gt $N ] && F1=$N; export F0 F1; fi
+          echo "frames $F0-${F1:-list} of $N  (nproc $(nproc))"
+          T=$(date +%s); ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" 2>&1 | grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback' || true
+          S=$(( $(date +%s) - T )); K=$(ls fr/*.png | wc -l); echo "CPU_SECONDS $S FRAMES $K PER_FRAME $(( S / (K>0?K:1) ))"
+          test "$K" -gt 0
+          mkdir -p part
+          if [ -n "${{ inputs.frames }}" ]; then cp fr/*.png part/; else
+          ffmpeg -y -v error -framerate 24 -start_number $F0 -i fr/f_%05d.png -c:v libx264 -preset veryfast -pix_fmt yuv420p -crf 16 part/$(printf %05d $F0).mp4; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.i }}', path: part/, retention-days: 3}
+
+  motion:
+    needs: voice
+    if: inputs.frames == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - id: cache
+        uses: actions/cache@v4
+        with: {path: ~/bl, key: blender-4.2.3-linux-x64}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
+      - run: sudo apt-get install -y -qq libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - env: {TIMELINE: work/timeline.json, OUT: mo, MOTION_ONLY: '1', DEVICE: CPU}
+        run: ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > mo.log 2>&1 || true; test -f mo/motion.json || tail -40 mo.log
+      - uses: actions/upload-artifact@v4
+        with: {name: motion, path: mo/, if-no-files-found: warn}
+
+  join:
+    needs: [voice, render, motion]
+    if: always() && needs.render.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install --quiet soundfile pillow numpy
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', path: parts, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        if: inputs.frames == ''
+        continue-on-error: true
+        with: {name: motion, path: work}
+      - if: inputs.frames != ''
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cd parts && zip -q ../frames.zip *.png && cd ..
+          gh release create "ht3d-cpucheck-${{ inputs.topic }}-${{ github.run_id }}" frames.zip --title "How It Ticks 3D CPU look check ${{ inputs.topic }}" --notes "CPU frames for comparison (not a film)" --prerelease
+      - if: inputs.frames == ''
+        env: {HT3D_TOPIC: "${{ inputs.topic }}", GH_TOKEN: '${{ github.token }}'}
+        run: |
+          ls parts/*.mp4 | sort | sed "s#^#file '$PWD/#;s#\$#'#" > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy work/film.mp4
+          echo "frames in film: $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/film.mp4) of ${{ needs.voice.outputs.n }}"
+          test -f work/motion.json && echo "motion.json ok" || echo "no motion.json: sound falls back to picture motion"
+          python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
+          gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
