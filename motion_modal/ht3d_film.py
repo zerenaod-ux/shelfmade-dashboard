@@ -1,23 +1,24 @@
-"""How It Ticks 3D (owner 2026-12-14): render the seatbelt film on Modal GPUs (owner's free credit, spend limit $0).
+"""How It Ticks 3D (owner 2026-12-14): render a topic's 3D film on Modal GPUs (owner's free credit, spend limit $0).
+A topic = scripts/ht3d/<topic>.json (narration) + motion_modal/scenes/<topic>.py (Blender scene, motion and cameras).
 The film is split into chunks of frames that render at the same time on separate L4 GPUs, then joined.
-Usage: modal run motion_modal/seatbelt_film.py --timeline timeline.json --out film.mp4 [--samples 40] [--chunks 8]"""
+Usage: modal run motion_modal/ht3d_film.py --scene seatbelt --timeline timeline.json --out film.mp4 [--samples 40] [--chunks 8]"""
 import modal, pathlib
 
 image = (modal.Image.debian_slim(python_version='3.11')
          .apt_install('wget', 'xz-utils', 'ffmpeg', 'libxi6', 'libxrender1', 'libxkbcommon0', 'libgl1', 'libegl1', 'libsm6', 'libxext6', 'libxxf86vm1', 'libxfixes3')
          .run_commands('mkdir -p /opt/bl && cd /opt/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz '
                        '&& tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz')
-         .add_local_file(str(pathlib.Path(__file__).parent / 'seatbelt_scene.py'), '/opt/seatbelt_scene.py'))
-app = modal.App('ht3d-seatbelt', image=image)
+         .add_local_dir(str(pathlib.Path(__file__).parent / 'scenes'), '/opt/scenes'))
+app = modal.App('ht3d-film', image=image)
 
 
 @app.function(gpu='L4', timeout=3600, max_containers=8)
 def chunk(args) -> tuple:
     import os, subprocess, time
-    f0, f1, timeline, samples = args
+    f0, f1, timeline, samples, scene = args
     pathlib.Path('/tmp/timeline.json').write_text(timeline); t = time.time()
     env = {**os.environ, 'TIMELINE': '/tmp/timeline.json', 'OUT': '/tmp/fr', 'F0': str(f0), 'F1': str(f1), 'SAMPLES': str(samples), 'DEVICE': 'GPU'}
-    r = subprocess.run(['/opt/bl/blender-4.2.3-linux-x64/blender', '-b', '-P', '/opt/seatbelt_scene.py'], capture_output=True, text=True, env=env)
+    r = subprocess.run(['/opt/bl/blender-4.2.3-linux-x64/blender', '-b', '-P', f'/opt/scenes/{scene}.py'], capture_output=True, text=True, env=env)
     log = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'DEVICE' in l or 'RENDER_SECONDS' in l or 'Error' in l or 'Traceback' in l)
     if r.returncode or not os.path.isdir('/tmp/fr'):
         raise RuntimeError(f'chunk {f0}-{f1} failed:\n' + (r.stdout + r.stderr)[-3000:])
@@ -27,10 +28,11 @@ def chunk(args) -> tuple:
 
 
 @app.local_entrypoint()
-def main(timeline: str = 'timeline.json', out: str = 'film.mp4', samples: int = 40, chunks: int = 8):
+def main(scene: str = 'seatbelt', timeline: str = 'timeline.json', out: str = 'film.mp4', samples: int = 40, chunks: int = 8):
+    if not (pathlib.Path(__file__).parent / 'scenes' / f'{scene}.py').is_file(): raise SystemExit(f'no scene module for {scene}')
     import json, subprocess, tempfile
     tl = pathlib.Path(timeline).read_text(); n = int(json.loads(tl)['seconds'] * 24)
-    step = -(-n // chunks); jobs = [(a, min(a + step - 1, n), tl, samples) for a in range(1, n + 1, step)]
+    step = -(-n // chunks); jobs = [(a, min(a + step - 1, n), tl, samples, scene) for a in range(1, n + 1, step)]
     parts, gpu = {}, 0
     for f0, data, secs, log in chunk.map(jobs):
         parts[f0] = data; gpu += secs; print(f'chunk {f0}: {secs} s\n{log}', flush=True)

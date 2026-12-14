@@ -1,0 +1,38 @@
+{
+ "topic": "seatbelt",
+ "title": "The secret ball inside your seatbelt",
+ "beats": [
+  {
+   "action": "problem",
+   "say": "This seatbelt slides out easily. So how does it grab you in a crash?"
+  },
+  {
+   "action": "xray",
+   "say": "Let's look inside the door pillar! The belt is rolled up on a spool hiding right here."
+  },
+  {
+   "action": "spool",
+   "say": "Lean forward, and the spool turns to let more belt out, while a spring keeps pulling back."
+  },
+  {
+   "action": "secret",
+   "say": "Down here hides the secret: a tiny steel ball resting in a little cup, under a lever."
+  },
+  {
+   "action": "brake",
+   "say": "Now the car brakes hard! The ball keeps rolling forward and kicks the small lever up."
+  },
+  {
+   "action": "lock",
+   "say": "The lever hooks into the teeth on the spool, so the belt locks tight and holds you."
+  },
+  {
+   "action": "release",
+   "say": "When the car settles, the ball rolls back, the lever drops, and the spring winds the belt in."
+  },
+  {
+   "action": "drive",
+   "say": "Every time you drive, that tiny steel ball is ready to lock your belt in a blink."
+  }
+ ]
+}

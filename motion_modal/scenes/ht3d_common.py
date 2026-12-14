@@ -1,0 +1,99 @@
+"""How It Ticks 3D shared parts (2026-12-14): every topic's scene module imports these, so a new topic is only its
+objects, its motion and its camera plan. Rules learned on the seatbelt film are built in:
+- transform_apply never bakes location or rotation (spinning parts would orbit the world origin);
+- parent inverses are set only after view_layer.update();
+- every value is a function of time, so any frame range renders on its own (the film is split across GPUs);
+- no subtitles or title text here (the owner's rule); the motion carries the story.
+Env: TIMELINE, OUT, F0, F1, FRAMES (comma list, for quick checks), SAMPLES, SCALE (%), DEVICE (GPU or CPU)."""
+import bpy, json, math, os, time
+from mathutils import Vector, Quaternion, Matrix
+
+
+def setup():
+    tl = json.load(open(os.environ.get('TIMELINE', 'timeline.json')))
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = 720, 1280; sc.render.resolution_percentage = int(os.environ.get('SCALE', '100'))
+    sc.render.fps = tl.get('fps', 24); sc.render.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SAMPLES', '40'))
+    sc.cycles.use_denoising = True; sc.cycles.max_bounces = 8; sc.render.use_persistent_data = True
+    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+    if os.environ.get('DEVICE', 'GPU') == 'GPU':
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        for kind in ('OPTIX', 'CUDA'):
+            try:
+                prefs.compute_device_type = kind; prefs.get_devices(); [setattr(d, 'use', True) for d in prefs.devices]
+                sc.cycles.device = 'GPU'; print('DEVICE', kind, flush=True); break
+            except Exception as e: print('no', kind, e)
+    return sc, tl
+
+
+def sky(sc, strength=.3, elevation=35, rotation=140):
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree
+    s = nt.nodes.new('ShaderNodeTexSky'); s.sky_type = 'NISHITA'; s.sun_elevation = math.radians(elevation); s.sun_rotation = math.radians(rotation)
+    nt.links.new(s.outputs['Color'], nt.nodes['Background'].inputs['Color']); nt.nodes['Background'].inputs['Strength'].default_value = strength
+
+
+def mat(name, col, rough=.5, metal=0., coat=0., emit=0., bump=0., glass=0., alpha=1.):
+    m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes; b = n['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+    if coat: b.inputs['Coat Weight'].default_value = coat
+    if emit: b.inputs['Emission Color'].default_value = (*col, 1); b.inputs['Emission Strength'].default_value = emit
+    if glass: b.inputs['Transmission Weight'].default_value = glass; b.inputs['IOR'].default_value = 1.45
+    if alpha < 1: b.inputs['Alpha'].default_value = alpha; m.blend_method = 'BLEND'
+    if bump:
+        tx = n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value = 900; bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump
+        m.node_tree.links.new(tx.outputs['Fac'], bp.inputs['Height']); m.node_tree.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def prim(kind, name, loc, scale, m, rot=(0, 0, 0), bevel=0., sub=0, smooth=True, **kw):
+    getattr(bpy.ops.mesh, 'primitive_%s_add' % kind)(location=loc, rotation=rot, **kw); o = bpy.context.object; o.name = name
+    o.scale = scale; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 4; b.limit_method = 'ANGLE'
+    if sub: s = o.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = sub
+    if m: o.data.materials.append(m)
+    if smooth: bpy.ops.object.shade_smooth()
+    return o
+def box(name, loc, size, m, bevel=.02, sub=1, rot=(0, 0, 0)): return prim('cube', name, loc, (size[0] / 2, size[1] / 2, size[2] / 2), m, rot, bevel, sub)
+def cyl(name, loc, r, depth, m, rot=(0, 0, 0), verts=48, bevel=0.): return prim('cylinder', name, loc, (1, 1, 1), m, rot, bevel, 0, radius=r, depth=depth, vertices=verts)
+def cone(name, loc, r1, r2, depth, m, rot=(0, 0, 0), verts=64): return prim('cone', name, loc, (1, 1, 1), m, rot, 0, 0, radius1=r1, radius2=r2, depth=depth, vertices=verts)
+def ball(name, m, segs=48, r=1.): return prim('uv_sphere', name, (0, 0, 0), (1, 1, 1), m, segments=segs, ring_count=segs // 2, radius=r)
+
+
+def parent_keep(child, parent):
+    bpy.context.view_layer.update(); child.parent = parent; child.matrix_parent_inverse = parent.matrix_world.inverted()
+
+
+def ss(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)
+def span(t, a, b): return ss((t - a) / max(b - a, 1e-6))
+def timeline_at(tl):
+    B = {b['action']: b for b in tl['beats']}
+    def at(name, frac): b = B[name]; return b['start'] + (b['end'] - b['start']) * frac
+    return at
+
+
+def camera(sc, fstop=8.):
+    bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.sensor_width = 36; cam.data.clip_start = .005
+    tgt = bpy.data.objects.new('target', None); sc.collection.objects.link(tgt)
+    cam.constraints.new('TRACK_TO').target = tgt; cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = fstop
+    return cam, tgt
+
+
+def plan_camera(plan, shots, t):
+    """plan: [(time, shot name)], two entries with the same time = a cut. shots[name](t) -> (pos, look, lens)."""
+    for (t0, a), (t1, b) in zip(plan, plan[1:]):
+        if t <= t1:
+            u = span(t, t0, t1); A, B = shots[a](t), shots[b](t)
+            return A[0].lerp(B[0], u), A[1].lerp(B[1], u), A[2] + (B[2] - A[2]) * u
+    return shots[plan[-1][1]](t)
+
+
+def render(sc, tl, update):
+    fps = tl.get('fps', 24); end = tl['seconds']; out = os.environ.get('OUT', '/tmp/frames'); os.makedirs(out, exist_ok=True)
+    f0, f1 = int(os.environ.get('F0', '1')), int(os.environ.get('F1', str(int(end * fps))))
+    frames = [int(x) for x in os.environ.get('FRAMES', '').split(',') if x] or range(f0, f1 + 1)
+    t0 = time.time()
+    for f in frames:
+        update((f - 1) / fps); sc.frame_set(f); sc.render.filepath = os.path.join(out, 'f_%05d.png' % f)
+        bpy.ops.render.render(write_still=True)
+    print('RENDER_SECONDS', round(time.time() - t0, 1), 'FRAMES', len(frames), flush=True)

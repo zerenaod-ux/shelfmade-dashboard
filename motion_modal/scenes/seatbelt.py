@@ -3,7 +3,7 @@ Big object first (a real car cabin with a driver wearing the belt), then the mic
 ratchet teeth, lever and the secret steel ball). Everything moves from a function of time, so any range of frames can be
 rendered on its own (the film is split across several GPUs and joined).
 
-Run: blender -b -P seatbelt_scene.py   with env TIMELINE (timeline.json), OUT (frames dir), F0, F1 (frames, 1-based),
+Run: blender -b -P motion_modal/scenes/seatbelt.py   with env TIMELINE (timeline.json), OUT (frames dir), F0, F1 (frames, 1-based),
 SAMPLES, SCALE (resolution %), DEVICE (GPU or CPU)."""
 import bpy, json, math, os, time
 from mathutils import Vector, Quaternion
