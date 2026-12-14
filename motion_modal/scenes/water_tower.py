@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ht3d_common import *  # noqa: F401,F403
 
 sc, TL = setup(); at = timeline_at(TL); FPS = TL.get('fps', 24); END = TL['seconds']
-sky(sc, .9, 32, 200); sc.view_settings.exposure = -.4
+sky(sc, .35, 32, 200); sc.view_settings.exposure = -.8   # 2026-12-14: was washed out (.9 sky, -.4)
 SKY = sc.world.node_tree.nodes['Sky Texture']; BG = sc.world.node_tree.nodes['Background']
 
 # ---------- materials ----------
@@ -153,8 +153,8 @@ PLAN = [
 
 def update(t):
     n = night(t)
-    SKY.sun_elevation = math.radians(32 - 38 * n); BG.inputs['Strength'].default_value = .9 - .75 * n
-    sun.data.energy = 3.2 * (1 - n); wnb.inputs['Emission Strength'].default_value = 6 * n
+    SKY.sun_elevation = math.radians(32 - 38 * n); BG.inputs['Strength'].default_value = .35 - .2 * n
+    sun.data.energy = 2.6 * (1 - n) + .5 * n   # night keeps a soft moon light (was pitch black); wnb.inputs['Emission Strength'].default_value = 6 * n
     xr = span(t, at('xray', .6), at('fill', .05)) * (1 - span(t, at('tap', .2), at('tap', .45)))
     tb.inputs['Alpha'].default_value = 1 - .8 * xr; rb.inputs['Alpha'].default_value = 1 - .75 * xr
     gx = span(t, at('pipes', .1), at('pipes', .35)) * (1 - span(t, at('pressure', .2), at('pressure', .4)))
