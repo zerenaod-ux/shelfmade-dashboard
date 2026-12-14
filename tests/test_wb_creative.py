@@ -27,7 +27,8 @@ def test_creative_render_has_scene_changes_and_moving_pictures():
         cw.configure(True, 4, hook=True, creative=True)
         assert cw.CREATIVE and not cw.DOORS
         r = cw.Renderer(_spec())
-        assert r.flips and r.pans and not r.dives or r.flips and r.pans      # flip, then path (2 changes for 3 rooms)
+        assert r.morphs and r.pans and not r.flips      # morph, then path (2 changes for 3 rooms)
+        assert not r._caps                              # no subtitles in creative mode
         frames = {t: r.frame(t) for t in np.arange(0.0, 6.0, 1 / 30)}
         assert all(f.shape == (cw.H, cw.W, 3) for f in frames.values())
         assert r.alive and r.splats and all(s['done'] for s in r.splats)
@@ -36,6 +37,11 @@ def test_creative_render_has_scene_changes_and_moving_pictures():
         assert [e for e in r.creative_events() if e[2] == 'splat']
     finally:
         cw.configure(True, 4, hook=False, creative=False)
+
+
+def test_morph_ends_on_the_new_page():
+    old = np.zeros((640, 360, 3), np.uint8); new = np.full((640, 360, 3), 255, np.uint8)
+    assert wb_creative.morph(old, new, 0.0).mean() < 40 and wb_creative.morph(old, new, 1.0).mean() > 240
 
 
 def test_page_flip_reveals_the_new_page():

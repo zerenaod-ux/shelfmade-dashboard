@@ -38,6 +38,8 @@ DOORS = True    # panels are rooms; a door at the end of each room opens into th
 # CREATIVE (owner 2026-12-14 test, switch WB_CREATIVE=1, only together with HOOK): pictures come alive, ink splats, a moving
 # camera, page-flip / pencil-path / dive scene changes instead of the door walk, Pip the doodle buddy. See wb_creative.py.
 CREATIVE = False
+# creative final (owner 2026-12-14): pictures zig-zag down the whole room so no corner is dead; Pip stands bottom right
+CR_SLOTS = ((200, 335), (522, 575), (200, 815), (430, 1045), (522, 845))
 
 
 ICON_S = 1.9   # icon drawing scale (an icon is 100 units wide)
@@ -63,6 +65,7 @@ def configure(vertical=False, max_items=6, hook=None, creative=None):
         W, H, SC, GEOM, MAXW, AM, TITLE_SCALE, HS, OUT = 1280, 720, 3, (80, 150, 373, 270, 186, 105), 360, (125, 110), 2.2, 0.5, (1280, 720)
     if HOOK and VERT and SC == 2:   # hook test: a 2x2 room uses the full height (taller rows, icons about 25% bigger)
         GEOM, ICON_S = (40, 130, 320, 370, 160, 165), 2.35
+    if CREATIVE and VERT: ICON_S = 2.7   # creative final: zig-zag layout over the whole room (CR_SLOTS)
 
 
 def smooth(x):
@@ -75,6 +78,7 @@ def seg_len(pts):
 
 def slot_center(panel_idx, slot):
     px, py = (panel_idx % COLS) * W, (panel_idx // COLS) * H
+    if CREATIVE and VERT and slot < len(CR_SLOTS): return px + CR_SLOTS[slot][0], py + CR_SLOTS[slot][1]
     c, r = slot % SC, slot // SC
     x0, y0, cw, ch, dx, dy = GEOM
     return px + x0 + cw * c + dx, py + y0 + ch * r + dy
@@ -113,8 +117,11 @@ def build_item(panel_idx, slot, it):
         S = ICON_S; ox, oy = cx - 50 * S, cy - 50 * S
         tr = lambda p: [(ox + x * S, oy + y * S) for x, y in p]
         for col, pts in ic['strokes']:
-            parts.append(('s', col, tr(pts), 5))
+            parts.append(('s', col, tr(pts), 6 if CREATIVE else 5))
         fills = [(col, tr(pts)) for col, pts in ic['fills']]
+        if CREATIVE:   # richer drawing: a sketchy second line, a shine on the biggest shape, sparkles
+            import wb_creative
+            parts += wb_creative.richer(ic, tr, S)
         if CREATIVE:   # scribble shading under the picture, like a pencil shadow
             import wb_creative
             for h_ in wb_creative.hatch(cx + 18 * S, cy + 47 * S, 62 * S, 7): parts.append(('s', (150, 150, 162), h_, 3))
@@ -228,11 +235,14 @@ class Renderer:
             its = [{'t': p.get('t0', 0.0), 'kind': 'title', 'text': p.get('title', ''), 'tag': p.get('tag')}]
             its[0]['t'] = (max(INTRO, p['items'][0]['t'] - 1.4) if pi == 0 else p['items'][0]['t'] - 1.4) if p.get('items') else 0.0
             if DOORS and pi > 0 and p.get('start') is not None: its[0]['t'] = max(its[0]['t'], p['start'] + 0.05)   # the title is written after we step into the room
-            for i, it in enumerate(p.get('items', [])[:(5 if DOORS else SLOTS_PER_PANEL)]):
+            for i, it in enumerate(p.get('items', [])[:(5 if (DOORS or CREATIVE) else SLOTS_PER_PANEL)]):
                 its.append(dict(it, _slot=i))
             if HOOK and pi == 0 and len(its) > 1:
                 its[1]['t'] = -0.9                                   # frame 1: the first picture is already being drawn
                 its[0]['t'] = (its[2]['t'] if len(its) > 2 else its[1]['t'] + 2.0) - 0.05   # the room title comes after it
+            if CREATIVE and pi > 0 and len(its) > 1 and p.get('start') is not None:   # the next room's first picture is already being drawn as the scene change lands
+                its[1]['t'] = p['start'] - 0.7
+                its[0]['t'] = (its[2]['t'] if len(its) > 2 else its[1]['t'] + 2.0) - 0.05
             self.items += [(pi, it) for it in its]
             last = max(it['t'] for it in its)
             if CREATIVE and pi + 1 < self.n and panels[pi + 1].get('start') is not None and self._trans(pi) == 'path':
@@ -267,7 +277,7 @@ class Renderer:
         self.hands = {m: make_hand(m) for m in ('idle', 'wow', 'happy', 'think')}; self.hand, self.hand_a = self.hands['idle']; self.vis = 1.0 if HOOK else 0.0; self.tip = (W / 2, H / 2)
         self.moods = sorted((float(a), b) for a, b in spec.get('moods', []))
         self.punches = sorted(float(x) for x in spec.get('punches', []))
-        self._caps = self._build_caps(spec.get('captions', [])) if VERT else []
+        self._caps = self._build_caps(spec.get('captions', [])) if VERT and not CREATIVE else []   # creative: no subtitles (owner rule)
         lg = text_layer(BRAND, 2.0, 3); lw = int(W * (0.30 if VERT else 0.17)); lg = cv2.resize(lg, (lw, max(8, int(lg.shape[0] * lw / lg.shape[1]))), interpolation=cv2.INTER_AREA)
         self.logo = (255 - lg).astype(np.float32) / 255.0 * 0.62
         self.logo_xy = (W - lw - 24, 20) if VERT else (W - lw - 30, 26)
@@ -290,7 +300,7 @@ class Renderer:
         """Extra sound cues for the CREATIVE test: a soft blop for each splat, a whoosh for each scene change."""
         if not CREATIVE: return []
         ev = [(te, 0.2, 'splat') for te, _ in self.pops]
-        ev += [(t0 - 0.3, 0.6, 'whoosh') for t0 in self.flips + self.dives] + [(t0, 0.9, 'whoosh') for t0 in self.pans]
+        ev += [(t0 - 0.3, 0.6, 'whoosh') for t0 in self.flips + self.dives + self.morphs] + [(t0, 0.9, 'whoosh') for t0 in self.pans]
         return ev
 
     def _camera_keys(self):
@@ -308,7 +318,7 @@ class Renderer:
             vw = max(bw, bh * W / H, W * 1.45)
             return ((x0 + x1) / 2, (y0 + y1) / 2, vw)
         keys.append((0.0,) + pv(0))
-        tin = max(0.0, first[0] - 0.6); self.jumps = []; self.flips, self.dives, self.pans = [], [], []
+        tin = max(0.0, first[0] - 0.6); self.jumps = []; self.flips, self.dives, self.pans, self.morphs = [], [], [], []
         if CREATIVE:
             for pi in range(self.n):
                 if pi + 1 >= self.n or self.spec['panels'][pi + 1].get('start') is None:
@@ -319,12 +329,13 @@ class Renderer:
                 elif kind == 'path':
                     tp = st - 0.95; a, b = pv(pi), pv(pi + 1)
                     keys += [(tin,) + a, (tp,) + a, (tp + 0.5, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, W * 1.45), (tp + 1.0,) + b]; self.pans.append(tp); tin = tp + 1.0
-                else:
+                else:   # dive or morph: close on the last picture, cut to the next room's first picture (already being drawn)
                     td = st - 0.15; its_ = [b_ for b_ in self.items if b_['panel'] == pi and b_['kind'] in ('icon', 'number', 'text')]
                     lt = max(its_, key=lambda b_: b_['start']) if its_ else None
                     tx, ty = slot_center(pi, lt['it'].get('_slot', 0)) if lt else pv(pi)[:2]; nx, ny = slot_center(pi + 1, 0)
-                    keys += [(tin,) + pv(pi), (td - 0.6,) + pv(pi), (td - 0.02, tx, ty, W * 0.2), (td + 0.02, nx, ny, W * 0.2), (td + 0.65,) + pv(pi + 1)]
-                    self.dives.append(td); tin = td + 0.65
+                    z = W * (0.42 if kind == 'dive' else 0.55)
+                    keys += [(tin,) + pv(pi), (td - 0.6,) + pv(pi), (td - 0.02, tx, ty, z), (td + 0.02, nx, ny, z), (td + 0.75,) + pv(pi + 1)]
+                    (self.dives if kind == 'dive' else self.morphs).append(td); tin = td + 0.75
             keys.sort(key=lambda k: k[0]); self.keys = keys
             return
         for pi in range(self.n):
@@ -364,12 +375,13 @@ class Renderer:
             if f[0] - 0.3 <= t: cur = f
         rx, ry = (pi % COLS) * W + W / 2, (pi // COLS) * H + H / 2
         if pi == 0 and cur is pts[0]: return cur[1][0], cur[1][1], W * HOOK_OPEN_ZOOM
+        if CREATIVE: return rx, ry, float(W)                     # creative: the whole room (pictures fill it top to bottom)
         return rx + (cur[1][0] - rx) * 0.5, (pi // COLS) * H + H * HOOK_ZOOM / 2, W * HOOK_ZOOM   # top pinned: the room title always shows
 
     def _hook_view(self, t, base):
         cx, cy, vw = base
         if not (W * 0.98 <= vw <= W * 1.05): return base               # overviews and door jumps keep their own camera
-        if CREATIVE and any(-0.7 < self._t - x < 1.05 for x in self.pans + self.dives): return base   # pans and dives keep their own camera
+        if CREATIVE and any(-0.7 < self._t - x < 1.05 for x in self.pans + self.dives + self.morphs): return base   # scene changes keep their own camera
         pi = int(min(self.n - 1, max(0, (cx // W) + COLS * (cy // H))))
         pts = [f for f in self.follow if f[2] == pi]
         if not pts: return base
@@ -478,12 +490,20 @@ class Renderer:
                 if ax0 < x1 and x0 < ax1 and ay0 < y1 and y0 < ay1: a['frozen'] = True
             return
         if b['kind'] not in ('icon', 'number'): return
-        box = self._bbox(b, 34); x0, y0, x1, y1 = box
+        # the moving part is the picture itself: its own strokes and fills (not the label, not the scribble shading)
+        geo = {'parts': [p for p in b['parts'] if p[0] == 's' and p[1] != wb_creative.HATCH], 'fills': b['fills']}
+        if b['kind'] == 'number': geo = {'parts': b['parts'], 'fills': []}
+        gx0, gy0, gx1, gy1 = self._bbox(geo, 0); pad = int(max(gx1 - gx0, gy1 - gy0) * 0.32) + 50
+        Hh, Ww = self.world.shape[:2]; box = (max(0, gx0 - pad), max(0, gy0 - pad), min(Ww, gx1 + pad), min(Hh, gy1 + pad)); x0, y0, x1, y1 = box
         sprite = self.world[y0:y1, x0:x1].copy()
-        m = (np.abs(sprite.astype(np.int16) - self.under[y0:y1, x0:x1].astype(np.int16)).sum(axis=2) > 30).astype(np.uint8) * 255
-        m = cv2.dilate(m, np.ones((3, 3), np.uint8)); m = cv2.GaussianBlur(m, (3, 3), 0)
+        m = np.zeros(sprite.shape[:2], np.uint8)
+        for p in geo['parts']:
+            if p[0] == 's': cv2.polylines(m, [np.array([(q[0] - x0, q[1] - y0) for q in p[2]], np.int32)], False, 255, p[3] + 5, cv2.LINE_AA)
+            else: m[max(0, int(p[4]) - y0):max(0, int(p[4]) - y0) + p[2].shape[0], max(0, int(p[3]) - x0):max(0, int(p[3]) - x0) + p[2].shape[1]] = 255
+        for _, pts in geo['fills']: cv2.fillPoly(m, [np.array([(q[0] - x0, q[1] - y0) for q in pts], np.int32)], 255, cv2.LINE_AA)
+        m = cv2.GaussianBlur(m, (3, 3), 0)
         k = len(self.alive)
-        self.alive.append({'box': box, 'sprite': sprite, 'mask': m.astype(np.float32) / 255.0, 't0': t + 0.25, 'kind': wb_creative.MOTIONS[k % len(wb_creative.MOTIONS)], 'i': k, 'frozen': False})
+        self.alive.append({'box': box, 'sprite': sprite, 'mask': m.astype(np.float32) / 255.0, 't0': t + 0.25, 'kind': wb_creative.MOTIONS[k % len(wb_creative.MOTIONS)], 'i': k, 'frozen': False, 'bottom': gy1 - y0})
         if b['kind'] == 'icon':
             cx, cy = slot_center(b['panel'], b['it'].get('_slot', 0)); r = 50 * ICON_S * 0.82
             pts, drops = wb_creative.blob(cx, cy - 4, r, seed=1000 + k)
@@ -514,7 +534,7 @@ class Renderer:
             bx0, by0, bx1, by1 = a['box']
             if bx1 <= x0 or by1 <= y0 or bx0 >= x0 + w or by0 >= y0 + h: continue
             bw, bh = bx1 - bx0, by1 - by0
-            M = wb_creative.motion_matrix(a['kind'], t, a['t0'], bw, bh, a['i'])
+            M = wb_creative.motion_matrix(a['kind'], t, a['t0'], bw, bh, a['i'], a.get('bottom'))
             spr = cv2.warpAffine(a['sprite'], M, (bw, bh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
             msk = cv2.warpAffine(a['mask'], M, (bw, bh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
             cx0, cy0 = max(bx0, x0), max(by0, y0); cx1, cy1 = min(bx1, x0 + w), min(by1, y0 + h)
@@ -603,7 +623,14 @@ class Renderer:
         for te in self.punches:
             u = (t - te) / 0.5
             if 0 <= u <= 1: hop = max(hop, math.sin(math.pi * u))
-        self.buddy.draw(out, W - 78, H - 148, self._mood(t), t, point=newest, hop=hop)
+        bx, by, walk = W - 92, H - 40, None
+        cuts = sorted([x for x in self.flips + self.dives + self.morphs] + [x + 0.5 for x in self.pans])
+        for c in cuts:   # Pip walks off to the right as the room ends and comes in from the left in the next room
+            if c - 0.75 <= t < c:
+                u = (t - (c - 0.75)) / 0.75; bx = bx + (W + 110 - bx) * smooth(u); walk = t * 3.2; hop = max(hop, abs(math.sin(u * math.pi * 2)) * 0.5)
+            elif c <= t < c + 1.0:
+                u = (t - c) / 1.0; bx = -110 + (bx + 110) * smooth(u); walk = t * 3.2; hop = max(hop, abs(math.sin(u * math.pi * 2)) * 0.5)
+        self.buddy.draw(out, bx, by, self._mood(t), t, point=newest if walk is None else None, hop=hop, walk=walk)
 
     def _mood(self, t):
         m = 'idle'
@@ -706,11 +733,14 @@ class Renderer:
         reg = out[ly:ly + lh, lx:lx + lw].astype(np.float32); a = self.logo[:, :, None]
         out[ly:ly + lh, lx:lx + lw] = (reg * (1 - a) + np.array(INK['k'], np.float32) * a).astype(np.uint8)
         if CREATIVE:
+            import wb_creative
             for tf in self.flips:
                 if tf <= t < tf + 0.55 and self._flip_from is not None:
-                    import wb_creative
                     out = wb_creative.page_flip(self._flip_from, out, smooth((t - tf) / 0.55))
-            if not any(tf <= t < tf + 0.55 for tf in self.flips): self._flip_from = out.copy()
+            for tm in self.morphs:
+                if tm <= t < tm + 0.5 and self._flip_from is not None:
+                    out = wb_creative.morph(self._flip_from, out, smooth((t - tm) / 0.5))
+            if not any(tf <= t < tf + 0.55 for tf in self.flips) and not any(tm <= t < tm + 0.5 for tm in self.morphs): self._flip_from = out.copy()
         if HOOK and t > D + END - 0.45:   # the loop: the last frames melt into frame 1, so the replay has no visible jump
             if getattr(self, '_first', None) is None: self._first = Renderer(self.spec).frame(0.0)
             a = smooth((t - (D + END - 0.45)) / 0.4); out = (out.astype(np.float32) * (1 - a) + self._first.astype(np.float32) * a).astype(np.uint8)
