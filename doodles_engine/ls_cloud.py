@@ -64,7 +64,7 @@ def main(work):
     if 'queued' in st and modal_ok():
         log('Kaggle has no free GPU: running the lip-sync on Modal (free credit) instead')
         r=subprocess.run(['modal','run',str(HERE.parent/'motion_modal/kaggle_on_modal.py'),'--kernel','ls_kernel.py','--indir',str(ins),'--outdir',str(tmp)],capture_output=True,text=True,timeout=5400)
-        log((r.stdout+r.stderr)[-400:])
+        log((r.stdout+r.stderr)[-3500:])
     else:
         print(kg('kernels','output',f'{USER}/{KERNEL}','-p',str(tmp)),flush=True)
     out.mkdir(exist_ok=True);got=0

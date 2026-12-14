@@ -9,7 +9,13 @@ app = modal.App('doodles-kaggle-on-modal')
 cache = modal.Volume.from_name('doodles-stage1-cache', create_if_missing=True)
 image = (modal.Image.debian_slim(python_version='3.11').apt_install('ffmpeg', 'libgl1', 'libglib2.0-0', 'git', 'build-essential')
          .pip_install('torch==2.7.1', 'torchaudio==2.7.1', index_url='https://download.pytorch.org/whl/cu126')
-         .pip_install('numpy<2', 'opencv-python-headless', 'pillow', 'soundfile', 'scipy', 'huggingface_hub[hf_transfer]')
+         .pip_install('numpy<2', 'opencv-python-headless', 'pillow', 'soundfile', 'scipy', 'huggingface_hub[hf_transfer]', 'librosa',
+                      'diffusers', 'transformers', 'accelerate', 'sentencepiece', 'protobuf', 'qwen-tts', 'ftfy', 'imageio', 'imageio-ffmpeg',
+                      'torch==2.7.1', 'torchaudio==2.7.1', extra_index_url='https://download.pytorch.org/whl/cu126')
+         # 2026-12-14: the first Modal run died in 69 s (Kaggle has these preinstalled). Pin torch so the kernel's own
+         # 'pip install -U' can't swap in a CUDA build this machine can't run.
+         .run_commands('printf "torch==2.7.1\\ntorchaudio==2.7.1\\nnumpy<2\\n" > /opt/constraints.txt')
+         .env({'PIP_CONSTRAINT': '/opt/constraints.txt'})
          .add_local_dir(str(pathlib.Path(__file__).resolve().parents[1] / 'doodles_engine'), '/opt/doodles'))
 
 
@@ -22,7 +28,9 @@ def run(inputs: bytes, kernel: str) -> tuple:
     env = {**os.environ, 'HF_HOME': '/cache/hf', 'HF_HUB_ENABLE_HF_TRANSFER': '1'}
     r = subprocess.run(['python', '/opt/doodles/' + kernel], capture_output=True, text=True, env=env, cwd='/kaggle/working')
     cache.commit()
+    os.makedirs('/kaggle/working/out', exist_ok=True)
     (pathlib.Path('/kaggle/working/out') / 'modal.log').write_text((r.stdout + r.stderr)[-20000:])
+    print('KERNEL LOG TAIL:\n' + (r.stdout + r.stderr)[-3000:], flush=True)
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode='w:gz') as t: t.add('/kaggle/working/out', arcname='out')
     return buf.getvalue(), round(time.time() - t0), r.returncode

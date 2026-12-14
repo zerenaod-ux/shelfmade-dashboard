@@ -93,7 +93,7 @@ def main(work):
         # 2026-12-14: both runs today died waiting 90 min in Kaggle's queue. Same stage-1 script, one Modal L4 instead.
         log('Kaggle has no free GPU: running stage 1 on Modal (free credit) instead')
         r = subprocess.run(['modal', 'run', str(ROOT / 'motion_modal/kaggle_on_modal.py'), '--kernel', 'kaggle_make_kernel.py', '--indir', str(ins), '--outdir', str(tmp)], capture_output=True, text=True, timeout=3000)
-        log((r.stdout + r.stderr)[-400:])
+        log((r.stdout + r.stderr)[-3500:])
         import re as _re; m = _re.search(r'GPU job seconds: (\d+)', r.stdout + r.stderr)
         try:
             import json as _j; sp = ROOT / 'data/doodles/talk-spend.json'; d = _j.loads(sp.read_text()); usd = round((int(m.group(1)) if m else 600) * 0.80 / 3600, 3)
