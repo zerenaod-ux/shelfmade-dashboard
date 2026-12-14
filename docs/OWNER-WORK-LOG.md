@@ -35,3 +35,12 @@ detailed note in that system's own doc. How It Ticks lives in zerenaod-ux/conten
 - 2026-12-14 07:30 CT: Owner yes: both approved 3D videos post TODAY, first in line (content-engine publish/priority_today.py, workflow how-it-ticks-priority-today, run 49296852923). Seatbelt 'Why a Tiny Ball Locks Your Seatbelt' on YouTube 12:30 PM, TikTok 6:00 PM, Instagram 7:00 PM CT. Pen 'How a Tiny Ball Makes Your Pen Write' on YouTube 4:30 PM, TikTok 8:30 PM, Instagram 9:00 PM. Titles were set to the house title rule (How/Why, 4 to 8 words, one emoji). Today's earlier bookings (ce-20261211-1820, ce-20261211-2227, ce-20261212-0308) were cancelled in Buffer and released; the publisher books them again in the next free slots.
 - 2026-12-14 07:35 CT: Scanner: a one-off moomoo timeout ('PacketErr.Timeout') kept showing as 'Scanner problem' on the phone while scanning was fine (last poll 30 s old). Fixed in wide.py: a completed round clears any old error. Loads at the next restart; no restart during market hours. Morning review: 12 alarms by 7:26 CT; the test rule (climb, under $1, $140K+, not silent) went 0 of 2 (KAPA, EYPT both stopped). Winners: MSAI, OLOX (+10% first); SPRC, XPON, YCBD hit +10% then the stop.
 - 2026-12-14 07:58 CT: Doodles made nothing today: both runs (4:44 AM and 6:04 AM CT) waited 90 minutes in Kaggle's free GPU queue and stopped. Fix: when Kaggle's queue is full (30 minutes now, not 90), the SAME Kaggle scripts run on one Modal L4 from the free credit (motion_modal/kaggle_on_modal.py), for stage 1 (voices and picture, about $0.05 to $0.10) and lip-sync (LatentSync). New workflow input gpu=modal skips Kaggle. Spend goes to talk-spend.json. Started a 1-video run on Modal so the owner gets today's Doodles.
+- 2026-12-14 afternoon CT: 8 more How It Ticks 3D films delivered to the review app (not posted). Before each render, key frames were checked on the CPU and fixed: the water tower was washed out with a black night, the watch's glass back blurred every close-up and its rotor hid the gears, the bike's red frame tube blocked the hub, the coaster's near rail and wheels hid the rack, and smooth-shaded end caps looked like steel balls.
+  - water_tower: issue 136, about $0.70
+  - automatic_watch: issue 137, about $0.64
+  - sewing_machine: issue 138, about $0.68
+  - velcro: issue 139, about $0.48
+  - escalator: issue 140, about $1.01
+  - elevator_brake: issue 141, about $0.63
+  - bike_freewheel: issue 142, about $0.76
+  - coaster_clack (new scene): issue 143, about $0.62
