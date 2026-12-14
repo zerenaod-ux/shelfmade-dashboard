@@ -1,0 +1,40 @@
+"""How It Ticks 3D (owner 2026-12-14): join the Blender film, the narration and big readable captions.
+Captions are short phrases (up to 3 words, sized to fit the width) timed inside each spoken line; the hook title shows for the first seconds.
+Usage: python tools/ht3d_mux.py film.mp4 voice.wav timeline.json out.mp4"""
+import json, subprocess, sys, tempfile
+from pathlib import Path
+
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+
+
+def phrases(text, n=3):
+    w = text.split(); out, cur = [], []
+    for x in w:
+        cur.append(x)
+        if len(cur) >= n or x[-1] in '.!?:,':
+            out.append(' '.join(cur)); cur = []
+    if cur: out.append(' '.join(cur))
+    return out
+
+
+def main(film, voice, timeline, out):
+    tl = json.loads(Path(timeline).read_text()); d = Path(tempfile.mkdtemp()); filters, k = [], 0
+    def text(t, a, b, y, size, box=True):
+        nonlocal k
+        f = d / f'c{k}.txt'; f.write_text(t); k += 1
+        filters.append(f"drawtext=fontfile={FONT}:textfile={f}:fontcolor=white:fontsize={size}:borderw=5:bordercolor=black@0.9"
+                       f":x=(w-text_w)/2:y={y}:enable='between(t,{a:.2f},{b:.2f})'")
+    words = tl['title'].split(); half = (len(words) + 1) // 2
+    text(' '.join(words[:half]), 0, 2.8, 150, 54); text(' '.join(words[half:]), 0, 2.8, 215, 54)
+    for b in tl['beats']:
+        ps = phrases(b['say']); total = sum(len(p) for p in ps); t = b['start']; span = b['voice_end'] - b['start']
+        for p in ps:
+            dt = span * len(p) / total; text(p, t, t + dt, 'h*0.72', min(62, int(660 / (.64 * len(p))))); t += dt
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', film, '-i', voice, '-filter_complex', '[0:v]' + ','.join(filters) + '[v]',
+                    '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
+                    '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
+    print('MUXED', out)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:5])
