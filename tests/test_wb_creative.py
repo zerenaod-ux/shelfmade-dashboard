@@ -1,0 +1,44 @@
+"""ShelfMade CREATIVE test switch (owner 2026-12-14): living pictures, splats, scene changes, Pip. Off for the daily run."""
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import canvas_whiteboard as cw
+import wb_creative
+
+
+def _spec():
+    def it(t, name): return {'t': t, 'kind': 'icon', 'name': name, 'label': name}
+    return {'duration': 20.0, 'gap': 0.8, 'moods': [(1.0, 'wow'), (6.0, 'think')], 'punches': [1.2],
+            'captions': [], 'panels': [
+                {'title': 'One', 'tag': 'Level 1', 'start': 0.0, 'items': [it(0.5, 'phone'), it(3.0, 'clock')]},
+                {'title': 'Two', 'tag': 'Level 2', 'start': 7.0, 'items': [it(7.2, 'coin'), it(9.5, 'heart')]},
+                {'title': 'Three', 'tag': 'Level 3', 'start': 13.0, 'items': [it(13.2, 'key'), it(15.5, 'sun')]}]}
+
+
+def test_creative_is_off_unless_asked():
+    cw.configure(True, 4, hook=True, creative=False)
+    assert cw.CREATIVE is False and cw.DOORS is True
+    cw.configure(True, 4, hook=False, creative=True)      # creative needs the hook-open test
+    assert cw.CREATIVE is False and cw.DOORS is True
+
+
+def test_creative_render_has_scene_changes_and_moving_pictures():
+    try:
+        cw.configure(True, 4, hook=True, creative=True)
+        assert cw.CREATIVE and not cw.DOORS
+        r = cw.Renderer(_spec())
+        assert r.flips and r.pans and not r.dives or r.flips and r.pans      # flip, then path (2 changes for 3 rooms)
+        frames = {t: r.frame(t) for t in np.arange(0.0, 6.0, 1 / 30)}
+        assert all(f.shape == (cw.H, cw.W, 3) for f in frames.values())
+        assert r.alive and r.splats and all(s['done'] for s in r.splats)
+        a, b = frames[min(frames, key=lambda t: abs(t - 5.0))], frames[min(frames, key=lambda t: abs(t - 5.3))]
+        assert np.abs(a.astype(int) - b.astype(int)).sum() > 0                # pictures keep moving after they are drawn
+        assert [e for e in r.creative_events() if e[2] == 'splat']
+    finally:
+        cw.configure(True, 4, hook=False, creative=False)
+
+
+def test_page_flip_reveals_the_new_page():
+    old = np.zeros((640, 360, 3), np.uint8); new = np.full((640, 360, 3), 255, np.uint8)
+    assert wb_creative.page_flip(old, new, 0.0).mean() < 40
+    assert wb_creative.page_flip(old, new, 1.0).mean() > 200

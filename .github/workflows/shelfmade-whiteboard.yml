@@ -19,6 +19,9 @@ on:
       hook:
         description: 'true = hook-open Shorts (no title card, voice at 0 s, 40-60 s). Works only with test=true until Naod approves'
         default: 'false'
+      creative:
+        description: 'true = CREATIVE test on top of hook (living pictures, ink splats, page flips, Pip the buddy, -16 LUFS voice). Works only with test=true and hook=true'
+        default: 'false'
 permissions:
   contents: write
   actions: write
@@ -69,6 +72,7 @@ jobs:
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
           WB_HOOK_OPEN: ${{ (github.event.inputs.hook == 'true' && github.event.inputs.test == 'true') && '1' || '0' }}   # 2026-12-14: off for the daily run
+          WB_CREATIVE: ${{ (github.event.inputs.creative == 'true' && github.event.inputs.hook == 'true' && github.event.inputs.test == 'true') && '1' || '0' }}   # 2026-12-14: off for the daily run
         run: |
           mkdir -p out
           KIND=short; MIN=1; [ "$JOB" = "long" ] && { KIND=long; MIN=13; }

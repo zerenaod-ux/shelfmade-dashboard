@@ -8,6 +8,9 @@ VOICE0 = 1.0   # narration starts 1 s in, while the pencil writes the ShelfMade 
 # HOOK OPEN (owner 2026-12-14): WB_HOOK_OPEN=1 makes a Short start on its first picture being drawn, the voice at 0.0 s,
 # no title card and no subscribe card (see canvas_whiteboard.HOOK). Off by default until the owner approves the test.
 def hook_open(kind): return kind == 'short' and os.environ.get('WB_HOOK_OPEN', '0') == '1'
+# CREATIVE (owner 2026-12-14 test): WB_CREATIVE=1 on top of the hook open adds living pictures, ink splats, a moving camera,
+# page-flip / path / dive scene changes, Pip the doodle buddy and a -16 LUFS voice (see wb_creative.py). Test runs only.
+def creative_on(kind): return hook_open(kind) and os.environ.get('WB_CREATIVE', '0') == '1'
 GAP = 1.4   # seconds of quiet between panels: the camera pulls back while the pen rests
 RATE = '+8%'
 
@@ -150,7 +153,7 @@ def build(script, outdir, fps=30, kind='long'):
     spec['accent'] = list(wb_cover.accent_for(spec['cover']['title']))
     (out / 'spec.json').write_text(json.dumps(spec, indent=1))
     import canvas_whiteboard
-    canvas_whiteboard.configure(vertical, 6, hook=hook)
+    canvas_whiteboard.configure(vertical, 6, hook=hook, creative=creative_on(kind))
     total = spec['duration'] + canvas_whiteboard.END
     if not rule['min'] <= total <= rule['max']:
         raise SystemExit('LENGTH %.0f s outside the %s rule %.0f-%.0f s: try again' % (total, kind, rule['min'], rule['max']))
@@ -162,6 +165,7 @@ def build(script, outdir, fps=30, kind='long'):
     if hook: _r = canvas_whiteboard.Renderer(spec)   # the cover frame advanced the drawing; start the video fresh
     ev = [(x['start'], x['dur'], x['kind']) for x in _r.items if x['kind'] != 'frame']
     ev += [] if hook else [(0.2, 1.4, 'text'), (spec['duration'] + 0.1, 1.8, 'text')]
+    ev += _r.creative_events()
     try:
         audio = wb_sound.mix(audio, ev, total, work / 'mixed.wav')
     except Exception as e:

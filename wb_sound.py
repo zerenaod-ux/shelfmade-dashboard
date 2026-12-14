@@ -20,7 +20,14 @@ def build(events, duration, out_wav, seed=7):
         if st < 0: du, st = du + st, 0.0   # 2026-12-14 hook open: the first picture starts before frame 1
         i0, ln = int(st * SR), int(max(0.2, du) * SR)
         if i0 >= n: continue
-        ln = min(ln, n - i0); seg = _scratch(ln, rng).astype(np.float32)
+        ln = min(ln, n - i0)
+        if kind == 'splat':      # CREATIVE test: a soft wet blop when paint splats behind a picture
+            tt = np.arange(ln) / SR; f = 320 * np.exp(-tt * 14) + 110
+            y[i0:i0 + ln] += (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 22) * 0.10).astype(np.float32); continue
+        if kind == 'whoosh':     # CREATIVE test: a short airy whoosh on scene changes
+            tt = np.arange(ln) / SR; x = rng.standard_normal(ln); x = np.convolve(x, np.ones(12) / 12, mode='same')
+            y[i0:i0 + ln] += (x * np.sin(np.pi * tt / (ln / SR)) ** 2 * 0.09).astype(np.float32); continue
+        seg = _scratch(ln, rng).astype(np.float32)
         a = np.minimum(1.0, np.minimum(np.arange(ln) / (0.04 * SR), (ln - np.arange(ln)) / (0.06 * SR)))
         y[i0:i0 + ln] += seg * a * 0.02          # almost silent pencil scratch (owner 2026-11-27: was too noisy in headphones)
     chords = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]; seg_s = 7.0; t = np.arange(n) / SR; pad = np.zeros(n, np.float32)
