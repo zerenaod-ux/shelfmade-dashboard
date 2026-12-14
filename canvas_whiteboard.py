@@ -91,7 +91,7 @@ def slot_center(panel_idx, slot):
     if CREATIVE and VERT and slot < 5:   # round 3: spread the room's pictures evenly top to bottom, zig-zag, never into Pip's corner
         n = max(slot + 1, min(5, CR_COUNT.get(panel_idx, 5)))
         y = 345 + (1050 - 345) * (slot / (n - 1) if n > 1 else 0.0)
-        x = 185 if slot % 2 == 0 else (530 if y <= 800 else (425 if y < 950 else 395))
+        x = 185 if slot % 2 == 0 else (530 if y <= 800 else (425 if y < 950 else 370))
         return px + x, py + int(y)
     c, r = slot % SC, slot // SC
     x0, y0, cw, ch, dx, dy = GEOM
@@ -177,7 +177,7 @@ def build_item(panel_idx, slot, it):
         lay = text_layer(str(it['text']), TITLE_SCALE, 3)
         lim = px + W - (270 if VERT else 40)
         ty = py + 38
-        if CREATIVE and it.get('tag') and x + lay.shape[1] > lim and (lim - x) / lay.shape[1] < 0.72:   # round 2: a long room name goes on its own line under the tag instead of shrinking
+        if CREATIVE and it.get('tag'):   # round 4: in the creative look the room name always sits on its own line under the tag, full size   # round 2: a long room name goes on its own line under the tag instead of shrinking
             x, ty, lim = px + 60, py + 38 + lay.shape[0] + 18, px + W - 40
         if x + lay.shape[1] > lim:
             f = (lim - x) / lay.shape[1]; lay = cv2.resize(lay, (int(lay.shape[1] * f), max(8, int(lay.shape[0] * f))), interpolation=cv2.INTER_AREA)
