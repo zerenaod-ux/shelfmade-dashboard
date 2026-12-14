@@ -28,6 +28,9 @@ def motion_jobs(st, single_img=None):
                               + act + '. Big, lively cartoon body acting with arms, heads and shoulders, both stay large and fully visible with their faces toward the camera, '
                               'mouths closed, the camera holds still.'})
     return out
+def modal_ok():
+    """Modal fallback for stage 1 (2026-12-14): on unless DOODLES_STAGE1_MODAL=0 and only when a Modal token is present."""
+    return os.environ.get('DOODLES_STAGE1_MODAL', '1') != '0' and bool(os.environ.get('MODAL_TOKEN_ID'))
 def main(work):
     work = Path(work).resolve(); st = json.loads((work / 'story.json').read_text())
     if (work / 'kaggle_stage1.DONE').exists(): log('stage 1 already done'); return
@@ -50,37 +53,55 @@ def main(work):
     shutil.copy(ROOT / 'data/production/reference-v1/Opening-frame.png', ins / 'ref.png'); shutil.copy(HERE / 'voices.py', ins / 'voices.py'); shutil.copy(ROOT / 'data/engines/yunet/face_detection_yunet_2023mar.onnx', ins / 'yunet.onnx'); shutil.copy(HERE / 'align.py', ins / 'align.py')
     mj = motion_jobs(st, 'shot_00.png' if SINGLE else None)
     (ins / 'jobs.json').write_text(json.dumps({'story': st, 'prompts': pj, 'voice_jobs': vj, 'motion': mj, 'motion_minutes': float(os.environ.get('DOODLES_MOTION_MINUTES', '100'))}))
-    slug = 'doodles-make-' + time.strftime('%d%H%M%S'); (ins / 'dataset-metadata.json').write_text(json.dumps({'title': slug.replace('-', ' '), 'id': f'{USER}/{slug}', 'licenses': [{'name': 'CC0-1.0'}]}))
-    for attempt in range(5):
-        r = kg('datasets', 'create', '-p', str(ins)); log(r[-120:])
-        if 'error' not in r.lower() and 'problem' not in r.lower(): break
-        log('Kaggle hiccup, retrying in 60 s'); time.sleep(60)
-    else: raise SystemExit('Kaggle dataset upload kept failing')
-    for i in range(60):
-        if 'ready' in kg('datasets', 'status', f'{USER}/{slug}').lower(): break
-        time.sleep(10)
-    else: raise SystemExit('dataset never ready')
-    kd = work / 'k1_kernel'; kd.mkdir(exist_ok=True); shutil.copy(HERE / 'kaggle_make_kernel.py', kd / 'kaggle_make_kernel.py')
-    (kd / 'kernel-metadata.json').write_text(json.dumps({'id': f'{USER}/{KERNEL}', 'title': 'doodles make', 'code_file': 'kaggle_make_kernel.py', 'language': 'python', 'kernel_type': 'script',
-        'is_private': True, 'enable_gpu': True, 'enable_internet': True, 'dataset_sources': [f'{USER}/{slug}'], 'competition_sources': [], 'kernel_sources': [], 'model_sources': []}))
-    log('starting the free GPU...'); r = kg('kernels', 'push', '-p', str(kd)); log(r[-200:])
-    if 'not valid' in r: raise SystemExit('Kaggle rejected the dataset: ' + r[-200:])
-    t0 = time.time()
-    # 2026-12-09: on Dec 9 the kernel sat "queued" for 3 hours (no free GPU) and held the runner. A queue that long
-    # means Kaggle has no GPU for us now: give up after DOODLES_QUEUE_LIMIT_MIN (45) and let the same-day retry run.
-    queue_limit = float(os.environ.get('DOODLES_QUEUE_LIMIT_MIN', '90')) * 60   # 2026-12-13: night queues often pass 45 min; the job is free while queued
-    while True:
-        time.sleep(40); s = kg('kernels', 'status', f'{USER}/{KERNEL}').lower(); log(s[-60:])
-        if 'complete' in s: break
-        if 'error' in s or 'cancel' in s or 'fail' in s: raise SystemExit('kernel failed')
-        if 'queued' in s and time.time() - t0 > queue_limit:
-            # 2026-12-12: a queued notebook keeps holding one of the 2 Kaggle GPU slots for hours after we give up. Release it.
-            try:
-                import kaggle_free; kaggle_free.free(USER, KERNEL, log)
-            except Exception as e: log('could not release the queued notebook:', e)
-            raise SystemExit('kernel queued too long: no free GPU right now')
-        if time.time() - t0 > 3 * 3600: raise SystemExit('kernel timeout')
-    tmp = work / 'k1_dl'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(); kg('kernels', 'output', f'{USER}/{KERNEL}', '-p', str(tmp))
+    s = ''
+    if os.environ.get('DOODLES_STAGE1') == 'modal' and modal_ok():   # skip Kaggle (owner test or a known Kaggle outage)
+        s = 'queued'
+    else:
+        slug = 'doodles-make-' + time.strftime('%d%H%M%S'); (ins / 'dataset-metadata.json').write_text(json.dumps({'title': slug.replace('-', ' '), 'id': f'{USER}/{slug}', 'licenses': [{'name': 'CC0-1.0'}]}))
+        for attempt in range(5):
+            r = kg('datasets', 'create', '-p', str(ins)); log(r[-120:])
+            if 'error' not in r.lower() and 'problem' not in r.lower(): break
+            log('Kaggle hiccup, retrying in 60 s'); time.sleep(60)
+        else: raise SystemExit('Kaggle dataset upload kept failing')
+        for i in range(60):
+            if 'ready' in kg('datasets', 'status', f'{USER}/{slug}').lower(): break
+            time.sleep(10)
+        else: raise SystemExit('dataset never ready')
+        kd = work / 'k1_kernel'; kd.mkdir(exist_ok=True); shutil.copy(HERE / 'kaggle_make_kernel.py', kd / 'kaggle_make_kernel.py')
+        (kd / 'kernel-metadata.json').write_text(json.dumps({'id': f'{USER}/{KERNEL}', 'title': 'doodles make', 'code_file': 'kaggle_make_kernel.py', 'language': 'python', 'kernel_type': 'script',
+            'is_private': True, 'enable_gpu': True, 'enable_internet': True, 'dataset_sources': [f'{USER}/{slug}'], 'competition_sources': [], 'kernel_sources': [], 'model_sources': []}))
+        log('starting the free GPU...'); r = kg('kernels', 'push', '-p', str(kd)); log(r[-200:])
+        if 'not valid' in r: raise SystemExit('Kaggle rejected the dataset: ' + r[-200:])
+        t0 = time.time()
+        # 2026-12-09: on Dec 9 the kernel sat "queued" for 3 hours (no free GPU) and held the runner. A queue that long
+        # means Kaggle has no GPU for us now: give up after DOODLES_QUEUE_LIMIT_MIN (45) and let the same-day retry run.
+        queue_limit = float(os.environ.get('DOODLES_QUEUE_LIMIT_MIN', '30')) * 60   # 2026-12-13: night queues often pass 45 min; the job is free while queued
+        while True:
+            time.sleep(40); s = kg('kernels', 'status', f'{USER}/{KERNEL}').lower(); log(s[-60:])
+            if 'complete' in s: break
+            if 'error' in s or 'cancel' in s or 'fail' in s: raise SystemExit('kernel failed')
+            if 'queued' in s and time.time() - t0 > queue_limit:
+                # 2026-12-12: a queued notebook keeps holding one of the 2 Kaggle GPU slots for hours after we give up. Release it.
+                try:
+                    import kaggle_free; kaggle_free.free(USER, KERNEL, log)
+                except Exception as e: log('could not release the queued notebook:', e)
+                if modal_ok(): break
+                raise SystemExit('kernel queued too long: no free GPU right now')
+            if time.time() - t0 > 3 * 3600: raise SystemExit('kernel timeout')
+    tmp = work / 'k1_dl'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
+    if 'queued' in s and modal_ok():
+        # 2026-12-14: both runs today died waiting 90 min in Kaggle's queue. Same stage-1 script, one Modal L4 instead.
+        log('Kaggle has no free GPU: running stage 1 on Modal (free credit) instead')
+        r = subprocess.run(['modal', 'run', str(ROOT / 'motion_modal/kaggle_on_modal.py'), '--kernel', 'kaggle_make_kernel.py', '--indir', str(ins), '--outdir', str(tmp)], capture_output=True, text=True, timeout=3000)
+        log((r.stdout + r.stderr)[-400:])
+        import re as _re; m = _re.search(r'GPU job seconds: (\d+)', r.stdout + r.stderr)
+        try:
+            import json as _j; sp = ROOT / 'data/doodles/talk-spend.json'; d = _j.loads(sp.read_text()); usd = round((int(m.group(1)) if m else 600) * 0.80 / 3600, 3)
+            d.setdefault('runs', []).append({'at': time.strftime('%Y-%m-%dT%H:%M'), 'gpu_s': int(m.group(1)) if m else 600, 'usd': usd, 'ok': r.returncode == 0, 'note': 'stage 1 on Modal L4 (Kaggle queue full)'})
+            mo = time.strftime('%Y-%m'); d.setdefault('months', {})[mo] = round(d['months'].get(mo, 0) + usd, 3); sp.write_text(_j.dumps(d, indent=1))
+        except Exception as e: log('spend note failed:', e)
+    else:
+        kg('kernels', 'output', f'{USER}/{KERNEL}', '-p', str(tmp))
     got = 0
     moving = [f for f in tmp.rglob('motion_*.mp4') if f.stat().st_size > 20000]
     for f in moving: shutil.copy(f, work / f.name)

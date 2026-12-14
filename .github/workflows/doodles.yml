@@ -13,6 +13,9 @@ on:
       talk_per_day:
         description: 'Moving (TALK) videos allowed today'
         default: '1'
+      gpu:
+        description: 'kaggle (free, Modal only when its queue is full) or modal (skip Kaggle)'
+        default: 'kaggle'
 permissions:
   contents: write
 concurrency:
@@ -53,6 +56,8 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}   # TALK engine (owner 2026-12-12): free Modal credit, spend limit $0
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           DOODLES_GPU: L40S
+          DOODLES_STAGE1: ${{ github.event.inputs.gpu || 'kaggle' }}   # 2026-12-14: Kaggle queue full all day; Modal fallback
+          DOODLES_LS_QUEUE_MIN: ${{ (github.event.inputs.gpu == 'modal' && '1') || '30' }}
           DOODLES_TALK_PER_DAY: ${{ github.event.inputs.talk_per_day || '1' }}
           COUNT: ${{ github.event.inputs.count || (github.event_name == 'push' && '1') || '3' }}
         run: python doodles_engine/gh_doodles.py "$COUNT"

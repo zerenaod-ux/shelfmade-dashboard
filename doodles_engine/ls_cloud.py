@@ -22,6 +22,8 @@ def ensure_pkg():
     r=subprocess.run([sys.executable,'-c','import kaggle'],capture_output=True,text=True,env=E)
     if r.returncode:
         log('installing kaggle package...');subprocess.run([sys.executable,'-m','pip','install','-q','kaggle'],check=True)
+def modal_ok():
+    return os.environ.get('DOODLES_STAGE1_MODAL','1')!='0' and bool(os.environ.get('MODAL_TOKEN_ID'))
 def main(work):
     work=Path(work).resolve();ensure_pkg()
     if not ((Path.home()/'.kaggle'/'access_token').exists() or (Path.home()/'.kaggle'/'kaggle.json').exists() or os.environ.get('KAGGLE_API_TOKEN')):
@@ -52,13 +54,19 @@ def main(work):
         if time.time()-t0>5*3600:raise RuntimeError('kernel timeout')
         # 2026-12-13: the free lip-sync GPU often sits queued for hours. After this wait the talking shots use the built-in
         # mouth sync on still frames instead (safe there), so the video still reaches the owner the same morning.
-        if 'queued' in st and time.time()-t0>float(os.environ.get('DOODLES_LS_QUEUE_MIN','45'))*60:
+        if 'queued' in st and time.time()-t0>float(os.environ.get('DOODLES_LS_QUEUE_MIN','30'))*60:
             try:
                 import kaggle_free;kaggle_free.free(USER,KERNEL,log)
             except Exception as e:log('could not release the queued lip-sync notebook:',e)
+            if modal_ok():break   # 2026-12-14: run the same lip-sync on Modal instead of holding the video
             raise RuntimeError('lip-sync GPU still queued; using the built-in mouth sync')
     log('downloading results...');tmp=work/'ls_dl';shutil.rmtree(tmp,ignore_errors=True);tmp.mkdir()
-    print(kg('kernels','output',f'{USER}/{KERNEL}','-p',str(tmp)),flush=True)
+    if 'queued' in st and modal_ok():
+        log('Kaggle has no free GPU: running the lip-sync on Modal (free credit) instead')
+        r=subprocess.run(['modal','run',str(HERE.parent/'motion_modal/kaggle_on_modal.py'),'--kernel','ls_kernel.py','--indir',str(ins),'--outdir',str(tmp)],capture_output=True,text=True,timeout=5400)
+        log((r.stdout+r.stderr)[-400:])
+    else:
+        print(kg('kernels','output',f'{USER}/{KERNEL}','-p',str(tmp)),flush=True)
     out.mkdir(exist_ok=True);got=0
     for f in glob.glob(str(tmp/'**/ls_*.mp4'),recursive=True):shutil.copy(f,out/Path(f).name);got+=1
     for f in glob.glob(str(tmp/'**/*.log'),recursive=True):shutil.copy(f,out/'kaggle.log')
