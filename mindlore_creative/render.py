@@ -139,7 +139,7 @@ POSES = {   # shoulder/elbow angles in degrees (0 = straight down, positive = ou
     'cheer':   dict(la=150, le=-20, ra=60, re=-30, ll=10, lk=0, rl=10, rk=0, lean=0, tilt=-6),
     'reach':   dict(la=12, le=10, ra=70, re=-10, ll=6, lk=0, rl=6, rk=0, lean=6, tilt=6),
     'proud':   dict(la=35, le=-120, ra=35, re=-120, ll=10, lk=0, rl=10, rk=0, lean=-4, tilt=0),
-    'lie':     dict(la=10, le=0, ra=10, re=0, ll=2, lk=0, rl=2, rk=0, lean=0, tilt=0),
+    'lie':     dict(la=-20, le=-95, ra=-20, re=-95, ll=-10, lk=14, rl=16, rk=-24, lean=0, tilt=-4),   # hands on the tummy, knees soft (both bend the same way when lying)
 }
 
 
@@ -167,7 +167,7 @@ def limb(ctx, x, y, a1, a2, L1, L2, side, col, w):
     return hx, hy
 
 
-LIPS = {'on': True, 'env': None}
+LIPS = {'on': False, 'env': None}   # v3 (owner 2026-12-14): the narrator is not Mo, so his mouth only moves when he roars
 
 
 def voice_open(t):
@@ -180,15 +180,16 @@ def voice_open(t):
     return clamp(v * (0.8 + 0.2 * math.sin(t * 31))) if v > 0.08 else 0.0
 
 
-def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
+def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0, hair=0, hair_col=None, skin=None, pants=None, phase=0.0):
     """Draw Mo: x = centre, feet = ground y, s = scale. face: mood in {nervous, roar, calm, happy, proud, worried}."""
     sh = math.sin(t * 55) * shake * 5 * s
-    p = pose; bob = math.sin(t * 6.0) * 3 * s
+    p = pose; bob = math.sin(t * 6.0 + phase) * 3 * s
+    SKIN = skin or globals()['SKIN']; HAIR = hair_col or INK
     hip = (x + sh, feet - 150 * s + bob)
     lean = math.radians(p['lean'])
     neck = (hip[0] + 150 * s * math.sin(lean), hip[1] - 150 * s * math.cos(lean))
     OW = 6 * s                       # one outline weight for every part of Mo
-    PANTS, SHOE, DARK = (0.17, 0.2, 0.45), (0.96, 0.96, 1.0), (col[0] * 0.62, col[1] * 0.62, col[2] * 0.62)
+    PANTS, SHOE, DARK = pants or (0.17, 0.2, 0.45), (0.96, 0.96, 1.0), (col[0] * 0.62, col[1] * 0.62, col[2] * 0.62)
 
     def tube(pts, c, wd):            # a limb with volume: outline, colour, then a soft highlight along it
         stroke(ctx, pts, INK, wd + 2 * OW); stroke(ctx, pts, c, wd)
@@ -249,17 +250,37 @@ def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
     for sx in (-1, 1):
         disc(ctx, sx * hr_ * 0.98, hr_ * 0.08, hr_ * 0.2 + 6 * s, INK); disc(ctx, sx * hr_ * 0.98, hr_ * 0.08, hr_ * 0.2, SKIN)   # ears
     disc(ctx, 0, 0, hr_ + 6 * s, INK); disc(ctx, 0, 0, hr_, SKIN)
-    # hair: a swoopy tuft in the body colour
-    hair = [(-hr_ * 0.95, -hr_ * 0.15), (-hr_ * 0.9, -hr_ * 0.75), (-hr_ * 0.35, -hr_ * 1.12), (hr_ * 0.25, -hr_ * 1.18),
-            (hr_ * 0.85, -hr_ * 0.85), (hr_ * 1.0, -hr_ * 0.2), (hr_ * 0.55, -hr_ * 0.62), (hr_ * 0.05, -hr_ * 0.55),
-            (-hr_ * 0.4, -hr_ * 0.68), (-hr_ * 0.7, -hr_ * 0.4)]
-    fill_poly(ctx, hair, INK)
-    stroke(ctx, [(-hr_ * 0.35, -hr_ * 1.05), (-hr_ * 0.1, -hr_ * 1.45), (hr_ * 0.2, -hr_ * 1.15)], INK, 9 * s)   # cowlick
+    # hair: style 0 = Mo's swoop with a cowlick; 1 = bun; 2 = long bob; 3 = curls; 4 = short crop
+    if hair == 0:
+        hp = [(-hr_ * 0.95, -hr_ * 0.15), (-hr_ * 0.9, -hr_ * 0.75), (-hr_ * 0.35, -hr_ * 1.12), (hr_ * 0.25, -hr_ * 1.18),
+              (hr_ * 0.85, -hr_ * 0.85), (hr_ * 1.0, -hr_ * 0.2), (hr_ * 0.55, -hr_ * 0.62), (hr_ * 0.05, -hr_ * 0.55),
+              (-hr_ * 0.4, -hr_ * 0.68), (-hr_ * 0.7, -hr_ * 0.4)]
+        fill_poly(ctx, hp, HAIR)
+        stroke(ctx, [(-hr_ * 0.35, -hr_ * 1.05), (-hr_ * 0.1, -hr_ * 1.45), (hr_ * 0.2, -hr_ * 1.15)], HAIR, 9 * s)   # cowlick
+    elif hair == 1:
+        disc(ctx, 0, -hr_ * 1.12, hr_ * 0.36 + OW, INK); disc(ctx, 0, -hr_ * 1.12, hr_ * 0.36, HAIR)              # bun
+        hp = circle_pts(0, -hr_ * 0.05, hr_ * 1.02, 30, math.pi, hr_ * 1.02)[:16]
+        fill_poly(ctx, hp + [(hr_ * 0.5, -hr_ * 0.55), (-hr_ * 0.5, -hr_ * 0.55)], HAIR)
+    elif hair == 2:
+        hp = circle_pts(0, -hr_ * 0.02, hr_ * 1.08, 30, math.pi, hr_ * 1.1)[:16]
+        fill_poly(ctx, [(-hr_ * 1.08, hr_ * 0.55)] + hp + [(hr_ * 1.08, hr_ * 0.55), (hr_ * 0.82, hr_ * 0.55), (hr_ * 0.78, -hr_ * 0.35),
+                        (-hr_ * 0.1, -hr_ * 0.62), (-hr_ * 0.78, -hr_ * 0.35), (-hr_ * 0.82, hr_ * 0.55)], HAIR)          # long bob with a fringe
+    elif hair == 3:
+        for k in range(9):
+            a = math.pi + math.pi * k / 8
+            disc(ctx, hr_ * 0.9 * math.cos(a), -hr_ * 0.15 + hr_ * 0.9 * math.sin(a), hr_ * 0.3 + OW * 0.5, INK)
+        for k in range(9):
+            a = math.pi + math.pi * k / 8
+            disc(ctx, hr_ * 0.9 * math.cos(a), -hr_ * 0.15 + hr_ * 0.9 * math.sin(a), hr_ * 0.3, HAIR)            # curls
+    else:
+        hp = circle_pts(0, -hr_ * 0.02, hr_ * 1.0, 30, math.pi, hr_ * 0.98)[:16]
+        fill_poly(ctx, hp + [(hr_ * 0.7, -hr_ * 0.45), (-hr_ * 0.7, -hr_ * 0.45)], HAIR)                           # short crop
     for k in range(4):   # hair shine strands
         x0 = -hr_ * 0.55 + k * hr_ * 0.32
-        stroke(ctx, [(x0, -hr_ * 0.95 + abs(k - 1.5) * hr_ * 0.08), (x0 + hr_ * 0.18, -hr_ * 0.72 + abs(k - 1.5) * hr_ * 0.06)], (0.38, 0.32, 0.62), 4 * s, 0.9)
+        stroke(ctx, [(x0, -hr_ * 0.95 + abs(k - 1.5) * hr_ * 0.08), (x0 + hr_ * 0.18, -hr_ * 0.72 + abs(k - 1.5) * hr_ * 0.06)],
+               tuple(min(1, c + 0.3) for c in HAIR), 4 * s, 0.9)
     # eyes
-    blink = 0.12 if (t % 3.1) < 0.12 else 1.0
+    blink = 0.12 if ((t + phase * 0.7) % 3.1) < 0.12 else 1.0
     mood = face
     ey = -hr_ * 0.12; ex = hr_ * 0.36; er = hr_ * (0.24 if mood in ('roar', 'shock') else 0.19)
     for sx in (-1, 1):
@@ -297,27 +318,28 @@ def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0):
     return dict(hl=hl, hr=hr, head=hc, neck=neck)
 
 
+CROWD_LOOK = [   # hair style, hair colour, skin, trousers: every crowd member is drawn with Mo's own drawer
+    (1, (0.35, 0.2, 0.12), (0.87, 0.68, 0.52), (0.25, 0.18, 0.4)),
+    (3, (0.1, 0.08, 0.12), (0.55, 0.38, 0.27), (0.15, 0.3, 0.35)),
+    (2, (0.95, 0.78, 0.35), (0.98, 0.88, 0.8), (0.3, 0.2, 0.2)),
+    (4, (0.45, 0.28, 0.16), (0.72, 0.52, 0.38), (0.2, 0.22, 0.3)),
+    (2, (0.2, 0.12, 0.1), (0.66, 0.46, 0.33), (0.35, 0.25, 0.45)),
+    (4, (0.85, 0.45, 0.2), (0.95, 0.84, 0.76), (0.18, 0.25, 0.4)),
+]
+
+
 def buddy(ctx, x, feet, s, col, t, phase, mood='happy', arms='wave', pop=1.0):
-    """A crowd member: simpler doodle person with a face, pops in with an overshoot."""
+    """A crowd member, drawn at Mo's quality (same body, hoodie, hands, face) with their own hair, skin and clothes.
+    Pops in with an overshoot; waves or throws both arms up."""
     if pop <= 0: return
+    i = int(phase) % len(CROWD_LOOK); hs, hc, sk, pa = CROWD_LOOK[i]
     k = back(pop); ctx.save(); ctx.translate(x, feet); ctx.scale(k, k)
-    bob = math.sin(t * 5 + phase) * 6 * s
-    disc(ctx, 0, -150 * s + bob, 40 * s, INK); disc(ctx, 0, -150 * s + bob, 34 * s, SKIN)
-    hair = circle_pts(0, -162 * s + bob, 36 * s, 20, math.pi, 22 * s)[:11]
-    fill_poly(ctx, hair + [(0, -162 * s + bob)], [INK, col][int(phase) % 2], 1)
-    for sx in (-1, 1): disc(ctx, sx * 12 * s, -150 * s + bob, 5 * s, INK)
-    sm = [(-12 * s + k * 2.4 * s, -136 * s + bob + math.sin(k / 10 * math.pi) * (6 if mood == 'happy' else -3) * s) for k in range(11)]
-    stroke(ctx, sm, INK, 4 * s)
-    body = [(-30 * s, 0 - 40 * s), (-34 * s, -108 * s + bob), (34 * s, -108 * s + bob), (30 * s, -40 * s)]
-    fill_poly(ctx, body, INK); fill_poly(ctx, [(a * 0.82, b + 4 * s) for a, b in body], col)
-    for sx in (-1, 1):
-        stroke(ctx, [(sx * 16 * s, -42 * s), (sx * 18 * s, 0)], INK, 13 * s); stroke(ctx, [(sx * 16 * s, -42 * s), (sx * 18 * s, 0)], col, 8 * s)
-        up = arms == 'up' or (arms == 'wave' and sx == 1)
-        wv = math.sin(t * 9 + phase) * 18 if (arms == 'wave' and sx == 1) else 0
-        ang = math.radians((150 + wv) if up else 18) * sx
-        hx, hy = sx * 30 * s + 70 * s * math.sin(ang), -100 * s + bob + 70 * s * math.cos(ang)
-        stroke(ctx, [(sx * 30 * s, -100 * s + bob), (hx, hy)], INK, 13 * s); stroke(ctx, [(sx * 30 * s, -100 * s + bob), (hx, hy)], col, 8 * s)
-        disc(ctx, hx, hy, 9 * s, SKIN)
+    if arms == 'up':
+        pose = dict(POSES['cheer']); pose['la'] = 145 + 8 * math.sin(t * 7 + phase); pose['ra'] = 145 + 8 * math.sin(t * 7 + phase + 1.5)
+        pose['le'] = -15; pose['re'] = -15
+    else:
+        pose = dict(POSES['idle']); pose['ra'] = 140; pose['re'] = -25 + 28 * math.sin(t * 8 + phase * 1.3)
+    mo(ctx, 0, 0, 0.62 * s, pose, mood, col, t, hair=hs, hair_col=hc, skin=sk, pants=pa, phase=phase * 1.7)
     ctx.restore()
 
 
@@ -618,11 +640,16 @@ def build_story(T):
         slide = ease_out(prog(t, t0 + 0.15, 1.4))   # the bed is already sliding in as the page lands
         bx = 1400 - 860 * slide
         stroke(ctx, [(bx - 330, 1080), (bx + 330, 1080)], (0.7, 0.7, 0.8), 18, 1)
-        ctx.save(); ctx.translate(bx + 170, 1062); ctx.rotate(-math.pi / 2)
+        ctx.save(); ctx.translate(bx + 255, 1006); ctx.rotate(-math.pi / 2)
         alone = tk - 0.2 <= t < thd
         held = t >= thd
         mood = 'worried' if alone else ('calm' if held else 'happy')
-        mo(ctx, 0, 0, 0.72, POSES['lie'], mood, GREEN, t, shake=0.7 if alone else 0.0)
+        lp = dict(POSES['lie'])
+        scared = smooth(prog(t, tk - 0.2, 0.3)) * (1 - smooth(prog(t, thd, 0.5)))
+        lp['ll'] -= 42 * scared; lp['lk'] += 84 * scared; lp['rl'] += 40 * scared; lp['rk'] -= 82 * scared   # both knees pulled up when scared
+        lp['la'] -= 10 * scared
+        if not alone: lp['rk'] -= 12 * max(0.0, math.sin(t * 5.0))                                               # relaxed foot tap
+        mo(ctx, 0, 0, 1.22, lp, mood, GREEN, t, shake=0.55 if alone else 0.0, look=0.5 if alone else 0.0)
         ctx.restore()
         # brain scan glow above the ring: red when alone, cool when held
         if t > tst - 0.1:

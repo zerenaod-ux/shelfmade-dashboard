@@ -43,3 +43,24 @@ Test only. The daily MindLore runs (mindlore-story-short.yml, live_demo.py, ml2d
   across the frame splashing on the floor, wind streaks, Mo shivering.
 - Checked with a frame strip every 1 s (pacing), a lip-sync close-up of 10 consecutive frames, and audio levels.
 36 s, -16.5 LUFS, peak -1.4 dB, $0. Honest rating about 9.5 out of 10.
+
+## Round 5, v3 (Dec 14, owner review 5:27 PM CT: "9.5, make it 10")
+File /home/claude/MindLore_creative_v3.mp4 (36 s, -16.5 LUFS, peak -1.4 dB, $0). Fixes:
+- Mo's mouth no longer moves with the narrator (the narrator is not Mo). `LIPS['on'] = False`; his mouth opens only
+  when he roars (stage and finale). The lip-sync code stays for a future story where Mo speaks.
+- Scanner: Mo is drawn at 1.22 (was 0.72) on the bed, hands on his tummy, knees soft; when the shock threatens both
+  knees pull up together (lying legs now bend the same way), and when the hand holds his, his foot taps relaxed.
+- Crowd: every crowd member is now drawn with Mo's own drawer (hoodie, hands, sneakers, face, outline weight) with
+  their own hair style (bun, curls, bob, crop), hair colour, skin tone and trousers (`CROWD_LOOK`), waving or with
+  both arms up, each on its own blink/bob phase.
+- Checked: frame strip every 1 s over the whole video, scanner close-ups at 17, 19.5, 21.5, 22.5, 23.5 s, loudness.
+
+## Turning it on for the daily MindLore (not done; needs the owner's yes)
+The daily Shorts come from `.github/workflows/mindlore-story-short.yml` (live_demo.py / ml2d.py). This renderer's
+scenes (`build_story`) are written for this one story, so the daily run cannot just point at it. The switch is:
+1. Turn `build_story` into a small scene library (stage + crowd, chart, run with watchers, brain gears, scanner,
+   alarm knob, storm split, finale) chosen by beat tags the MindLore writer adds to each line.
+2. Have the daily writer emit `lines.json` in this format (lines + beat tags), make the voice with
+   `mindlore_creative/voice_edge.py` (same edge-tts Jenny voice the daily run already uses), and render with
+   `python mindlore_creative/render.py <voice_dir> <out.mp4>` instead of ml2d.py, behind a repo variable
+   `MINDLORE_CREATIVE=1` so it can be switched back.
