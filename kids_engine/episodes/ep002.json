@@ -1,0 +1,422 @@
+{
+ "id": "ep002",
+ "slug": "muddyday",
+ "title": "Bea's Muddy Day",
+ "badge": "Learn Your Colors",
+ "type": "color",
+ "lesson": "color",
+ "problem": "Bea is covered in mud",
+ "place": "the Garage",
+ "helpers": [
+  "bea"
+ ],
+ "beats": [
+  {
+   "action": "open",
+   "speaker": "narrator",
+   "say": "Good morning, Geary Town!",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "hello",
+   "speaker": "geary",
+   "say": "Hi friends! I'm Geary.",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "boop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "hello2",
+   "speaker": "geary",
+   "say": "I love to fix things.",
+   "hold": 0.6
+  },
+  {
+   "action": "bea_arrive",
+   "speaker": "narrator",
+   "say": "Here comes Bea the Bus.",
+   "hold": 4.2,
+   "sfx": [
+    [
+     "honk",
+     2.4
+    ]
+   ]
+  },
+  {
+   "action": "bea_hi",
+   "speaker": "bea",
+   "say": "Hello, Geary! Beep beep!",
+   "hold": 0.6
+  },
+  {
+   "action": "muddy",
+   "speaker": "bea",
+   "say": "I played in the mud puddles!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "boing",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "muddy2",
+   "speaker": "bea",
+   "say": "Now I am all brown.",
+   "hold": 1.0
+  },
+  {
+   "action": "help",
+   "speaker": "geary",
+   "say": "Don't worry, Bea.",
+   "hold": 0.4
+  },
+  {
+   "action": "help2",
+   "speaker": "geary",
+   "say": "Let's figure it out!",
+   "hold": 0.8
+  },
+  {
+   "action": "wash",
+   "speaker": "geary",
+   "say": "My car wash can help!",
+   "hold": 3.6,
+   "sfx": [
+    [
+     "zoom",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "lesson1",
+   "speaker": "narrator",
+   "say": "The car wash has color buttons.",
+   "hold": 2.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "go",
+   "speaker": "narrator",
+   "say": "Bea rolls in.",
+   "hold": 3.0
+  },
+  {
+   "action": "brush",
+   "speaker": "narrator",
+   "say": "Scrub, scrub! The brushes go round.",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ],
+    [
+     "splash",
+     1.5
+    ]
+   ]
+  },
+  {
+   "action": "clean",
+   "speaker": "bea",
+   "say": "Wow! The mud is all gone!",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "ready",
+   "speaker": "geary",
+   "say": "Now let's pick a color!",
+   "hold": 0.8
+  },
+  {
+   "action": "press1",
+   "speaker": "geary",
+   "say": "Push the red button!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "boop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "chant1",
+   "speaker": "narrator",
+   "say": "Splish, splash, what color now?",
+   "hold": 3.4000000000000004,
+   "sfx": [
+    [
+     "splash",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans1",
+   "speaker": "bea",
+   "say": "Red! I'm red now!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "press2",
+   "speaker": "geary",
+   "say": "Push the blue button!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "boop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "chant2",
+   "speaker": "narrator",
+   "say": "Splish, splash, what color now?",
+   "hold": 3.4000000000000004,
+   "sfx": [
+    [
+     "splash",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans2",
+   "speaker": "bea",
+   "say": "Blue! I'm blue like the sky!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "press3",
+   "speaker": "geary",
+   "say": "Now the yellow button!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "boop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "chant3",
+   "speaker": "narrator",
+   "say": "Splish, splash, what color now?",
+   "hold": 2.4,
+   "ask": true,
+   "sfx": [
+    [
+     "splash",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans3",
+   "speaker": "bea",
+   "say": "Yellow! Like the sun!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "press4",
+   "speaker": "geary",
+   "say": "And the green button!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "boop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "chant4",
+   "speaker": "narrator",
+   "say": "Splish, splash, what color now?",
+   "hold": 2.4,
+   "ask": true,
+   "sfx": [
+    [
+     "splash",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans4",
+   "speaker": "bea",
+   "say": "Green! Like the grass!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "love",
+   "speaker": "bea",
+   "say": "I love every color!",
+   "hold": 0.8
+  },
+  {
+   "action": "twist",
+   "speaker": "geary",
+   "say": "Wait! A new button!",
+   "hold": 1.2,
+   "sfx": [
+    [
+     "pop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "look",
+   "speaker": "narrator",
+   "say": "It is a rainbow button!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "sparkle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "together",
+   "speaker": "geary",
+   "say": "Let's push it together!",
+   "hold": 0.6
+  },
+  {
+   "action": "count",
+   "speaker": "narrator",
+   "say": "One, two, three, push!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "boop",
+     1.2
+    ]
+   ]
+  },
+  {
+   "action": "rainbow",
+   "speaker": "narrator",
+   "say": "Red, blue, yellow, green!",
+   "hold": 3.0,
+   "sfx": [
+    [
+     "splash",
+     0.0
+    ],
+    [
+     "confetti",
+     1.4
+    ],
+    [
+     "fanfare",
+     1.6
+    ]
+   ]
+  },
+  {
+   "action": "thanks",
+   "speaker": "bea",
+   "say": "Thank you, Geary! I'm a rainbow!",
+   "hold": 1.0
+  },
+  {
+   "action": "ask_end",
+   "speaker": "narrator",
+   "say": "What is your favorite color?",
+   "hold": 0.8,
+   "ask": true
+  },
+  {
+   "action": "party",
+   "speaker": "bea",
+   "say": "Everybody honk and dance!",
+   "hold": 18.0,
+   "music": "up",
+   "sfx": [
+    [
+     "honk",
+     1.0
+    ],
+    [
+     "boing",
+     5.0
+    ],
+    [
+     "honk",
+     9.0
+    ],
+    [
+     "boing",
+     13.0
+    ]
+   ]
+  },
+  {
+   "action": "bye",
+   "speaker": "geary",
+   "say": "Bye bye! See you in Geary Town!",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "chime",
+     0.6
+    ]
+   ]
+  }
+ ],
+ "shorts": []
+}

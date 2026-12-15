@@ -79,6 +79,12 @@ def place(buf, clip, t, gain=1.):
     buf[s0:s0 + len(c)] += c
 
 
+def _splash(n):
+    k = int(.8 * SR); a = noise(.8, smooth=6)[:k] * np.exp(-np.arange(k) / (.25 * SR)) * .7
+    b = seq([(.05 + .11 * j, bell([n['G5'], n['C6'], n['E5'], n['A5'], n['C6']][j], .25) * .12) for j in range(5)])
+    out = np.zeros(k, np.float32); out[:len(a)] += a; m = min(k, len(b)); out[:m] += b[:m]; return out * .5
+
+
 def clips():
     n = NOTE; wh = noise(.9) * np.sin(np.pi * np.arange(int(.9 * SR)) / int(.9 * SR)) ** 2 * 1.6
     return {
@@ -92,11 +98,12 @@ def clips():
         'pop': tone(700, 200, .09, d=.03) * .6,
         'fanfare': seq([(0, pluck(n['C5'], .3) * .4), (.15, pluck(n['E5'], .3) * .4), (.3, pluck(n['G5'], .3) * .4),
                         (.45, bell(n['C6'], 1.2) * .35), (.45, pluck(n['C5'], .8) * .3)]),
+        'splash': _splash(n),   # 2026-12-15 car wash
         'confetti': seq([(0, bell(n['C6'], 1.0) * .25)] + [(.05 + .09 * k, tone(900 - 40 * k, 300, .08, d=.03) * .3) for k in range(10)]),
     }
 
 
-NAMES = ('chime', 'boop', 'honk', 'sparkle', 'whoosh', 'boing', 'zoom', 'pop', 'fanfare', 'confetti')
+NAMES = ('chime', 'boop', 'honk', 'sparkle', 'whoosh', 'boing', 'zoom', 'pop', 'fanfare', 'confetti', 'splash')
 
 
 def events(tl):
