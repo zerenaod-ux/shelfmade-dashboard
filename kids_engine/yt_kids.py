@@ -86,6 +86,9 @@ def upload(access, path, title, desc, publish_at):
 
 def main(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
+    if os.environ.get('YT_CHECK') == '1':   # key check only: token works and belongs to Geary Town; uploads nothing
+        if not os.environ.get('YT_REFRESH_TOKEN_GEARY'): print('CHECK: no YT_REFRESH_TOKEN_GEARY secret'); return 1
+        access = token(); check_channel(access); print('CHECK OK: the key works and belongs to Geary Town', CHANNEL); return 0
     state = load(STATE, {'done': {}})
     todo = waiting(state, getjson(RAW + 'data/scenes/review/index.json'), getjson(RAW + 'data/scenes/videos.json'))
     taken = {datetime.date.fromisoformat(v['day']) for v in state['done'].values() if v.get('day')}
