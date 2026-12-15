@@ -49,8 +49,13 @@ def short_title(story):
     t = re.sub(r'[^\w\s\'-]', '', str(story.get('public_title') or story.get('hook') or '')).strip()
     t = re.sub(r'^(Why|How)\s+', '', t)
     words = t.split()
-    if len(words) > 5: t = ' '.join(words[:5])
-    return t.title() if t else 'MindLore'
+    small = {'a', 'an', 'the', 'you', 'your', 'are', 'is', 'do', 'does', 'so', 'just', 'really'}
+    while len(words) > 6 and any(w.lower() in small for w in words):   # v3.2: drop small words first, keep the topic noun
+        for i in range(len(words) - 1, -1, -1):
+            if words[i].lower() in small: del words[i]; break
+    words = words[:5] + words[-1:] if len(words) > 6 else words   # keep the last word: it is usually the topic
+    # capitalise each word but keep units and acronyms as written (3 pm, ADHD)
+    return ' '.join(w if (w.isupper() or w.lower() in ('pm', 'am') or w[:1].isdigit()) else w[:1].upper() + w[1:] for w in words) or 'MindLore'
 
 
 def score(scene, text):

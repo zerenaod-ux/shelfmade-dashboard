@@ -1085,6 +1085,10 @@ def render_scene(fn, t, cam):
     if getattr(fn, 'floor', False): floor(ctx, t, fn.floor)
     PROP['on'] = fn.__name__ not in ('stage', 'topic', 'finale', 'scanner')   # scanner: Mo lies down, the badge would cover his face
     fn(ctx, t, cam)
+    if TOPIC['icon'] and fn.__name__ in ('gearup', 'alarm'):   # v3.2: scenes without Mo still show the story's object
+        bx, by = 870, 1290; k = 1 + 0.06 * math.sin(t * 4)
+        disc(ctx, bx, by, 95 * k, (0.12, 0.1, 0.26), 0.92); stroke(ctx, circle_pts(bx, by, 95 * k, 36), WHITE, 6, 0.9)
+        draw_icon(ctx, TOPIC['icon'], bx, by, 0.52 * k, 1.0, t)
     a = np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
     return a   # BGRA premultiplied
 

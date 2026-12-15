@@ -94,3 +94,9 @@ def test_nature_and_yes_icons_v32():
     from mindlore_creative import render as r
     assert r.pick_icon('Why Nature Calms Your Racing Mind') == 'leaf'
     assert r.pick_icon('Why Saying Yes Feels Like Hidden Pressure') == 'check'
+
+
+def test_short_title_keeps_the_topic_word():
+    from mindlore_creative.plan import short_title as st
+    assert st({'public_title': 'Why You Crave a 3 pm Nap'}).endswith('Nap')
+    assert st({'public_title': 'Why Saying Yes Feels Like Hidden Pressure'}).endswith('Pressure')
