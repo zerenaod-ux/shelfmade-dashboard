@@ -20,14 +20,16 @@ app = modal.App('geary-film', image=image)
 BL = '/opt/bl/blender-4.2.3-linux-x64/blender'
 
 
-@app.function(gpu='L4', timeout=3600, max_containers=10)
+# 2026-12-15 cost check (Modal usage page): CPU cost was almost as much as the GPU ($9.09 CPU vs $10.74 L4), because Blender
+# used every core. Cap the CPU at 4 cores, run Blender with 4 threads and denoise on the GPU.
+@app.function(gpu='L4', timeout=3600, max_containers=10, cpu=(1.0, 4.0))
 def chunk(args) -> tuple:
     import os, subprocess, time
     f0, f1, timeline, samples, episode, res = args
     pathlib.Path('/tmp/timeline.json').write_text(timeline); t = time.time()
     env = {**os.environ, 'TIMELINE': '/tmp/timeline.json', 'OUT': '/tmp/fr', 'F0': str(f0), 'F1': str(f1), 'SAMPLES': str(samples),
            'DEVICE': 'GPU', 'STEP': '1', 'RES': res}
-    r = subprocess.run([BL, '-b', '-P', f'/opt/ge/kids_engine/scenes/{episode}.py'], capture_output=True, text=True, env=env)
+    r = subprocess.run([BL, '-b', '-t', '4', '-P', f'/opt/ge/kids_engine/scenes/{episode}.py'], capture_output=True, text=True, env=env)
     log = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'DEVICE' in l or 'RENDER_SECONDS' in l or 'Error' in l or 'Traceback' in l)
     if r.returncode or not os.path.isdir('/tmp/fr') or not os.listdir('/tmp/fr'):
         raise RuntimeError(f'chunk {f0}-{f1} failed:\n' + (r.stdout + r.stderr)[-3000:])

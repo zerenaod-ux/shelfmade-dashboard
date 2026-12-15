@@ -43,8 +43,15 @@ def setup():
         prefs = bpy.context.preferences.addons['cycles'].preferences
         for kind in ('OPTIX', 'CUDA'):
             try:
-                prefs.compute_device_type = kind; prefs.get_devices(); [setattr(d, 'use', True) for d in prefs.devices]
-                sc.cycles.device = 'GPU'; print('DEVICE', kind, flush=True); break
+                prefs.compute_device_type = kind; prefs.get_devices()
+                # 2026-12-15 cost fix: 'use' on every device also switched on the CPU, so the CPU rendered beside the GPU and
+                # Modal billed it ($9.09 CPU vs $10.74 GPU this month). GPU only, and the denoiser on the GPU too.
+                [setattr(d, 'use', d.type != 'CPU') for d in prefs.devices]
+                if not any(d.use for d in prefs.devices): raise RuntimeError('no ' + kind + ' GPU')
+                sc.cycles.device = 'GPU'
+                try: sc.cycles.denoising_use_gpu = True
+                except Exception: pass
+                print('DEVICE', kind, [d.name for d in prefs.devices if d.use], flush=True); break
             except Exception as e: print('no', kind, e)
     return sc, tl
 
