@@ -31,3 +31,10 @@ and connects Buffer. Cost: $0 (free GitHub CPU runners, free Kokoro voices, musi
 
 Google account and YouTube channel @GearyTown, Made for Kids setting, phone verification, Buffer connection (then set
 status.json "publishing": "on" and the Buffer channel id), and a free USPTO trademark search for "Geary Town".
+
+## Shorts = the whole episode in one-minute parts (owner 2026-12-15 8:49 AM CT)
+"If it's a 4 minute video, we make 4 Shorts from it." kids_engine/shorts.py parts(): number of Shorts = episode minutes
+(rounded), cut at the end of the line nearest each minute mark, together they are the whole episode in order, each under
+3 minutes. Titles say "(Part k of n)". ep001 (185.8 s): part1 0 to 63.0 s, part2 63.0 to 122.1 s ("Can you see it?"),
+part3 122.1 to 185.8 s. The 2 old Shorts were cancelled in Buffer (kids_publisher.py "cancel"); parts booked Wed 16, Thu 17,
+Fri 18 Dec at 4 PM CT.

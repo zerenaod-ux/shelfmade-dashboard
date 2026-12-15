@@ -47,9 +47,12 @@ def tl_from(ep):
     return {'seconds': total, 'shorts': ep['shorts'], 'beats': [{**b, **x} for b, x in zip(ep['beats'], t)]}
 
 
-def test_shorts_windows_are_under_a_minute():
-    for name, a, b in shorts.windows(tl_from(EP)):
-        assert 8 <= b - a <= 59
+def test_shorts_cover_the_whole_episode_one_per_minute():
+    tl = tl_from(EP); w = shorts.windows(tl)
+    assert len(w) == max(1, round(tl['seconds'] / 60))
+    assert w[0][1] == 0 and abs(w[-1][2] - tl['seconds']) < 1e-3
+    assert all(w[i][2] == w[i + 1][1] for i in range(len(w) - 1))
+    assert all(b - a <= 179 for _, a, b in w)
 
 
 def test_every_sound_effect_name_exists():

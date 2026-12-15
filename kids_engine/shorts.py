@@ -1,5 +1,5 @@
 """Geary Town Shorts cutter (2026-12-15): cuts vertical 1080x1920 Shorts out of a finished episode, so a Short costs no
-extra rendering. Each Short is a window of beats from the episode JSON "shorts" ([from beat, to beat]). The middle of the
+extra rendering. Since 2026-12-15 the Shorts are the whole episode in one-minute parts (parts()). The middle of the
 16:9 picture (a 4:3 crop, where the camera keeps Geary) fills the width; a soft blurred copy of the same picture fills
 the space above and below. Sound fades in and out over 0.25 s and is set to -16 LUFS.
 Usage: python kids_engine/shorts.py episode.mp4 timeline.json OUTDIR   -> OUTDIR/short1.mp4, short2.mp4 ..."""
@@ -9,8 +9,26 @@ from pathlib import Path
 MAX_SECONDS = 59.0
 
 
+def parts(tl):
+    """Owner 2026-12-15: one Short per minute of the episode, and together they are the WHOLE episode in order (a 3 minute
+    episode = 3 Shorts, a 4 minute one = 4). Cuts land on the end of a line, the one nearest each minute mark, so no word
+    is cut. Each part stays under 3 minutes (the YouTube Shorts limit)."""
+    total = float(tl['seconds']); n = max(1, round(total / 60.))
+    ends = [float(b['end']) for b in tl['beats'][:-1]]
+    cuts = [0.]
+    for k in range(1, n):
+        c = min(ends, key=lambda e: abs(e - total * k / n))
+        if c > cuts[-1] + 20: cuts.append(c)
+    cuts.append(total)
+    out = [('short%d' % (i + 1), round(cuts[i], 3), round(cuts[i + 1], 3)) for i in range(len(cuts) - 1)]
+    assert all(t1 - t0 <= 179 for _, t0, t1 in out), out
+    return out
+
+
 def windows(tl):
-    """[(name, t0, t1)] from the timeline; each Short is kept under 60 s."""
+    """[(name, t0, t1)]. Default: the whole episode in one-minute parts. An episode can still list hand-picked
+    "shorts" windows with "shorts_mode": "pick"."""
+    if tl.get('shorts_mode', 'parts') == 'parts': return parts(tl)
     B = {b['action']: b for b in tl['beats']}; out = []
     for k, (a, b) in enumerate(tl.get('shorts', [])):
         t0 = max(0., B[a]['start'] - .2); t1 = min(B[b]['end'], t0 + MAX_SECONDS, tl['seconds'])
