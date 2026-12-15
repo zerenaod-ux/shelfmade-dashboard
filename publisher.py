@@ -123,7 +123,7 @@ def main():
     _k = set(); _u = []
     for _i in q['items']:   # never schedule the same post twice (same platform, title and text)
         _t = (_i.get('platform'), _i.get('title'), _i.get('text'))
-        if _t in _k: continue
+        if _t in _k and not _i.get('due_at'): continue   # a re-post (due_at) repeats a failed post on purpose
         _k.add(_t); _u.append(_i)
     q['items'] = _u
     state = load(STATE, {'done': {}})
