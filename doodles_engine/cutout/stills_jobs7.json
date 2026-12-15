@@ -1,0 +1,27 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, room and light, the same two characters at the same places and the same size, in the same clothes (Leo on the left: curly dark hair, mustard-yellow hoodie; Mia on the right: short dark bob, teal sweater), the same polished Pixar-style 3D animated look. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. ",
+  "scene": "Keep these exact two characters from the reference picture, the same faces, hair, size and clothes (Leo: curly dark hair, mustard-yellow hoodie; Mia: short dark bob, teal sweater) and the same polished Pixar-style 3D animated look and soft warm cinematic light, but put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "cafe_master",
+   "kind": "scene",
+   "prompt": "a cozy warm cafe. Leo on the left and Mia on the right stand side by side behind a wooden cafe counter, seen from the front, waist-up, at eye level. On the counter between them sits ONE big chocolate chip cookie on a small white plate. Both look down at the cookie with wide hungry eyes, mouths closed. Pendant lamps, shelves with cups and bread behind them, softly out of focus. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 21,
+   "seeds": 4
+  },
+  {
+   "name": "cookie_close",
+   "kind": "plate",
+   "prompt": "a close-up of ONE big chocolate chip cookie on a small white plate on a wooden cafe counter, warm pendant light, cozy cafe softly out of focus behind. Nothing else on the plate. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 5,
+   "seeds": 2
+  }
+ ]
+}
