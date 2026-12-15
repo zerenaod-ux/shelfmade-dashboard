@@ -57,3 +57,18 @@ Owner rule: $0 cost. Only free tools: GitHub runners, free Kaggle GPU, local ffm
 - Good: the cartoon pictures copy each real moment's pose, face and framing; cuts land on the clip's own cuts, so the voices always match who is on screen.
 - Weak (honest): pictures are still, so big moves (walking down the stairs, the dance) do not move; two shots hold one picture for 7 to 8 s; the goat kid's patches and horns vary a little between shots. Two stills (s13, s14) had an extra wrong animal and were fixed by cropping.
 - Next ideas (free): split long shots with a second pose still; a fixed character sheet image as the source for the goat to keep him identical.
+
+## Eri-Doodles: 2D puppets with lip sync (test 2, 2026-12-15)
+Channel name from the owner: **Eri-Doodles** (use it everywhere). Owner feedback on test 1 (still pictures): "the mouth should move and match the words, and they should act". Test 2 answers that, at $0.
+
+**How it works (reusable):**
+1. Characters are clean vector puppets drawn with cairo every frame (`doodles_engine/puppet/puppet.py`): Tobi the donkey (beanie, salmon polo, navy apron) and Kidu the goat kid (grey jacket, checked shirt, jeans). Parts: legs, torso, arms (shoulder + elbow), head, ears, eyes with blinks, brows, and a mouth drawn as part of the face (closed smile, open, wide, "O"). No pasted mouths, so no double edges (the rejected v5 problem).
+2. Poses are small dicts (lean, head tilt, arm and leg angles, sit, brows, eyes, held prop) with eased keyframes (`keyed()`), so moves are smooth.
+3. Lip sync from the voice (`ed2.py analyse()`): loudness per frame gives mouth openness (fast open, soft close), sound brightness picks the shape ("O" for dark sounds, wide for bright), pitch picks who talks (boy high, man low; the shot decides when unsure). Only the speaker's mouth moves, with a small head bob.
+4. Shots copy the real clip: same 21 cut times, same action in each shot (walk down stairs, drink, bend, sit on a barrel, point, give money, count it, jump, dance, run up the stairs). Sets are painted in code (kitchen wall, cooler, barrels; stairs). Close shots blur the background so faces read.
+5. Render: `python3 doodles_engine/puppet/ed2.py <clip.mp4> <clean_audio.m4a> <out.mp4>` (about 1 minute on 2 CPU cores for 75 s). Look check: add `--frames 30,500,... --png <dir>`.
+6. Output 1080x1920, 30 fps, stereo AAC, faststart, -15 LUFS, end card "Voice: Yonas Maynas (@yonas.maynas)" and "Eri-Doodles test".
+
+**For a new clip:** copy `ed2.py`, set CUTS to the clip's cut times, write one `shot()` block per cut with the poses that copy the real action, and run it.
+
+**Test 2 result:** `data/eritrean-doodles/tests/eri-doodles-test2-puppets.mp4` (75.6 s). Honest score 7.5/10. Good: mouths move with the voice, every shot has the real action, clean lines, smooth motion, cost $0. Weak: flat 2D look (simpler than the 3D test-1 stills); lip sync follows loudness, not exact sounds; who-is-talking is guessed from pitch, so a few lines may move the wrong mouth or none; bodies are frontal puppets, so side actions (drinking, handing over) read simply. Flag risk is unchanged: the audio is still Yonas Maynas's recording. The owner's own voice is the safe path for posting.
