@@ -119,3 +119,18 @@ Decision (mine, Naod said "you take all the responsibility"): stop the talking-m
 FLUX.2 klein, stills only: stills_jobs7.json cafe master, stills_jobs8.json 8 acting shots), nobody talks on screen, the camera
 glides slowly, characters breathe, cuts land on the words. Sound: Kokoro af_heart narrator + Geary Town's soft music, no synth
 effects. First story: "The last cookie" in a cafe.
+
+## STORYBOOK is the Doodles style now (owner 2026-12-15 7:50 AM CT)
+Naod approved "The Last Cookie" and made the storybook style permanent: "be very creative, tons of different stories,
+different scenarios, different clothes and acting".
+* The Last Cookie: queued for YouTube and Instagram today 12:00 PM CT and TikTok 2:00 PM CT (publish/approved-doodles.json,
+  style creative, video on content-engine gh-pages videos/dd-storybook-20261215-lastcookie.mp4).
+* Daily system: `.github/workflows/doodles-storybook.yml` (2:17 AM CT) + `doodles_engine/storybook/daily.py`:
+  1. write: a free LLM writes a NEW story each day. Place (36), outfits (12 each), story kind (12) and season are picked
+     so they do not repeat recent days (data/doodles/storybook-history.json keeps the last stories; recent titles are banned).
+     8 to 10 narrator lines, 55 to 85 words, hook first shot, twist ending, every shot says what Leo and Mia act.
+  2. stills: ONE Kaggle run (free): a master picture of Leo and Mia in that place and those clothes, then every acting
+     shot as an edit of that master (stills_kernel.py `src_out`), plus a prop close-up for the hook.
+  3. render: make.py (narrator, music, slow camera, cuts on words). A missing acting still falls back to the master.
+  4. pack: release doodles-sb-<id> with final.mp4 + POST_THIS.txt + STYLE.txt=creative. review_publish.py opens the
+     Doodles review card; Naod approves; publisher-doodles posts to YouTube, Instagram and TikTok (1 a day).
