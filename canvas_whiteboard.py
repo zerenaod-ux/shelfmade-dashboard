@@ -185,7 +185,7 @@ def slot_center(panel_idx, slot):
     px, py = (panel_idx % COLS) * W, (panel_idx // COLS) * H
     if CREATIVE and VERT and slot < 5:   # round 3: spread the room's pictures evenly top to bottom, zig-zag, never into Pip's corner
         n = max(slot + 1, min(5, CR_COUNT.get(panel_idx, 5)))
-        y = 345 + (1050 - 345) * (slot / (n - 1) if n > 1 else 0.0)
+        y = 345 + (1020 - 345) * (slot / (n - 1) if n > 1 else 0.0)   # round 11: 1050 -> 1020 so the lowest label never touches the edge
         x = 185 if slot % 2 == 0 else (530 if y <= 800 else (425 if y < 950 else 370))
         return px + x, py + int(y)
     c, r = slot % SC, slot // SC

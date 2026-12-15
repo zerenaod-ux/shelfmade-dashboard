@@ -66,3 +66,9 @@ def test_round10_lone_words_become_pictures_or_notes():
     w = c.cr_word_emoji('Seeds')
     assert w in ('', '🌱')            # '' only where the emoji font is not installed
     assert c.cr_word_emoji('zzzz') == ''
+
+
+def test_round11_labels_cut_at_word_boundary():
+    import wb_writer as w
+    assert w.short_label('Launching rocket') == 'Launching' and w.short_label('Peaceful mind') == 'Peaceful mind'
+    assert w.short_label('Supercalifragilistic') == 'Supercalifragi'

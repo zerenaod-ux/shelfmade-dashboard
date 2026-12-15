@@ -29,6 +29,14 @@ PLAIN_TITLE = 'starts with How or Why, 4-8 words, no question mark, ends with ON
 def words(s): return re.findall(r"[A-Za-z0-9$%']+", s)
 
 
+def short_label(s, n=14):
+    """Round 11 (2026-12-14): cut a picture label at a word boundary ('Launching rocket' -> 'Launching', not 'Launching rock')."""
+    s = str(s or '').strip()
+    if len(s) <= n: return s
+    cut = s[:n + 1].rsplit(' ', 1)[0].strip()
+    return cut if cut and cut != s[:n + 1] else s[:n]
+
+
 def clean_panel(p, max_items=5):
     """Return a safe panel or raise ValueError."""
     if not isinstance(p, dict) or not isinstance(p.get('sentences'), list) or not p['sentences']:
@@ -56,11 +64,11 @@ def clean_panel(p, max_items=5):
                 except Exception:
                     ok = False
                 if ok:
-                    good = {'kind': 'icon', 'name': 'emoji:' + ch, 'label': str(item.get('label', '')).strip()[:14], 'anchor': anchor}
+                    good = {'kind': 'icon', 'name': 'emoji:' + ch, 'label': short_label(item.get('label', '')), 'anchor': anchor}
             elif kind == 'icon':
                 nm = str(item.get('name', '')).strip().lower()
                 if nm in NAMES:
-                    good = {'kind': 'icon', 'name': nm, 'label': str(item.get('label', '')).strip()[:14], 'anchor': anchor}
+                    good = {'kind': 'icon', 'name': nm, 'label': short_label(item.get('label', '')), 'anchor': anchor}
             elif kind in ('text', 'number'):
                 t = str(item.get('text', '')).strip()[:18]
                 if t:
