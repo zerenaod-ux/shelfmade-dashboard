@@ -1,0 +1,88 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A winter train car glows with soft amber light. Leo, in a navy raincoat, and Mia, in denim overalls, sit side\u2011by\u2011side by the window, waist\u2011up. Both hold steaming mugs of cocoa, and a small wrapped gift rests on Leo\u2019s lap. Snowy scenery blurs outside the window. Leo (left: curly dark hair, wearing navy raincoat) and Mia (right: short dark bob, wearing denim overalls). Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 981,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo grips two full mugs, gift centered on his lap; Mia holds her mug, eyes focused. Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "One mug tilts, cocoa drips onto the seat forming a small puddle; Leo\u2019s grip tightens, Mia watches, her mug still full. Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Cocoa puddle spreads, staining the seat; Leo refuses Mia\u2019s outstretched hand, both mugs still full (one spilling). Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "The puddle becomes a dark stain covering the seat, both mugs now empty; gift slides toward Leo\u2019s knee, Mia\u2019s hand still offered. Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia pulls a napkin from her denim pocket, wipes the stain, leaving a faint mark; mugs remain empty, gift stays on Leo\u2019s knee. Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo passes the gift to Mia, his smile shy; napkin lies on seat, faint stain remains, mugs unchanged. Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Both laugh, Mia\u2019s mug full of cocoa, Leo\u2019s empty; napkin and faint stain stay, gift in Mia\u2019s hands. Leo keeps wearing navy raincoat and Mia keeps wearing denim overalls. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  }
+ ]
+}
