@@ -50,3 +50,14 @@ WB_CREATIVE: '1'     # was: only when inputs.creative, inputs.hook and inputs.te
 `wb_build.hook_open()` already limits both to Shorts (`kind == 'short'`), so long videos stay as they are.
 Effect: every daily ShelfMade Short opens on a drawing already in progress, runs 40 to 60 s, uses the creative look
 (living pictures, splats, flips, path and dive changes, Pip), no subtitles, voice at -16 LUFS.
+
+
+## Posting order: new style first, old style is backup (owner 2026-12-15 11:51 AM CT)
+* New-style videos always post first. Old-style videos are kept as a BACKUP and post only when no new-style video is
+  waiting for that platform (publisher.py: is_creative, backup_old).
+* Old-style posts already booked in Buffer come back out one for one as new-style videos wait (never one due within
+  90 minutes). They return to the waiting line (publish/state*.json "backup"); nothing is deleted.
+* MindLore build gate (story_gate.py) counts only new-style stock, so new-style Shorts keep being built even when many
+  old-style videos wait.
+* First run 2026-12-15 12:00 CT: ShelfMade 12 old posts taken back (the 12 approved new-style Shorts book after the
+  daily limit resets at 6 PM CT); MindLore build of 3 new-style Shorts started.

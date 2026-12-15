@@ -119,3 +119,14 @@ channel does not look template-made (YouTube does not pay for mass-produced vide
 Same title = same picture (rebuilds are identical); a new day moves the setting and colours on. Off switch: ML_OPEN_VARY=0.
 The render log prints `OPENING {...}` so each video's choice can be checked. Daily videos keep going through the
 autopilot (approved when every check passes); only style tests wait for Naod.
+
+
+## Posting order: new style first, old style is backup (owner 2026-12-15 11:51 AM CT)
+* New-style videos always post first. Old-style videos are kept as a BACKUP and post only when no new-style video is
+  waiting for that platform (publisher.py: is_creative, backup_old).
+* Old-style posts already booked in Buffer come back out one for one as new-style videos wait (never one due within
+  90 minutes). They return to the waiting line (publish/state*.json "backup"); nothing is deleted.
+* MindLore build gate (story_gate.py) counts only new-style stock, so new-style Shorts keep being built even when many
+  old-style videos wait.
+* First run 2026-12-15 12:00 CT: ShelfMade 12 old posts taken back (the 12 approved new-style Shorts book after the
+  daily limit resets at 6 PM CT); MindLore build of 3 new-style Shorts started.

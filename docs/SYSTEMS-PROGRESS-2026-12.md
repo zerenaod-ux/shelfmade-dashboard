@@ -1,4 +1,4 @@
-# All systems: where they were and what improved (updated 2026-12-15 7:20 AM CT)
+# All systems: where they were and what improved (updated 2026-12-15 12:00 PM CT)
 
 One page per system: where it started this month, what changed, and where it is today.
 The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (listed under each system).
@@ -11,6 +11,7 @@ The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (l
     - 13 test rounds fixed the see-through double picture and the room tags that got cut inside a word.
   - Naod approved the creative style (Dec 14). It is now ON for every daily Short. Long videos are unchanged.
 - **Now:** fully automatic. The system reviews, approves and posts by itself. Naod considers ShelfMade done.
+- **Dec 15:** new style always posts first; old-style videos are a backup (post only when no new-style video waits).
 - **Docs:** SHELFMADE-WHITEBOARD-TESTS.md
 
 ## MindLore
@@ -23,6 +24,7 @@ The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (l
   - Varied openings (Dec 14): every video's first picture is different, so the channel isn't flagged as repetitive.
     - 5 settings, 3 positions, 5 poses, 4 colour sets and 2 camera starts.
 - **Now:** fully automatic, with auto-review.
+- **Dec 15:** new style always posts first; old-style videos are a backup. The build check counts only new-style videos, so new ones keep being made.
 - **Docs:** MINDLORE-CREATIVE-2026-12.md
 
 ## Doodles (Animation Doodles)
