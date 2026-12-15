@@ -1,5 +1,8 @@
 name: tigrinya-voice-hunt
-on: {workflow_dispatch: {}}
+on:
+  workflow_dispatch:
+    inputs:
+      check_only: {description: 'only transcribe existing samples', default: ''}
 permissions: {contents: write}
 jobs:
   hunt:
@@ -10,9 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-      - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && pip install --quiet transformers accelerate uroman numpy
-      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+      - if: inputs.check_only == ''
+        run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && pip install --quiet transformers accelerate uroman numpy
+      - if: inputs.check_only == ''
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
         run: python tools/tigrinya_voice_hunt.py
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: python tools/tigrinya_voice_check.py || true
       - run: |
           git config user.name "voice-hunt-bot"; git config user.email "bot@users.noreply.github.com"
           git add -f data/eritrean-doodles/voice-tests
