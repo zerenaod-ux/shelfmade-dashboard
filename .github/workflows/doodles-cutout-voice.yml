@@ -18,7 +18,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.1+cpu torchaudio==2.7.1+cpu transformers==4.57.3 accelerate==1.12.0 qwen-tts==0.1.1 soundfile==0.14.0 librosa==0.11.0 "numpy<2.5"
-      - run: python doodles_engine/cutout/voice_cpu.py "doodles_engine/cutout/${{ github.event.inputs.lines || 'lines.json' }}" out
+      - env:
+          LINES: ${{ github.event.inputs.lines || 'lines.json' }}
+        run: |
+          case "$LINES" in *[!A-Za-z0-9_.-]*) echo "bad lines file name"; exit 1;; esac
+          python doodles_engine/cutout/voice_cpu.py "doodles_engine/cutout/$LINES" out
       - name: Save the voices as a test release (artifacts are not reachable from the review workspace)
         env:
           GH_TOKEN: ${{ github.token }}
