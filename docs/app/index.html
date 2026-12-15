@@ -215,6 +215,7 @@ body[data-sys=shelfmade]{--acc:#2fe0b0;--acc2:#8bf0d6;--base:#04110e;--glow1:#12
 body[data-sys=mindlore]{--acc:#a487ff;--acc2:#d0c1ff;--base:#0a0720;--glow1:#6a3fe066;--glow2:#2b1a7a66}
 body[data-sys=doodles]{--acc:#ff9150;--acc2:#ffc39a;--base:#160905;--glow1:#ff6a2a55;--glow2:#a8265a55}
 body[data-sys=howitticks]{--acc:#3cc8ff;--acc2:#9fe5ff;--base:#03111a;--glow1:#1596e066;--glow2:#0b4f9a66}
+body[data-sys=gearytown]{--acc:#f2cc4d;--acc2:#ffe79a;--base:#141004;--glow1:#e0b02a66;--glow2:#9a6b0b66}
 body[data-sys]:not([data-sys=all]) header{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 20%,#0a0f1c),#0a0f1ccc)}
 body[data-sys]:not([data-sys=all]) nav button.on{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc2) 25%,transparent))}
 body[data-sys]:not([data-sys=all]) .tile b{color:var(--acc)}
@@ -228,16 +229,18 @@ body[data-sys]:not([data-sys=all]) .btnline.pri{background:linear-gradient(135de
 #sys-switch button[data-sys=mindlore] i{background:#a487ff;box-shadow:0 0 12px #a487ff}
 #sys-switch button[data-sys=doodles] i{background:#ff9150;box-shadow:0 0 12px #ff9150}
 #sys-switch button[data-sys=howitticks] i{background:#3cc8ff;box-shadow:0 0 12px #3cc8ff}
-#sys-switch button[data-sys=all] i{background:conic-gradient(#2fe0b0,#3cc8ff,#a487ff,#ff9150,#2fe0b0)}
+#sys-switch button[data-sys=gearytown] i{background:#f2cc4d;box-shadow:0 0 12px #f2cc4d}
+#sys-switch button[data-sys=all] i{background:conic-gradient(#2fe0b0,#3cc8ff,#a487ff,#ff9150,#f2cc4d,#2fe0b0)}
 #sys-switch button.on{color:#06101a;border-color:transparent;transform:scale(1.03)}
 #sys-switch button[data-sys=all].on{background:linear-gradient(135deg,#fff,#cfd6ff)}
 #sys-switch button[data-sys=shelfmade].on{background:linear-gradient(135deg,#2fe0b0,#8bf0d6)}
 #sys-switch button[data-sys=mindlore].on{background:linear-gradient(135deg,#a487ff,#d0c1ff)}
 #sys-switch button[data-sys=doodles].on{background:linear-gradient(135deg,#ff9150,#ffc39a)}
 #sys-switch button[data-sys=howitticks].on{background:linear-gradient(135deg,#3cc8ff,#9fe5ff)}
+#sys-switch button[data-sys=gearytown].on{background:linear-gradient(135deg,#f2cc4d,#ffe79a)}
 #sys-switch button.on i{box-shadow:none;background:#06101a!important}
 /* one system at a time when a system is chosen */
-body[data-sys=shelfmade] #h-chans>[data-sys]:not([data-sys=shelfmade]),body[data-sys=mindlore] #h-chans>[data-sys]:not([data-sys=mindlore]),body[data-sys=doodles] #h-chans>[data-sys]:not([data-sys=doodles]),body[data-sys=howitticks] #h-chans>[data-sys]:not([data-sys=howitticks]),body[data-sys]:not([data-sys=all]) #h-chans>[data-sys=gearytown]{display:none}
+body[data-sys=shelfmade] #h-chans>[data-sys]:not([data-sys=shelfmade]),body[data-sys=mindlore] #h-chans>[data-sys]:not([data-sys=mindlore]),body[data-sys=doodles] #h-chans>[data-sys]:not([data-sys=doodles]),body[data-sys=howitticks] #h-chans>[data-sys]:not([data-sys=howitticks]),body[data-sys=gearytown] #h-chans>[data-sys]:not([data-sys=gearytown]){display:none}
 body:not([data-sys=all]) .tiles,body:not([data-sys=all]) #t-home>button.btnline.pri[data-go=health]{display:none}
 /* the system card as a poster */
 .qstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
@@ -323,6 +326,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
       <button type="button" data-sys="mindlore"><i></i>MindLore</button>
       <button type="button" data-sys="doodles"><i></i>Doodles</button>
       <button type="button" data-sys="howitticks"><i></i>How It Ticks</button>
+      <button type="button" data-sys="gearytown"><i></i>Geary Town</button>
     </div>
     <div id="h-chans"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <div id="h-score" class="card"><p class="lab">First 24 hours</p><p class="muted">Loading…</p></div>
