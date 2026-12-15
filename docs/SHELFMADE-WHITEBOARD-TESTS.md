@@ -1,4 +1,6 @@
-# ShelfMade whiteboard: test switches (not in the daily run)
+# ShelfMade whiteboard: test switches
+
+**Update 2026-12-14:** Naod approved the creative style (issue 618). WB_HOOK_OPEN and WB_CREATIVE are now ON for every daily ShelfMade Short (repo variable SHELFMADE_CREATIVE=0 turns both off). Long videos are unchanged. Daily Shorts are approved by the autopilot when all checks pass, as before.
 
 The daily run (shelfmade-whiteboard.yml schedule) never sets these. They only work on a manual run with `test=true`,
 and a test release (tag `wbtest-...`) is never picked up for review or posting.
@@ -39,7 +41,7 @@ Owner: "make it 10/10, review it yourself, fix and remake until it is". Self-rev
 - Round 4: the room name always sits on its own line under the Level tag at full size; the bottom-right picture sits
   further left of Pip.
 
-### The switch for the daily run (prepared, NOT applied; apply only after Naod approves the style test)
+### The switch for the daily run (APPLIED 2026-12-14 10 PM CT after Naod approved issue 618)
 In `.github/workflows/shelfmade-whiteboard.yml`, the build step env:
 ```
 WB_HOOK_OPEN: '1'    # was: only when inputs.hook == 'true' and inputs.test == 'true'

@@ -71,8 +71,8 @@ jobs:
           CE_VOICE_ENGINE: edge
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
-          WB_HOOK_OPEN: ${{ (github.event.inputs.hook == 'true' && github.event.inputs.test == 'true') && '1' || '0' }}   # 2026-12-14: off for the daily run
-          WB_CREATIVE: ${{ (github.event.inputs.creative == 'true' && github.event.inputs.hook == 'true' && github.event.inputs.test == 'true') && '1' || '0' }}   # 2026-12-14: off for the daily run
+          WB_HOOK_OPEN: ${{ vars.SHELFMADE_CREATIVE || '1' }}   # owner approved the creative style 2026-12-14 (issue 618): ON for the daily Shorts. Off: repo variable SHELFMADE_CREATIVE=0
+          WB_CREATIVE: ${{ vars.SHELFMADE_CREATIVE || '1' }}    # same switch; long videos are not affected (wb_build limits both to Shorts)
         run: |
           mkdir -p out
           KIND=short; MIN=1; [ "$JOB" = "long" ] && { KIND=long; MIN=13; }
