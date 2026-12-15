@@ -51,8 +51,8 @@ Must NOT repeat these recent titles or ideas: {recent}
 
 Rules:
 - 8 to 10 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 55 to 85 words in total.
-- Shot 1 is the hook: it must make sense from the picture alone in 1 second (a striking prop or situation). Use "pic": "close" for a
-  close-up of the key prop, or "pic": "master" for the wide opening picture.
+- Shot 1 is the hook and uses "pic": "master" (the opening picture): its line must grab attention at once (a want, a problem,
+  a dare), and the opening picture must show it.
 - Every other shot has "pic": "act" and "act": what CHANGES in the picture versus the opening picture, written for an image
   editor: both characters' faces, eyes, hands and pose, and the exact state of the props (for example "the plate is now empty").
   Keep it physically simple: one pose per character, no motion blur, no text, no speech bubbles, mouths closed or a simple
@@ -68,10 +68,13 @@ Rules:
 - "cam" for each shot, one of: push, pull, still, left, right, pushleo, pushmia, faces (faces = tight on both faces, props out of shot).
 - "master": one paragraph describing the opening picture: {place}, both characters standing or sitting side by side facing the camera,
   waist-up, the key props visible, the light and mood.
-- "close": one sentence describing the hook close-up of the key prop in that place (no people), or "" if shot 1 is "master".
 - "title": 4 to 8 words for YouTube with one emoji, not clickbait, ends with " | Leo & Mia".
 - "caption": two short lines (a teaser and a question for the comments), then 5 hashtags including #AnimationDoodles #LeoAndMia #Shorts.
-JSON: {{"title":"","idea":"one line","master":"","close":"","shots":[{{"say":"","pic":"close|master|act","act":"","cam":""}}],"caption":""}}"""
+ONLY Leo and Mia exist in the pictures: no other people, kids, crowds, staff or animals, and the narrator never mentions anyone else.
+Model of the tone (do not copy the topic): "One cookie." / "Two very hungry people." / "Leo had a plan." / "\"Look, Mia! A puppy!\" said Leo." /
+"Mia did not look. Mia never looks." / "Plan B. There was no plan B." / "Then Mia did something Leo never saw coming. She shared." /
+"Just... not equally." / "Mia always wins."  Short, concrete, visual, a clear want, a plan, a fail, a twist that pays off.
+JSON: {{"title":"","idea":"one line","master":"","shots":[{{"say":"","pic":"close|master|act","act":"","cam":""}}],"caption":""}}"""
 
 
 def season(d):
@@ -96,7 +99,11 @@ def valid(s):
         if i > 0 and x.get('pic') == 'act' and len(str(x.get('act', ''))) < 25: why.append('shot %d has no acting' % (i + 1))
         if x.get('cam') not in ('push', 'pull', 'still', 'left', 'right', 'pushleo', 'pushmia', 'faces'): x['cam'] = 'push'
         if x.get('pic') not in ('close', 'master', 'act'): x['pic'] = 'act'
-    if sh and sh[0].get('pic') == 'close' and not s.get('close'): why.append('close shot without close prompt')
+    if sh: sh[0]['pic'] = 'master'
+    others = ('child', 'kid ', 'kids', 'crowd', 'stranger', 'waiter', 'barista', 'everyone', 'people', 'dog', 'cat ', 'bird', 'passerby', 'audience', 'staff', 'boy ', 'girl ')
+    for i, x in enumerate(sh):
+        t = ' ' + str(x.get('say', '')).lower() + ' ' + str(x.get('act', '')).lower() + ' '
+        if any(o in t for o in others): why.append('shot %d mentions someone else' % (i + 1))
     if len(str(s.get('master', ''))) < 60: why.append('no master picture')
     if not str(s.get('title', '')).strip(): why.append('no title')
     for w in ('laughter filled', 'echoed with', 'holiday spirit', 'everyone cheered'):
@@ -118,16 +125,28 @@ def write(out):
     leo = pick(OUTFITS['leo'], {d.get('leo') for d in last[-6:]}, rnd)
     mia = pick(OUTFITS['mia'], {d.get('mia') for d in last[-6:]}, rnd)
     recent = '; '.join('%s (%s)' % (d.get('title', ''), d.get('idea', '')) for d in last[-30:]) or 'none yet'
-    story, why = None, []
-    for attempt in range(5):
+    story, why, cands = None, [], []
+    for attempt in range(8):
         try:
             s = llm.json_call(SYSTEM, PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000]), temperature=0.9)
         except Exception as e:
             why = [str(e)[:120]]; continue
         why = valid(s)
-        if not why: story = s; break
+        if not why:
+            cands.append(s)
+            if len(cands) == 3: break
+            continue
         print('rewrite: ' + ', '.join(why), flush=True)
-    if not story: sys.exit('no valid story: ' + ', '.join(why))
+    if not cands: sys.exit('no valid story: ' + ', '.join(why))
+    story = cands[0]
+    if len(cands) > 1:
+        try:
+            listing = '\n\n'.join('STORY %d: %s\n%s' % (k + 1, c['title'], ' / '.join(x['say'] for x in c['shots'])) for k, c in enumerate(cands))
+            j = llm.json_call('You are a strict comedy editor for short animated Shorts.', 'Pick the ONE story that is funniest, clearest to follow '
+                              'from pictures, has a real twist that pays off the setup, and never contradicts itself. ' + listing +
+                              '\nJSON: {"best": <number>, "why": ""}', temperature=0.2)
+            story = cands[max(0, min(len(cands) - 1, int(j.get('best', 1)) - 1))]; print('JUDGE picked', story['title'], '|', str(j.get('why', ''))[:150])
+        except Exception as e: print('judge skipped:', str(e)[:100])
     who = ("Leo (left: curly dark hair, wearing %s) and Mia (right: short dark bob, wearing %s)" % (leo, mia))
     jobs = [{'name': 'master', 'kind': 'scene', 'prompt': story['master'] + ' ' + who + '. Vertical picture.', 'w': 1088, 'h': 1920, 'seed': rnd.randint(1, 999), 'seeds': 1}]
     if story.get('close'):
