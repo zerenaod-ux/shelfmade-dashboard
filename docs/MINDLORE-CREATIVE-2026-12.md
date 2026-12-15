@@ -92,3 +92,17 @@ File /home/claude/MindLore_creative_v3.mp4 (36 s, -16.5 LUFS, peak -1.4 dB, $0).
 - Test without touching the queue: run `mindlore-story-short` by hand with `test=true` (and `count`). It writes fresh
   stories, builds them in the creative look and uploads a `mltest-creative-*` release only: no review card, no post, no
   state commit.
+
+## v3.2 (Dec 14, 8:15 to 9:00 PM CT): the topic runs through the whole video
+- Mo carries a small badge of the story's object beside his shoulder in every middle scene (never over his face; off in
+  the scanner, where he lies down). The brain-gears and alarm scenes, which have no Mo, show the badge in the corner.
+- The object returns big above the crowd halfway through the last line, so the finale has a new beat.
+- A long topic line gets a camera punch in the middle. The dive flash is softer (0.3 instead of 0.5).
+- New icons: photo (old photos, nostalgia), mail (news, letters, inbox), leaf (nature, parks, plants), check (saying yes,
+  agreeing, pressure). Priority fixes: meals before tired, "expression"/"face" = eye before "read" = book, "crave" no
+  longer means food.
+- Title pill: up to 6 words; small words (a, the, you, your...) dropped first; the last word (usually the topic) is kept;
+  "3 pm" keeps its case.
+- Tests: tests/test_mindlore_creative_daily.py (10 tests).
+- Checked on test builds mltest-creative-20261215-0219, -0238, -0248 and the final one (1 s frame strips, loudness
+  -16.4 to -16.7 LUFS, stage 2 to 3 s, effective MINDLORE_CREATIVE=1 printed in the log).
