@@ -43,6 +43,8 @@ jobs:
           MINDLORE_CREATIVE: ${{ vars.MINDLORE_CREATIVE || '1' }}   # owner yes 2026-12-14: the creative look (0 = old live-demo look)
         run: |
           if [ "$TEST" = "true" ]; then export MINDLORE_CREATIVE=1; fi
+          echo "MINDLORE_CREATIVE (effective) = $MINDLORE_CREATIVE  (1 = creative look, 0 = old look; test=$TEST)"
+          echo "::notice title=MindLore look::MINDLORE_CREATIVE=$MINDLORE_CREATIVE"
           mkdir -p out gh-state
           if [ -z "${{ github.event.inputs.count }}" ]; then COUNT=$(python story_gate.py mindlore 3 12 || echo 3); fi
           echo "$COUNT" > out/count.txt

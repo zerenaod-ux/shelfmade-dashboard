@@ -42,7 +42,7 @@ FRAC = {('l01', 'whisper'): .75, ('l01', 'shrinks'): .35, ('l02', 'crowd'): .3, 
         ('l09', 'smaller'): .4, ('l09', 'shared'): .7, ('l09', 'fear'): .1, ('l10', 'courage'): .4, ('l10', 'yours'): .85,
         ('l11', 'speak'): .3, ('l11', 'bring'): .6, ('l11', 'people'): .85}
 # Scene -> the story slots it acts out (slot keys are the original test story's line ids)
-SCENE_SLOTS = {'stage': ['l01', 'l02'], 'lab65': ['l03'], 'watched': ['l04'], 'gearup': ['l05'], 'scanner': ['l06', 'l07'],
+SCENE_SLOTS = {'stage': ['l01', 'l02'], 'topic': ['lt'], 'lab65': ['l03'], 'watched': ['l04'], 'gearup': ['l05'], 'scanner': ['l06', 'l07'],
                'alarm': ['l08'], 'storm': ['l09'], 'finale': ['l10', 'l11']}
 DEFAULT_ORDER = ['stage', 'lab65', 'watched', 'gearup', 'scanner', 'alarm', 'storm', 'finale']
 
@@ -65,6 +65,7 @@ class Timeline:
         self.slots = slots or {ln['id']: [ln['id']] for ln in lines}
         self._words = {k: [w for lid in v for w in words[lid]] for k, v in self.slots.items()}
         self.start = {k: start[v[0]] for k, v in self.slots.items()}
+        self.lstarts = {k: [start[lid] for lid in v] for k, v in self.slots.items()}
         self._end = {k: words[v[-1]][-1][2] for k, v in self.slots.items()}
         self.words = self._words
         self.vis = {k: max(0.0, v - 0.9) for k, v in self.start.items()}   # drawings start as the transition begins
@@ -78,6 +79,8 @@ class Timeline:
         return self.start[lid] + f * (self._end[lid] - self.start[lid])
 
     def end(self, lid): return self._end[lid]
+
+    def line_starts(self, lid): return self.lstarts[lid]
 
     def year(self, *keys):
         """A year said in these slots (for the year stamp), or None (no stamp)."""
@@ -519,13 +522,149 @@ def meter(ctx, cx, cy, r, val, col, p=1.0, label_col=RED):
 
 
 # ---------------- the story ----------------
+# ---------------- topic icons (2026-12-14, daily stories: a drawable object for each story's topic) ----------------
+TOPIC = {'icon': None}   # set from the plan ('icon'); None = the original test story (no topic object)
+
+
+def _arc(cx, cy, r, a0, a1, n=24, ry=None):
+    ry = r if ry is None else ry
+    return [(cx + r * math.cos(a0 + (a1 - a0) * k / n), cy + ry * math.sin(a0 + (a1 - a0) * k / n)) for k in range(n + 1)]
+
+
+def _wave(x0, y0, x1, y1, amp, k=2.0, n=20):
+    return [(x0 + (x1 - x0) * i / n + amp * math.sin(i / n * math.pi * 2 * k), y0 + (y1 - y0) * i / n) for i in range(n + 1)]
+
+
+def icon_strokes(name):
+    """Unit drawing (about -1..1) for each topic icon: list of (polyline, colour, width)."""
+    C = {'cloud_face': CYAN, 'flower_jar': MAG, 'music': YEL, 'drop': CYAN, 'heart': MAG, 'phone': CYAN, 'clock': YEL,
+         'moon': PURP, 'cup': ORNG, 'apple': RED, 'book': YEL, 'bulb': YEL, 'ear': ORNG, 'eye': CYAN, 'thermo': RED,
+         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG}.get(name, YEL)
+    S = []
+    if name == 'cloud_face':
+        S += [(_arc(-.45, .1, .42, math.pi * .55, math.pi * 1.55) + _arc(-.05, -.25, .5, math.pi * 1.1, math.pi * 1.95) +
+               _arc(.45, .05, .42, math.pi * 1.4, math.pi * 2.45) + [(.45, .47), (-.45, .52)], C, 9),
+              (_arc(-.25, .02, .07, 0, 2 * math.pi, 12), WHITE, 8), (_arc(.25, .02, .07, 0, 2 * math.pi, 12), WHITE, 8),
+              (_arc(0, .12, .22, .15 * math.pi, .85 * math.pi, 12), WHITE, 7)]
+    elif name == 'blush_face':
+        S += [(_arc(0, 0, .78, 0, 2 * math.pi, 40), (0.98, 0.86, 0.8), 10), (_arc(-.27, -.12, .07, 0, 2 * math.pi, 10), WHITE, 9),
+              (_arc(.27, -.12, .07, 0, 2 * math.pi, 10), WHITE, 9), (_arc(0, .22, .2, .2 * math.pi, .8 * math.pi, 10), WHITE, 7),
+              (_arc(-.45, .15, .14, 0, 2 * math.pi, 14, .09), RED, 12), (_arc(.45, .15, .14, 0, 2 * math.pi, 14, .09), RED, 12),
+              (_wave(-.95, -.6, -.75, -.95, .04), RED, 5), (_wave(.95, -.6, .75, -.95, .04), RED, 5)]
+    elif name == 'flower_jar':
+        S += [([(-.4, .15), (-.45, .9), (.45, .9), (.4, .15), (-.4, .15)], C, 9), ([(-.32, .15), (-.32, .02), (.32, .02), (.32, .15)], WHITE, 7),
+              ([(0, .02), (0, -.45)], GREEN, 7), (_arc(0, -.62, .17, 0, 2 * math.pi, 16), MAG, 8)]
+        for a in range(5): S.append((_arc(.0 + .27 * math.cos(a * 1.257), -.62 + .27 * math.sin(a * 1.257), .11, 0, 2 * math.pi, 12), YEL, 6))
+        S += [(_wave(-.55, -.2, -.6, -.95, .07), WHITE, 5), (_wave(.55, -.2, .6, -.95, .07), WHITE, 5)]
+    elif name == 'music':
+        S += [(_arc(-.45, .55, .2, 0, 2 * math.pi, 16, .15), C, 10), (_arc(.35, .4, .2, 0, 2 * math.pi, 16, .15), C, 10),
+              ([(-.27, .52), (-.27, -.55)], C, 9), ([(.53, .37), (.53, -.7)], C, 9), ([(-.27, -.55), (.53, -.7)], C, 14),
+              ([(-.27, -.35), (.53, -.5)], C, 10), (_wave(-.85, -.2, -.7, -.8, .06), MAG, 5), (_wave(.85, .2, .75, -.3, .06), MAG, 5)]
+    elif name == 'drop':
+        S += [([(0, -.85)] + _arc(0, .25, .45, -math.pi * .1, math.pi * 1.1, 24) + [(0, -.85)], C, 10), (_arc(-.15, .3, .18, math.pi * .6, math.pi * 1.1, 8), WHITE, 7)]
+    elif name == 'heart':
+        S += [([(0, .75), (-.7, .0)] + _arc(-.37, -.25, .37, math.pi * .85, math.pi * 1.95, 16) + _arc(.37, -.25, .37, math.pi * 1.05, math.pi * 2.15, 16) + [(.7, .0), (0, .75)], C, 11)]
+    elif name == 'phone':
+        S += [([(-.42, -.85), (.42, -.85), (.42, .85), (-.42, .85), (-.42, -.85)], C, 10), ([(-.3, -.65), (.3, -.65), (.3, .55), (-.3, .55), (-.3, -.65)], WHITE, 5),
+              (_arc(0, .7, .06, 0, 2 * math.pi, 10), WHITE, 6), ([(.6, -.5), (.75, -.6)], YEL, 6), ([(.62, -.25), (.8, -.25)], YEL, 6), ([(-.6, -.5), (-.75, -.6)], YEL, 6)]
+    elif name == 'clock':
+        S += [(_arc(0, 0, .78, 0, 2 * math.pi, 40), C, 11), ([(0, 0), (0, -.55)], WHITE, 9), ([(0, 0), (.38, .15)], WHITE, 9)]
+        for k in range(12): a = k * math.pi / 6; S.append(([(.62 * math.cos(a), .62 * math.sin(a)), (.7 * math.cos(a), .7 * math.sin(a))], C, 5))
+    elif name == 'moon':
+        S += [(_arc(0, 0, .7, math.pi * .35, math.pi * 1.65, 30) + _arc(.28, 0, .52, math.pi * 1.55, math.pi * .45, 24), C, 10),
+              ([(.45, -.75), (.7, -.75), (.45, -.5), (.7, -.5)], WHITE, 6), ([(.72, -.35), (.88, -.35), (.72, -.2), (.88, -.2)], WHITE, 5)]
+    elif name == 'cup':
+        S += [([(-.5, -.15), (-.42, .7), (.32, .7), (.4, -.15), (-.5, -.15)], C, 10), (_arc(.48, .2, .2, -math.pi * .5, math.pi * .5, 12), C, 9),
+              (_wave(-.2, -.3, -.25, -.9, .06), WHITE, 6), (_wave(.1, -.3, .05, -.95, .06), WHITE, 6)]
+    elif name == 'apple':
+        body = []
+        for k in range(49):
+            a = -math.pi / 2 + 2 * math.pi * k / 48; x = .62 * math.cos(a); y = .2 + .6 * math.sin(a)
+            y += .16 * math.exp(-(x / .16) ** 2) * (1 if math.sin(a) < 0 else 0)   # the dip at the top
+            y -= .05 * math.exp(-(x / .2) ** 2) * (1 if math.sin(a) > 0 else 0)    # a small dip at the bottom
+            body.append((x, y))
+        S += [(body, C, 10), ([(0, -.22), (.06, -.62)], GREEN, 8), (_arc(.28, -.55, .2, math.pi, math.pi * 2, 10, .1), GREEN, 7),
+              (_arc(-.25, .05, .22, math.pi * 1.1, math.pi * 1.5, 8), WHITE, 6)]
+    elif name == 'book':
+        S += [([(0, -.5), (-.8, -.65), (-.8, .55), (0, .7), (.8, .55), (.8, -.65), (0, -.5), (0, .7)], C, 10)]
+        for k in range(3): S += [([(-.65, -.35 + k * .25), (-.15, -.25 + k * .25)], WHITE, 5), ([(.15, -.25 + k * .25), (.65, -.35 + k * .25)], WHITE, 5)]
+    elif name == 'bulb':
+        S += [(_arc(0, -.2, .5, math.pi * .75, math.pi * 2.25, 30) + [(.2, .45), (-.2, .45), (-.27, .25)], C, 10), ([(-.2, .55), (.2, .55)], WHITE, 7), ([(-.15, .68), (.15, .68)], WHITE, 7),
+              ([(-.12, .2), (-.05, -.2), (.05, .05), (.12, -.2)], WHITE, 5)]
+        for k in range(5): a = math.pi * (1.1 + .2 * k); S.append(([(.68 * math.cos(a), -.2 + .68 * math.sin(a)), (.88 * math.cos(a), -.2 + .88 * math.sin(a))], YEL, 6))
+    elif name == 'ear':
+        S += [(_arc(0, -.1, .55, math.pi * 1.0, math.pi * 2.3, 26, .65) + [(.1, .7), (-.15, .75)], C, 10), (_arc(.05, -.1, .25, math.pi * 1.1, math.pi * 2.2, 14, .3), C, 7),
+              (_arc(-.85, 0, .2, -.6, .6, 8), WHITE, 5), (_arc(-.85, 0, .38, -.6, .6, 8), WHITE, 5)]
+    elif name == 'eye':
+        xs = [(-.85 + 1.7 * k / 24) for k in range(25)]
+        S += [([(x, -.45 * (1 - (x / .85) ** 2)) for x in xs] + [(x, .45 * (1 - (x / .85) ** 2)) for x in xs[::-1]], C, 10),
+              (_arc(0, 0, .25, 0, 2 * math.pi, 18), C, 9), (_arc(0, 0, .1, 0, 2 * math.pi, 10), WHITE, 9)]
+    elif name == 'thermo':
+        S += [([(-.12, .3), (-.12, -.75)] + _arc(0, -.75, .12, math.pi, 2 * math.pi, 8) + [(.12, .3)] + _arc(0, .5, .25, -math.pi * .35, math.pi * 1.35, 20) + [(-.12, .3)], C, 9),
+              ([(0, .45), (0, -.2)], RED, 12)] + [([(.2, -.6 + k * .2), (.35, -.6 + k * .2)], WHITE, 5) for k in range(4)]
+    elif name == 'flame':
+        S += [([(0, .75), (-.45, .3), (-.3, -.25), (-.15, .0), (0, -.8), (.2, -.2), (.3, -.4), (.48, .25), (0, .75)], C, 10), ([(0, .55), (-.15, .3), (0, -.1), (.15, .3), (0, .55)], YEL, 7)]
+    elif name == 'coin':
+        S += [(_arc(0, 0, .75, 0, 2 * math.pi, 36), C, 11), ([(.25, -.35), (-.15, -.38), (-.25, -.15), (.2, .08), (.25, .3), (-.25, .35)], WHITE, 9), ([(0, -.55), (0, .55)], WHITE, 7)]
+    elif name == 'people':
+        for i, x in enumerate((-.55, 0, .55)):
+            y = .1 if i != 1 else -.05
+            S += [(_arc(x, y - .3, .17, 0, 2 * math.pi, 14), (GREEN, CYAN, MAG)[i], 8), (_arc(x, y + .35, .3, math.pi, 2 * math.pi, 14), (GREEN, CYAN, MAG)[i], 9)]
+    else:
+        return icon_strokes('bulb')
+    return S
+
+
+def draw_icon(ctx, name, cx, cy, s, p, t=0.0, alive=True):
+    """Draw a topic icon with the light pen (p 0..1 over all its strokes), alive after it is drawn. Returns the pen tip."""
+    if not name or p <= 0: return None
+    S = icon_strokes(name); L = [poly_len(pts) for pts, c, w in S]; tot = sum(L) or 1
+    bob = math.sin(t * 2.6) * 0.06 if (alive and p >= 1) else 0.0
+    pulse = 1 + (0.05 * math.sin(t * 5.2) if (alive and p >= 1) else 0.0)
+    ctx.save(); ctx.translate(cx, cy + bob * 140 * s); ctx.rotate(math.sin(t * 1.7) * 0.06 if (alive and p >= 1) else 0); ctx.scale(140 * s * pulse, 140 * s * pulse)
+    done, tip = p * tot, None
+    for (pts, col, w), l in zip(S, L):
+        if done <= 0: break
+        q = min(1.0, done / l) if l else 1.0
+        tp = stroke(ctx, pts, col, w / (140 * s), 1, q)
+        if tp is not None: tip = tp
+        done -= l
+    m = ctx.get_matrix(); ctx.restore()
+    if tip is None: return None
+    return (m.xx * tip[0] + m.xy * tip[1] + m.x0, m.yx * tip[0] + m.yy * tip[1] + m.y0)
+
+
+ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then theme)
+    (r'blush|cheek|embarrass|ashamed|shy', 'blush_face'), (r'anger|angry|rage|jealous|furious|\bmad\b', 'flame'),
+    (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky|rain|weather|storm', 'cloud_face'),
+    (r'song|music|melod|tune|hum|sing|chill|goosebump|playlist', 'music'), (r'sweat|water|cry|tear|drink|shower|swim', 'drop'),
+    (r'love|kind|heart|hug|grati|touch|altruis|care', 'heart'), (r'phone|scroll|notification|social media|screen|text|online', 'phone'),
+    (r'deadline|clock|late|wait|queue|minute|procrastin|time', 'clock'), (r'sleep|dream|nap|night|tired|yawn|bed|insomnia', 'moon'),
+    (r'coffee|tea\b|caffeine|morning', 'cup'), (r'food|eat|hungry|sugar|bite|meal|snack|crav|fridge|taste|chocolate', 'apple'),
+    (r'book|read|learn|language|story|write|handwrit|memor', 'book'), (r'sound|noise|voice|name|hear|silence|ear|laugh|music', 'ear'),
+    (r'look|see|face|stare|watched|eye|smile|blush|mirror|déjà|deja', 'eye'), (r'cold|hot|heat|temperature|warm|fever', 'thermo'),
+    (r'fire|burn', 'flame'), (r'money|buy|price|cost|gift|sample|spend|rich|happiness', 'coin'),
+    (r'friend|group|crowd|stranger|people|team|together|copy|belong|lonel|brave', 'people'),
+    (r'idea|creativ|think|curio|decid|choice|brain|mind', 'bulb')]
+
+
+def pick_icon(*texts):
+    for t in texts:
+        low = str(t or '').lower()
+        for rx, name in ICON_WORDS:
+            if re.search(rx, low): return name
+    return 'bulb'
+
+
 def build_story(T, order=None):
     """Returns scenes [(t0, t1, fn, transition)] with every event time from the narration."""
     S = []
 
     # Scene 1+2: the stage. Alone and shrinking, then the crowd arrives and Mo roars.
     def stage(ctx, t, cam):
+        solo = T.slots.get('l02') == T.slots.get('l01')   # daily stories: only the hook is on the stage (3 to 4 s)
         tw = T.w('l01', 'whisper'); tc = T.w('l02', 'crowd'); tr = T.w('l02', 'roar'); ts = T.w('l02', 'suddenly')
+        if solo: tc = tr = ts = 1e9
         crowd_in = [tc + 0.12 * i for i in range(6)]
         flick = 0.25 * (math.sin(t * 23) > 0.6) * (t < tc)
         spotlight(ctx, 540, 1.0, flick)
@@ -547,8 +686,17 @@ def build_story(T, order=None):
         shrink = 1.0 - 0.22 * smooth(prog(t, T.w('l01', 'shrinks'), 0.7)) * (1 - smooth(prog(t, ts, 0.5)))
         mo(ctx, 520, 1460, 1.25 * shrink + 0.18 * smooth(prog(t, ts, 0.5)), POSES[pose] if True else None, face, GREEN, t,
            talk=0.0, look=0.4 if nervous else 0.0, shake=0.6 if nervous else 0.0)
+        if TOPIC['icon']:   # daily stories: a thought bubble with the story's topic object pops up beside Mo
+            pb = prog(t, T.start['l01'] + 0.15, 0.35)
+            if pb > 0:
+                k = back(pb)   # dark thought bubble with a white rim, so the neon icon reads clearly
+                disc(ctx, 790, 820, 135 * k, (0.12, 0.1, 0.26), 0.95); stroke(ctx, circle_pts(790, 820, 135 * k, 40), WHITE, 7, pb)
+                for j, (bx, by, br) in enumerate(((680, 965, 18), (650, 1015, 11))):
+                    disc(ctx, bx, by, br * k, (0.12, 0.1, 0.26), 0.95); stroke(ctx, circle_pts(bx, by, br * k, 16), WHITE, 5, pb)
+                tip2 = draw_icon(ctx, TOPIC['icon'], 790, 820, 0.62 * k, prog(t, T.start['l01'] + 0.25, 0.8), t)
+                if tip2 is not None and t < T.start['l01'] + 1.3: pen_tip(ctx, tip2, YEL)
         # tiny whisper bubble with three little dots
-        pw = prog(t, tw - 0.2, 0.35) * (1 - prog(t, tc, 0.3))
+        pw = prog(t, tw - 0.2, 0.35) * (1 - prog(t, tc, 0.3)) * (0 if TOPIC['icon'] else 1)
         if pw > 0:
             bubble(ctx, 760, 780, 60, WHITE, pw)
             for k in range(3): disc(ctx, 735 + k * 25, 780, 6 * back(pw), INK)
@@ -556,7 +704,23 @@ def build_story(T, order=None):
             waves(ctx, 520, 760, t, 4, YEL, 1.4)
             waves(ctx, 520, 760, t + 0.7, 3, MAG, 1.1)
         if t < 0.9: pen_tip(ctx, tip, YEL)
-        cam['punch'] = [(tc, 0.06), (tr, 0.12)]; cam['shake'] = [(tr, 0.9)]
+        cam['punch'] = [(tc, 0.06), (tr, 0.12)] if not solo else [(T.start['l01'] + 0.5, 0.06)]; cam['shake'] = [(tr, 0.9)] if not solo else []
+
+    # Topic scene (daily stories): the story's object drawn big by the light pen, alive; Mo reaches for it, then the
+    # twist lands (shock, then a grin) with a punch-in and rings.
+    def topic(ctx, t, cam):
+        t0 = T.vis['lt']; st = T.line_starts('lt'); tw2 = st[-1] if len(st) > 1 else T.w('lt', 'actually')
+        pd = prog(t, t0, 1.0)
+        if pd >= 1: splat(ctx, 560, 800, 330, MAG, prog(t, t0 + 1.0, 0.35), 91, 0.16)
+        tip = draw_icon(ctx, TOPIC['icon'] or 'bulb', 560, 800, 1.75 + 0.15 * back(prog(t, tw2, 0.35)) * (1 - prog(t, tw2 + 0.6, 0.6)), pd, t)
+        if t >= tw2:
+            for i in range(3): waves(ctx, 560, 800, t + i * 0.3, 1, YEL, 1.3)
+        reach = smooth(prog(t, t0 + 0.6, 0.6))
+        face = 'calm' if t < tw2 - 0.1 else ('shock' if t < tw2 + 0.9 else 'happy')
+        pose = 'reach' if t < tw2 - 0.1 else ('cheer' if t >= tw2 + 0.9 else 'roar')
+        mo(ctx, 250 + 30 * reach, 1500, 1.05, POSES[pose], face, GREEN, t, look=0.7)
+        if tip is not None and t < t0 + 1.2: pen_tip(ctx, tip, MAG)
+        cam['punch'] = [(t0 + 1.0, 0.05), (tw2, 0.12)]; cam['shake'] = [(tw2, 0.5)]
 
     # Scene 3: 1965, a sketch of Zajonc's idea: a clipboard + magnifier that bounces.
     def lab65(ctx, t, cam):
@@ -837,7 +1001,8 @@ def build_story(T, order=None):
 
     for fn, col in ((lab65, YEL), (watched, PURP), (gearup, MAG), (scanner, CYAN), (alarm, MAG), (storm, PURP)): fn.floor = col
     l = {k: v + 0.5 for k, v in T.vis.items()}   # drawings start 0.5 s before the cut, so a new page is never empty
-    fns = {'stage': stage, 'lab65': lab65, 'watched': watched, 'gearup': gearup, 'scanner': scanner, 'alarm': alarm,
+    topic.floor = MAG
+    fns = {'stage': stage, 'topic': topic, 'lab65': lab65, 'watched': watched, 'gearup': gearup, 'scanner': scanner, 'alarm': alarm,
            'storm': storm, 'finale': finale}
     order = [k for k in (order or DEFAULT_ORDER) if all(x in T.slots for x in SCENE_SLOTS[k])]
     trs = ['flip', 'whip', 'dive']
@@ -942,6 +1107,7 @@ def main(voice_dir, out_mp4, cfg_path=None):
     T = Timeline(voice_dir, cfg['lines'], gaps, cfg.get('slots'))
     tail = 2.3
     total = T.end_voice + tail
+    TOPIC['icon'] = cfg.get('icon')
     scenes = build_story(T, cfg.get('order'))
     LIPS['env'] = lip_env(voice_track(T, total), total)
     bg = background(); top = chrome(cfg['title'])
@@ -1081,7 +1247,9 @@ def mix_audio(T, total, scenes, out_mp4):
     for (t0, t1, fn, tr) in scenes:
         if tr: put(whoosh, t0 - 0.05)
     w = T.w; has = lambda *k: all(x in T.slots for x in k)   # only the scenes this story uses (daily stories)
-    if has('l01', 'l02'):
+    if has('lt'):
+        put(pop, T.start['lt'] + 0.4); put(ding, T.line_starts('lt')[-1], 0.8); put(boom, T.line_starts('lt')[-1], 0.5)
+    if has('l01', 'l02') and T.slots['l01'] != T.slots['l02']:
         for i in range(6): put(pop, w('l02', 'crowd') + 0.12 * i)
         put(boom, w('l02', 'roar')); put(noise(1.0, 0.12, 0.002, decay=2.5), w('l02', 'roar'))
     if has('l03'): put(pop, w('l03', 'in')); put(ding, w('l03', 'why'))

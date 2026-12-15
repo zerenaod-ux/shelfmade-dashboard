@@ -53,3 +53,19 @@ def test_creative_videos_post_first_without_moving_the_rest(monkeypatch):
     items = [{'id': 'a', 'title': 'Old 1'}, {'id': 'b', 'title': 'Old 2'}, {'id': 'c', 'title': 'New', 'style': 'creative'},
              {'id': 'd', 'title': 'Creative By Title \U0001F633'}]
     assert [i['id'] for i in publisher.creative_first(items)] == ['c', 'd', 'a', 'b']
+
+
+def test_topic_icon_and_short_stage():
+    import importlib.util, pathlib
+    root = pathlib.Path(__file__).resolve().parents[1] / 'mindlore_creative'
+    spec = importlib.util.spec_from_file_location('ml_plan2', root / 'plan.py')
+    pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
+    hook = 'Your brain keeps old smells locked away, and one sniff can bring back a whole summer.'
+    story = {'title': 'Why Old Smells Make You Emotional', 'hook': hook,
+             'narration': hook + ' Scientists found this in 1998. The twist is that smell skips the thalamus. So sniff on.'}
+    cfg = pl.plan(story)
+    assert cfg['icon'] == 'flower_jar'
+    assert cfg['order'][:2] == ['stage', 'topic']
+    first = cfg['lines'][0]['text']
+    assert len(first.split()) <= 10          # stage holds one short shot only
+    assert pl.split_hook(hook)[1]            # long hook is split into two shots

@@ -31,6 +31,9 @@ def _creative_on():
     try: return bool(load('publish/guard.json', {}).get('mindlore_creative', True))
     except Exception: return True
 
+if BRAND == 'mindlore':
+    print(f"MindLore look: MINDLORE_CREATIVE={os.environ.get('MINDLORE_CREATIVE', '1')} -> creative={'on' if _creative_on() else 'off'}", flush=True)
+
 CREATIVE_TITLES = Path('data/mindlore/creative-titles.json')   # the publisher posts these before older-style videos
 
 def _make_creative(p, folder):

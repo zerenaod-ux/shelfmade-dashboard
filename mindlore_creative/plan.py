@@ -57,26 +57,43 @@ def score(scene, text):
     return len(re.findall(KEYS[scene], text.lower()))
 
 
+def split_hook(text, limit=10):
+    """The opening stage holds at most 3 to 4 s (owner rule 2026-12-14): a hook longer than `limit` words is split into
+    two quick shots at a comma or before a joining word near the middle (else at the middle)."""
+    w = text.split()
+    if len(w) <= limit: return [text]
+    mid = len(w) / 2; best = None
+    for i in range(4, len(w) - 2):   # never a 2-3 word first shot ('You think you')
+        cut = w[i - 1].endswith(',') or w[i].lower().strip(',') in ('that', 'when', 'because', 'only', 'but', 'and', 'if', 'while', 'before', 'after', 'whenever')
+        if cut and (best is None or abs(i - mid) < abs(best - mid)): best = i
+    if best is None or abs(best - mid) > len(w) * 0.3: best = max(4, int(round(mid)))
+    return [' '.join(w[:best]), ' '.join(w[best:])]
+
+
 def plan(story):
     nar = ' '.join(s.get('narration', '') for s in story.get('sections', [])) or story.get('narration', '')
     sents = sentences(nar)
     if not sents: raise ValueError('empty narration')
-    lines = [{'id': 's%02d' % (i + 1), 'text': t} for i, t in enumerate(sents)]
-    ids = [ln['id'] for ln in lines]; n = len(ids)
-    slots = {}
-    if n == 1:
-        slots.update(l01=[ids[0]], l02=[ids[0]], l10=[ids[0]], l11=[ids[0]])
-        order, tags = ['stage', 'finale'], {ids[0]: 'stage'}
-        return _cfg(story, lines, slots, ['stage'], tags)
-    # hook + twist on the stage, the last line in the finale
-    slots['l01'] = [ids[0]]; slots['l02'] = [ids[1]] if n >= 4 else [ids[0]]
-    # 2026-12-14 review of the first test: two lines on the finale stage held one picture for 10 s. Only the last line
-    # plays the finale now; the line before it gets its own middle scene.
-    slots['l10'] = slots['l11'] = [ids[-1]]
-    middle = ids[2:-1] if n >= 4 else ids[1:-1]
+    hook = split_hook(sents[0])
+    parts = hook + sents[1:]
+    lines = [{'id': 's%02d' % (i + 1), 'text': t} for i, t in enumerate(parts)]
+    ids = [ln['id'] for ln in lines]
+    icon = icon_for(story)
+    # stage: the hook's first shot only (3 to 4 s); topic: the hook's second shot (if split) + the twist;
+    # finale: the last line; the lines between get one middle scene each.
+    h = len(hook); rest = ids[h:]
+    slots = {'l01': [ids[0]], 'l02': [ids[0]]}
     tags = {ids[0]: 'stage'}
-    if n >= 4: tags[ids[1]] = 'stage'
-    order, used, cur = ['stage'], set(), None
+    order = ['stage']
+    tl = ids[1:h] + (rest[:1] if len(rest) >= 2 else [])
+    if tl:
+        slots['lt'] = tl; order.append('topic')
+        for lid in tl: tags[lid] = 'topic'
+    rest = rest[1:] if len(rest) >= 2 else rest
+    last = rest[-1] if rest else (tl[-1] if tl else ids[0])
+    slots['l10'] = slots['l11'] = [last]; tags[last] = 'finale'
+    middle = rest[:-1]
+    used, cur = set(), None
     text = {ln['id']: ln['text'] for ln in lines}
     for lid in middle:
         free = [k for k in MIDDLE if k not in used]
@@ -86,10 +103,19 @@ def plan(story):
             for key in _slot_keys(best):
                 slots[key] = [lid]
         else:   # more lines than scenes: the line rides with the scene before it
-            last = _slot_keys(cur)[-1]; slots[last].append(lid); tags[lid] = cur
-    order.append('finale')
-    for lid in slots['l10'] + slots['l11']: tags[lid] = 'finale'
-    return _cfg(story, lines, slots, order, tags)
+            k = _slot_keys(cur)[-1]; slots[k].append(lid); tags[lid] = cur
+    if last != ids[0] or len(ids) == 1: order.append('finale')
+    cfg = _cfg(story, lines, slots, order, tags); cfg['icon'] = icon
+    # the hook's two shots are one sentence: keep the pause between them very short
+    if h == 2: cfg['gaps'][0] = 0.08
+    return cfg
+
+
+def icon_for(story):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from render import pick_icon
+    return pick_icon(story.get('public_title', ''), story.get('hook', ''), story.get('theme', ''),
+                     ' '.join(s.get('narration', '') for s in story.get('sections', [])))
 
 
 def _slot_keys(scene):
