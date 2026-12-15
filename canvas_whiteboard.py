@@ -463,14 +463,14 @@ class Renderer:
             vw = max(bw, bh * W / H, W * 1.45)
             return ((x0 + x1) / 2, (y0 + y1) / 2, vw)
         keys.append((0.0,) + pv(0))
-        tin = max(0.0, first[0] - 0.6); self.jumps = []; self.flips, self.dives, self.pans, self.morphs = [], [], [], []
+        tin = max(0.0, first[0] - 0.6); self.jumps = []; self.flips, self.dives, self.pans, self.morphs = [], [], [], []; self.flip_room = {}
         if CREATIVE:
             for pi in range(self.n):
                 if pi + 1 >= self.n or self.spec['panels'][pi + 1].get('start') is None:
                     keys.append((tin,) + pv(pi)); continue
                 st = self.spec['panels'][pi + 1]['start']; kind = self._trans(pi)
                 if kind == 'flip':
-                    tf = st - 0.25; keys += [(tin,) + pv(pi), (tf - 0.01,) + pv(pi), (tf + 0.01,) + pv(pi + 1)]; self.flips.append(tf); tin = tf + 0.02
+                    tf = st - 0.25; keys += [(tin,) + pv(pi), (tf - 0.01,) + pv(pi), (tf + 0.01,) + pv(pi + 1)]; self.flips.append(tf); self.flip_room[tf] = pi; tin = tf + 0.02
                 elif kind == 'path':
                     tp = st - 0.95; a, b = pv(pi), pv(pi + 1)
                     keys += [(tin,) + a, (tp,) + a, (tp + 0.5, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, W * 1.45), (tp + 1.0,) + b]; self.pans.append(tp); tin = tp + 1.0
@@ -880,12 +880,19 @@ class Renderer:
         if CREATIVE:
             import wb_creative
             for tf in self.flips:
-                if tf <= t < tf + 0.55 and self._flip_from is not None:
-                    out = wb_creative.page_flip(self._flip_from, out, smooth((t - tf) / 0.55))
+                if tf <= t < tf + 0.55:
+                    # round 12: the page that turns must be the room we just left. A stale snapshot showed an older room
+                    # (Dec 14 test, room 2 turned over instead of room 3), so a snapshot older than 0.2 s is rebuilt from the room.
+                    old = self._flip_from
+                    if old is None or tf - getattr(self, '_flip_from_t', -9.0) > 0.2:
+                        pr = self.flip_room.get(tf, 0); rx, ry = (pr % COLS) * W, (pr // COLS) * H
+                        old = self.world[ry:ry + H, rx:rx + W].copy()
+                        self._flip_from, self._flip_from_t = old, tf
+                    out = wb_creative.page_flip(old, out, smooth((t - tf) / 0.55))
             for tm in self.morphs:
                 if tm <= t < tm + 0.5 and self._flip_from is not None:
                     out = wb_creative.morph(self._flip_from, out, smooth((t - tm) / 0.5))
-            if not any(tf <= t < tf + 0.55 for tf in self.flips) and not any(tm <= t < tm + 0.5 for tm in self.morphs): self._flip_from = out.copy()
+            if not any(tf <= t < tf + 0.55 for tf in self.flips) and not any(tm <= t < tm + 0.5 for tm in self.morphs): self._flip_from, self._flip_from_t = out.copy(), t
         if HOOK and t > D + END - 0.45:   # the loop: the last frames melt into frame 1, so the replay has no visible jump
             if getattr(self, '_first', None) is None: self._first = Renderer(self.spec).frame(0.0)
             a = smooth((t - (D + END - 0.45)) / 0.4); out = (out.astype(np.float32) * (1 - a) + self._first.astype(np.float32) * a).astype(np.uint8)
