@@ -1,0 +1,97 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture, the same faces, hair, size and clothes (Leo: curly dark hair, mustard-yellow hoodie; Mia: short dark bob, teal sweater) and the same polished Pixar-style 3D animated look and soft warm cinematic light, but put them in a new place: No logos, no brand marks, no readable text anywhere. "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A sunny city park bench in December, light snowflakes drifting. Leo wears a red flannel shirt, sitting on the left, smiling, hands relaxed. Mia in a teal sweater and jeans sits on the right, holding a coffee cup with whipped cream. On the bench between them lie a shiny glitter badge labeled \"COOL\" and a half\u2011full glitter spray can. The mood is festive and hopeful. Leo (left: curly dark hair, wearing red flannel shirt) and Mia (right: short dark bob, wearing teal sweater and jeans). Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 580,
+   "seeds": 1
+  },
+  {
+   "name": "close",
+   "kind": "plate",
+   "prompt": "A shiny, oversized glitter badge labeled \"COOL\" rests on the bench. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 5,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Badge now attached to Leo's chest, Leo's right hand gripping it; badge removed from bench; Mia still holding coffee cup; spray can unchanged on bench; no glitter on sweater; coffee cup still full. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia holds spray can, nozzle pointed at badge; a puff of glitter covers badge; spray can now empty, nozzle down; badge still on Leo; Mia's sweater still clean; coffee cup unchanged. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Glitter speckles now on Mia's sweater; spray can still empty; badge on Leo still glittery; coffee cup unchanged; bench unchanged. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Badge now lying tilted on bench, still glittery; Leo's hand released; Mia unchanged with coffee cup; sweater still speckled; spray can empty; coffee cup unchanged. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Coffee cup tipped, coffee spilling onto bench forming a brown stain; badge remains on bench; glitter on sweater persists; spray can empty; Mia's hand now empty; Leo looking surprised. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Both Leo and Mia with shocked mouths and wide eyes; badge on bench; coffee stain present; glitter on sweater remains; spray can empty; coffee cup still tipped. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo and Mia laughing, arms around each other, looking at coffee stain shaped like a snowman; badge still on bench; glitter speckles on sweater remain; spray can empty; coffee cup still tipped. Leo keeps wearing red flannel shirt and Mia keeps wearing teal sweater and jeans. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  }
+ ]
+}
