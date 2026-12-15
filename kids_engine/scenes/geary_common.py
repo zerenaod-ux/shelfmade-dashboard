@@ -37,7 +37,7 @@ def setup():
     sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
     sc.cycles.transmission_bounces = 2; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
     sc.render.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
-    sc.view_settings.exposure = float(os.environ.get('EXPOSURE', '-1.6'))   # bright, saturated toy colors for kids (AgX washed them out)
+    sc.view_settings.exposure = float(os.environ.get('EXPOSURE', '-2.0'))   # bright, saturated toy colors for kids (AgX washed them out)
     sc.cycles.device = 'CPU'
     if os.environ.get('DEVICE', 'CPU') == 'GPU':   # Modal L4 (kids_engine/modal_film.py); CPU stays the default for GitHub runners
         prefs = bpy.context.preferences.addons['cycles'].preferences
@@ -54,6 +54,17 @@ def world(sc):
     s = nt.nodes.new('ShaderNodeTexSky'); s.sky_type = 'NISHITA'; s.sun_elevation = math.radians(38); s.sun_rotation = math.radians(210)
     s.air_density = .6; s.dust_density = .4
     nt.links.new(s.outputs['Color'], nt.nodes['Background'].inputs['Color']); nt.nodes['Background'].inputs['Strength'].default_value = .22
+    # 2026-12-14 look fix: the camera sees the brand sky (deep blue at the top to pale blue at the horizon, same as the
+    # channel banner); the lighting still comes from the sun sky above, so shadows and colours do not change.
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); ramp = nt.nodes.new('ShaderNodeValToRGB')
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
+    ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (*hexcol('#C4ECFF'), 1)
+    ramp.color_ramp.elements[1].position = 0.55; ramp.color_ramp.elements[1].color = (*hexcol('#38AAEB'), 1)
+    cbg = nt.nodes.new('ShaderNodeBackground'); cbg.inputs['Strength'].default_value = 2 ** -float(os.environ.get('EXPOSURE', '-2.0'))
+    nt.links.new(ramp.outputs['Color'], cbg.inputs['Color'])
+    lp = nt.nodes.new('ShaderNodeLightPath'); mix = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes['World Output']
+    nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs['Fac']); nt.links.new(nt.nodes['Background'].outputs[0], mix.inputs[1])
+    nt.links.new(cbg.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs['Surface'])
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), math.radians(12), math.radians(30))); sun = bpy.context.object
     sun.name = 'sun'; sun.data.energy = 2.4; sun.data.angle = math.radians(9); sun.data.color = (1, .95, .86)
 
@@ -71,6 +82,7 @@ def text3d(name, s, m, size=1., depth=.12):
 def town():
     G = toy('grass', GRASS, .8, 0); ROAD = toy('road', (.11, .12, .15), .7, 0); LINE = toy('line', SUN, .5, .1)
     bpy.ops.mesh.primitive_plane_add(size=800, location=(0, 0, 0)); g = bpy.context.object; g.name = 'ground'; g.data.materials.append(G)
+    g.visible_diffuse = False   # 2026-12-14: no green bounce on faces (the grass still gets shadows)
     box('road', (0, -3, .01), (40, 2.6, .04), ROAD, .01, 0)
     for x in range(-18, 19, 3): box(f'dash{x}', (x, -3, .035), (1.3, .14, .02), LINE, .01, 0)
     box('walk', (0, -1.45, .04), (40, .5, .08), toy('walk', CREAM, .6, .1), .02, 0)

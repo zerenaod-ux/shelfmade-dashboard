@@ -149,19 +149,21 @@ def near_bea(t): return (gpath.at(t)[0] - G1).length < 1.0 and t > T('bea_arrive
 
 
 def beat(t):
+    if t < tl['beats'][0]['start']: return tl['beats'][0]   # 2026-12-14: frame 1 is the start of the opening glide, not the goodbye shot
     for b in tl['beats']:
         if b['start'] <= t < b['end']: return b
     return tl['beats'][-1]
 
 
 def shot(t, gp, bp):
-    b = beat(t); a = b['action']; u = (t - b['start']) / max(b['end'] - b['start'], 1e-6)
+    b = beat(t); a = b['action']; u = max(0., (t - b['start']) / max(b['end'] - b['start'], 1e-6))
     g = Vector((gp.x, gp.y, 0)); bea_face = Vector((bp.x - 1.75, bp.y, 1.0))
     def close(push=.15, side=1.):
         c = g + Vector((.9 * side, -3.2, 1.15)); c = c.lerp(g + Vector((.7 * side, -2.6, 1.05)), push * u * 4)
         return c, g + Vector((0, 0, .85)), 42
     if a == 'open':
-        return Vector((2, -27, 13)).lerp(Vector((0, -16.5, 6.5)), ss(u)), Vector((0, -1, 0)).lerp(Vector((0, 2, 1.5)), ss(u)), 30
+        # 2026-12-14: hook in the first seconds: start on the town, already low, and glide in to Geary waving hello
+        return Vector((-1.0, -13.5, 3.2)).lerp(G0.to_3d() + Vector((.9, -3.6, 1.2)), ss(u)), Vector((-2.0, 0.5, 1.6)).lerp(G0.to_3d() + Vector((0, 0, .85)), ss(u)), 30
     if a in ('hello', 'hello2', 'help', 'help2', 'ask1', 'ans1', 'ask2', 'bye'): return close()
     if a == 'bea_arrive':
         return Vector((-7.5, -10.5, 2.4)), Vector((bp.x, bp.y, 1.0)).lerp(Vector((-1.5, -2.8, 1.0)), .3), 30
