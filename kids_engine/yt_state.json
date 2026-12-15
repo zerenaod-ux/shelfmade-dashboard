@@ -1,5 +1,27 @@
 {
  "done": {
-  "ce-20261215-0013-gearyep001": {"video": null, "at": "2026-12-15T12:45:00.000Z", "day": "2026-12-15", "by": "buffer (before the YouTube API path existed)"}
+  "ce-20261215-0013-gearyep001": {
+   "video": null,
+   "at": "2026-12-15T12:45:00.000Z",
+   "day": "2026-12-15",
+   "by": "buffer (before the YouTube API path existed)"
+  }
+ },
+ "shorts": {
+  "ce-20261215-0013-gearyep001/short-part1": {
+   "video": "2uPJEppZVAs",
+   "at": "2026-12-15T17:36:17+00:00",
+   "by": "youtube-api"
+  },
+  "ce-20261215-0013-gearyep001/short-part2": {
+   "video": "hHc-MncaHFU",
+   "at": "2026-12-15T17:36:17+00:00",
+   "by": "youtube-api"
+  },
+  "ce-20261215-0013-gearyep001/short-part3": {
+   "video": "2ESloPb5Kpw",
+   "at": "2026-12-15T17:36:17+00:00",
+   "by": "youtube-api"
+  }
  }
 }
