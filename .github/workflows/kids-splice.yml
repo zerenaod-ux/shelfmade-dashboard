@@ -1,7 +1,7 @@
 name: kids-splice
-# Geary Town (2026-12-15): put a part re-render (kids-span-<ep>-<run>, frames a-b) into the last full film of an episode
-# and publish the fixed episode as kids-<ep>-<span run> (kids-deliver then files the review card). The video stream is
-# re-encoded once; the sound and the two Shorts are kept from the full film.
+# Geary Town (2026-12-15): put one or two part re-renders (kids-span-<ep>-<run>, frames a-b) into the last full film of an
+# episode and publish the fixed episode as kids-<ep>-<last span run> (kids-deliver then files the review card).
+# The video is cut into pieces and joined (low memory); sound kept; the Shorts are cut again from the fixed film.
 on:
   workflow_dispatch:
     inputs:
@@ -9,23 +9,48 @@ on:
       base: {description: 'full film release tag', default: 'kids-ep001-gpu-49463164939'}
       span_run: {description: 'run id of the span re-render', default: '49470794479'}
       span: {description: 'frames a-b that were re-rendered', default: '3724-4274'}
+      span2_run: {description: 'optional second span run id (later frames)', default: ''}
+      span2: {description: 'optional second span frames a-b', default: ''}
 permissions:
   contents: write
 jobs:
   splice:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
-      - env: {EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', RUN: '${{ inputs.span_run }}', SP: '${{ inputs.span }}'}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', RUN: '${{ inputs.span_run }}${{ inputs.span2_run }}', SP: '${{ inputs.span }}${{ inputs.span2 }}'}
         run: |
           case "$EP$BASE$RUN" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac; case "$SP" in *[!0-9-]*) echo bad; exit 1;; esac
       - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-      - env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', RUN: '${{ inputs.span_run }}', SP: '${{ inputs.span }}', R: '${{ github.repository }}'}
+      - env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', R: '${{ github.repository }}',
+              RUN1: '${{ inputs.span_run }}', SP1: '${{ inputs.span }}', RUN2: '${{ inputs.span2_run }}', SP2: '${{ inputs.span2 }}'}
         run: |
-          mkdir b s && gh release download "$BASE" -R "$R" -D b && gh release download "kids-span-$EP-$RUN" -R "$R" -D s -p film.mp4
-          A=${SP%-*}; Z=${SP#*-}
-          ffmpeg -v error -y -i b/$EP.mp4 -i s/film.mp4 -filter_complex "[0:v]trim=start_frame=0:end_frame=$((A-1)),setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=$Z,setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0,format=yuv420p[v]" -map "[v]" -map 0:a -c:v libx264 -preset veryfast -crf 16 -c:a copy -r 24 $EP.mp4
+          mkdir b s1 s2 p && gh release download "$BASE" -R "$R" -D b
+          gh release download "kids-span-$EP-$RUN1" -R "$R" -D s1 -p film.mp4
+          E="-c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p -r 24 -an"
+          cut() { ffmpeg -v error -y -i b/$EP.mp4 -vf "trim=start_frame=$1:end_frame=$2,setpts=PTS-STARTPTS" $E "$3"; }
+          A1=${SP1%-*}; Z1=${SP1#*-}; i=0; L=p/list.txt
+          cut 0 $((A1-1)) p/0.mp4; echo "file 0.mp4" > $L
+          ffmpeg -v error -y -i s1/film.mp4 $E p/1.mp4; echo "file 1.mp4" >> $L
+          if [ -n "$RUN2" ]; then
+            gh release download "kids-span-$EP-$RUN2" -R "$R" -D s2 -p film.mp4
+            A2=${SP2%-*}; Z2=${SP2#*-}
+            cut $Z1 $((A2-1)) p/2.mp4; echo "file 2.mp4" >> $L
+            ffmpeg -v error -y -i s2/film.mp4 $E p/3.mp4; echo "file 3.mp4" >> $L
+            N=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 b/$EP.mp4)
+            if [ "$Z2" -lt "$N" ]; then cut $Z2 $N p/4.mp4; echo "file 4.mp4" >> $L; fi
+            LAST=$RUN2
+          else
+            N=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 b/$EP.mp4)
+            cut $Z1 $N p/2.mp4; echo "file 2.mp4" >> $L; LAST=$RUN1
+          fi
+          ffmpeg -v error -y -f concat -i $L -i b/$EP.mp4 -map 0:v -map 1:a -c copy -movflags +faststart $EP.mp4
           N0=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 b/$EP.mp4)
           N1=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $EP.mp4)
           echo "frames before $N0 after $N1"; test "$N0" = "$N1"
-          gh release create "kids-$EP-$RUN" $EP.mp4 b/$EP-short*.mp4 b/check.json b/timeline.json -R "$R" --prerelease --title "Geary Town $EP (frames $SP fixed) $RUN" --notes "Kids channel draft for owner review. Not posted."
+          python kids_engine/shorts.py "$EP.mp4" b/timeline.json shorts
+          for f in shorts/*.mp4; do n=$(basename $f .mp4); mv $f "$EP-$n.mp4"; done
+          gh release create "kids-$EP-$LAST" $EP.mp4 $EP-short*.mp4 b/check.json b/timeline.json -R "$R" --prerelease --title "Geary Town $EP (frames $SP1 $SP2 fixed) $LAST" --notes "Kids channel draft for owner review. Not posted."
