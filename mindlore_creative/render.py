@@ -353,7 +353,7 @@ def mo(ctx, x, feet, s, pose, face, col, t, talk=0.0, look=0.0, shake=0.0, hair=
         fill_poly(ctx, [(hr_ * 0.95, -hr_ * 0.2 + dy * s), (hr_ * 1.05, hr_ * 0.02 + dy * s), (hr_ * 0.95, hr_ * 0.1 + dy * s), (hr_ * 0.85, hr_ * 0.02 + dy * s)], CYAN, 0.9)
     ctx.restore()
     if PROP['on'] and TOPIC['icon'] and hair == 0 and skin is None:   # v3.2: the topic object rides beside Mo's hand
-        bx, by = hr[0] + 34 * s, hr[1] - 46 * s
+        bx, by = neck[0] + 135 * s, neck[1] + 55 * s   # beside the shoulder, clear of the face whatever the arms do
         disc(ctx, bx, by, 52 * s, (0.12, 0.1, 0.26), 0.9); stroke(ctx, circle_pts(bx, by, 52 * s, 28), WHITE, 4 * s, 0.9)
         draw_icon(ctx, TOPIC['icon'], bx, by, 0.3 * s, 1.0, t)
     return dict(hl=hl, hr=hr, head=hc, neck=neck)
@@ -544,7 +544,7 @@ def icon_strokes(name):
     """Unit drawing (about -1..1) for each topic icon: list of (polyline, colour, width)."""
     C = {'cloud_face': CYAN, 'flower_jar': MAG, 'music': YEL, 'drop': CYAN, 'heart': MAG, 'phone': CYAN, 'clock': YEL,
          'moon': PURP, 'cup': ORNG, 'apple': RED, 'book': YEL, 'bulb': YEL, 'ear': ORNG, 'eye': CYAN, 'thermo': RED,
-         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG, 'lungs': CYAN, 'speech': MAG, 'photo': ORNG, 'mail': CYAN}.get(name, YEL)
+         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG, 'lungs': CYAN, 'speech': MAG, 'photo': ORNG, 'mail': CYAN, 'leaf': GREEN, 'check': GREEN}.get(name, YEL)
     S = []
     if name == 'cloud_face':
         S += [(_arc(-.45, .1, .42, math.pi * .55, math.pi * 1.55) + _arc(-.05, -.25, .5, math.pi * 1.1, math.pi * 1.95) +
@@ -579,6 +579,11 @@ def icon_strokes(name):
     elif name == 'mail':    # an envelope with a heart seal (news, letters, messages)
         S += [([(-.8, -.5), (.8, -.5), (.8, .55), (-.8, .55), (-.8, -.5)], C, 10), ([(-.8, -.5), (0, .1), (.8, -.5)], C, 9),
               ([(0, .3), (-.15, .15)] + _arc(-.08, .07, .08, math.pi * .85, math.pi * 1.95, 8) + _arc(.08, .07, .08, math.pi * 1.05, math.pi * 2.15, 8) + [(.15, .15), (0, .3)], MAG, 6)]
+    elif name == 'leaf':    # nature: a leaf with veins and a small sprout
+        S += [([(0, .8), (-.55, .2), (-.5, -.4), (0, -.85), (.5, -.4), (.55, .2), (0, .8)], C, 10), ([(0, .85), (0, -.6)], WHITE, 6),
+              ([(0, .3), (-.3, .05)], WHITE, 5), ([(0, .3), (.3, .05)], WHITE, 5), ([(0, -.05), (-.28, -.3)], WHITE, 5), ([(0, -.05), (.28, -.3)], WHITE, 5)]
+    elif name == 'check':   # yes / agreeing / decisions: a big check mark in a ring
+        S += [(_arc(0, 0, .78, 0, 2 * math.pi, 40), C, 10), ([(-.4, .02), (-.1, .32), (.45, -.35)], WHITE, 14)]
     elif name == 'clock':
         S += [(_arc(0, 0, .78, 0, 2 * math.pi, 40), C, 11), ([(0, 0), (0, -.55)], WHITE, 9), ([(0, 0), (.38, .15)], WHITE, 9)]
         for k in range(12): a = k * math.pi / 6; S.append(([(.62 * math.cos(a), .62 * math.sin(a)), (.7 * math.cos(a), .7 * math.sin(a))], C, 5))
@@ -659,7 +664,7 @@ def draw_icon(ctx, name, cx, cy, s, p, t=0.0, alive=True):
 ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then theme). Each word must START a word
     (r'blush|cheek|embarrass|ashamed|shy', 'blush_face'), (r'anger|angry|rage|jealous|furious|mad\b', 'flame'),
     (r'breath|breathe|lung|inhale|exhale|oxygen|sigh', 'lungs'), (r'compliment|praise|flatter|apolog|thank|gossip|talk', 'speech'),
-    (r'photo|picture|selfie|camera|album|nostalg|old memor', 'photo'), (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky\b|rain|weather|storm', 'cloud_face'),
+    (r'photo|picture|selfie|camera|album|nostalg|old memor', 'photo'), (r'nature|forest|tree|park\b|plant|garden|outdoor|green space|hik', 'leaf'), (r'saying yes|yes\b|agree|people.pleas|obey|pressure|say no|saying no', 'check'), (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky\b|rain|weather|storm', 'cloud_face'),
     (r'song|music|melod|tune|hum\b|humm|sing|chill|goosebump|playlist', 'music'), (r'sweat|water|cry\b|cries|crying|tears?\b|drink|shower|swim', 'drop'),
     (r'deadline|clock|late\b|wait|queue|minute|procrastin|time', 'clock'), (r'news|letter|e-?mail|mail\b|message|inbox|text back', 'mail'), (r'sleep|dream|nap\b|naps|night|tired|yawn|bed\b|insomnia', 'moon'),
     (r'coffee|tea\b|caffeine|morning', 'cup'), (r'food|eat|hungry|sugar|bite|meal|snack|crav|fridge|taste|chocolate', 'apple'),
@@ -744,6 +749,7 @@ def build_story(T, order=None):
         mo(ctx, 250 + 30 * reach, 1500, 1.05, POSES[pose], face, GREEN, t, look=0.7)
         if tip is not None and t < t0 + 1.2: pen_tip(ctx, tip, MAG)
         cam['punch'] = [(t0 + 1.0, 0.05), (tw2, 0.12)]; cam['shake'] = [(tw2, 0.5)]
+        if tw2 - t0 > 3.2: cam['punch'].insert(1, ((t0 + tw2) / 2, 0.07))   # v3.2: a long topic line gets a middle beat
 
     # Scene 3: 1965, a sketch of Zajonc's idea: a clipboard + magnifier that bounces.
     def lab65(ctx, t, cam):
@@ -1077,7 +1083,7 @@ def floor(ctx, t, col=PURP):
 def render_scene(fn, t, cam):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
     if getattr(fn, 'floor', False): floor(ctx, t, fn.floor)
-    PROP['on'] = fn.__name__ not in ('stage', 'topic', 'finale')
+    PROP['on'] = fn.__name__ not in ('stage', 'topic', 'finale', 'scanner')   # scanner: Mo lies down, the badge would cover his face
     fn(ctx, t, cam)
     a = np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
     return a   # BGRA premultiplied

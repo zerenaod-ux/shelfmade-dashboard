@@ -88,3 +88,9 @@ def test_photo_and_mail_icons_v32():
     assert r.pick_icon('Why Old Photographs Make You Sad') == 'photo'
     assert r.pick_icon('Why your inbox stresses you') == 'mail'
     assert r.icon_strokes('photo') and r.icon_strokes('mail')
+
+
+def test_nature_and_yes_icons_v32():
+    from mindlore_creative import render as r
+    assert r.pick_icon('Why Nature Calms Your Racing Mind') == 'leaf'
+    assert r.pick_icon('Why Saying Yes Feels Like Hidden Pressure') == 'check'
