@@ -79,3 +79,13 @@ Leo looks, pause: "That's... the toast." / alarm, Mia: "LEO! The alarm!" / Leo b
 silence / Mia: "Cereal tomorrow?" / Leo: "Cereal tomorrow." / both nod.
 Limits still there (see the owner report): Leo has no movable arm; walking is chest-up only (no feet in the
 source); Mia's widest real mouth is a flat dark slit in her source frames; faces keep their painted smile shape.
+
+## v4 (2026-12-14 night): "lost keys", 37 s
+- Stills: free Kaggle FLUX.2 klein (stills only), 5 batches: poses for arms (point, scratch, arms up, cross, hip),
+  frown, shout, laugh, grin, real blinks, 4 real mouth shapes per character. v4_assets.py aligns and cuts them out.
+- cutout_v4.py: 5 places (hallway, sofa, kitchen, front door with the keys, hall), Leo walks in and walks over (camera
+  tracks him waist-up, foot steps on each stride), Mia sits down on the sofa and gets up when Leo arrives, Mia strides in.
+- Mouths: 2 frame switch into talking (no see-through double mouth), short dissolve between shapes, the whole lower face
+  comes from the talking still so a smile crease never cuts off. Poses change with 0.24 s eased cross-fades.
+- File: /home/claude/Doodles_cutout_v4.mp4 (37 s, 1080x1920, -16.3 LUFS). Daily Doodles stays disabled.
+- Limits: no feet in shot (walking is waist-up), 4 mouth shapes plus closed, pose changes are dissolves, not in-betweens.
