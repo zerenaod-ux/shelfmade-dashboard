@@ -23,3 +23,11 @@ def test_value_at_24_hours_between_readings():
     assert P.value_at(s, pub) == {'views': 900, 'likes': 36}
     assert P.value_at(s[:1], pub) is None                     # no reading after 24 hours yet
     assert P.value_at([['2026-12-17T01:00:00+00:00', 9, 1]], pub) is None   # first reading far too late
+
+
+def test_style_by_time():
+    import public_stats as p
+    m = {'@times': [('howitticks', p.ts('2026-12-14T18:30:00.000Z'), '3D')]}
+    assert p.style_by_time(m, 'howitticks', '2026-12-14T18:31:32+00:00') == '3D'
+    assert p.style_by_time(m, 'howitticks', '2026-12-14T19:31:32+00:00') == ''
+    assert p.style_by_time(m, 'mindlore', '2026-12-14T18:31:32+00:00') == ''

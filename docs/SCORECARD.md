@@ -25,7 +25,7 @@ Now:
 - Source: each channel's public YouTube feed (`feeds/videos.xml?channel_id=...`), which has exact views and likes for the newest 15 videos. For How It Ticks it also reads the public Shorts page and watch pages.
 - Readings are kept in `data/scorecard/samples.json`. The 24 hour value is the straight line between the reading before 24 hours (or zero at publish time) and the first reading after it. If no reading is within 12 hours after the 24 hour mark, the video gets no 24 hour value.
 - Output: `docs/app/scorecard.json`. The card shows average views and likes at 24 hours per system and style (How It Ticks: 3D vs Older style; MindLore and ShelfMade: Creative vs Older style), plus a list of each new video.
-- Style tags: How It Ticks 3D comes from content-engine `videos.json` entries whose `topic_key` ends in `-3d` (matched to the published title). Creative comes from approved items with `style: creative` and `data/mindlore/creative-titles.json`.
+- Style tags: How It Ticks 3D comes from content-engine `videos.json` entries whose `topic_key` ends in `-3d`, matched to the YouTube video by title or by its booked YouTube time (within 20 minutes), because titles are often rewritten at publish time. Creative comes from approved items with `style: creative` and `data/mindlore/creative-titles.json`.
 
 ## Not available
 

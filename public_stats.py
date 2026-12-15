@@ -89,7 +89,7 @@ def shorts_ids(html):
 
 def style_maps():
     """title -> style ('3D', 'Creative') for the new looks; everything else is the older style."""
-    maps = {'howitticks': {}, 'mindlore': {}, 'shelfmade': {}}
+    maps = {'howitticks': {}, 'mindlore': {}, 'shelfmade': {}, '@times': []}
     try:
         vids = json.loads(get(CE_RAW + 'data/scenes/videos.json'))
         rep = json.loads(get(CE_RAW + 'data/scenes/publishing-status.json'))
@@ -100,18 +100,46 @@ def style_maps():
         for v in vids:
             if v.get('tag') in three and v.get('title'):
                 maps['howitticks'][norm(v['title'])] = '3D'
+        # YouTube titles are often rewritten at publish time, so also match on the booked YouTube time.
+        done = json.loads(get(CE_RAW + 'publish/state.json')).get('done') or {}
+        for key, r in done.items():
+            if key.endswith('/youtube') and key.split('/')[0] in three and (r or {}).get('due'):
+                maps['@times'].append(('howitticks', ts(r['due']), '3D'))
     except Exception as e:  # noqa: BLE001
         print('style map for How It Ticks unavailable:', e)
-    for brand, files in (('mindlore', ['approved-mindlore.json', 'approved-mlfull.json']), ('shelfmade', ['approved.json', 'approved-shfull.json'])):
+    for brand, files, states in (('mindlore', ['approved-mindlore.json', 'approved-mlfull.json'], ['state-mindlore.json', 'state-mlfull.json']),
+                                 ('shelfmade', ['approved.json', 'approved-shfull.json'], ['state.json', 'state-shfull.json'])):
+        done = {}
+        for f in states:
+            done.update(load(B / 'publish' / f, {}).get('done') or {})
         for f in files:
             a = load(B / 'publish' / f, {})
             items = a.get('items') or []
             for i in (items if isinstance(items, list) else items.values()):
                 if isinstance(i, dict) and i.get('style') == 'creative' and i.get('title'):
                     maps[brand][norm(i['title'])] = 'Creative'
+                    r = done.get(i.get('id') or '') or {}
+                    if 'youtube' in str(i.get('id')) and r.get('due'):
+                        maps['@times'].append((brand, ts(r['due']), 'Creative'))
     for t in load(B / 'data' / 'mindlore' / 'creative-titles.json', []):
         maps['mindlore'][norm(t if isinstance(t, str) else t.get('title', ''))] = 'Creative'
     return maps
+
+
+def ts(iso):
+    return dt.datetime.fromisoformat(str(iso).replace('Z', '+00:00')).timestamp()
+
+
+def style_by_time(styles, system, published):
+    """Style of the booked YouTube slot within 20 minutes of the publish time, or ''."""
+    try:
+        t = ts(published)
+    except Exception:  # noqa: BLE001
+        return ''
+    for sysk, due, style in styles.get('@times', []):
+        if sysk == system and abs(due - t) <= 20 * 60:
+            return style
+    return ''
 
 
 def norm(t):
@@ -158,7 +186,7 @@ def main():
         for v in feed:
             rec = samples.setdefault(v['id'], {'system': sysk, 'title': v['title'], 'published': v['published'], 'samples': []})
             rec['title'], rec['published'] = v['title'], v['published']
-            rec['style'] = styles.get(sysk, {}).get(norm(v['title'])) or rec.get('style') or ''
+            rec['style'] = styles.get(sysk, {}).get(norm(v['title'])) or style_by_time(styles, sysk, v['published']) or rec.get('style') or ''
             rec['samples'].append([stamp, v['views'], v['likes']])
             rec['samples'] = rec['samples'][-40:]
             if sysk == 'howitticks':
