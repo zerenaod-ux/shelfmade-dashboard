@@ -134,3 +134,16 @@ different scenarios, different clothes and acting".
   3. render: make.py (narrator, music, slow camera, cuts on words). A missing acting still falls back to the master.
   4. pack: release doodles-sb-<id> with final.mp4 + POST_THIS.txt + STYLE.txt=creative. review_publish.py opens the
      Doodles review card; Naod approves; publisher-doodles posts to YouTube, Instagram and TikTok (1 a day).
+
+### Daily storybook tests, 2026-12-15 (all held out of the review app, honest reasons)
+1. Snow Globe (LLM story): a logo on Mia's jacket, the globe "fell into the tree" but stayed on the table.
+2. Glitter Badge (LLM): incoherent story, text on the close-up, a child mentioned who is not in the picture.
+3. Skating (LLM): movement a still cannot show (skating, crashing), clothes not changed, sundress in snow.
+4. Cocoa Spill (LLM): spill appears one shot early and then vanishes.
+5. Umbrella v1 (hand-written bank story): the picture editor made two umbrellas and gave the open one to Leo; faces too young.
+6. Umbrella v2: one umbrella now, but the editor holds it over BOTH of them, so the joke ("just for herself") breaks.
+Fixes made: hand-written story bank first (bank.py, 14 stories), still-picture-only rules, no logos, season-fit clothes,
+new clothes really used, props replace their old state, young adults. What still limits it: the free picture editor
+(FLUX.2 klein) is weak when a PROP changes (umbrellas, boxes); expression and pose changes work well (The Last Cookie).
+Rule for the bank from now: jokes carried by faces, poses and small hand-held props.
+Every daily video goes to Naod's review card; nothing posts without his approval.
