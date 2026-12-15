@@ -22,6 +22,9 @@ for n in ('trk2', 'lf2', 'trk3', 'lf3'): bpy.data.objects[n].hide_render = True
 _rm = bpy.data.objects['road'].data.materials[0]; _lm = bpy.data.objects['dash0'].data.materials[0]; _wm = bpy.data.objects['walk'].data.materials[0]
 G.box('road_w', (-40, -3, .01), (40, 2.6, .04), _rm, .01, 0); G.box('walk_w', (-40, -1.45, .04), (40, .5, .08), _wm, .02, 0)
 for _x in range(-57, -19, 3): G.box(f'dashw{_x}', (_x, -3, .035), (1.3, .14, .02), _lm, .01, 0)
+# GPU review 2026-12-15: the party orbit showed the road ending on the right; it goes on past that edge as well
+G.box('road_e', (40, -3, .01), (40, 2.6, .04), _rm, .01, 0); G.box('walk_e', (40, -1.45, .04), (40, .5, .08), _wm, .02, 0)
+for _x in range(21, 60, 3): G.box(f'dashe{_x}', (_x, -3, .035), (1.3, .14, .02), _lm, .01, 0)
 B = {b['action']: b for b in tl['beats']}
 def T(a, f=0.): b = B[a]; return b['start'] + (b['end'] - b['start']) * f
 
@@ -140,6 +143,14 @@ def update(t):
     bp, bdist = bpath.at(t)
     gp3, on_roof = geary_pos(t, bp)
     camp, look, lens = shot(t, gp3, bp)
+    # GPU review 2026-12-15: at a stop the last stop's sign stood right behind Geary's head (same line of sight from any
+    # street-side camera); in those shots it is left out of the picture, everywhere else all signs show
+    near = min(range(len(SX)), key=lambda i: abs(SX[i] + 4.25 - camp.x)) if abs(camp.z - 1.25) < .01 else -1
+    for i in range(len(SX)):
+        off = near > 0 and i == near - 1
+        for n in (f'spole{i}', f'sboard{i}', f'srim{i}', f'shape{i}', f'q{i}', f'w{i}'):
+            ob = bpy.data.objects.get(n)
+            if ob: ob.hide_render = off
     party = T('party') < t < T('bye')
     # Geary: faces the camera (or Bea when she talks and he is on the ground)
     d = Vector((camp.x, camp.y)) - Vector((gp3.x, gp3.y))
@@ -152,7 +163,7 @@ def update(t):
         if T(a, .12) <= t < T(a, .9): wave = max(wave, .55 + .35 * math.sin((t - T(a)) * 6))
     hop = spin = 0.
     if party:
-        k = t - T('party'); hop = .14 * abs(math.sin(k * 3.2)); spin = 2 * math.pi * ss(((k % 4) - 1) / 1.2) if (k % 4) > 1 else 0
+        k = t - T('party'); hop = .14 * abs(math.sin(k * 3.2))   # no spin: a full turn showed the back of his head
     for a in ['ans1', 'ans2', 'ans3', 'ans4', 'heart']:
         if B[a]['start'] <= t < B[a]['start'] + .6: hop = max(hop, .2 * math.sin(math.pi * (t - B[a]['start']) / .6))
     rolling = (not on_roof and t < T('yes', .15)) and False
@@ -199,8 +210,10 @@ def update(t):
 def stop_shot(i, u, push=0.):
     """Sign, Bea's face and Geary on her roof, all in one picture, camera low on the street side (nothing in between)."""
     x = SX[i]
-    c = Vector((x + 4.5, -8.6, 2.2)).lerp(Vector((x + 4.0, -7.9, 2.2)), ss(u) * push)
-    return c, Vector((x - 1.3, -2.3, 2.45)), 31
+    # GPU review 2026-12-15: from 2.2 m the last stop's sign sat right behind Geary's head; a low (toddler-eye) camera puts
+    # the far sign below him in the picture, so his outline stays clear
+    c = Vector((x + 4.5, -8.6, 1.25)).lerp(Vector((x + 4.0, -7.9, 1.25)), ss(u) * push)
+    return c, Vector((x - 1.3, -2.3, 2.75)), 31
 
 
 def shot(t, gp3, bp):
@@ -219,7 +232,8 @@ def shot(t, gp3, bp):
     if a == 'recap':   # wide: all five signs in a row
         return Vector((5.8, -18.5, 1.9)), Vector((5.8, -1.0, 2.1)), 25
     if a == 'party':
-        ang = math.radians(-115 + 30 * u); c = Vector((bp.x + .3, -2.6, 0))
+        # GPU review 2026-12-15: the old orbit filmed Bea's back; this one stays on her face side (+x)
+        ang = math.radians(-75 + 30 * u); c = Vector((bp.x + .3, -2.6, 0))
         return c + Vector((8.6 * math.cos(ang), 8.6 * math.sin(ang), 2.6)), c + Vector((0, 0, 1.6)), 30
     return stop_shot(4, u)
 
