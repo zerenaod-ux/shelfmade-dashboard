@@ -184,7 +184,8 @@ def main():
             plan.append((plat, item, due))
     if len(plan) > _room:
         print('DAILY CAP: only %d of %d planned posts allowed today for %s' % (_room, len(plan), BRAND))
-    plan = fair_daily_plan(plan, _room)
+    _re = [x for x in plan if x[1].get('due_at') == x[2]]   # re-posts of a failed post replace it, so they do not use today's cap
+    plan = fair_daily_plan([x for x in plan if x not in _re], _room) + _re
     selected = {p: sum(1 for network, _, _ in plan if network == p) for p in CHANNELS}
     print('Selected by network:', selected)
     print('%s: Buffer holds %s | queue %d | would schedule %d' % (
