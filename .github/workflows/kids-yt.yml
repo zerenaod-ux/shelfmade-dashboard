@@ -1,0 +1,30 @@
+name: kids-yt
+# Geary Town FULL episodes straight to YouTube (owner 2026-12-15: full videos via the YouTube API, Shorts via Buffer).
+# Same Google API app as the other channels; the Geary Town key is the secret YT_REFRESH_TOKEN_GEARY.
+on:
+  schedule:
+    - cron: '25 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: kids-yt, cancel-in-progress: false}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_GEARY: ${{ secrets.YT_REFRESH_TOKEN_GEARY }}
+          PUBLISH_LIVE: '1'
+        run: python kids_engine/yt_kids.py
+      - if: always()
+        run: |
+          git config user.name 'kids-yt-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add kids_engine/yt_state.json; git diff --cached --quiet && exit 0
+          git commit -qm "kids yt: state"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done

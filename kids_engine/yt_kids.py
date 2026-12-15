@@ -1,0 +1,111 @@
+"""Geary Town FULL episodes straight to YouTube (owner 2026-12-15: "full video goes direct with the YouTube API, Shorts
+always through Buffer", the same rule as ShelfMade, MindLore and Doodles).
+
+Uses the same Google API app as the other channels (secrets YT_CLIENT_ID, YT_CLIENT_SECRET) with the Geary Town
+channel's own key YT_REFRESH_TOKEN_GEARY. The token must belong to channel UCj9nEDXYrXoy4jGYrs9PRNA, or nothing is uploaded.
+Approved = a Geary Town review card Naod approved (content-engine review index folder "saved", videos.json channel
+geary-town). The episode file is the same one the review card plays (GitHub Pages).
+Every upload: made for kids (selfDeclaredMadeForKids), category Education (27), altered/synthetic content disclosed
+(the voices are AI made), scheduled private -> public at the slot. Slots: Mon/Wed/Fri 07:30 America/Chicago, one full
+episode a day at most; a day that already holds a Geary Town upload is skipped.
+State: kids_engine/yt_state.json (never uploads twice). DRY-RUN unless PUBLISH_LIVE=1.
+Shorts are posted only by content-engine publish/kids_publisher.py through Buffer."""
+import datetime, json, os, sys, tempfile, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+B = Path(__file__).resolve().parent
+STATE = B / 'yt_state.json'
+CHANNEL = 'UCj9nEDXYrXoy4jGYrs9PRNA'
+TZ = ZoneInfo('America/Chicago')
+RAW = 'https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/'
+LIVE = os.environ.get('PUBLISH_LIVE') == '1'
+SLOT_DAYS, SLOT_TIME = (0, 2, 4), (7, 30)
+FOOTER = ('\n\nGeary Town: gentle 3D stories for little learners ages 2 to 5. Learn colors, numbers, shapes, feelings and '
+          'kindness with Geary and his vehicle friends.\n\nAnimation made with computer tools by Geary Town.\n\n#GearyTown #KidsLearning #Preschool')
+
+
+def http(url, data=None, headers=None, method=None, timeout=300):
+    req = urllib.request.Request(url, data, headers or {}, method=method)
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError('HTTP %s %s' % (e.code, e.read(400).decode('utf-8', 'replace')))
+
+
+def getjson(url):
+    with http(url, headers={'User-Agent': 'geary-yt'}) as r: return json.load(r)
+
+
+def load(p, d):
+    try: return json.loads(Path(p).read_text())
+    except (OSError, ValueError): return d
+
+
+def waiting(state, index, videos):
+    vids = {v['tag']: v for v in videos if v.get('channel') == 'geary-town'}
+    items = sorted((i for i in index.get('items', []) if i.get('folder') == 'saved' and i.get('tag') in vids), key=lambda i: i.get('reviewed_at', ''))
+    return [vids[i['tag']] for i in items if i['tag'] not in state['done']]
+
+
+def next_slot(taken_days, now):
+    t = now.astimezone(TZ) + datetime.timedelta(minutes=30)
+    for off in range(0, 21):
+        d = (t + datetime.timedelta(days=off)).date()
+        if d.weekday() not in SLOT_DAYS or d in taken_days: continue
+        s = datetime.datetime(d.year, d.month, d.day, *SLOT_TIME, tzinfo=TZ)
+        if s >= t: return d, s.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    raise RuntimeError('no free slot in 3 weeks')
+
+
+def token():
+    body = urllib.parse.urlencode({'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
+                                   'refresh_token': os.environ['YT_REFRESH_TOKEN_GEARY'], 'grant_type': 'refresh_token'}).encode()
+    with http('https://oauth2.googleapis.com/token', body, {'Content-Type': 'application/x-www-form-urlencoded'}) as r:
+        return json.load(r)['access_token']
+
+
+def check_channel(access):
+    with http('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', headers={'Authorization': 'Bearer ' + access}) as r:
+        ids = [i['id'] for i in json.load(r).get('items', [])]
+    if ids != [CHANNEL]: raise RuntimeError('YT_REFRESH_TOKEN_GEARY is not for the Geary Town channel: %s' % ids)
+
+
+def upload(access, path, title, desc, publish_at):
+    size = Path(path).stat().st_size
+    meta = {'snippet': {'title': title, 'description': desc, 'categoryId': '27', 'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
+            'status': {'privacyStatus': 'private', 'publishAt': publish_at, 'selfDeclaredMadeForKids': True, 'containsSyntheticMedia': True}}
+    with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', json.dumps(meta).encode(),
+              {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4',
+               'X-Upload-Content-Length': str(size)}) as r:
+        session = r.headers['Location']
+    with Path(path).open('rb') as f:
+        with http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT', 1800) as r:
+            return json.load(r)
+
+
+def main(now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    state = load(STATE, {'done': {}})
+    todo = waiting(state, getjson(RAW + 'data/scenes/review/index.json'), getjson(RAW + 'data/scenes/videos.json'))
+    taken = {datetime.date.fromisoformat(v['day']) for v in state['done'].values() if v.get('day')}
+    print('%s: approved Geary Town episodes waiting: %d' % ('LIVE' if LIVE else 'DRY-RUN', len(todo)))
+    if not todo: return 0
+    item = todo[0]; day, when = next_slot(taken, now)
+    title = (item.get('title') or 'Geary Town').strip()[:85] + ' | Geary Town'
+    print('next:', item['tag'], title, '->', when)
+    if not LIVE: return 0
+    if not os.environ.get('YT_REFRESH_TOKEN_GEARY'): print('No YT_REFRESH_TOKEN_GEARY secret yet: nothing uploaded'); return 1
+    access = token(); check_channel(access)
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'ep.mp4'
+        with http(item['video'], headers={'User-Agent': 'geary-yt'}, timeout=900) as r, p.open('wb') as f: f.write(r.read())
+        res = upload(access, p, title, title + FOOTER, when)
+    state['done'][item['tag']] = {'video': res.get('id'), 'at': when, 'day': day.isoformat(), 'by': 'youtube-api'}
+    STATE.write_text(json.dumps(state, indent=1) + '\n')
+    print('uploaded', res.get('id'), 'scheduled', when)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
