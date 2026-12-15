@@ -27,7 +27,8 @@ POSES = {'leo': ['base', 'frown', 'shout', 'grin', 'point', 'scratch', 'armsup']
          'mia': ['base', 'cross', 'frown', 'hip', 'laugh', 'point', 'shout']}
 PICK = {'leo_point': 'leo_point_0', 'mia_point': 'mia_point_1'}
 MOUTH_BOX = {'leo': (262, 620, 456, 800), 'mia': (668, 682, 846, 836)}
-TIGHT_OK = {('leo', 'base')}
+TIGHT_OK = {('leo', 'base'), ('mia', 'cross'), ('mia', 'hip')}   # cross/hip borrow Mia's smiling main-face set (same smile, small head shift)
+DROP_LEVELS = {('mia', 'base'): ('m3',)}   # 2026-12-15: that wide-open still came out jagged; Mia's widest is then 'ah'
 HAS_POSE_SET = {}   # set in main(): {who}_base_m* stills exist (made from that exact face, e.g. Mia's smile) -> lips-only   # 2026-12-14: lips-only mouth checked clean here (nose and chin stay still)
 VOICE = {'v1': ('leo', 2.35), 'v2': ('mia', 7.25), 'v3': ('leo', 12.55), 'v4': ('leo', 19.1), 'v5': ('mia', 24.2),
          'v6': ('mia', 27.6), 'v7': ('leo', 31.9)}
@@ -144,11 +145,34 @@ def load_mouths(A, L):
             if pose == 'base':
                 names = [f'{who}_base_{k}_0.png' for k in ('mo', 'm1', 'm2', 'm3')]
                 if not all((A / n).is_file() for n in names): names = [f'{who}_{k}_0.png' for k in ('mo', 'm1', 'm2', 'm3')]
+            names = [n for n in names if not any(n.endswith(f'_{d}_0.png') for d in DROP_LEVELS.get((who, pose), ()))]
             if not all((A / n).is_file() for n in names): continue
             st = mouth_set(A, L, who, pose, names)
             if st: M[who][pose] = st
         if not M[who]: M[who] = None
     return M
+
+
+def nose_shift(face, im, who):
+    """(dx, dy) of the still against the face: the shift where the skin AROUND the mouth (nose, cheeks, chin) matches
+    best, with the mouth itself left out (it is the part that changes). Candidates near the eye-based head shift and a
+    nose template match; 2026-12-15 (stills move the head 20 to 35 px and change the eyes)."""
+    x0, y0, x1, y1 = MOUTH_BOX[who]; P = 40
+    F = cv2.cvtColor(face[y0 - P:y1 + P, x0 - P:x1 + P, :3], cv2.COLOR_BGR2GRAY).astype(np.float32)
+    keep = np.ones_like(F); cv2.ellipse(keep, ((x1 - x0) // 2 + P, (y1 - y0) // 2 + P + 10), ((x1 - x0) // 3, (y1 - y0) // 4), 0, 0, 360, 0, -1)
+    G = cv2.cvtColor(im[:, :, :3], cv2.COLOR_BGR2GRAY).astype(np.float32)
+    def score(dx, dy):
+        w = G[y0 - P + dy:y1 + P + dy, x0 - P + dx:x1 + P + dx]
+        if w.shape != F.shape: return -9
+        a_, b_ = F[keep > 0], w[keep > 0]; a_ = a_ - a_.mean(); b_ = b_ - b_.mean()
+        return float((a_ * b_).sum() / (np.sqrt((a_ * a_).sum() * (b_ * b_).sum()) + 1e-6))
+    hx, hy = (int(round(v)) for v in head_shift(face, im, who)[:2])
+    cx = (x0 + x1) // 2; tpl = cv2.cvtColor(face[y0 - 70:y0 + 25, cx - 60:cx + 60, :3], cv2.COLOR_BGR2GRAY); R = 60
+    win = cv2.cvtColor(im[y0 - 70 - R:y0 + 25 + R, cx - 60 - R:cx + 60 + R, :3], cv2.COLOR_BGR2GRAY)
+    _, _, _, (bx, by) = cv2.minMaxLoc(cv2.matchTemplate(win, tpl, cv2.TM_CCOEFF_NORMED)); nx, ny = bx - R, by - R
+    best = max(((score(cx_ + ddx, cy_ + ddy), cx_ + ddx, cy_ + ddy) for cx_, cy_ in ((hx, hy), (nx, ny), (0, 0))
+                for ddx in range(-6, 7, 2) for ddy in range(-6, 7, 2)))
+    return best[1], best[2]
 
 
 def mouth_set(A, L, who, pose, names):
@@ -159,11 +183,13 @@ def mouth_set(A, L, who, pose, names):
     for nm in names:
         im = cv2.imread(str(A / nm), cv2.IMREAD_UNCHANGED)
         if im is None: continue
-        dx, dy, _ = head_shift(face, im, who)
+        dx, dy = nose_shift(face, im, who)   # 2026-12-15: lock on the nose (eyes and brows change between stills)
         Mt = np.float32([[1, 0, -dx], [0, 1, -dy]])
         im = cv2.warpAffine(im, Mt, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         levs.append(im[y0:y1, x0:x1, :3].astype(np.float32))
     if len(levs) < 2: return None
+    # a set whose mouths never open (the picture maker kept the lips closed) is not used: the pose borrows the main set
+    if max(int((np.abs(l - levs[0]).max(2) > 30).sum()) for l in levs[1:]) < 400: return None
     # mask (owner 2026-12-14: "the whole chin, nose and around the mouth move; only the mouth should"):
     # LIPS ONLY. Find the lips from where the open mouths differ from the closed one, and keep a tight feathered
     # oval around them; the nose, cheeks and chin always stay the pose's own.

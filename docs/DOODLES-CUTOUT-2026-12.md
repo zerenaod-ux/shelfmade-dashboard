@@ -100,3 +100,13 @@ Not yet: Mia and Leo's other poses keep the wide mask, because their talking mou
 neutral face (Mia's base face smiles, so a lips-only patch leaves her smile line beside the open mouth).
 Next step for 10/10: make talking mouth stills for each pose (and a smiling set for Mia) with the free stills kernel,
 then add those poses to TIGHT_OK.
+
+## Per-pose talking mouths (2026-12-15, 1 AM): lips only on every pose
+* 32 new stills on Kaggle (free, run 49472571403, release doodles-stills-49472571403, jobs stills_jobs6.json): for each
+  pose Leo and Mia talk in (Leo frown, point, scratch, grin; Mia cross, frown, hip, and a SMILING main-face set), the
+  mouth shapes oh / eh / ah / AH, each made from that pose's own face. Copy them into the v4 assets folder.
+* cutout_v4.py now loads a mouth set per pose ({who}_{pose}_m1/m2/m3/mo_0.png) and uses the lips-only mask on all of
+  them. Alignment locks on the skin around the mouth (nose, cheeks, chin), because the stills move the head 20 to 35 px
+  and change the eyes. A set whose mouth never opens is skipped (the pose then borrows the main set). Mia's smiling
+  wide-AH still came out jagged and is dropped (DROP_LEVELS); her widest smiling mouth is "ah".
+* Checked: every pose opens cleanly; nose, cheeks and chin stay the pose's own. Test video Doodles_cutout_v5.mp4 (37 s).
