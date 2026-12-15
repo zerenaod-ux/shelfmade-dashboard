@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       check: {description: 'key check only (uploads nothing)', default: '0'}
+      shorts_now: {description: 'episode tag: post its Shorts public now', default: ''}
 permissions:
   contents: write
 concurrency: {group: kids-yt, cancel-in-progress: false}
@@ -24,6 +25,7 @@ jobs:
           YT_REFRESH_TOKEN_GEARY: ${{ secrets.YT_REFRESH_TOKEN_GEARY }}
           PUBLISH_LIVE: '1'
           YT_CHECK: ${{ inputs.check || '0' }}
+          YT_SHORTS_NOW: ${{ inputs.shorts_now }}
         run: python kids_engine/yt_kids.py
       - if: always()
         run: |

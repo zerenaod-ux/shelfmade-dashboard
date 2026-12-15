@@ -73,8 +73,9 @@ def check_channel(access):
 
 def upload(access, path, title, desc, publish_at):
     size = Path(path).stat().st_size
+    status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}   # None = public now
     meta = {'snippet': {'title': title, 'description': desc, 'categoryId': '27', 'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
-            'status': {'privacyStatus': 'private', 'publishAt': publish_at, 'selfDeclaredMadeForKids': True, 'containsSyntheticMedia': True}}
+            'status': {**status, 'selfDeclaredMadeForKids': True, 'containsSyntheticMedia': True}}
     with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', json.dumps(meta).encode(),
               {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4',
                'X-Upload-Content-Length': str(size)}) as r:
@@ -90,6 +91,20 @@ def main(now=None):
         if not os.environ.get('YT_REFRESH_TOKEN_GEARY'): print('CHECK: no YT_REFRESH_TOKEN_GEARY secret'); return 1
         access = token(); check_channel(access); print('CHECK OK: the key works and belongs to Geary Town', CHANNEL); return 0
     state = load(STATE, {'done': {}})
+    if os.environ.get('YT_SHORTS_NOW'):   # owner 2026-12-15: post an episode's Shorts (its one-minute parts) public right now
+        tag = os.environ['YT_SHORTS_NOW']; v = next(x for x in getjson(RAW + 'data/scenes/videos.json') if x.get('tag') == tag)
+        access = token(); check_channel(access); urls = v.get('shorts') or []
+        for k, u in enumerate(urls, 1):
+            key = f'{tag}/short-part{k}'
+            if key in state.setdefault('shorts', {}): print('already up', key); continue
+            title = f"{v['title']} (Part {k} of {len(urls)}) #Shorts"[:100]
+            with tempfile.TemporaryDirectory() as tmp:
+                p = Path(tmp) / 's.mp4'
+                with http(u, headers={'User-Agent': 'geary-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
+                res = upload(access, p, title, v['title'] + f' (Part {k} of {len(urls)})' + FOOTER + ' #Shorts', None)
+            state['shorts'][key] = {'video': res.get('id'), 'at': now.isoformat(timespec='seconds'), 'by': 'youtube-api'}
+            STATE.write_text(json.dumps(state, indent=1) + '\n'); print('SHORT UP', key, 'https://youtube.com/shorts/' + str(res.get('id')))
+        return 0
     todo = waiting(state, getjson(RAW + 'data/scenes/review/index.json'), getjson(RAW + 'data/scenes/videos.json'))
     taken = {datetime.date.fromisoformat(v['day']) for v in state['done'].values() if v.get('day')}
     print('%s: approved Geary Town episodes waiting: %d' % ('LIVE' if LIVE else 'DRY-RUN', len(todo)))
