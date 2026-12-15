@@ -80,3 +80,11 @@ def test_icon_words_match_word_starts():
     assert r.pick_icon('Why Compliments Trigger Self-Doubt') == 'speech'
     assert r.pick_icon('Why Your Brain Loves Sugar') == 'apple'
     assert r.pick_icon('Why Old Smells Make You Emotional') == 'flower_jar'
+
+
+def test_photo_and_mail_icons_v32():
+    """v3.2 (2026-12-14): old photographs got a book; news got nothing. Both have their own object now."""
+    from mindlore_creative import render as r
+    assert r.pick_icon('Why Old Photographs Make You Sad') == 'photo'
+    assert r.pick_icon('Why your inbox stresses you') == 'mail'
+    assert r.icon_strokes('photo') and r.icon_strokes('mail')
