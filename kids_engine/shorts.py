@@ -21,8 +21,9 @@ def windows(tl):
 
 def cut(src, t0, t1, out):
     d = t1 - t0
-    vf = ('[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-.04[bg];'
-          '[b]crop=ih*4/3:ih,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,format=yuv420p[v]')
+    # 2026-12-15: a real tall picture. The old cut put the wide frame inside a tall one with blur above and below, so
+    # Geary was tiny on a phone. Now the middle of the 3D frame (the camera keeps Geary there) is cropped tall.
+    vf = "[0:v]crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920:flags=lanczos,format=yuv420p[v]"
     af = 'afade=t=in:d=0.25,afade=t=out:st=%.3f:d=0.25,loudnorm=I=-16:TP=-1.5:LRA=11' % (d - .25)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % t0, '-t', '%.3f' % d, '-i', src, '-filter_complex', vf,
                     '-map', '[v]', '-map', '0:a', '-af', af, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
