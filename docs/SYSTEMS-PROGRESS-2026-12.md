@@ -102,3 +102,10 @@ The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (l
 - The same Home card and Status card for every channel: views, today's gain, subscribers, scheduled and waiting.
 - The channel switch covers All, ShelfMade, MindLore, Doodles, How It Ticks and Geary Town.
 - The app has a scanner tab and a review app for every video.
+
+## Dec 15 afternoon updates (where to look)
+- **Doodles:** The Last Cookie missed noon. YouTube hit Buffer's 1 a day limit, so it went up through the YouTube API (tools/yt_short_now.py, workflow yt-short-now). Instagram rejected mono sound; storybook videos are stereo with faststart now. The publisher can re-post a failed post at a set time (field due_at). Read-only Buffer check: workflow buffer-post-status.
+- **Geary Town:** Modal cost bug fixed (the CPU rendered beside the GPU and was billed about $9). GPU only now, 2x faster. ep002 fixed and approved (posts Thu 7:30 AM). ep003 "Bea's Shape Stops" built from new viral research (KIDS-CHANNEL-PLAN.md section 19); final shot fixes in progress. Tools: kids-splice (two spans, Shorts re-cut), kids-release-from-pages. No unverified third-party downloads in render jobs.
+- **Scanner V2:** UI only. Heads-ups split into "became alarm" and "heads-up only" on phone and desktop; desktop history shows the alarms that rang with Held gains / +10% then fell / Losers / Neither. Tracking plan Dec 15 to 17 in scanner-v2 docs/LEARNING.md; rules come to the owner one at a time for a yes.
+- **Eritrean Doodles:** Tigrinya voice hunt (ERITREAN-DOODLES-PLAN-2026-12.md): Gemini Kore and Puck sound best but cost money; MMS is free but not allowed on a monetized channel; the owner prefers his own voice or free paths. First test: a TikTok comedy clip turned into animals with the original voice (private test only, creator credited). Process written there as "Clip to animals: how it works".
+- **Rule:** every change gets a line in OWNER-WORK-LOG.md and an update in the system's own doc. This file is the map.
