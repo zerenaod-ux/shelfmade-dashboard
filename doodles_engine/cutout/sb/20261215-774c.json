@@ -1,0 +1,98 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. ",
+  "scene": "Keep these exact two characters from the reference picture, the same faces, hair, size and clothes (Leo: curly dark hair, mustard-yellow hoodie; Mia: short dark bob, teal sweater) and the same polished Pixar-style 3D animated look and soft warm cinematic light, but put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A bustling winter hotel lobby, twinkling lights and a towering Christmas tree. Leo, in a bright orange sweater, and Mia, in a sporty jacket, stand side\u2011by\u2011side near a polished marble table that holds a shiny gold snow globe and two steaming coffee cups. The scene feels warm, festive, and ready for mischief. Leo (left: curly dark hair, wearing orange sweater) and Mia (right: short dark bob, wearing sports jacket). Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 332,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo leans forward, pointing at the snow globe, eyes wide, grin; Mia raises an eyebrow, hand on coffee cup. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Mia smirks, folds arms, eyes narrowed, holding coffee; the snow globe glints on the table edge. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo lunges, grabbing the globe; his sweater fluffs, the globe tilts over marble. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "The globe slips, spins, and lands in the tree bowl, spilling glitter onto Leo's sweater; Leo's mouth opens, Mia gasps. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo looks at his glitter\u2011covered orange sweater, sighs, hand on chest; Mia bursts into laughter, hand over mouth. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia lifts a tiny snow\u2011man trophy, places it atop Leo's head; Leo's eyebrows raise in surprise. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo holds a cocoa cup, smiling sheepishly; Mia gives a thumbs\u2011up; the snow globe sits untouched, glowing. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Both laugh, lobby lights twinkle, snow globe glows warmly; Leo winks at camera. Leo keeps wearing orange sweater and Mia keeps wearing sports jacket. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  }
+ ]
+}
