@@ -36,3 +36,15 @@ Tested with 3 kids lines (greeting, silly goat joke, counting 1-5). Samples: dat
 | Google Cloud TTS, Azure Neural TTS | not found in their lists | - | - | no |
 | Piper (TigrinyaNLP) | train-your-own only, no ready voice | ~$150 GPU to train | unclear | skipped |
 Plan: owner's own voice first (cleaned up, pitch shifted for each animal). If he prefers AI, use Gemini Kore, with the owner checking every line.
+
+## Clip to animals: how it works (2026-12-15, first test: Yonas Maynas "SARYAM", 73 s)
+Owner rule: $0 cost. Only free tools: GitHub runners, free Kaggle GPU, local ffmpeg/OpenCV. No paid Gemini, TTS or image calls.
+1. **Fetch the clip** (GitHub runner, yt-dlp): workflow `clip-fetch.yml` (inputs: url, name). Saves `data/eritrean-doodles/clips/<name>.mp4` and `<name>.txt` (uploader, title, length). Time: 1 min.
+2. **Find the shots**: ffmpeg scene detection (`select='gt(scene,0.25)'`) gives the clip's own cut times; a 1-frame-per-second contact sheet shows who is on screen and what they do. Long shots with a pose change get two stills. Test 1: 21 shots.
+3. **Key frames**: one frame per shot, saved to `doodles_engine/cutout/sb/<test>/sNN.jpg` (public repo, the Kaggle kernel downloads them).
+4. **Cartoon stills** (free Kaggle GPU, FLUX.2 klein 4B): jobs file `doodles_engine/cutout/stills_jobs_<test>.json`, workflow `doodles-stills.yml` (input jobs). Each job edits its real frame: every person becomes a cartoon animal, same pose, gesture, face, framing and room. Fixed character text in every prompt so they stay the same: man = TOBI the donkey (grey-brown fur, ears out of a dark grey beanie, salmon-pink polo, navy apron); boy = KIDU the goat kid (white fur, brown patches, tiny horns, grey zip jacket, jeans). 2 seeds per shot, the best is picked. Output: release `doodles-stills-<run>`. Time: about 40 to 60 min with the Kaggle queue.
+5. **Voice**: the clip's own audio, kept whole: light denoise (afftdn), highpass 70 Hz, loudnorm -16 LUFS, stereo 48 kHz.
+6. **Film**: `doodles_engine/storybook/from_clip.py SHOTS.json STILLS_DIR VOICE.wav OUT.mp4` cuts the stills on the clip's own cut times with the storybook camera moves (push, pull, pan; no fake mouths), 1080x1920, 30 fps, end card "Voice: <creator>".
+7. **Review**: contact sheet + timing check, then a private file to Naod. Saved in `data/eritrean-doodles/tests/`. Never posted, never queued.
+8. **Flag risk**: the audio is the creator's recording. Content ID and the creator's report can still catch it. Safer: Naod re-records the lines in his own voice, or gets the creator's yes.
+`ed-clip.yml` + `tools/ed_clip_beats.py` (Gemini speaker list) exist but are NOT used: Gemini bills money. The first run was cancelled before any call.
