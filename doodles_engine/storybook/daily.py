@@ -57,7 +57,13 @@ Rules:
   editor: both characters' faces, eyes, hands and pose, and the exact state of the props (for example "the plate is now empty").
   Keep it physically simple: one pose per character, no motion blur, no text, no speech bubbles, mouths closed or a simple
   reaction shape (laugh, gasp, grin). Never add new people.
-- Keep props consistent from shot to shot (if something is eaten, broken or lost, it stays that way).
+- EVERY picture is a small edit of the ONE opening picture: same place, same camera, nobody leaves or arrives. Props can be
+  held, eaten, bitten, broken, spilled, covered, put on, or dropped right there; they can NOT fly across the room, vanish into
+  something, or swap places. Write only what a single still picture can show.
+- CONTINUITY: a lasting change (a stain, glitter on a sweater, a broken cup, an empty plate, a hat put on) must be written again in
+  EVERY later "act", so the pictures stay consistent.
+- Story shape: setup (what they want), a plan or problem, it goes wrong, then a twist that pays off the setup. The funniest line
+  is the last one. Concrete, visual, never vague lines like "laughter filled the room".
 - End with a twist and a short punchline. The last shot should be a clear emotional picture (laugh, shock, proud grin).
 - "cam" for each shot, one of: push, pull, still, left, right, pushleo, pushmia, faces (faces = tight on both faces, props out of shot).
 - "master": one paragraph describing the opening picture: {place}, both characters standing or sitting side by side facing the camera,
@@ -93,6 +99,8 @@ def valid(s):
     if sh and sh[0].get('pic') == 'close' and not s.get('close'): why.append('close shot without close prompt')
     if len(str(s.get('master', ''))) < 60: why.append('no master picture')
     if not str(s.get('title', '')).strip(): why.append('no title')
+    for w in ('laughter filled', 'echoed with', 'holiday spirit', 'everyone cheered'):
+        if any(w in str(x.get('say', '')).lower() for x in sh): why.append('vague line: ' + w)
     return why
 
 
@@ -136,9 +144,11 @@ def write(out):
     shots[0]['hold'] = 0.3; shots[-1]['hold'] = 1.4
     if shots[-1]['cam'] in ('push', 'still'): shots[-1]['cam'] = 'faces'
     prefix = json.loads((ROOT / 'doodles_engine' / 'cutout' / 'stills_jobs8.json').read_text())['prefix']
+    prefix['scene'] = prefix['scene'].rstrip() + ' No logos, no brand marks, no readable text anywhere. '
+    prefix['plate'] = prefix['plate'].rstrip() + ' No logos, no brand marks, no readable text. '
     prefix['variant'] = ("Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two "
                          "characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. "
-                         "Change ONLY this, nothing else: ")
+                         "No logos, no brand marks, no readable text. Change ONLY this, nothing else: ")
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     (JOBS_DIR / ('%s.json' % sid)).write_text(json.dumps({'prefix': prefix, 'jobs': jobs}, indent=1))
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 0.95,
