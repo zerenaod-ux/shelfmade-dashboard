@@ -106,3 +106,16 @@ File /home/claude/MindLore_creative_v3.mp4 (36 s, -16.5 LUFS, peak -1.4 dB, $0).
 - Tests: tests/test_mindlore_creative_daily.py (10 tests).
 - Checked on test builds mltest-creative-20261215-0219, -0238, -0248 and the final one (1 s frame strips, loudness
   -16.4 to -16.7 LUFS, stage 2 to 3 s, effective MINDLORE_CREATIVE=1 printed in the log).
+
+## Different opening in every video (owner 2026-12-14, 11:15 PM)
+Naod approved the daily MindLore style (10/10) and asked that the first picture of every video be different, so the
+channel does not look template-made (YouTube does not pay for mass-produced videos). `choose_opening(title)` in
+`mindlore_creative/render.py` picks, from the title and the day:
+* the setting: stage with spotlight and audience, rainy night window, sunrise over hills, neon city at night, or a glowing doorway;
+* where Mo stands (left, middle, right) and the thought bubble on his open side;
+* his pose and face (nervous, calm, happy pointing, shocked reaching, cheering);
+* the colour set (purple, teal, wine, navy) and the light colour (yellow, cyan, magenta, orange);
+* the camera: still, or starting close and settling back.
+Same title = same picture (rebuilds are identical); a new day moves the setting and colours on. Off switch: ML_OPEN_VARY=0.
+The render log prints `OPENING {...}` so each video's choice can be checked. Daily videos keep going through the
+autopilot (approved when every check passes); only style tests wait for Naod.

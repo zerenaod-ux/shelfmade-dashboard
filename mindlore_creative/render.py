@@ -10,7 +10,7 @@ acts the idea out as a little neon story instead:
 Free: cairo vector drawing + OpenCV glow on CPU. Voice: same edge-tts Jenny voice as MindLore (voice_edge.py, made on a
 free GitHub runner). Usage: python mindlore_creative/render.py <voice_dir> <out.mp4>
 """
-import json, math, re, subprocess, sys, wave
+import json, math, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np, cv2, cairocffi as cairo
 
@@ -384,6 +384,91 @@ def buddy(ctx, x, feet, s, col, t, phase, mood='happy', arms='wave', pop=1.0):
     ctx.restore()
 
 
+# ---------------- opening variety (owner 2026-12-14) ----------------
+# Naod: "the first open page in every video should be different, so it is not flagged". YouTube does not pay for
+# mass-produced, template-looking videos, so the first seconds change per video: the setting, where Mo stands, his
+# pose and face, the colours and the camera move are all picked from the title (same title = same picture, so a
+# rebuild is identical) and the day (videos on different days use a different setting and colour set).
+OPEN_SETS = ['stage', 'window', 'sunrise', 'city', 'doorway']
+OPEN_PALETTES = [((0.075, 0.06, 0.16), (0.03, 0.025, 0.08)), ((0.02, 0.1, 0.14), (0.01, 0.035, 0.06)),
+                 ((0.14, 0.04, 0.1), (0.05, 0.012, 0.04)), ((0.04, 0.07, 0.18), (0.01, 0.02, 0.07))]
+OPEN_LOOKS = [('nervous', 'nervous'), ('idle', 'calm'), ('point', 'happy'), ('reach', 'shock'), ('cheer', 'happy')]
+OPEN = {'set': 'stage', 'x': 520, 'pose': 'nervous', 'face': 'nervous', 'light': YEL, 'zoom': 0.0, 'pal': 0}
+
+
+def choose_opening(title, day=None):
+    import datetime, hashlib
+    h = int(hashlib.sha1(title.strip().lower().encode()).hexdigest(), 16)
+    d = (day or datetime.date.today()).toordinal()
+    o = {'set': OPEN_SETS[(d + h) % len(OPEN_SETS)], 'x': (320, 520, 720)[(h >> 8) % 3],
+         'pal': (d + (h >> 4)) % len(OPEN_PALETTES), 'light': (YEL, CYAN, MAG, ORNG)[(h >> 12) % 4], 'zoom': (0.0, 0.14)[(h >> 16) % 2]}
+    o['pose'], o['face'] = OPEN_LOOKS[(h >> 20) % len(OPEN_LOOKS)]
+    return o
+
+
+def open_ground(ctx, t, col, lines=True):
+    """Fills the bottom under the new opening sets: a dark floor with perspective lines that drift, plus a soft glow."""
+    fill_poly(ctx, [(0, 1462), (1080, 1462), (1080, 1920), (0, 1920)], (0.025, 0.022, 0.06), 0.9)
+    if lines:
+        for k in range(-8, 9): stroke(ctx, [(540 + k * 70, 1462), (540 + k * 420, 1960)], col, 3, 0.22)
+        for k in range(6):
+            q = ((k + (t * 0.5) % 1) / 6) ** 2; y = 1462 + q * 470
+            stroke(ctx, [(0, y), (1080, y)], col, 3, 0.08 + 0.3 * q)
+    ctx.save(); ctx.translate(540, 1470); ctx.scale(1, 0.12); disc(ctx, 0, 0, 520, col, 0.12); ctx.restore()
+
+
+def set_window(ctx, t, x, light):
+    cx = 1080 - x if x != 520 else 300   # the window stands on the other side from Mo
+    w, h = 300, 420; x0, y0 = cx - w / 2, 560
+    fill_poly(ctx, [(x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h)], (0.02, 0.03, 0.09), 0.95)
+    disc(ctx, cx + 60, y0 + 110, 55, (0.95, 0.93, 0.8), 0.95)   # the moon
+    for k in range(14):   # falling rain streaks inside the glass
+        rx = x0 + 18 + (k * 37) % (w - 30); ry = y0 + ((t * 420 + k * 71) % h)
+        stroke(ctx, [(rx, ry), (rx - 8, min(y0 + h, ry + 34))], CYAN, 3, 0.55)
+    stroke(ctx, [(x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h)], light, 9, 1, 1, True)
+    stroke(ctx, [(cx, y0), (cx, y0 + h)], light, 6, 0.8); stroke(ctx, [(x0, y0 + h / 2), (x0 + w, y0 + h / 2)], light, 6, 0.8)
+    stroke(ctx, [(40, 1460), (1040, 1460)], light, 8, 0.9)
+
+
+def set_sunrise(ctx, t, x, light):
+    sy = 1180 - 40 * smooth(prog(t, 0, 2.5))
+    for k in range(12):   # slow turning rays
+        a = k * math.pi / 6 + t * 0.15
+        stroke(ctx, [(540 + 260 * math.cos(a), sy + 260 * math.sin(a)), (540 + 520 * math.cos(a), sy + 520 * math.sin(a))], light, 8, 0.35)
+    disc(ctx, 540, sy, 230, light, 0.85)
+    fill_poly(ctx, [(0, 1460), (1080, 1460), (1080, 1920), (0, 1920)], (0.03, 0.03, 0.08), 1)
+    for i, (hx, hr) in enumerate(((180, 380), (820, 420))):   # two rolling hills in front of the sun
+        ctx.save(); ctx.translate(hx, 1520); ctx.scale(1, 0.32); disc(ctx, 0, 0, hr, (0.06, 0.05, 0.14), 1); ctx.restore()
+        stroke(ctx, circle_pts(hx, 1520, hr, 64, ry=hr * 0.32)[34:62], GREEN if i else CYAN, 6, 0.8)
+
+
+def set_city(ctx, t, x, light):
+    import random
+    rnd = random.Random(7)
+    xx = 0
+    while xx < 1080:   # skyline of neon buildings with blinking windows
+        bw = rnd.randint(110, 190); bh = rnd.randint(380, 760); col = (PURP, CYAN, MAG, GREEN)[rnd.randint(0, 3)]
+        fill_poly(ctx, [(xx, 1460 - bh), (xx + bw, 1460 - bh), (xx + bw, 1460), (xx, 1460)], (0.035, 0.03, 0.09), 1)
+        stroke(ctx, [(xx, 1460), (xx, 1460 - bh), (xx + bw, 1460 - bh), (xx + bw, 1460)], col, 5, 0.7)
+        for wy in range(int(1460 - bh + 40), 1420, 70):
+            for wx in range(xx + 22, xx + bw - 30, 48):
+                on = math.sin(t * 2 + wx * 0.07 + wy * 0.03) > -0.3
+                fill_poly(ctx, [(wx, wy), (wx + 22, wy), (wx + 22, wy + 30), (wx, wy + 30)], light, 0.65 if on else 0.12)
+        xx += bw + rnd.randint(6, 22)
+    stroke(ctx, [(0, 1460), (1080, 1460)], light, 9, 1)
+
+
+def set_doorway(ctx, t, x, light):
+    dx = 1080 - x if x != 520 else 760; op = smooth(prog(t, 0.1, 1.2))
+    w, h = 280, 640; x0, y0 = dx - w / 2, 1460 - h
+    g = cairo.LinearGradient(dx, y0, dx, 1460); g.add_color_stop_rgba(0, *light, 0.42 * op); g.add_color_stop_rgba(1, *light, 0.12 * op)
+    ctx.rectangle(x0, y0, w * op, h); ctx.set_source(g); ctx.fill()   # light pours out as the door opens
+    fill_poly(ctx, [(x0 + w * op, y0), (x0 + w * op + 30, y0 + 20), (x0 + w * op + 30, 1460), (x0 + w * op, 1460)], (0.1, 0.08, 0.2), 1)
+    stroke(ctx, [(x0, 1460), (x0, y0), (x0 + w, y0), (x0 + w, 1460)], light, 9, 1)
+    fill_poly(ctx, [(x0 - 120, 1460), (x0 + w + 120, 1460), (x0 + w + 260, 1700), (x0 - 260, 1700)], light, 0.12 * op)   # light on the floor
+    stroke(ctx, [(40, 1460), (1040, 1460)], PURP, 8, 0.9)
+
+
 # ---------------- scenes ----------------
 class Ctx:
     """Per-frame drawing context: neon layer (glows) and plain layer, plus camera punch requests."""
@@ -695,10 +780,13 @@ def build_story(T, order=None):
         if solo: tc = tr = ts = 1e9
         crowd_in = [tc + 0.12 * i for i in range(6)]
         flick = 0.25 * (math.sin(t * 23) > 0.6) * (t < tc)
-        spotlight(ctx, 540, 1.0, flick)
-        stage_floor(ctx, t)
-        audience(ctx, t)
-        tip = mic(ctx, 610, t, prog(t, 0.0, 0.9))
+        O = OPEN if solo else dict(OPEN, set='stage', x=520, pose='nervous', face='nervous', light=YEL, zoom=0.0)
+        if O['set'] == 'stage':
+            spotlight(ctx, O['x'] + 20, 1.0, flick); stage_floor(ctx, t); audience(ctx, t)
+        else:
+            {'window': set_window, 'sunrise': set_sunrise, 'city': set_city, 'doorway': set_doorway}[O['set']](ctx, t, O['x'], O['light'])
+            open_ground(ctx, t, O['light'], O['set'] != 'sunrise')
+        tip = mic(ctx, O['x'] + 90, t, prog(t, 0.0, 0.9)) if O['set'] == 'stage' else None
         # crowd behind
         cols = [GREEN, CYAN, ORNG, MAG, YEL, PURP]
         xs = [150, 300, 780, 930, 450, 640]
@@ -711,17 +799,19 @@ def build_story(T, order=None):
         roaring = tr <= t < tr + 1.6
         pose = 'nervous' if nervous else ('roar' if t >= tr - 0.15 else 'proud')
         face = 'nervous' if nervous else ('roar' if roaring else 'proud')
+        if solo: pose, face, nervous = O['pose'], O['face'], O['face'] == 'nervous'
         shrink = 1.0 - 0.22 * smooth(prog(t, T.w('l01', 'shrinks'), 0.7)) * (1 - smooth(prog(t, ts, 0.5)))
-        mo(ctx, 520, 1460, 1.25 * shrink + 0.18 * smooth(prog(t, ts, 0.5)), POSES[pose] if True else None, face, GREEN, t,
+        mo(ctx, O['x'], 1460, 1.25 * shrink + 0.18 * smooth(prog(t, ts, 0.5)), POSES[pose] if True else None, face, GREEN, t,
            talk=0.0, look=0.4 if nervous else 0.0, shake=0.6 if nervous else 0.0)
         if TOPIC['icon']:   # daily stories: a thought bubble with the story's topic object pops up beside Mo
             pb = prog(t, T.start['l01'] + 0.15, 0.35)
             if pb > 0:
                 k = back(pb)   # dark thought bubble with a white rim, so the neon icon reads clearly
-                disc(ctx, 790, 820, 135 * k, (0.12, 0.1, 0.26), 0.95); stroke(ctx, circle_pts(790, 820, 135 * k, 40), WHITE, 7, pb)
-                for j, (bx, by, br) in enumerate(((680, 965, 18), (650, 1015, 11))):
+                bxc = 790 if O['x'] <= 520 else 290; sgn = 1 if bxc > O['x'] else -1   # the bubble sits on Mo's open side
+                disc(ctx, bxc, 820, 135 * k, (0.12, 0.1, 0.26), 0.95); stroke(ctx, circle_pts(bxc, 820, 135 * k, 40), WHITE, 7, pb)
+                for j, (bx, by, br) in enumerate(((bxc - 110 * sgn, 965, 18), (bxc - 140 * sgn, 1015, 11))):
                     disc(ctx, bx, by, br * k, (0.12, 0.1, 0.26), 0.95); stroke(ctx, circle_pts(bx, by, br * k, 16), WHITE, 5, pb)
-                tip2 = draw_icon(ctx, TOPIC['icon'], 790, 820, 0.62 * k, prog(t, T.start['l01'] + 0.25, 0.8), t)
+                tip2 = draw_icon(ctx, TOPIC['icon'], bxc, 820, 0.62 * k, prog(t, T.start['l01'] + 0.25, 0.8), t)
                 if tip2 is not None and t < T.start['l01'] + 1.3: pen_tip(ctx, tip2, YEL)
         # tiny whisper bubble with three little dots
         pw = prog(t, tw - 0.2, 0.35) * (1 - prog(t, tc, 0.3)) * (0 if TOPIC['icon'] else 1)
@@ -731,8 +821,9 @@ def build_story(T, order=None):
         if t >= tr - 0.1:
             waves(ctx, 520, 760, t, 4, YEL, 1.4)
             waves(ctx, 520, 760, t + 0.7, 3, MAG, 1.1)
-        if t < 0.9: pen_tip(ctx, tip, YEL)
-        cam['punch'] = [(tc, 0.06), (tr, 0.12)] if not solo else [(T.start['l01'] + 0.5, 0.06)]; cam['shake'] = [(tr, 0.9)] if not solo else []
+        if t < 0.9 and tip is not None: pen_tip(ctx, tip, YEL)
+        cam['punch'] = [(tc, 0.06), (tr, 0.12)] if not solo else [(T.start['l01'] + 0.5, 0.06)]
+        if solo and O['zoom']: cam['punch'] = [(0.0, O['zoom'])] + cam['punch']   # some openings start close and settle back; cam['shake'] = [(tr, 0.9)] if not solo else []
 
     # Topic scene (daily stories): the story's object drawn big by the light pen, alive; Mo reaches for it, then the
     # twist lands (shock, then a grin) with a punch-in and rings.
@@ -1149,6 +1240,10 @@ def main(voice_dir, out_mp4, cfg_path=None):
     tail = 2.3
     total = T.end_voice + tail
     TOPIC['icon'] = cfg.get('icon')
+    global BG0, BG1
+    if os.environ.get('ML_OPEN_VARY', '1') == '1':   # owner 2026-12-14: a different first picture in every video
+        OPEN.update(choose_opening(cfg.get('title', ''))); BG0, BG1 = OPEN_PALETTES[OPEN['pal']]
+        print('OPENING', json.dumps({k: OPEN[k] for k in ('set', 'x', 'pose', 'face', 'pal', 'zoom')}), flush=True)
     scenes = build_story(T, cfg.get('order'))
     LIPS['env'] = lip_env(voice_track(T, total), total)
     bg = background(); top = chrome(cfg['title'])
@@ -1159,7 +1254,6 @@ def main(voice_dir, out_mp4, cfg_path=None):
     events = []   # (time, kind) for sound
     for i, (t0, t1, fn, tr) in enumerate(scenes):
         if tr: events.append((t0, tr))
-    import os
     stills = [float(x) for x in os.environ.get('ML_STILLS', '').split(',') if x]
     frames = [int(round(x * FPS)) for x in stills] if stills else range(n)
     for f in frames:
