@@ -10,4 +10,5 @@ with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f:
     f.write(d / 'WHITEBOARD.mp4', 'final.mp4' if kind == 'short' else '%s_LONGFORM.mp4' % name)
     f.write(d / 'POST_THIS.txt', 'POST_THIS.txt')
     if (d / 'cover.jpg').exists(): f.write(d / 'cover.jpg', 'cover.jpg')
+    if (d / 'STYLE.txt').exists(): f.write(d / 'STYLE.txt', 'STYLE.txt')   # creative style marker (2026-12-14): posts first
 print(z, z.stat().st_size // 1024, 'KB')

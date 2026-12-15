@@ -94,10 +94,14 @@ def cr_label(label, ch, orig=''):
     if set(uname.split()) & {'PERSON', 'MAN', 'WOMAN', 'FACE', 'BOY', 'GIRL', 'STANDING', 'RAISING', 'BEARD', 'ADULT', 'CHILD'} and label[:1].isupper():
         return label   # a person's name under a person
     words = set(uname.lower().split()) | set(short.lower().split()) | set(CR_SYN.get(short.lower(), '').split()) | set(str(orig).lower().split())
-    for w in re.findall(r'[a-z]+', label.lower()):
-        if w in words or w.rstrip('s') in words or (w + 's') in words:
-            return label
-    return short
+    toks = re.findall(r'[a-z]+', label.lower())
+    if any(w in words or w.rstrip('s') in words or (w + 's') in words for w in toks):
+        return label
+    # round 8: an idea word ("Pause", "Instinct", "Goal") stays; only a label that names a DIFFERENT object is replaced
+    objects = {v.lower() for v in CR_SHORT.values()} | set(CR_EMOJI) | {'pen', 'pencil', 'compass', 'map', 'clock', 'phone', 'book', 'key', 'lock', 'coin'}
+    if any(w in objects or w.rstrip('s') in objects for w in toks):
+        return short
+    return label
 
 
 ICON_S = 1.9   # icon drawing scale (an icon is 100 units wide)
