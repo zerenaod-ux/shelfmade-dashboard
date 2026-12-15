@@ -74,3 +74,13 @@ Buffer allows the How It Ticks YouTube channel only ONE post a day. Two YouTube 
 fail (the ballpoint pen on Dec 14 and 5 older ones). Fix in content-engine: one YouTube slot (12:30 CT) in posting-slots.json,
 publish/youtube_one_a_day.py released the extra bookings, the publisher rebooked them one a day. The pen was reposted on
 YouTube Dec 15 12:30 PM CT. TikTok and Instagram keep two a day. Two a day on YouTube would need the YouTube API key.
+
+## YouTube moved to the YouTube API (2026-12-15 12:30 PM CT, owner yes)
+* Key: YT_REFRESH_TOKEN_HOWITTICKS (shelfmade-dashboard secret, howitticks.channel@gmail.com, checked: channel UCXjX-Qu_SeFJN-oV4C2JjSQ).
+* tools/yt_ht.py + .github/workflows/ht-yt.yml (every 3 hours): approved How It Ticks videos get YouTube slots 12:30 and
+  16:30 CT, 2 a day, up to 6 booked ahead, uploaded private with their publish time. Same order and title rules as
+  content-engine ce_publisher.py (3D first, newest first), read from a checkout of content-engine. State:
+  data/howitticks/yt-api-state.json. HT_NOW input uploads public right away.
+* Buffer posts only TikTok and Instagram for How It Ticks now (content-engine posting-slots.json youtube = []); the 5
+  YouTube posts that were booked in Buffer were taken back (publish/cancel_posts.py, state "moved_to_api").
+* Pen (missed Dec 14) uploaded public Dec 15 12:20 PM CT: https://youtube.com/shorts/C2DyhzlqRS8
