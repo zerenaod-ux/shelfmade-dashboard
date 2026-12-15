@@ -50,7 +50,7 @@ SLOTS = ((12, 30), (16, 30)); AHEAD = 6
 def schedule(access, state, now):
     import datetime
     from zoneinfo import ZoneInfo
-    sys.path.insert(0, 'ce'); os.chdir('ce')
+    sys.path.insert(0, os.path.abspath('ce')); os.chdir('ce')
     import ce_publisher as P
     os.chdir('..')
     tz = ZoneInfo('America/Chicago')
