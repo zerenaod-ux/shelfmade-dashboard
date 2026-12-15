@@ -1,0 +1,25 @@
+name: clip-fetch
+# 2026-12-15 owner: fetch a short clip he shares (TikTok link) for an Eritrean Doodles test. Saved in the repo, not posted.
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: 'clip link'}
+      name: {description: 'file name (letters, digits, dashes)', default: 'clip1'}
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env: {URL: '${{ inputs.url }}', NAME: '${{ inputs.name }}'}
+        run: |
+          case "$NAME" in *[!A-Za-z0-9-]*) echo bad name; exit 1;; esac
+          case "$URL" in https://www.tiktok.com/*|https://vm.tiktok.com/*|https://www.youtube.com/*|https://youtu.be/*) ;; *) echo bad url; exit 1;; esac
+          pip install -q yt-dlp
+          mkdir -p data/eritrean-doodles/clips
+          yt-dlp -q -f "best[ext=mp4]/best" -o "data/eritrean-doodles/clips/$NAME.%(ext)s" "$URL"
+          yt-dlp -q --skip-download --print "%(uploader)s | %(uploader_id)s | %(title)s | %(duration)s s" "$URL" > "data/eritrean-doodles/clips/$NAME.txt" || true
+          cat data/eritrean-doodles/clips/$NAME.txt; ls -la data/eritrean-doodles/clips
+          git config user.name clip-bot; git config user.email bot@users.noreply.github.com
+          git add -f data/eritrean-doodles/clips && git commit -qm "clip for Eritrean Doodles test: $NAME" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
