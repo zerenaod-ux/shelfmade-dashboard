@@ -109,3 +109,12 @@ The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (l
 - **Scanner V2:** UI only. Heads-ups split into "became alarm" and "heads-up only" on phone and desktop; desktop history shows the alarms that rang with Held gains / +10% then fell / Losers / Neither. Tracking plan Dec 15 to 17 in scanner-v2 docs/LEARNING.md; rules come to the owner one at a time for a yes.
 - **Eritrean Doodles:** Tigrinya voice hunt (ERITREAN-DOODLES-PLAN-2026-12.md): Gemini Kore and Puck sound best but cost money; MMS is free but not allowed on a monetized channel; the owner prefers his own voice or free paths. First test: a TikTok comedy clip turned into animals with the original voice (private test only, creator credited). Process written there as "Clip to animals: how it works".
 - **Rule:** every change gets a line in OWNER-WORK-LOG.md and an update in the system's own doc. This file is the map.
+
+## Repo split plan (owner approved 2026-12-15, 3:33 PM CT)
+Geary Town and Eritrean Doodles each get their own repository and full pipeline, connected to the one Studio review app.
+1. Owner creates empty private repos zerenaod-ux/geary-town and zerenaod-ux/eritrean-doodles (GitHub only lets him create repos).
+2. Move code, workflows, docs and data: Geary = kids_engine/, kids-film-gpu, kids-splice, kids-yt, kids-release-from-pages (shelfmade-dashboard) + kids_deliver, kids_publisher, kids queue/publish data (content-engine). Eritrean Doodles = data/eritrean-doodles/, from_clip.py, clip-fetch, ed-clip, voice tools, ERITREAN-DOODLES-PLAN.
+3. Secrets set in the new repos (Modal kids key, Geary YouTube key, Gemini, Buffer if used) with the owner, one at a time.
+4. Review app keeps a tab per channel; review cards for each channel open in its own repo.
+5. One full test run per channel (render, review card, approve, post) before the old copies are switched off. Old copies stay until the new run passes.
+6. Each repo gets README (what it is, how it runs, costs), docs/PIPELINE.md, docs/WORK-LOG.md, following the same layout as the existing systems.
