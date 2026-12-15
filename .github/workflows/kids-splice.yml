@@ -1,0 +1,31 @@
+name: kids-splice
+# Geary Town (2026-12-15): put a part re-render (kids-span-<ep>-<run>, frames a-b) into the last full film of an episode
+# and publish the fixed episode as kids-<ep>-<span run> (kids-deliver then files the review card). The video stream is
+# re-encoded once; the sound and the two Shorts are kept from the full film.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode', default: 'ep001'}
+      base: {description: 'full film release tag', default: 'kids-ep001-gpu-49463164939'}
+      span_run: {description: 'run id of the span re-render', default: '49470794479'}
+      span: {description: 'frames a-b that were re-rendered', default: '3724-4274'}
+permissions:
+  contents: write
+jobs:
+  splice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - env: {EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', RUN: '${{ inputs.span_run }}', SP: '${{ inputs.span }}'}
+        run: |
+          case "$EP$BASE$RUN" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac; case "$SP" in *[!0-9-]*) echo bad; exit 1;; esac
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', RUN: '${{ inputs.span_run }}', SP: '${{ inputs.span }}', R: '${{ github.repository }}'}
+        run: |
+          mkdir b s && gh release download "$BASE" -R "$R" -D b && gh release download "kids-span-$EP-$RUN" -R "$R" -D s -p film.mp4
+          A=${SP%-*}; Z=${SP#*-}
+          ffmpeg -v error -y -i b/$EP.mp4 -i s/film.mp4 -filter_complex "[0:v]trim=start_frame=0:end_frame=$((A-1)),setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=$Z,setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0,format=yuv420p[v]" -map "[v]" -map 0:a -c:v libx264 -preset veryfast -crf 16 -c:a copy -r 24 $EP.mp4
+          N0=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 b/$EP.mp4)
+          N1=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $EP.mp4)
+          echo "frames before $N0 after $N1"; test "$N0" = "$N1"
+          gh release create "kids-$EP-$RUN" $EP.mp4 b/$EP-short*.mp4 b/check.json b/timeline.json -R "$R" --prerelease --title "Geary Town $EP (frames $SP fixed) $RUN" --notes "Kids channel draft for owner review. Not posted."
