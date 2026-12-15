@@ -37,11 +37,31 @@ def windows(tl):
     return out
 
 
-def cut(src, t0, t1, out):
+def crop_x(tl, t0, t1):
+    """ffmpeg x expression for the tall crop. Default: the middle. An episode may list "short_crop": {action: 0..1}, the
+    centre of the tall window as a share of the frame width, per beat (2026-12-15, ep004: in the group shots Geary, Bea
+    and Dot stand apart, so the crop follows whoever talks)."""
+    try:
+        ep = json.loads((Path(__file__).resolve().parent / 'episodes' / (tl.get('id', '') + '.json')).read_text())
+        sc = ep.get('short_crop') or {}
+    except (OSError, ValueError):
+        sc = {}
+    if not sc: return '(iw-ih*9/16)/2'
+    segs = []
+    for b in tl['beats']:
+        a, e = max(float(b['start']), t0) - t0, min(float(b['end']), t1) - t0
+        if e <= 0 or a >= t1 - t0: continue
+        segs.append((e, float(sc.get(b['action'], .5))))
+    expr = 'iw*%.3f-ih*9/32' % (segs[-1][1] if segs else .5)
+    for e, f in reversed(segs[:-1]): expr = 'if(lt(t\\,%.3f)\\,iw*%.3f-ih*9/32\\,%s)' % (e, f, expr)
+    return 'max(0\\,min(iw-ih*9/16\\,%s))' % expr
+
+
+def cut(src, t0, t1, out, tl=None):
     d = t1 - t0
     # 2026-12-15: a real tall picture. The old cut put the wide frame inside a tall one with blur above and below, so
-    # Geary was tiny on a phone. Now the middle of the 3D frame (the camera keeps Geary there) is cropped tall.
-    vf = "[0:v]crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920:flags=lanczos,format=yuv420p[v]"
+    # Geary was tiny on a phone. Now a tall window of the 3D frame is cropped (the middle, or per beat, see crop_x).
+    vf = "[0:v]crop=ih*9/16:ih:%s:0,scale=1080:1920:flags=lanczos,format=yuv420p[v]" % (crop_x(tl, t0, t1) if tl else '(iw-ih*9/16)/2')
     af = 'afade=t=in:d=0.25,afade=t=out:st=%.3f:d=0.25,loudnorm=I=-16:TP=-1.5:LRA=11' % (d - .25)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % t0, '-t', '%.3f' % d, '-i', src, '-filter_complex', vf,
                     '-map', '[v]', '-map', '0:a', '-af', af, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
@@ -51,7 +71,7 @@ def cut(src, t0, t1, out):
 def main(src, timeline, outdir):
     tl = json.loads(Path(timeline).read_text()); Path(outdir).mkdir(parents=True, exist_ok=True)
     for name, t0, t1 in windows(tl):
-        o = str(Path(outdir) / (name + '.mp4')); cut(src, t0, t1, o); print('SHORT', o, t0, t1)
+        o = str(Path(outdir) / (name + '.mp4')); cut(src, t0, t1, o, tl); print('SHORT', o, t0, t1)
 
 
 if __name__ == '__main__':

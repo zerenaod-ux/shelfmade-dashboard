@@ -365,5 +365,37 @@
     ]
    ]
   }
- ]
+ ],
+ "short_crop": {
+  "open": 0.45,
+  "bea_arrive": 0.6,
+  "bea_hi": 0.42,
+  "plan": 0.42,
+  "hopup": 0.58,
+  "yes": 0.45,
+  "song": 0.42,
+  "drive1": 0.45,
+  "chant1": 0.6,
+  "ans1": 0.38,
+  "say1": 0.38,
+  "do1": 0.52,
+  "drive2": 0.48,
+  "chant2": 0.6,
+  "ans2": 0.6,
+  "do2": 0.45,
+  "sing": 0.5,
+  "song2": 0.5,
+  "drive3": 0.5,
+  "chant3": 0.42,
+  "ans3": 0.6,
+  "bigbea": 0.35,
+  "gift": 0.32,
+  "thanks": 0.6,
+  "carry": 0.6,
+  "friends": 0.35,
+  "recap": 0.45,
+  "ask_end": 0.3,
+  "party": 0.42,
+  "bye": 0.3
+ }
 }

@@ -1,0 +1,31 @@
+name: kids-recut-shorts
+# 2026-12-15: cut the Shorts again from a finished episode (e.g. after "short_crop" was added to its script) and publish
+# the episode with the new Shorts as kids-<ep>-<run id>, so kids-deliver files the review card. No rendering, no cost.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode', default: 'ep004'}
+      base: {description: 'release with <ep>.mp4, timeline.json, check.json', default: 'kids-ep004-gpu-49655350845'}
+permissions: {contents: write}
+jobs:
+  recut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}'}
+        run: case "$EP$BASE" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+      - run: |
+          command -v ffmpeg && exit 0
+          sudo rm -f /var/lib/man-db/auto-update
+          timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null 2>&1 && exit 0
+          timeout 180 sudo apt-get update -qq && timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}', BASE: '${{ inputs.base }}', R: '${{ github.repository }}'}
+        run: |
+          mkdir b && gh release download "$BASE" -R "$R" -D b -p "$EP.mp4" -p timeline.json -p check.json
+          python kids_engine/shorts.py b/$EP.mp4 b/timeline.json shorts
+          for f in shorts/*.mp4; do n=$(basename $f .mp4); mv $f "$EP-$n.mp4"; done
+          cp b/$EP.mp4 .
+          gh release create "kids-$EP-${{ github.run_id }}" $EP.mp4 $EP-short*.mp4 b/timeline.json b/check.json -R "$R" --prerelease --title "Geary Town $EP (Shorts re-cut) ${{ github.run_id }}" --notes "Kids channel draft for owner review. Not posted."
