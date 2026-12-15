@@ -120,7 +120,7 @@ def main(story_p, stills, out, preview=None):
     for s in shots:
         if s['still'] in cache: continue
         img = load_still(stills, s['still'])
-        mk = matte(img, Path(stills) / f"{s['still']}.mask.png") if s.get('breathe', True) else None
+        mk = matte(img, Path(stills) / f"{s['still']}.mask.png") if s.get('breathe', False) else None
         if mk is not None:
             mk = cv2.GaussianBlur(mk, (0, 0), 1.0)
         cache[s['still']] = (img, img, mk)
@@ -128,14 +128,14 @@ def main(story_p, stills, out, preview=None):
     if preview:
         for t in times:
             s = next(x for x in shots if x['t0'] <= t < x['t1']); img, ch, mk = cache[s['still']]
-            cv2.imwrite(f"{out}.p{t:05.2f}.jpg", frame(img, ch, mk, s.get('cam', 'push'), (t - s['t0']) / (s['t1'] - s['t0']), t, s.get('breathe', True)))
+            cv2.imwrite(f"{out}.p{t:05.2f}.jpg", frame(img, ch, mk, s.get('cam', 'push'), (t - s['t0']) / (s['t1'] - s['t0']), t, s.get('breathe', False)))
         print('previews', len(times)); return
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', str(tmpd / 'mix.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
                            '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', out], stdin=subprocess.PIPE)
     for t in times:
         s = next(x for x in shots if x['t0'] <= t < x['t1']); img, ch, mk = cache[s['still']]
-        ff.stdin.write(frame(img, ch, mk, s.get('cam', 'push'), (t - s['t0']) / (s['t1'] - s['t0']), t, s.get('breathe', True)).tobytes())
+        ff.stdin.write(frame(img, ch, mk, s.get('cam', 'push'), (t - s['t0']) / (s['t1'] - s['t0']), t, s.get('breathe', False)).tobytes())
     ff.stdin.close(); ff.wait()
     print(f'OK {out} {total:.1f} s, {len(shots)} shots')
     (Path(out).with_suffix('.shots.json')).write_text(json.dumps([{k: v for k, v in s.items()} for s in shots], indent=1))
