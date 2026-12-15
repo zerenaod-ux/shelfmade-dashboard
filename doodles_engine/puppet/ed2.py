@@ -1,4 +1,4 @@
-"""Eri-Doodles test 2 (2026-12-15): the Yonas Maynas clip (SARYAM) as 2D puppets with lip sync and actions.
+"""Eri-Doodles test 2/3 (2026-12-15): the Yonas Maynas clip (SARYAM) as 2D puppets with lip sync and actions.
 Audio: the clip's own voice (cleaned copy from test 1). Shots copy the clip's 21 cuts (data/eritrean-doodles/tests/ed1/
 shots.json) and the action in each real shot. Private test only.
 
@@ -18,6 +18,9 @@ CUTS = [0, 2.6, 10.8, 13.0, 15.367, 18.9, 20.333, 21.8, 26.0, 30.867, 33.8, 37.1
 
 
 # ------------------------------------------------------------------ audio: who speaks, how open the mouth is
+# (start s, end s, speaker) checked against the real video frames: the intro is music; at the end the boy shouts and
+# celebrates (his mouth is open in the clip) although the pitch reads low.
+OVERRIDE = [(0.0, 2.97, None), (66.67, 71.67, 'goat')]
 def analyse(clip):
     tmp = '/tmp/ed2_a16.wav'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', clip, '-vn', '-ac', '1', '-ar', '16000', tmp], check=True)
@@ -43,16 +46,62 @@ def analyse(clip):
         a = .65 if o[i] > sm[i - 1] else .35
         sm[i] = sm[i - 1] + a * (o[i] - sm[i - 1])
     sm[sm < .08] = 0
+    # test 3: syllable closures. A short dip in loudness inside speech closes the mouth for a moment (b, m, p, t...)
+    for i in range(2, n - 2):
+        if sm[i] > 0 and rms[i] < .55 * max(rms[i - 2:i + 3].max(), 1e-6) and rms[i] <= rms[i - 1] and rms[i] <= rms[i + 1]:
+            sm[i] *= .25
     # pitch over 0.4 s: boy is high (> ~285 Hz), the man low (< ~235 Hz); between: the shot decides
     who = []
     for i in range(n):
         v = f0[max(0, i - 6): i + 7]; v = v[v > 0]
         m = float(np.median(v)) if len(v) >= 3 else 0
         who.append('goat' if m > 285 else ('donkey' if 110 < m < 235 else None))
+    # test 3: per-line speakers. Fill gaps inside speech, take the majority over half a second, then drop lines shorter
+    # than 0.4 s (they join their neighbours). Checked against the real clip (who is on camera, whose lips move).
+    lab = list(who)
+    for i in range(n):
+        if lab[i] is None and sm[i] > 0:
+            for d in range(1, 12):
+                for j in (i - d, i + d):
+                    if 0 <= j < n and who[j]: lab[i] = who[j]; break
+                if lab[i]: break
+    maj = []
+    for i in range(n):
+        w = [x for x in lab[max(0, i - 7): i + 8] if x]
+        maj.append(max(set(w), key=w.count) if w else None)
+    segs = []
+    for i, x in enumerate(maj):
+        if segs and segs[-1][2] == x: segs[-1][1] = i + 1
+        else: segs.append([i, i + 1, x])
+    changed = True
+    while changed:
+        changed = False
+        for k, (a, b, x) in enumerate(segs):
+            if x is not None and b - a < 12 and len(segs) > 1:
+                nb = segs[k - 1] if k > 0 else segs[k + 1]
+                if nb[2] is not None:
+                    segs[k][2] = nb[2]; changed = True
+        merged = []
+        for sg in segs:
+            if merged and merged[-1][2] == sg[2]: merged[-1][1] = sg[1]
+            else: merged.append(list(sg))
+        segs = merged
+    # lines checked by eye against the real clip (pitch gets a shout or the music wrong)
+    for t0, t1, x in OVERRIDE:
+        f0, f1 = int(t0 * FPS), int(t1 * FPS)
+        cut = []
+        for a, b, y in segs:
+            if b <= f0 or a >= f1: cut.append([a, b, y]); continue
+            if a < f0: cut.append([a, f0, y])
+            if b > f1: cut.append([f1, b, y])
+        cut.append([f0, f1, x]); segs = sorted(cut)
+    who = [None] * n
+    for a, b, x in segs:
+        for i in range(a, b): who[i] = x
     shape = np.where(cen < 950, 1., np.where(cen > 2100, -1., 0.))
     sh = np.zeros(n)
     for i in range(1, n): sh[i] = sh[i - 1] + .3 * (shape[i] - sh[i - 1])
-    return sm, who, sh
+    return sm, who, sh, segs
 
 
 # ------------------------------------------------------------------ sets
@@ -150,26 +199,26 @@ def shot(i, t):
     if i == 6:   # boy with the bottle
         g = dict(G, fa=(12, -112), ba=(-12, 108), hold_f='bottle', look=(.4, .7), tilt=6); return 'kitchen', (700, 1150, 2.3), [('goat', g)], 'goat'
     if i == 7:   # wide: the man bends at the cooler, the boy waits with the bottle
-        k = keyed([(0, dict(lean=38, fa=(-8, 8))), (2.6, dict(lean=38, fa=(-8, 8))), (3.4, dict(lean=0, fa=(10, 10)))], t)
-        return 'kitchen', (560, 1150, 1.08), [('donkey', dict(D, x=430, **k)), ('goat', dict(G, x=740, hold_f='bottle', fa=(40, 30), look=(-.8, 0)))], 'donkey'
+        k = keyed([(0, dict(lean=28, fa=(-8, 8))), (2.6, dict(lean=28, fa=(-8, 8))), (3.4, dict(lean=0, fa=(10, 10)))], t)
+        return 'kitchen', (560, 1150, 1.08), [('donkey', dict(D, x=330, **k, look=(.8, .3), turn=.5)), ('goat', dict(G, x=850, hold_f='bottle', fa=(40, 30), look=(.9, 0), turn=.7))], 'donkey'
     if i == 8:   # the man sits on the barrel, the boy hands him the bottle
         hand_t = 1.6
         g = keyed([(0, dict(fa=(25, 20))), (hand_t, dict(fa=(85, 5)))], t)
         d = keyed([(0, dict(fa=(10, 20))), (hand_t, dict(fa=(70, 10))), (hand_t + 1.2, dict(fa=(110, 70)))], t)
         gh = 'bottle' if t < hand_t + .15 else None; dh = 'bottle' if t >= hand_t + .15 else None
-        return 'kitchen', (520, 1150, 1.12), [('donkey', dict(D, x=300, y=1580, sit=1, **d, hold_f=dh, look=(.7, .1))),
-                                             ('goat', dict(G, x=720, **g, hold_f=gh, look=(-.7, -.2)))], 'donkey'
+        return 'kitchen', (520, 1150, 1.12), [('donkey', dict(D, x=300, y=1580, sit=1, **d, hold_f=dh, look=(.8, .1), turn=.6)),
+                                             ('goat', dict(G, x=720, **g, hold_f=gh, look=(.9, -.2), turn=.7))], 'donkey'
     if i == 9:   # boy surprised
         k = keyed([(0, dict(wide=1.0, brow=0)), (.4, dict(wide=1.25, brow=1.0))], t)
-        return 'kitchen', (700, 1120, 2.5), [('goat', dict(G, **k, look=(-.3, -.1)))], 'goat'
+        return 'kitchen', (700, 1120, 2.5), [('goat', dict(G, **k, look=(.45, -.1), turn=.3))], 'goat'
     if i == 10:  # the man points at the boy, bottle in the other hand
         k = keyed([(0, dict(fa=(20, 20))), (.5, dict(fa=(88, 5))), (2.4, dict(fa=(88, 5))), (3.2, dict(fa=(70, 30)))], t)
         return 'kitchen', (470, 900, 1.75), [('donkey', dict(D, **k, ba=(20, 60), hold_b='bottle', brow=-.6, look=(.8, 0)))], 'donkey'
     if i == 11:  # boy explains
         tl = 4 * math.sin(t * 3.1)
-        return 'kitchen', (700, 1130, 2.4), [('goat', dict(G, tilt=tl, fa=(18 + 10 * math.sin(t * 2.3), 40 + 25 * math.sin(t * 3.1)), look=(-.5, 0)))], 'goat'
+        return 'kitchen', (700, 1130, 2.4), [('goat', dict(G, tilt=tl, fa=(8 + 6 * math.sin(t * 2.3), 30 + 18 * math.sin(t * 3.1)), look=(.5, 0), turn=.35))], 'goat'
     if i == 12:  # boy "ooh"
-        return 'kitchen', (700, 1110, 2.6), [('goat', dict(G, wide=1.2, brow=.8, look=(-.4, -.2)))], 'goat'
+        return 'kitchen', (700, 1110, 2.6), [('goat', dict(G, wide=1.2, brow=.8, look=(.45, -.2), turn=.3))], 'goat'
     if i == 13:  # the man doubts it: one brow up, slow head tilt
         k = keyed([(0, dict(tilt=0, brow2=0, squint=0)), (1.2, dict(tilt=-6, brow2=1.0, brow=-.5, squint=.5)), (5.5, dict(tilt=5, brow2=1.0, brow=-.5, squint=.6)), (7.2, dict(tilt=0))], t)
         z = 2.2 + .25 * ease(t / 7.2)
@@ -182,9 +231,9 @@ def shot(i, t):
         d = keyed([(0, dict(fa=(-5, 80))), (1.0, dict(fa=(60, 10))), (give, dict(fa=(70, 5))), (give + 1.0, dict(fa=(10, 10)))], t)
         g = keyed([(0, dict(fa=(15, 20))), (give - .4, dict(fa=(80, 10))), (give + 1.0, dict(fa=(60, 70)))], t)
         dm = 'money' if .9 < t < give + .1 else None; gm = 'money' if t >= give + .1 else None
-        return 'kitchen', (560, 1150, 1.15), [('donkey', dict(D, x=400, **d, hold_f=dm, look=(.8, .2))), ('goat', dict(G, x=720, **g, hold_f=gm, look=(-.7, -.1), wide=1.15))], 'donkey'
+        return 'kitchen', (560, 1150, 1.15), [('donkey', dict(D, x=400, **d, hold_f=dm, look=(.8, .2), turn=.6)), ('goat', dict(G, x=720, **g, hold_f=gm, look=(.9, -.15), wide=1.15, turn=.8))], 'donkey'
     if i == 16:  # the boy looks at the money
-        return 'kitchen', (600, 1050, 1.45), [('donkey', dict(D, x=420, look=(.8, .4), brow=.3)), ('goat', dict(G, x=720, fa=(12, -110), ba=(-12, 106), hold_f='money', look=(.3, .8)))], 'donkey'
+        return 'kitchen', (600, 1050, 1.45), [('donkey', dict(D, x=420, look=(.8, .4), brow=.3, turn=.6)), ('goat', dict(G, x=720, fa=(12, -110), ba=(-12, 106), hold_f='money', look=(.5, .6), turn=.5))], 'donkey'
     if i == 17:  # boy counts the money, nodding
         nod = 4 * math.sin(t * 5)
         k = dict(fa=(12 + 6 * math.sin(t * 6), -110), ba=(-12 + 5 * math.sin(t * 6), 106))
@@ -208,6 +257,36 @@ def shot(i, t):
 
 
 # ------------------------------------------------------------------ render
+def two_shot(chars):
+    """Both characters in the kitchen, facing each other; the one the shot was about keeps its pose."""
+    have = {k: dict(p) for k, p in chars}
+    d = have.get('donkey', dict(look=(.8, .1)))
+    g = have.get('goat', dict(look=(.9, 0)))
+    d.update(x=330, y=1600, s=.85, face=1, turn=.55, look=(.85, d.get('look', (.8, 0))[1]))
+    g.update(x=830, y=1600, s=.85, face=-1, turn=.65, look=(.9, g.get('look', (.9, 0))[1]))
+    d['bounce'] = 0; g['bounce'] = 0
+    return 'kitchen', (560, 1120, 1.18), [('donkey', d), ('goat', g)]
+
+
+def plan_two_shots(A):
+    """Frames where a line's speaker is not in the shot (kitchen shots only, overlap of 0.6 s or more)."""
+    mouth, who, shp, segs = A
+    n = len(mouth); two = [False] * n
+    for a, b, spk in segs:
+        if spk is None: continue
+        for k in range(len(CUTS) - 1):
+            f0, f1 = max(a, int(CUTS[k] * FPS)), min(b, int(CUTS[k + 1] * FPS))
+            if f1 - f0 < 18: continue
+            setname, _, chars, _ = shot(k, (f0 + f1) / 2 / FPS - CUTS[k])
+            names = [c[0] for c in chars]
+            if setname == 'kitchen' and names and spk not in names and float(np.mean(mouth[f0:f1] > 0)) > .3:
+                for f in range(f0, f1): two[f] = True
+    return two
+
+
+TWO = []
+
+
 def blink_at(t, seed):
     r = random.Random(seed); s = .8
     while s < END + 5:
@@ -218,7 +297,7 @@ def blink_at(t, seed):
 
 def frame(fi, A):
     t = fi / FPS
-    mouth, who, shp = A
+    mouth, who, shp, segs = A
     i = max(k for k in range(len(CUTS) - 1) if CUTS[k] <= t) if t < END else None
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ctx = cairo.Context(surf)
     ctx.set_antialias(cairo.ANTIALIAS_GOOD)
@@ -233,6 +312,8 @@ def frame(fi, A):
     setname, (cx, cy, z), chars, default = shot(i, lt)
     fi_ = min(fi, len(mouth) - 1)
     speaker = who[fi_] or default
+    if TWO[fi_]:   # test 3: the speaker is off screen in this shot, so show both (the shot's action stays)
+        setname, (cx, cy, z), chars = two_shot(chars)
     ctx.save(); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-cx, -cy)
     (kitchen if setname == 'kitchen' else stairs)(ctx)
     ctx.restore()
@@ -261,6 +342,10 @@ def frame(fi, A):
 def main():
     clip, audio, out = sys.argv[1:4]
     A = analyse(clip)
+    TWO[:] = plan_two_shots(A)
+    if '--lines' in sys.argv:
+        for a, b, x in A[3]: print(f'{a / FPS:6.2f}-{b / FPS:6.2f} {x}')
+        print('two-shot seconds:', round(sum(TWO) / FPS, 1)); return
     total = int(round((END + CARD) * FPS))
     if '--frames' in sys.argv:
         d = sys.argv[sys.argv.index('--png') + 1]; os.makedirs(d, exist_ok=True)

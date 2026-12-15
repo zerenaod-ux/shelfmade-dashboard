@@ -11,7 +11,7 @@ import cairocffi as cairo
 
 DEFAULTS = dict(x=540, y=1600, s=1.0, face=1, lean=0., tilt=0., fa=(5, 10), ba=(-5, 10), fl=(0, 0), bl=(0, 0),
                 sit=0., brow=0., brow2=None, wide=1.0, squint=0., look=(0.3, 0.), blink=0., mouth=0., mshape=0.,
-                hold_f=None, hold_b=None, bounce=0., talk=0.)
+                hold_f=None, hold_b=None, bounce=0., talk=0., turn=0.)
 
 
 def lerp(a, b, u):
@@ -183,9 +183,10 @@ def donkey(ctx, p):
         ellipse(ctx, hcx + ex_, hcy - 205, 38, 115, rot); fill_stroke(ctx, FUR, 5)
         ellipse(ctx, hcx + ex_, hcy - 198, 20, 85, rot); ctx.set_source_rgb(*rgb('#D8A2A2')); ctx.fill()
     ellipse(ctx, hcx, hcy, 118, 150, -8); fill_stroke(ctx, FUR, 6)                                   # head
-    ellipse(ctx, hcx + 40, hcy + 95, 95, 74, -10); fill_stroke(ctx, MUZ, 5)                           # muzzle
+    tw = 24 * p['turn']   # 2026-12-15 test 3: the face turns toward the other character
+    ellipse(ctx, hcx + 40 + tw, hcy + 95, 95, 74, -10); fill_stroke(ctx, MUZ, 5)                      # muzzle
     for nx_ in (10, 78):
-        ellipse(ctx, hcx + nx_, hcy + 78, 13, 9, -10); ctx.set_source_rgb(*rgb('#3A2B2A')); ctx.fill()
+        ellipse(ctx, hcx + nx_ + tw * 1.2, hcy + 78, 13, 9, -10); ctx.set_source_rgb(*rgb('#3A2B2A')); ctx.fill()
     # beanie
     ctx.move_to(hcx - 122, hcy - 95); ctx.curve_to(hcx - 115, hcy - 245, hcx + 120, hcy - 255, hcx + 122, hcy - 105)
     ctx.close_path(); fill_stroke(ctx, '#4C4F58', 6)
@@ -195,10 +196,10 @@ def donkey(ctx, p):
         ctx.move_to(hcx + i * 21, hcy - 125); ctx.line_to(hcx + i * 21, hcy - 87); ctx.stroke()
     # eyes and brows
     for ex_, br in ((-25, p['brow']), (65, p['brow2'] if p['brow2'] is not None else p['brow'])):
-        draw_eye(ctx, hcx + ex_, hcy - 2, 30, 36, p['look'], p['blink'], p['wide'], p['squint'], FUR)
-        ctx.move_to(hcx + ex_ - 28, hcy - 52 - 14 * br + 4 * (ex_ < 0)); ctx.line_to(hcx + ex_ + 26, hcy - 56 - 14 * br - 6 * (ex_ < 0))
+        draw_eye(ctx, hcx + ex_ + tw * .8, hcy - 2, 30 * (1 - .12 * p['turn'] * (ex_ < 0)), 36, p['look'], p['blink'], p['wide'], p['squint'], FUR)
+        ctx.move_to(hcx + ex_ + tw * .8 - 28, hcy - 52 - 14 * br + 4 * (ex_ < 0)); ctx.line_to(hcx + ex_ + tw * .8 + 26, hcy - 56 - 14 * br - 6 * (ex_ < 0))
         ctx.set_source_rgb(*rgb('#3D3940')); ctx.set_line_width(11); ctx.stroke()
-    draw_mouth(ctx, hcx + 44, hcy + 135, 82, p['mouth'], p['mshape'])
+    draw_mouth(ctx, hcx + 44 + tw * 1.2, hcy + 135, 82, p['mouth'], p['mshape'])
     ctx.restore()
     # front arm on top
     sh = (100, top + 35); a = p['fa']
@@ -242,13 +243,14 @@ def goat(ctx, p):
         ctx.curve_to(hcx + side * 66, hcy - 128, hcx + side * 60, hcy - 108, hcx + side * 58, hcy - 82); ctx.close_path(); fill_stroke(ctx, '#C9A06C', 4)
     ellipse(ctx, hcx, hcy, 100, 104); fill_stroke(ctx, FUR, 6)
     ellipse(ctx, hcx - 50, hcy - 52, 30, 22, -20); ctx.set_source_rgb(*rgb('#D9B48E')); ctx.fill()   # patch
-    ellipse(ctx, hcx + 8, hcy + 52, 58, 42); fill_stroke(ctx, '#F8E6DC', 4)                          # muzzle
-    ellipse(ctx, hcx + 8, hcy + 30, 14, 9); ctx.set_source_rgb(*rgb('#C98A8A')); ctx.fill()          # nose
+    tw = 22 * p['turn']
+    ellipse(ctx, hcx + 8 + tw, hcy + 52, 58, 42); fill_stroke(ctx, '#F8E6DC', 4)                     # muzzle
+    ellipse(ctx, hcx + 8 + tw * 1.2, hcy + 30, 14, 9); ctx.set_source_rgb(*rgb('#C98A8A')); ctx.fill()   # nose
     for ex_, br in ((-40, p['brow']), (50, p['brow2'] if p['brow2'] is not None else p['brow'])):
-        draw_eye(ctx, hcx + ex_, hcy - 12, 27, 32, p['look'], p['blink'], p['wide'], p['squint'], FUR)
-        ctx.move_to(hcx + ex_ - 22, hcy - 56 - 14 * br); ctx.line_to(hcx + ex_ + 22, hcy - 60 - 14 * br)
+        draw_eye(ctx, hcx + ex_ + tw * .8, hcy - 12, 27 * (1 - .12 * p['turn'] * (ex_ < 0)), 32, p['look'], p['blink'], p['wide'], p['squint'], FUR)
+        ctx.move_to(hcx + ex_ + tw * .8 - 22, hcy - 56 - 14 * br); ctx.line_to(hcx + ex_ + tw * .8 + 22, hcy - 60 - 14 * br)
         ctx.set_source_rgb(*rgb('#9C8A78')); ctx.set_line_width(8); ctx.stroke()
-    draw_mouth(ctx, hcx + 8, hcy + 62, 56, p['mouth'], p['mshape'])
+    draw_mouth(ctx, hcx + 8 + tw * 1.2, hcy + 62, 56, p['mouth'], p['mshape'])
     ctx.restore()
     a = p['fa']
     e, hnd, r2 = limb(ctx, 70, top + 25, a[0], a[1], 115, 105, 44, 40, JACKET, JACKET)
