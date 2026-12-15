@@ -1,0 +1,386 @@
+{
+ "id": "ep003",
+ "slug": "shapestops",
+ "title": "Bea's Shape Stops",
+ "badge": "Learn Your Shapes",
+ "type": "shape",
+ "lesson": "shape",
+ "problem": "Bea has a new bus route with shape signs",
+ "place": "Main Street",
+ "helpers": [
+  "bea"
+ ],
+ "beats": [
+  {
+   "action": "open",
+   "speaker": "geary",
+   "say": "Hi friends! Let's find shapes today!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "boop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "bea_arrive",
+   "speaker": "narrator",
+   "say": "Beep beep! Here comes Bea the Bus!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "honk",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "bea_hi",
+   "speaker": "bea",
+   "say": "Hi Geary! I have a new route!",
+   "hold": 0.5
+  },
+  {
+   "action": "route",
+   "speaker": "bea",
+   "say": "Every stop has a shape sign.",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "sparkle",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "hopup",
+   "speaker": "geary",
+   "say": "Can I ride on your roof rack?",
+   "hold": 0.4
+  },
+  {
+   "action": "yes",
+   "speaker": "bea",
+   "say": "Yes! Hold on tight!",
+   "hold": 2.2,
+   "sfx": [
+    [
+     "boing",
+     0.5
+    ]
+   ]
+  },
+  {
+   "action": "song",
+   "speaker": "narrator",
+   "say": "Beep, beep! Round the town. What shape is found?",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "drive1",
+   "speaker": "narrator",
+   "say": "First stop!",
+   "hold": 3.4,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant1",
+   "speaker": "narrator",
+   "say": "Beep, beep! What shape is found?",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans1",
+   "speaker": "geary",
+   "say": "A circle! Round like a wheel!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "draw1",
+   "speaker": "geary",
+   "say": "Draw a circle with your finger!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "sparkle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "action": "drive2",
+   "speaker": "narrator",
+   "say": "Next stop!",
+   "hold": 3.4,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant2",
+   "speaker": "narrator",
+   "say": "Beep, beep! What shape is found?",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans2",
+   "speaker": "bea",
+   "say": "A square! Four sides, all the same!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "draw2",
+   "speaker": "geary",
+   "say": "Draw a square with your finger!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "sparkle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "action": "song2",
+   "speaker": "narrator",
+   "say": "Beep, beep! Round the town!",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "drive3",
+   "speaker": "narrator",
+   "say": "Next stop!",
+   "hold": 3.4,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant3",
+   "speaker": "narrator",
+   "say": "Beep, beep! What shape is found?",
+   "hold": 1.4,
+   "ask": true,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans3",
+   "speaker": "geary",
+   "say": "A triangle! One, two, three points!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "draw3",
+   "speaker": "geary",
+   "say": "Draw a triangle with your finger!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "sparkle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "action": "drive4",
+   "speaker": "narrator",
+   "say": "One more stop!",
+   "hold": 3.4,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant4",
+   "speaker": "narrator",
+   "say": "Beep, beep! What shape is found?",
+   "hold": 1.4,
+   "ask": true,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans4",
+   "speaker": "bea",
+   "say": "A star! It twinkles!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "draw4",
+   "speaker": "geary",
+   "say": "Draw a star with your finger!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "sparkle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "action": "twist",
+   "speaker": "bea",
+   "say": "Wait! One last stop!",
+   "hold": 3.0,
+   "sfx": [
+    [
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "heart",
+   "speaker": "geary",
+   "say": "A heart shape! For you, Bea!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "draw5",
+   "speaker": "bea",
+   "say": "Draw a heart with me!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "sparkle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "action": "love",
+   "speaker": "bea",
+   "say": "Thank you, Geary! You are kind.",
+   "hold": 1.0
+  },
+  {
+   "action": "recap",
+   "speaker": "narrator",
+   "say": "Circle, square, triangle, star, heart!",
+   "hold": 3.6
+  },
+  {
+   "action": "ask_end",
+   "speaker": "geary",
+   "say": "Which shape do you like best?",
+   "hold": 0.8,
+   "ask": true
+  },
+  {
+   "action": "party",
+   "speaker": "bea",
+   "say": "Everybody honk and dance!",
+   "hold": 14.0,
+   "sfx": [
+    [
+     "honk",
+     1.0
+    ],
+    [
+     "boing",
+     5.0
+    ],
+    [
+     "honk",
+     9.0
+    ],
+    [
+     "boing",
+     13.0
+    ]
+   ],
+   "music": "up"
+  },
+  {
+   "action": "bye",
+   "speaker": "geary",
+   "say": "Bye bye! See you in Geary Town!",
+   "hold": 4.6,
+   "sfx": [
+    [
+     "chime",
+     0.6
+    ]
+   ]
+  }
+ ],
+ "shorts": []
+}
