@@ -1,0 +1,67 @@
+name: doodles-storybook
+# Daily Doodles STORYBOOK Short (owner 2026-12-15 7:50 AM CT approved the style). Free: LLM story (llm.py), Kaggle stills
+# (FLUX.2 klein, stills only), Kokoro narrator and render on this runner. Output: release doodles-sb-<id> -> review card.
+on:
+  schedule:
+    - cron: '17 8 * * *'    # 2:17 AM CT
+  workflow_dispatch:
+    inputs:
+      queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
+permissions:
+  contents: write
+concurrency: {group: doodles-storybook, cancel-in-progress: false}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          command -v ffmpeg >/dev/null || { timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+          pip install --quiet numpy opencv-python-headless soundfile kokoro-onnx==0.6.1 kaggle six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode
+      - name: Write today's story
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          python doodles_engine/storybook/daily.py write work | tee write.log
+          echo "SB_ID=$(grep '^SB_ID=' write.log | cut -d= -f2)" >> $GITHUB_ENV
+      - name: Save the stills jobs (Kaggle reads them from the repo)
+        run: |
+          git config user.name 'doodles-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add doodles_engine/cutout/sb/$SB_ID.json data/doodles/storybook-history.json
+          git commit -qm "doodles storybook: story $SB_ID"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
+          sleep 20
+      - name: Stills on Kaggle (free GPU)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          QMIN: ${{ inputs.queue_min || '90' }}
+        run: |
+          mkdir -p k st
+          sed "s#^JOBS = 'stills_jobs.json'#JOBS = 'sb/$SB_ID.json'#" doodles_engine/cutout/stills_kernel.py > k/stills_kernel.py && grep -n '^JOBS' k/stills_kernel.py
+          echo '{"id":"minddoodles/doodles-storybook","title":"doodles storybook","code_file":"stills_kernel.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}' > k/kernel-metadata.json
+          kaggle kernels push -p k
+          t0=$(date +%s)
+          while true; do
+            sleep 45; s=$(kaggle kernels status minddoodles/doodles-storybook 2>&1 | tail -1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
+            case "$s" in *complete*) break;; *error*|*cancel*|*fail*) kaggle kernels output minddoodles/doodles-storybook -p st || true; tail -40 st/*.log 2>/dev/null; exit 1;; esac
+            if echo "$s" | grep -q queued && [ $(( $(date +%s) - t0 )) -gt $(( QMIN * 60 )) ]; then echo "queued too long"; exit 1; fi
+          done
+          kaggle kernels output minddoodles/doodles-storybook -p st
+          d=st/out; [ -d "$d" ] || d=st; mkdir -p stills; cp $d/*.png stills/; ls stills
+      - name: Render
+        run: |
+          python doodles_engine/storybook/daily.py check work stills
+          python doodles_engine/storybook/make.py work/story.json stills work/final.mp4
+          python doodles_engine/storybook/daily.py pack work work/final.mp4
+      - name: Release (opens the Doodles review card)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cd stills && zip -q ../stills.zip *.png && cd ..
+          gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"

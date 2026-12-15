@@ -26,7 +26,11 @@ for jb in J['jobs']:
         if os.path.exists(out): continue
         t = time.time()
         src = ref
-        if jb.get('src'):   # edit another approved still (e.g. a pose) instead of the reference frame
+        if jb.get('src_out'):   # 2026-12-15 storybook: edit a picture made earlier in THIS run (the scene's master)
+            sp = f"{OUT}/{jb['src_out']}.png"
+            if not os.path.exists(sp): print('skip', jb['name'], 'no', jb['src_out'], flush=True); continue
+            src = Image.open(sp).convert('RGB')
+        elif jb.get('src'):   # edit another approved still (e.g. a pose) instead of the reference frame
             sp = '/kaggle/working/' + os.path.basename(jb['src'])
             if not os.path.exists(sp): urllib.request.urlretrieve(RAW + jb['src'], sp)
             src = Image.open(sp).convert('RGB')
