@@ -89,7 +89,12 @@ def main(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     if os.environ.get('YT_CHECK') == '1':   # key check only: token works and belongs to Geary Town; uploads nothing
         if not os.environ.get('YT_REFRESH_TOKEN_GEARY'): print('CHECK: no YT_REFRESH_TOKEN_GEARY secret'); return 1
-        access = token(); check_channel(access); print('CHECK OK: the key works and belongs to Geary Town', CHANNEL); return 0
+        access = token(); check_channel(access); print('CHECK OK: the key works and belongs to Geary Town', CHANNEL)
+        ids = os.environ.get('YT_STATUS_IDS', '')
+        if ids:
+            with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + ids, headers={'Authorization': 'Bearer ' + access}) as r:
+                for it in json.load(r).get('items', []): print('STATUS', it['id'], it['status'].get('privacyStatus'), it['status'].get('publishAt'))
+        return 0
     state = load(STATE, {'done': {}})
     if os.environ.get('YT_RESCHEDULE'):   # "id=2026-12-15T21:40:00Z,id=..." -> private, goes public at that time; "id=public" -> public now
         access = token(); check_channel(access)

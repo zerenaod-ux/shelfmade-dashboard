@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       check: {description: 'key check only (uploads nothing)', default: '0'}
+      status_ids: {description: 'with check=1: print privacy and publish time of these video ids', default: ''}
       shorts_now: {description: 'episode tag: post its Shorts public now', default: ''}
       reschedule: {description: 'id=ISO time,... (private until then) or id=public', default: ''}
 permissions:
@@ -26,6 +27,7 @@ jobs:
           YT_REFRESH_TOKEN_GEARY: ${{ secrets.YT_REFRESH_TOKEN_GEARY }}
           PUBLISH_LIVE: '1'
           YT_CHECK: ${{ inputs.check || '0' }}
+          YT_STATUS_IDS: ${{ inputs.status_ids }}
           YT_SHORTS_NOW: ${{ inputs.shorts_now }}
           YT_RESCHEDULE: ${{ inputs.reschedule }}
         run: python kids_engine/yt_kids.py
