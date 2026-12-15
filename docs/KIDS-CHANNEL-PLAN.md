@@ -259,3 +259,18 @@ Everything else (scripts, 3D, voice, music, checks, Shorts, compilations, schedu
 * [vidIQ: how made for kids channels make money](https://www.vidiq.com/blog/post/make-money-kids-youtube-channel)
 * [Tubefilter: top 50 channels, week of Nov 16, 2025](https://www.tubefilter.com/2025/11/17/top-50-most-viewed-youtube-channels-week-of-11-16-2025/)
 * [Wikipedia: Gecko's Garage](https://en.wikipedia.org/wiki/Gecko%27s_Garage)
+
+## 16. What is working now (research, 2026-12-14)
+
+* **Character-led stories beat plain facts.** Repeatable formats (lessons inside a story, simple animation) built the biggest kids channels. Teach one thing per video, name it in the title, wrap it in a story or song, repeat the key word, and keep the same opening and characters. (AIR Media-Tech, Nov 2026)
+* **Calm, not hyper.** The AAP notes Ms. Rachel works through call-and-response, repetition, slow pacing and songs, and that experts have criticized very fast pacing. Calm and bedtime content is a fast-growing niche. YouTube's kids Shorts rules ask for a calm pace and no rapid cuts.
+* **3D is growing.** Studios report 3D series with a full world (not just a mascot) growing faster.
+* **Long videos first for a new channel.** In AIR's study of 18,000 channels, small kids channels posting only long videos had a median of 60,100 subscribers vs 36,750 for those mixing in Shorts. Shorts help once the channel is big (21+ Shorts a month brought 41% of revenue for large channels).
+* **Rules that cost money if broken:** no mass-produced or template videos (including AI templates), nothing showing young-looking characters in distress with shock or disgust (since March 2026), no fake learning claims, made for kids on every video.
+* **What we do:** ep001 already follows this: one lesson (count to five) said many times, 3 viewer questions with 2 s pauses, kind characters, calm pace, same opening and goodbye. Every new episode must keep these and stay a real, different story.
+
+## 17. Rendering (2026-12-14)
+
+* **Geary Town has its own Modal account** (workspace gearytownkids, spend limit $0, usage limit $30, set by Naod). Workflow `kids-film-gpu.yml` uses secrets `MODAL_KIDS_TOKEN_ID` and `MODAL_KIDS_TOKEN_SECRET`, only there. Every frame at 1920x1080 on up to 10 L4 GPUs (`kids_engine/modal_film.py`). L4 costs $0.000206 per GPU second; the log prints the cost of each run.
+* **Free CPU path stays** (`kids-film-cpu.yml`) as the fallback when the credit is used up.
+* **Kaggle:** about 30 free GPU hours a week, but on Dec 14 its GPU queue stayed "queued" for 90 minutes on both Doodles runs, so it is a backup only, not the main path. Doodles already uses Naod's Kaggle account.
