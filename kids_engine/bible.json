@@ -1,0 +1,31 @@
+{
+ "channel": "Geary Town",
+ "handle": "@GearyTown",
+ "ages": "2 to 5",
+ "colors": {"geary": "#FF8A1F", "sky": "#4FC3F7", "grass": "#7ED957", "sun": "#FFD93D", "cream": "#FFF6E6", "navy": "#1E2A4A"},
+ "voices": {
+  "narrator": {"kokoro": "af_heart", "speed": 0.88},
+  "geary": {"kokoro": "am_puck", "speed": 0.92},
+  "bea": {"kokoro": "af_bella", "speed": 0.9},
+  "dot": {"kokoro": "am_echo", "speed": 0.88},
+  "flash": {"kokoro": "am_fenrir", "speed": 0.95},
+  "crane": {"kokoro": "bf_emma", "speed": 0.86},
+  "pippop": {"kokoro": "af_sky", "speed": 0.98}
+ },
+ "characters": {
+  "geary": "Small round orange robot with a gear rim, big friendly eyes, a tool belt and wheels for feet. Curious, kind, never gives up. Says: Let's figure it out!",
+  "bea": "Yellow school bus with rosy round headlight eyes. Warm, organized, loves counting.",
+  "dot": "Small green bulldozer. Strong but shy, learning to be brave.",
+  "flash": "Red fire truck with a curly ladder. Fast, a bit impatient, very brave.",
+  "crane": "Mama Crane, a tall blue crane. Calm, wise, tells short stories.",
+  "pippop": "Pip and Pop, two tiny delivery scooters (twins). Silly and giggly."
+ },
+ "places": ["Party Park", "Main Street", "the Pond", "the Bridge", "the Farm Lane", "the Station", "the Garage", "the Hill", "the Playground", "the Market"],
+ "lesson_types": {"count": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+                  "color": ["red", "blue", "yellow", "green", "orange", "purple", "pink"],
+                  "shape": ["circle", "square", "triangle", "star", "heart", "rectangle"],
+                  "feeling": ["brave", "kind", "patient", "sharing", "calm"],
+                  "how": ["crane lifts", "bus door", "fire ladder", "bulldozer blade", "traffic light"]},
+ "rules": {"max_words_per_sentence": 8, "lesson_repeats": 3, "questions": [2, 3], "ask_pause_s": 2.0,
+           "seconds": [180, 240], "banned": ["scary", "hurt", "die", "blood", "monster", "kill", "stupid", "hate", "buy", "shop now"]}
+}

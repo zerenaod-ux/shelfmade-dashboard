@@ -1,0 +1,39 @@
+"""Geary Town Shorts cutter (2026-12-15): cuts vertical 1080x1920 Shorts out of a finished episode, so a Short costs no
+extra rendering. Each Short is a window of beats from the episode JSON "shorts" ([from beat, to beat]). The middle of the
+16:9 picture (a 4:3 crop, where the camera keeps Geary) fills the width; a soft blurred copy of the same picture fills
+the space above and below. Sound fades in and out over 0.25 s and is set to -16 LUFS.
+Usage: python kids_engine/shorts.py episode.mp4 timeline.json OUTDIR   -> OUTDIR/short1.mp4, short2.mp4 ..."""
+import json, subprocess, sys
+from pathlib import Path
+
+MAX_SECONDS = 59.0
+
+
+def windows(tl):
+    """[(name, t0, t1)] from the timeline; each Short is kept under 60 s."""
+    B = {b['action']: b for b in tl['beats']}; out = []
+    for k, (a, b) in enumerate(tl.get('shorts', [])):
+        t0 = max(0., B[a]['start'] - .2); t1 = min(B[b]['end'], t0 + MAX_SECONDS, tl['seconds'])
+        if t1 - t0 < 8: raise ValueError('short %d is too short (%.1f s)' % (k + 1, t1 - t0))
+        out.append(('short%d' % (k + 1), round(t0, 3), round(t1, 3)))
+    return out
+
+
+def cut(src, t0, t1, out):
+    d = t1 - t0
+    vf = ('[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-.04[bg];'
+          '[b]crop=ih*4/3:ih,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,format=yuv420p[v]')
+    af = 'afade=t=in:d=0.25,afade=t=out:st=%.3f:d=0.25,loudnorm=I=-16:TP=-1.5:LRA=11' % (d - .25)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % t0, '-t', '%.3f' % d, '-i', src, '-filter_complex', vf,
+                    '-map', '[v]', '-map', '0:a', '-af', af, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
+                    '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], check=True)
+
+
+def main(src, timeline, outdir):
+    tl = json.loads(Path(timeline).read_text()); Path(outdir).mkdir(parents=True, exist_ok=True)
+    for name, t0, t1 in windows(tl):
+        o = str(Path(outdir) / (name + '.mp4')); cut(src, t0, t1, o); print('SHORT', o, t0, t1)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

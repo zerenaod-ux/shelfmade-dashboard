@@ -1,0 +1,113 @@
+name: kids-film-cpu
+# Geary Town (kids channel, 2026-12-15): one episode on FREE GitHub CPU runners, at LOW priority. Modeled on ht3d-film-cpu.
+# script check -> voices (Kokoro) -> a few CPU jobs render frame ranges on twos -> join + music + sound effects
+# -> 2 vertical Shorts cut from the episode -> checks -> a review-only prerelease. Nothing is posted.
+# Low priority: max_parallel (default 2, at most 4) keeps most of the 20 free runners for the other systems.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode (kids_engine/episodes/<episode>.json)', default: 'ep001'}
+      samples: {description: 'render samples', default: '12'}
+      chunks: {description: 'frame ranges (jobs in all)', default: '8'}
+      max_parallel: {description: 'jobs at the same time (low priority: 1 to 4)', default: '2'}
+      frames: {description: 'optional: only these frames (comma list) for a look check, no film', default: ''}
+concurrency: {group: kids-film, cancel-in-progress: false}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      idx: ${{ steps.plan.outputs.idx }}
+      n: ${{ steps.plan.outputs.n }}
+      par: ${{ steps.plan.outputs.par }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {EP: '${{ inputs.episode }}'}
+        run: |
+          case "$EP" in *[!A-Za-z0-9_-]*) echo "bad episode name"; exit 1;; esac
+          test -f "kids_engine/episodes/$EP.json" && test -f "kids_engine/scenes/$EP.py"
+      - run: pip install --quiet kokoro-onnx==0.6.1 soundfile numpy
+      - name: Script rules and originality (last 30 episodes)
+        run: python -m kids_engine.writer check "kids_engine/episodes/${{ inputs.episode }}.json"
+      - run: python -m kids_engine.voice "kids_engine/episodes/${{ inputs.episode }}.json" work work && rm -f work/*.onnx work/*.bin
+      - id: plan
+        env: {FRAMES: '${{ inputs.frames }}', CHUNKS: '${{ inputs.chunks }}', PAR: '${{ inputs.max_parallel }}'}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          tl = json.load(open('work/timeline.json')); n = int(tl['seconds'] * 24)
+          c = 1 if os.environ['FRAMES'] else min(max(int(os.environ['CHUNKS']), 1), 20)
+          print('n=%d' % n); print('idx=' + json.dumps(list(range(c)))); print('par=%d' % min(max(int(os.environ['PAR']), 1), 4))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: voice, path: work/}
+
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.voice.outputs.par) }}
+      matrix:
+        i: ${{ fromJSON(needs.voice.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - id: cache
+        uses: actions/cache@v4
+        with: {path: ~/bl, key: blender-4.2.3-linux-x64}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - name: Render this job's frames on CPU (on twos)
+        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', STEP: '2', FR: '${{ inputs.frames }}'}
+        run: |
+          N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; I=${{ matrix.i }}
+          if [ -n "$FR" ]; then case "$FR" in *[!0-9,]*) exit 1;; esac; export FRAMES="$FR"; F0=1;
+          else CH=$(( (N + C - 1) / C )); CH=$(( CH + CH % 2 )); F0=$(( I * CH + 1 )); F1=$(( F0 + CH - 1 )); [ $F1 -gt $N ] && F1=$N; export F0 F1; fi
+          echo "frames $F0-${F1:-list} of $N  (nproc $(nproc))"
+          T=$(date +%s); ~/bl/blender-4.2.3-linux-x64/blender -b -P "kids_engine/scenes/${{ inputs.episode }}.py" 2>&1 | grep -E 'RENDER_SECONDS|Error|Traceback' || true
+          S=$(( $(date +%s) - T )); K=$(ls fr/*.png | wc -l); echo "CPU_SECONDS $S FRAMES $K PER_FRAME $(( S / (K>0?K:1) ))"
+          test "$K" -gt 0
+          mkdir -p part seq
+          if [ -n "$FR" ]; then cp fr/*.png part/; else
+          k=0; for f in $(ls fr/*.png | sort); do k=$((k+1)); ln -s "$PWD/$f" seq/s_$(printf %05d $k).png; done
+          ffmpeg -y -v error -framerate 12 -i seq/s_%05d.png -vf fps=24 -c:v libx264 -preset veryfast -pix_fmt yuv420p -crf 15 part/$(printf %05d $F0).mp4; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.i }}', path: part/, retention-days: 3}
+
+  join:
+    needs: [voice, render]
+    if: always() && needs.render.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && pip install --quiet soundfile numpy
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', path: parts, merge-multiple: true}
+      - if: inputs.frames != ''
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cd parts && zip -q ../frames.zip *.png && cd ..
+          gh release create "kids-check-${{ inputs.episode }}-${{ github.run_id }}" frames.zip --title "Geary Town look check ${{ inputs.episode }}" --notes "frames only" --prerelease
+      - if: inputs.frames == ''
+        env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}'}
+        run: |
+          ls parts/*.mp4 | sort | sed "s#^#file '$PWD/#;s#\$#'#" > list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy work/film.mp4
+          python kids_engine/mux.py work/film.mp4 work/voice.wav work/timeline.json "$EP.mp4"
+          python kids_engine/shorts.py "$EP.mp4" work/timeline.json shorts
+          SECS=$(python -c "import json; print(json.load(open('work/timeline.json'))['seconds'])")
+          python kids_engine/check.py "$EP.mp4" "$SECS" 1920x1080 check.json || echo "CHECKS FAILED (see check.json)"
+          for s in shorts/*.mp4; do n=$(basename $s .mp4); mv $s "$EP-$n.mp4"; done
+          gh release create "kids-$EP-${{ github.run_id }}" "$EP.mp4" "$EP"-short*.mp4 check.json work/timeline.json --title "Geary Town $EP ${{ github.run_id }}" --notes "Kids channel draft. For owner review only. Not posted. Rendered free on GitHub CPU." --prerelease

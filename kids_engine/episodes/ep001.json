@@ -1,0 +1,431 @@
+{
+ "id": "ep001",
+ "slug": "fiveballoons",
+ "title": "Geary and the Five Balloons",
+ "badge": "Count to Five",
+ "type": "count",
+ "lesson": "five",
+ "problem": "party balloons blow away",
+ "place": "Party Park",
+ "helpers": [
+  "bea"
+ ],
+ "beats": [
+  {
+   "action": "open",
+   "speaker": "narrator",
+   "say": "Good morning, Geary Town!",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "hello",
+   "speaker": "geary",
+   "say": "Hi friends! I'm Geary.",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "boop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "hello2",
+   "speaker": "geary",
+   "say": "I love to fix things.",
+   "hold": 0.6
+  },
+  {
+   "action": "bea_arrive",
+   "speaker": "narrator",
+   "say": "Here comes Bea the Bus.",
+   "hold": 4.2,
+   "sfx": [
+    [
+     "honk",
+     2.4
+    ]
+   ]
+  },
+  {
+   "action": "bea_hi",
+   "speaker": "bea",
+   "say": "Hello, Geary! Beep beep!",
+   "hold": 0.6
+  },
+  {
+   "action": "bea_party",
+   "speaker": "bea",
+   "say": "Today is my party!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "sparkle",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "bea_need",
+   "speaker": "bea",
+   "say": "I have five balloons.",
+   "hold": 1.0
+  },
+  {
+   "action": "lesson1",
+   "speaker": "narrator",
+   "say": "Five balloons. Can you count to five?",
+   "hold": 1.2,
+   "sfx": [
+    [
+     "sparkle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "wind",
+   "speaker": "narrator",
+   "say": "Oh! A big wind blows.",
+   "hold": 4.8,
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "whoosh",
+     1.6
+    ]
+   ]
+  },
+  {
+   "action": "fly",
+   "speaker": "bea",
+   "say": "My balloons flew away!",
+   "hold": 1.0
+  },
+  {
+   "action": "help",
+   "speaker": "geary",
+   "say": "Don't worry, Bea.",
+   "hold": 0.4
+  },
+  {
+   "action": "help2",
+   "speaker": "geary",
+   "say": "Let's figure it out!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "boing",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "go",
+   "speaker": "geary",
+   "say": "Ready? Let's roll!",
+   "hold": 5.0,
+   "sfx": [
+    [
+     "zoom",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "b1",
+   "speaker": "narrator",
+   "say": "Look! A red balloon in the tree.",
+   "hold": 1.6
+  },
+  {
+   "action": "b1_get",
+   "speaker": "geary",
+   "say": "Got it! That is one.",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "sparkle",
+     0.6
+    ]
+   ]
+  },
+  {
+   "action": "go2",
+   "speaker": "geary",
+   "say": "Let's find more!",
+   "hold": 4.6,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "b2",
+   "speaker": "narrator",
+   "say": "A blue balloon on the roof.",
+   "hold": 1.4
+  },
+  {
+   "action": "b2_get",
+   "speaker": "geary",
+   "say": "Two balloons!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "sparkle",
+     0.6
+    ]
+   ]
+  },
+  {
+   "action": "go3",
+   "speaker": "narrator",
+   "say": "Geary rolls down Main Street.",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "b3",
+   "speaker": "narrator",
+   "say": "A yellow balloon on the lamp.",
+   "hold": 1.4
+  },
+  {
+   "action": "b3_get",
+   "speaker": "geary",
+   "say": "One, two, three!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "sparkle",
+     0.6
+    ]
+   ]
+  },
+  {
+   "action": "ask1",
+   "speaker": "geary",
+   "say": "How many balloons now?",
+   "ask": true,
+   "hold": 0.0
+  },
+  {
+   "action": "ans1",
+   "speaker": "geary",
+   "say": "Three! Great counting, friends!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "go4",
+   "speaker": "geary",
+   "say": "To the flowers!",
+   "hold": 4.4,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "b4",
+   "speaker": "narrator",
+   "say": "A green balloon by the flowers.",
+   "hold": 1.4
+  },
+  {
+   "action": "b4_get",
+   "speaker": "geary",
+   "say": "That makes four!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "sparkle",
+     0.6
+    ]
+   ]
+  },
+  {
+   "action": "mid",
+   "speaker": "bea",
+   "say": "We need five. One more!",
+   "hold": 1.0
+  },
+  {
+   "action": "look",
+   "speaker": "narrator",
+   "say": "Where is the last one?",
+   "hold": 1.4
+  },
+  {
+   "action": "ask2",
+   "speaker": "geary",
+   "say": "Can you see it?",
+   "ask": true,
+   "hold": 0.0
+  },
+  {
+   "action": "b5",
+   "speaker": "narrator",
+   "say": "There! By the pond!",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "zoom",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "b5_get",
+   "speaker": "geary",
+   "say": "Five balloons! We did it!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ],
+    [
+     "fanfare",
+     0.5
+    ]
+   ]
+  },
+  {
+   "action": "back",
+   "speaker": "narrator",
+   "say": "Geary rolls back to the park.",
+   "hold": 4.8,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "thanks",
+   "speaker": "bea",
+   "say": "Thank you, Geary! You found them!",
+   "hold": 1.0
+  },
+  {
+   "action": "count_all",
+   "speaker": "geary",
+   "say": "Let's count. One, two, three, four, five!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "sparkle",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "ask3",
+   "speaker": "narrator",
+   "say": "How many balloons are there?",
+   "ask": true,
+   "hold": 0.0
+  },
+  {
+   "action": "ans3",
+   "speaker": "narrator",
+   "say": "Five! Hooray!",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "confetti",
+     0.1
+    ],
+    [
+     "fanfare",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "party",
+   "speaker": "bea",
+   "say": "Party time! Everybody dance!",
+   "hold": 20.0,
+   "music": "up",
+   "sfx": [
+    [
+     "boing",
+     2.0
+    ],
+    [
+     "boing",
+     6.0
+    ],
+    [
+     "boing",
+     10.0
+    ]
+   ]
+  },
+  {
+   "action": "bye",
+   "speaker": "geary",
+   "say": "Bye bye! See you in Geary Town!",
+   "hold": 4.0,
+   "sfx": [
+    [
+     "chime",
+     0.6
+    ]
+   ]
+  }
+ ],
+ "shorts": [
+  [
+   "wind",
+   "b2_get"
+  ],
+  [
+   "b5",
+   "ans3"
+  ]
+ ]
+}
