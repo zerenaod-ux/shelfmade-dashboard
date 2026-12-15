@@ -2,7 +2,7 @@
  "brand": "mindlore",
  "channel": "MindLore",
  "subscribers": "14",
- "collected": "2026-12-14",
+ "collected": "2026-12-15",
  "note": "",
  "videos": [
   {
@@ -15,7 +15,7 @@
    "likes": 18,
    "comments": 1,
    "avgSeconds": 23,
-   "avgPercent": 41.98,
+   "avgPercent": 41.96,
    "subsGained": 0
   },
   {
@@ -26,7 +26,20 @@
    "privacy": "public",
    "views": 768,
    "likes": 3,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 11,
+   "avgPercent": 36.83,
+   "subsGained": 0
+  },
+  {
+   "id": "tuC3lDUYUH4",
+   "title": "Why Stress Makes Your Body Freeze \ud83e\uddca",
+   "published": "2026-12-14T23:03:39Z",
+   "duration": "PT16S",
+   "privacy": "public",
+   "views": 456,
+   "likes": 5,
+   "comments": 0
   },
   {
    "id": "uOqGecmhSTs",
@@ -37,8 +50,8 @@
    "views": 387,
    "likes": 2,
    "comments": 0,
-   "avgSeconds": 98,
-   "avgPercent": 124.17,
+   "avgSeconds": 96,
+   "avgPercent": 122.58,
    "subsGained": 0
   },
   {
@@ -47,9 +60,12 @@
    "published": "2026-12-13T03:02:30Z",
    "duration": "PT33S",
    "privacy": "public",
-   "views": 349,
+   "views": 352,
    "likes": 4,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 11,
+   "avgPercent": 35.06,
+   "subsGained": 0
   },
   {
    "id": "TbWW3mHgwVQ",
@@ -70,7 +86,7 @@
    "published": "2026-12-10T03:02:20Z",
    "duration": "PT53S",
    "privacy": "public",
-   "views": 283,
+   "views": 284,
    "likes": 3,
    "comments": 1,
    "avgSeconds": 15,
@@ -152,8 +168,8 @@
    "likes": 1,
    "comments": 1,
    "avgSeconds": 30,
-   "avgPercent": 46.92,
-   "subsGained": 0
+   "avgPercent": 46.25,
+   "subsGained": 1
   },
   {
    "id": "9WzReCi_1lc",
@@ -166,19 +182,6 @@
    "comments": 1,
    "avgSeconds": 20,
    "avgPercent": 40.65,
-   "subsGained": 0
-  },
-  {
-   "id": "cBB0YRBbwPU",
-   "title": "Why Goat Tail Wagging Signals Joy \ud83d\ude04",
-   "published": "2026-11-27T23:02:02Z",
-   "duration": "PT35S",
-   "privacy": "public",
-   "views": 114,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 13,
-   "avgPercent": 39.97,
    "subsGained": 0
   },
   {
@@ -208,12 +211,25 @@
    "subsGained": 0
   },
   {
+   "id": "FbGgdJnT26E",
+   "title": "Why Your Curiosity Powers Story Twists \ud83d\ude32",
+   "published": "2026-11-25T03:00:47Z",
+   "duration": "PT1M4S",
+   "privacy": "public",
+   "views": 109,
+   "likes": 2,
+   "comments": 1,
+   "avgSeconds": 30,
+   "avgPercent": 47.61,
+   "subsGained": 0
+  },
+  {
    "id": "5VsGb5G4mYA",
    "title": "Why Your Eyebrows Twitch On Surprises \ud83d\ude32",
    "published": "2026-11-28T03:00:39Z",
    "duration": "PT1M5S",
    "privacy": "public",
-   "views": 103,
+   "views": 104,
    "likes": 1,
    "comments": 1,
    "avgSeconds": 19,
@@ -234,6 +250,16 @@
    "subsGained": 0
   },
   {
+   "id": "UKeLPRRr2Gg",
+   "title": "Why You Can't Tick \ud83e\udd10",
+   "published": "2026-12-13T23:02:40Z",
+   "duration": "PT1M2S",
+   "privacy": "public",
+   "views": 98,
+   "likes": 0,
+   "comments": 1
+  },
+  {
    "id": "zC6Ji_p63kI",
    "title": "Why You Forget Room Purpose \ud83d\udeaa",
    "published": "2026-12-08T03:01:46Z",
@@ -247,16 +273,6 @@
    "subsGained": 0
   },
   {
-   "id": "UKeLPRRr2Gg",
-   "title": "Why You Can't Tick \ud83e\udd10",
-   "published": "2026-12-13T23:02:40Z",
-   "duration": "PT1M2S",
-   "privacy": "public",
-   "views": 93,
-   "likes": 0,
-   "comments": 1
-  },
-  {
    "id": "E1K-cmyQVMA",
    "title": "Why Stress Makes You Hungry \ud83c\udf54",
    "published": "2026-12-03T23:02:50Z",
@@ -268,6 +284,16 @@
    "avgSeconds": 22,
    "avgPercent": 46.42,
    "subsGained": 0
+  },
+  {
+   "id": "JRQqIm2kxkM",
+   "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
+   "published": "2026-12-14T18:06:51Z",
+   "duration": "PT17S",
+   "privacy": "public",
+   "views": 88,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "ytsefh1LTFM",
@@ -317,8 +343,8 @@
    "views": 81,
    "likes": 1,
    "comments": 0,
-   "avgSeconds": 13,
-   "avgPercent": 35.85,
+   "avgSeconds": 12,
+   "avgPercent": 32.81,
    "subsGained": 0
   },
   {
@@ -379,8 +405,8 @@
    "views": 76,
    "likes": 0,
    "comments": 2,
-   "avgSeconds": 18,
-   "avgPercent": 28.02,
+   "avgSeconds": 19,
+   "avgPercent": 28.939999999999998,
    "subsGained": 0
   },
   {
@@ -449,6 +475,19 @@
    "subsGained": 0
   },
   {
+   "id": "8BNtkyQFi9Q",
+   "title": "A General Introduction to Psychoanalysis \u00b7 Small mistakes and large meanings \u00b7 Reading 1",
+   "published": "2026-10-19T16:12:09Z",
+   "duration": "PT1M31S",
+   "privacy": "public",
+   "views": 61,
+   "likes": 0,
+   "comments": 0,
+   "avgSeconds": 47,
+   "avgPercent": 52.39,
+   "subsGained": 0
+  },
+  {
    "id": "70hQFkZl71o",
    "title": "The Expression of the Emotions in Man and Animals \u00b7 Habits and history \u00b7 Reading 6",
    "published": "2026-10-30T02:00:45Z",
@@ -459,19 +498,6 @@
    "comments": 0,
    "avgSeconds": 21,
    "avgPercent": 22.31,
-   "subsGained": 0
-  },
-  {
-   "id": "8BNtkyQFi9Q",
-   "title": "A General Introduction to Psychoanalysis \u00b7 Small mistakes and large meanings \u00b7 Reading 1",
-   "published": "2026-10-19T16:12:09Z",
-   "duration": "PT1M31S",
-   "privacy": "public",
-   "views": 59,
-   "likes": 0,
-   "comments": 0,
-   "avgSeconds": 47,
-   "avgPercent": 52.39,
    "subsGained": 0
   },
   {
@@ -596,7 +622,23 @@
    "privacy": "public",
    "views": 54,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
+  },
+  {
+   "id": "QX32htUsT_w",
+   "title": "Why Music Makes You Tear Up \ud83d\ude22",
+   "published": "2026-12-04T18:06:32Z",
+   "duration": "PT1M3S",
+   "privacy": "public",
+   "views": 52,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 25,
+   "avgPercent": 40.51,
+   "subsGained": 0
   },
   {
    "id": "_-WmXOsLtV8",
@@ -635,19 +677,6 @@
    "comments": 1,
    "avgSeconds": 18,
    "avgPercent": 29.93,
-   "subsGained": 0
-  },
-  {
-   "id": "QX32htUsT_w",
-   "title": "Why Music Makes You Tear Up \ud83d\ude22",
-   "published": "2026-12-04T18:06:32Z",
-   "duration": "PT1M3S",
-   "privacy": "public",
-   "views": 50,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 26,
-   "avgPercent": 42.4,
    "subsGained": 0
   },
   {
@@ -799,7 +828,7 @@
    "published": "2026-12-06T18:04:19Z",
    "duration": "PT55S",
    "privacy": "public",
-   "views": 37,
+   "views": 36,
    "likes": 1,
    "comments": 1,
    "avgSeconds": 13,
@@ -973,6 +1002,19 @@
    "subsGained": 0
   },
   {
+   "id": "VrzeqqTVbe8",
+   "title": "Why You Pick The Middle Option \ud83c\udfaf",
+   "published": "2026-12-10T18:06:52Z",
+   "duration": "PT52S",
+   "privacy": "public",
+   "views": 29,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 24,
+   "avgPercent": 47.9,
+   "subsGained": 0
+  },
+  {
    "id": "vTk9JMEjaSQ",
    "title": "Dream Psychology \u00b7 A historical approach \u00b7 Reading 5",
    "published": "2026-10-27T01:02:51Z",
@@ -983,19 +1025,6 @@
    "comments": 0,
    "avgSeconds": 22,
    "avgPercent": 26.47,
-   "subsGained": 0
-  },
-  {
-   "id": "VrzeqqTVbe8",
-   "title": "Why You Pick The Middle Option \ud83c\udfaf",
-   "published": "2026-12-10T18:06:52Z",
-   "duration": "PT52S",
-   "privacy": "public",
-   "views": 28,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 24,
-   "avgPercent": 47.9,
    "subsGained": 0
   },
   {
@@ -1085,8 +1114,8 @@
    "views": 26,
    "likes": 1,
    "comments": 0,
-   "avgSeconds": 40,
-   "avgPercent": 81.73,
+   "avgSeconds": 39,
+   "avgPercent": 78.12,
    "subsGained": 0
   },
   {
@@ -1207,6 +1236,32 @@
    "subsGained": 0
   },
   {
+   "id": "AS50bK_ot-Q",
+   "title": "Do crowds hijack your thoughts?",
+   "published": "2026-06-12T14:30:34Z",
+   "duration": "PT8M12S",
+   "privacy": "public",
+   "views": 24,
+   "likes": 0,
+   "comments": 0,
+   "avgSeconds": 318,
+   "avgPercent": 64.78,
+   "subsGained": 0
+  },
+  {
+   "id": "Ylxy6FpM934",
+   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
+   "published": "2026-12-13T00:00:35Z",
+   "duration": "PT8M29S",
+   "privacy": "public",
+   "views": 23,
+   "likes": 0,
+   "comments": 3,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
+  },
+  {
    "id": "9yF9rKW9KlU",
    "title": "Why Rain Causes Mood Slumps \ufe0f \ud83e\udd14",
    "published": "2026-12-01T18:06:45Z",
@@ -1220,16 +1275,29 @@
    "subsGained": 0
   },
   {
-   "id": "ufT1qz-t0TI",
-   "title": "Your brain can't truly multitask",
-   "published": "2026-11-10T03:01:09Z",
-   "duration": "PT1M2S",
+   "id": "Ylxy6FpM934",
+   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
+   "published": "2026-12-13T00:00:35Z",
+   "duration": "PT8M29S",
    "privacy": "public",
    "views": 23,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 14,
-   "avgPercent": 23.87,
+   "likes": 0,
+   "comments": 3,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0
+  },
+  {
+   "id": "Ylxy6FpM934",
+   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
+   "published": "2026-12-13T00:00:35Z",
+   "duration": "PT8M29S",
+   "privacy": "public",
+   "views": 23,
+   "likes": 0,
+   "comments": 3,
+   "avgSeconds": 0,
+   "avgPercent": 0,
    "subsGained": 0
   },
   {
@@ -1254,19 +1322,6 @@
    "views": 23,
    "likes": 1,
    "comments": 0
-  },
-  {
-   "id": "AS50bK_ot-Q",
-   "title": "Do crowds hijack your thoughts?",
-   "published": "2026-06-12T14:30:34Z",
-   "duration": "PT8M12S",
-   "privacy": "public",
-   "views": 23,
-   "likes": 0,
-   "comments": 0,
-   "avgSeconds": 318,
-   "avgPercent": 64.78,
-   "subsGained": 0
   },
   {
    "id": "oP6N_ffOukE",
@@ -1380,6 +1435,19 @@
    "comments": 0,
    "avgSeconds": 80,
    "avgPercent": 21.9,
+   "subsGained": 0
+  },
+  {
+   "id": "ivGIglijofs",
+   "title": "Can a collective mind spark revolutions?",
+   "published": "2026-11-07T18:04:02Z",
+   "duration": "PT1M2S",
+   "privacy": "public",
+   "views": 19,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 8,
+   "avgPercent": 13.36,
    "subsGained": 0
   },
   {
@@ -1674,8 +1742,8 @@
    "views": 15,
    "likes": 0,
    "comments": 0,
-   "avgSeconds": 12,
-   "avgPercent": 25.019999999999996,
+   "avgSeconds": 17,
+   "avgPercent": 33.78,
    "subsGained": 0
   },
   {
@@ -1690,16 +1758,6 @@
    "avgSeconds": 0,
    "avgPercent": 0,
    "subsGained": 0
-  },
-  {
-   "id": "JRQqIm2kxkM",
-   "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
-   "published": "2026-12-14T18:06:51Z",
-   "duration": "PT17S",
-   "privacy": "public",
-   "views": 14,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "h4yc9t1OdDs",
@@ -1739,36 +1797,6 @@
    "avgSeconds": 0,
    "avgPercent": 0,
    "subsGained": 0
-  },
-  {
-   "id": "Ylxy6FpM934",
-   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
-   "published": "2026-12-13T00:00:35Z",
-   "duration": "PT8M29S",
-   "privacy": "public",
-   "views": 13,
-   "likes": 0,
-   "comments": 3
-  },
-  {
-   "id": "Ylxy6FpM934",
-   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
-   "published": "2026-12-13T00:00:35Z",
-   "duration": "PT8M29S",
-   "privacy": "public",
-   "views": 13,
-   "likes": 0,
-   "comments": 3
-  },
-  {
-   "id": "Ylxy6FpM934",
-   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
-   "published": "2026-12-13T00:00:35Z",
-   "duration": "PT8M29S",
-   "privacy": "public",
-   "views": 13,
-   "likes": 0,
-   "comments": 3
   },
   {
    "id": "Z5ifzR5nOV0",
