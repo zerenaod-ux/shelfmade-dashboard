@@ -11,11 +11,10 @@
     "episode": "ep001",
     "title": "Geary and the Five Balloons",
     "lesson": "Count to five",
-    "state": "rendered on Modal ($4.93); party part re-render queued",
-    "release": ""
+    "state": "waiting for your approval (review card #147)",
+    "release": "kids-ep001-49470794479"
   },
   "waits_on_owner": [
-    "Buffer API key for the Geary Town Buffer account, saved as GitHub secret GEARY_BUFFER_TOKEN in content-engine",
     "Approve each Geary Town episode in the review app (the autopilot never approves kids videos)",
     "Free USPTO trademark search for Geary Town"
   ]
