@@ -138,7 +138,7 @@ def gemini_json(system, prompt):
 
 def write(out):
     import os
-    sys.path.insert(0, str(ROOT)); import llm
+    sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE)); import llm
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     hist = json.loads(HIST.read_text()) if HIST.is_file() else {'days': []}
     last = hist['days'][-30:]
@@ -152,8 +152,16 @@ def write(out):
     leo = pick([o for o in OUTFITS['leo'] if fit(o)], {d.get('leo') for d in last[-6:]}, rnd)
     mia = pick([o for o in OUTFITS['mia'] if fit(o)], {d.get('mia') for d in last[-6:]}, rnd)
     recent = '; '.join('%s (%s)' % (d.get('title', ''), d.get('idea', '')) for d in last[-30:]) or 'none yet'
+    import bank   # 2026-12-15: hand-written stories first (the free LLMs failed 4 tests), the LLM only when the bank is empty
+    used = {d.get('bank') for d in hist['days']}
+    nxt = next((b for b in bank.BANK if b['id'] not in used), None)
     story, why, cands = None, [], []
-    for attempt in range(8):
+    if nxt:
+        story = {'title': nxt['title'], 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
+                 'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in nxt['shots']]}
+        place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], 'bank'
+        print('BANK story', nxt['id'], flush=True)
+    for attempt in range(0 if story else 8):
         ask = PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000])
         try: s = gemini_json(SYSTEM, ask)
         except Exception as e:
@@ -166,8 +174,8 @@ def write(out):
             if len(cands) == 3: break
             continue
         print('rewrite: ' + ', '.join(why), flush=True)
-    if not cands: sys.exit('no valid story: ' + ', '.join(why))
-    story = cands[0]
+    if not story and not cands: sys.exit('no valid story: ' + ', '.join(why))
+    story = story or cands[0]
     if len(cands) > 1:
         try:
             listing = '\n\n'.join('STORY %d: %s\n%s' % (k + 1, c['title'], ' / '.join(x['say'] for x in c['shots'])) for k, c in enumerate(cands))
@@ -205,7 +213,7 @@ def write(out):
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 0.95,
             'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story}
     (out / 'story.json').write_text(json.dumps(full, indent=1))
-    hist['days'].append({k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')})
+    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {})})
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(hist, indent=1))
     print('STORY', sid, '|', story['title'], '|', place, '|', kind, '|', len(shots), 'shots,', len(jobs), 'stills')
     print('SB_ID=' + sid)
