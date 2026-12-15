@@ -274,3 +274,18 @@ Everything else (scripts, 3D, voice, music, checks, Shorts, compilations, schedu
 * **Geary Town has its own Modal account** (workspace gearytownkids, spend limit $0, usage limit $30, set by Naod). Workflow `kids-film-gpu.yml` uses secrets `MODAL_KIDS_TOKEN_ID` and `MODAL_KIDS_TOKEN_SECRET`, only there. Every frame at 1920x1080 on up to 10 L4 GPUs (`kids_engine/modal_film.py`). L4 costs $0.000206 per GPU second; the log prints the cost of each run.
 * **Free CPU path stays** (`kids-film-cpu.yml`) as the fallback when the credit is used up.
 * **Kaggle:** about 30 free GPU hours a week, but on Dec 14 its GPU queue stayed "queued" for 90 minutes on both Doodles runs, so it is a backup only, not the main path. Doodles already uses Naod's Kaggle account.
+
+## 18. Research before episode 2 (2026-12-15, owner asked: "don't waste the next $5")
+vidIQ credits are 0 until Jan 9, so this used public sources (vidIQ public stats pages, Gecko's Garage episode lists, 2026 policy news).
+* Songs carry kids YouTube: the most-viewed videos ever are kids songs (Baby Shark, and CoComelon's Wheels on the Bus, a
+  VEHICLE song, ~9 billion). Repetition and sing-along drive replays.
+* Gecko's Garage (closest match to Geary: a helper who fixes friendly vehicles, ages 2 to 5): 3.2M subs on the main channel.
+  Repeating formats: vehicle has a problem -> garage fixes it; "learning colors with trucks in the car wash" (several episodes);
+  short vehicle songs. Episodes are 2 to 3 minutes, but the channel's average upload is about 68 minutes: they publish
+  COMPILATIONS (marathons) of the same episodes for watch time.
+* Kids TV Cars & Vehicles: 2.3M subs, 6.2M views a month, nursery rhymes with vehicles.
+* Policy (July 2026 clarification): template-looking or repetitive AI/CGI videos lose monetization; each episode must be a
+  real different story, not the same video with the colors swapped.
+Plan for ep002: "Bea's Muddy Day": Bea plays in mud, Geary's car wash changes her color with each button (red, blue, yellow,
+green), kids guess each color, a short repeated chant ("Splish, splash, what color now?"), twist: rainbow button. ~3 min.
+After 3 to 4 episodes: a free compilation (no new rendering) as a long video.
