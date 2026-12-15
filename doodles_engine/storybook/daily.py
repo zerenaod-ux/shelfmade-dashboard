@@ -184,7 +184,7 @@ def write(out):
                               '\nJSON: {"best": <number>, "why": ""}', temperature=0.2)
             story = cands[max(0, min(len(cands) - 1, int(j.get('best', 1)) - 1))]; print('JUDGE picked', story['title'], '|', str(j.get('why', ''))[:150])
         except Exception as e: print('judge skipped:', str(e)[:100])
-    who = ("Leo (left: curly dark hair, wearing %s) and Mia (right: short dark bob, wearing %s)" % (leo, mia))
+    who = ("Leo (left: a young adult man in his twenties, curly dark hair, wearing %s) and Mia (right: a young adult woman in her twenties, short dark bob, wearing %s), the same faces as the reference" % (leo, mia))
     jobs = [{'name': 'master', 'kind': 'scene', 'prompt': story['master'] + ' ' + who + '. Vertical picture.', 'w': 1088, 'h': 1920, 'seed': rnd.randint(1, 999), 'seeds': 1}]
     if story.get('close'):
         jobs.append({'name': 'close', 'kind': 'plate', 'prompt': story['close'] + ' Vertical picture.', 'w': 1088, 'h': 1920, 'seed': 5, 'seeds': 1})
@@ -192,7 +192,7 @@ def write(out):
     for i, x in enumerate(story['shots']):
         if x['pic'] == 'close' and story.get('close'): still = 'close_0'
         elif x['pic'] == 'act' and x.get('act'):
-            jobs.append({'name': 'a%02d' % i, 'kind': 'variant', 'prompt': x['act'] + ' Leo keeps wearing %s and Mia keeps wearing %s. Nothing else changes.' % (leo, mia),
+            jobs.append({'name': 'a%02d' % i, 'kind': 'variant', 'prompt': x['act'] + ' Leo keeps wearing %s and Mia keeps wearing %s. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.' % (leo, mia),
                          'src_out': 'master_0', 'w': 1088, 'h': 1920, 'seed': 31 + i, 'seeds': 1})
             still = 'a%02d_0' % i
         else: still = 'master_0'
