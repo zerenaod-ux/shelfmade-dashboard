@@ -57,3 +57,4 @@ def test_label_names_the_picture():
     assert c.cr_label('Goal', '🎯') == 'Goal' and c.cr_label('$2,000', '💰') == '$2,000' and c.cr_label('Emerson', '🧍') == 'Emerson'
     assert c.cr_label('', '⚙') == 'Gear' and c.cr_label('Planner', '📅', 'calendar') == 'Planner'
     assert c.cr_label('Pause', '🕰', 'clock') == 'Pause' and c.cr_label('Key', '🕰') == 'Clock' and c.cr_label('tractor', '🚜') == 'Tractor'   # 'MANTELPIECE' is not a man
+    assert c.cr_label('', '', 'bridge') == 'Bridge'

@@ -80,8 +80,8 @@ def cr_label(label, ch, orig=''):
     label = str(label or '').strip()
     if label[:1].islower(): label = label[0].upper() + label[1:]   # one look for every label ('tractor' -> 'Tractor')
     ch = (ch or '').replace('\ufe0f', '')
-    if not ch:
-        return label
+    if not ch:   # a built-in drawing (bridge, arrow...): never leave it without a label
+        return label or str(orig or '').replace('emoji:', '').replace('_', ' ').strip().title()
     try:
         uname = unicodedata.name(ch[0])
     except ValueError:
