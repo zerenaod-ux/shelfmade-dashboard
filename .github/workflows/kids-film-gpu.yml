@@ -30,16 +30,14 @@ jobs:
           case "$SP" in *[!0-9-]*) echo "bad span"; exit 1;; esac
           test -f "kids_engine/episodes/$EP.json" && test -f "kids_engine/scenes/$EP.py"
       # 2026-12-15: apt-get hung twice today (exit 124). ffmpeg: use the runner's own if present, else apt with a short
-      # timeout, else a static build; never let a stuck package mirror stop a render.
+      # timeout (no unverified third-party downloads in a job that holds the Modal key); never let a stuck package mirror stop a render.
       - run: |
           pip install --quiet modal kokoro-onnx==0.6.1 soundfile numpy
           command -v ffmpeg && exit 0
           sudo rm -f /var/lib/man-db/auto-update
           timeout 180 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null 2>&1 && exit 0
           (timeout 180 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null) && exit 0
-          curl -sSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C /tmp
-          sudo cp /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
-          ffmpeg -version | head -1
+          echo "ffmpeg install failed (package mirror); rerun"; exit 1
       - name: Script rules and originality (last 30 episodes)
         run: python -m kids_engine.writer check "kids_engine/episodes/${{ inputs.episode }}.json"
       - run: python -m kids_engine.voice "kids_engine/episodes/${{ inputs.episode }}.json" work work && rm -f work/*.onnx work/*.bin
