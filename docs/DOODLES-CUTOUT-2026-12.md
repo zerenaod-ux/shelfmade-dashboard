@@ -89,3 +89,14 @@ source); Mia's widest real mouth is a flat dark slit in her source frames; faces
   comes from the talking still so a smile crease never cuts off. Poses change with 0.24 s eased cross-fades.
 - File: /home/claude/Doodles_cutout_v4.mp4 (37 s, 1080x1920, -16.3 LUFS). Daily Doodles stays disabled.
 - Limits: no feet in shot (walking is waist-up), 4 mouth shapes plus closed, pose changes are dissolves, not in-betweens.
+
+## Mouth fix (owner review 2026-12-14 11:11 PM: 9/10, "the chin, nose and around the mouth all move")
+Cause: the talking mouth patch was a large soft oval that swapped in the lower face of the mouth stills (each still has
+its own nose shape, chin and skin tone), so every word changed the nose and chin.
+Fix in cutout_v4.py: a LIPS-ONLY mask (found from where the open mouths differ from the closed one, nothing above the
+upper lip, the base smile line covered end to end) plus local skin matching (no grey cast). Used where it is clean:
+Leo's main face (TIGHT_OK). Checked: Leo's nose, cheeks and chin stay still; only lips, teeth and tongue move.
+Not yet: Mia and Leo's other poses keep the wide mask, because their talking mouth stills were made only from the
+neutral face (Mia's base face smiles, so a lips-only patch leaves her smile line beside the open mouth).
+Next step for 10/10: make talking mouth stills for each pose (and a smiling set for Mia) with the free stills kernel,
+then add those poses to TIGHT_OK.

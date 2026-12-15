@@ -27,6 +27,7 @@ POSES = {'leo': ['base', 'frown', 'shout', 'grin', 'point', 'scratch', 'armsup']
          'mia': ['base', 'cross', 'frown', 'hip', 'laugh', 'point', 'shout']}
 PICK = {'leo_point': 'leo_point_0', 'mia_point': 'mia_point_1'}
 MOUTH_BOX = {'leo': (262, 620, 456, 800), 'mia': (668, 682, 846, 836)}
+TIGHT_OK = {('leo', 'base')}   # 2026-12-14: lips-only mouth checked clean here (nose and chin stay still)
 VOICE = {'v1': ('leo', 2.35), 'v2': ('mia', 7.25), 'v3': ('leo', 12.55), 'v4': ('leo', 19.1), 'v5': ('mia', 24.2),
          'v6': ('mia', 27.6), 'v7': ('leo', 31.9)}
 GAIN = {'v1': 0.95, 'v2': 0.75, 'v3': 0.85, 'v4': 1.25, 'v5': 1.35, 'v6': 0.8, 'v7': 0.7}
@@ -149,32 +150,52 @@ def load_mouths(A, L):
             levs.append(im[y0:y1, x0:x1, :3].astype(np.float32))
         if not levs:
             M[who] = None; continue
-        # mask: where any level differs from the closed mouth, grown and feathered (lips, teeth, jaw)
-        diff = np.max([np.abs(l - base).max(2) for l in levs], axis=0)
-        m = (diff > 28).astype(np.uint8)
+        # mask (owner 2026-12-14: "the whole chin, nose and around the mouth move; only the mouth should"):
+        # LIPS ONLY. Find the lips from where the open mouths differ from the closed one, and keep a tight feathered
+        # oval around them; the nose, cheeks and chin always stay the pose's own.
+        closed = levs[0]
+        diff = np.max([np.abs(l - closed).max(2) for l in levs[1:]] or [np.abs(levs[0] - base).max(2)], axis=0)
+        m = (diff > 30).astype(np.uint8)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-        n, lab, st, _ = cv2.connectedComponentsWithStats(m)
-        keep = np.zeros_like(m)
-        cx, cy = (x1 - x0) // 2, (y1 - y0) // 2
-        for i in range(1, n):
-            bx, by, bw, bh, ar = st[i]
-            if ar > 60 and abs(bx + bw / 2 - cx) < (x1 - x0) * 0.4: keep[lab == i] = 1
-        keep = cv2.dilate(keep, np.ones((15, 15), np.uint8))
-        ell = np.zeros_like(keep, np.float32)
-        cv2.ellipse(ell, (cx, cy + 10), (int((x1 - x0) * 0.46), int((y1 - y0) * 0.46)), 0, 0, 360, 1.0, -1)
-        mask = cv2.GaussianBlur(keep.astype(np.float32) * ell, (0, 0), 6)
-        # colour-match each level to the closed mouth around the mouth (lighting drift between stills)
-        ring = (cv2.GaussianBlur(ell, (0, 0), 3) > 0.05) & (mask < 0.05)
+        n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+        bw_, bh_ = x1 - x0, y1 - y0
+        if n > 1:
+            # the lips: the biggest changing blob near the middle of the box (not hair, neck or chin edges)
+            ok = [j for j in range(1, n) if 0.2 * bh_ < cen[j][1] < 0.62 * bh_ and abs(cen[j][0] - bw_ / 2) < 0.3 * bw_]
+            i = max(ok or range(1, n), key=lambda j: st[j, 4]); mcx, mcy = cen[i]
+            ty = st[i, 1]   # top of the open mouth: the nose sits above it and is never touched
+        else:
+            mcx, mcy, ty = bw_ / 2, bh_ * 0.6, bh_ * 0.45
+        keep = cv2.dilate((lab == i).astype(np.uint8) if n > 1 else m, np.ones((9, 9), np.uint8)).astype(np.float32)
+        ell = np.zeros((bh_, bw_), np.float32)
+        cv2.ellipse(ell, (int(mcx), int(mcy)), (int(bw_ * 0.30), int(bh_ * 0.24)), 0, 0, 360, 1.0, -1)
+        core = np.zeros_like(ell)   # always cover the closed lip line too, so the base pose's smile never shows under a talking mouth
+        # the closed smile line of the base pose (darkest line across the lower face) is covered end to end
+        g0 = cv2.GaussianBlur(base.mean(2), (0, 0), 2); band = g0[int(ty):int(min(bh_, mcy + bh_ * 0.2))]
+        sw = int(bw_ * 0.27)
+        if band.size:
+            cols = np.where((band < np.percentile(band, 6)).any(0))[0]
+            if cols.size: sw = int(max(sw, min(bw_ * 0.42, max(abs(cols.min() - mcx), abs(cols.max() - mcx)) + 8)))
+        cv2.ellipse(core, (int(mcx), int(mcy) - 4), (sw, int(bh_ * 0.10)), 0, 0, 360, 1.0, -1)
+        mask = np.maximum(keep * ell, core)
+        mask[:max(0, int(ty) - 10), :] = 0   # nothing above the upper lip
+        mask = cv2.GaussianBlur(mask, (0, 0), 4)
+        # colour-match each level to this face's own skin around the lips (lighting drift between stills)
+        ring = (cv2.dilate((mask > 0.05).astype(np.uint8), np.ones((15, 15), np.uint8)) > 0) & (mask < 0.05)
         out = []
+        bl = cv2.GaussianBlur(base, (0, 0), 14)
         for l in levs:
-            g = (base[ring].mean(0) + 1) / (l[ring].mean(0) + 1)
-            out.append(np.clip(l * g, 0, 255))
-        # cover the whole lower face area softly too, so a smile crease of the base pose never ends in a seam
-        big = np.zeros_like(ell)
-        cv2.ellipse(big, (cx, cy + 4), (int((x1 - x0) * 0.40), int((y1 - y0) * 0.40)), 0, 0, 360, 1.0, -1)
-        soft = cv2.GaussianBlur(big, (0, 0), 9)
-        mask = np.maximum(mask, soft)
-        M[who] = {'levels': out, 'mask': mask[..., None]}
+            g = (base[ring].mean(0) + 1) / (l[ring].mean(0) + 1); l = l * g
+            # local skin match: the soft tone of the still is pulled to this face's own tone (no grey cast or smudge
+            # around the lips); the lips, teeth and tongue keep their own detail
+            lo = cv2.GaussianBlur(l, (0, 0), 14); skin = np.clip(1 - np.abs(l - base).max(2, keepdims=True) / 90, 0, 1)
+            out.append(np.clip(l + (bl - lo) * (0.35 + 0.65 * skin), 0, 255))
+        # the old wide mask (v4 as Naod rated it 9/10) stays for poses and faces where the tight lips mask shows a seam
+        d2 = np.max([np.abs(l - base).max(2) for l in levs], axis=0); m2 = cv2.dilate((d2 > 28).astype(np.uint8), np.ones((15, 15), np.uint8))
+        e2 = np.zeros((bh_, bw_), np.float32); cv2.ellipse(e2, (bw_ // 2, bh_ // 2 + 10), (int(bw_ * 0.46), int(bh_ * 0.46)), 0, 0, 360, 1.0, -1)
+        b2 = np.zeros_like(e2); cv2.ellipse(b2, (bw_ // 2, bh_ // 2 + 4), (int(bw_ * 0.40), int(bh_ * 0.40)), 0, 0, 360, 1.0, -1)
+        wide = np.maximum(cv2.GaussianBlur(m2.astype(np.float32) * e2, (0, 0), 6), cv2.GaussianBlur(b2, (0, 0), 9))
+        M[who] = {'levels': out, 'mask': mask[..., None], 'wide': wide[..., None]}
     return M
 
 
@@ -349,7 +370,10 @@ def char_layer(L, M, shifts, who, t, mouth):
         img[y0:y1, x0:x1, :3] = img[y0:y1, x0:x1, :3] * (1 - mk) + P['patch'] * mk
     # talking mouth: blend real mouth levels (0 = this pose's own closed mouth)
     if mouth > 0.0 and M.get(who) and pose not in ('shout', 'armsup', 'laugh') and abs(dx) < 18 and abs(dy) < 18:
-        lv = M[who]['levels']; mk = M[who]['mask']; n = len(lv)
+        lv = M[who]['levels']; n = len(lv)
+        # lips-only mask where it is clean (Leo's main face); elsewhere the wide mask until each pose has its own
+        # talking mouth stills (see docs/DOODLES-CUTOUT-2026-12.md, "mouth per pose")
+        mk = M[who]['mask'] if (who, pose) in TIGHT_OK else M[who]['wide']
         x0, y0, x1, y1 = MOUTH_BOX[who]; ix, iy = int(round(dx)), int(round(dy))
         reg = img[y0 + iy:y1 + iy, x0 + ix:x1 + ix, :3]
         # 0 -> pose's own mouth, 0.08 -> neutral closed (mo), then eh / ah / wide AH
