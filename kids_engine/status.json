@@ -7,8 +7,16 @@
   "publisher": "content-engine publish/kids_publisher.py (own Buffer account, YouTube only, made for kids)",
   "buffer_channel_id": "6b20c949b77058c040ca5b1f",
   "render": "kids-film-gpu.yml on the Geary Town Modal account (gearytownkids, $30 limit); kids-film-cpu.yml is the free fallback",
-  "pilot": {"episode": "ep001", "title": "Geary and the Five Balloons", "lesson": "Count to five", "state": "rendering on Modal GPU", "release": ""},
-  "waits_on_owner": ["Buffer API key for the Geary Town Buffer account, saved as GitHub secret GEARY_BUFFER_TOKEN in content-engine",
-                     "Approve each Geary Town episode in the review app (the autopilot never approves kids videos)",
-                     "Free USPTO trademark search for Geary Town"]
+  "pilot": {
+    "episode": "ep001",
+    "title": "Geary and the Five Balloons",
+    "lesson": "Count to five",
+    "state": "rendered on Modal ($4.93); party part re-render queued",
+    "release": ""
+  },
+  "waits_on_owner": [
+    "Buffer API key for the Geary Town Buffer account, saved as GitHub secret GEARY_BUFFER_TOKEN in content-engine",
+    "Approve each Geary Town episode in the review app (the autopilot never approves kids videos)",
+    "Free USPTO trademark search for Geary Town"
+  ]
 }
