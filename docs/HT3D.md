@@ -68,3 +68,9 @@ Running total for batch 2: 6553 GPU s delivered ($1.35), plus GPU time lost in t
   (>= 97% of the timeline, 40 to 62 s) and sound, copies it to gh-pages, adds the videos.json entry (topic_key
   ends in -3d) and opens a scene-review card with labels scene-review and checks-ok only. Queue and titles:
   content-engine data/scenes/ht3d-cpu-queue.json.
+
+## YouTube posting limit (found 2026-12-15)
+Buffer allows the How It Ticks YouTube channel only ONE post a day. Two YouTube slots a day made every second YouTube post
+fail (the ballpoint pen on Dec 14 and 5 older ones). Fix in content-engine: one YouTube slot (12:30 CT) in posting-slots.json,
+publish/youtube_one_a_day.py released the extra bookings, the publisher rebooked them one a day. The pen was reposted on
+YouTube Dec 15 12:30 PM CT. TikTok and Instagram keep two a day. Two a day on YouTube would need the YouTube API key.
