@@ -58,3 +58,11 @@ def test_label_names_the_picture():
     assert c.cr_label('', '⚙') == 'Gear' and c.cr_label('Planner', '📅', 'calendar') == 'Planner'
     assert c.cr_label('Pause', '🕰', 'clock') == 'Pause' and c.cr_label('Key', '🕰') == 'Clock' and c.cr_label('tractor', '🚜') == 'Tractor'   # 'MANTELPIECE' is not a man
     assert c.cr_label('', '', 'bridge') == 'Bridge'
+
+
+def test_round10_lone_words_become_pictures_or_notes():
+    import canvas_whiteboard as c
+    assert c.CR_WORD_EMOJI['action'] and c.CR_WORD_EMOJI['seed']
+    w = c.cr_word_emoji('Seeds')
+    assert w in ('', '🌱')            # '' only where the emoji font is not installed
+    assert c.cr_word_emoji('zzzz') == ''

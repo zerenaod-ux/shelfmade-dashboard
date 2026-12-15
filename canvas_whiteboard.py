@@ -11,7 +11,7 @@ Spec (JSON-able dict):
                         {'t': 11.0, 'kind': 'cross', 'target': 0}]}]}
  Items fill slots 0..5 of a panel (3 columns x 2 rows) in order; arrow/cross refer to earlier slot numbers.
 """
-import math, subprocess, sys, json
+import math, re, subprocess, sys, json
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 from wb_icons import ICONS, LT, circ
@@ -138,6 +138,49 @@ def seg_len(pts):
     return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
 
 
+# round 10 (2026-12-14): in the creative look a bare word becomes a picture when one fits ("action" was a lone word in an
+# empty room). Words with no picture are drawn as a sticky note card instead of plain text.
+CR_WORD_EMOJI = {
+    'action': '🏃', 'act': '🏃', 'move': '🏃', 'run': '🏃', 'seed': '🌱', 'grow': '🌱', 'growth': '📈', 'idea': '💡', 'ideas': '💡',
+    'think': '🤔', 'thought': '💭', 'thoughts': '💭', 'mind': '🧠', 'brain': '🧠', 'time': '⏰', 'clock': '⏰', 'money': '💰',
+    'cash': '💵', 'wealth': '💰', 'rich': '💰', 'fear': '😨', 'afraid': '😨', 'anger': '😠', 'angry': '😠', 'calm': '😌',
+    'happy': '😊', 'joy': '😊', 'sad': '😢', 'trust': '🤝', 'deal': '🤝', 'friend': '👫', 'friends': '👫', 'team': '👥',
+    'power': '⚡', 'energy': '⚡', 'goal': '🎯', 'goals': '🎯', 'target': '🎯', 'focus': '🔍', 'search': '🔍', 'habit': '🔁',
+    'habits': '🔁', 'repeat': '🔁', 'risk': '🎲', 'chance': '🎲', 'luck': '🍀', 'love': '❤', 'heart': '❤', 'work': '💼',
+    'job': '💼', 'career': '💼', 'success': '🏆', 'win': '🏆', 'winner': '🏆', 'victory': '🏆', 'fail': '💥', 'failure': '💥',
+    'mistake': '❌', 'learn': '📚', 'study': '📚', 'book': '📖', 'books': '📚', 'read': '📖', 'change': '🔄', 'voice': '🗣',
+    'speak': '🗣', 'talk': '💬', 'words': '💬', 'home': '🏠', 'house': '🏠', 'world': '🌍', 'earth': '🌍', 'truth': '✅',
+    'true': '✅', 'lie': '🤥', 'lies': '🤥', 'path': '🛤', 'road': '🛣', 'journey': '🧭', 'door': '🚪', 'key': '🔑',
+    'secret': '🤫', 'light': '💡', 'dark': '🌑', 'night': '🌙', 'sleep': '😴', 'rest': '😴', 'pause': '⏸', 'stop': '🛑',
+    'start': '🚀', 'launch': '🚀', 'build': '🧱', 'self': '🪞', 'yourself': '🪞', 'mirror': '🪞', 'nature': '🌳', 'tree': '🌳',
+    'storm': '⛈', 'rain': '🌧', 'sun': '☀', 'fire': '🔥', 'water': '💧', 'mountain': '⛰', 'climb': '🧗', 'war': '⚔',
+    'fight': '🥊', 'peace': '🕊', 'freedom': '🕊', 'free': '🕊', 'law': '⚖', 'justice': '⚖', 'rule': '📏', 'rules': '📏',
+    'plan': '📋', 'list': '📋', 'phone': '📱', 'social': '📱', 'music': '🎵', 'art': '🎨', 'create': '🎨', 'gift': '🎁',
+    'food': '🍎', 'eat': '🍎', 'health': '💪', 'strong': '💪', 'strength': '💪', 'courage': '🦁', 'brave': '🦁', 'king': '👑',
+    'leader': '👑', 'crown': '👑', 'god': '✨', 'soul': '✨', 'spirit': '✨', 'magic': '✨', 'star': '⭐', 'dream': '💭',
+    'dreams': '💭', 'question': '❓', 'why': '❓', 'answer': '❗', 'warning': '⚠', 'danger': '⚠', 'trap': '🪤', 'lock': '🔒',
+    'safe': '🔒', 'open': '🔓', 'mail': '✉', 'letter': '✉', 'write': '✍', 'pen': '🖊', 'news': '📰', 'city': '🏙', 'ship': '🚢',
+    'boat': '⛵', 'car': '🚗', 'train': '🚆', 'plane': '✈', 'fly': '✈', 'bird': '🐦', 'dog': '🐕', 'cat': '🐈', 'wolf': '🐺',
+    'fox': '🦊', 'snake': '🐍', 'crowd': '👥', 'people': '👥', 'alone': '🧍', 'solitude': '🧍', 'family': '👪', 'child': '🧒',
+    'children': '🧒', 'body': '🧍', 'eye': '👁', 'eyes': '👀', 'ear': '👂', 'listen': '👂', 'hand': '✋', 'help': '🆘',
+    'gold': '🥇', 'prize': '🏅', 'medal': '🏅', 'school': '🏫', 'teacher': '🧑‍🏫', 'science': '🔬', 'nothing': '⭕',
+    'zero': '0️⃣', 'balance': '⚖', 'weight': '🏋', 'patience': '⏳', 'wait': '⏳', 'future': '🔮', 'past': '📜', 'history': '📜',
+    'memory': '🧠', 'remember': '🧠', 'forget': '🌫', 'silence': '🤫', 'quiet': '🤫', 'noise': '📢', 'loud': '📢', 'shout': '📢',
+}
+
+
+def cr_word_emoji(word):
+    """A picture for a lone word in the creative look, or '' when none fits or it cannot be drawn."""
+    w = re.sub(r'[^a-z]', '', str(word or '').lower())
+    ch = CR_WORD_EMOJI.get(w) or (CR_WORD_EMOJI.get(w[:-1]) if w.endswith('s') else None) or ''
+    if not ch: return ''
+    try:
+        import wb_emoji
+        return ch if wb_emoji.available() and wb_emoji.icon(ch) else ''
+    except Exception:
+        return ''
+
+
 def slot_center(panel_idx, slot):
     px, py = (panel_idx % COLS) * W, (panel_idx // COLS) * H
     if CREATIVE and VERT and slot < 5:   # round 3: spread the room's pictures evenly top to bottom, zig-zag, never into Pip's corner
@@ -182,7 +225,8 @@ def build_item(panel_idx, slot, it):
             ic = ICONS[it['_orig']]
         if ic is None:
             ic = ICONS['paper']
-        S = ICON_S; ox, oy = cx - 50 * S, cy - 50 * S
+        S = ICON_S * (1.2 if CREATIVE and VERT and CR_COUNT.get(panel_idx, 5) <= 3 else 1.0)   # round 10: fewer pictures, bigger pictures
+        ox, oy = cx - 50 * S, cy - 50 * S
         tr = lambda p: [(ox + x * S, oy + y * S) for x, y in p]
         for col, pts in ic['strokes']:
             parts.append(('s', col, tr(pts), 6 if CREATIVE else 5))
@@ -205,6 +249,12 @@ def build_item(panel_idx, slot, it):
             f = MAXW / w; lay = cv2.resize(lay, (MAXW, max(10, int(h * f))), interpolation=cv2.INTER_AREA); h, w = lay.shape
         x, y = cx - w / 2, cy - h / 2
         col = it.get('color', 'r' if kind == 'number' else 'k')
+        if CREATIVE and it.get('_card'):   # round 10: a word with no picture sits on a tilted sticky note, not bare on the wall
+            m = 26; a_ = math.radians(-4)
+            pts = [(-w / 2 - m, -h / 2 - m), (w / 2 + m, -h / 2 - m), (w / 2 + m, h / 2 + m), (-w / 2 - m, h / 2 + m)]
+            rot = [(cx + px_ * math.cos(a_) - py_ * math.sin(a_), cy + px_ * math.sin(a_) + py_ * math.cos(a_)) for px_, py_ in pts]
+            fills = [((255, 236, 150), rot), ((240, 205, 110), [rot[0], rot[1], (rot[1][0], rot[1][1] + 14), (rot[0][0], rot[0][1] + 14)])]
+            parts.append(('s', 'k', rot + [rot[0]], 3))
         if kind == 'number':
             parts.append(('s', 'r', [(x - 8, y - 4), (x + w + 8, y - 4), (x + w + 8, y + h + 4), (x - 8, y + h + 4), (x - 8, y - 4)], 4))
         parts.append(('t', col, lay, x, y))
@@ -289,6 +339,12 @@ class Renderer:
             for pi_, p in enumerate(panels):
                 CR_COUNT[pi_] = len(p.get('items', [])[:5])
                 for it in p.get('items', []):
+                    if it.get('kind') == 'text':   # round 10: a lone word becomes a picture when one fits, else a sticky note
+                        ch = cr_word_emoji(it.get('text'))
+                        if ch and seen.get(ch, 0) == 0:
+                            it.update(kind='icon', name='emoji:' + ch, label=str(it.get('text', '')).strip().title()[:14])
+                        else:
+                            it['_card'] = True; continue
                     if it.get('kind') != 'icon': continue
                     nm = str(it.get('name', ''))
                     if nm.startswith('emoji:'):
