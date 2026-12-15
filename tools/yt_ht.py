@@ -2,6 +2,9 @@
 Uses the Google app keys (YT_CLIENT_ID, YT_CLIENT_SECRET) and the How It Ticks key YT_REFRESH_TOKEN_HOWITTICKS; every run
 first checks the key belongs to How It Ticks (UCXjX-Qu_SeFJN-oV4C2JjSQ). State: data/howitticks/yt-api-state.json.
   HT_NOW='tag|title;...'      upload public right now
+  (no HT_NOW)                 schedule: approved How It Ticks videos (same order and title rules as content-engine's
+                              ce_publisher.py, read from a checkout in ./ce) get the next free slots, 12:30 and 16:30 Chicago,
+                              2 a day, up to 6 booked ahead; each is uploaded private with its publish time.
 Videos come from content-engine data/scenes/videos.json (the same file the review app plays)."""
 import json, os, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
@@ -41,7 +44,46 @@ def upload(access, url, title, publish_at=None):
             return json.load(r)
 
 
+SLOTS = ((12, 30), (16, 30)); AHEAD = 6
+
+
+def schedule(access, state, now):
+    import datetime
+    from zoneinfo import ZoneInfo
+    sys.path.insert(0, 'ce'); os.chdir('ce')
+    import ce_publisher as P
+    os.chdir('..')
+    tz = ZoneInfo('America/Chicago')
+    idx = json.loads(Path('ce/data/scenes/review/index.json').read_text()); kids = P.kids_tags()
+    approved = [i for i in idx.get('items', []) if i.get('folder') == 'saved' and not P.is_kids(i, kids)]
+    ce_state = json.loads(Path('ce/publish/state.json').read_text())
+    merged = {'done': {**ce_state.get('done', {}), **{t + '/youtube': v for t, v in state['done'].items()}}}
+    waiting = [i for i in P.newest_waiting(approved, merged, 'youtube') if 'youtube' in P.platforms_for(i)]
+    taken = {v.get('due') for v in state['done'].values() if v.get('due')}
+    ahead = sum(1 for d in taken if d and d > now.strftime('%Y-%m-%dT%H:%M:%S'))
+    free = []
+    for off in range(0, 20):
+        d = (now.astimezone(tz) + datetime.timedelta(days=off)).date()
+        for h, m in SLOTS:
+            t = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=tz)
+            z = t.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            if t > now + datetime.timedelta(minutes=30) and z not in taken: free.append(z)
+    vids = {v['tag']: v for v in json.loads(Path('ce/data/scenes/videos.json').read_text())}
+    print('waiting', len(waiting), '| booked ahead', ahead)
+    for item in waiting[:max(0, AHEAD - ahead)]:
+        title = item.get('title') or ''
+        if not P.title_ok(title) and P.title_ok(P.repair_title(title)): title = P.repair_title(title)
+        if not P.title_ok(title): print('SKIPPED title rule:', title); continue
+        if not free: break
+        due = free.pop(0); url = P.video_url(item['tag']) or vids.get(item['tag'], {}).get('video')
+        res = upload(access, url, title, due)
+        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
+        STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
+        print('SCHEDULED', item['tag'], due, title)
+
+
 def main():
+    import datetime
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
     vids = {v['tag']: v for v in json.load(http(RAW + 'data/scenes/videos.json', headers={'User-Agent': 'ht-yt'}))}
     access = token()
@@ -52,6 +94,8 @@ def main():
         state['done'][tag] = {'video': res.get('id'), 'public': 'now', 'by': 'youtube-api'}
         STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('UP NOW', tag, 'https://youtube.com/shorts/' + str(res.get('id')))
+    if not os.environ.get('HT_NOW') and Path('ce/ce_publisher.py').is_file():
+        schedule(access, state, datetime.datetime.now(datetime.timezone.utc))
 
 
 if __name__ == '__main__':

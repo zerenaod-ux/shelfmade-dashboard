@@ -1,6 +1,8 @@
 name: ht-yt
 # How It Ticks YouTube through the YouTube API (owner 2026-12-15). TikTok and Instagram stay on Buffer (content-engine).
 on:
+  schedule:
+    - cron: '40 */3 * * *'
   workflow_dispatch:
     inputs:
       now: {description: 'tag|title;tag|title to upload public now', default: ''}
@@ -12,6 +14,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: zerenaod-ux/content-engine, ref: main, path: ce}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - env:
@@ -23,6 +27,6 @@ jobs:
       - if: always()
         run: |
           git config user.name 'ht-yt-bot'; git config user.email 'bot@users.noreply.github.com'
-          git add -f data/howitticks/yt-api-state.json 2>/dev/null; git diff --cached --quiet && exit 0
+          rm -rf ce; git add -f data/howitticks/yt-api-state.json 2>/dev/null; git diff --cached --quiet && exit 0
           git commit -qm "ht yt: state"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
