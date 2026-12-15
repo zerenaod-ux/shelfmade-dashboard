@@ -25,7 +25,12 @@ for jb in J['jobs']:
         out = f"{OUT}/{jb['name']}_{s}.png"
         if os.path.exists(out): continue
         t = time.time()
-        img = p(image=[ref], prompt=J['prefix'][jb['kind']] + jb['prompt'], width=int(jb['w']), height=int(jb['h']),
+        src = ref
+        if jb.get('src'):   # edit another approved still (e.g. a pose) instead of the reference frame
+            sp = '/kaggle/working/' + os.path.basename(jb['src'])
+            if not os.path.exists(sp): urllib.request.urlretrieve(RAW + jb['src'], sp)
+            src = Image.open(sp).convert('RGB')
+        img = p(image=[src], prompt=J['prefix'][jb['kind']] + jb['prompt'], width=int(jb['w']), height=int(jb['h']),
                 num_inference_steps=4, guidance_scale=1.0, generator=torch.Generator('cpu').manual_seed(int(jb.get('seed', 11)) + 101 * s)).images[0]
         img.save(out); print('made', out, round(time.time() - t), 's', flush=True)
 open(OUT + '/DONE', 'w').write('ok')
