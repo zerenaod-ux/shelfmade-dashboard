@@ -38,3 +38,9 @@ status.json "publishing": "on" and the Buffer channel id), and a free USPTO trad
 3 minutes. Titles say "(Part k of n)". ep001 (185.8 s): part1 0 to 63.0 s, part2 63.0 to 122.1 s ("Can you see it?"),
 part3 122.1 to 185.8 s. The 2 old Shorts were cancelled in Buffer (kids_publisher.py "cancel"); parts booked Wed 16, Thu 17,
 Fri 18 Dec at 4 PM CT.
+
+## Posting schedule (owner 2026-12-15 11:41 AM CT)
+* Full episode every other day, 7:30 AM CT, YouTube API (kids_engine/yt_kids.py GAP_DAYS=2). ep002 targets Thu Dec 17.
+* Two Shorts a day, 11:30 AM and 3:40 PM CT, YouTube API: when an episode uploads, each one-minute part is uploaded
+  private with its own publish time (schedule_shorts). Buffer is no longer used for Geary (1 post a day limit).
+* Budget: about $5 an episode on the Geary Modal account; cheaper renders are being tested.

@@ -20,7 +20,9 @@ CHANNEL = 'UCj9nEDXYrXoy4jGYrs9PRNA'
 TZ = ZoneInfo('America/Chicago')
 RAW = 'https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/'
 LIVE = os.environ.get('PUBLISH_LIVE') == '1'
-SLOT_DAYS, SLOT_TIME = (0, 2, 4), (7, 30)
+SLOT_TIME = (7, 30)   # owner 2026-12-15 11:41 AM: a full episode EVERY OTHER DAY (ep001 Tue 15 -> ep002 Thu 17 -> ep003 Sat 19 ...)
+GAP_DAYS = 2
+SHORT_TIMES = ((11, 30), (15, 40))   # owner: two Shorts a day, about four hours apart, posted by the YouTube API (Buffer allows 1 a day)
 FOOTER = ('\n\nGeary Town: gentle 3D stories for little learners ages 2 to 5. Learn colors, numbers, shapes, feelings and '
           'kindness with Geary and his vehicle friends.\n\nAnimation made with computer tools by Geary Town.\n\n#GearyTown #KidsLearning #Preschool')
 
@@ -52,7 +54,8 @@ def next_slot(taken_days, now):
     t = now.astimezone(TZ) + datetime.timedelta(minutes=30)
     for off in range(0, 21):
         d = (t + datetime.timedelta(days=off)).date()
-        if d.weekday() not in SLOT_DAYS or d in taken_days: continue
+        if taken_days and d < max(taken_days) + datetime.timedelta(days=GAP_DAYS): continue
+        if d in taken_days: continue
         s = datetime.datetime(d.year, d.month, d.day, *SLOT_TIME, tzinfo=TZ)
         if s >= t: return d, s.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     raise RuntimeError('no free slot in 3 weeks')
@@ -83,6 +86,36 @@ def upload(access, path, title, desc, publish_at):
     with Path(path).open('rb') as f:
         with http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT', 1800) as r:
             return json.load(r)
+
+
+def short_slots(taken, start_day, now):
+    """Free Short times (UTC strings) from the episode's day on: 11:30 and 15:40 Chicago, two a day, never before now."""
+    out = []
+    for off in range(0, 30):
+        d = start_day + datetime.timedelta(days=off)
+        for h, m in SHORT_TIMES:
+            s = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=TZ)
+            z = s.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            if s > now + datetime.timedelta(minutes=30) and z not in taken: out.append(z)
+    return out
+
+
+def schedule_shorts(access, item, state, day, now):
+    """Upload the episode's one-minute parts (videos.json "shorts") private, each going public at the next free Short time."""
+    urls = item.get('shorts') or []; sh = state.setdefault('shorts', {})
+    taken = {v.get('due') for v in sh.values()}
+    # an episode's parts start right after the episode (its own day at 11:30 is before nothing: the episode goes out at 7:30)
+    free = short_slots(taken, day, now)
+    for k, u in enumerate(urls, 1):
+        key = f"{item['tag']}/short-part{k}"
+        if key in sh or not free: continue
+        due = free.pop(0); title = f"{item.get('title', 'Geary Town')} (Part {k} of {len(urls)}) #Shorts"[:100]
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 's.mp4'
+            with http(u, headers={'User-Agent': 'geary-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
+            res = upload(access, p, title, item.get('title', '') + f' (Part {k} of {len(urls)})' + FOOTER + ' #Shorts', due)
+        sh[key] = {'video': res.get('id'), 'due': due, 'by': 'youtube-api'}
+        STATE.write_text(json.dumps(state, indent=1) + '\n'); print('SHORT', key, 'goes public', due)
 
 
 def main(now=None):
@@ -139,6 +172,8 @@ def main(now=None):
         with http(item['video'], headers={'User-Agent': 'geary-yt'}, timeout=900) as r, p.open('wb') as f: f.write(r.read())
         res = upload(access, p, title, title + FOOTER, when)
     state['done'][item['tag']] = {'video': res.get('id'), 'at': when, 'day': day.isoformat(), 'by': 'youtube-api'}
+    STATE.write_text(json.dumps(state, indent=1) + '\n')
+    schedule_shorts(access, item, state, day, now)
     STATE.write_text(json.dumps(state, indent=1) + '\n')
     print('uploaded', res.get('id'), 'scheduled', when)
     return 0
