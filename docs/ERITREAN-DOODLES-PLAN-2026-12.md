@@ -1,5 +1,7 @@
 # Eritrean Doodles (Tigrinya): plan
 
+> Name (owner 2026-12-15): **Eri-Doodles**. Use this name everywhere (repo zerenaod-ux/Eri-Doodles, channel, docs).
+
 Owner idea, Dec 11, 2026, 2:10 PM CT: copy the Doodles system into a new channel. Same pipeline, but the characters look Eritrean, the language is Tigrinya, and the characters move and act more.
 
 ## Decisions so far

@@ -111,8 +111,9 @@ The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (l
 - **Rule:** every change gets a line in OWNER-WORK-LOG.md and an update in the system's own doc. This file is the map.
 
 ## Repo split plan (owner approved 2026-12-15, 3:33 PM CT)
+Name: the Eritrean channel is **Eri-Doodles** everywhere (owner, 3:35 PM CT).
 Geary Town and Eritrean Doodles each get their own repository and full pipeline, connected to the one Studio review app.
-1. Owner creates empty private repos zerenaod-ux/geary-town and zerenaod-ux/eritrean-doodles (GitHub only lets him create repos).
+1. Owner creates empty private repos zerenaod-ux/geary-town and zerenaod-ux/Eri-Doodles (GitHub only lets him create repos).
 2. Move code, workflows, docs and data: Geary = kids_engine/, kids-film-gpu, kids-splice, kids-yt, kids-release-from-pages (shelfmade-dashboard) + kids_deliver, kids_publisher, kids queue/publish data (content-engine). Eritrean Doodles = data/eritrean-doodles/, from_clip.py, clip-fetch, ed-clip, voice tools, ERITREAN-DOODLES-PLAN.
 3. Secrets set in the new repos (Modal kids key, Geary YouTube key, Gemini, Buffer if used) with the owner, one at a time.
 4. Review app keeps a tab per channel; review cards for each channel open in its own repo.
