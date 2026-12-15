@@ -1,0 +1,36 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, room and light, the same two characters at the same places and the same size, in the same clothes (Leo on the left: curly dark hair, mustard-yellow hoodie; Mia on the right: short dark bob, teal sweater), the same polished Pixar-style 3D animated look. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. ",
+  "scene": "The same two characters as in the reference picture, exactly on-model: Leo (curly dark hair, mustard-yellow hoodie) and Mia (short dark bob, teal sweater), the same polished Pixar-style 3D animated look, colours and soft warm cinematic lighting. Vertical picture. "
+ },
+ "jobs": [
+  {
+   "name": "leo_shut",
+   "kind": "variant",
+   "prompt": "Leo's mouth is gently closed in a relaxed neutral expression: lips together, flat and calm, not smiling, not pursed. Everything else about Leo stays exactly the same: same eyes, same eyebrows, same head position. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_shut",
+   "kind": "variant",
+   "prompt": "Mia's mouth is gently closed in a relaxed neutral expression: lips together, flat and calm, not smiling, not pursed, not open. Everything else about Mia stays exactly the same: same eyes, same eyebrows, same head position. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "sit_sofa",
+   "kind": "scene",
+   "prompt": "Now they sit side by side on a cosy grey living-room sofa with cushions, a window and a floor lamp behind them, both laughing together, relaxed, Leo on the left and Mia on the right, seen from the knees up.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  }
+ ]
+}
