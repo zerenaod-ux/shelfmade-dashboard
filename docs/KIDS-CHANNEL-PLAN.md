@@ -245,6 +245,41 @@ All original. No resemblance to Gecko, Blippi, Paw Patrol, Cocomelon, Thomas or 
 
 Everything else (scripts, 3D, voice, music, checks, Shorts, compilations, scheduling) runs automatically.
 
+## 19. Research before episode 3 (2026-12-15, owner: "deep dive the viral videos: the hook, the entrance, everything")
+vidIQ paid tools had 0 credits, so this used public stats pages (vidIQ public pages for Blippi and Gecko's Garage) and
+press/research articles (TIME on CoComelon, The Signal on CoComelon's music-first approach, articles on Ms. Rachel).
+
+What the top videos do (facts found):
+* **Blippi, Oct to Dec 2026:** 8 of the top 10 uploads are Shorts of 16 to 53 s (best: "POP THE CIRCLES! Blippi Learns
+  Math", 1.1M; "One, Two, Three... Let's Be Brave with Blippi!", 1.1M). Long videos that do well are 14 min to 2 h
+  compilations. Titles: the character's name + one clear activity, one or two CAPS words, a number, an emoji at the end,
+  30 to 70 characters.
+* **Gecko's Garage:** top videos (28 to 31M) name a character and a small situation ("Brave Baby Truck", "Gecko Gets
+  Sick!"), or a known song ("Wheels on the Bus"). Every title ends with the same series tag. New uploads are 2-hour
+  compilations.
+* **CoComelon:** each episode is one 2 to 3 minute song; lots of repetition; low camera at a toddler's eye level; bright
+  colors, round shapes, unfailingly kind characters, no conflict; everyday topics; key words shown on screen. Songs open
+  episodes and carry the lesson; predictable structure so kids can guess the next line on repeat viewings.
+* **Ms. Rachel:** talks straight to the child, pauses and waits for an answer, repeats, slow pace, gestures to copy.
+
+Compared with section 18 (ep002): same core (one lesson, repetition, songs/chant, calm, kind). New for ep003:
+1. **Hook in second 1:** the main character is on screen in the first frame and says the lesson in the first line
+   ("Hi friends! Let's find shapes today!"). ep001/ep002 opened with a 4 s wide shot and a narrator line.
+2. **Friend enters within 5 s** (Bea honks in at 4 s).
+3. **One chant before every reveal** ("Beep, beep! What shape is found?"), and a hidden answer ("?" sign) so kids guess
+   before they see it.
+4. **A gesture to copy after each answer** ("Draw a circle with your finger!") with a glowing dot tracing the shape.
+5. **Kind twist at the end** (a heart for a friend), then a recap of every shape name in a row.
+6. **Camera low, faces always toward the viewer,** nothing between the camera and a face (ep002 lesson).
+7. **Title pattern:** character + lesson + emoji, e.g. "Bea's Shape Stops! Learn Shapes with Geary 🔵🟥🔺⭐".
+8. **Later:** after 3 to 4 episodes, a compilation long video (no new rendering), as Blippi and Gecko do.
+
+Sources: [vidIQ: Blippi recent videos](https://vidiq.com/youtube-stats/channel/@blippi/videos/index.md),
+[vidIQ: Gecko's Garage](https://vidiq.com/es/youtube-stats/channel/UChULBXQf9VDYAi3vRLu_U-w),
+[TIME: how CoComelon works](https://time.com/6157797/cocomelon-success-children-entertainment),
+[The Signal: CoComelon's music-first approach](https://signalscv.com/2026/04/the-science-behind-cocomelons-music-first-approach-and-what-the-ucla-partnership-means-for-it/),
+[KQED MindShift on Ms. Rachel](https://www.kqed.org/mindshift/60988/can-babies-learn-from-ms-rachel-and-other-baby-tv-shows).
+
 ## Sources
 
 * [YouTube Help: Best practices for kids and family content](https://support.google.com/youtube/answer/10774223)
