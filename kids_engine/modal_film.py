@@ -38,14 +38,15 @@ def chunk(args) -> tuple:
 
 @app.local_entrypoint()
 def main(episode: str = 'ep001', timeline: str = 'timeline.json', out: str = 'film.mp4', samples: int = 64, chunks: int = 10,
-         res: str = '1920x1080', frames: str = ''):
+         res: str = '1920x1080', frames: str = '', span: str = ''):
     if not (HERE / 'scenes' / f'{episode}.py').is_file(): raise SystemExit(f'no scene module for {episode}')
     import json, subprocess, tempfile
     tl = pathlib.Path(timeline).read_text(); n = int(json.loads(tl)['seconds'] * 24)
     if frames:   # look check: a few single frames, saved as PNGs next to out
         jobs = [(int(f), int(f), tl, samples, episode, res) for f in frames.split(',') if f.strip()]
-    else:
-        step = -(-n // chunks); jobs = [(a, min(a + step - 1, n), tl, samples, episode, res) for a in range(1, n + 1, step)]
+    else:   # span "a-b": re-render only frames a..b (a fix of one part; spliced into the old film afterwards)
+        a0, a1 = (int(x) for x in span.split('-')) if span else (1, n)
+        step = -(-(a1 - a0 + 1) // chunks); jobs = [(a, min(a + step - 1, a1), tl, samples, episode, res) for a in range(a0, a1 + 1, step)]
     parts, gpu = {}, 0
     for f0, data, secs, log in chunk.map(jobs):
         parts[f0] = data; gpu += secs; print(f'chunk {f0}: {secs} s\n{log}', flush=True)

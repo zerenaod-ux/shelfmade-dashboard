@@ -98,7 +98,8 @@ def update(t):
     # Geary: faces where he rolls; when still he looks at the camera (questions to the viewer) or at Bea when she talks
     if gpath.moving(t): yaw = gpath.heading(t, 0) + math.pi / 2
     else:
-        target = Vector((bp.x - 1.6, bp.y)) if near_bea(t) and speaker(t) == 'bea' else Vector((camp.x, camp.y))
+        party = T('party') < t < T('bye')   # 2026-12-14: in the party Geary dances facing the viewers, not Bea
+        target = Vector((bp.x - 1.6, bp.y)) if near_bea(t) and speaker(t) == 'bea' and not party else Vector((camp.x, camp.y))
         yaw = facing(gp, target, 0) + math.pi / 2
     wave = 0.
     for a in ('hello', 'bye'):
@@ -181,8 +182,9 @@ def shot(t, gp, bp):
     if a == 'look': return g + Vector((-2.5, -5.5, 2.4)), g + Vector((-2, -3, 1)), 28
     if a in ('count_all', 'ask3', 'ans3'): return Vector((-6.6, -8.8, 2.6)), Vector((-1.8, -2.7, 2.2)), 32
     if a == 'party':
-        ang = math.radians(-110 + 70 * u); c = Vector((-1.9, -2.7, 0))
-        return c + Vector((7.2 * math.cos(ang), 7.2 * math.sin(ang), 2.6)), c + Vector((0, 0, 1.2)), 30
+        # 2026-12-14 fix: the old orbit swung behind Bea and hid Geary; now it stays in front, slowly gliding left to right
+        ang = math.radians(-122 + 28 * u); c = Vector((-2.0, -2.6, 0))
+        return c + Vector((7.6 * math.cos(ang), 7.6 * math.sin(ang), 2.3)), c + Vector((0.2, 0, 1.15)), 30
     return close()
 
 

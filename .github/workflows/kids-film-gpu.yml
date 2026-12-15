@@ -11,6 +11,7 @@ on:
       samples: {description: 'render samples', default: '64'}
       chunks: {description: 'GPUs at once (1 to 10)', default: '10'}
       frames: {description: 'optional: only these frames (comma list) for a look check, no film', default: ''}
+      span: {description: 'optional: re-render only frames a-b (a part fix, spliced into the last film)', default: ''}
 concurrency: {group: kids-film-gpu, cancel-in-progress: false}
 jobs:
   film:
@@ -21,11 +22,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - env: {EP: '${{ inputs.episode }}', FR: '${{ inputs.frames }}', SA: '${{ inputs.samples }}', CH: '${{ inputs.chunks }}'}
+      - env: {EP: '${{ inputs.episode }}', FR: '${{ inputs.frames }}', SP: '${{ inputs.span }}', SA: '${{ inputs.samples }}', CH: '${{ inputs.chunks }}'}
         run: |
           case "$EP" in *[!A-Za-z0-9_-]*) echo "bad episode name"; exit 1;; esac
           case "$FR" in *[!0-9,]*) echo "bad frames"; exit 1;; esac
           case "$SA$CH" in *[!0-9]*) echo "bad number"; exit 1;; esac
+          case "$SP" in *[!0-9-]*) echo "bad span"; exit 1;; esac
           test -f "kids_engine/episodes/$EP.json" && test -f "kids_engine/scenes/$EP.py"
       - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && pip install --quiet modal kokoro-onnx==0.6.1 soundfile numpy
       - name: Script rules and originality (last 30 episodes)
@@ -37,16 +39,20 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_KIDS_TOKEN_SECRET }}
           EP: ${{ inputs.episode }}
           FR: ${{ inputs.frames }}
+          SP: ${{ inputs.span }}
         run: |
           test -n "$MODAL_TOKEN_ID" || { echo "MODAL_KIDS_TOKEN_ID secret is missing"; exit 1; }
           CH=${{ inputs.chunks }}; [ "$CH" -gt 10 ] && CH=10; [ "$CH" -lt 1 ] && CH=1
-          modal run kids_engine/modal_film.py --episode "$EP" --timeline work/timeline.json --out work/film.mp4 --samples ${{ inputs.samples }} --chunks $CH --frames "$FR" | tee render.log
+          modal run kids_engine/modal_film.py --episode "$EP" --timeline work/timeline.json --out work/film.mp4 --samples ${{ inputs.samples }} --chunks $CH --frames "$FR" --span "$SP" | tee render.log
       - if: inputs.frames != ''
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           cd work && zip -q ../frames.zip look_*.png && cd ..
           gh release create "kids-gpucheck-${{ inputs.episode }}-${{ github.run_id }}" frames.zip render.log --title "Geary Town GPU look check ${{ inputs.episode }}" --notes "frames only" --prerelease
-      - if: inputs.frames == ''
+      - if: inputs.span != ''
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release create "kids-span-${{ inputs.episode }}-${{ github.run_id }}" work/film.mp4 render.log work/timeline.json --title "Geary Town ${{ inputs.episode }} frames ${{ inputs.span }}" --notes "part re-render, to splice" --prerelease
+      - if: inputs.frames == '' && inputs.span == ''
         env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}'}
         run: |
           python kids_engine/mux.py work/film.mp4 work/voice.wav work/timeline.json "$EP.mp4"
