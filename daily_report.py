@@ -4,7 +4,8 @@ import json, datetime
 from pathlib import Path
 B = Path(__file__).resolve().parent
 A, OUT = B / 'data' / 'analytics', B / 'data' / 'daily'
-BR = ('shelfmade', 'mindlore', 'doodles')
+BR = ('shelfmade', 'mindlore', 'doodles', 'howitticks')   # howitticks added 2026-12-14 (public_stats.py + content-engine report)
+CE_STATUS = 'https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/data/scenes/publishing-status.json'
 
 
 def load(p):
@@ -26,6 +27,18 @@ def collect():
                 ps = [p for p in s.get('posts', []) if p.get('platform') == pl and p.get('status') in ('sent', 'published')]
                 snap[b + '/' + pl] = {'views': sum(p.get('views', 0) or 0 for p in ps), 'likes': sum(p.get('likes', 0) or 0 for p in ps),
                                       'comments': sum(p.get('comments', 0) or 0 for p in ps), 'subs': None, 'videos': len(ps), 'as_of': (s.get('collected') or '')[:10]}
+    # How It Ticks TikTok and Instagram: the numbers Buffer reports in content-engine's publishing check (recent posts)
+    try:
+        import urllib.request
+        rep = json.loads(urllib.request.urlopen(CE_STATUS, timeout=20).read())
+        for pl in ('instagram', 'tiktok'):
+            m = ((rep.get('metrics') or {}).get('platforms') or {}).get(pl) or {}
+            st = ((rep.get('platforms') or {}).get(pl) or {}).get('statuses') or {}
+            if m.get('views') is not None:
+                snap['howitticks/' + pl] = {'views': int(m['views']), 'likes': int(m.get('reactions') or 0), 'comments': None, 'subs': None,
+                                           'videos': int(st.get('sent') or 0), 'as_of': (m.get('source_updated_at') or '')[:10]}
+    except Exception as e:  # noqa: BLE001
+        print('How It Ticks social numbers unavailable:', e)
     return snap
 
 

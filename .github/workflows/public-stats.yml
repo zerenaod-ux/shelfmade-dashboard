@@ -1,0 +1,30 @@
+name: public-stats
+# 2026-12-14 (owner): public YouTube numbers with no API key, for the How It Ticks Home card and the
+# "First 24 hours" scorecard in the Studio app. Reads YouTube's public channel feeds; no Buffer calls.
+on:
+  schedule:
+    - cron: '5 1,7,13,19 * * *'   # every 6 hours (13:05 UTC is before the daily analytics snapshot)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-stats
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Public YouTube numbers and 24 hour scorecard
+        run: |
+          python public_stats.py
+          python daily_report.py || true
+      - name: Save results
+        run: |
+          git config user.name "studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f data/analytics/howitticks.json data/scorecard docs/app/scorecard.json data/daily
+          git diff --cached --quiet || { git commit -qm "public stats and 24 hour scorecard"; for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done; }

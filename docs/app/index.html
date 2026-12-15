@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Studio</title>
 <style>
-:root{--bg:#f3f1ea;--card:#fff;--ink:#17261f;--mut:#677970;--line:#e3e6dd;--forest:#183c32;--gold:#b8963f;--ok:#1f8a4c;--okbg:#e4f4ea;--warn:#a5670a;--warnbg:#fff0d0;--bad:#b3261e;--badbg:#fde7e4;--sh:#2f7d5f;--ml:#6a55c9;--dd:#d9772b;--hi:#2a7fb8;--shadow:0 1px 2px #0001,0 8px 24px -12px #0002}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1714;--card:#16221d;--ink:#e9f0ec;--mut:#8fa399;--line:#24342d;--forest:#0b1713;--gold:#d2b15d;--okbg:#133a24;--warnbg:#3a2c0b;--badbg:#401a17;--ok:#5ed18d;--warn:#f0b24d;--bad:#ff8a80;--sh:#52c49b;--ml:#a695ff;--dd:#ffa05a;--hi:#6cb6f0;--shadow:0 1px 2px #0006}}
+:root{--bg:#f3f1ea;--card:#fff;--ink:#17261f;--mut:#677970;--line:#e3e6dd;--forest:#183c32;--gold:#b8963f;--ok:#1f8a4c;--okbg:#e4f4ea;--warn:#a5670a;--warnbg:#fff0d0;--bad:#b3261e;--badbg:#fde7e4;--sh:#2f7d5f;--ml:#6a55c9;--dd:#d9772b;--hi:#2a7fb8;--gt:#c9a227;--shadow:0 1px 2px #0001,0 8px 24px -12px #0002}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1714;--card:#16221d;--ink:#e9f0ec;--mut:#8fa399;--line:#24342d;--forest:#0b1713;--gold:#d2b15d;--okbg:#133a24;--warnbg:#3a2c0b;--badbg:#401a17;--ok:#5ed18d;--warn:#f0b24d;--bad:#ff8a80;--sh:#52c49b;--ml:#a695ff;--dd:#ffa05a;--hi:#6cb6f0;--gt:#f2cc4d;--shadow:0 1px 2px #0006}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh}
@@ -122,7 +122,7 @@ nav .cnt{position:absolute;top:0;right:12px;background:var(--bad);color:#fff;fon
 :root{color-scheme:dark;
 --bg:#080b14;--card:#111829;--card-solid:#111829;--ink:#eef1fa;--mut:#8f9ab5;--line:#ffffff17;--forest:#0c1222;--gold:#f3c969;
 --ok:#4ade9a;--okbg:#4ade9a22;--warn:#f5b94e;--warnbg:#f5b94e22;--bad:#ff7a70;--badbg:#ff7a7022;
---sh:#2fe0b0;--ml:#a487ff;--dd:#ff9150;--hi:#3cc8ff;
+--sh:#2fe0b0;--ml:#a487ff;--dd:#ff9150;--hi:#3cc8ff;--gt:#f2cc4d;
 --rad:22px;--shadow:0 18px 40px -22px #000c,0 1px 0 #ffffff0d inset;
 --head:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#080b14;--card:#111829;--ink:#eef1fa;--mut:#8f9ab5;--line:#ffffff17;--forest:#0c1222;--shadow:0 18px 40px -22px #000c,0 1px 0 #ffffff0d inset}}
@@ -237,7 +237,7 @@ body[data-sys]:not([data-sys=all]) .btnline.pri{background:linear-gradient(135de
 #sys-switch button[data-sys=howitticks].on{background:linear-gradient(135deg,#3cc8ff,#9fe5ff)}
 #sys-switch button.on i{box-shadow:none;background:#06101a!important}
 /* one system at a time when a system is chosen */
-body[data-sys=shelfmade] #h-chans>[data-sys]:not([data-sys=shelfmade]),body[data-sys=mindlore] #h-chans>[data-sys]:not([data-sys=mindlore]),body[data-sys=doodles] #h-chans>[data-sys]:not([data-sys=doodles]),body[data-sys=howitticks] #h-chans>[data-sys]:not([data-sys=howitticks]){display:none}
+body[data-sys=shelfmade] #h-chans>[data-sys]:not([data-sys=shelfmade]),body[data-sys=mindlore] #h-chans>[data-sys]:not([data-sys=mindlore]),body[data-sys=doodles] #h-chans>[data-sys]:not([data-sys=doodles]),body[data-sys=howitticks] #h-chans>[data-sys]:not([data-sys=howitticks]),body[data-sys]:not([data-sys=all]) #h-chans>[data-sys=gearytown]{display:none}
 body:not([data-sys=all]) .tiles,body:not([data-sys=all]) #t-home>button.btnline.pri[data-go=health]{display:none}
 /* the system card as a poster */
 .qstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
@@ -325,6 +325,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
       <button type="button" data-sys="howitticks"><i></i>How It Ticks</button>
     </div>
     <div id="h-chans"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div id="h-score" class="card"><p class="lab">First 24 hours</p><p class="muted">Loading…</p></div>
     <div class="card"><p class="lab">Quick links</p>
       <button class="btnline pri" data-go="review" type="button">Review and approve ›</button>
       <button class="btnline" data-go="channels" type="button">Channel numbers ›</button>
@@ -399,13 +400,14 @@ var REPO='zerenaod-ux/shelfmade-dashboard',RAW='https://raw.githubusercontent.co
 var BR=[{k:'shelfmade',n:'ShelfMade',c:'var(--sh)',s:['state.json','state-shfull.json'],a:['approved.json','approved-shfull.json']},
         {k:'mindlore',n:'MindLore',c:'var(--ml)',s:['state-mindlore.json','state-mlfull.json'],a:['approved-mindlore.json','approved-mlfull.json']},
         {k:'doodles',n:'AnimationDoodles',c:'var(--dd)',s:['state-doodles.json','state-ddfull.json'],a:['approved-doodles.json','approved-ddfull.json']},
-        {k:'howitticks',n:'How It Ticks',c:'var(--hi)',s:[],a:[],ce:true}];   // Fourth independent channel; verified publishing is read from its own repository.
+        {k:'howitticks',n:'How It Ticks',c:'var(--hi)',s:[],a:[],ce:true},
+        {k:'gearytown',n:'Geary Town',c:'var(--gt)',s:[],a:[],soon:true}];   // Kids channel: accounts not created yet, so every platform shows "Not set up yet".   // Fourth independent channel; verified publishing is read from its own repository.
 var PL=[['youtube','YouTube'],['tiktok','TikTok'],['instagram','Instagram']];
 var CORE_JOBS={};['daily-shorts','full-video','mindlore-2d','mindlore-story-short','shelfmade-story-short','doodles','doodles-full','sm-scripts','ml-scripts','review-publish','review-decide','publisher','publisher-mindlore','publisher-doodles','yt-publish-shelfmade','yt-publish-mindlore','yt-publish-doodles','learn','analytics','social-stats','watchdog','first-comment','reply-helper'].forEach(function(name){CORE_JOBS[name]=name});
 var CE_JOBS={'scene-factory':'Daily video creation','how-it-ticks-factory':'Daily video creation','how-it-ticks-publisher':'Approved-video publisher','content-engine-review-folders':'Approve / Skip filing','Verify How It Ticks publishing status (read only)':'Publishing and views check','how-it-ticks-long':'Legacy long-video compilation','Original How It Ticks full video':'Original full-video generation','How It Ticks automatic recovery':'Automatic failure recovery','Recovery self-test':'Recovery verification','How It Ticks autopilot run':'Approval setting check','Cinematic system comparison (not posted)':'Experimental cinematic video','Deliver cinematic comparison to Studio Review':'Experimental video delivery','offline-regression-checks':'Engineering checks'};
 /* Name and links. Change BRAND_NAME in one place. Fill a channel link to show it. */
 var BRAND_NAME='Studio';
-var LINKS={shelfmade:{youtube:'https://www.youtube.com/@shelfmadedaily',tiktok:'https://www.tiktok.com/@shelfmade.daily',instagram:'https://www.instagram.com/shelfmade.daily/'},mindlore:{youtube:'https://www.youtube.com/@mindloredaily',tiktok:'https://www.tiktok.com/@mindlore.daily',instagram:'https://www.instagram.com/mindlore.daily_/reels/'},doodles:{youtube:'https://www.youtube.com/@AnimationDoodles-h8e',tiktok:'https://www.tiktok.com/@animationdoodleshq',instagram:'https://www.instagram.com/animationdoodleshq/'},howitticks:{youtube:'https://www.youtube.com/@HowItTicks-p2v',tiktok:'https://www.tiktok.com/@howitticks.official',instagram:'https://www.instagram.com/howitticks.co/'}};
+var LINKS={shelfmade:{youtube:'https://www.youtube.com/@shelfmadedaily',tiktok:'https://www.tiktok.com/@shelfmade.daily',instagram:'https://www.instagram.com/shelfmade.daily/'},mindlore:{youtube:'https://www.youtube.com/@mindloredaily',tiktok:'https://www.tiktok.com/@mindlore.daily',instagram:'https://www.instagram.com/mindlore.daily_/reels/'},doodles:{youtube:'https://www.youtube.com/@AnimationDoodles-h8e',tiktok:'https://www.tiktok.com/@animationdoodleshq',instagram:'https://www.instagram.com/animationdoodleshq/'},howitticks:{youtube:'https://www.youtube.com/@HowItTicks-p2v',tiktok:'https://www.tiktok.com/@howitticks.official',instagram:'https://www.instagram.com/howitticks.co/'},gearytown:{}};
 var REPO_URL='https://github.com/zerenaod-ux/shelfmade-dashboard';
 var CE_API='https://api.github.com/repos/zerenaod-ux/content-engine';   // Content Engine lives in its own repo since 2026-11-13
 var CE_RAW='https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/';
@@ -483,8 +485,15 @@ function apBanner(host){
 }
 
 /* ---------- Home ---------- */
+/* Where each system's booking list and approved list live. How It Ticks reads its own repository. */
+function stateFiles(b){return b.ce?[jget(CE_RAW+'publish/state.json')]:b.s.map(function(f){return jget(RAW+'publish/'+f)})}
+function approvedFiles(b){
+  if(!b.ce)return b.a.map(function(f){return jget(RAW+'publish/'+f)});
+  return [jget(CE_RAW+'data/scenes/review/index.json').then(function(x){if(!x)return null;var it=[];
+    (x.items||[]).forEach(function(i){if(i&&i.folder==='saved'&&i.tag)PL.forEach(function(p){it.push({id:i.tag+'/'+p[0],title:i.title,url:i.video})})});return {items:it}})]}
 function brandCard(b,hist,an){
-  if(b.ce)return ceHomeCard(b);
+  if(b.soon)return soonCard(b);
+  if(b.ce&&!Object.keys(hist).some(function(d){return hist[d]&&hist[d][b.k+'/youtube']}))return ceHomeCard(b);
   var days=Object.keys(hist).sort(),now=hist[days[days.length-1]]||{},old=hist[days[days.length-2]]||{};
   var c=el('section','card chan bcard');c.style.setProperty('--c',b.c);c.onclick=function(){setTab('channels')};
   var tot=0,have=false,pos=0,rows=el('div','plat'),subs=null,subsD=null;
@@ -503,6 +512,15 @@ function brandCard(b,hist,an){
   var vids=((an[b.k]||{}).videos||[]).filter(function(v){return v.privacy==='public'&&v.published&&(Date.now()-Date.parse(v.published))<7*864e5});
   if(vids.length){vids.sort(function(x,y){return (y.views||0)-(x.views||0)});var v=vids[0];c.appendChild(el('p','muted','Best this week: “'+(v.title||'').slice(0,60)+'” ('+nf(v.views)+' views)'))}
   return c}
+/* A system whose accounts do not exist yet: same card, every platform says so. */
+function soonCard(b){
+  var c=el('section','card chan bcard');c.style.setProperty('--c',b.c);
+  var h=el('h3');var l=el('span');l.appendChild(el('span','dot'));l.appendChild(document.createTextNode(b.n));h.appendChild(l);c.appendChild(h);
+  var big=el('div','row');big.appendChild(el('span','big','n/a'));big.appendChild(el('span','pill','not set up yet'));c.appendChild(big);
+  c.appendChild(el('p','muted','views reported by connected sources'));
+  var rows=el('div','plat');PL.forEach(function(p){var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','','Not set up yet'));cell.appendChild(el('em','',''));rows.appendChild(cell)});c.appendChild(rows);
+  c.appendChild(el('p','home-head','No videos to review or book until the accounts exist.'));
+  return c}
 
 
 /* Video queue: what is waiting for review, booked to post, and approved but not booked yet, per system */
@@ -519,7 +537,8 @@ function showQueue(b){
   function pname(id){var m=/(youtube|tiktok|instagram)/.exec(id||'');return m?PLN[m[1]]:''}
   function review(n){return n==null?'Review count unavailable':n+' waiting for your review (open Review videos)'}
   var sum=null;try{sum=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows)}catch(e){}
-  if(b.ce){
+  if(b.soon){body.textContent='';body.appendChild(el('p','muted','Not set up yet. No videos are booked.'));return}
+  if(false){
     Promise.all([jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'data/scenes/videos.json')]).then(function(d){
       body.textContent='';var rep=d[0];body.appendChild(el('p','',review(sum?sum[b.k]:null)));
       if(!rep||!rep.complete){body.appendChild(el('p','muted','Publishing status unavailable right now.'));return}
@@ -527,7 +546,7 @@ function showQueue(b){
       q.sort(function(a,c){return a[2]<c[2]?-1:1});section('Booked to post ('+q.length+')',q,'Nothing booked right now.');
       var made=(d[1]||[]).length;body.appendChild(el('p','muted',made+' videos made so far. Approved videos are booked by the publisher automatically.'))});
     return}
-  Promise.all([Promise.all(b.s.map(function(f){return jget(RAW+'publish/'+f)})),Promise.all(b.a.map(function(f){return jget(RAW+'publish/'+f)}))]).then(function(d){
+  Promise.all([Promise.all(stateFiles(b)),Promise.all(approvedFiles(b))]).then(function(d){
     body.textContent='';var done={},items=[];d[0].forEach(function(st){var dn=(st&&st.done)||{};Object.keys(dn).forEach(function(k){done[k]=dn[k]})});
     d[1].forEach(function(a){var it=(a&&a.items)||[];(Array.isArray(it)?it:Object.values(it)).forEach(function(i){if(i&&i.id)items.push(i)})});
     body.appendChild(el('p','',review(sum?sum[b.k]:null)));
@@ -548,12 +567,12 @@ function showQueue(b){
   function organize(){
     var br=document.getElementById('x-brands'),pre=document.getElementById('x-pre'),dep=document.getElementById('x-dep'),self=document.getElementById('x-self');
     if(!br||!br.children.length)return;
-    var SYS={ShelfMade:'var(--sh)',MindLore:'var(--ml)',AnimationDoodles:'var(--dd)','How It Ticks':'var(--hi)'};
+    var SYS={ShelfMade:'var(--sh)',MindLore:'var(--ml)',AnimationDoodles:'var(--dd)','How It Ticks':'var(--hi)','Geary Town':'var(--gt)'};
     Array.prototype.forEach.call(br.children,function(c){
       if(c.getAttribute('data-org'))return;c.setAttribute('data-org','1');
       var t=(c.textContent||'').trim();var key=Object.keys(SYS).filter(function(k){return t.indexOf(k)===0})[0];
       if(key){c.style.setProperty('--c',SYS[key]);c.classList.add('stsys')}
-      if(t.indexOf('How It Ticks')===0){c.classList.remove('stsys');var wrap=document.createElement('div');wrap.setAttribute('data-pane','checks');wrap.setAttribute('data-org','1');var wd=fold(wrap,'How It Ticks: every post, by platform',false);wd.className='bn-fold';wrap.appendChild(wd);br.insertBefore(wrap,c);wd.appendChild(c);
+      if(c.id==='howitticks-publishing'){c.classList.remove('stsys');var wrap=document.createElement('div');wrap.setAttribute('data-pane','checks');wrap.setAttribute('data-org','1');var wd=fold(wrap,'How It Ticks: every post, by platform',false);wd.className='bn-fold';wrap.appendChild(wd);br.insertBefore(wrap,c);wd.appendChild(c);
         /* fold the long explanations, keep platform cards on top */
         var notes=Array.prototype.filter.call(c.children,function(n){return n.classList.contains('pub-meta')||n.classList.contains('pub-notice')||n.classList.contains('pub-production')});
         if(notes.length){var nd=fold(c,'Notes and video production',false);nd.className='bn-fold';notes.forEach(function(n){nd.appendChild(n)});c.appendChild(nd)}
@@ -564,13 +583,13 @@ function showQueue(b){
         var tl=document.createElement('div');tl.className='qstats';[['Published',sums[2]],['Scheduled',sums[1]],['Ready',sums[0]]].forEach(function(a){var q=document.createElement('div');q.className='q';var bb=document.createElement('b');bb.textContent=a[1];var sp=document.createElement('span');sp.textContent=a[0];q.appendChild(bb);q.appendChild(sp);tl.appendChild(q)});oc.appendChild(tl);
         var go=document.createElement('button');go.type='button';go.className='btnline';go.textContent='Video queue';go.className='btnline pri';go.onclick=function(){showQueue(BR.filter(function(b){return b.ce})[0])};oc.appendChild(go);
         Array.prototype.forEach.call(c.querySelectorAll('.pub-platform details'),function(d){d.open=false});
-        br.appendChild(oc);
+        /* How It Ticks now gets the same overview card as the others (brandHealth), so this one is not added. */
         var h=Array.prototype.filter.call(c.querySelectorAll('*'),function(n){return n.children.length===0&&n.textContent.trim()==='Video production'})[0];
         if(h){var par=h.parentNode,d=fold(c,'Video production details',false),nodes=[h],n=h.nextElementSibling;
           while(n&&!n.classList.contains('pub-platform')&&!n.classList.contains('pub-notice')&&!n.classList.contains('pub-head')){nodes.push(n);n=n.nextElementSibling}
           par.insertBefore(d,h);nodes.forEach(function(x){d.appendChild(x)})}
       }else{c.setAttribute('data-pane','overview');
-        var bm={ShelfMade:'shelfmade',MindLore:'mindlore',AnimationDoodles:'doodles'}[key];var bo=BR.filter(function(b){return b.k===bm})[0];
+        var bm={ShelfMade:'shelfmade',MindLore:'mindlore',AnimationDoodles:'doodles','How It Ticks':'howitticks'}[key];var bo=BR.filter(function(b){return b.k===bm})[0];
         if(bo){var qb=document.createElement('button');qb.type='button';qb.className='btnline pri';qb.textContent='Video queue';qb.onclick=function(){showQueue(bo)};c.appendChild(qb)}}
     });
     [pre,dep].forEach(function(box,i){if(!box)return;Array.prototype.forEach.call(box.children,function(c){
@@ -615,12 +634,12 @@ function queueStats(card,b){
   var sum=null;try{sum=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows)}catch(e){}
   var w=tile('…','waiting for you');
   setTimeout(function(){try{var s2=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows);w.firstChild.textContent=s2[b.k]==null?'–':s2[b.k]}catch(e){}},1500);
-  var bk=tile('…','booked to post'),ub=tile('…',b.ce?'made so far':'approved, not booked');
-  if(b.ce){
+  var bk=tile('…','booked to post'),ub=tile('…','approved, not booked');
+  if(false){
     Promise.all([jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'data/scenes/videos.json')]).then(function(d){
       var n=0;((d[0]||{}).saved||[]).forEach(function(v){Object.keys(v.platforms||{}).forEach(function(k){(v.platforms[k]||[]).forEach(function(r){if(r.status==='scheduled'||r.status==='sending')n++})})});
       bk.firstChild.textContent=n;ub.firstChild.textContent=(d[1]||[]).length});return}
-  Promise.all([Promise.all(b.s.map(function(f){return jget(RAW+'publish/'+f)})),Promise.all(b.a.map(function(f){return jget(RAW+'publish/'+f)}))]).then(function(d){
+  Promise.all([Promise.all(stateFiles(b)),Promise.all(approvedFiles(b))]).then(function(d){
     var done={},ids=[],now=Date.now(),booked=0,unb=0;d[0].forEach(function(st){var dn=(st&&st.done)||{};Object.keys(dn).forEach(function(k){done[k]=dn[k]})});
     Object.keys(done).forEach(function(k){var r=done[k];if(r&&r.due&&Date.parse(r.due)>now&&!/^SKIPPED/.test(r.remote||''))booked++});
     d[1].forEach(function(a){var it=(a&&a.items)||[];(Array.isArray(it)?it:Object.values(it)).forEach(function(i){if(i&&i.id&&!done[i.id])unb++})});
@@ -632,7 +651,7 @@ function addHomeActions(card,b){
   var actions=el('div','home-ops');[['review','Review videos'],['health','Publishing status']].forEach(function(pair){var button=el('button','btnline',pair[1]);button.type='button';button.onclick=function(e){e.stopPropagation();setTab(pair[0])};actions.appendChild(button)});var qb=el('button','btnline pri','Video queue');qb.type='button';qb.onclick=function(e){e.stopPropagation();showQueue(b)};actions.appendChild(qb);card.appendChild(actions);
 }
 function loadNextBooking(card,b){
-  Promise.all(b.s.map(function(file){return jget(RAW+'publish/'+file)})).then(function(states){
+  Promise.all(stateFiles(b)).then(function(states){
     if(!states.some(Boolean)){card.appendChild(el('p','home-head','Booking data unavailable. Open Status to check.'));return;}
     var future=[];states.forEach(function(state){Object.keys((state&&state.done)||{}).forEach(function(key){var item=state.done[key];if(item&&item.due&&Date.parse(item.due)>Date.now()&&!/^SKIPPED/.test(item.remote||''))future.push(item.due)})});future.sort();
     card.appendChild(el('p','home-head',future.length?'Next booked post: '+ceDate(future[0])+' Chicago':'No future booking is recorded.'));
@@ -671,7 +690,7 @@ function updateReviewCounts(){return Promise.all([reviewRows(API,'review'),revie
 function loadHome(){
   var box=$('h-chans');box.textContent='';box.appendChild(el('div','skel'));
   var an={};
-  Promise.all(BR.filter(function(b){return !b.ce}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
+  Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
    .then(function(){return jget(RAW+'data/daily/history.json')}).then(function(h){
      h=h||{};var days=Object.keys(h).sort(),now=h[days[days.length-1]]||{};
      var views=0;Object.keys(now).forEach(function(k){if(now[k]&&now[k].views)views+=now[k].views});
@@ -680,8 +699,36 @@ function loadHome(){
      box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys();cache.home=1})
    .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
   apBanner($('h-ap'));
+  loadScore();
   updateReviewCounts();
   jget(RAW+'publish/selfcheck.json').then(function(c){$('k-health').textContent=c?(c.level==='ok'?'OK':'Check'):'?'});
+}
+
+/* Daily scorecard: views and likes each new YouTube video had at 24 hours, by system and style. Built by public_stats.py. */
+function loadScore(){
+  var box=$('h-score');if(!box)return;
+  jget(RAW+'docs/app/scorecard.json').then(function(s){
+    box.textContent='';box.appendChild(el('p','lab','First 24 hours (YouTube)'));
+    if(!s){box.appendChild(el('p','muted','No scorecard yet. It is built by the public stats job every 6 hours.'));return}
+    var g=s.groups||{},vids=s.videos||[];
+    BR.forEach(function(b){
+      var row=el('div','');row.style.cssText='margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px';
+      var hd=el('b','',b.n);hd.style.color=b.c;row.appendChild(hd);
+      if(b.soon){row.appendChild(el('p','muted','Not set up yet.'));box.appendChild(row);return}
+      var st=g[b.k]||{},keys=Object.keys(st).sort(function(x,y){return x==='Older style'?1:y==='Older style'?-1:0});
+      if(!keys.length){var w=vids.filter(function(v){return v.system===b.k&&v.views24==null}).length;
+        row.appendChild(el('p','muted',w?w+' new video'+(w>1?'s':'')+' not read at 24 hours yet.':'No new video in the last 3 weeks.'));box.appendChild(row);return}
+      var grid=el('div','plat');keys.forEach(function(k){var x=st[k],d=el('div');d.appendChild(el('small','',k+' ('+x.videos+' video'+(x.videos>1?'s':'')+')'));
+        d.appendChild(el('b','',nf(x.avg_views24)+' views'));d.appendChild(el('em','',x.avg_likes24+' likes, average at 24 h'));grid.appendChild(d)});
+      row.appendChild(grid);box.appendChild(row)});
+    var det=document.createElement('details');var sm=document.createElement('summary');sm.textContent='Each new video';det.appendChild(sm);
+    vids.slice(0,30).forEach(function(v){var b=BR.filter(function(x){return x.k===v.system})[0];var a=el('a','vid');a.href='https://www.youtube.com/watch?v='+encodeURIComponent(v.id||'');a.target='_blank';a.rel='noopener';
+      a.appendChild(el('span','',((b&&b.n)||v.system)+(v.style?' · '+v.style:'')+' · '+(v.title||'').slice(0,48)));
+      a.appendChild(el('span','',v.views24!=null?nf(v.views24)+' views, '+nf(v.likes24)+' likes at 24 h':'now '+nf(v.views_now)+' views, '+nf(v.likes_now)+' likes'));det.appendChild(a)});
+    box.appendChild(det);
+    if(s.not_available)box.appendChild(el('p','muted',s.not_available));
+    box.appendChild(el('p','muted','Updated '+String(s.updated||'').replace('T',' ').slice(0,16)+' UTC. '+(s.source||'')));
+  });
 }
 
 /* ---------- Review ---------- */
@@ -876,6 +923,11 @@ function ceHealth(host){
     var refresh=el('button','btnline','Refresh publishing status');refresh.type='button';refresh.onclick=function(){loadHealth()};c.appendChild(refresh);
   }).catch(function(){c.querySelectorAll('.skel').forEach(function(x){x.remove()});c.appendChild(el('p','pub-notice','Publishing status could not be loaded. Tap Refresh to try again.'))});
 }
+function soonHealth(b){
+  var c=el('div','card'),t=el('div','row');t.appendChild(el('b','',b.n));t.appendChild(el('span','tag warn','Not set up yet'));c.appendChild(t);
+  var g=el('div','plat');[['Past slots',0],['Scheduled',0],['Waiting',0]].forEach(function(p){var d=el('div');d.appendChild(el('b','',nf(p[1])));d.appendChild(el('small','',p[0]));g.appendChild(d)});c.appendChild(g);
+  PL.forEach(function(p){c.appendChild(el('p','muted',p[1]+': not set up yet'))});
+  return c}
 function brandHealth(b,S,A,AN,now){
   var pub=0,sch=0,last=null,until=null,known={},waiting={};
   S.forEach(function(s){var d=(s&&s.done)||{};Object.keys(d).forEach(function(id){known[id]=1;var t=Date.parse(d[id]&&d[id].due);if(!t)return;if(t<=now){pub++;if(!last||t>last)last=t}else{sch++}if(!until||t>until)until=t})});
@@ -911,10 +963,11 @@ function loadHealth(){
     (c.checks||[]).forEach(function(r){var p=el('div','prob');p.appendChild(el('span','ic '+(r.ok?'ok':'bad'),r.ok?'✓':'!'));var d=el('div');d.appendChild(el('b','',r.name));d.appendChild(el('div','muted',r.text));p.appendChild(d);card.appendChild(p)});
     self.appendChild(card);$('k-health').textContent=c.level==='ok'?'OK':'Check'});
   ceHealth(br);
-  var BRH=BR.filter(function(b){return !b.ce});
-  Promise.all([].concat(BRH.map(function(b){return Promise.all(b.s.map(function(f){return jget(RAW+'publish/'+f)}))}),
-                        BRH.map(function(b){return Promise.all(b.a.map(function(f){return jget(RAW+'publish/'+f)}))})))
-   .then(function(r){BRH.forEach(function(b,i){br.appendChild(brandHealth(b,r[i],r[BRH.length+i],null,now))})});
+  var BRH=BR.filter(function(b){return !b.soon});
+  Promise.all([].concat(BRH.map(function(b){return Promise.all(stateFiles(b))}),
+                        BRH.map(function(b){return Promise.all(approvedFiles(b))})))
+   .then(function(r){BRH.forEach(function(b,i){br.appendChild(brandHealth(b,r[i],r[BRH.length+i],null,now))});
+     BR.filter(function(b){return b.soon}).forEach(function(b){br.appendChild(soonHealth(b))})});
   loadJobs(jobs,now);
 }
 
@@ -943,11 +996,11 @@ function loadChannels(){
   updateReviewCounts();
   var list=$('c-list');list.textContent='';list.appendChild(el('div','skel'));
   var an={};
-  Promise.all(BR.filter(function(b){return !b.ce}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
+  Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
    .then(function(){return jget(RAW+'data/daily/history.json')}).then(function(h){
      h=h||{};var days=Object.keys(h).sort(),now=h[days[days.length-1]]||{};list.textContent='';
      BR.forEach(function(b){
-       if(b.ce){list.appendChild(ceHomeCard(b));return;}
+       if(b.ce&&!(an[b.k]||{}).videos){list.appendChild(ceHomeCard(b));return;}
        var a=an[b.k]||{},vids=(a.videos||[]).filter(function(v){return (v.privacy||'public')==='public'}),tot=Array.isArray(a.videos)?vids.reduce(function(s,v){return s+(v.views||0)},0):null;
        var c=el('section','card chan');c.style.setProperty('--c',b.c);
        var h3=el('h3');var l=el('span');l.appendChild(el('span','dot'));l.appendChild(document.createTextNode(b.n));h3.appendChild(l);c.appendChild(h3);
@@ -958,7 +1011,7 @@ function loadChannels(){
        var top=vids.slice().sort(function(x,y){return (y.views||0)-(x.views||0)}).slice(0,5);
        if(top.length){c.appendChild(el('p','lab','Top videos'));top.forEach(function(v){var r=el('a','vid');r.href='https://www.youtube.com/watch?v='+encodeURIComponent(v.id||'');r.target='_blank';r.rel='noopener';r.appendChild(el('span','',(v.title||'').slice(0,58)));r.appendChild(el('span','',nf(v.views)+' ↗'));c.appendChild(r)})}
        var rows=el('div','plat');PL.forEach(function(p){var n=now[b.k+'/'+p[0]];var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','',n?nf(n.views):'n/a'));cell.appendChild(el('em','',n&&n.videos!=null?nf(n.videos)+' posts':''));rows.appendChild(cell)});
-       if(b.ce)c.appendChild(el('p','muted','Not posting yet: accounts created, videos still being tuned.'));
+       if(b.soon)c.appendChild(el('p','muted','Not set up yet: accounts do not exist yet.'));
        c.appendChild(el('p','lab','Today on each platform'));c.appendChild(rows);
        foldTop(c);list.appendChild(c)});
      applyReviewCounts();cache.channels=1}).catch(function(){list.textContent='';list.appendChild(el('p','msg','Could not load channel numbers. Tap Refresh.'))});
