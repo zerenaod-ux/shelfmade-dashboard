@@ -24,3 +24,15 @@ Owner idea, Dec 11, 2026, 2:10 PM CT: copy the Doodles system into a new channel
 
 ## Status: parked (Dec 11, 3:10 PM CT)
 Two test clips were made (flat-drawn people, then a big camel and a tiny mouse). The owner found the flat drawing not good enough and wants real AI video animation. AI video costs vidIQ credits that the channel checks need, so the owner parked the idea to focus on the five existing systems. The test code stays in `eritrean_test/`.
+
+## Voice hunt (2026-12-15, owner: "hunt first", then "I can record myself")
+Owner now records the test narration himself (9-line Dawit camel / Selam mouse coffee script sent in chat). AI voices are the backup.
+Tested with 3 kids lines (greeting, silly goat joke, counting 1-5). Samples: data/eritrean-doodles/voice-tests/ (workflow tigrinya-voice-hunt).
+| Option | Tigrinya? | Cost | License for a monetized channel | Result |
+|---|---|---|---|---|
+| Gemini 3.8 Flash TTS (voices Kore, Puck, Leda) | yes (listed, works) | about $0.03 per minute of audio (paid tier $20 per 1M audio tokens; ~1,500 tokens a minute); key already in secrets | Gemini API paid output can be used commercially | Kore transcribed back almost word for word (one word slipped); rated very clear. Best AI option. |
+| Meta MMS-TTS (facebook/mms-tts-tir) | yes | free | CC-BY-NC 4.0: NOT allowed on a monetized channel | robotic; test only |
+| ElevenLabs Eleven v4 | listed (ti) | paid plan needed for commercial use (Starter and up) | yes on paid plans | not tested (no key) |
+| Google Cloud TTS, Azure Neural TTS | not found in their lists | - | - | no |
+| Piper (TigrinyaNLP) | train-your-own only, no ready voice | ~$150 GPU to train | unclear | skipped |
+Plan: owner's own voice first (cleaned up, pitch shifted for each animal). If he prefers AI, use Gemini Kore, with the owner checking every line.
