@@ -50,3 +50,5 @@ kids_engine/episodes/ep004.json + kids_engine/scenes/ep004.py (adds the Dot mode
 `TIMELINE=/tmp/ep4/timeline.json OUT=/tmp/lk4 FRAMES=... SAMPLES=6 SCALE=30 python3.11 kids_engine/scenes/ep004.py`
 (timeline from `python -m kids_engine.voice kids_engine/episodes/ep004.json /tmp/ep4 /tmp/kok`). One GPU render on
 kids-film-gpu (64 samples, 10 GPUs); GPU only since the Dec 15 cost fix.
+
+Shorts crop (2026-12-15): an episode may set "short_crop": {action: 0..1} so the tall Short window follows the speaker per beat (kids_engine/shorts.py crop_x). Re-cut without rendering: workflow kids-recut-shorts (base release -> kids-<ep>-<run>).
