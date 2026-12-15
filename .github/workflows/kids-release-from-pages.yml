@@ -17,8 +17,9 @@ jobs:
         run: case "$EP$NAME$BASE" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
       - env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}', NAME: '${{ inputs.name }}', BASE: '${{ inputs.base }}', R: '${{ github.repository }}'}
         run: |
-          U=https://zerenaod-ux.github.io/content-engine/videos
-          curl -fsSL -o $EP.mp4 $U/$NAME.mp4
-          for i in 1 2 3; do curl -fsSL -o $EP-short$i.mp4 $U/$NAME-short$i.mp4; done
+          G() { gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/videos/$1?ref=gh-pages" > "$2"; }
+          G $NAME.mp4 $EP.mp4
+          for i in 1 2 3; do G $NAME-short$i.mp4 $EP-short$i.mp4; done
+          ls -la *.mp4
           gh release download "$BASE" -R "$R" -p timeline.json -p check.json
           gh release create "kids-$EP-${{ github.run_id }}" $EP.mp4 $EP-short*.mp4 timeline.json check.json -R "$R" --prerelease --title "Geary Town $EP final draft ${{ github.run_id }}" --notes "Kids channel draft for owner review. Not posted."
