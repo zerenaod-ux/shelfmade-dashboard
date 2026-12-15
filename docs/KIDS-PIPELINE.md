@@ -1,0 +1,33 @@
+# Geary Town kids pipeline (draft)
+
+Built Dec 15, 2026 from docs/KIDS-CHANNEL-PLAN.md. This is its own pipeline. Nothing posts until Naod creates the channel
+and connects Buffer. Cost: $0 (free GitHub CPU runners, free Kokoro voices, music and sounds made by code).
+
+## The parts
+
+| Step | File | What it does |
+|---|---|---|
+| Show bible | kids_engine/bible.json | Cast, voices, colors, places, lesson types, script rules (8 words a sentence, lesson said 3 times, 2 to 3 questions, 3 to 4 minutes, banned scary words). |
+| Episode writer | kids_engine/writer.py | `check` tests a script against the rules and against the last 30 episodes (no same problem, at most 2 of problem, place, helpers, lesson the same, under 35% same lines). `new --type count --lesson five` drafts one with the shared free writer (llm.py) and retries until it passes. |
+| Voices | kids_engine/voice.py | Each character has its own Kokoro voice. Writes voice.wav and timeline.json (beat times, a mouth curve per beat, question pauses of 2 s for kids to answer). |
+| 3D scene | kids_engine/scenes/geary_common.py, ep001.py | Toy town, Geary and Bea, built on the How It Ticks Blender toolkit. Every value is a function of time, so any frame range renders alone. Big lesson numbers are 3D objects, not subtitles. |
+| Sound | kids_engine/sound.py | Ukulele and bell music loop (ducked under voices, lifted for the party), sound effects from each beat's `sfx` list, wheel whir and engine hum foley. |
+| Mux | kids_engine/mux.py | Film (rendered on twos at 1280x720) upscaled to 1920x1080, mixed sound, -16 LUFS. |
+| Shorts | kids_engine/shorts.py | Two vertical 1080x1920 Shorts cut from the episode (beat windows in the script), no extra rendering. |
+| Weekly compilation | kids_engine/compile.py | Joins episodes and writes YouTube chapter lines. |
+| Checks | kids_engine/check.py | Length, size, black or white frames, loudness, peak, sound start. |
+| Review | kids_engine/review.py | Puts an episode in the existing review app, marked Kids. How It Ticks publishing skips kids videos; the autopilot never approves them. |
+| Publish gate | kids_engine/publish.py, status.json | OFF. Needs "publishing": "on" and a Buffer channel id. |
+| Workflow | .github/workflows/kids-film-cpu.yml | Script check, voices, 8 frame ranges with at most 2 to 4 runners at a time (low priority), join, Shorts, checks, a review-only prerelease. |
+
+## Run an episode
+
+1. Add `kids_engine/episodes/epNNN.json` (or draft one with the writer) and `kids_engine/scenes/epNNN.py`.
+2. Check the runner queue first. How It Ticks film chains come first.
+3. Actions, kids-film-cpu, episode epNNN, max_parallel 2.
+4. When the release is there: `python -m kids_engine.review epNNN epNNN.mp4 timeline.json check.json ../content-engine epNNN-short1.mp4 epNNN-short2.mp4`.
+
+## Waits on Naod
+
+Google account and YouTube channel @GearyTown, Made for Kids setting, phone verification, Buffer connection (then set
+status.json "publishing": "on" and the Buffer channel id), and a free USPTO trademark search for "Geary Town".
