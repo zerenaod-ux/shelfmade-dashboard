@@ -55,3 +55,27 @@ Limits that cut-outs from one frame cannot pass (why this is not a 10/10):
 - No real walking legs and no head turns: the source is one front view, so there is no side or back to show.
 - Faces keep their painted smiles; a frown or a shout needs a different drawing of the face.
 - Bigger arm moves would show torso and hand areas that do not exist in the source frame.
+
+## v3 (owner review 2026-12-14 17:27: "mouths open too small, they slide, too fast, action should follow the words")
+Code: `doodles_engine/cutout/cutout_v3.py` (story), `rig.py` (real mouths), `mouthlib.py` (how the mouth library is
+built), assets in `doodles_engine/cutout/assets/` (cut-outs, plates, `mouthlib.npz`). Voices: `lines_v3.json`, made
+on a free GitHub runner (`doodles-cutout-voice.yml`, input `lines=lines_v3.json`).
+- Real mouths: every mouth shape is a real frame of Leo or Mia talking. 13 Doodles releases were downloaded; the
+  heads were aligned to the cut-out frame with ECC (affine), and 6 open levels per character were picked by the
+  height of the mouth opening (Leo: the award-show episode, Mia: the dice episode, colour-matched and sharpened).
+- The opening follows the voice frame by frame: closed between words, gain 0.6 to 0.85 on normal lines, 1.35 on
+  the shout. Above 1 the widest real mouth is scaled open (taller, a bit wider), capped where the chin or nose
+  would distort.
+- Mia's outer arm no longer opens a hole when it moves: the jeans under the hand are filled.
+- Walking: Leo walks into the hallway chest-up (legs out of frame) with a real step rhythm (rise on passing, drop
+  on contact, shoulder sway, head counter-move, a footstep each contact), about 1.8 steps a second. In the living
+  room both stay on their spots, so nobody glides.
+- Timing: pauses before answers, holds after lines, slow turns; every cue is placed on the word it belongs to
+  (onsets measured from the voice files): she looks at the kitchen on "kitchen", Leo shrinks on "the toast", jumps
+  on "LEO!", breathes before "Okay", nods on each "Okay", closes his eyes on "I'm calm", nods on "Cereal tomorrow".
+- Smoke drifts in behind them when the kitchen is "smoking"; a red alarm light pulses and beeps on "the alarm".
+Story (41.4 s, loops): Leo walks in proud, "I made breakfast for Mia." / Mia: "Leo. Why is the kitchen smoking?" /
+Leo looks, pause: "That's... the toast." / alarm, Mia: "LEO! The alarm!" / Leo breathes: "Okay. Okay. I'm calm." /
+silence / Mia: "Cereal tomorrow?" / Leo: "Cereal tomorrow." / both nod.
+Limits still there (see the owner report): Leo has no movable arm; walking is chest-up only (no feet in the
+source); Mia's widest real mouth is a flat dark slit in her source frames; faces keep their painted smile shape.

@@ -95,11 +95,11 @@ def load(name, full):
     armbin = (am > 0.5).astype(np.uint8)
     fill = np.zeros((H, W), np.float32)
     for y in range(H if r['arm'] else 0):
-        if y > r['cuff']: break   # under the hand there is no torso to show
         xs = np.where(armbin[y])[0]
         if len(xs) < 3: continue
         bxe = xs[0]
-        for x in range(bxe, min(bxe + 42, xs[-1] + 1)):
+        reach = 42 if y <= r['cuff'] else 140   # v3: under the hand the jeans continue (mirrored), so a moving arm never shows a hole
+        for x in range(bxe, min(bxe + reach, xs[-1] + 1)):
             sx = 2 * bxe - x
             if 0 <= sx < W:
                 body[y, x, :3] = full[y, sx, :3]; fill[y, x] = 1.0
@@ -206,7 +206,9 @@ def face(P, mouth=0.0, blink=0.0, wide=0.0, brow=0.0, look=0.0):
             sy = np.where(band, Y - D, sy)
             X = np.broadcast_to(cols[None, :].astype(np.float32), sy.shape).copy()
             img[y0:y1, x0:x1] = cv2.remap(cur, X, sy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    if mouth > 0.03:
+    if mouth > 0.03 and P.get('mlib') is not None:
+        img = _real_mouth(P, img, mouth)
+    elif mouth > 0.03:
         x0m, x1m, _, _, hmax = r['mouth']; xs, ys = P['mline']
         cur = img.copy()
         lx0, lx1 = x0m - ox, x1m - ox
@@ -234,6 +236,64 @@ def face(P, mouth=0.0, blink=0.0, wide=0.0, brow=0.0, look=0.0):
         warped[:, :, :3] = np.clip(out, 0, 255).astype(np.uint8)
         y0c, x0c = max(0, top), max(0, lx0)
         img[y0c:bottom, x0c:lx1] = warped[y0c - top:, x0c - lx0:]
+    return img
+
+
+# ---------------- real mouths (v3, owner review 2026-12-14 17:27: "mouths open too small") ----------------
+# Mouth shapes are REAL frames of Leo and Mia talking (lip-synced Doodles footage), aligned to the cut-out frame
+# with ECC and colour-matched (mouthlib.npz, built by doodles_engine/cutout/mouthlib.py). Level 0 = the original
+# closed mouth; levels 1..N open wider. Values above 1 (shouts) stretch the real open mouth and drop the jaw.
+MOUTH_TOP = {'leo': 676, 'mia': 727}   # the upper lip line (full-frame y): the stretch for shouts starts below it
+
+
+def load_mouths(P, path):
+    d = np.load(path)
+    n = P['name']
+    P['mlib'] = {'patch': d[n + '_patch'], 'mask': d[n + '_mask'], 'box': d[n + '_box']}
+    return P
+
+
+def _real_mouth(P, img, m):
+    L = P['mlib']; x0, y0, x1, y1 = [int(v) for v in L['box']]; ox, oy = P['head_o']
+    lx0, ly0 = x0 - ox, y0 - oy
+    # the head layer can be smaller than the library box (it is cropped to the head's alpha): clip both
+    cx0, cy0 = max(0, -lx0), max(0, -ly0)
+    cx1, cy1 = min(x1 - x0, img.shape[1] - lx0), min(y1 - y0, img.shape[0] - ly0)
+    if cx1 <= cx0 or cy1 <= cy0: return img
+    reg = img[ly0 + cy0:ly0 + cy1, lx0 + cx0:lx0 + cx1, :3]
+    pats = L['patch'][:, cy0:cy1, cx0:cx1]; nlev = len(pats)
+    L = dict(L, mask=L['mask'][cy0:cy1, cx0:cx1])
+    y0 += cy0
+    f = min(m, 1.0) * nlev            # 0 = closed (original), nlev = widest real frame
+    i = int(np.floor(f)); w = f - i
+    def lev(k): return reg.astype(np.float32) if k == 0 else pats[min(k, nlev) - 1].astype(np.float32)
+    pat = lev(i) * (1 - w) + lev(min(i + 1, nlev)) * w if w > 0.01 else lev(i)
+    mask = L['mask']
+    if m > 1.0:                       # shout: the widest real mouth, scaled open (taller, a little wider), pasted on top
+        k = min(m - 1.0, 0.4)   # beyond this the chin and nose distort (checked frame by frame)
+        g = cv2.cvtColor(np.clip(pat, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY)
+        dk = ((g < 70) & (mask > 0.5)).astype(np.uint8)
+        dk[:max(0, MOUTH_TOP[P['name']] - 10 - y0)] = 0   # never the nostrils
+        if dk.sum() > 30:
+            ys, xs = np.nonzero(dk)
+            bx0, bx1, by0, by1 = xs.min() - 12, xs.max() + 12, ys.min() - 10, ys.max() + 18
+            bx0, by0 = max(bx0, 0), max(by0, 0); bx1, by1 = min(bx1, pat.shape[1]), min(by1, pat.shape[0])
+            sub = pat[by0:by1, bx0:bx1]
+            sh, sw = sub.shape[:2]
+            nh, nw = int(sh * (1 + 1.0 * k)), int(sw * (1 + 0.12 * k))
+            big = cv2.resize(sub, (nw, nh), interpolation=cv2.INTER_CUBIC)
+            px0 = bx0 - (nw - sw) // 2; py0 = by0
+            em = np.zeros((nh, nw), np.float32)
+            cv2.ellipse(em, (nw // 2, nh // 2), (nw // 2 - 3, nh // 2 - 3), 0, 0, 360, 1.0, -1)
+            em = cv2.GaussianBlur(em, (0, 0), 5)
+            qx0, qy0 = max(px0, 0), max(py0, 0); qx1, qy1 = min(px0 + nw, pat.shape[1]), min(py0 + nh, pat.shape[0])
+            if qx1 > qx0 and qy1 > qy0:
+                bb = big[qy0 - py0:qy1 - py0, qx0 - px0:qx1 - px0]; ee = em[qy0 - py0:qy1 - py0, qx0 - px0:qx1 - px0, None]
+                pat = pat.copy(); pat[qy0:qy1, qx0:qx1] = pat[qy0:qy1, qx0:qx1] * (1 - ee) + bb * ee
+                mask = mask.copy(); mask[qy0:qy1, qx0:qx1] = np.maximum(mask[qy0:qy1, qx0:qx1], ee[..., 0])
+    mm = mask[..., None].astype(np.float32)
+    out = reg.astype(np.float32) * (1 - mm) + pat * mm
+    img[ly0:ly0 + (y1 - y0), lx0:lx0 + (x1 - x0), :3] = np.clip(out, 0, 255).astype(np.uint8)
     return img
 
 
