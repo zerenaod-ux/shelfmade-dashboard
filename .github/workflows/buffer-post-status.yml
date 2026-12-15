@@ -1,0 +1,17 @@
+name: buffer-post-status
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'doodles, mindlore or shelfmade', default: 'doodles'}
+      ids: {description: 'Buffer post ids, comma list', default: ''}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          BUFFER_TOKEN: ${{ inputs.brand == 'doodles' && secrets.BUFFER_TOKEN_DOODLES || (inputs.brand == 'mindlore' && secrets.BUFFER_TOKEN_MINDLORE || secrets.BUFFER_TOKEN) }}
+          IDS: ${{ inputs.ids }}
+        run: python tools/buffer_post_status.py
