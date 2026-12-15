@@ -59,7 +59,13 @@ File /home/claude/MindLore_creative_v3.mp4 (36 s, -16.5 LUFS, peak -1.4 dB, $0).
 - `mindlore_creative/plan.py`: turns a daily story script (story_short.py output, unchanged writer and fact checks, the
   narration word for word) into a creative plan: one line per sentence, a beat tag per line, the scene order and the
   slots each scene acts out. No AI call, no new facts.
-  - Line 1 (the hook) and line 2 (the twist) play on the stage; only the last line plays the finale (loops to frame 1).
+  - v3.1 (Dec 14 evening): only the hook plays on the stage, alone (3 to 4 s). A hook over 10 words is split at a comma or
+    joining word into two quick shots; the second shot and the twist line play in the new `topic` scene. Only the last
+    line plays the finale (loops to frame 1).
+  - Topic object: `render.pick_icon(title, hook, theme, narration)` picks one of 21 neon icons by keyword (word starts
+    only): blush_face, flame, lungs, speech, flower_jar, cloud_face, music, drop, clock, moon, cup, apple, heart, book,
+    ear, eye, thermo, coin, people, bulb (fallback). The icon draws itself in Mo's thought bubble on the stage, then fills
+    the `topic` scene where Mo reaches, is shocked at the twist word and cheers (paint splat, camera punch, waves).
   - Each middle line gets the best unused scene by its words: `lab65` study/year/research, `watched` speed/heart/time,
     `gearup` brain/mind/memory, `scanner` body/measure/flush, `alarm` stress/anxiety/calm, `storm` fear/sad/shame.
     No match: lab65, gearup, alarm, watched, storm, scanner in that order. Extra lines ride with the scene before them.
@@ -78,7 +84,9 @@ File /home/claude/MindLore_creative_v3.mp4 (36 s, -16.5 LUFS, peak -1.4 dB, $0).
   `tests/test_mindlore_creative_daily.py`.
 
 ### Switch
-- On by default: workflow env `MINDLORE_CREATIVE: ${{ vars.MINDLORE_CREATIVE || '1' }}`.
+- On by default: workflow env `MINDLORE_CREATIVE: ${{ vars.MINDLORE_CREATIVE || '1' }}`. Each run prints
+  `MINDLORE_CREATIVE (effective) = 1` at the top of the build step (plus a run notice), and gh_story_short prints
+  `MindLore look: ... -> creative=on|off` (that one also counts publish/guard.json).
 - Switch back to the live-demo look: `gh variable set MINDLORE_CREATIVE --body 0` (repo zerenaod-ux/shelfmade-dashboard),
   or set `"mindlore_creative": false` in `publish/guard.json`.
 - Test without touching the queue: run `mindlore-story-short` by hand with `test=true` (and `count`). It writes fresh
