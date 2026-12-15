@@ -1,0 +1,24 @@
+name: yt-short-now
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'doodles', default: 'doodles'}
+      url: {description: 'mp4 url'}
+      title: {description: 'title'}
+      desc: {description: 'description', default: ''}
+permissions: {contents: read}
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_DOODLES }}
+          URL: ${{ inputs.url }}
+          TITLE: ${{ inputs.title }}
+          DESC: ${{ inputs.desc }}
+        run: python tools/yt_short_now.py
