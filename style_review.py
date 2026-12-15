@@ -22,10 +22,12 @@ def main(url, style, title, notes=''):
             '**Video:** %s\n\n**Title:** %s\n\n%s\n\n---\n'
             'Approve records the style choice. From then on, new ShelfMade Shorts are made in this style and post before older-style videos still waiting.\n\n'
             '<!--DATA %s DATA-->' % (style, url, title, notes, json.dumps(data)))
+    # REST only (gh GraphQL is not available from some sessions)
     for lb, col in (('style-test', '8E44AD'), ('review', 'FBCA04'), ('checks-ok', '0E8A16')):
-        subprocess.run(['gh', 'label', 'create', lb, '--repo', REPO, '--color', col, '--force'], capture_output=True)
-    out = subprocess.run(['gh', 'issue', 'create', '--repo', REPO, '--title', 'Review SHORT: STYLE TEST ' + title[:60], '--body', body,
-                          '--label', 'review', '--label', 'style-test', '--label', 'checks-ok'], capture_output=True, text=True, check=True)
+        subprocess.run(['gh', 'api', f'repos/{REPO}/labels', '-f', f'name={lb}', '-f', f'color={col}'], capture_output=True)
+    out = subprocess.run(['gh', 'api', f'repos/{REPO}/issues', '-f', 'title=Review SHORT: STYLE TEST ' + title[:60], '-f', f'body={body}',
+                          '-f', 'labels[]=review', '-f', 'labels[]=style-test', '-f', 'labels[]=checks-ok', '-q', '.html_url'],
+                         capture_output=True, text=True, check=True)
     print(out.stdout.strip())
 
 

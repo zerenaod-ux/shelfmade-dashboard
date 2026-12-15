@@ -72,3 +72,11 @@ def test_round11_labels_cut_at_word_boundary():
     import wb_writer as w
     assert w.short_label('Launching rocket') == 'Launching' and w.short_label('Peaceful mind') == 'Peaceful mind'
     assert w.short_label('Supercalifragilistic') == 'Supercalifragi'
+
+
+def test_room_tag_never_cut_inside_a_word():
+    import wb_writer
+    assert wb_writer.short_tag('12 cookies') == '12 cookies'
+    assert wb_writer.short_tag('12 chocolate cookies') == '12'
+    assert wb_writer.short_tag('twelve cookies') == 'twelve'
+    assert wb_writer.short_tag('null') is None

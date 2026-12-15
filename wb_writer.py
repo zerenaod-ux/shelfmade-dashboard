@@ -15,6 +15,22 @@ ICON_LIST = ', '.join(NAMES)
 import os as _os
 
 
+
+def short_tag(tag):
+    """Round 13 (Dec 14 test showed "12 cooki"): a tag is never cut inside a word. Keep whole words up to 10 letters;
+    a long tag that starts with a number keeps just the number; otherwise no tag (the room badge says Level N)."""
+    if not tag: return None
+    t = ' '.join(str(tag).split())
+    if not t or t.lower() in ('null', 'none'): return None
+    if len(t) <= 10: return t
+    w = t.split()
+    if w[0][:1].isdigit() and len(w[0]) <= 10: return w[0]
+    out = ''
+    for x in w:
+        if len((out + ' ' + x).strip()) > 10: break
+        out = (out + ' ' + x).strip()
+    return out or None
+
 def book_mode():
     """vidIQ 2026-12-09 (docs/vidiq/shelfmade-2026-12-09.md): every ShelfMade winner was a bold line from a classic book, 19-26 s long. WB_BOOKS=1 turns this on."""
     return _os.environ.get('WB_BOOKS', '0') == '1'
@@ -41,7 +57,7 @@ def clean_panel(p, max_items=5):
     """Return a safe panel or raise ValueError."""
     if not isinstance(p, dict) or not isinstance(p.get('sentences'), list) or not p['sentences']:
         raise ValueError('panel without sentences')
-    out = {'title': str(p.get('title', '')).strip()[:28] or 'Next idea', 'tag': (str(p['tag']).strip()[:8] or None) if p.get('tag') else None, 'sentences': []}
+    out = {'title': str(p.get('title', '')).strip()[:28] or 'Next idea', 'tag': short_tag(p.get('tag')), 'sentences': []}
     n_items = 0
     for s in p['sentences']:
         say = str(s.get('say', '')).strip() if isinstance(s, dict) else ''
