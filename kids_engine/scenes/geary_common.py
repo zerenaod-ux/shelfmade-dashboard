@@ -39,6 +39,13 @@ def setup():
     sc.render.use_persistent_data = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     sc.view_settings.exposure = float(os.environ.get('EXPOSURE', '-1.6'))   # bright, saturated toy colors for kids (AgX washed them out)
     sc.cycles.device = 'CPU'
+    if os.environ.get('DEVICE', 'CPU') == 'GPU':   # Modal L4 (kids_engine/modal_film.py); CPU stays the default for GitHub runners
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        for kind in ('OPTIX', 'CUDA'):
+            try:
+                prefs.compute_device_type = kind; prefs.get_devices(); [setattr(d, 'use', True) for d in prefs.devices]
+                sc.cycles.device = 'GPU'; print('DEVICE', kind, flush=True); break
+            except Exception as e: print('no', kind, e)
     return sc, tl
 
 
