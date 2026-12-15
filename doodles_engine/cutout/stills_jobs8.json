@@ -1,0 +1,89 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, cafe, counter, plate and light, the same two characters at the same places and the same size, in the same clothes (Leo on the left: curly dark hair, mustard-yellow hoodie; Mia on the right: short dark bob, teal sweater), the same polished Pixar-style 3D animated look. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. ",
+  "scene": "Keep these exact two characters from the reference picture, the same faces, hair, size and clothes (Leo: curly dark hair, mustard-yellow hoodie; Mia: short dark bob, teal sweater) and the same polished Pixar-style 3D animated look and soft warm cinematic light, but put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "hungry",
+   "kind": "variant",
+   "prompt": "Both look at the cookie with big shiny hungry eyes and small happy smiles, mouths closed. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "leo_plan",
+   "kind": "variant",
+   "prompt": "Leo looks sideways at Mia with a sly, sneaky grin and raised eyebrows, mouth closed, like he has a secret plan. Mia still looks at the cookie. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "leo_point",
+   "kind": "variant",
+   "prompt": "Leo points with one finger toward the left side of the picture, eyes wide open with fake excitement, mouth open in an O as if saying look over there. Mia still looks at the cookie. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "mia_flat",
+   "kind": "variant",
+   "prompt": "Mia does not look away: she looks straight at Leo with a flat, unimpressed face, half-closed eyelids and a small closed smirk, arms crossed. Leo still points to the left. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "leo_sheepish",
+   "kind": "variant",
+   "prompt": "Leo scratches the back of his head with one hand and smiles sheepishly, embarrassed, mouth closed. Mia looks at him with a flat unimpressed face. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "mia_share",
+   "kind": "variant",
+   "prompt": "Mia holds the cookie broken in two pieces, one big piece in her left hand and one tiny piece in her right hand held out toward Leo, smiling kindly. The plate is empty. Leo looks surprised and touched. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "leo_tiny",
+   "kind": "variant",
+   "prompt": "Leo holds a tiny little piece of cookie between two fingers and stares at it with a sad, disappointed frown. Mia holds a big piece of cookie and smiles sweetly at Leo. The plate is empty. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  },
+  {
+   "name": "mia_laugh",
+   "kind": "variant",
+   "prompt": "Mia laughs happily with her eyes closed, holding a big piece of cookie. Leo holds a tiny piece of cookie and looks at her with a flat, defeated face. The plate is empty. Nothing else changes.",
+   "src": "doodles_engine/cutout/assets/cafe/cafe_master.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 31,
+   "seeds": 3
+  }
+ ]
+}
