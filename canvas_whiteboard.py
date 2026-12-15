@@ -52,6 +52,53 @@ CR_EMOJI = {'alarm': '⏰', 'bag': '👜', 'book': '📖📚', 'boss': '👔', '
 CR_EMOJI_ALT = {"🚪": ["🚪", "🏛", "🔓"], "🗳": ["🗳", "📜"], "🔑": ["🔑", "🗝", "🔐", "📦"], "🌱": ["🌱", "🌿", "🌳", "🪴"], "💡": ["💡", "🔦", "✨"], "💰": ["💰", "💵", "🪙"], "⏰": ["⏰", "⏱", "⌛"], "📈": ["📈", "🚀"], "⚖": ["⚖", "🏛"], "🛡": ["🛡", "🏰"], "👷": ["👷", "🧑‍🔧"], "🏭": ["🏭", "🏗"], "❤": ["❤", "💖"], "🧠": ["🧠", "💭"], "🔥": ["🔥", "🕯"], "📚": ["📚", "📖"], "🏠": ["🏠", "🏡"], "🚗": ["🚗", "🚙"], "🌪": ["🌪", "🌀"], "🔍": ["🔍", "🔎"], "✍": ["✍", "🖊"], "🎯": ["🎯", "🏹"], "☀": ["☀", "🌅"], "👤": ["👤", "🧍"], "💼": ["💼", "👔"], "🌧": ["🌧", "☔"], "🏆": ["🏆", "🥇"], "⚠": ["⚠", "🚧"], "📱": ["📱", "☎"], "🕰": ["🕰", "⏳"], "👥": ["👥", "👪"], "💵": ["💵", "💸"], "📜": ["📜", "📄"], "🏛": ["🏛", "🏰"], "🧭": ["🧭", "🗺", "⭐", "🔭"], "👟": ["👟", "👣"], "⚙": ["⚙", "🔧"], "🌍": ["🌍", "🗺"], "🌿": ["🌿", "🍃"], "🍃": ["🍃", "🌿"], "📓": ["📓", "📒"], "📖": ["📖", "📚", "📓"], "⏱": ["⏱", "⌛"], "🌳": ["🌳", "🌲"], "🚀": ["🚀", "✈"], "🧑": ["🧑", "🙋"], "👨": ["👨", "🧔"], "👩": ["👩", "🙋"]}   # a repeated emoji gets a related one (round 3)
 
 
+# final (owner review 2026-12-14): a label must name what is drawn. The free writer sometimes put "Compass" under a
+# target, and a swapped alternate kept the old word ("Compass" under a map, "Pen" under a page). Now a label is kept
+# only when it matches the picture (or is a number, an amount or a person's name under a person); otherwise the
+# picture's own short name is used.
+CR_SHORT = {'🎯': 'Target', '🏹': 'Bow', '🗺': 'Map', '📄': 'Page', '📜': 'Scroll', '🪙': 'Coin', '🧭': 'Compass', '🔭': 'Telescope',
+            '⭐': 'Star', '🖊': 'Pen', '✍': 'Writing', '💸': 'Money', '💵': 'Money', '💰': 'Coins', '🌳': 'Tree', '🌲': 'Tree',
+            '🪴': 'Plant', '🌱': 'Seed', '🌿': 'Herb', '🍃': 'Leaves', '📓': 'Notebook', '📒': 'Ledger', '📖': 'Book', '📚': 'Books',
+            '⌛': 'Hourglass', '⏳': 'Hourglass', '⏱': 'Stopwatch', '⏰': 'Alarm', '🕰': 'Clock', '🔦': 'Torch', '💡': 'Idea',
+            '✨': 'Spark', '🏰': 'Castle', '🏛': 'Hall', '🥇': 'Medal', '🏆': 'Trophy', '🚧': 'Roadblock', '⚠': 'Warning',
+            '☎': 'Phone', '📱': 'Phone', '👪': 'Family', '👥': 'People', '🔐': 'Lock', '🔒': 'Lock', '🔓': 'Unlocked', '📦': 'Box',
+            '🗝': 'Key', '🔑': 'Key', '🚪': 'Door', '👛': 'Wallet', '👜': 'Bag', '⚙': 'Gear', '🔧': 'Wrench', '🚀': 'Rocket',
+            '✈': 'Plane', '📅': 'Planner', '🛡': 'Shield', '⚖': 'Scale', '🧠': 'Brain', '💭': 'Thought', '❤': 'Heart', '💖': 'Heart',
+            '🔥': 'Fire', '🕯': 'Candle', '🏠': 'Home', '🏡': 'Home', '🚗': 'Car', '🚙': 'Car', '🔍': 'Search', '🔎': 'Search',
+            '☀': 'Sun', '🌅': 'Sunrise', '💼': 'Work', '👔': 'Boss', '🌧': 'Rain', '☔': 'Rain', '📈': 'Growth', '🌍': 'World',
+            '👟': 'Shoe', '👣': 'Steps', '🗳': 'Vote', '🏭': 'Factory', '🏗': 'Building', '🌪': 'Storm', '🌀': 'Storm'}
+CR_SYN = {'target': 'goal aim focus', 'map': 'route plan way path direction', 'compass': 'direction north way', 'page': 'paper note letter',
+          'scroll': 'law rule paper', 'coin': 'coins money cash', 'coins': 'coin money cash savings', 'money': 'cash pay income dollar',
+          'seed': 'start sprout grow', 'plant': 'grow growth tree', 'tree': 'growth grow', 'book': 'read reading story', 'books': 'book read',
+          'planner': 'calendar date day plan schedule', 'lock': 'safe secure locked', 'key': 'unlock access secret', 'gear': 'engine work machine',
+          'rocket': 'launch growth fast', 'wallet': 'money purse', 'brain': 'mind think', 'heart': 'love care', 'idea': 'bulb light',
+          'medal': 'win award', 'trophy': 'win award', 'clock': 'time', 'alarm': 'time clock', 'hourglass': 'time', 'stopwatch': 'time speed'}
+
+
+def cr_label(label, ch, orig=''):
+    import re, unicodedata
+    label = str(label or '').strip()
+    ch = (ch or '').replace('\ufe0f', '')
+    if not ch:
+        return label
+    try:
+        uname = unicodedata.name(ch[0])
+    except ValueError:
+        uname = ''
+    short = CR_SHORT.get(ch) or (uname.split()[-1].title() if uname else label)
+    if not label:
+        return short
+    if re.search(r'[0-9$%]', label):
+        return label
+    if any(w in uname for w in ('PERSON', 'MAN', 'WOMAN', 'FACE', 'BOY', 'GIRL', 'STANDING', 'RAISING', 'BEARD')) and label[:1].isupper():
+        return label   # a person's name under a person
+    words = set(uname.lower().split()) | set(short.lower().split()) | set(CR_SYN.get(short.lower(), '').split()) | set(str(orig).lower().split())
+    for w in re.findall(r'[a-z]+', label.lower()):
+        if w in words or w.rstrip('s') in words or (w + 's') in words:
+            return label
+    return short
+
+
 ICON_S = 1.9   # icon drawing scale (an icon is 100 units wide)
 
 
@@ -205,7 +252,7 @@ def build_item(panel_idx, slot, it):
             parts.append(('s', 'k', tr(circ(50, 50, 42, 40)), 6)); parts.append(('s', 'k', tr(circ(50, 50, 28, 32)), 5)); parts.append(('s', 'k', tr(circ(50, 50, 14, 24)), 5))
             fills = [((92, 64, 180), tr(circ(50, 50, 41, 40))), ((132, 100, 226), tr(circ(50, 50, 27, 32))), ((206, 190, 250), tr(circ(50, 50, 13, 24)))]
     elif kind == 'path':     # CREATIVE scene change: the pencil draws a wavy path from the last picture into the next room
-        a = slot_center(panel_idx, it.get('_from', 0)); b0 = slot_center(it['_to'], 0); b = ((it['_to'] % COLS) * W + 34, b0[1] - 40)   # ends at the next room's left edge
+        a = slot_center(panel_idx, it.get('_from', 0)); b0 = slot_center(it['_to'], 0); b = ((it['_to'] % COLS) * W + 78, b0[1] - 40)   # final 2026-12-14: ends inside the next room so the arrow head is never cut off
         pts = []
         for k in range(41):
             u = k / 40; x = a[0] + (b[0] - a[0]) * u; y = a[1] + (b[1] - a[1]) * u + math.sin(u * math.pi * 3) * 70 * math.sin(u * math.pi)
@@ -248,6 +295,7 @@ class Renderer:
                     if alts:
                         if not nm.startswith('emoji:'): it['_orig'] = nm
                         it['name'] = 'emoji:' + alts[n % len(alts)]
+                    it['label'] = cr_label(it.get('label', ''), it['name'][6:] if str(it['name']).startswith('emoji:') else '', (it.get('_orig') or nm) if n == 0 else '')
         rows = max(1, math.ceil(self.n / COLS))
         import wb_cover
         cv = spec.get('cover') or {'title': panels[0].get('title', ''), 'emoji': '\U0001F4A1'}
@@ -278,7 +326,7 @@ class Renderer:
                 its[0]['t'] = (its[2]['t'] if len(its) > 2 else its[1]['t'] + 2.0) - 0.05   # the room title comes after it
             if CREATIVE and pi > 0 and len(its) > 1 and p.get('start') is not None:   # the next room's first picture is already being drawn as the scene change lands
                 its[1]['t'] = p['start'] - 0.7
-                its[0]['t'] = (its[2]['t'] if len(its) > 2 else its[1]['t'] + 2.0) - 0.05
+                its[0]['t'] = its[1]['t'] + 0.9   # final 2026-12-14: the room name follows within a second (was after the 2nd picture, rooms looked empty for 3 s)
             self.items += [(pi, it) for it in its]
             last = max(it['t'] for it in its)
             if CREATIVE and pi + 1 < self.n and panels[pi + 1].get('start') is not None and self._trans(pi) == 'path':

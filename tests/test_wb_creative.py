@@ -48,3 +48,11 @@ def test_page_flip_reveals_the_new_page():
     old = np.zeros((640, 360, 3), np.uint8); new = np.full((640, 360, 3), 255, np.uint8)
     assert wb_creative.page_flip(old, new, 0.0).mean() < 40
     assert wb_creative.page_flip(old, new, 1.0).mean() > 200
+
+
+def test_label_names_the_picture():
+    """Final round 2026-12-14: 'Compass' was shown under a target and under a map, 'Pen' under a page."""
+    import canvas_whiteboard as c
+    assert c.cr_label('Compass', '🎯') == 'Target' and c.cr_label('Compass', '🗺') == 'Map' and c.cr_label('Pen', '📄') == 'Page'
+    assert c.cr_label('Goal', '🎯') == 'Goal' and c.cr_label('$2,000', '💰') == '$2,000' and c.cr_label('Emerson', '🧍') == 'Emerson'
+    assert c.cr_label('', '⚙') == 'Gear' and c.cr_label('Planner', '📅', 'calendar') == 'Planner'
