@@ -1,0 +1,28 @@
+name: ht-yt
+# How It Ticks YouTube through the YouTube API (owner 2026-12-15). TikTok and Instagram stay on Buffer (content-engine).
+on:
+  workflow_dispatch:
+    inputs:
+      now: {description: 'tag|title;tag|title to upload public now', default: ''}
+permissions: {contents: write}
+concurrency: {group: ht-yt, cancel-in-progress: false}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+          HT_NOW: ${{ inputs.now }}
+        run: python tools/yt_ht.py
+      - if: always()
+        run: |
+          git config user.name 'ht-yt-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/howitticks/yt-api-state.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "ht yt: state"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
