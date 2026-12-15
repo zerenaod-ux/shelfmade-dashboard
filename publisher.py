@@ -177,6 +177,9 @@ def main():
             if not slots:
                 break
             due = slots[0]
+            # 2026-12-15: a re-post of a failed post may name its own time ('due_at', UTC, at least 10 min ahead)
+            _d = item.get('due_at')
+            if _d and _d not in taken and _d > (now + datetime.timedelta(minutes=10)).strftime('%Y-%m-%dT%H:%M:%S.000Z'): due = _d
             taken.add(due)
             plan.append((plat, item, due))
     if len(plan) > _room:
