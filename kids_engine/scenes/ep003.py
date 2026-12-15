@@ -18,6 +18,10 @@ sc, tl = G.setup()
 G.world(sc); G.town()
 # look check 2026-12-15: the two front trees stood between the camera and Bea at the far stops
 for n in ('trk2', 'lf2', 'trk3', 'lf3'): bpy.data.objects[n].hide_render = True
+# GPU review: Bea drove in over the grass from the left; the road (and its walk) now go on past the town's left edge
+_rm = bpy.data.objects['road'].data.materials[0]; _lm = bpy.data.objects['dash0'].data.materials[0]; _wm = bpy.data.objects['walk'].data.materials[0]
+G.box('road_w', (-40, -3, .01), (40, 2.6, .04), _rm, .01, 0); G.box('walk_w', (-40, -1.45, .04), (40, .5, .08), _wm, .02, 0)
+for _x in range(-57, -19, 3): G.box(f'dashw{_x}', (_x, -3, .035), (1.3, .14, .02), _lm, .01, 0)
 B = {b['action']: b for b in tl['beats']}
 def T(a, f=0.): b = B[a]; return b['start'] + (b['end'] - b['start']) * f
 
@@ -205,7 +209,8 @@ def shot(t, gp3, bp):
     if a == 'open':   # frame 1: Geary, close and friendly, a "?" sign behind him hints at the game
         return g + Vector((.9, -3.2, 1.2)), g + Vector((0, 0, .9)), 40
     if a == 'bea_arrive':
-        return Vector((-6.5, -11.5, 2.4)), Vector((bp.x + 1.2, -2.6, 1.2)).lerp(Vector((-11.0, -2.5, 1.2)), .5), 30
+        # GPU review 2026-12-15: the old shot had Geary cut off at the edge and Bea tiny; keep Geary in frame, Bea drives in to him
+        return Vector((-4.2, -9.4, 1.9)), Vector((max(bp.x + 1.7, -13.0), -2.4, 1.1)).lerp(Vector((-10.6, -2.2, 1.1)), .6), 30
     if a in ('bea_hi', 'route', 'hopup', 'yes', 'song'):   # two-shot from in front of Bea: her face and Geary side by side
         return Vector((-6.0, -8.2, 2.0)), Vector((-10.9, -2.4, 1.25 + (.5 if a in ('yes', 'song') else 0))), 38
     if a.startswith('drive') or a in ('song2', 'twist'):   # tracking ahead of Bea, her face toward the camera
