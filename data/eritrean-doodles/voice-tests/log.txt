@@ -1,0 +1,5 @@
+mms ok
+gemini tts models: gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts
+gemini-3.8-flash-tts Puck ok 15.9s usage={'promptTokenCount': 119, 'candidatesTokenCount': 393, 'totalTokenCount': 512, 'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 119}], 'candidatesTokensDetails': [{'modality': 'AUDIO', 'tokenCount': 393}], 'serviceTier': 'standard'}
+gemini-3.8-flash-tts Leda ok 17.7s usage={'promptTokenCount': 119, 'candidatesTokenCount': 439, 'totalTokenCount': 558, 'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 119}], 'candidatesTokensDetails': [{'modality': 'AUDIO', 'tokenCount': 439}], 'serviceTier': 'standard'}
+gemini-3.8-flash-tts Kore ok 18.2s usage={'promptTokenCount': 119, 'candidatesTokenCount': 450, 'totalTokenCount': 569, 'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 119}], 'candidatesTokensDetails': [{'modality': 'AUDIO', 'tokenCount': 450}], 'serviceTier': 'standard'}
