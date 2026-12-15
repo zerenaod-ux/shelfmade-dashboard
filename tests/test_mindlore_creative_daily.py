@@ -100,3 +100,10 @@ def test_short_title_keeps_the_topic_word():
     from mindlore_creative.plan import short_title as st
     assert st({'public_title': 'Why You Crave a 3 pm Nap'}).endswith('Nap')
     assert st({'public_title': 'Why Saying Yes Feels Like Hidden Pressure'}).endswith('Pressure')
+
+
+def test_icon_priority_v32():
+    from mindlore_creative import render as r
+    assert r.pick_icon('Why Big Meals Make You Tired') == 'apple'
+    assert r.pick_icon('Why You Crave a 3 pm Nap') == 'moon'
+    assert r.pick_icon("How Fast You Read Someone's Expression") == 'eye'
