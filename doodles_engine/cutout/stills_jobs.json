@@ -1,0 +1,170 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, room and light, the same two characters at the same places and the same size, in the same clothes (Leo on the left: curly dark hair, mustard-yellow hoodie; Mia on the right: short dark bob, teal sweater), the same polished Pixar-style 3D animated look. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. "
+ },
+ "jobs": [
+  {
+   "name": "leo_frown",
+   "kind": "variant",
+   "prompt": "Leo frowns with worry: eyebrows pulled together and down, mouth closed in a small worried line. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "leo_shout",
+   "kind": "variant",
+   "prompt": "Leo shouts in panic with his mouth wide open and his eyes wide. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "leo_grin",
+   "kind": "variant",
+   "prompt": "Leo grins proudly with a big smile showing his top teeth. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "leo_scratch",
+   "kind": "variant",
+   "prompt": "Leo raises his hand and scratches the back of his head, embarrassed. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "leo_point",
+   "kind": "variant",
+   "prompt": "Leo lifts his arm and points at Mia with his index finger. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "leo_armsup",
+   "kind": "variant",
+   "prompt": "Leo throws both hands up in front of his chest in panic, palms out. Mia stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_frown",
+   "kind": "variant",
+   "prompt": "Mia frowns, annoyed: eyebrows down, mouth closed in a flat line. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_shout",
+   "kind": "variant",
+   "prompt": "Mia shouts loudly with her mouth wide open. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_cross",
+   "kind": "variant",
+   "prompt": "Mia crosses her arms over her chest. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_hip",
+   "kind": "variant",
+   "prompt": "Mia puts one hand on her hip, unimpressed. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_point",
+   "kind": "variant",
+   "prompt": "Mia points to the right edge of the picture with her outer arm. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "mia_laugh",
+   "kind": "variant",
+   "prompt": "Mia laughs with her eyes closed and her mouth open. Leo stays exactly the same.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 11,
+   "seeds": 2
+  },
+  {
+   "name": "plate_kitchen",
+   "kind": "plate",
+   "prompt": "A cozy apartment kitchen seen from the front: a wooden kitchen island counter runs across the whole bottom third of the picture in the foreground, behind it a stove, a toaster, white cabinets and a bright window with morning light.",
+   "w": 768,
+   "h": 1360,
+   "seed": 21,
+   "seeds": 2
+  },
+  {
+   "name": "plate_hall",
+   "kind": "plate",
+   "prompt": "An apartment entrance hallway seen straight down its length: the front door at the far end in the middle, coat hooks with jackets, a small shoe bench, warm wall lamps, wooden floor.",
+   "w": 768,
+   "h": 1360,
+   "seed": 21,
+   "seeds": 2
+  },
+  {
+   "name": "plate_sofa",
+   "kind": "plate",
+   "prompt": "A cozy living room seen from the front at sitting eye level: the back of an empty soft grey sofa with cushions fills the bottom third, behind it a window with curtains, plants and a floor lamp.",
+   "w": 768,
+   "h": 1360,
+   "seed": 21,
+   "seeds": 2
+  },
+  {
+   "name": "plate_park",
+   "kind": "plate",
+   "prompt": "A sunny city park path in the morning: green trees, a wooden bench at the side, soft sunlight through leaves, the path leading into the distance.",
+   "w": 768,
+   "h": 1360,
+   "seed": 21,
+   "seeds": 2
+  },
+  {
+   "name": "plate_cafe",
+   "kind": "plate",
+   "prompt": "A small cozy coffee shop: a wooden counter across the bottom third in the foreground, an espresso machine, cups and pastries behind it, warm hanging lights.",
+   "w": 768,
+   "h": 1360,
+   "seed": 21,
+   "seeds": 2
+  },
+  {
+   "name": "plate_door",
+   "kind": "plate",
+   "prompt": "An apartment front door seen from inside, closed, in the middle of the picture, a doormat, a small side table with keys and a plant, warm light.",
+   "w": 768,
+   "h": 1360,
+   "seed": 21,
+   "seeds": 2
+  }
+ ]
+}

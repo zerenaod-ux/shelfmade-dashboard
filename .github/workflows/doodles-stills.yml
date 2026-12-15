@@ -1,0 +1,39 @@
+name: doodles-stills
+# 2026-12-14 (owner 19:24 CT): extra STILL drawings for the Doodles cut-out rig on Kaggle's FREE GPU
+# (frown, shout, arm poses, empty places), same FLUX.2 klein 4B and the same reference as the Doodles pictures.
+# Kaggle stays banned for AI movement video; stills only. Output: release doodles-stills-<run>.
+on:
+  workflow_dispatch:
+    inputs:
+      queue_min: {description: 'give up if queued longer than (minutes)', default: '60'}
+permissions:
+  contents: write
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode kaggle
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          QMIN: ${{ inputs.queue_min }}
+        run: |
+          case "$QMIN" in ''|*[!0-9]*) QMIN=60;; esac
+          mkdir -p k out && cp doodles_engine/cutout/stills_kernel.py k/
+          echo '{"id":"minddoodles/doodles-stills","title":"doodles stills","code_file":"stills_kernel.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}' > k/kernel-metadata.json
+          kaggle kernels push -p k
+          t0=$(date +%s)
+          while true; do
+            sleep 45; s=$(kaggle kernels status minddoodles/doodles-stills 2>&1 | tail -1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
+            case "$s" in *complete*) break;; *error*|*cancel*|*fail*) echo "kernel failed"; kaggle kernels output minddoodles/doodles-stills -p out || true; ls out; tail -50 out/*.log 2>/dev/null; exit 1;; esac
+            if echo "$s" | grep -q queued && [ $(( $(date +%s) - t0 )) -gt $(( QMIN * 60 )) ]; then echo "queued too long"; yes | kaggle kernels delete minddoodles/doodles-stills -y || true; exit 1; fi
+          done
+          kaggle kernels output minddoodles/doodles-stills -p out
+          ls -la out out/out 2>/dev/null | head -60
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          d=out/out; [ -d "$d" ] || d=out
+          gh release create "doodles-stills-${{ github.run_id }}" --title "doodles stills ${{ github.run_id }}" --notes "Doodles cut-out stills (Kaggle free GPU, FLUX.2 klein 4B)" $d/*.png $(ls out/*.log 2>/dev/null)
