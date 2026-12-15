@@ -140,7 +140,7 @@ def main(story_p, stills, out, preview=None):
         print('previews', len(times)); return
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', str(tmpd / 'mix.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
-                           '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', out], stdin=subprocess.PIPE)
+                           '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
     for t in times:
         s = next(x for x in shots if x['t0'] <= t < x['t1']); img, ch, mk = cache[s['still']]
         ff.stdin.write(frame(img, ch, mk, s.get('cam', 'push'), (t - s['t0']) / (s['t1'] - s['t0']), t, s.get('breathe', False)).tobytes())
