@@ -86,7 +86,8 @@ def main(n):
         if load(folder / 'ml2d-plan.json', {}).get('look') == 'creative':   # mark it so the publisher posts it first
             ct = load(CREATIVE_TITLES, []); ct.append(text.split('\n', 1)[0].strip()); CREATIVE_TITLES.parent.mkdir(parents=True, exist_ok=True)
             CREATIVE_TITLES.write_text(json.dumps(ct[-500:], indent=1, ensure_ascii=False))
-        subprocess.run('cd %s && zip -q %s final.mp4 POST_THIS.txt' % (z, Path('out').resolve() / ('%s-story-%s.zip' % ('sm' if BRAND == 'shelfmade' else 'ml', sid))), shell=True, check=True)
+        if load(folder / 'ml2d-plan.json', {}).get('look') == 'creative': (z / 'STYLE.txt').write_text('creative\n')   # posts first (publisher.creative_first)
+        subprocess.run('cd %s && zip -q %s final.mp4 POST_THIS.txt%s' % (z, Path('out').resolve() / ('%s-story-%s.zip' % ('sm' if BRAND == 'shelfmade' else 'ml', sid)), ' STYLE.txt' if (z / 'STYLE.txt').is_file() else ''), shell=True, check=True)
         try:   # learning log: which scenes / actions / props this video used (story_learn.py matches it to real views later)
             plan = load(folder / 'ml2d-plan.json', {}).get('beats', []); lg = Path('data/story-learn-log-%s.json' % BRAND); L = load(lg, {'items': []})
             L['items'].append({'id': sid, 'look': load(folder / 'ml2d-plan.json', {}).get('look', 'old'), 'title': s.get('public_title', ''), 'theme': s.get('theme', ''), 'acts': sorted({b['act'] for b in plan}), 'bgs': sorted({b['bg'] for b in plan}), 'props': sorted({p['k'] for b in plan for p in b.get('props', [])})})

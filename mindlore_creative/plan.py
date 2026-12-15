@@ -12,7 +12,7 @@ Scenes (render.py SCENE_SLOTS):
   scanner (l06, l07) a brain scanner, a threat, then a calming hand
   alarm   (l08)  the brain's alarm turned down with a volume knob
   storm   (l09)  a storm cloud over Mo splits into small ones
-  finale  (l10, l11 last lines) threads of light into Mo's heart; loops back to frame 1
+  finale  (l10 = l11 = the last line) threads of light into Mo's heart; loops back to frame 1
 Usage: python mindlore_creative/plan.py <story.json> <out_lines.json>
 """
 import json, re, sys
@@ -68,11 +68,12 @@ def plan(story):
         slots.update(l01=[ids[0]], l02=[ids[0]], l10=[ids[0]], l11=[ids[0]])
         order, tags = ['stage', 'finale'], {ids[0]: 'stage'}
         return _cfg(story, lines, slots, ['stage'], tags)
-    # hook + twist on the stage, the last one or two lines in the finale
+    # hook + twist on the stage, the last line in the finale
     slots['l01'] = [ids[0]]; slots['l02'] = [ids[1]] if n >= 4 else [ids[0]]
-    if n >= 4: slots['l10'], slots['l11'] = [ids[-2]], [ids[-1]]
-    else: slots['l10'] = slots['l11'] = [ids[-1]]
-    middle = ids[2:-2] if n >= 4 else ids[1:-1]
+    # 2026-12-14 review of the first test: two lines on the finale stage held one picture for 10 s. Only the last line
+    # plays the finale now; the line before it gets its own middle scene.
+    slots['l10'] = slots['l11'] = [ids[-1]]
+    middle = ids[2:-1] if n >= 4 else ids[1:-1]
     tags = {ids[0]: 'stage'}
     if n >= 4: tags[ids[1]] = 'stage'
     order, used, cur = ['stage'], set(), None

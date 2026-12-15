@@ -55,12 +55,32 @@ File /home/claude/MindLore_creative_v3.mp4 (36 s, -16.5 LUFS, peak -1.4 dB, $0).
   both arms up, each on its own blink/bob phase.
 - Checked: frame strip every 1 s over the whole video, scanner close-ups at 17, 19.5, 21.5, 22.5, 23.5 s, loudness.
 
-## Turning it on for the daily MindLore (not done; needs the owner's yes)
-The daily Shorts come from `.github/workflows/mindlore-story-short.yml` (live_demo.py / ml2d.py). This renderer's
-scenes (`build_story`) are written for this one story, so the daily run cannot just point at it. The switch is:
-1. Turn `build_story` into a small scene library (stage + crowd, chart, run with watchers, brain gears, scanner,
-   alarm knob, storm split, finale) chosen by beat tags the MindLore writer adds to each line.
-2. Have the daily writer emit `lines.json` in this format (lines + beat tags), make the voice with
-   `mindlore_creative/voice_edge.py` (same edge-tts Jenny voice the daily run already uses), and render with
-   `python mindlore_creative/render.py <voice_dir> <out.mp4>` instead of ml2d.py, behind a repo variable
-   `MINDLORE_CREATIVE=1` so it can be switched back.
+## Daily MindLore uses this look (owner yes 2026-12-14, 7:26 PM CT)
+- `mindlore_creative/plan.py`: turns a daily story script (story_short.py output, unchanged writer and fact checks, the
+  narration word for word) into a creative plan: one line per sentence, a beat tag per line, the scene order and the
+  slots each scene acts out. No AI call, no new facts.
+  - Line 1 (the hook) and line 2 (the twist) play on the stage; only the last line plays the finale (loops to frame 1).
+  - Each middle line gets the best unused scene by its words: `lab65` study/year/research, `watched` speed/heart/time,
+    `gearup` brain/mind/memory, `scanner` body/measure/flush, `alarm` stress/anxiety/calm, `storm` fear/sad/shame.
+    No match: lab65, gearup, alarm, watched, storm, scanner in that order. Extra lines ride with the scene before them.
+  - Title pill: the public title without Why/How and the emoji, at most 5 words; the font shrinks to fit.
+- `render.py` is now a scene library: scenes read story slots (`SCENE_SLOTS`), the order comes from the plan, and an
+  event whose word is not said falls at its usual place in the slot (`FRAC`). Year stamps show only when the line says a
+  year. Sound effects play only for the scenes used. `python render.py <voice_dir> <out.mp4> <plan.json>`.
+- `gh_story_short.py`: with the creative look on, each story is planned, voiced (`voice_edge.py`, the same edge-tts
+  Jenny voice) and rendered with `render.py`. Any failure falls back to the live-demo look, then the old look, so posting
+  never stops. Creative builds put `STYLE.txt` (creative) in the zip and list their title in
+  `data/mindlore/creative-titles.json`.
+- Review is unchanged: the build still goes to a `mindlore-story-*` release, then a review card; nothing posts without the
+  normal approval.
+- Creative first: `publisher.py creative_first()` posts approved creative videos before any older-style video still
+  waiting (style=creative on the item, or the title list). Posts already in Buffer are never moved. Tests:
+  `tests/test_mindlore_creative_daily.py`.
+
+### Switch
+- On by default: workflow env `MINDLORE_CREATIVE: ${{ vars.MINDLORE_CREATIVE || '1' }}`.
+- Switch back to the live-demo look: `gh variable set MINDLORE_CREATIVE --body 0` (repo zerenaod-ux/shelfmade-dashboard),
+  or set `"mindlore_creative": false` in `publish/guard.json`.
+- Test without touching the queue: run `mindlore-story-short` by hand with `test=true` (and `count`). It writes fresh
+  stories, builds them in the creative look and uploads a `mltest-creative-*` release only: no review card, no post, no
+  state commit.
