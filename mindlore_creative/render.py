@@ -539,7 +539,7 @@ def icon_strokes(name):
     """Unit drawing (about -1..1) for each topic icon: list of (polyline, colour, width)."""
     C = {'cloud_face': CYAN, 'flower_jar': MAG, 'music': YEL, 'drop': CYAN, 'heart': MAG, 'phone': CYAN, 'clock': YEL,
          'moon': PURP, 'cup': ORNG, 'apple': RED, 'book': YEL, 'bulb': YEL, 'ear': ORNG, 'eye': CYAN, 'thermo': RED,
-         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG}.get(name, YEL)
+         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG, 'lungs': CYAN, 'speech': MAG}.get(name, YEL)
     S = []
     if name == 'cloud_face':
         S += [(_arc(-.45, .1, .42, math.pi * .55, math.pi * 1.55) + _arc(-.05, -.25, .5, math.pi * 1.1, math.pi * 1.95) +
@@ -610,6 +610,16 @@ def icon_strokes(name):
         for i, x in enumerate((-.55, 0, .55)):
             y = .1 if i != 1 else -.05
             S += [(_arc(x, y - .3, .17, 0, 2 * math.pi, 14), (GREEN, CYAN, MAG)[i], 8), (_arc(x, y + .35, .3, math.pi, 2 * math.pi, 14), (GREEN, CYAN, MAG)[i], 9)]
+    elif name == 'lungs':   # windpipe, two rounded lobes, a breath of air curling out
+        def lobe(sg):
+            pts = [(sg * (.12 + .55 * math.cos(a) ** .8), .22 + .55 * math.sin(a)) for a in [math.pi * (-.5 + k / 30) for k in range(31)]]
+            return pts + [pts[0]]
+        S += [([(0, -.82), (0, -.3)], WHITE, 8), ([(-.24, -.08), (0, -.3), (.24, -.08)], WHITE, 7),
+              (lobe(-1), C, 10), (lobe(1), C, 10),
+              ([(.22, -.72), (.48, -.82), (.7, -.74)] + _arc(.7, -.58, .16, -math.pi / 2, math.pi * .8, 12), WHITE, 6)]
+    elif name == 'speech':  # speech bubble with a heart inside (compliments, praise, kind words)
+        S += [(_arc(0, -.1, .72, math.pi * .62, math.pi * 2.45, 36) + [(-.45, .75), (-.3, .52)], C, 10),
+              ([(0, .22), (-.3, -.05)] + _arc(-.15, -.18, .16, math.pi * .85, math.pi * 1.95, 12) + _arc(.15, -.18, .16, math.pi * 1.05, math.pi * 2.15, 12) + [(.3, -.05), (0, .22)], WHITE, 8)]
     else:
         return icon_strokes('bulb')
     return S
@@ -634,25 +644,26 @@ def draw_icon(ctx, name, cx, cy, s, p, t=0.0, alive=True):
     return (m.xx * tip[0] + m.xy * tip[1] + m.x0, m.yx * tip[0] + m.yy * tip[1] + m.y0)
 
 
-ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then theme)
-    (r'blush|cheek|embarrass|ashamed|shy', 'blush_face'), (r'anger|angry|rage|jealous|furious|\bmad\b', 'flame'),
-    (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky|rain|weather|storm', 'cloud_face'),
-    (r'song|music|melod|tune|hum|sing|chill|goosebump|playlist', 'music'), (r'sweat|water|cry|tear|drink|shower|swim', 'drop'),
-    (r'love|kind|heart|hug|grati|touch|altruis|care', 'heart'), (r'phone|scroll|notification|social media|screen|text|online', 'phone'),
-    (r'deadline|clock|late|wait|queue|minute|procrastin|time', 'clock'), (r'sleep|dream|nap|night|tired|yawn|bed|insomnia', 'moon'),
+ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then theme). Each word must START a word
+    (r'blush|cheek|embarrass|ashamed|shy', 'blush_face'), (r'anger|angry|rage|jealous|furious|mad\b', 'flame'),
+    (r'breath|breathe|lung|inhale|exhale|oxygen|sigh', 'lungs'), (r'compliment|praise|flatter|apolog|thank|gossip|talk', 'speech'),
+    (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky\b|rain|weather|storm', 'cloud_face'),
+    (r'song|music|melod|tune|hum\b|humm|sing|chill|goosebump|playlist', 'music'), (r'sweat|water|cry\b|cries|crying|tears?\b|drink|shower|swim', 'drop'),
+    (r'deadline|clock|late\b|wait|queue|minute|procrastin|time', 'clock'), (r'sleep|dream|nap\b|naps|night|tired|yawn|bed\b|insomnia', 'moon'),
     (r'coffee|tea\b|caffeine|morning', 'cup'), (r'food|eat|hungry|sugar|bite|meal|snack|crav|fridge|taste|chocolate', 'apple'),
-    (r'book|read|learn|language|story|write|handwrit|memor', 'book'), (r'sound|noise|voice|name|hear|silence|ear|laugh|music', 'ear'),
-    (r'look|see|face|stare|watched|eye|smile|blush|mirror|déjà|deja', 'eye'), (r'cold|hot|heat|temperature|warm|fever', 'thermo'),
+    (r'love|kind|heart|hug\b|hugs|grati|touch|altruis|car(e|ing)\b', 'heart'), (r'phone|scroll|notification|social media|screen|text|online', 'phone'),
+    (r'book|read|learn|language|story|write|handwrit|memor', 'book'), (r'sound|noise|voice|names?\b|hear|silence|ears?\b|laugh', 'ear'),
+    (r'look|see\b|seeing|face|stare|watched|eyes?\b|smile|mirror|déjà|deja', 'eye'), (r'cold|hot\b|heat|temperature|warm|fever', 'thermo'),
     (r'fire|burn', 'flame'), (r'money|buy|price|cost|gift|sample|spend|rich|happiness', 'coin'),
     (r'friend|group|crowd|stranger|people|team|together|copy|belong|lonel|brave', 'people'),
-    (r'idea|creativ|think|curio|decid|choice|brain|mind', 'bulb')]
+    (r'idea|creativ|think|curio|decid|choice|brain|mind|focus', 'bulb')]
 
 
 def pick_icon(*texts):
     for t in texts:
         low = str(t or '').lower()
         for rx, name in ICON_WORDS:
-            if re.search(rx, low): return name
+            if re.search(r'\b(?:' + rx + ')', low): return name
     return 'bulb'
 
 

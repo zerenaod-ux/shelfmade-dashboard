@@ -69,3 +69,14 @@ def test_topic_icon_and_short_stage():
     first = cfg['lines'][0]['text']
     assert len(first.split()) <= 10          # stage holds one short shot only
     assert pl.split_hook(hook)[1]            # long hook is split into two shots
+
+
+def test_icon_words_match_word_starts():
+    import importlib.util, pathlib
+    root = pathlib.Path(__file__).resolve().parents[1] / 'mindlore_creative'
+    spec = importlib.util.spec_from_file_location('ml_render_icons', root / 'render.py')
+    r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
+    assert r.pick_icon('Why Holding Your Breath Helps Focus') == 'lungs'   # "breath" must not hit "eat"
+    assert r.pick_icon('Why Compliments Trigger Self-Doubt') == 'speech'
+    assert r.pick_icon('Why Your Brain Loves Sugar') == 'apple'
+    assert r.pick_icon('Why Old Smells Make You Emotional') == 'flower_jar'
