@@ -10,7 +10,7 @@ acts the idea out as a little neon story instead:
 Free: cairo vector drawing + OpenCV glow on CPU. Voice: same edge-tts Jenny voice as MindLore (voice_edge.py, made on a
 free GitHub runner). Usage: python mindlore_creative/render.py <voice_dir> <out.mp4>
 """
-import json, math, subprocess, sys, wave
+import json, math, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np, cv2, cairocffi as cairo
 
@@ -32,26 +32,60 @@ def ease_out(x): x = clamp(x); return 1 - (1 - x) ** 3
 def prog(t, t0, dur): return clamp((t - t0) / dur) if dur > 0 else float(t >= t0)
 
 
+# Where each scene event falls inside its slot when the narration does not contain the word (daily stories,
+# owner 2026-12-14): fraction of the slot's spoken span.
+FRAC = {('l01', 'whisper'): .75, ('l01', 'shrinks'): .35, ('l02', 'crowd'): .3, ('l02', 'roar'): .7, ('l02', 'suddenly'): .15,
+        ('l03', 'zajonc'): .45, ('l03', 'why'): .85, ('l03', 'in'): .05, ('l04', 'watching'): .25, ('l04', 'faster'): .55,
+        ('l04', 'know'): .9, ('l05', 'brain'): .15, ('l05', 'gear'): .6, ('l05', 'higher'): .45, ('l06', 'scanned'): .4,
+        ('l06', 'stress'): .8, ('l06', 'then'): .05, ('l07', 'shock'): .3, ('l07', 'alone'): .45, ('l07', 'holding'): .65,
+        ('l07', 'hand'): .8, ('l08', 'alarm'): .3, ('l08', 'quieter'): .7, ('l08', 'hand'): .5, ('l08', 'holding'): .2,
+        ('l09', 'smaller'): .4, ('l09', 'shared'): .7, ('l09', 'fear'): .1, ('l10', 'courage'): .4, ('l10', 'yours'): .85,
+        ('l11', 'speak'): .3, ('l11', 'bring'): .6, ('l11', 'people'): .85}
+# Scene -> the story slots it acts out (slot keys are the original test story's line ids)
+SCENE_SLOTS = {'stage': ['l01', 'l02'], 'lab65': ['l03'], 'watched': ['l04'], 'gearup': ['l05'], 'scanner': ['l06', 'l07'],
+               'alarm': ['l08'], 'storm': ['l09'], 'finale': ['l10', 'l11']}
+DEFAULT_ORDER = ['stage', 'lab65', 'watched', 'gearup', 'scanner', 'alarm', 'storm', 'finale']
+
+
 class Timeline:
-    """Absolute time of every narrated word (from voice timings), lines laid out with small gaps."""
-    def __init__(self, voice_dir, lines, gaps):
+    """Absolute time of every narrated word (from voice timings), lines laid out with small gaps.
+    Slots (2026-12-14, daily stories): each scene reads story slots ('l01'..'l11'); a slot can hold one or more real
+    lines. With no 'slots' in the config, every line id is its own slot (the original test story)."""
+    def __init__(self, voice_dir, lines, gaps, slots=None):
         tm = json.load(open(Path(voice_dir) / 'timings.json'))
-        self.start, self.words, self.wavs, cur = {}, {}, [], 0.0
+        start, words, self.wavs, cur = {}, {}, [], 0.0
+        self.text = {ln['id']: ln['text'] for ln in lines}
         for i, ln in enumerate(lines):
             lid = ln['id']; ws = tm[lid]
-            self.start[lid] = cur
-            self.words[lid] = [(w['w'].lower().strip(".,'!?"), cur + w['s'], cur + w['e']) for w in ws]
+            start[lid] = cur
+            words[lid] = [(w['w'].lower().strip(".,'!?\u2019\";:"), cur + w['s'], cur + w['e']) for w in ws]
             self.wavs.append((Path(voice_dir) / f'{lid}.wav', cur, ws[-1]['e'] + 0.12))
             cur += ws[-1]['e'] + gaps[i]
         self.end_voice = cur
+        self.slots = slots or {ln['id']: [ln['id']] for ln in lines}
+        self._words = {k: [w for lid in v for w in words[lid]] for k, v in self.slots.items()}
+        self.start = {k: start[v[0]] for k, v in self.slots.items()}
+        self._end = {k: words[v[-1]][-1][2] for k, v in self.slots.items()}
+        self.words = self._words
         self.vis = {k: max(0.0, v - 0.9) for k, v in self.start.items()}   # drawings start as the transition begins
 
     def w(self, lid, word, n=0):
-        """Start time of the n-th occurrence of a word (prefix match) in a line."""
-        hits = [s for (x, s, e) in self.words[lid] if x.startswith(word.lower())]
-        return hits[min(n, len(hits) - 1)] if hits else self.start[lid]
+        """Start time of the n-th occurrence of a word (prefix match) in a slot; if the narration does not say it,
+        the event falls at its usual place in the slot (FRAC)."""
+        hits = [s for (x, s, e) in self._words[lid] if x.startswith(word.lower())]
+        if hits: return hits[min(n, len(hits) - 1)]
+        f = FRAC.get((lid, word.lower()), 0.5)
+        return self.start[lid] + f * (self._end[lid] - self.start[lid])
 
-    def end(self, lid): return self.words[lid][-1][2]
+    def end(self, lid): return self._end[lid]
+
+    def year(self, *keys):
+        """A year said in these slots (for the year stamp), or None (no stamp)."""
+        for k in keys:
+            for lid in self.slots.get(k, []):
+                m = re.search(r'\b(1[5-9]\d\d|20[0-4]\d)\b', self.text.get(lid, ''))
+                if m: return m.group(1)
+        return None
 
 
 # ---------------- drawing helpers ----------------
@@ -485,7 +519,7 @@ def meter(ctx, cx, cy, r, val, col, p=1.0, label_col=RED):
 
 
 # ---------------- the story ----------------
-def build_story(T):
+def build_story(T, order=None):
     """Returns scenes [(t0, t1, fn, transition)] with every event time from the narration."""
     S = []
 
@@ -545,10 +579,10 @@ def build_story(T):
                 if gw >= 1:
                     for k in range(3): stroke(ctx, [(700 + k * 14, 690 - k * 18), (720 + k * 14, 670 - k * 18)], YEL, 6)
         # big year stamp
-        ps = prog(t, t0 + 0.05, 0.4)
-        if ps > 0:
+        ps = prog(t, t0 + 0.05, 0.4); yr = T.year('l03')
+        if ps > 0 and yr:
             ctx.save(); ctx.translate(820, 470); ctx.rotate(-0.18); k = back(ps); ctx.scale(k, k)
-            text(ctx, '1965', 0, 30, 118, MAG); ctx.restore()
+            text(ctx, yr, 0, 30, 118, MAG); ctx.restore()
         # magnifier swoops in on 'why'
         pm = prog(t, tw - 0.3, 0.45)
         if pm > 0:
@@ -620,8 +654,9 @@ def build_story(T):
         t0 = T.vis['l06']; ts = T.w('l06', 'scanned'); tst = T.w('l06', 'stress')
         tk = T.w('l07', 'shock'); ta = T.w('l07', 'alone'); th = T.w('l07', 'holding'); thd = T.w('l07', 'hand')
         ps = prog(t, t0, 0.4)
-        if ps > 0:
-            ctx.save(); ctx.translate(830, 420); ctx.rotate(0.15); k = back(ps); ctx.scale(k, k); text(ctx, '2006', 0, 30, 118, CYAN); ctx.restore()
+        yr = T.year('l06', 'l07')
+        if ps > 0 and yr:
+            ctx.save(); ctx.translate(830, 420); ctx.rotate(0.15); k = back(ps); ctx.scale(k, k); text(ctx, yr, 0, 30, 118, CYAN); ctx.restore()
         ring = circle_pts(540, 900, 300, 60)
         tip = stroke(ctx, ring, CYAN, 22, 1, prog(t, t0, 0.6))
         # a scan beam already sweeping inside the ring as the page lands
@@ -802,14 +837,14 @@ def build_story(T):
 
     for fn, col in ((lab65, YEL), (watched, PURP), (gearup, MAG), (scanner, CYAN), (alarm, MAG), (storm, PURP)): fn.floor = col
     l = {k: v + 0.5 for k, v in T.vis.items()}   # drawings start 0.5 s before the cut, so a new page is never empty
-    S.append((0.0, l['l03'], stage, None))
-    S.append((l['l03'], l['l04'], lab65, 'flip'))
-    S.append((l['l04'], l['l05'], watched, 'whip'))
-    S.append((l['l05'], l['l06'], gearup, 'dive'))
-    S.append((l['l06'], l['l08'], scanner, 'flip'))
-    S.append((l['l08'], l['l09'], alarm, 'dive'))
-    S.append((l['l09'], l['l10'], storm, 'whip'))
-    S.append((l['l10'], 999, finale, 'flip'))
+    fns = {'stage': stage, 'lab65': lab65, 'watched': watched, 'gearup': gearup, 'scanner': scanner, 'alarm': alarm,
+           'storm': storm, 'finale': finale}
+    order = [k for k in (order or DEFAULT_ORDER) if all(x in T.slots for x in SCENE_SLOTS[k])]
+    trs = ['flip', 'whip', 'dive']
+    for i, k in enumerate(order):
+        t0 = 0.0 if i == 0 else l[SCENE_SLOTS[k][0]]
+        t1 = l[SCENE_SLOTS[order[i + 1]][0]] if i + 1 < len(order) else 999
+        S.append((t0, t1, fns[k], None if i == 0 else trs[(i - 1) % 3]))
     return S
 
 
@@ -886,25 +921,28 @@ def chrome(title):
     """MINDLORE mark + short title pill, drawn once (premultiplied BGRA)."""
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
     text(ctx, 'MINDLORE', 70, 105, 46, WHITE, 1, center=False)
-    ctx.set_font_face(FONTFACE); ctx.set_font_size(52); e = ctx.text_extents(title)
+    fs = 52
+    ctx.set_font_face(FONTFACE); ctx.set_font_size(fs); e = ctx.text_extents(title)
+    while e[2] + 80 > W - 100 and fs > 30:   # daily titles can be longer than the test's: shrink to fit
+        fs -= 2; ctx.set_font_size(fs); e = ctx.text_extents(title)
     pw = e[2] + 80; x0 = (W - pw) / 2; y0 = 150
     ctx.new_path()
     r = 42
     ctx.arc(x0 + r, y0 + r, r, math.pi / 2, 3 * math.pi / 2); ctx.arc(x0 + pw - r, y0 + r, r, -math.pi / 2, math.pi / 2); ctx.close_path()
     rgba(ctx, (0.45, 0.3, 0.95)); ctx.fill_preserve(); rgba(ctx, MAG); ctx.set_line_width(5); ctx.stroke()
-    text(ctx, title, W / 2, y0 + 60, 52, WHITE)
+    text(ctx, title, W / 2, y0 + 42 + fs * 0.35, fs, WHITE)
     return np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
 
 
-def main(voice_dir, out_mp4):
+def main(voice_dir, out_mp4, cfg_path=None):
     global FONTFACE
-    cfg = json.load(open(BASE / 'lines.json'))
+    cfg = json.load(open(cfg_path or (BASE / 'lines.json')))
     FONTFACE = load_font(FONT)
-    gaps = [0.32, 0.5, 0.3, 0.45, 0.5, 0.25, 0.45, 0.45, 0.5, 0.35, 0.0]
-    T = Timeline(voice_dir, cfg['lines'], gaps)
+    gaps = cfg.get('gaps') or [0.32, 0.5, 0.3, 0.45, 0.5, 0.25, 0.45, 0.45, 0.5, 0.35, 0.0]
+    T = Timeline(voice_dir, cfg['lines'], gaps, cfg.get('slots'))
     tail = 2.3
     total = T.end_voice + tail
-    scenes = build_story(T)
+    scenes = build_story(T, cfg.get('order'))
     LIPS['env'] = lip_env(voice_track(T, total), total)
     bg = background(); top = chrome(cfg['title'])
     n = int(total * FPS)
@@ -1042,21 +1080,27 @@ def mix_audio(T, total, scenes, out_mp4):
     ding = tone(1320, 1320, 0.6, 0.22, decay=5) + tone(1980, 1980, 0.6, 0.08, decay=6)
     for (t0, t1, fn, tr) in scenes:
         if tr: put(whoosh, t0 - 0.05)
-    w = T.w
-    for i in range(6): put(pop, w('l02', 'crowd') + 0.12 * i)
-    put(boom, w('l02', 'roar')); put(noise(1.0, 0.12, 0.002, decay=2.5), w('l02', 'roar'))
-    put(pop, w('l03', 'in')); put(ding, w('l03', 'why'))
-    for i in range(5): put(pop, w('l04', 'watching') - 0.15 + 0.12 * i, 0.8)
-    put(whoosh, w('l04', 'faster'), 1.2)
-    for k in range(14): put(tick, w('l05', 'brain') + k * 0.11)
-    put(boom, w('l05', 'gear'), 0.7); put(tone(300, 1200, 0.25, 0.2, decay=8), w('l05', 'gear'))
-    put(pop, w('l06', 'then')); put(noise(0.8, 0.1, 0.003, rise=1), w('l06', 'scanned'))
-    put(zap, w('l07', 'shock')); put(ding, w('l07', 'hand'), 0.8)
-    put(alarm_s, w('l08', 'holding') + 0.1, 0.8); put(tone(700, 250, 0.6, 0.18, decay=4), w('l08', 'quieter'))
-    put(noise(1.2, 0.18, 0.003, decay=1.5), w('l09', 'fear')); put(boom, w('l09', 'fear') + 0.3, 0.6)
-    for i in range(5): put(pop, w('l09', 'shared') + 0.08 * i)
-    put(ding, w('l10', 'courage'), 0.7)
-    put(boom, w('l11', 'people')); put(noise(1.4, 0.13, 0.002, decay=2), w('l11', 'people'))
+    w = T.w; has = lambda *k: all(x in T.slots for x in k)   # only the scenes this story uses (daily stories)
+    if has('l01', 'l02'):
+        for i in range(6): put(pop, w('l02', 'crowd') + 0.12 * i)
+        put(boom, w('l02', 'roar')); put(noise(1.0, 0.12, 0.002, decay=2.5), w('l02', 'roar'))
+    if has('l03'): put(pop, w('l03', 'in')); put(ding, w('l03', 'why'))
+    if has('l04'):
+        for i in range(5): put(pop, w('l04', 'watching') - 0.15 + 0.12 * i, 0.8)
+        put(whoosh, w('l04', 'faster'), 1.2)
+    if has('l05'):
+        for k in range(14): put(tick, w('l05', 'brain') + k * 0.11)
+        put(boom, w('l05', 'gear'), 0.7); put(tone(300, 1200, 0.25, 0.2, decay=8), w('l05', 'gear'))
+    if has('l06', 'l07'):
+        put(pop, w('l06', 'then')); put(noise(0.8, 0.1, 0.003, rise=1), w('l06', 'scanned'))
+        put(zap, w('l07', 'shock')); put(ding, w('l07', 'hand'), 0.8)
+    if has('l08'): put(alarm_s, w('l08', 'holding') + 0.1, 0.8); put(tone(700, 250, 0.6, 0.18, decay=4), w('l08', 'quieter'))
+    if has('l09'):
+        put(noise(1.2, 0.18, 0.003, decay=1.5), w('l09', 'fear')); put(boom, w('l09', 'fear') + 0.3, 0.6)
+        for i in range(5): put(pop, w('l09', 'shared') + 0.08 * i)
+    if has('l10', 'l11'):
+        put(ding, w('l10', 'courage'), 0.7)
+        put(boom, w('l11', 'people')); put(noise(1.4, 0.13, 0.002, decay=2), w('l11', 'people'))
     # a soft pulsing synth bed (very low), ducked under the voice
     tt = np.arange(n) / SR
     bed = (0.035 * np.sin(2 * np.pi * 55 * tt) * (0.6 + 0.4 * np.sin(2 * np.pi * 2.0 * tt)) +
@@ -1075,4 +1119,4 @@ def mix_audio(T, total, scenes, out_mp4):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)

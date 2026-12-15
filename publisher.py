@@ -82,6 +82,15 @@ def fair_daily_plan(plan, room):
     return ordered[:max(0, int(room))]
 
 
+def creative_first(waiting):
+    """Owner 2026-12-14 (7:26 PM CT): videos made in the new creative look post FIRST, before any older-style video still
+    waiting; the rest keep their order (stable sort). A video is creative when its approved item says style=creative
+    (STYLE.txt in the build zip, carried by review_publish/review_decide) or, for MindLore, when gh_story_short.py listed
+    its title in data/mindlore/creative-titles.json. Posts already in Buffer are never moved or cancelled."""
+    ct = set(load(B / 'data' / 'mindlore' / 'creative-titles.json', [])) if BRAND == 'mindlore' else set()
+    return sorted(waiting, key=lambda i: not (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct))
+
+
 def main():
     q = load(B / 'publish' / 'queue.json', {'items': []}) if BRAND == 'shelfmade' else {'items': []}
     q['items'] = list(q.get('items', [])) + list(load(B / 'publish' / ('approved%s.json' % SUF), {'items': []}).get('items', []))
@@ -121,7 +130,7 @@ def main():
     plan, creates = [], 0
     taken_all, full_days = {}, {}
     for plat in CHANNELS:
-        waiting = [i for i in q['items'] if i['platform'] == plat and i['id'] not in state['done']]
+        waiting = creative_first([i for i in q['items'] if i['platform'] == plat and i['id'] not in state['done']])
         taken = taken_all[plat] = set(held[plat])
         room = max(0, cap - len(held[plat]))
         for item in waiting[:room]:

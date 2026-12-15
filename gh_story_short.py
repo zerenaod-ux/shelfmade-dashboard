@@ -23,8 +23,36 @@ def _live_on():
     try: return bool(load('publish/guard.json', {}).get('mindlore_live', True))
     except Exception: return True
 
+def _creative_on():
+    """MindLore CREATIVE look (owner yes 2026-12-14, 7:26 PM CT): Mo acts the story in neon live drawings, no subtitles.
+    Switch back: repo variable MINDLORE_CREATIVE=0, or publish/guard.json {"mindlore_creative": false}. Any failure falls
+    back to the live-demo look, so posting never stops."""
+    if BRAND != 'mindlore' or os.environ.get('MINDLORE_CREATIVE', '1') == '0': return False
+    try: return bool(load('publish/guard.json', {}).get('mindlore_creative', True))
+    except Exception: return True
+
+CREATIVE_TITLES = Path('data/mindlore/creative-titles.json')   # the publisher posts these before older-style videos
+
+def _make_creative(p, folder):
+    sys.path.insert(0, 'mindlore_creative'); import plan as cplan
+    cfg = cplan.plan(load(p, {})); cfgp = folder / 'lines.json'; cfgp.write_text(json.dumps(cfg, indent=1, ensure_ascii=False))
+    print('CREATIVE plan:', cfg['title'], '|', ' > '.join(cfg['order']), flush=True)
+    vd = folder / 'voice'
+    subprocess.run([sys.executable, 'mindlore_creative/voice_edge.py', str(cfgp), str(vd)], check=True, timeout=900)
+    out = folder / 'ml2d_SHORT.mp4'
+    subprocess.run([sys.executable, 'mindlore_creative/render.py', str(vd), str(out), str(cfgp)], check=True, timeout=2400)
+    if not (out.is_file() and out.stat().st_size > 200000): raise RuntimeError('creative output missing/too small')
+    (folder / 'ml2d-plan.json').write_text(json.dumps({'beats': [{'act': ln.get('beat', ''), 'bg': 'creative', 'props': []} for ln in cfg['lines']], 'look': 'creative'}))
+    print('CREATIVE look used for', p.stem, flush=True)
+
 def _make(ml2d, p, folder):
     folder.mkdir(parents=True, exist_ok=True)
+    if _creative_on():
+        try:
+            _make_creative(p, folder); return
+        except BaseException as e:
+            print('CREATIVE failed, using the live-demo look:', str(e)[:300], flush=True)
+            if isinstance(e, KeyboardInterrupt): raise
     if _live_on():
         try:
             import live_demo; out = folder / 'ml2d_SHORT.mp4'; live_demo.build(str(p), str(out))
@@ -55,6 +83,9 @@ def main(n):
         ev = story_rules.evidence_lines(s)
         text = _ft(s['public_title']) + '\n\n' + s['hook'] + '\n\n' + (s['send_line'] + '\n\n' if s.get('send_line') else '') + ('Evidence: ' + '; '.join(ev) + '\n\n' if ev else '') + ('Book: %s by %s. Classic books, explained on ShelfMade.\n\n' % (s.get('title', ''), s.get('author', '')) if BRAND == 'shelfmade' else 'MindLore: how your mind works, from real research.\n\n') + tags
         z = folder / 'zip'; z.mkdir(exist_ok=True); shutil.copy(folder / 'ml2d_SHORT.mp4', z / 'final.mp4'); (z / 'POST_THIS.txt').write_text(text)
+        if load(folder / 'ml2d-plan.json', {}).get('look') == 'creative':   # mark it so the publisher posts it first
+            ct = load(CREATIVE_TITLES, []); ct.append(text.split('\n', 1)[0].strip()); CREATIVE_TITLES.parent.mkdir(parents=True, exist_ok=True)
+            CREATIVE_TITLES.write_text(json.dumps(ct[-500:], indent=1, ensure_ascii=False))
         subprocess.run('cd %s && zip -q %s final.mp4 POST_THIS.txt' % (z, Path('out').resolve() / ('%s-story-%s.zip' % ('sm' if BRAND == 'shelfmade' else 'ml', sid))), shell=True, check=True)
         try:   # learning log: which scenes / actions / props this video used (story_learn.py matches it to real views later)
             plan = load(folder / 'ml2d-plan.json', {}).get('beats', []); lg = Path('data/story-learn-log-%s.json' % BRAND); L = load(lg, {'items': []})
