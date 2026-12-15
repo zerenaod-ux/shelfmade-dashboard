@@ -211,14 +211,21 @@ def shot(t, gp, bp):
     wide = Vector((-1.4, -12.5, 3.0)), Vector((-.6, -2.4, 1.5)), 30   # Geary, the panel, the wash and Bea all in shot
     if a == 'open':
         return Vector((-1.0, -14.5, 3.4)).lerp(G0.to_3d() + Vector((.9, -3.6, 1.2)), ss(u)), Vector((-.5, 0.5, 1.8)).lerp(G0.to_3d() + Vector((0, 0, .85)), ss(u)), 30
-    if a in ('hello', 'hello2', 'help', 'help2', 'ready', 'together', 'twist', 'bye'): return close()
+    if a in ('hello', 'hello2', 'help', 'help2', 'ready', 'together', 'twist'): return close()
     if a == 'bea_arrive': return Vector((-4.5, -11.5, 2.4)), Vector((bp.x, bp.y, 1.0)).lerp(Vector((3.0, -3.0, 1.0)), .35), 30
     if a in ('bea_hi', 'muddy', 'muddy2', 'clean', 'love', 'thanks'):
         side = Vector((bp.x - 4.8, bp.y - 4.4, 1.6)); return side.lerp(side + Vector((.5, .5, -.1)), ss(u) * .5), bf + Vector((-.8, 0, 0)), 36   # Bea's face side (she faces -x)
     if a == 'wash': return Vector((-3.6, -9.5, 2.2)).lerp(Vector((-2.0, -9.0, 2.6)), ss(u)), Vector((-4.0, -1.8, 1.2)).lerp(Vector((0, -3.0, 2.2)), ss(u)), 30
     if a == 'lesson1': return PANEL.to_3d() + Vector((.6, -3.6, 1.5)), PANEL.to_3d() + Vector((0, 0, 1.25)), 40
     if a == 'go': return Vector((1.5, -11.0, 2.6)), Vector((bp.x, bp.y, 1.4)), 32
-    if a == 'brush': return Vector((2.6, -9.0, 2.2)), Vector((WASH.x, WASH.y, 1.5)), 34
+    # 2026-12-15 self-review: from the right the front brush hid Bea and only her back showed; film the scrub from her face side
+    if a == 'brush': return Vector((WASH.x - 7.0, WASH.y - 3.6, 2.0)), Vector((WASH.x - 1.2, WASH.y, 1.4)), 32
+    # 2026-12-15 self-review: the goodbye close-up had Bea parked between the camera and Geary; wide keeps both in shot
+    if a == 'bye':
+        m = (g + Vector((bp.x, bp.y, 0))) * .5; d = Vector((bp.x - gp.x, bp.y - gp.y, 0))
+        p = Vector((d.y, -d.x, 0)).normalized() if d.length > .1 else Vector((0, -1, 0))
+        if p.y > 0: p = -p   # stay on the street side, Geary and Bea side by side
+        return m + p * (9.5 - 1.2 * ss(u)) + Vector((0, 0, 2.6)), m + Vector((0, 0, 1.1)), 30
     if a in PRESS or a == 'count': return PANEL.to_3d() + Vector((1.2, -3.2, 1.4)), PANEL.to_3d() + Vector((-.3, 0, 1.1)), 38
     if a in CHANT or a == 'rainbow': return Vector((-4.2, -10.2, 2.6)).lerp(Vector((-3.6, -9.4, 2.4)), ss(u)), Vector((WASH.x - .4, WASH.y, 1.8)), 32
     if a in ANS: return Vector((bp.x - 4.0, bp.y - 7.4, 2.4)), Vector((bp.x - .4, bp.y, 2.2)), 32
