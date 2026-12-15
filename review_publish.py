@@ -96,7 +96,7 @@ def auto_approve(issue_url, brand, d):
     for plat in ('youtube', 'instagram', 'tiktok'):
         iid = 'gh%d-%s%s' % (num, tagname, plat)
         if iid not in have and not any(i['platform'] == plat and i['title'] == d['title'] and i['text'] == d['text'] for i in cur['items']):
-            cur['items'].append({'id': iid, 'platform': plat, 'title': d['title'], 'text': d['text'], 'url': d['url']})
+            cur['items'].append(dict({'id': iid, 'platform': plat, 'title': d['title'], 'text': d['text'], 'url': d['url']}, **({'style': d['style']} if d.get('style') else {})))
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(cur, indent=1))
     sh('gh', 'label', 'create', 'auto-approved', '--repo', REPO, '--color', '0E8A16', '--force', check=False)
@@ -259,6 +259,7 @@ def main():
                 okq, ql = qc(video, title, text, False, set(seen['titles']), _mf)
                 url = cloud_upload(video, brand)
                 data = {'book': z.stem, 'tag': tag, 'title': title, 'text': text, 'url': url, 'brand': brand}
+                if (d / 'STYLE.txt').is_file(): data['style'] = (d / 'STYLE.txt').read_text().strip()[:20]   # CREATIVE_FIRST (2026-12-14)
                 body = ('## Review this video\n\n**To post it: add the label `approve`. To drop it: add the label `skip`.**\n\n**Video:** %s\n\n**Title:** %s\n\n**Caption (all platforms):**\n\n%s\n\n**Automatic checks:**\n```\n%s\n```\n---\n'
                         'To publish it on YouTube, Instagram and TikTok: add the label **approve**. To drop it: add the label **skip**.\n\n'
                         '<!--DATA %s DATA-->' % (url, title, text, '\n'.join(ql), json.dumps(data)))

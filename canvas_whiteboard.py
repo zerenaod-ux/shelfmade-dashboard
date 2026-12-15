@@ -78,6 +78,7 @@ CR_SYN = {'target': 'goal aim focus', 'map': 'route plan way path direction', 'c
 def cr_label(label, ch, orig=''):
     import re, unicodedata
     label = str(label or '').strip()
+    if label[:1].islower(): label = label[0].upper() + label[1:]   # one look for every label ('tractor' -> 'Tractor')
     ch = (ch or '').replace('\ufe0f', '')
     if not ch:
         return label
@@ -90,7 +91,7 @@ def cr_label(label, ch, orig=''):
         return short
     if re.search(r'[0-9$%]', label):
         return label
-    if any(w in uname for w in ('PERSON', 'MAN', 'WOMAN', 'FACE', 'BOY', 'GIRL', 'STANDING', 'RAISING', 'BEARD')) and label[:1].isupper():
+    if set(uname.split()) & {'PERSON', 'MAN', 'WOMAN', 'FACE', 'BOY', 'GIRL', 'STANDING', 'RAISING', 'BEARD', 'ADULT', 'CHILD'} and label[:1].isupper():
         return label   # a person's name under a person
     words = set(uname.lower().split()) | set(short.lower().split()) | set(CR_SYN.get(short.lower(), '').split()) | set(str(orig).lower().split())
     for w in re.findall(r'[a-z]+', label.lower()):
@@ -252,7 +253,7 @@ def build_item(panel_idx, slot, it):
             parts.append(('s', 'k', tr(circ(50, 50, 42, 40)), 6)); parts.append(('s', 'k', tr(circ(50, 50, 28, 32)), 5)); parts.append(('s', 'k', tr(circ(50, 50, 14, 24)), 5))
             fills = [((92, 64, 180), tr(circ(50, 50, 41, 40))), ((132, 100, 226), tr(circ(50, 50, 27, 32))), ((206, 190, 250), tr(circ(50, 50, 13, 24)))]
     elif kind == 'path':     # CREATIVE scene change: the pencil draws a wavy path from the last picture into the next room
-        a = slot_center(panel_idx, it.get('_from', 0)); b0 = slot_center(it['_to'], 0); b = ((it['_to'] % COLS) * W + 78, b0[1] - 40)   # final 2026-12-14: ends inside the next room so the arrow head is never cut off
+        a = slot_center(panel_idx, it.get('_from', 0)); b0 = slot_center(it['_to'], 0); b = ((panel_idx % COLS) * W + W - 60, b0[1] - 40)   # final 2026-12-14: the path leads to this room's door edge and the camera follows it, so nothing is left cut off at the next room's edge
         pts = []
         for k in range(41):
             u = k / 40; x = a[0] + (b[0] - a[0]) * u; y = a[1] + (b[1] - a[1]) * u + math.sin(u * math.pi * 3) * 70 * math.sin(u * math.pi)

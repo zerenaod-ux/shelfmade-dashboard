@@ -85,6 +85,8 @@ def main():
         names = [l['name'] for l in i['labels']]
         if 'approve' in names or 'skip' in names:
             continue
+        if 'style-test' in names:   # STYLE_TEST (2026-12-14): a style-approval video waits for the owner; autopilot never decides it
+            continue
         age = (now() - datetime.datetime.fromisoformat(i['createdAt'].replace('Z', '+00:00'))).total_seconds() / 3600
         body = i.get('body') or ''
         m = re.search(r'<!--DATA (.*?) DATA-->', body, re.S)

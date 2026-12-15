@@ -173,6 +173,8 @@ def build(script, outdir, fps=30, kind='long'):
     mp4 = out / 'WHITEBOARD.mp4'
     canvas_whiteboard.render(spec, mp4, audio, fps=fps, vertical=vertical, progress=lambda i, n: print('render %d/%d' % (i, n), flush=True))
     (out / 'POST_THIS.txt').write_text(post_text(script, spec, kind))
+    if creative_on(kind):   # 2026-12-14: marks the new style so the publisher can post it first (CREATIVE_FIRST)
+        (out / 'STYLE.txt').write_text('creative\n')
     return mp4
 
 
