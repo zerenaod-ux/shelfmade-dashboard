@@ -91,6 +91,20 @@ def main(now=None):
         if not os.environ.get('YT_REFRESH_TOKEN_GEARY'): print('CHECK: no YT_REFRESH_TOKEN_GEARY secret'); return 1
         access = token(); check_channel(access); print('CHECK OK: the key works and belongs to Geary Town', CHANNEL); return 0
     state = load(STATE, {'done': {}})
+    if os.environ.get('YT_RESCHEDULE'):   # "id=2026-12-15T21:40:00Z,id=..." -> private, goes public at that time; "id=public" -> public now
+        access = token(); check_channel(access)
+        for pair in os.environ['YT_RESCHEDULE'].split(','):
+            vid, when = pair.split('=', 1)
+            with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers={'Authorization': 'Bearer ' + access}) as r:
+                st = json.load(r)['items'][0]['status']
+            st = {k: st[k] for k in ('privacyStatus', 'selfDeclaredMadeForKids', 'containsSyntheticMedia', 'license', 'embeddable', 'publicStatsViewable') if k in st}
+            st.update({'privacyStatus': 'public'} if when == 'public' else {'privacyStatus': 'private', 'publishAt': when})
+            try:
+                with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': vid, 'status': st}).encode(),
+                          {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json'}, 'PUT') as r:
+                    print('RESCHEDULED', vid, json.load(r)['status'])
+            except RuntimeError as e: print('RESCHEDULE FAILED', vid, str(e)[:300])
+        return 0
     if os.environ.get('YT_SHORTS_NOW'):   # owner 2026-12-15: post an episode's Shorts (its one-minute parts) public right now
         tag = os.environ['YT_SHORTS_NOW']; v = next(x for x in getjson(RAW + 'data/scenes/videos.json') if x.get('tag') == tag)
         access = token(); check_channel(access); urls = v.get('shorts') or []

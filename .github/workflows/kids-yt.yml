@@ -8,6 +8,7 @@ on:
     inputs:
       check: {description: 'key check only (uploads nothing)', default: '0'}
       shorts_now: {description: 'episode tag: post its Shorts public now', default: ''}
+      reschedule: {description: 'id=ISO time,... (private until then) or id=public', default: ''}
 permissions:
   contents: write
 concurrency: {group: kids-yt, cancel-in-progress: false}
@@ -26,6 +27,7 @@ jobs:
           PUBLISH_LIVE: '1'
           YT_CHECK: ${{ inputs.check || '0' }}
           YT_SHORTS_NOW: ${{ inputs.shorts_now }}
+          YT_RESCHEDULE: ${{ inputs.reschedule }}
         run: python kids_engine/yt_kids.py
       - if: always()
         run: |
