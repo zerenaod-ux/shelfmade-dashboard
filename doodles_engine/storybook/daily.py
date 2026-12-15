@@ -28,6 +28,8 @@ PLACES = ['a cozy cafe counter', 'a sunny city park bench', 'a small home kitche
           'a rooftop at sunset', 'a classroom after school', 'a pizza restaurant booth', 'a car on a road trip', 'a picnic blanket',
           'a hotel lobby', 'a skating rink', 'a doctor waiting room', 'a music store with guitars', 'a fishing dock on a lake',
           'a hardware store', 'a birthday party room with balloons', 'a museum hall with a dinosaur skeleton']
+COLD = ('puffer', 'beanie', 'raincoat', 'sweater', 'hoodie', 'flannel', 'leather jacket', 'scarf', 'turtleneck', 'cardigan', 'knit')
+WARM = ('t-shirt', 'hawaiian', 'polo', 'sundress', 'overalls', 'dress', 'apron', 'denim jacket', 'sports jacket')
 OUTFITS = {'leo': ['mustard-yellow hoodie and jeans', 'red flannel shirt', 'navy raincoat', 'green puffer jacket and beanie',
                    'white t-shirt and denim jacket', 'orange sweater', 'striped polo shirt', 'grey hoodie and cap',
                    'blue pajamas', 'brown leather jacket', 'chef apron over a t-shirt', 'hawaiian shirt'],
@@ -100,6 +102,9 @@ def valid(s):
         if x.get('cam') not in ('push', 'pull', 'still', 'left', 'right', 'pushleo', 'pushmia', 'faces'): x['cam'] = 'push'
         if x.get('pic') not in ('close', 'master', 'act'): x['pic'] = 'act'
     if sh: sh[0]['pic'] = 'master'
+    moves = ('skat', 'spin', 'crash', 'fell ', 'falls', 'fall ', 'throw', 'threw', 'chase', 'danc', 'slip', 'launch', 'lunge', 'jump', 'flew', 'flies', 'ran ', 'runs ', 'toppl', 'tumbl')
+    for i, x in enumerate(sh):
+        if any(m in ' ' + str(x.get('say', '')).lower() + ' ' for m in moves): why.append('shot %d needs movement' % (i + 1))
     others = ('child', 'kid ', 'kids', 'crowd', 'stranger', 'waiter', 'barista', 'everyone', 'people', 'dog', 'cat ', 'bird', 'passerby', 'audience', 'staff', 'boy ', 'girl ')
     for i, x in enumerate(sh):
         t = ' ' + str(x.get('say', '')).lower() + ' ' + str(x.get('act', '')).lower() + ' '
@@ -109,6 +114,26 @@ def valid(s):
     for w in ('laughter filled', 'echoed with', 'holiday spirit', 'everyone cheered'):
         if any(w in str(x.get('say', '')).lower() for x in sh): why.append('vague line: ' + w)
     return why
+
+
+def gemini_json(system, prompt):
+    """Gemini (free key) writes better comedy than the fallback models; llm.py is the fallback."""
+    import os, urllib.request
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: raise ValueError('no GEMINI_API_KEY')
+    last = ''
+    for model in ('gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'):
+        body = json.dumps({'systemInstruction': {'parts': [{'text': system}]}, 'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                           'generationConfig': {'temperature': 0.95, 'responseMimeType': 'application/json'}}).encode()
+        req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                     {'Content-Type': 'application/json', 'x-goog-api-key': key})
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=120))
+            t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+            print('story by', model, flush=True)
+            return json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+        except Exception as e: last = '%s %s' % (model, str(e)[:80])
+    raise ValueError(last)
 
 
 def write(out):
@@ -122,15 +147,19 @@ def write(out):
     rnd = random.Random(sid)
     place = pick(PLACES, {d.get('place') for d in last}, rnd)
     kind = pick(KINDS, {d.get('kind') for d in last[-8:]}, rnd)
-    leo = pick(OUTFITS['leo'], {d.get('leo') for d in last[-6:]}, rnd)
-    mia = pick(OUTFITS['mia'], {d.get('mia') for d in last[-6:]}, rnd)
+    cold = today.month in (11, 12, 1, 2, 3) and not any(w in place for w in ('beach', 'gym', 'kitchen', 'cafe', 'library', 'museum', 'hotel', 'store', 'shop', 'class', 'restaurant', 'theater', 'alley', 'laundromat', 'room', 'train', 'airport', 'rink'))
+    fit = lambda o: (not any(w in o for w in WARM)) if cold else True   # 2026-12-15: no sundress in the snow
+    leo = pick([o for o in OUTFITS['leo'] if fit(o)], {d.get('leo') for d in last[-6:]}, rnd)
+    mia = pick([o for o in OUTFITS['mia'] if fit(o)], {d.get('mia') for d in last[-6:]}, rnd)
     recent = '; '.join('%s (%s)' % (d.get('title', ''), d.get('idea', '')) for d in last[-30:]) or 'none yet'
     story, why, cands = None, [], []
     for attempt in range(8):
-        try:
-            s = llm.json_call(SYSTEM, PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000]), temperature=0.9)
+        ask = PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000])
+        try: s = gemini_json(SYSTEM, ask)
         except Exception as e:
-            why = [str(e)[:120]]; continue
+            print('gemini:', str(e)[:100], flush=True)
+            try: s = llm.json_call(SYSTEM, ask, temperature=0.9)
+            except Exception as e2: why = [str(e2)[:120]]; continue
         why = valid(s)
         if not why:
             cands.append(s)
@@ -163,7 +192,10 @@ def write(out):
     shots[0]['hold'] = 0.3; shots[-1]['hold'] = 1.4
     if shots[-1]['cam'] in ('push', 'still'): shots[-1]['cam'] = 'faces'
     prefix = json.loads((ROOT / 'doodles_engine' / 'cutout' / 'stills_jobs8.json').read_text())['prefix']
-    prefix['scene'] = prefix['scene'].rstrip() + ' No logos, no brand marks, no readable text anywhere. '
+    prefix['scene'] = ("Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; "
+                       "Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes "
+                       "as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. "
+                       "Put them in a new place: ")
     prefix['plate'] = prefix['plate'].rstrip() + ' No logos, no brand marks, no readable text. '
     prefix['variant'] = ("Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two "
                          "characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. "
