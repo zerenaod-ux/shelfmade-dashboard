@@ -48,3 +48,10 @@ Owner rule: $0 cost. Only free tools: GitHub runners, free Kaggle GPU, local ffm
 7. **Review**: contact sheet + timing check, then a private file to Naod. Saved in `data/eritrean-doodles/tests/`. Never posted, never queued.
 8. **Flag risk**: the audio is the creator's recording. Content ID and the creator's report can still catch it. Safer: Naod re-records the lines in his own voice, or gets the creator's yes.
 `ed-clip.yml` + `tools/ed_clip_beats.py` (Gemini speaker list) exist but are NOT used: Gemini bills money. The first run was cancelled before any call.
+
+### Test 1 result (2026-12-15 16:00 CT)
+- Film: `data/eritrean-doodles/tests/ed-test1-yonas.mp4` (73 s, 1080x1920, original voice, -15 LUFS stereo). Shot list `tests/ed1/shots.json`, chosen stills `tests/ed1/*.png`.
+- Cost: $0 (GitHub runners, free Kaggle GPU run doodles-stills 49640074311, local render 43 s). Time: about 1 h 30 min, most of it the Kaggle queue and render.
+- Good: the cartoon pictures copy each real moment's pose, face and framing; cuts land on the clip's own cuts, so the voices always match who is on screen.
+- Weak (honest): pictures are still, so big moves (walking down the stairs, the dance) do not move; two shots hold one picture for 7 to 8 s; the goat kid's patches and horns vary a little between shots. Two stills (s13, s14) had an extra wrong animal and were fixed by cropping.
+- Next ideas (free): split long shots with a second pose still; a fixed character sheet image as the source for the goat to keep him identical.
