@@ -244,7 +244,8 @@ def morph(old, new, u):
     s = 0.6 + 0.4 * u
     N = cv2.getRotationMatrix2D((W / 2, H / 2), 25 * (1 - u), 1 / s if s > 0 else 1)
     nw = cv2.warpAffine(new, N, (W, H), borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-    a = (om * (1 - u))[..., None]
+    # round 13: the old card stays solid while it spins away (no see-through double picture), and only melts at the very end
+    k = min(1.0, max(0.0, (u - 0.7) / 0.25)); a = (om * (1 - k * k * (3 - 2 * k)))[..., None]
     o = nw * (1 - a) + ow.astype(np.float32) * a
     r = int((0.1 + 0.9 * u) * max(W, H) * 0.6)
     if u < 0.9:
