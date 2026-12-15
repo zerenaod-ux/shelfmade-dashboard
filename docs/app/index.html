@@ -519,7 +519,9 @@ function soonCard(b){
   var big=el('div','row');big.appendChild(el('span','big','n/a'));big.appendChild(el('span','pill','not set up yet'));c.appendChild(big);
   c.appendChild(el('p','muted','views reported by connected sources'));
   var rows=el('div','plat');PL.forEach(function(p){var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','','Not set up yet'));cell.appendChild(el('em','',''));rows.appendChild(cell)});c.appendChild(rows);
-  c.appendChild(el('p','home-head','No videos to review or book until the accounts exist.'));
+  var hd=el('p','home-head','No videos to review or book until the accounts exist.');c.appendChild(hd);
+  if(b.k==='gearytown')jget(RAW+'kids_engine/status.json').then(function(st){if(!st||!st.pilot)return;   // pilot state, same card layout
+    hd.textContent='Pilot: '+st.pilot.title+' · '+st.pilot.state+'. Posting is off until the accounts exist.'});
   return c}
 
 
@@ -828,7 +830,8 @@ function decideScene(it,card,what,b1,b2,retry){
 }
 function sceneCard(it){
   var card=el('div','rv');sceneVideo(card,parse(it.body).video);
-  card.appendChild(el('span','tag','NOT POSTED'));card.appendChild(el('h4','',it.title.replace(/^(Content Engine|How It Ticks):\s*/,'')));
+  var kids=labels(it).indexOf('kids')>=0;   // Geary Town (kids channel): owner review only, never posted by How It Ticks
+  card.appendChild(el('span','tag',kids?'KIDS · GEARY TOWN · NOT POSTED':'NOT POSTED'));card.appendChild(el('h4','',it.title.replace(/^(Content Engine|How It Ticks|Geary Town):\s*/,'')));
   var bt=el('div','btns'),ok=el('button','go','Approve'),no=el('button','','Skip');ok.type=no.type='button';
   if(!TOK){ok.disabled=no.disabled=true;var kb=el('button','btnline','Add key to enable');kb.type='button';kb.onclick=openSheet;card.appendChild(kb)}
   ok.onclick=function(){decideScene(it,card,'approve',ok,no)};no.onclick=function(){decideScene(it,card,'skip',ok,no)};
