@@ -1,0 +1,25 @@
+name: ed-clip
+# Eritrean Doodles private test (2026-12-15): Gemini steps for the clip test. Nothing is posted.
+on:
+  workflow_dispatch:
+    inputs:
+      step: {description: 'beats or stills', default: 'beats'}
+      jobs: {description: 'stills jobs file (for step stills)', default: ''}
+      model: {description: 'optional model override', default: ''}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', MODEL: '${{ inputs.model }}', JOBS: '${{ inputs.jobs }}', STEP: '${{ inputs.step }}'}
+        run: |
+          case "$STEP" in beats) python tools/ed_clip_beats.py;; stills) pip install -q pillow && python tools/ed_clip_stills.py;; *) exit 1;; esac
+      - if: always()
+        run: |
+          git config user.name "ed-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f data/eritrean-doodles/tests
+          git commit -qm "Eritrean Doodles clip test: ${{ inputs.step }}" && for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done || true
