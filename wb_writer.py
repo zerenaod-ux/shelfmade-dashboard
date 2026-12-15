@@ -130,7 +130,7 @@ def write_chapter(topic, out, i, llm, previous_say='', short=False):
         _hk = os.environ.get('WB_HOOK_OPEN') == '1'   # 2026-12-14 hook-open test: 40-60 s, so 3 panels x 4 sentences (about 120 words)
         _cr = _hk and os.environ.get('WB_CREATIVE') == '1'   # 2026-12-14 creative test: faster pace, a new picture every 2-3 s
         shape = ((('with exactly 4 panels. Each panel has exactly 4 short punchy sentences of 6-9 words (about 30 words) and EVERY sentence has an item (never null); '
-                  'items should be concrete objects that can move (a phone, a clock, a coin, a heart, a rocket), not words. ' if _cr else
+                  'items should be concrete objects that can move (a phone, a clock, a coin, a heart, a rocket), not words. NEVER repeat a picture: every item in the whole video uses a DIFFERENT emoji or icon, and every item has a short label. ' if _cr else
                   'with exactly 3 panels. Each panel has exactly 4 sentences of 9-12 words (about 42 words) and EVERY sentence has an item (never null). ') if _hk else
                   'with exactly 2 panels. Each panel has exactly 3 sentences of 8-12 words (about 30 words) and EVERY sentence has an item (never null). ') + hook +
                  'Never start with "Did you know". The last sentence closes the loop: it answers the hook and echoes its words, so the video replays smoothly.' + (' HOOK OPEN: the video starts on the FIRST item being drawn with no title card, so the first item must picture the everyday moment of the hook '

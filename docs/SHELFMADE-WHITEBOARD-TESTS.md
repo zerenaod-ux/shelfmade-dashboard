@@ -24,3 +24,27 @@ I want blot blot drawing creativity". Code: `wb_creative.py` plus the CREATIVE b
 8. Sound: a soft blop for each splat and a whoosh for each scene change; the voice is normalised to -16 LUFS.
 Captions stay as in the daily run (they sit below Pip and the pictures).
 Tests: `tests/test_wb_creative.py`.
+
+## Creative final, rounds 2 to 4 (2026-12-14 evening)
+Owner: "make it 10/10, review it yourself, fix and remake until it is". Self-review on the real CI renders
+(runs 49419827549, 49421937427, 49423381073, 49424448767) with a frame strip every 2 s and close frames at each scene change.
+- Round 1 render (code 831b6d4): repeated pictures (two identical fire drops, a second bulb), words colliding with Pip,
+  bottom-left of every room empty, long room names shrunk to tiny text.
+- Round 2: concrete icon names are drawn from full-colour emoji (CR_EMOJI), and a repeated picture gets an alternate;
+  layout keeps Pip's bottom-right corner clear.
+- Round 3: pictures spread evenly top to bottom for any count (3, 4 or 5), zig-zag; a repeated emoji is swapped for a
+  related one (CR_EMOJI_ALT, e.g. the second door becomes a temple, the second sprout a tree).
+- Round 5: the writer is told never to repeat a picture and to label every item (creative only); more related
+  alternates (compass, keys, shoes, leaves, books, people) for repeats the writer still makes.
+- Round 4: the room name always sits on its own line under the Level tag at full size; the bottom-right picture sits
+  further left of Pip.
+
+### The switch for the daily run (prepared, NOT applied; apply only after Naod approves the style test)
+In `.github/workflows/shelfmade-whiteboard.yml`, the build step env:
+```
+WB_HOOK_OPEN: '1'    # was: only when inputs.hook == 'true' and inputs.test == 'true'
+WB_CREATIVE: '1'     # was: only when inputs.creative, inputs.hook and inputs.test are all 'true'
+```
+`wb_build.hook_open()` already limits both to Shorts (`kind == 'short'`), so long videos stay as they are.
+Effect: every daily ShelfMade Short opens on a drawing already in progress, runs 40 to 60 s, uses the creative look
+(living pictures, splats, flips, path and dive changes, Pip), no subtitles, voice at -16 LUFS.
