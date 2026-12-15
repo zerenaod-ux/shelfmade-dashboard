@@ -68,6 +68,9 @@ Running total for batch 2: 6553 GPU s delivered ($1.35), plus GPU time lost in t
   (>= 97% of the timeline, 40 to 62 s) and sound, copies it to gh-pages, adds the videos.json entry (topic_key
   ends in -3d) and opens a scene-review card with labels scene-review and checks-ok only. Queue and titles:
   content-engine data/scenes/ht3d-cpu-queue.json.
+- 2026-12-15: run 49572980680 failed because one render job's apt-get install stalled for 10 minutes (exit 124),
+  so the join and the rest of that chain never ran. The apt step now tries 3 times (update 3 min, install 4 min each).
+  The failed job was re-run.
 
 ## YouTube posting limit (found 2026-12-15)
 Buffer allows the How It Ticks YouTube channel only ONE post a day. Two YouTube slots a day made every second YouTube post
