@@ -1,0 +1,24 @@
+name: kids-release-from-pages
+# 2026-12-15: publish a finished episode that was put together outside a release (files on content-engine gh-pages
+# videos/<name>.mp4 and <name>-shortN.mp4) as kids-<ep>-<run id>, so kids-deliver files the review card.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode', default: 'ep003'}
+      name: {description: 'gh-pages video name without .mp4', default: 'geary-ep003-draft'}
+      base: {description: 'release with timeline.json', default: 'kids-ep003-gpu-49634570704'}
+permissions: {contents: write}
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - env: {EP: '${{ inputs.episode }}', NAME: '${{ inputs.name }}', BASE: '${{ inputs.base }}'}
+        run: case "$EP$NAME$BASE" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+      - env: {GH_TOKEN: '${{ github.token }}', EP: '${{ inputs.episode }}', NAME: '${{ inputs.name }}', BASE: '${{ inputs.base }}', R: '${{ github.repository }}'}
+        run: |
+          U=https://zerenaod-ux.github.io/content-engine/videos
+          curl -fsSL -o $EP.mp4 $U/$NAME.mp4
+          for i in 1 2 3; do curl -fsSL -o $EP-short$i.mp4 $U/$NAME-short$i.mp4; done
+          gh release download "$BASE" -R "$R" -p timeline.json -p check.json
+          gh release create "kids-$EP-${{ github.run_id }}" $EP.mp4 $EP-short*.mp4 timeline.json check.json -R "$R" --prerelease --title "Geary Town $EP final draft ${{ github.run_id }}" --notes "Kids channel draft for owner review. Not posted."
