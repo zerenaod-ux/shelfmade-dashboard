@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       queue_min: {description: 'give up if queued longer than (minutes)', default: '60'}
+      jobs: {description: 'jobs file under doodles_engine/cutout', default: 'stills_jobs.json'}
 permissions:
   contents: write
 jobs:
@@ -20,9 +21,11 @@ jobs:
       - env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           QMIN: ${{ inputs.queue_min }}
+          JOBS: ${{ inputs.jobs }}
         run: |
           case "$QMIN" in ''|*[!0-9]*) QMIN=60;; esac
-          mkdir -p k out && cp doodles_engine/cutout/stills_kernel.py k/
+          case "$JOBS" in ''|*[!A-Za-z0-9_.-]*) JOBS=stills_jobs.json;; esac
+          mkdir -p k out && sed "s/^JOBS = 'stills_jobs.json'/JOBS = '$JOBS'/" doodles_engine/cutout/stills_kernel.py > k/stills_kernel.py && grep -n '^JOBS' k/stills_kernel.py
           echo '{"id":"minddoodles/doodles-stills","title":"doodles stills","code_file":"stills_kernel.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}' > k/kernel-metadata.json
           kaggle kernels push -p k
           t0=$(date +%s)

@@ -11,7 +11,8 @@ from PIL import Image
 OUT = '/kaggle/working/out'; os.makedirs(OUT, exist_ok=True)
 RAW = 'https://raw.githubusercontent.com/zerenaod-ux/shelfmade-dashboard/master/doodles_engine/cutout/'
 urllib.request.urlretrieve(RAW + 'assets/ref_base.png', '/kaggle/working/ref_base.png')
-urllib.request.urlretrieve(RAW + 'stills_jobs.json', '/kaggle/working/jobs.json')
+JOBS = 'stills_jobs.json'   # the workflow can point this at another jobs file
+urllib.request.urlretrieve(RAW + JOBS, '/kaggle/working/jobs.json')
 J = json.load(open('/kaggle/working/jobs.json'))
 from diffusers import Flux2KleinPipeline
 t0 = time.time()
