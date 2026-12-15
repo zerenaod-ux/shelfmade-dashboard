@@ -63,13 +63,21 @@ def matte(img, cache):
     m = np.asarray(m); cv2.imwrite(str(cache), m); return m
 
 
+CAMS = {   # (zoom start, zoom end, centre x start, centre x end, centre y start, centre y end), centres as 0..1 of the picture
+    'push': (1.04, 1.12, .5, .5, .5, .48), 'pull': (1.12, 1.04, .5, .5, .48, .5), 'still': (1.05, 1.07, .5, .5, .5, .5),
+    'left': (1.10, 1.12, .56, .44, .48, .48), 'right': (1.10, 1.12, .44, .56, .48, .48),
+    'pushleo': (1.06, 1.22, .45, .33, .45, .38), 'pushmia': (1.06, 1.22, .55, .67, .45, .40),
+    'faces': (1.26, 1.32, .52, .50, .36, .34)}   # 'faces' keeps the counter and plate out of shot
+
+
 def cam(kind, u, wobble):
-    """Returns (scale, dx, dy) for the shot at progress u (0..1). Small and slow on purpose."""
-    e = ease(u)
-    s, dx, dy = {'push': (1.04 + .07 * e, 0, -20 * e), 'pull': (1.11 - .07 * e, 0, 0), 'left': (1.08, 30 - 60 * e, 0),
-                 'right': (1.08, -30 + 60 * e, 0), 'still': (1.05 + .015 * e, 0, 0),
-                 'pushleo': (1.05 + .10 * e, 150 * e, 30 * e), 'pushmia': (1.05 + .10 * e, -150 * e, 30 * e)}[kind]
-    return s, dx + 3 * math.sin(wobble * 0.6), dy + 2 * math.sin(wobble * 0.43)   # a hand-held drift of a few pixels
+    """Small, slow, eased camera: zoom about a moving centre, never past the picture edge, plus a few pixels of hand-held drift."""
+    e = ease(u); z0, z1, x0, x1, y0, y1 = CAMS[kind]
+    s = z0 + (z1 - z0) * e
+    cx = (x0 + (x1 - x0) * e) * W + 2.5 * math.sin(wobble * 0.6); cy = (y0 + (y1 - y0) * e) * H + 2 * math.sin(wobble * 0.43)
+    hx, hy = W / (2 * s), H / (2 * s)
+    cx = min(max(cx, hx), W - hx); cy = min(max(cy, hy), H - hy)
+    return s, cx, cy
 
 
 def frame(img, char, mask, kind, u, t, breathe):
@@ -81,8 +89,8 @@ def frame(img, char, mask, kind, u, t, breathe):
         m = cv2.warpAffine(mask, M, (W, H), flags=cv2.INTER_LINEAR)
         a = cv2.merge([m, m, m]); out = (img.astype(np.uint16) * (255 - a) + c.astype(np.uint16) * a) // 255
         out = out.astype(np.uint8)
-    s, dx, dy = cam(kind, u, t)
-    M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H / 2 * (1 - s) + dy]])
+    s, cx, cy = cam(kind, u, t)
+    M = np.float32([[s, 0, W / 2 - s * cx], [0, s, H / 2 - s * cy]])
     return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
