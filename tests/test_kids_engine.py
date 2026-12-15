@@ -67,4 +67,5 @@ def test_publish_stays_off_until_owner_turns_it_on():
     assert publish.gate({'publishing': 'on'}, {})[0] is False
     assert publish.gate({'publishing': 'on'}, {'GEARY_BUFFER_CHANNEL': 'x'})[0] is True
     assert publish.post('v.mp4', 't', 'd', {'publishing': 'off'}, {})['posted'] is False
-    assert json.loads((ROOT / 'kids_engine' / 'status.json').read_text())['publishing'] == 'off'
+    st = json.loads((ROOT / 'kids_engine' / 'status.json').read_text())   # 2026-12-14: live; posting moved to content-engine
+    assert st['publishing'] == 'on' and 'content-engine' in st['publisher'] and st['buffer_channel_id']

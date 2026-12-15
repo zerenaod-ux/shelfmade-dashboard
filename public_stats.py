@@ -27,8 +27,9 @@ CHANNELS = {  # system key -> YouTube channel id (public, from the channel page 
     'shelfmade': 'UCI4dLh_Uz4HrNq7NOetzbxQ',
     'mindlore': 'UC0HKWwSPFOSG12--0dtp5Zw',
     'doodles': 'UCETrxRe0L8j8_fWRERAP-7w',
+    'gearytown': 'UCj9nEDXYrXoy4jGYrs9PRNA',   # kids channel, 2026-12-14
 }
-HANDLES = {'howitticks': '@HowItTicks-p2v', 'shelfmade': '@shelfmadedaily', 'mindlore': '@mindloredaily', 'doodles': '@AnimationDoodles-h8e'}
+HANDLES = {'howitticks': '@HowItTicks-p2v', 'shelfmade': '@shelfmadedaily', 'mindlore': '@mindloredaily', 'doodles': '@AnimationDoodles-h8e', 'gearytown': '@GearyTown'}
 NAMES = {'howitticks': 'How It Ticks', 'shelfmade': 'ShelfMade', 'mindlore': 'MindLore', 'doodles': 'AnimationDoodles', 'gearytown': 'Geary Town'}
 UA = {'User-Agent': 'Mozilla/5.0 (Studio stats; +https://github.com/zerenaod-ux/shelfmade-dashboard)', 'Accept-Language': 'en-US,en;q=0.9'}
 CE_RAW = 'https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/'
@@ -218,6 +219,16 @@ def main():
             time.sleep(0.7)
     except Exception as e:  # noqa: BLE001
         problems.append('How It Ticks channel page unavailable (%s)' % e)
+    # Geary Town (2026-12-14): subscribers and the public feed numbers for its Studio card
+    try:
+        gt = {'brand': 'gearytown', 'channel': 'Geary Town', 'collected': stamp[:10], 'note': 'Public YouTube numbers (no API key).',
+              'subscribers': parse_subs(get('https://www.youtube.com/%s' % HANDLES['gearytown'])),
+              'videos': [{'id': v['id'], 'title': v['title'], 'published': v['published'], 'views': v['views'] or 0, 'likes': v['likes'] or 0}
+                         for v in parse_feed(get('https://www.youtube.com/feeds/videos.xml?channel_id=' + CHANNELS['gearytown']))]}
+        (B / 'data' / 'analytics').mkdir(parents=True, exist_ok=True)
+        (B / 'data' / 'analytics' / 'gearytown.json').write_text(json.dumps(gt, indent=1))
+    except Exception as e:  # noqa: BLE001
+        problems.append('Geary Town channel page unavailable (%s)' % e)
     hit_store.update(brand='howitticks', channel='How It Ticks', collected=stamp[:10],
                      note='Public YouTube numbers (no API key): channel feed and public pages.', videos=list(known.values()))
     (B / 'data' / 'analytics').mkdir(parents=True, exist_ok=True)

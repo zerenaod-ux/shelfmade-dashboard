@@ -26,5 +26,5 @@ jobs:
       - name: Save results
         run: |
           git config user.name "studio-bot"; git config user.email "bot@users.noreply.github.com"
-          git add -f data/analytics/howitticks.json data/scorecard docs/app/scorecard.json data/daily
+          git add -f data/analytics/howitticks.json data/analytics/gearytown.json data/scorecard docs/app/scorecard.json data/daily
           git diff --cached --quiet || { git commit -qm "public stats and 24 hour scorecard"; for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done; }

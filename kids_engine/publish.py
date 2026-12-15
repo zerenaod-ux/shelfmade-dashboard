@@ -1,4 +1,6 @@
-"""Geary Town publisher gate (2026-12-15). Publishing stays OFF until the owner has made the channel and connected it to
+"""MOVED 2026-12-14: Geary Town publishing now runs in zerenaod-ux/content-engine publish/kids_publisher.py
+(own Buffer account, YouTube only, made for kids). This gate stays for older calls and never posts.
+Geary Town publisher gate (2026-12-15). Publishing stays OFF until the owner has made the channel and connected it to
 Buffer. Both must be true before anything is posted:
   1. kids_engine/status.json "publishing" is "on" (the owner turns it on), and
   2. a Buffer channel id is set: env GEARY_BUFFER_CHANNEL or status.json "buffer_channel_id".
