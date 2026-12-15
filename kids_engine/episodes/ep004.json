@@ -1,0 +1,369 @@
+{
+ "id": "ep004",
+ "slug": "bigsmall",
+ "title": "Big and Small with Dot",
+ "badge": "Learn Big and Small",
+ "type": "opposites",
+ "lesson": "big",
+ "problem": "Bea has three stops of big and small things to find",
+ "place": "Market Lane",
+ "helpers": [
+  "bea",
+  "dot"
+ ],
+ "shorts": [],
+ "beats": [
+  {
+   "action": "open",
+   "speaker": "geary",
+   "say": "Hi friends! Let's find big and small today!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "boop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "bea_arrive",
+   "speaker": "narrator",
+   "say": "Honk honk! Bea the Bus is here!",
+   "hold": 3.2,
+   "sfx": [
+    [
+     "honk",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "bea_hi",
+   "speaker": "bea",
+   "say": "Hi Geary! I have a big surprise!",
+   "hold": 0.5
+  },
+  {
+   "action": "plan",
+   "speaker": "bea",
+   "say": "Three stops. Big things and small things!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "sparkle",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "hopup",
+   "speaker": "geary",
+   "say": "Can I ride up top?",
+   "hold": 0.4
+  },
+  {
+   "action": "yes",
+   "speaker": "bea",
+   "say": "Climb up! Away we go!",
+   "hold": 2.2,
+   "sfx": [
+    [
+     "boing",
+     0.5
+    ]
+   ]
+  },
+  {
+   "action": "song",
+   "speaker": "narrator",
+   "say": "Big or small? Look and call!",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "drive1",
+   "speaker": "narrator",
+   "say": "Here is stop one!",
+   "hold": 3.8,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant1",
+   "speaker": "narrator",
+   "say": "Big or small? Look and call! Which box is big?",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ],
+   "ask": true
+  },
+  {
+   "action": "ans1",
+   "speaker": "geary",
+   "say": "This box is big! That box is small!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "sparkle",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "say1",
+   "speaker": "geary",
+   "say": "Say it with me! Big! Small!",
+   "hold": 2.0,
+   "sfx": [
+    [
+     "boop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "do1",
+   "speaker": "geary",
+   "say": "Stretch up big! Now curl up small!",
+   "hold": 5.0,
+   "sfx": [
+    [
+     "boing",
+     0.6
+    ]
+   ]
+  },
+  {
+   "action": "drive2",
+   "speaker": "narrator",
+   "say": "On to stop two!",
+   "hold": 3.8,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant2",
+   "speaker": "narrator",
+   "say": "Big or small? Look and call!",
+   "hold": 1.2,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ans2",
+   "speaker": "bea",
+   "say": "A big ball! And a small ball!",
+   "hold": 1.6,
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "action": "do2",
+   "speaker": "geary",
+   "say": "Make a big ball with your arms!",
+   "hold": 3.4,
+   "sfx": [
+    [
+     "boing",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "sing",
+   "speaker": "narrator",
+   "say": "Big, big, big! Small, small, small!",
+   "hold": 2.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "song2",
+   "speaker": "narrator",
+   "say": "Big or small? Look and call!",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "drive3",
+   "speaker": "narrator",
+   "say": "Last stop! Who is hiding?",
+   "hold": 3.8,
+   "sfx": [
+    [
+     "zoom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "chant3",
+   "speaker": "narrator",
+   "say": "Big or small? Look and call! Who is small?",
+   "hold": 1.0,
+   "sfx": [
+    [
+     "honk",
+     0.0
+    ]
+   ],
+   "ask": true
+  },
+  {
+   "action": "ans3",
+   "speaker": "dot",
+   "say": "Peekaboo! It is me, Dot! I am small!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "pop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "action": "bigbea",
+   "speaker": "bea",
+   "say": "And I am big! Hello, Dot!",
+   "hold": 1.2,
+   "sfx": [
+    [
+     "honk",
+     0.4
+    ]
+   ]
+  },
+  {
+   "action": "gift",
+   "speaker": "geary",
+   "say": "Dot, this small box is for you!",
+   "hold": 2.0,
+   "sfx": [
+    [
+     "sparkle",
+     0.6
+    ]
+   ]
+  },
+  {
+   "action": "thanks",
+   "speaker": "dot",
+   "say": "It is just my size! Thank you!",
+   "hold": 1.2,
+   "sfx": [
+    [
+     "fanfare",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "carry",
+   "speaker": "dot",
+   "say": "Look! I can carry it!",
+   "hold": 2.0,
+   "sfx": [
+    [
+     "boing",
+     0.3
+    ]
+   ]
+  },
+  {
+   "action": "friends",
+   "speaker": "bea",
+   "say": "Big or small, we are all friends.",
+   "hold": 1.0
+  },
+  {
+   "action": "recap",
+   "speaker": "narrator",
+   "say": "Big box, small box! Big ball, small ball! Big Bea, small Dot!",
+   "hold": 2.0,
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "action": "ask_end",
+   "speaker": "geary",
+   "say": "Are you big or small?",
+   "hold": 0.8,
+   "ask": true
+  },
+  {
+   "action": "party",
+   "speaker": "bea",
+   "say": "Let's dance, big and small!",
+   "hold": 16.0,
+   "sfx": [
+    [
+     "honk",
+     1.0
+    ],
+    [
+     "boing",
+     5.0
+    ],
+    [
+     "honk",
+     9.0
+    ],
+    [
+     "boing",
+     13.0
+    ]
+   ],
+   "music": "up"
+  },
+  {
+   "action": "bye",
+   "speaker": "geary",
+   "say": "Bye bye! See you in Geary Town!",
+   "hold": 4.6,
+   "sfx": [
+    [
+     "chime",
+     0.6
+    ]
+   ]
+  }
+ ]
+}
