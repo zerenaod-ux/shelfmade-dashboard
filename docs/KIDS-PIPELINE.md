@@ -44,3 +44,9 @@ Fri 18 Dec at 4 PM CT.
 * Shorts (owner 11:42 AM): 2 on the episode day (11:30 AM and 3:40 PM CT) and 1 the day after (3:40 PM), so each episode's 3 parts fill its 2 days; for a 4+ minute episode the extra parts take the next free slot. Posted YouTube API: when an episode uploads, each one-minute part is uploaded
   private with its own publish time (schedule_shorts). Buffer is no longer used for Geary (1 post a day limit).
 * Budget: about $5 an episode on the Geary Modal account; cheaper renders are being tested.
+
+## ep004 (2026-12-15)
+kids_engine/episodes/ep004.json + kids_engine/scenes/ep004.py (adds the Dot model inside the scene file). Local look checks:
+`TIMELINE=/tmp/ep4/timeline.json OUT=/tmp/lk4 FRAMES=... SAMPLES=6 SCALE=30 python3.11 kids_engine/scenes/ep004.py`
+(timeline from `python -m kids_engine.voice kids_engine/episodes/ep004.json /tmp/ep4 /tmp/kok`). One GPU render on
+kids-film-gpu (64 samples, 10 GPUs); GPU only since the Dec 15 cost fix.

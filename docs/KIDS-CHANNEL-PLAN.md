@@ -280,6 +280,17 @@ Sources: [vidIQ: Blippi recent videos](https://vidiq.com/youtube-stats/channel/@
 [The Signal: CoComelon's music-first approach](https://signalscv.com/2026/04/the-science-behind-cocomelons-music-first-approach-and-what-the-ucla-partnership-means-for-it/),
 [KQED MindShift on Ms. Rachel](https://www.kqed.org/mindshift/60988/can-babies-learn-from-ms-rachel-and-other-baby-tv-shows).
 
+### ep004 "Big and Small with Dot" (2026-12-15)
+Lesson: opposites, big and small (said in every reveal). New friend: Dot, the small green bulldozer from the bible (shy,
+small, kind). Bea drives Geary (riding on the front of her roof) to three stops: big box / small box, big ball / small ball,
+then Dot hides behind a hedge ("Who is small?"). Bea is big, Dot is small. Kind twist: Geary gives Dot the small gift box;
+Dot carries it on his cab roof. Do-alongs: "Stretch up big! Now curl up small!" (Geary grows and shrinks), "Make a big
+ball with your arms!". Same section 19 rules: Geary in frame 1 with the lesson line, Bea by 4.5 s, chant "Big or small?
+Look and call!" before each reveal, 3 viewer questions, recap of every pair, party, goodbye. 168 s.
+Look-check lessons added: keep the camera about 6 m from the group (9 m made everyone tiny); a word in light blue on the
+sky is unreadable (use deep blue); a prop carried in front of a face hides it (put it on top); a green friend in front of
+a green hedge disappears (darker hedge).
+
 ## Sources
 
 * [YouTube Help: Best practices for kids and family content](https://support.google.com/youtube/answer/10774223)
