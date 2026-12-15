@@ -91,6 +91,32 @@ def creative_first(waiting):
     return sorted(waiting, key=lambda i: not (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct))
 
 
+def is_creative(i, ct):
+    return i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct
+
+
+def backup_old(state, q, now, ct):
+    """Owner 2026-12-15 11:51 AM: old-style videos are a BACKUP. Booked old-style posts that are not due in the next
+    90 minutes come back out of Buffer (deletePost) and return to the waiting line; they post only when no new-style
+    video is waiting for that platform. Nothing is deleted from the archive."""
+    if not (LIVE and TOKEN): return 0
+    by_id = {i['id']: i for i in q['items']}; n = 0
+    soon = (now + datetime.timedelta(minutes=90)).strftime('%Y-%m-%dT%H:%M:%S')
+    for plat in CHANNELS:   # only as many old posts as there are new-style videos waiting for this platform (no churn)
+        new_wait = sum(1 for i in q['items'] if i['platform'] == plat and i['id'] not in state['done'] and is_creative(i, ct))
+        olds = sorted([(v.get('due', ''), k) for k, v in state['done'].items() if by_id.get(k, {}).get('platform') == plat
+                       and not is_creative(by_id[k], ct) and v.get('remote') and v.get('due', '')[:19] > soon])
+        for due, k in olds[:new_wait]:
+            v = state['done'][k]
+            r = api('mutation($i:DeletePostInput!){deletePost(input:$i){__typename ... on MutationError{message}}}', {'i': {'id': v['remote']}})
+            tn = ((r.get('data') or {}).get('deletePost') or {}).get('__typename')
+            if tn and tn != 'MutationError' or 'not found' in json.dumps(r).lower():
+                state.setdefault('backup', {})[k] = state['done'].pop(k); n += 1; print('  back to backup:', k, due)
+            else: print('  could not take back', k, json.dumps(r)[:200])
+    if n: STATE.write_text(json.dumps(state, indent=1))
+    return n
+
+
 def main():
     q = load(B / 'publish' / 'queue.json', {'items': []}) if BRAND == 'shelfmade' else {'items': []}
     q['items'] = list(q.get('items', [])) + list(load(B / 'publish' / ('approved%s.json' % SUF), {'items': []}).get('items', []))
@@ -126,11 +152,24 @@ def main():
                 held[n['channelService']].append(n['dueAt'][:19] + '.000Z')
     else:
         print('No BUFFER_TOKEN: planning without Buffer data (slot list may differ).')
+    _ct = set(load(B / 'data' / 'mindlore' / 'creative-titles.json', [])) if BRAND == 'mindlore' else set()
+    if CFG.get('old_style_backup', True):
+        try:
+            if backup_old(state, q, now, _ct):   # re-read what Buffer holds after taking posts back
+                held = {p: [] for p in CHANNELS}
+                res = api('query($i:PostsInput!){posts(first:100,input:$i){edges{node{channelService dueAt status}}}}',
+                          {'i': {'organizationId': org, 'filter': {'channelIds': list(CHANNELS.values()), 'status': ['scheduled', 'sending']}}})
+                for e in ((res.get('data') or {}).get('posts') or {}).get('edges', []):
+                    nd = e['node']
+                    if nd['channelService'] in held and nd.get('dueAt'): held[nd['channelService']].append(nd['dueAt'][:19] + '.000Z')
+        except Exception as _e: print('backup step skipped:', str(_e)[:150])
     cap = int(CFG.get('buffer_queue_limit', 9))
     plan, creates = [], 0
     taken_all, full_days = {}, {}
     for plat in CHANNELS:
         waiting = creative_first([i for i in q['items'] if i['platform'] == plat and i['id'] not in state['done']])
+        _new = [i for i in waiting if is_creative(i, _ct)]
+        if _new and CFG.get('old_style_backup', True): waiting = _new   # old style only when no new-style video waits (backup)
         taken = taken_all[plat] = set(held[plat])
         room = max(0, cap - len(held[plat]))
         for item in waiting[:room]:

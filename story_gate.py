@@ -8,6 +8,10 @@ def jl(p):
     except Exception: return {}
 sf = {'mindlore': 'state-mindlore.json', 'shelfmade': 'state.json'}[brand]; af = {'mindlore': 'approved-mindlore.json', 'shelfmade': 'approved.json'}[brand]
 done = jl('publish/' + sf).get('done', {}); now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
-fut = sum(1 for k, v in done.items() if k.endswith('youtube') and v.get('due', '')[:19] > now) if brand == 'mindlore' else 0
-wait = sum(1 for i in jl('publish/' + af).get('items', []) if i.get('platform') == 'youtube' and i['id'] not in done)
+# 2026-12-15 owner: old-style videos are only a BACKUP now, so the stock that stops new builds counts NEW-style (creative) videos only
+ct = set(jl('data/%s/creative-titles.json' % brand) or []) if Path('data/%s/creative-titles.json' % brand).is_file() else set()
+items = {i['id']: i for i in jl('publish/' + af).get('items', [])}
+def creative(i): return bool(i) and (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct)
+fut = sum(1 for k, v in done.items() if k.endswith('youtube') and v.get('due', '')[:19] > now and creative(items.get(k))) if brand == 'mindlore' else 0
+wait = sum(1 for i in items.values() if i.get('platform') == 'youtube' and i['id'] not in done and creative(i))
 inv = fut + wait; n = max(0, min(mx, target - inv)); print('inventory', inv, '(scheduled %d + waiting %d) -> build %d' % (fut, wait, n), file=sys.stderr); print(n)
