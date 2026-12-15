@@ -288,7 +288,11 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 .sc-card{padding:14px 16px}.sc-fit{border-color:var(--ok)!important;box-shadow:0 0 0 1px var(--ok) inset}
 .sc-top{display:flex;justify-content:space-between;align-items:baseline}.sc-sym{font-size:22px;letter-spacing:.3px}.sc-px{font-size:20px}
 .sc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sc-tag{font-size:11px;font-weight:800;letter-spacing:.4px;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
-.sc-ok{color:var(--ok);border-color:var(--ok)}.sc-bad{color:var(--bad);border-color:var(--bad)}
+.sc-ok{color:var(--ok);border-color:var(--ok)}
+.hu-card{border-left:4px solid var(--line);padding-top:12px}.hu-card-good{border-left-color:var(--ok);background:linear-gradient(180deg,rgba(52,199,89,.08),transparent 60%)}
+.hu-head{display:flex;align-items:center;gap:8px;font-size:15px}.hu-head .chip{margin-left:auto}.hu-count{background:var(--ok);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}.hu-count-mut{background:var(--line);color:var(--ink)}
+.hu-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.hu-row:first-of-type{border-top:0}.hu-l{display:flex;flex-direction:column;min-width:64px}.hu-sym{font-size:17px;letter-spacing:.3px}.hu-px{font-size:13px;color:var(--mut)}
+.hu-m{display:flex;flex-wrap:wrap;gap:5px;align-items:center;flex:1}.hu-t{font-size:12px;color:var(--mut);width:100%}.hu-good .hu-sym{color:var(--ok)}.hu-star{color:#b8860b;border-color:#d4a017}.sc-bad{color:var(--bad);border-color:var(--bad)}
 .sc-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 10px}.sc-grid>div{display:flex;flex-direction:column}
 .sc-k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sc-v{font-size:14px;font-weight:700}
 .sc-on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
@@ -1157,18 +1161,30 @@ function renderScanner(host,d){
   var alS={};(d.events||[]).forEach(function(a){alS[String(a.s)]=a.t});
   function preTag(at){if(!at)return '';var h=+String(at).split(':')[0];return h<9||(h===9&&+String(at).split(':')[1]<30)?'Premarket':''}
   if(true){var hh=el('h3','sc-h','\u2460 Heads-up \u00b7 get ready');hh.style.cssText='display:flex;align-items:center;gap:8px';
-    if(dh.length){var ar=el('button','chip',(SCAN_HOPEN?'\u25BE ':'\u25B8 ')+dh.length);ar.type='button';ar.setAttribute('aria-label','Earlier heads-ups today');ar.style.marginLeft='auto';
-      ar.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};hh.appendChild(ar)}
     host.appendChild(hh);
     host.appendChild(el('p','sc-rule','Early sign, not confirmed yet. Soft ring, $0.01 to $5. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
     if(!(d.heat||[]).length&&!dh.length)host.appendChild(el('div','card','No heads-ups yet today.'));
-    if(SCAN_HOPEN&&dh.length){var hl=el('div','card');hl.appendChild(el('p','sc-rule','Every heads-up and open run today, newest first.'));
-      dh.slice().reverse().forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:8px 0;align-items:center';
-        r.appendChild(el('span','muted',ctTime(x.at).split(' \u00b7 ')[1]||x.at));r.appendChild(el('b','',' '+x.s+'  $'+x.p));
-        r.appendChild(el('span','sc-tag '+(x.o?'sc-ok':''),(x.o?'Open run ':'')+'+'+x.g+'%'));
-        if(alS[x.s])r.appendChild(el('span','sc-tag sc-ok','\u2192 Alarm '+((ctTime(alS[x.s]).split(' \u00b7 ')[1]||'').replace(' CT',''))));else if(preTag(x.at))r.appendChild(el('span','sc-tag','Premarket'));
-        var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';c.style.marginLeft='auto';r.appendChild(c);hl.appendChild(r)});
-      host.appendChild(hl)}
+    // 2026-12-15 owner: heads-ups in two clear groups. Learning (Dec 15): heads-ups that turned into an alarm within about
+    // a minute near the open were the winners (YAAS, KYNB, PTIV); 32 heads-ups that never became an alarm won 0 times.
+    if(dh.length){
+      function secs(t){var p=String(t||'').split(':');return (+p[0])*3600+(+p[1]||0)*60+(+p[2]||0)}
+      var became=[],only=[];dh.forEach(function(x){(alS[x.s]&&secs(alS[x.s])>=secs(x.at)?became:only).push(x)});
+      function row(x,box,good){var r=el('div','hu-row'+(good?' hu-good':''));
+        var left=el('div','hu-l');left.appendChild(el('b','hu-sym',x.s));left.appendChild(el('span','hu-px','$'+x.p));r.appendChild(left);
+        var mid=el('div','hu-m');mid.appendChild(el('span','hu-t',ctTime(x.at)));
+        if(good){var lag=secs(alS[x.s])-secs(x.at),fast=lag<=90,early=secs(x.at)<secs('10:00:00')&&secs(x.at)>=secs('09:30:00');
+          mid.appendChild(el('span','sc-tag sc-ok','\u2192 alarm '+(lag<120?lag+' s':Math.round(lag/60)+' min')+' later'));
+          if(fast&&early)mid.appendChild(el('span','sc-tag hu-star','\u2605 strong'))}
+        else{if(preTag(x.at))mid.appendChild(el('span','sc-tag','Premarket'));mid.appendChild(el('span','sc-tag','+'+x.g+'%'))}
+        r.appendChild(mid);
+        var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';r.appendChild(c);box.appendChild(r)}
+      var g1=el('div','card hu-card hu-card-good');var t1=el('div','hu-head');t1.appendChild(el('b','','\u2714 Heads-up \u2192 became alarm'));t1.appendChild(el('span','hu-count',String(became.length)));g1.appendChild(t1);
+      g1.appendChild(el('p','sc-rule','The ones to trade. Best so far: the alarm came within about a minute, before 10:00 ET (Dec 15: YAAS +142%, KYNB +34%, PTIV +28%).'));
+      if(!became.length)g1.appendChild(el('p','muted','None yet today.'));became.slice().reverse().forEach(function(x){row(x,g1,true)});host.appendChild(g1);
+      var g2=el('div','card hu-card');var t2=el('div','hu-head');t2.appendChild(el('b','','\u25CB Heads-up only \u00b7 no alarm'));t2.appendChild(el('span','hu-count hu-count-mut',String(only.length)));
+      var ar2=el('button','chip',SCAN_HOPEN?'\u25BE Hide':'\u25B8 Show');ar2.type='button';ar2.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};t2.appendChild(ar2);g2.appendChild(t2);
+      g2.appendChild(el('p','sc-rule','Watch only. Dec 15 test (15% stop, 30% target): 0 wins, 6 losses, 26 flat out of 32.'));
+      if(SCAN_HOPEN)only.slice().reverse().forEach(function(x){row(x,g2,false)});host.appendChild(g2)}
   }
   if((d.heat||[]).length){
     var hc=el('div','card');hc.appendChild(el('p','sc-rule','Live now. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
