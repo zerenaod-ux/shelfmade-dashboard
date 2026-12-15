@@ -110,3 +110,12 @@ then add those poses to TIGHT_OK.
   and change the eyes. A set whose mouth never opens is skipped (the pose then borrows the main set). Mia's smiling
   wide-AH still came out jagged and is dropped (DROP_LEVELS); her widest smiling mouth is "ah".
 * Checked: every pose opens cleanly; nose, cheeks and chin stay the pose's own. Test video Doodles_cutout_v5.mp4 (37 s).
+
+## Owner verdict on v5 and the new direction (2026-12-15 6:50 AM CT)
+Naod: the mouths look fake and ugly, the chin still moves, mouth sizes jump, movement gets stuck, the sound is ugly. Start over
+with a new story, simple and normal movement, and do not waste anything on movement that cannot work.
+Decision (mine, Naod said "you take all the responsibility"): stop the talking-mouth cut-out. New STORYBOOK style
+(doodles_engine/storybook/make.py): a narrator tells the story, Leo and Mia act it in real Doodles-look stills (free Kaggle
+FLUX.2 klein, stills only: stills_jobs7.json cafe master, stills_jobs8.json 8 acting shots), nobody talks on screen, the camera
+glides slowly, characters breathe, cuts land on the words. Sound: Kokoro af_heart narrator + Geary Town's soft music, no synth
+effects. First story: "The last cookie" in a cafe.

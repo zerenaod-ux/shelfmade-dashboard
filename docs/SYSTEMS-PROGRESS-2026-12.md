@@ -1,0 +1,102 @@
+# All systems: where they were and what improved (updated 2026-12-15 7:20 AM CT)
+
+One page per system: where it started this month, what changed, and where it is today.
+The details and dates are in docs/OWNER-WORK-LOG.md and each system's own doc (listed under each system).
+
+## ShelfMade
+- **Before:** plain whiteboard Shorts that opened on a title card. Naod approved every video himself.
+- **Improved:**
+  - Hook opening (Dec 14): frame 1 is already the first picture being drawn, so there's no title card.
+  - CREATIVE style (Dec 14), with living pictures (bounce, wobble, pulse, swing), paint splats and morph transitions.
+    - 13 test rounds fixed the see-through double picture and the room tags that got cut inside a word.
+  - Naod approved the creative style (Dec 14). It is now ON for every daily Short. Long videos are unchanged.
+- **Now:** fully automatic. The system reviews, approves and posts by itself. Naod considers ShelfMade done.
+- **Docs:** SHELFMADE-WHITEBOARD-TESTS.md
+
+## MindLore
+- **Before:** narrated Shorts that Naod found boring.
+- **Improved:**
+  - CREATIVE style (Dec 14): Mo, a doodle character in neon, acts out the story.
+    - Live drawings, camera moves, flip, whip and dive transitions. No subtitles.
+    - Versions v3 and v3.2 added a richer Mo, mouth movement only when Mo roars, and a topic object carried through every scene.
+  - Naod rated it 10/10 (Dec 14). The daily Shorts switched to it.
+  - Varied openings (Dec 14): every video's first picture is different, so the channel isn't flagged as repetitive.
+    - 5 settings, 3 positions, 5 poses, 4 colour sets and 2 camera starts.
+- **Now:** fully automatic, with auto-review.
+- **Docs:** MINDLORE-CREATIVE-2026-12.md
+
+## Doodles (Animation Doodles)
+- **Before:** Leo and Mia sat and talked like a podcast. Naod found it boring and blamed it for low views.
+- **Tried:**
+  - AI movement video on Kaggle and Modal: messy motion, and it cost money. Stopped Dec 14.
+  - Cut-out (puppet) tests v1 to v5 (Dec 14 to 15), with real poses, real blinks, walking and per-pose talking mouths.
+  - Naod's verdict on v5 (Dec 15): the mouths look fake, the chin moves, mouth sizes jump, movement gets stuck, and the sound is ugly. Rejected.
+- **New direction (Dec 15, in progress): "storybook" style.**
+  - Nobody talks on screen, so there is no mouth trick to fail.
+  - A warm narrator (Kokoro, free) tells a short, funny story while Leo and Mia act it out with real expressions. Every shot is a real Doodles-look still (free Kaggle stills only).
+  - Movement is small and always on: a slow camera glide, breathing, and clean cuts on the words.
+  - Sound is the narrator and soft music only. There are no synth sound effects.
+  - First story: "The last cookie" (a cafe, one cookie, Leo's fake "look, a puppy!" plan, Mia shares but not equally).
+  - Code is in doodles_engine/storybook/make.py.
+- **Now:** daily Doodles stays OFF until Naod approves the new style. Already-approved videos may still post.
+- **Docs:** DOODLES-CUTOUT-2026-12.md (all the tests)
+
+## How It Ticks
+- **Before:** 2D explainer videos that Naod found too short and narrow.
+- **Improved:**
+  - 3D Blender films (Dec 14), 40 to 60 s each. There are no subtitles; each film has only a short 3 to 4 word title badge on top.
+  - Each moving part makes its own sound, taken from its real motion.
+  - 3D posts first. 2D posts only when no 3D video is waiting.
+  - After Modal's free credit ran out, the films render for free on GitHub's computers ($0).
+  - Approve fix for cards with a topic suffix (Dec 14).
+- **Now:**
+  - About 14 posts are scheduled.
+  - Toaster and chair are approved.
+  - Power window is in the review app. Deadbolt is being delivered.
+  - Toilet siphon, dog leash and disc brake are rendering.
+  - Egg timer needs a re-render. Gate arm and cuckoo clock are next.
+- **Docs:** HT3D.md
+
+## Geary Town (new kids channel, @GearyTown)
+- **Before:** none. The plan was written Dec 14 (KIDS-CHANNEL-PLAN.md).
+- **Built (Dec 14 to 15):**
+  - Channel setup:
+    - Set to made for kids.
+    - Banner, profile picture and watermark made in Blender.
+    - Description done.
+  - A 3D toy-town pipeline: writer with an originality check, Kokoro voices, music and sounds, Shorts cutter.
+  - Renders on its own Modal account (spend limit $0, usage limit $30). ep001 cost $5.55 in total.
+  - Shorts are a real tall crop.
+  - Studio app card added.
+- **Posting rule (Dec 15, same as the other channels):**
+  - Full episodes go straight to YouTube by the YouTube API (kids-yt.yml): made for kids, Mon/Wed/Fri at 7:30 AM CT. This waits on the one-time Geary Town YouTube key (secret YT_REFRESH_TOKEN_GEARY).
+  - Shorts go through Buffer, one a day at 4 PM.
+- **Now:**
+  - ep001 posted at 6:45 AM today.
+  - Short 1 is booked Wed 4 PM and Short 2 Thu 4 PM.
+- **Docs:** KIDS-CHANNEL-PLAN.md, KIDS-PIPELINE.md
+
+## Scanner V2
+- **Before:** alarms only. Phone rings stopped mid-morning, and heads-ups vanished after 10 minutes.
+- **Improved (Dec 13 to 15):**
+  - Lead-time log: each stock's first heat-up and the 35 minutes before each alarm.
+  - OPEN RUN heads-up for the first 30 minutes after 4:00 AM ET.
+  - Every heads-up of the day is kept.
+  - Phone rings fixed: the free ntfy quota had run out. Now there is a daily budget, and rings go first.
+  - Every alarm and heads-up for $0.01 to $5 rings.
+  - Studio app:
+    - Two clear steps: "Heads-up, get ready" and "Alarm, move confirmed".
+    - Chart buttons.
+    - Alarm times in CT.
+    - Pull to refresh.
+    - Full day review: winners, failures and neither.
+  - Evening learning: after each close it grades every alarm and heads-up and tests about 25 rules. Proven rules go to Naod for a yes.
+- **Now:**
+  - Learning day 3 (Dec 15).
+  - The pattern so far: premarket spikes mostly fail. The 8:32 to about 9:10 AM CT climbs were Monday's and Friday's winners.
+- **Docs:** scanner-v2 docs/LEARNING.md, ALARM_TIMING, CHANGELOG.md
+
+## Studio app (all systems)
+- The same Home card and Status card for every channel: views, today's gain, subscribers, scheduled and waiting.
+- The channel switch covers All, ShelfMade, MindLore, Doodles, How It Ticks and Geary Town.
+- The app has a scanner tab and a review app for every video.
