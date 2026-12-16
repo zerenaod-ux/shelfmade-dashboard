@@ -36,6 +36,10 @@ def main(film, voice, timeline, out):
             subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_foley.py')), film, voice, mixed], check=True)
         voice = mixed
     sp = Path(__file__).resolve().parents[1] / 'scripts' / 'ht3d' / (os.environ.get('HT3D_TOPIC', '') + '.json')
+    if os.environ.get('HT3D_TOPIC') and sp.is_file() and json.loads(sp.read_text()).get('captions') == 'words':
+        # owner yes 2026-12-15: build-style test, one big word at a time timed per spoken sentence, part names in yellow
+        subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_words_mux.py')), film, voice, timeline, str(sp), out], check=True)
+        return
     if os.environ.get('HT3D_TOPIC') and sp.is_file() and json.loads(sp.read_text()).get('captions') == 'karaoke':
         # owner test 2026-12-14: the flat cartoon explainer look (word-by-word captions, keyword pop-ins, red X)
         subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_toon_mux.py')), film, voice, timeline, str(sp), out], check=True)
