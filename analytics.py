@@ -43,10 +43,11 @@ def brand(b):
                          'privacy': v['status']['privacyStatus'], 'views': int(st.get('viewCount', 0)), 'likes': int(st.get('likeCount', 0)), 'comments': int(st.get('commentCount', 0))})
     extra, note = {}, ''
     try:
-        q = urllib.parse.urlencode({'ids': 'channel==MINE', 'startDate': str(today - datetime.timedelta(days=90)), 'endDate': str(today), 'metrics': 'views,averageViewDuration,averageViewPercentage,subscribersGained', 'dimensions': 'video', 'sort': '-views', 'maxResults': 200})
+        q = urllib.parse.urlencode({'ids': 'channel==MINE', 'startDate': str(today - datetime.timedelta(days=90)), 'endDate': str(today), 'metrics': 'views,averageViewDuration,averageViewPercentage,subscribersGained,engagedViews', 'dimensions': 'video', 'sort': '-views', 'maxResults': 200})
         r = get('https://youtubeanalytics.googleapis.com/v2/reports?' + q, tok)
         for row in r.get('rows', []):
-            extra[row[0]] = {'avgSeconds': row[2], 'avgPercent': row[3], 'subsGained': row[4]}
+            extra[row[0]] = {'avgSeconds': row[2], 'avgPercent': row[3], 'subsGained': row[4],
+                            'engagedPct': round(100 * row[5] / row[1], 1) if row[1] else None}   # 2026-12-16: share of views that were engaged (not swiped at once)
     except urllib.error.HTTPError as e:
         note = 'analytics API unavailable (HTTP %s): enable YouTube Analytics API in the Google Cloud project' % e.code
     for v in vids:

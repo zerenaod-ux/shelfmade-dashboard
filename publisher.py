@@ -2,7 +2,7 @@
 Reads publish/queue.json (approved posts exported by the Mac), looks at what Buffer already holds, and gives each free slot to the next post.
 Same rules as the Mac studio: slots per platform (posting-slots.json), cap buffer_queue_limit scheduled posts per channel, never double-post
 (publish/state.json remembers every post id handed to Buffer)."""
-import json, os, sys, datetime, urllib.request, urllib.error
+import json, os, re, sys, datetime, urllib.request, urllib.error
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -166,6 +166,29 @@ def main():
                     nd = e['node']
                     if nd['channelService'] in held and nd.get('dueAt'): held[nd['channelService']].append(nd['dueAt'][:19] + '.000Z')
         except Exception as _e: print('backup step skipped:', str(_e)[:150])
+    # IG_FIRST (2026-12-16, Doodles YouTube study, read-only yt-diag run 49782433214): the Shorts feed is 82% of Doodles' YouTube views,
+    # but viewers watch only 26% on average (MindLore 37%) and since Dec 4 no Doodles Short got past 9 views: each weak upload shrinks
+    # YouTube's next test audience. The same Shorts get 100+ views on Instagram. So a Doodles Short goes to YouTube only after its
+    # Instagram post has run 20 hours and reached at least the median of the last 10 Doodles Instagram posts. Weaker ones stay
+    # Instagram/TikTok only. Unmeasured ones wait. Turn off with "ig_first_youtube": false in the doodles posting config.
+    if BRAND == 'doodles' and CFG.get('ig_first_youtube', True):
+        try:
+            _soc = load(B / 'data' / 'analytics' / 'social-doodles.json', {}).get('posts', [])
+            _ig = sorted([p for p in _soc if p.get('platform') == 'instagram' and p.get('status') == 'sent' and p.get('sent')], key=lambda p: p['sent'])
+            _bar = sorted(p.get('views') or 0 for p in _ig[-10:])[len(_ig[-10:]) // 2] if _ig else 0
+            _key = lambda t: re.sub(r'\s+', ' ', str(t or ''))[:60]
+            _held, _skip = 0, 0
+            for _i in [i for i in q['items'] if i['platform'] == 'youtube' and i['id'] not in state['done']]:
+                _m = [p for p in _ig if _key(p.get('text')) == _key(_i.get('text'))]
+                _age = (now - datetime.datetime.strptime(_m[-1]['sent'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc)).total_seconds() / 3600 if _m else 0
+                if not _m or _age < 20:
+                    _i['_hold'] = True; _held += 1
+                elif (_m[-1].get('views') or 0) < _bar:
+                    state['done'][_i['id']] = {'skipped': 'ig_first: Instagram %s views < bar %s' % (_m[-1].get('views'), _bar), 'at': now.isoformat(timespec='seconds')}; _skip += 1
+            q['items'] = [i for i in q['items'] if not i.pop('_hold', False)]
+            print('IG_FIRST: YouTube bar %s Instagram views; %d waiting for Instagram, %d kept off YouTube' % (_bar, _held, _skip))
+        except Exception as _e:
+            print('IG_FIRST skipped:', str(_e)[:150])
     cap = int(CFG.get('buffer_queue_limit', 9))
     plan, creates = [], 0
     taken_all, full_days = {}, {}
