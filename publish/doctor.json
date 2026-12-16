@@ -15,10 +15,6 @@
  "log": [
   {
    "t": "12-04 07:51Z",
-   "msg": "VERIFIED fix for yt-publish-shelfmade (AI patch in yt_publish.py: ensures groups() is only called when the regex matches, avoiding AttributeError for unexpected duration strings)"
-  },
-  {
-   "t": "12-04 07:51Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
   },
   {
@@ -252,9 +248,13 @@
   {
    "t": "12-16 10:56Z",
    "msg": "publisher-mindlore: no safe automatic fix found"
+  },
+  {
+   "t": "12-16 11:55Z",
+   "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-16T10:56:16Z",
+ "at": "2026-12-16T11:55:10Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
