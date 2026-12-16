@@ -38,6 +38,7 @@ jobs:
             if [ -n "$CLIP" ]; then
               case "$CLIP" in https://www.tiktok.com/*|https://vm.tiktok.com/*|https://www.youtube.com/*|https://youtu.be/*) ;; *) echo bad url; exit 1;; esac
               pip install -q yt-dlp && yt-dlp -q -f "best[ext=mp4]/best" -o ds/driver.mp4 "$CLIP" && ls -la ds
+              echo "CLIP CREDIT: $(yt-dlp --skip-download --print "%(uploader)s @%(uploader_id)s %(webpage_url)s" "$CLIP" 2>/dev/null | head -1)"
             fi
             echo "{\"title\":\"eri ${D//_/ }\",\"id\":\"$DSID\",\"licenses\":[{\"name\":\"other\"}]}" > ds/dataset-metadata.json
             kaggle datasets version -p ds -m "update $GITHUB_RUN_ID" -r zip 2>/dev/null || kaggle datasets create -p ds -r zip
