@@ -706,15 +706,18 @@ function queueStats(card,b){
   var sum=null;try{sum=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows)}catch(e){}
   var w=tile('…','waiting for you');
   setTimeout(function(){try{var s2=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows);w.firstChild.textContent=s2[b.k]==null?'–':s2[b.k]}catch(e){}},1500);
-  var bk=tile('…','booked to post'),ub=tile('…','approved, not booked');
+  var bk=tile('…','videos booked to post'),ub=tile('…','videos approved, not booked');
   if(false){
     Promise.all([jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'data/scenes/videos.json')]).then(function(d){
       var n=0;((d[0]||{}).saved||[]).forEach(function(v){Object.keys(v.platforms||{}).forEach(function(k){(v.platforms[k]||[]).forEach(function(r){if(r.status==='scheduled'||r.status==='sending')n++})})});
       bk.firstChild.textContent=n;ub.firstChild.textContent=(d[1]||[]).length});return}
   Promise.all([Promise.all(stateFiles(b)),Promise.all(approvedFiles(b))]).then(function(d){
     var done={},ids=[],now=Date.now(),booked=0,unb=0;d[0].forEach(function(st){var dn=(st&&st.done)||{};Object.keys(dn).forEach(function(k){done[k]=dn[k]})});
-    Object.keys(done).forEach(function(k){var r=done[k];if(r&&r.due&&Date.parse(r.due)>now&&!/^SKIPPED/.test(r.remote||''))booked++});
-    d[1].forEach(function(a){var it=(a&&a.items)||[];(Array.isArray(it)?it:Object.values(it)).forEach(function(i){if(i&&i.id&&!done[i.id])unb++})});
+    // 2026-12-16 owner: count VIDEOS, not posts (one video going to 3 platforms is 1 video)
+    var vid=function(k){return String(k).replace(/[-_\/:](youtube|tiktok|instagram)$/,'')},bS={},uS={};
+    Object.keys(done).forEach(function(k){var r=done[k];if(r&&r.due&&Date.parse(r.due)>now&&!/^SKIPPED/.test(r.remote||''))bS[vid(k)]=1});
+    d[1].forEach(function(a){var it=(a&&a.items)||[];(Array.isArray(it)?it:Object.values(it)).forEach(function(i){if(i&&i.id&&!done[i.id])uS[vid(i.id)]=1})});
+    booked=Object.keys(bS).length;unb=Object.keys(uS).filter(function(k){return !bS[k]}).length;
     bk.firstChild.textContent=booked;ub.firstChild.textContent=unb});
 }
 var reviewCoreRows=null,reviewCeRows=null;
