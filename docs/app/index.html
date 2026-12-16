@@ -320,6 +320,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 
   <!-- HOME -->
   <section class="tab on" id="t-home">
+    <div id="h-today"></div>
     <div class="tiles">
       <div class="tile"><b id="k-wait">–</b><span>Waiting for you</span></div>
       <div class="tile"><b id="k-views">–</b><span>First 3 · reported views</span></div>
@@ -772,10 +773,43 @@ function loadHome(){
   loadMorning();
   apBanner($('h-ap'));
   loadScore();
-  updateReviewCounts();
+  updateReviewCounts().then(loadToday,loadToday);
   jget(RAW+'publish/selfcheck.json').then(function(c){$('k-health').textContent=c?(c.level==='ok'?'OK':'Check'):'?'});
 }
 
+/* 2026-12-16 owner: "be creative over how all six systems are handled, how easy we can make them". One "Today" card on top of
+   Home answers the questions he asked most this week (anything waiting for me? did anything break? what posts today? any
+   strong scanner alarm?) from data the app already loads. Read-only: it changes nothing. */
+function todayChan(t){t=String(t||'').replace(/^STYLE TEST,\s*/,'');var m=t.match(/^Review (ML|SM|SH|DD|DO)\b/);
+  if(m)return {ML:'MindLore',SM:'ShelfMade',SH:'ShelfMade',DD:'Doodles',DO:'Doodles'}[m[1]];var i=t.indexOf(':');return i>0?t.slice(0,i):'Other'}
+function loadToday(){
+  var box=$('h-today');if(!box)return;
+  var rows=[].concat(reviewCoreRows||[],reviewCeRows||[]),by={};
+  rows.forEach(function(r){var c=todayChan(r.title);by[c]=(by[c]||0)+1});
+  jget(RAW+'docs/app/status/morning.json?'+Date.now()).catch(function(){return null}).then(function(m){
+    box.textContent='';var c=el('div','card');c.style.cssText='border-left:4px solid var(--acc,#6c63ff)';
+    c.appendChild(el('p','lab','Today'));
+    function line(ok,txt,go){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
+      r.appendChild(el('b','',ok?'✔':'●'));var t=el('span','',txt);r.appendChild(t);
+      if(go){var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab(go)};r.appendChild(b)}c.appendChild(r)}
+    var n=rows.length,parts=Object.keys(by).map(function(k){return by[k]+' '+k});
+    if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
+    else line(!n,n?n+' video'+(n>1?'s':'')+' waiting for you: '+parts.join(', ')+'.':'Nothing waiting for you.',n?'review':null);
+    if(m){var bad=[],fixed=0;(m.systems||[]).forEach(function(x){fixed+=(x.restarted||[]).length;(x.failed||[]).forEach(function(f){if(!/restarted/.test(f.note))bad.push(f.workflow)})});
+      line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted on its own. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (checked '+m.at+')');
+      line(true,(m.posts_today||0)+' post'+(m.posts_today==1?'':'s')+' scheduled today across all channels.','health')}
+    else line(false,'Morning check not run yet today.');
+    var tp=scanFeed();
+    if(tp){var sl=el('div','');c.appendChild(sl);
+      fetch('https://ntfy.sh/'+tp+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
+        var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),seen={},st=[];
+        t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var j=JSON.parse(o.message);if(!j.v3||j.day!==et)return;
+          (j.rows||[]).forEach(function(x){var k=x.s+x.t;if(seen[k])return;seen[k]=1;if(x.g==='S')st.push(x.s)})}catch(e){}});
+        var n3=Object.keys(seen).length;sl.textContent='';var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
+        r.appendChild(el('b','',st.length?'★':'○'));r.appendChild(el('span','',n3?('Scanner: '+n3+' alarm'+(n3>1?'s':'')+' graded today'+(st.length?', STRONG: '+st.join(', '):', none STRONG yet')+'.'):'Scanner: no graded alarms yet today.'));
+        var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab('scanner')};r.appendChild(b);sl.appendChild(r)}).catch(function(){})}
+    box.appendChild(c)});
+}
 /* 2026-12-16 owner: "every morning at 6 I check all six systems, restart anything that failed, and put a one-card summary
    in your Studio app". Built by morning-check.yml (tools/morning_check.py) into docs/app/status/morning.json. */
 function loadMorning(){
