@@ -1,0 +1,301 @@
+{
+ "updated": "2026-12-15 18:28 CT",
+ "cast": [
+  {
+   "name": "Andom",
+   "ti": "ኣንዶም",
+   "animal": "donkey",
+   "voice": "low and slow, sighs a lot"
+  },
+  {
+   "name": "Teklai",
+   "ti": "ተኽላይ",
+   "animal": "goat kid",
+   "voice": "high and fast, excited"
+  }
+ ],
+ "posting": "off: no Eri-Doodles channel accounts yet",
+ "episodes": [
+  {
+   "id": "ep001",
+   "title_en": "The Bottle Deal",
+   "title_ti": "ውዕል ጥርሙዝ",
+   "lesson": "Keep places clean: pick up bottles and litter. Bonus: counting one to five.",
+   "stage": "review",
+   "stage_label": "Video ready for your review",
+   "delivered": {
+    "tag": "ce-20261215-1823-eriep001",
+    "issue": 156,
+    "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001.mp4",
+    "delivered_at": "20261215-1823",
+    "seconds": 83.3,
+    "cut": "v4 (animal bodies, counting fix), Eri-Doodles commit 5e3fb5f"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "who": "Teklai",
+     "ti": "ኣቦይ ኣንዶም! ኣቦይ ኣንዶም! ሰላም!",
+     "en": "Mr Andom! Mr Andom! Hello!",
+     "how": "happy, calling from far"
+    },
+    {
+     "n": 2,
+     "who": "Andom",
+     "ti": "ኣህ! ጸሚአ ነይረ።",
+     "en": "Ahh! I was so thirsty.",
+     "how": "relieved sigh after a big drink"
+    },
+    {
+     "n": 3,
+     "who": "Andom",
+     "ti": "ኣይ ሕቖይ! ኣይ ሕቖይ!",
+     "en": "Oh my back! Oh my back!",
+     "how": "groaning, funny pain"
+    },
+    {
+     "n": 4,
+     "who": "Teklai",
+     "ti": "ኣቦይ ኣንዶም፣ እዛ ጥርሙዝ ኣምጺአልካ።",
+     "en": "Mr Andom, I brought you this bottle.",
+     "how": "sweet, proud"
+    },
+    {
+     "n": 5,
+     "who": "Andom",
+     "ti": "ጥርሙዝ? ንምንታይ?",
+     "en": "A bottle? What for?",
+     "how": "suspicious"
+    },
+    {
+     "n": 6,
+     "who": "Teklai",
+     "ti": "ጥርሙዝ ዝመለሰ፣ ሓሙሽተ ናቕፋ ይወስድ!",
+     "en": "Whoever brings a bottle back gets five nakfa!",
+     "how": "confident, like a salesman"
+    },
+    {
+     "n": 7,
+     "who": "Andom",
+     "ti": "ሓሙሽተ ናቕፋ?",
+     "en": "Five nakfa?",
+     "how": "shocked, voice goes up"
+    },
+    {
+     "n": 8,
+     "who": "Andom",
+     "ti": "ሃብ፣ ክርእያ።",
+     "en": "Give it here, let me see it.",
+     "how": "grumpy, holding out his hand"
+    },
+    {
+     "n": 9,
+     "who": "Andom",
+     "ti": "እዚኣ ናተይ እያ! ሕጂ ሰትየያ!",
+     "en": "This one is mine! I just drank it!",
+     "how": "loud, pointing, caught you!"
+    },
+    {
+     "n": 10,
+     "who": "Teklai",
+     "ti": "እወ፣ ሰቲኻያ። ኣብ መደያይቦ ደርቢኻያ። ኣነ ኣልዒለያ!",
+     "en": "Yes, you drank it. You threw it on the stairs. I picked it up!",
+     "how": "calm and clever, like a teacher"
+    },
+    {
+     "n": 11,
+     "who": "Teklai",
+     "ti": "ጽሩይ ቦታ፣ ጽቡቕ ቦታ!",
+     "en": "Clean place, happy place!",
+     "how": "sing-song, little lesson"
+    },
+    {
+     "n": 12,
+     "who": "Andom",
+     "ti": "ሕምም... እዚ ቆልዓ ከም ሽማግለ ይዛረብ።",
+     "en": "Hmm... this kid talks like a village elder.",
+     "how": "slow, squinting, half impressed"
+    },
+    {
+     "n": 13,
+     "who": "Andom",
+     "ti": "ሓራይ... ሓቅኻ።",
+     "en": "Okay... you are right.",
+     "how": "giving up, sigh"
+    },
+    {
+     "n": 14,
+     "who": "Andom",
+     "ti": "ሓሙሽተ ናቕፋ። ግን መደያይቦ ጽሩይ ይኹን!",
+     "en": "Five nakfa. But keep the stairs clean!",
+     "how": "stern but kind"
+    },
+    {
+     "n": 15,
+     "who": "Teklai",
+     "ti": "የቐንየለይ ኣቦይ ኣንዶም!",
+     "en": "Thank you, Mr Andom!",
+     "how": "big grin"
+    },
+    {
+     "n": 16,
+     "who": "Teklai",
+     "ti": "ሓደ፣ ክልተ፣ ሰለስተ፣ ኣርባዕተ፣ ሓሙሽተ!",
+     "en": "One, two, three, four, five!",
+     "how": "counting slowly, getting more excited"
+    },
+    {
+     "n": 17,
+     "who": "Teklai",
+     "ti": "ሃብታም ኮይነ!",
+     "en": "I am rich!",
+     "how": "shouting with joy"
+    },
+    {
+     "n": 18,
+     "who": "Teklai",
+     "ti": "ጥርሙዝ ኣልዕል፣ ገንዘብ ውሰድ!",
+     "en": "Pick up a bottle, get some money!",
+     "how": "sing-song chant while dancing"
+    },
+    {
+     "n": 19,
+     "who": "Andom",
+     "ti": "ጽናሕ... እቲ ገንዘብ እውን ናተይ ነይሩ!",
+     "en": "Wait... that money was mine too!",
+     "how": "slow realisation, then a wail"
+    }
+   ]
+  },
+  {
+   "id": "ep002",
+   "title_en": "The Special Water",
+   "title_ti": "ፍሉይ ማይ",
+   "lesson": "Drink water and move your body: it keeps you healthy. Bonus: counting one to five.",
+   "stage": "record",
+   "stage_label": "Waiting for your recording",
+   "delivered": null,
+   "lines": [
+    {
+     "n": 1,
+     "who": "Andom",
+     "ti": "ኣይ ሕቖይ! ሎሚ ኣዝዩ የሕምመኒ ኣሎ።",
+     "en": "Oh my back! It really hurts today.",
+     "how": "groaning, funny pain"
+    },
+    {
+     "n": 2,
+     "who": "Teklai",
+     "ti": "ኣቦይ ኣንዶም! ፍታሕ ሒዘልካ መጺአ!",
+     "en": "Mr Andom! I brought you a fix!",
+     "how": "happy, calling from the stairs"
+    },
+    {
+     "n": 3,
+     "who": "Teklai",
+     "ti": "እዚ ፍሉይ ማይ እዩ።",
+     "en": "This is special water.",
+     "how": "proud, a little mysterious"
+    },
+    {
+     "n": 4,
+     "who": "Andom",
+     "ti": "ፍሉይ ማይ? ብኸመይ ፍሉይ?",
+     "en": "Special water? Special how?",
+     "how": "suspicious, one eyebrow up"
+    },
+    {
+     "n": 5,
+     "who": "Teklai",
+     "ti": "ስተዮ፣ ሕቖኻ ክሓዊ እዩ!",
+     "en": "Drink it, your back will get better!",
+     "how": "like a little doctor"
+    },
+    {
+     "n": 6,
+     "who": "Andom",
+     "ti": "ሕምም... ጣዕሙ ከም ማይ እዩ።",
+     "en": "Hmm... it tastes just like water.",
+     "how": "slow, unimpressed"
+    },
+    {
+     "n": 7,
+     "who": "Teklai",
+     "ti": "እቲ ምስጢር ሕጂ እዩ! ሓሙሽተ ግዜ ተደነን!",
+     "en": "The secret comes now! Bend down five times!",
+     "how": "excited, like a coach"
+    },
+    {
+     "n": 8,
+     "who": "Teklai",
+     "ti": "ሓደ፣ ክልተ፣ ሰለስተ፣ ኣርባዕተ፣ ሓሙሽተ!",
+     "en": "One, two, three, four, five!",
+     "how": "counting like a coach, faster each time"
+    },
+    {
+     "n": 9,
+     "who": "Andom",
+     "ti": "ዋእ! ሕቖይ ኣይሓመመንን!",
+     "en": "Wow! My back doesn't hurt!",
+     "how": "amazed, voice goes up"
+    },
+    {
+     "n": 10,
+     "who": "Teklai",
+     "ti": "ማይ ስተ፣ ተንቀሳቐስ!",
+     "en": "Drink water, keep moving!",
+     "how": "sing-song, the little lesson"
+    },
+    {
+     "n": 11,
+     "who": "Andom",
+     "ti": "እሞ እዚ ፍሉይ ማይ ካበይ ረኺብካዮ?",
+     "en": "So where did you get this special water?",
+     "how": "curious, leaning in"
+    },
+    {
+     "n": 12,
+     "who": "Teklai",
+     "ti": "ካብ... ናትካ መዝሓሊ ማይ።",
+     "en": "From... your own water cooler.",
+     "how": "small, sheepish voice"
+    },
+    {
+     "n": 13,
+     "who": "Andom",
+     "ti": "ካብ ናተይ?!",
+     "en": "From MINE?!",
+     "how": "shocked, loud"
+    },
+    {
+     "n": 14,
+     "who": "Andom",
+     "ti": "እሞ ንስኻ ኢኻ ዋጋ ማይ ትኸፍለኒ!",
+     "en": "Then YOU pay ME for the water!",
+     "how": "pointing, half angry, half laughing"
+    },
+    {
+     "n": 15,
+     "who": "Teklai",
+     "ti": "ግን ሕቖኻ ሓዊዩ'ኮ!",
+     "en": "But your back is better!",
+     "how": "cheeky, jumping"
+    },
+    {
+     "n": 16,
+     "who": "Teklai",
+     "ti": "ቻው ኣቦይ ኣንዶም! ጽባሕ ካልእ ፍሉይ ማይ!",
+     "en": "Bye Mr Andom! More special water tomorrow!",
+     "how": "sing-song, dancing away"
+    },
+    {
+     "n": 17,
+     "who": "Andom",
+     "ti": "ጽናሕ! ...ኣይ ሕቖይ!",
+     "en": "Wait! ...Oh my back!",
+     "how": "starts to chase, then groans"
+    }
+   ]
+  }
+ ]
+}
