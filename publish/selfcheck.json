@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T07:01:33+00:00",
+ "at": "2026-12-16T22:14:29+00:00",
  "level": "warn",
  "checks": [
   {
@@ -9,7 +9,7 @@
   },
   {
    "name": "Doodles daily run",
-   "ok": true,
+   "ok": false,
    "text": "last: success 2026-12-14T18:52"
   },
   {
@@ -20,12 +20,12 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 35 h ago"
+   "text": "ok=True, checked 50 h ago"
   },
   {
    "name": "Approved videos reach the queue",
-   "ok": false,
-   "text": "approved but NOT queued: #618 Review SHORT: STYLE TEST ShelfMade creat"
+   "ok": true,
+   "text": "all approved Issues are queued"
   },
   {
    "name": "Free-tier room",
@@ -35,7 +35,7 @@
   {
    "name": "GitLab backup",
    "ok": true,
-   "text": "last: success 2026-12-16T00:45"
+   "text": "last: success 2026-12-16T15:38"
   },
   {
    "name": "Safety guard",
@@ -54,13 +54,13 @@
   },
   {
    "name": "Learning + scoreboard",
-   "ok": false,
-   "text": "last: cancelled 2026-12-15 | auto-fix started"
+   "ok": true,
+   "text": "last: success 2026-12-16"
   },
   {
    "name": "Playlist flywheel",
    "ok": true,
-   "text": "ok (shelfmade: added 3 video(s); mindlore: added 2 video(s); doodles: added 1 video(s))"
+   "text": "ok (shelfmade: added 2 video(s); mindlore: added 3 video(s); doodles: added 1 video(s))"
   },
   {
    "name": "Retitle campaign",
@@ -75,22 +75,22 @@
   {
    "name": "Viral DNA study",
    "ok": true,
-   "text": "last: success 2026-12-09"
+   "text": "last: success 2026-12-16"
   },
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 4 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 4 h ago"
+   "text": "newest public video 0 h ago"
   },
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 11 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": false,
-   "text": "60.9 h used in 7 days, stories/day cap 2"
+   "text": "50.7 h used in 7 days, stories/day cap 2"
   },
   {
    "name": "No module shadowing",
