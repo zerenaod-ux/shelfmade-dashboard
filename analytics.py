@@ -33,6 +33,7 @@ def brand(b):
         if not r.get('nextPageToken'):
             break
         page = '&pageToken=' + r['nextPageToken']
+    ids = list(dict.fromkeys(ids))   # 2026-12-16: the uploads list can repeat a video (MindLore Ylxy6FpM934 was counted 3 times)
     vids = []
     for i in range(0, len(ids), 50):
         r = get('https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails,status&id=' + ','.join(ids[i:i + 50]), tok)
