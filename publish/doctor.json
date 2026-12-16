@@ -12,14 +12,6 @@
  "pending": [],
  "log": [
   {
-   "t": "12-03 03:03Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-03 07:04Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
    "t": "12-03 10:11Z",
    "msg": "doodles: no safe automatic fix found"
   },
@@ -250,9 +242,17 @@
   {
    "t": "12-15 03:45Z",
    "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-16 05:54Z",
+   "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-16 05:54Z",
+   "msg": "clip-fetch: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-15T23:46:00Z",
+ "at": "2026-12-16T05:54:10Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
