@@ -169,7 +169,7 @@ def _sdpa(q, k, v, q_lens=None, k_lens=None, dropout_p=0., softmax_scale=None, q
     # memory-efficient kernel only (never the math kernel that builds the full attention matrix), queries in chunks
     from torch.nn.attention import sdpa_kernel, SDPBackend
     outs = []
-    with sdpa_kernel([SDPBackend.EFFICIENT_ATTENTION]):
+    with torch.autocast('cuda', enabled=False), sdpa_kernel([SDPBackend.EFFICIENT_ATTENTION]):  # model autocasts to bf16; T4 needs fp16
         for i in range(0, q.shape[2], 8192):
             outs.append(_F.scaled_dot_product_attention(q[:, :, i:i + 8192], k, v, attn_mask=mask, is_causal=causal, scale=softmax_scale))
     o = torch.cat(outs, 2) if len(outs) > 1 else outs[0]
