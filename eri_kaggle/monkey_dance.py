@@ -164,12 +164,12 @@ kw = {k: v for k, v in kw.items() if k in P}
 log('calling with', {k: (v if isinstance(v, (int, float, str)) else type(v).__name__) for k, v in kw.items()})
 t = time.time()
 try:
-    out = pipe(**kw, generator=torch.Generator('cpu').manual_seed(int(cfg.get('seed', 5))))
+    out = pipe(**kw, generator=torch.Generator('cuda:0').manual_seed(int(cfg.get('seed', 5))))
 except Exception as e:
     import traceback; log('FAILED', repr(e)); log(traceback.format_exc()[-3000:])
     if isinstance(kw.get(vid_key), str):
         log('retry with frames list'); kw[vid_key] = load_video('/tmp/drv.mp4')
-        out = pipe(**kw, generator=torch.Generator('cpu').manual_seed(int(cfg.get('seed', 5))))
+        out = pipe(**kw, generator=torch.Generator('cuda:0').manual_seed(int(cfg.get('seed', 5))))
     else: raise
 frames = out.frames[0]; log('generated', len(frames), 'frames in', round(time.time() - t), 's')
 export_to_video(frames, '/kaggle/working/out/dance.mp4', fps=FPS)
