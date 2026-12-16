@@ -126,11 +126,33 @@ def remap_transformer():
 TRDIR = remap_transformer()
 # 2026-12-15 OOM fix: all on GPU 0 left 0.5 GB for activations. Split the 4-bit transformer over BOTH T4s
 # (GPU only, no CPU entry, so bitsandbytes accepts it); accelerate moves activations between the cards.
+# 'balanced' put top-level parts on GPU 1 and the model's own torch.concat mixed cards. Now: every top-level part on
+# GPU 0, only the later transformer blocks on GPU 1 (each block's hook moves its inputs there and back).
 NG = torch.cuda.device_count()
-tmap = 'balanced' if NG > 1 else {'': 0}
+tmap = {'': 0}
+if NG > 1:
+    from accelerate import init_empty_weights
+    with init_empty_weights():
+        _m = tcls.from_config(json.load(open(TRDIR + '/config.json')))
+    top = [n for n, _ in _m.named_children()]
+    nb = len(_m.blocks); cut = int(cfg.get('gpu0_blocks', round(nb * 0.4))); del _m
+    tmap = {n: 0 for n in top if n != 'blocks'}
+    tmap.update({f'blocks.{i}': (0 if i < cut else 1) for i in range(nb)})
+    log('blocks', nb, 'on gpu0', cut)
 tr = tcls.from_pretrained(TRDIR, torch_dtype=torch.float16, device_map=tmap,
-                          max_memory={i: ('6GiB' if i == 0 else '11GiB') for i in range(NG)} if NG > 1 else None,
                           quantization_config=DBnb(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.float16))
+# safety net: the PR model's top-level cat/concat/stack get all tensors on the first tensor's card
+import diffusers.models.transformers.transformer_wan_animate_2 as _wm
+class _T:
+    def __getattr__(self, n): return getattr(torch, n)
+    @staticmethod
+    def _fix(ts):
+        ts = list(ts); d = next((t.device for t in ts if torch.is_tensor(t)), None)
+        return [t.to(d) if torch.is_tensor(t) and d is not None else t for t in ts]
+    def cat(self, ts, *a, **k): return torch.cat(self._fix(ts), *a, **k)
+    def concat(self, ts, *a, **k): return torch.cat(self._fix(ts), *a, **k)
+    def stack(self, ts, *a, **k): return torch.stack(self._fix(ts), *a, **k)
+if NG > 1: _wm.torch = _T()
 log('transformer split', getattr(tr, 'hf_device_map', {}) and sorted(set(tr.hf_device_map.values())),
     {i: round(torch.cuda.memory_allocated(i) / 1e9, 1) for i in range(NG)})
 tecls = getattr(transformers, idx['text_encoder'][1])
