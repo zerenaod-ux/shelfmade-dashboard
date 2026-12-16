@@ -9,6 +9,7 @@ on:
       dataset: {description: 'optional folder under eri_kaggle/data/ to attach as a private dataset', default: ''}
       queue_min: {description: 'give up if queued longer than (minutes)', default: '60'}
       run_min: {description: 'give up if running longer than (minutes)', default: '600'}
+      clip_url: {description: 'optional TikTok/YouTube link, saved into the dataset as driver.mp4', default: ''}
 permissions:
   contents: write
 jobs:
@@ -26,6 +27,7 @@ jobs:
           D: ${{ inputs.dataset }}
           QMIN: ${{ inputs.queue_min }}
           RMIN: ${{ inputs.run_min }}
+          CLIP: ${{ inputs.clip_url }}
         run: |
           case "$K$D" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
           case "$QMIN" in ''|*[!0-9]*) QMIN=60;; esac; case "$RMIN" in ''|*[!0-9]*) RMIN=600;; esac
@@ -33,6 +35,10 @@ jobs:
           SLUG=minddoodles/eri-${K//_/-}; DS=""
           if [ -n "$D" ]; then
             DSID=minddoodles/eri-${D//_/-}; mkdir -p ds && cp -r eri_kaggle/data/$D/* ds/
+            if [ -n "$CLIP" ]; then
+              case "$CLIP" in https://www.tiktok.com/*|https://vm.tiktok.com/*|https://www.youtube.com/*|https://youtu.be/*) ;; *) echo bad url; exit 1;; esac
+              pip install -q yt-dlp && yt-dlp -q -f "best[ext=mp4]/best" -o ds/driver.mp4 "$CLIP" && ls -la ds
+            fi
             echo "{\"title\":\"eri ${D//_/ }\",\"id\":\"$DSID\",\"licenses\":[{\"name\":\"other\"}]}" > ds/dataset-metadata.json
             kaggle datasets version -p ds -m "update $GITHUB_RUN_ID" -r zip 2>/dev/null || kaggle datasets create -p ds -r zip
             for i in $(seq 1 20); do s=$(kaggle datasets status $DSID 2>&1 | tail -1); echo "dataset: $s"; echo "$s" | grep -qi ready && break; sleep 15; done
