@@ -10,6 +10,7 @@ from pathlib import Path
 
 REPO = os.environ.get('GITHUB_REPOSITORY', 'zerenaod-ux/shelfmade-dashboard')
 ROOT = Path(__file__).resolve().parents[1]
+DAILY = 3   # owner 2026-12-16: up to 3 new 3D films a day
 
 
 def gh(*a):
@@ -36,8 +37,17 @@ def main(dry=False):
         if not (ROOT / 'scripts' / 'ht3d' / f'{t}.json').is_file() or not (ROOT / 'motion_modal' / 'scenes' / f'{t}.py').is_file():
             print('skip, script or scene missing:', t); continue
         pending.append((t, f.get('title')))
+    # owner 2026-12-16: up to 3 new 3D films a day. Count films started in the last 24 h (CPU releases and runs) and only
+    # start what is left of today's 3.
+    import datetime
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%S')
+    made = sum(1 for r in rels if r['tag_name'].startswith('ht3d-') and not r['tag_name'].startswith('ht3d-cpucheck')
+               and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since)
+    left = max(0, DAILY - made)
+    if not left:
+        print('already %d 3D films in the last 24 h (limit %d a day)' % (made, DAILY)); return 0
     if pending:
-        first, rest = pending[0][0], [t for t, _ in pending[1:3]]   # a chain of up to 3 films, one after another
+        first, rest = pending[0][0], [t for t, _ in pending[1:left]]   # a chain of up to the films left today, one after another
         print('next 3D films:', first, rest)
         if not dry:
             gh('api', '-X', 'POST', f'repos/{REPO}/actions/workflows/ht3d-film-cpu.yml/dispatches', '-f', 'ref=master',

@@ -57,6 +57,7 @@ def schedule(access, state, now):
     idx = json.loads(Path('ce/data/scenes/review/index.json').read_text()); kids = P.kids_tags()
     held = P.no_post_tags() if hasattr(P, 'no_post_tags') else set()   # owner 2026-12-15: STYLE TEST videos are never posted
     approved = [i for i in idx.get('items', []) if i.get('folder') == 'saved' and not P.is_kids(i, kids) and i.get('tag') not in held]
+    if hasattr(P, 'only_3d_filter'): approved = P.only_3d_filter(approved)   # owner 2026-12-16: only new 3D videos for now
     ce_state = json.loads(Path('ce/publish/state.json').read_text())
     merged = {'done': {**ce_state.get('done', {}), **{t + '/youtube': v for t, v in state['done'].items()}}}
     waiting = [i for i in P.newest_waiting(approved, merged, 'youtube') if 'youtube' in P.platforms_for(i)]
