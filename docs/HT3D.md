@@ -101,3 +101,25 @@ Owner asked: make the remaining How It Ticks videos the way this creator explain
 - **Description:** short summary, 5 real sources, music credit (Kevin MacLeod, CC BY).
 Gap vs our HT3D: we start from the finished object and x-ray it (problem, xray, secret...), 40 to 60 s, no captions, realistic materials, "How a X..." titles.
 Proposed (waiting for owner yes): build-from-zero beat template with 2 fail gags, one set with the object assembling, word-by-word captions, toon outline look test, contrarian titles, 60 to 95 s, sources in the description. One test film first, then switch the queue.
+
+## Build style template (2026-12-15, owner yes 20:30 CT; first test: vacuum_v2)
+Storytelling copied from the codebruh study above. The LOOK stays ours: realistic, shiny studio 3D (coated plastic, brushed
+metal, see-through shell). NO people, no hands (owner 20:32 CT: "Our look is realistic and shiny, keep this. And don't put a person.").
+- Script (scripts/ht3d/<topic>.json): `"style": "build"`, `"captions": "words"`, a surprising `title`, `keywords` (part names).
+  Beats follow the chain: need, then a part, then a problem ("But ..."), then the fix ("So you add ..."), then its name
+  ("That's the ..."). A new problem every 6 to 8 s. Second person, plain words. Two funny failures shown on screen, then fixed.
+  60 to 90 s. The last beat ends mid sentence ("... and that's how") so it loops into the first line. Description lists real sources.
+- Voice (tools/ht3d_voice.py): a build script is voiced sentence by sentence (0.18 s gap) and each sentence's real
+  start/end is stored in beat["sents"]; other topics are unchanged.
+- Captions (tools/ht3d_words_mux.py, called by ht3d_mux.py for `"captions": "words"`): one big FredokaOne word at a time,
+  centered at 72% height, timed by syllables inside each real sentence, part names yellow, title small at the top for 2.6 s.
+  No sentence caption, no badge. (This overrides the 2026-12-14 no-subtitles rule for build-style films only.)
+- Scene: one set, the object assembles in place (parts pop in with a small overshoot when their name is said), the camera cuts
+  to the part each beat talks about. Fails are shown with particles (names `mist_*`, `crumb*`: silent in foley).
+  Name parts so foley fits: spinning `rotor`/`wheel` whir; hoses `shroud_*` (not `pipe`, which sounds like water).
+- Delivery: add the film to content-engine data/scenes/ht3d-cpu-queue.json. A `"style_test"` entry may be 40 to 92 s and gets
+  videos.json `"no_post": true` plus the `style-test` label: approving it files it under Saved but no publisher posts it
+  (ce_publisher never_post, tools/yt_ht.py) and the autopilot never decides it.
+- To make every remaining film this way: give each queued topic a build script (style build, captions words, 60 to 90 s,
+  two fails), rebuild its scene as an assembly on one set, and widen the deliver length check to 40 to 92 s for all films
+  (drop `no_post` once the owner approves the style).
