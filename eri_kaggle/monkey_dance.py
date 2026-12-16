@@ -21,17 +21,42 @@ H, W = int(cfg.get('h', 832)), int(cfg.get('w', 480)); SECONDS = float(cfg.get('
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', drv, '-t', str(SECONDS), '-vf',
                 f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}', '-an', '/tmp/drv.mp4'], check=True)
 import diffusers
-from diffusers import PipelineQuantizationConfig
 from diffusers.utils import load_image, export_to_video
 log('diffusers', diffusers.__version__)
 Pipe = getattr(diffusers, 'WanAnimate2Pipeline', None)
 if Pipe is None: log('NO WanAnimate2Pipeline in this diffusers; has:', [n for n in dir(diffusers) if 'Animate' in n]); sys.exit(1)
 sig = inspect.signature(Pipe.__call__); log('call params', list(sig.parameters))
-q = PipelineQuantizationConfig(quant_backend='bitsandbytes_4bit',
-                               quant_kwargs={'load_in_4bit': True, 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_compute_dtype': torch.float16},
-                               components_to_quantize=['transformer', 'text_encoder'])
+# 2026-12-15 fix: device_map='balanced' put modules on CPU and bitsandbytes refused. Now: transformer 4-bit on GPU 0,
+# text encoder (umt5-xxl) in bf16 on the CPU (fp16 overflows on T5; it runs once per prompt), the rest fp16 on GPU 0.
 mid = cfg.get('model', 'Wan-AI/Wan2.2-Animate-2-14B-Distilled-Diffusers')
-pipe = Pipe.from_pretrained(mid, torch_dtype=torch.float16, quantization_config=q, device_map='balanced')
+from huggingface_hub import hf_hub_download
+import transformers
+idx = json.load(open(hf_hub_download(mid, 'model_index.json'))); log('model_index', {k: v for k, v in idx.items() if isinstance(v, list)})
+from diffusers import BitsAndBytesConfig as DBnb
+tcls = getattr(diffusers, idx['transformer'][1])
+tr = tcls.from_pretrained(mid, subfolder='transformer', torch_dtype=torch.float16, device_map={'': 0},
+                          quantization_config=DBnb(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.float16))
+log('transformer on gpu0', round(torch.cuda.memory_allocated(0) / 1e9, 1), 'GB')
+tecls = getattr(transformers, idx['text_encoder'][1])
+te = tecls.from_pretrained(mid, subfolder='text_encoder', torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
+log('text encoder on cpu (bf16)')
+pipe = Pipe.from_pretrained(mid, transformer=tr, text_encoder=te, torch_dtype=torch.float16)
+for name, m in pipe.components.items():
+    if isinstance(m, torch.nn.Module) and name not in ('transformer', 'text_encoder'):
+        m.to('cuda:0'); log('to gpu0', name)
+type(pipe)._execution_device = property(lambda self: torch.device('cuda:0'))
+def _cpu_text(fn):
+    def w(*a, **k):
+        if 'device' in k: k['device'] = torch.device('cpu')
+        if 'dtype' in k: k['dtype'] = torch.bfloat16
+        o = fn(*a, **k)
+        conv = lambda x: x.to('cuda:0', torch.float16) if torch.is_tensor(x) and x.is_floating_point() else (x.to('cuda:0') if torch.is_tensor(x) else x)
+        return tuple(conv(x) for x in o) if isinstance(o, tuple) else conv(o)
+    return w
+for nm in ('_get_t5_prompt_embeds', '_get_umt5_prompt_embeds', '_get_prompt_embeds'):
+    if hasattr(pipe, nm):
+        log('text path', nm, str(inspect.signature(getattr(pipe, nm))))
+        setattr(pipe, nm, _cpu_text(getattr(pipe, nm)))
 log('loaded', mid, {i: round(torch.cuda.memory_allocated(i) / 1e9, 1) for i in range(torch.cuda.device_count())})
 try: pipe.vae.enable_tiling()
 except Exception as e: log('no vae tiling', e)
