@@ -2,13 +2,38 @@
  "topic": "velcro",
  "title": "How velcro grabs and rips",
  "beats": [
-  {"action": "problem", "say": "This shoe strap has no glue and no buttons. So how does it hold on so tight?"},
-  {"action": "zoom", "say": "Let's zoom way in. One side is covered in tiny plastic hooks, thousands of them!"},
-  {"action": "loops", "say": "The other side is a fuzzy carpet of soft little loops."},
-  {"action": "press", "say": "Press them together, and the hooks dive into the loops and snag them."},
-  {"action": "hold", "say": "Pull sideways, and every hook holds on to its loop. Thousands of tiny grips make one strong grab."},
-  {"action": "rip", "say": "But peel it back, and the hooks let go one row at a time. That's the ripping sound!"},
-  {"action": "idea", "say": "A man got this idea from prickly burrs stuck in his dog's fur."},
-  {"action": "loop", "say": "So every rip you hear is thousands of tiny hooks, letting go at once."}
- ]
+  {
+   "action": "problem",
+   "say": "This shoe strap has no glue and no buttons. So how does it hold on so tight?"
+  },
+  {
+   "action": "zoom",
+   "say": "Let's zoom way in. One side is covered in tiny plastic hooks, thousands of them!"
+  },
+  {
+   "action": "loops",
+   "say": "The other side is a fuzzy carpet of soft little loops."
+  },
+  {
+   "action": "press",
+   "say": "Press them together, and the hooks dive into the loops and snag them."
+  },
+  {
+   "action": "hold",
+   "say": "Pull sideways, and every hook holds on to its loop. Thousands of tiny grips make one strong grab."
+  },
+  {
+   "action": "rip",
+   "say": "But peel it back, and the hooks let go one row at a time. That's the ripping sound!"
+  },
+  {
+   "action": "idea",
+   "say": "A man got this idea from prickly burrs stuck in his dog's fur."
+  },
+  {
+   "action": "loop",
+   "say": "So every rip you hear is thousands of tiny hooks, letting go at once."
+  }
+ ],
+ "badge": "Velcro Hooks & Loops"
 }

@@ -171,7 +171,7 @@ def main():
     # YouTube's next test audience. The same Shorts get 100+ views on Instagram. So a Doodles Short goes to YouTube only after its
     # Instagram post has run 20 hours and reached at least the median of the last 10 Doodles Instagram posts. Weaker ones stay
     # Instagram/TikTok only. Unmeasured ones wait. Turn off with "ig_first_youtube": false in the doodles posting config.
-    if BRAND == 'doodles' and CFG.get('ig_first_youtube', True):
+    if BRAND == 'doodles' and CFG.get('ig_first_youtube', False):   # OFF (owner 2026-12-16 5:13 AM: "always post, don't stop things; improve instead")
         try:
             _soc = load(B / 'data' / 'analytics' / 'social-doodles.json', {}).get('posts', [])
             _ig = sorted([p for p in _soc if p.get('platform') == 'instagram' and p.get('status') == 'sent' and p.get('sent')], key=lambda p: p['sent'])

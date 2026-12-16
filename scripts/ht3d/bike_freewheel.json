@@ -2,13 +2,38 @@
  "topic": "bike_freewheel",
  "title": "Why a bike clicks when you coast",
  "beats": [
-  {"action": "problem", "say": "Stop pedaling, and this bike keeps rolling. So why does the back wheel go click, click, click?"},
-  {"action": "xray", "say": "Let's look inside the back wheel's hub! Hidden in there is a steel ring with slanted teeth."},
-  {"action": "pawls", "say": "Riding along those teeth are tiny catches called pawls. A little spring pushes each one up."},
-  {"action": "pedal", "say": "When you pedal, the pawls jam into the teeth, so the gear drags the whole wheel along."},
-  {"action": "coast", "say": "Stop pedaling, and the wheel keeps spinning while the gear stands still."},
-  {"action": "click", "say": "Now each slanted tooth slides under a pawl and lifts it, then the pawl snaps back down. Click!"},
-  {"action": "backward", "say": "That's why the wheel can roll forward forever, but it never spins your pedals backward."},
-  {"action": "loop", "say": "So every click you hear is a tiny pawl, snapping over a steel tooth."}
- ]
+  {
+   "action": "problem",
+   "say": "Stop pedaling, and this bike keeps rolling. So why does the back wheel go click, click, click?"
+  },
+  {
+   "action": "xray",
+   "say": "Let's look inside the back wheel's hub! Hidden in there is a steel ring with slanted teeth."
+  },
+  {
+   "action": "pawls",
+   "say": "Riding along those teeth are tiny catches called pawls. A little spring pushes each one up."
+  },
+  {
+   "action": "pedal",
+   "say": "When you pedal, the pawls jam into the teeth, so the gear drags the whole wheel along."
+  },
+  {
+   "action": "coast",
+   "say": "Stop pedaling, and the wheel keeps spinning while the gear stands still."
+  },
+  {
+   "action": "click",
+   "say": "Now each slanted tooth slides under a pawl and lifts it, then the pawl snaps back down. Click!"
+  },
+  {
+   "action": "backward",
+   "say": "That's why the wheel can roll forward forever, but it never spins your pedals backward."
+  },
+  {
+   "action": "loop",
+   "say": "So every click you hear is a tiny pawl, snapping over a steel tooth."
+  }
+ ],
+ "badge": "Bike Hub Clicks"
 }

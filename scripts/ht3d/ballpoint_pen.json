@@ -2,13 +2,38 @@
  "topic": "ballpoint_pen",
  "title": "The tiny ball that writes for you",
  "beats": [
-  {"action": "problem", "say": "This pen is full of runny ink. So why doesn't it pour out all over the paper?"},
-  {"action": "xray", "say": "Let's cut the tip open! Hiding at the very end is a tiny steel ball."},
-  {"action": "secret", "say": "The ball sits in a little socket, like an eye in its eye socket. It can spin any way, but it can never fall out."},
-  {"action": "ink", "say": "Right behind it, thick sticky ink waits in the tube, touching the back of the ball."},
-  {"action": "roll", "say": "When you write, the ball rolls on the paper. Its back side dips in ink, then turns to the front."},
-  {"action": "line", "say": "Then it presses that ink onto the paper, painting a smooth line behind it."},
-  {"action": "stop", "say": "Lift the pen, and the ball stops rolling. It plugs the hole, so no ink can leak out."},
-  {"action": "loop", "say": "So every word you write is painted by one tiny spinning ball."}
- ]
+  {
+   "action": "problem",
+   "say": "This pen is full of runny ink. So why doesn't it pour out all over the paper?"
+  },
+  {
+   "action": "xray",
+   "say": "Let's cut the tip open! Hiding at the very end is a tiny steel ball."
+  },
+  {
+   "action": "secret",
+   "say": "The ball sits in a little socket, like an eye in its eye socket. It can spin any way, but it can never fall out."
+  },
+  {
+   "action": "ink",
+   "say": "Right behind it, thick sticky ink waits in the tube, touching the back of the ball."
+  },
+  {
+   "action": "roll",
+   "say": "When you write, the ball rolls on the paper. Its back side dips in ink, then turns to the front."
+  },
+  {
+   "action": "line",
+   "say": "Then it presses that ink onto the paper, painting a smooth line behind it."
+  },
+  {
+   "action": "stop",
+   "say": "Lift the pen, and the ball stops rolling. It plugs the hole, so no ink can leak out."
+  },
+  {
+   "action": "loop",
+   "say": "So every word you write is painted by one tiny spinning ball."
+  }
+ ],
+ "badge": "Ballpoint Pen Secret"
 }

@@ -2,13 +2,38 @@
  "topic": "water_tower",
  "title": "Why a Water Tower Fills Your Glass",
  "beats": [
-  {"action": "problem", "say": "There's no pump in this house, but water still shoots out of the tap. So what pushes it?"},
-  {"action": "xray", "say": "Look up! That giant tank on tall legs is a water tower, and it's full of water."},
-  {"action": "fill", "say": "At night, when people use less water, big pumps at the water plant fill the tower right to the top."},
-  {"action": "weight", "say": "All that water is very heavy. Gravity pulls it down a big pipe inside the tower."},
-  {"action": "pipes", "say": "The pipe runs under the street to every house that sits lower than the tank."},
-  {"action": "pressure", "say": "The higher the water starts, the harder it pushes. That push is called pressure."},
-  {"action": "tap", "say": "Open your tap, and water from way up high squeezes out, with no pump at your house."},
-  {"action": "loop", "say": "So every glass you fill was pushed by a tower full of water above your town."}
- ]
+  {
+   "action": "problem",
+   "say": "There's no pump in this house, but water still shoots out of the tap. So what pushes it?"
+  },
+  {
+   "action": "xray",
+   "say": "Look up! That giant tank on tall legs is a water tower, and it's full of water."
+  },
+  {
+   "action": "fill",
+   "say": "At night, when people use less water, big pumps at the water plant fill the tower right to the top."
+  },
+  {
+   "action": "weight",
+   "say": "All that water is very heavy. Gravity pulls it down a big pipe inside the tower."
+  },
+  {
+   "action": "pipes",
+   "say": "The pipe runs under the street to every house that sits lower than the tank."
+  },
+  {
+   "action": "pressure",
+   "say": "The higher the water starts, the harder it pushes. That push is called pressure."
+  },
+  {
+   "action": "tap",
+   "say": "Open your tap, and water from way up high squeezes out, with no pump at your house."
+  },
+  {
+   "action": "loop",
+   "say": "So every glass you fill was pushed by a tower full of water above your town."
+  }
+ ],
+ "badge": "Water Tower Power"
 }

@@ -2,13 +2,38 @@
  "topic": "windup_car",
  "title": "How a Wind-Up Car Stores Your Twists",
  "beats": [
-  {"action": "problem", "say": "This little car races across the floor with no batteries at all. So where does its power come from?"},
-  {"action": "xray", "say": "Let's look inside! Hiding in the middle is a long steel strip, curled into a tight spiral spring."},
-  {"action": "wind", "say": "Every twist of the key winds that spring tighter and tighter, storing the push from your fingers."},
-  {"action": "lock", "say": "A tiny catch clicks over a toothed wheel, so the spring can't spin back while you wind."},
-  {"action": "release", "say": "Let go, and the spring pushes back as it slowly uncurls."},
-  {"action": "gears", "say": "Its push runs through a chain of gears, from a big wheel to smaller and smaller ones."},
-  {"action": "fast", "say": "Each small gear spins faster, so one slow unwind of the spring turns the wheels many times."},
-  {"action": "loop", "say": "So every race starts with a twist of your fingers, saved inside a spring."}
- ]
+  {
+   "action": "problem",
+   "say": "This little car races across the floor with no batteries at all. So where does its power come from?"
+  },
+  {
+   "action": "xray",
+   "say": "Let's look inside! Hiding in the middle is a long steel strip, curled into a tight spiral spring."
+  },
+  {
+   "action": "wind",
+   "say": "Every twist of the key winds that spring tighter and tighter, storing the push from your fingers."
+  },
+  {
+   "action": "lock",
+   "say": "A tiny catch clicks over a toothed wheel, so the spring can't spin back while you wind."
+  },
+  {
+   "action": "release",
+   "say": "Let go, and the spring pushes back as it slowly uncurls."
+  },
+  {
+   "action": "gears",
+   "say": "Its push runs through a chain of gears, from a big wheel to smaller and smaller ones."
+  },
+  {
+   "action": "fast",
+   "say": "Each small gear spins faster, so one slow unwind of the spring turns the wheels many times."
+  },
+  {
+   "action": "loop",
+   "say": "So every race starts with a twist of your fingers, saved inside a spring."
+  }
+ ],
+ "badge": "Wind-Up Car Secret"
 }
