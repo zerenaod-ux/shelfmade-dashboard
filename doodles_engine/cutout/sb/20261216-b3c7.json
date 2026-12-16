@@ -1,0 +1,108 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A cozy living room with a decorated Christmas tree and warm lights. Leo and Mia sit on the rug facing the camera. In front of Leo is a HUGE gift box wrapped in red paper with a gold bow. Mia holds a TINY wrapped gift box in her hand. Leo (left: a young adult man in his twenties, curly dark hair, wearing red flannel shirt) and Mia (right: a young adult woman in her twenties, short dark bob, wearing cozy cream knit sweater), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 839,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo hugs the huge red gift box with both arms, eyes sparkling. Mia smiles, holding the tiny box. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the tiny box up between two fingers with a flat, unimpressed face. Leo still hugs the huge red box, grinning. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The huge red box is open with torn red paper around it. Leo looks inside, excited. Mia watches, holding the tiny box. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds a smaller blue wrapped box with a confused face, torn red paper and the empty huge box beside him. Mia smirks, holding the tiny box. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds an even smaller green wrapped box with an annoyed squint, torn paper all around him. Mia grins, holding the tiny box. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds a wrapped box as small as a matchbox with an exhausted face, a pile of torn paper up to his knees. Mia grins, holding the tiny box. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up a small folded paper note, confused, sitting in a pile of torn paper. Mia smiles smugly, holding the tiny box. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds her tiny box open, showing a shiny new wristwatch inside. Leo stares at it with his jaw dropped, sitting in a pile of torn paper. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Both laugh. Leo wears the shiny wristwatch and holds his wrist up proudly. Torn paper everywhere around them. Leo keeps wearing red flannel shirt and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  }
+ ]
+}
