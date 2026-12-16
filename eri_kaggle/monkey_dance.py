@@ -36,6 +36,23 @@ from diffusers import BitsAndBytesConfig as DBnb
 tcls = getattr(diffusers, idx['transformer'][1])
 # 2026-12-15: the PR's transformer names its layers blocks.N.block.* but the published weights use blocks.N.*,
 # so the layers stayed empty. Rename the keys shard by shard into /tmp/tr and load from there.
+def mapkey(k, want):
+    """published diffusers names -> the PR's original-Wan names (2026-12-15)."""
+    import re
+    b = re.sub(r'^blocks\.(\d+)\.', r'blocks.\1.block.', k)
+    if b in want: return b
+    subs = [('.to_q.', '.q.'), ('.to_k.', '.k.'), ('.to_v.', '.v.'), ('.to_out.0.', '.o.'), ('.add_k_proj.', '.k_img.'),
+            ('.add_v_proj.', '.v_img.'), ('.norm_added_k.', '.norm_k_img.'), ('.norm_added_q.', '.norm_q_img.'),
+            ('.ffn.net.0.proj.', '.ffn.0.'), ('.ffn.net.2.', '.ffn.2.'), ('.norm2.', '.norm3.'), ('attn1.', 'self_attn.'),
+            ('attn2.', 'cross_attn.')]
+    for base in (b, k):
+        c = base
+        for a, z in subs:
+            if a in c:
+                c = c.replace(a, z)
+                if c in want: return c
+        if c in want: return c
+    return b
 def remap_transformer():
     import re, glob as G
     from huggingface_hub import snapshot_download
@@ -54,7 +71,7 @@ def remap_transformer():
         out = {}
         with safe_open(f, 'pt') as h:
             for k in h.keys():
-                nk = k if k in want else re.sub(r'^blocks\.(\d+)\.', r'blocks.\1.block.', k)
+                nk = k if k in want else mapkey(k, want)
                 if nk not in want: unk.append(k); nk = k
                 out[nk] = h.get_tensor(k); got.add(nk); wmap[nk] = os.path.basename(f)
         save_file(out, '/tmp/tr/' + os.path.basename(f), metadata={'format': 'pt'}); del out
