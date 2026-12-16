@@ -9,7 +9,7 @@ def log(*a):
     open('/kaggle/working/out/log.txt', 'a').write(' '.join(map(str, a)) + '\n')
 os.makedirs('/kaggle/working/out', exist_ok=True)
 os.environ['HF_HOME'] = '/tmp/hf'; os.environ['HF_HUB_ENABLE_HF_TRANSFER'] = '1'
-subprocess.run('pip install -q -U "git+https://github.com/huggingface/diffusers" transformers accelerate bitsandbytes hf_transfer '
+subprocess.run('pip install -q -U "git+https://github.com/huggingface/diffusers@refs/pull/14412/head" transformers accelerate bitsandbytes hf_transfer '
                'sentencepiece protobuf imageio imageio-ffmpeg ftfy 2>&1 | tail -2', shell=True)
 import torch
 log('gpus', torch.cuda.device_count(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
@@ -25,7 +25,7 @@ from diffusers import PipelineQuantizationConfig
 from diffusers.utils import load_image, export_to_video
 log('diffusers', diffusers.__version__)
 Pipe = getattr(diffusers, 'WanAnimate2Pipeline', None)
-if Pipe is None: log('NO WanAnimate2Pipeline in this diffusers'); sys.exit(1)
+if Pipe is None: log('NO WanAnimate2Pipeline in this diffusers; has:', [n for n in dir(diffusers) if 'Animate' in n]); sys.exit(1)
 sig = inspect.signature(Pipe.__call__); log('call params', list(sig.parameters))
 q = PipelineQuantizationConfig(quant_backend='bitsandbytes_4bit',
                                quant_kwargs={'load_in_4bit': True, 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_compute_dtype': torch.float16},
