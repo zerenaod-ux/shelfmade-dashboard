@@ -1,0 +1,47 @@
+{
+ "topic": "thermos",
+ "title": "Why a Thermos Keeps Coffee Hot for Hours",
+ "style": "build",
+ "beats": [
+  {
+   "action": "cup",
+   "say": "Hot coffee in a steel cup. So you wait an hour."
+  },
+  {
+   "action": "fail_cold",
+   "say": "But it's cold. The heat leaked through the metal, and the air carried it away."
+  },
+  {
+   "action": "walls",
+   "say": "So you add a second wall around the first, with a gap in between."
+  },
+  {
+   "action": "vacuum",
+   "say": "Then you pump every bit of air out of the gap. No air, so heat can't travel through it."
+  },
+  {
+   "action": "fail_glow",
+   "say": "But the coffee still glows invisible heat rays straight across the empty gap."
+  },
+  {
+   "action": "mirror",
+   "say": "So you make the walls shiny like mirrors, to bounce the rays back in."
+  },
+  {
+   "action": "stopper",
+   "say": "Then you plug the top so the steam can't escape. That's a vacuum flask."
+  },
+  {
+   "action": "loop",
+   "say": "Heat has nowhere to go. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "stopper",
+   "word": "vacuum flask"
+  }
+ ],
+ "description": "A vacuum flask has two walls with the air removed from the gap between them. With almost no gas in the gap, heat cannot pass by conduction or convection; the facing surfaces are made shiny to reflect infrared radiation, and a stopper prevents heat loss from steam and air at the top. The remaining loss is mostly through the neck and stopper, which is why it cools over many hours. Built from zero: cup, second wall, vacuum, mirror walls, stopper.\n\nSources:\nWikipedia, Vacuum flask: https://en.wikipedia.org/wiki/Vacuum_flask\nWikipedia, Thermal radiation: https://en.wikipedia.org/wiki/Thermal_radiation\n\n#HowItTicks #thermos #heat #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

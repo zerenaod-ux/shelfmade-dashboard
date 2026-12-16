@@ -1,0 +1,47 @@
+{
+ "topic": "doorbell",
+ "title": "Why a Doorbell Says Ding and Then Dong",
+ "style": "build",
+ "beats": [
+  {
+   "action": "bars",
+   "say": "Two metal bars, one high and one low. Hit one and it rings. So you need a hammer."
+  },
+  {
+   "action": "coil",
+   "say": "So you wrap wire around a tube. Press the button, current flows, and it turns into a magnet."
+  },
+  {
+   "action": "fail_stick",
+   "say": "But the magnet yanks a steel rod in, and it just sits there. One dull clunk."
+  },
+  {
+   "action": "hit",
+   "say": "So you let the rod fly past and hit the first bar. Ding."
+  },
+  {
+   "action": "fail_one",
+   "say": "But it only rings once. The rod stays stuck inside the coil."
+  },
+  {
+   "action": "spring",
+   "say": "So you add a spring. Let go of the button, the magnet switches off."
+  },
+  {
+   "action": "dong",
+   "say": "The spring flings the rod back the other way into the second bar. Dong. That's a solenoid."
+  },
+  {
+   "action": "loop",
+   "say": "Press for one note. Let go for the other. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "dong",
+   "word": "solenoid"
+  }
+ ],
+ "description": "A classic doorbell chime has a solenoid: a coil of wire that becomes an electromagnet when the button closes the circuit. The magnet pulls a steel plunger so it strikes the first tone bar (ding). When you release the button, the current stops and a spring pushes the plunger back to strike the second tone bar (dong). Built from zero: tone bars, coil, plunger, spring.\n\nSources:\nHowStuffWorks, How Doorbells Work: https://home.howstuffworks.com/home-improvement/repair/doorbell3.htm\nExplain that Stuff, How do electric doorbells work: https://www.explainthatstuff.com/how-electric-doorbells-work.html\n\n#HowItTicks #doorbell #electromagnet #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

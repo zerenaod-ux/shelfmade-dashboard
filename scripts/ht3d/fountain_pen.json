@@ -1,0 +1,47 @@
+{
+ "topic": "fountain_pen",
+ "title": "Why a Fountain Pen Doesn't Flood the Page",
+ "style": "build",
+ "beats": [
+  {
+   "action": "tank",
+   "say": "A tank of ink with a pointy metal tip. So you just let the ink pour down."
+  },
+  {
+   "action": "fail_flood",
+   "say": "But it gushes out and floods the page. One giant blob."
+  },
+  {
+   "action": "slit",
+   "say": "So you cut a hair-thin slit in the tip. Ink loves to creep into tiny gaps."
+  },
+  {
+   "action": "fail_dry",
+   "say": "But after one line it dries up. The ink in the tank won't come out."
+  },
+  {
+   "action": "air",
+   "say": "Because nothing replaces it. So you add a little air groove, so a bubble can slip in each time ink slips out."
+  },
+  {
+   "action": "feed",
+   "say": "Now the ink crawls down a thin channel, only when paper pulls it from the slit."
+  },
+  {
+   "action": "write",
+   "say": "Smooth line, no blob. That's capillary action."
+  },
+  {
+   "action": "loop",
+   "say": "Ink out, air in, one tiny drop at a time. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "write",
+   "word": "capillary action"
+  }
+ ],
+ "description": "A fountain pen's feed sits under the nib and has thin channels that move ink to the nib slit by capillary action. As ink leaves, air enters the reservoir through an air channel to replace it, so ink only flows when the paper draws it from the slit; surface tension keeps it from simply pouring out. Built from zero: reservoir, nib, slit, air channel, feed.\n\nSources:\nExplain that Stuff, How fountain pens work: https://www.explainthatstuff.com/how-fountain-pens-work.html\nWikipedia, Fountain pen: https://en.wikipedia.org/wiki/Fountain_pen\n\n#HowItTicks #fountainpen #capillary #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

@@ -1,0 +1,47 @@
+{
+ "topic": "spray_can",
+ "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
+ "style": "build",
+ "beats": [
+  {
+   "action": "can",
+   "say": "Paint in a sealed can, pushed out by squeezed air. So you press the nozzle."
+  },
+  {
+   "action": "fail_fade",
+   "say": "But as the can empties, the air spreads out, the push gets weaker, and it just dribbles."
+  },
+  {
+   "action": "liquid",
+   "say": "So instead of air, you use a gas squeezed so hard it turns liquid."
+  },
+  {
+   "action": "vapor",
+   "say": "Some of it boils into gas at the top. That gas pushes down on the paint."
+  },
+  {
+   "action": "fail_air",
+   "say": "But you press the nozzle, and only gas hisses out. The paint is at the bottom."
+  },
+  {
+   "action": "tube",
+   "say": "So you add a straw down to the bottom, and a valve at the top."
+  },
+  {
+   "action": "refill",
+   "say": "As paint leaves, more liquid boils off and the push comes back. That's the liquefied propellant."
+  },
+  {
+   "action": "loop",
+   "say": "Same push from the first spray to almost the last. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "refill",
+   "word": "liquefied propellant"
+  }
+ ],
+ "description": "Most aerosol cans use a liquefied gas propellant. Inside the can some propellant is liquid and some is vapour above it; as product leaves, more liquid evaporates, so the vapour pressure stays roughly constant (at a given temperature) until the liquid propellant runs out. A dip tube draws product from the bottom, and the valve opens when the actuator is pressed. Built from zero: can, propellant, dip tube, valve.\n\nSources:\nBritish Aerosol Manufacturers' Association, Aerosols resource: https://www.ase.org.uk/system/files/Aerosols%20Resource%20from%20BAMA.pdf\nWikipedia, Aerosol spray dispenser: https://en.wikipedia.org/wiki/Aerosol_spray_dispenser\n\n#HowItTicks #spraycan #pressure #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

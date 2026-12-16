@@ -1,0 +1,47 @@
+{
+ "topic": "garage_door",
+ "title": "Why a Heavy Garage Door Feels Light",
+ "style": "build",
+ "beats": [
+  {
+   "action": "door",
+   "say": "A garage door weighs more than a couple of people. So you hook a cable to it and pull."
+  },
+  {
+   "action": "fail_heavy",
+   "say": "But it barely moves. Way too heavy to lift by hand."
+  },
+  {
+   "action": "drum",
+   "say": "So you run the cables up to drums on a steel shaft above the door."
+  },
+  {
+   "action": "fail_slam",
+   "say": "But the moment you let go, the door slams back down."
+  },
+  {
+   "action": "spring",
+   "say": "So you slide a big coil spring over the shaft and wind it up tight."
+  },
+  {
+   "action": "balance",
+   "say": "The twisted spring pulls the cables up, almost exactly as hard as the door pulls down."
+  },
+  {
+   "action": "lift",
+   "say": "Now one hand lifts it, and it stays put. That's a torsion spring."
+  },
+  {
+   "action": "loop",
+   "say": "You're not lifting the door. The spring is. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "lift",
+   "word": "torsion spring"
+  }
+ ],
+ "description": "Overhead garage doors are counterbalanced. Torsion springs on a shaft above the door are wound so they store energy; cables run from cable drums on the shaft to the bottom of the door. The spring's torque nearly balances the door's weight, so it can be lifted by hand or a small opener and stays put part-way. Wound springs store a lot of energy, so adjusting them is a job for a technician. Built from zero: door, cables, drums, spring.\n\nSources:\nEngineer Fix, How a garage door spring works: https://engineerfix.com/how-a-garage-door-spring-works/\nWikipedia, Garage door (counterbalance springs): https://en.wikipedia.org/wiki/Garage_door\n\n#HowItTicks #garagedoor #springs #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

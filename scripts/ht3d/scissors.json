@@ -1,0 +1,47 @@
+{
+ "topic": "scissors",
+ "title": "Why Scissors Cut Harder Near the Hinge",
+ "style": "build",
+ "beats": [
+  {
+   "action": "blades",
+   "say": "Two flat steel blades, crossed. So you push them together to cut cardboard."
+  },
+  {
+   "action": "fail_slide",
+   "say": "But they just slide apart and fold the cardboard. Nothing holds them together."
+  },
+  {
+   "action": "pivot",
+   "say": "So you add a pivot screw through the middle. Now each blade is a lever."
+  },
+  {
+   "action": "tip",
+   "say": "You try cutting at the tips."
+  },
+  {
+   "action": "fail_tip",
+   "say": "But the blades bend and barely dent it. The tip is far from the pivot, so your squeeze gets weaker out there."
+  },
+  {
+   "action": "hinge",
+   "say": "So you slide the cardboard deep, right next to the hinge."
+  },
+  {
+   "action": "cut",
+   "say": "Long handles, short distance to the cut, and your squeeze gets multiplied. Snip. That's leverage."
+  },
+  {
+   "action": "loop",
+   "say": "Same scissors, same hand, way more force up close. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "cut",
+   "word": "leverage"
+  }
+ ],
+ "description": "Scissors are a pair of levers joined at a pivot. The force at the cut equals your hand force times the handle length divided by the distance from the pivot to the cut. Cutting near the hinge makes that distance short, so the force on the material is much larger than at the tips. Built from zero: blades, pivot, handles.\n\nSources:\nWikipedia, Scissors: https://en.wikipedia.org/wiki/Scissors\nWikipedia, Lever (mechanical advantage): https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #scissors #lever #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

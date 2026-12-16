@@ -1,0 +1,47 @@
+{
+ "topic": "desk_lamp",
+ "title": "Why a Desk Lamp Stays Where You Leave It",
+ "style": "build",
+ "beats": [
+  {
+   "action": "arm",
+   "say": "A lamp head on two arms with hinges. So you aim it at the desk."
+  },
+  {
+   "action": "fail_flop",
+   "say": "But the moment you let go, the heavy head flops straight down."
+  },
+  {
+   "action": "tight",
+   "say": "So you crank every hinge tight."
+  },
+  {
+   "action": "fail_stiff",
+   "say": "But now it won't move at all, and you have to fight it every time."
+  },
+  {
+   "action": "springs",
+   "say": "So you add springs that pull up on the arms, just as hard as the weight pulls down."
+  },
+  {
+   "action": "balance",
+   "say": "Now the spring pull and the weight cancel out, almost wherever you put it."
+  },
+  {
+   "action": "move",
+   "say": "It moves with one finger, then just stays. That's a balanced arm."
+  },
+  {
+   "action": "loop",
+   "say": "It's not holding tight. It's perfectly balanced. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "move",
+   "word": "balanced arm"
+  }
+ ],
+ "description": "A balanced-arm lamp such as the Anglepoise uses springs to counter the weight of the lamp head and arms. The springs are arranged so their pull roughly cancels gravity across the arm's range of positions, so the lamp stays where it is put with little friction needed and moves with a light touch. Built from zero: arms, hinges, head, springs.\n\nSources:\nWikipedia, Balanced-arm lamp: https://en.wikipedia.org/wiki/Balanced-arm_lamp\nWikipedia, Anglepoise lamp: https://en.wikipedia.org/wiki/Anglepoise_lamp\n\n#HowItTicks #desklamp #springs #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

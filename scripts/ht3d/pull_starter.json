@@ -1,0 +1,47 @@
+{
+ "topic": "pull_starter",
+ "title": "Why a Mower Cord Always Snaps Back",
+ "style": "build",
+ "beats": [
+  {
+   "action": "engine",
+   "say": "An engine needs a fast spin to start. So you wrap a rope around a pulley and yank."
+  },
+  {
+   "action": "fail_tangle",
+   "say": "But now the rope is hanging loose, all tangled on the ground."
+  },
+  {
+   "action": "spring",
+   "say": "So you put a flat coiled spring inside the pulley. Pulling winds it up."
+  },
+  {
+   "action": "rewind",
+   "say": "Let go and the spring unwinds, sucking the rope right back in."
+  },
+  {
+   "action": "fail_drag",
+   "say": "But the pulley is stuck to the engine. When it runs, the rope gets yanked back and forth."
+  },
+  {
+   "action": "pawls",
+   "say": "So you add little hooks that swing out when you pull, and grab a cup on the engine."
+  },
+  {
+   "action": "free",
+   "say": "Engine runs, the hooks fall back, and the pulley sits still. That's a recoil starter."
+  },
+  {
+   "action": "loop",
+   "say": "Pull to grab, let go to rewind. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "free",
+   "word": "recoil starter"
+  }
+ ],
+ "description": "A recoil (pull) starter has a rope wound on a pulley with a flat coiled recoil spring inside. Pulling the rope spins the pulley and winds the spring; pawls or dogs move out and engage a cup on the engine's flywheel to crank it. When you let go, the spring rewinds the rope, and once the engine runs faster than the pulley the pawls disengage so the starter stays still. Built from zero: pulley, rope, recoil spring, pawls.\n\nSources:\nEngineer Fix, What is a recoil start: https://engineerfix.com/what-is-a-recoil-start-and-how-does-it-work/\nWikipedia, Rope start: https://en.wikipedia.org/wiki/Rope_start\n\n#HowItTicks #lawnmower #engine #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

@@ -1,0 +1,47 @@
+{
+ "topic": "wheelbarrow",
+ "title": "Why a Wheelbarrow Makes Bricks Feel Light",
+ "style": "build",
+ "beats": [
+  {
+   "action": "bricks",
+   "say": "A pile of bricks way too heavy to carry. So you put them in a tub and try to lift it."
+  },
+  {
+   "action": "fail_lift",
+   "say": "But you're lifting the whole weight. The tub doesn't move an inch."
+  },
+  {
+   "action": "wheel",
+   "say": "So you put a wheel under the front. Now the wheel axle is a pivot."
+  },
+  {
+   "action": "fail_short",
+   "say": "But with short handles you still need to lift most of the load. Barely off the ground."
+  },
+  {
+   "action": "handles",
+   "say": "So you make the handles long, with the bricks sitting close to the wheel."
+  },
+  {
+   "action": "lift",
+   "say": "Now the wheel holds most of the weight, and you lift only a small part of it."
+  },
+  {
+   "action": "roll",
+   "say": "Then it just rolls. That's a second-class lever."
+  },
+  {
+   "action": "loop",
+   "say": "Pivot at the front, load in the middle, you at the end. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "roll",
+   "word": "lever"
+  }
+ ],
+ "description": "A wheelbarrow is a second-class lever: the wheel axle is the fulcrum, the load sits between the wheel and the handles, and you lift at the handle ends. Because your hands are much farther from the axle than the load is, you only lift a fraction of the weight, and the wheel carries the rest. Built from zero: tub, wheel, long handles.\n\nSources:\nWikipedia, Wheelbarrow: https://en.wikipedia.org/wiki/Wheelbarrow\nWikipedia, Lever (classes of levers): https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #wheelbarrow #lever #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

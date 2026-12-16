@@ -1,0 +1,47 @@
+{
+ "topic": "differential",
+ "title": "Why Car Wheels Don't Turn at the Same Speed",
+ "style": "build",
+ "beats": [
+  {
+   "action": "axle",
+   "say": "Two wheels on one solid axle. So the engine spins them both."
+  },
+  {
+   "action": "turn",
+   "say": "But turning a corner, the outside wheel has a longer path than the inside one."
+  },
+  {
+   "action": "fail_skid",
+   "say": "With a solid axle, one tire has to scrub and skid around the turn. Squeal."
+  },
+  {
+   "action": "split",
+   "say": "So you cut the axle in half and put a gear on each end."
+  },
+  {
+   "action": "fail_free",
+   "say": "But now the engine is connected to nothing. The wheels just sit there."
+  },
+  {
+   "action": "spider",
+   "say": "So you add a small gear between them, carried around by a big gear the engine spins."
+  },
+  {
+   "action": "diff",
+   "say": "Straight, it pushes both the same. In a turn, it rolls, so one wheel turns faster. That's the differential."
+  },
+  {
+   "action": "loop",
+   "say": "One push, split two ways. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "diff",
+   "word": "differential"
+  }
+ ],
+ "description": "When a car turns, the outer wheel travels a longer path than the inner wheel. A differential lets the two driven wheels turn at different speeds while both still receive drive: the ring gear driven by the engine carries small spider gears that mesh with a side gear on each half-shaft. Driving straight, the spider gears do not rotate on their own axis and both wheels turn together; in a turn they rotate, letting one wheel speed up as the other slows. Built from zero: axle, split shafts, side gears, ring gear, spider gears.\n\nSources:\nWikipedia, Differential (mechanical device): https://en.wikipedia.org/wiki/Differential_(mechanical_device)\nHowStuffWorks, How differentials work: https://auto.howstuffworks.com/differential.htm\n\n#HowItTicks #differential #cars #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

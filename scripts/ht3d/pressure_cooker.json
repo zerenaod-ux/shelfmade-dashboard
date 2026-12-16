@@ -1,0 +1,47 @@
+{
+ "topic": "pressure_cooker",
+ "title": "Why a Pressure Cooker Beats Boiling Water",
+ "style": "build",
+ "beats": [
+  {
+   "action": "pot",
+   "say": "Water in a pot. So you heat it to cook beans."
+  },
+  {
+   "action": "fail_stuck",
+   "say": "But the water stops getting hotter at one hundred degrees. It just turns to steam and leaves."
+  },
+  {
+   "action": "lid",
+   "say": "So you lock on a lid with a rubber seal. Now the steam is trapped."
+  },
+  {
+   "action": "fail_boom",
+   "say": "But the pressure keeps climbing, and the lid starts to shake."
+  },
+  {
+   "action": "valve",
+   "say": "So you add a heavy little weight on a tiny vent. When pressure gets too high, it lifts and lets some steam out."
+  },
+  {
+   "action": "hotter",
+   "say": "The trapped steam squeezes the water, so now it only boils at about one hundred twenty degrees."
+  },
+  {
+   "action": "done",
+   "say": "Hotter water, way faster cooking. That's the pressure valve."
+  },
+  {
+   "action": "loop",
+   "say": "Squeeze the water and it gets hotter before it boils. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "done",
+   "word": "pressure valve"
+  }
+ ],
+ "description": "Water's boiling point depends on pressure. A pressure cooker seals steam inside with a gasketed lid, raising the pressure to about 1 bar (15 psi) above atmospheric, at which water boils at roughly 120 degrees C instead of 100. A weighted valve or spring regulator vents steam to hold that pressure, and safety valves release it if the vent blocks. The hotter water cooks food much faster. Built from zero: pot, sealed lid, weighted valve.\n\nSources:\nWikipedia, Pressure cooking: https://en.wikipedia.org/wiki/Pressure_cooking\nHyperPhysics, Pressure cooker: http://hyperphysics.phy-astr.gsu.edu/hbase/thermo/precook.html\n\n#HowItTicks #pressurecooker #physics #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

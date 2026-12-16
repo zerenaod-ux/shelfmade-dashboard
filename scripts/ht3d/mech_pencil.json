@@ -1,0 +1,18 @@
+{
+ "topic": "mech_pencil",
+ "title": "Why Pencil Lead Never Slips Back In",
+ "style": "build",
+ "beats": [
+  {"action": "tube", "say": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube."},
+  {"action": "fail_slide", "say": "But press it on paper, and it slides right back up inside. No line at all."},
+  {"action": "jaws", "say": "So you add three tiny jaws that pinch the lead, and a ring that squeezes the jaws shut."},
+  {"action": "grip", "say": "Now when you write, the lead pushes up, and the ring keeps the jaws clamped tight."},
+  {"action": "fail_stuck", "say": "But when the lead wears down, you can't get more out. The jaws never let go."},
+  {"action": "click", "say": "So the button pushes the jaws forward. They slide out of the ring, spring open, and let the lead go."},
+  {"action": "rubber", "say": "A rubber grip at the tip holds the lead still, while a spring pulls the jaws back to bite higher up. That's the clutch."},
+  {"action": "loop", "say": "It never slips back. It only climbs down. Which is why"}
+ ],
+ "keywords": [{"beat": "rubber", "word": "clutch"}],
+ "description": "A mechanical pencil grips its lead with a clutch: three small jaws held shut by a ring. Writing pushes the lead up, but the ring keeps the jaws clamped. Each click pushes the jaws forward out of the ring so they open; a rubber lead retainer at the tip holds the lead while a spring pulls the jaws back to grip higher up, so the lead moves down a little with every click. Built from zero: tube, jaws, ring, button, rubber retainer, spring.\n\nSources:\nWikipedia, Mechanical pencil: https://en.wikipedia.org/wiki/Mechanical_pencil\nUS Patent 2528328, Clutch mechanism for mechanical pencils: https://patents.google.com/patent/US2528328\n\n#HowItTicks #pencil #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending. Pencil shown about 3x real size so the lead and jaws read on a phone."
+}

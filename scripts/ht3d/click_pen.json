@@ -1,0 +1,18 @@
+{
+ "topic": "click_pen",
+ "title": "Why a Click Pen Remembers Up and Down",
+ "style": "build",
+ "beats": [
+  {"action": "tube", "say": "A pen should hide its tip in your pocket and show it when you write. So you put the ink tube on a spring inside a barrel."},
+  {"action": "push", "say": "Push the top, and the tip comes out."},
+  {"action": "fail_up", "say": "But let go, and the spring shoots it straight back in. Good luck writing."},
+  {"action": "hook", "say": "So you add a little hook that holds it down. Click. It stays out."},
+  {"action": "fail_stuck", "say": "But now it never goes back in. It leaks right into your shirt pocket."},
+  {"action": "cam", "say": "So you swap the hook for a small cam with ribs. Each click, the slanted teeth on the button twist it one step."},
+  {"action": "notches", "say": "Its ribs land on a short notch, then a long one. Short notch, tip out. Long notch, tip in. That's the rotating cam."},
+  {"action": "loop", "say": "It never remembered anything. It just turned. Which is why"}
+ ],
+ "keywords": [{"beat": "notches", "word": "rotating cam"}],
+ "description": "A click pen doesn't remember whether its tip is out. Each click, slanted teeth on the button twist a small rotating cam one step. Its ribs then rest on a short notch (tip held out) or drop into a long notch (the spring pulls the tip back in). Built from zero: barrel, spring, a hook that fails, then the rotating cam.\n\nSources:\nMake: Magazine, How Does a Retractable Pen Work?: https://makezine.com/article/craft/retractable-pen-work/\nHackaday, How retractable pens work: https://hackaday.com/2015/09/22/how-retractable-pens-work\nUS Patent 5871296, Clicking-type writing implement: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5871296\n\n#HowItTicks #pen #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

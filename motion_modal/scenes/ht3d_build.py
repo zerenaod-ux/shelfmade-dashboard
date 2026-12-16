@@ -1,0 +1,132 @@
+"""How It Ticks 3D, build-from-zero kit (2026-12-16): shared helpers for the build-style films (the style the owner picked
+on the vacuum film: realistic shiny studio look, no people or hands, one set, parts pop in as the story builds them, two
+funny fails, a camera shot per beat, no subtitles, a loop ending). A film module = its objects + update(t) + one SHOTS dict
+keyed by beat name. Every value is a function of time, so any frame range renders on its own."""
+import math
+from ht3d_common import *  # noqa: F401,F403
+
+
+def pop(t, t0, d=.4):
+    """0 before t0, then a springy 0 -> 1 (ease-out-back) over d seconds."""
+    if t < t0: return 0.
+    u = min((t - t0) / d, 1.); c1 = 1.70158; c3 = c1 + 1
+    return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2
+
+
+def show(o, s, base=(1, 1, 1)):
+    o.hide_render = s <= 1e-3
+    o.scale = tuple(max(s, 1e-3) * b for b in base)
+
+
+def rnd(i, k=0):
+    s = math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - math.floor(s)
+
+
+def empty(name, loc=(0, 0, 0), parent=None):
+    e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e); e.location = loc
+    if parent: e.parent = parent; e.matrix_parent_inverse = Matrix()
+    return e
+
+
+def group(name, loc, objs, parent=None):
+    """An empty at loc holding objs (built in world space, unrotated parents only): pop or move the whole part at once."""
+    g = empty(name, loc, parent)
+    for o in objs:
+        o.location = Vector(o.location) - Vector(loc); o.parent = g; o.matrix_parent_inverse = Matrix()
+    return g
+
+
+def adopt(o, parent, loc=None):
+    o.parent = parent; o.matrix_parent_inverse = Matrix()
+    if loc is not None: o.location = loc
+    return o
+
+
+def gear(name, loc, r, teeth, th, m, axis='y', tooth=None):
+    """A spur gear as an empty (spin it about its local z). axis: which world axis the gear's shaft points along."""
+    rot = {'x': (0, math.radians(90), 0), 'y': (math.radians(90), 0, 0), 'z': (0, 0, 0)}[axis]
+    g = empty(name, loc); g.rotation_mode = 'XYZ'; g.rotation_euler = rot
+    spin = empty(name + '_spin', (0, 0, 0), g)
+    adopt(cyl(name + '_disc', (0, 0, 0), r * .86, th, m, verts=64, bevel=th * .15), spin)
+    adopt(cyl(name + '_hub', (0, 0, 0), r * .22, th * 1.4, m, verts=32), spin)
+    tw = tooth or (2 * math.pi * r / teeth * .5)
+    for k in range(teeth):
+        a = 2 * math.pi * k / teeth
+        t = box(name + '_tooth%d' % k, (r * .93 * math.cos(a), r * .93 * math.sin(a), 0), (r * .16, tw, th), m, th * .1, 0, rot=(0, 0, a))
+        adopt(t, spin, (r * .93 * math.cos(a), r * .93 * math.sin(a), 0))
+    return g, spin
+
+
+def coil(name, r, length, turns, wire, m, axis='z'):
+    """A coil spring along local +z from 0 to length (scale z to squash it). Returns the curve object."""
+    pts = []
+    n = int(turns * 24)
+    for i in range(n + 1):
+        a = 2 * math.pi * turns * i / n; pts.append((r * math.cos(a), r * math.sin(a), length * i / n))
+    o = tube(name, pts, wire, m)
+    if axis == 'x': o.rotation_euler = (0, math.radians(90), 0)
+    if axis == 'y': o.rotation_euler = (math.radians(-90), 0, 0)
+    return o
+
+
+def poly(pts):
+    pts = [Vector(p) for p in pts]; L = [0.]
+    for a, b in zip(pts, pts[1:]): L.append(L[-1] + (b - a).length)
+    return pts, L
+
+
+def along(path, u):
+    pts, L = path; s = max(0., min(1., u)) * L[-1]
+    for i in range(len(pts) - 1):
+        if s <= L[i + 1] or i == len(pts) - 2:
+            k = (s - L[i]) / max(L[i + 1] - L[i], 1e-9); return pts[i].lerp(pts[i + 1], min(k, 1.)), (pts[i + 1] - pts[i]).normalized()
+
+
+def dots(name, n, m, r=1., segs=10):
+    return [ball('%s%d' % (name, i), m, segs, r) for i in range(n)]
+
+
+def stream(objs, t, path, rate, size, on=1., spread=.0, k=30):
+    """Air, water or ink particles flowing along a path; on (0..1) fades the whole stream."""
+    for i, o in enumerate(objs):
+        if on < .03: show(o, 0); continue
+        u = (t * rate + rnd(i, k)) % 1.
+        p, d = along(path, u)
+        o.location = p + Vector(((rnd(i, k + 1) - .5) * spread, (rnd(i, k + 2) - .5) * spread, (rnd(i, k + 3) - .5) * spread))
+        o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('X', 'Z')
+        f = ss(u / .08) * ss((1 - u) / .12) * on
+        show(o, f, size)
+
+
+def angle(t, f, step=48):
+    """Integral of an angular speed function f(t) (rad/s) from 0 to t: smooth spin that speeds up and slows down."""
+    n = int(t * step); return sum(f(i / step) for i in range(n)) / step + f(t) * (t - n / step)
+
+
+def wobble(t, t0, dur=1.2, amt=.06, f=9.):
+    """A short shake after a fail (decays to 0)."""
+    if t < t0 or t > t0 + dur: return 0.
+    e = t - t0; return amt * math.sin(e * f * 2 * math.pi) * (1 - e / dur)
+
+
+def film_camera(sc, fstop=6.):
+    return camera(sc, fstop)
+
+
+def beat_plan(at, order, end):
+    """Camera plan: one shot per beat (named like the beat), hard cut at each beat start, the last beat holds to the end."""
+    plan = []
+    for b in order:
+        plan += [(at(b, 0), b), (at(b, 1), b)]
+    plan.append((end + 1, order[-1]))
+    return plan
+
+
+def move_cam(cam, tgt, plan, shots, t):
+    pos, look, lens = plan_camera(plan, shots, t)
+    d = (pos - look).length; cam.location = pos + breathe(t, d); tgt.location = look; cam.data.lens = lens
+
+
+def shot(at, b, p0, p1, look, lens0, lens1=None):
+    """A slow dolly that lasts exactly the beat b."""
+    return dolly(p0, p1, look, at(b, 0), at(b, 1), lens0, lens1)

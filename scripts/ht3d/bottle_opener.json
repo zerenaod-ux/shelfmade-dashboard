@@ -1,0 +1,47 @@
+{
+ "topic": "bottle_opener",
+ "title": "Why a Bottle Opener Needs That Little Lip",
+ "style": "build",
+ "beats": [
+  {
+   "action": "cap",
+   "say": "A bottle cap is a steel lid with twenty-one little teeth crimped around the glass. So you try to pull it off."
+  },
+  {
+   "action": "fail_pull",
+   "say": "But your grip slides right off. The teeth hold on way harder than you can pull."
+  },
+  {
+   "action": "bar",
+   "say": "So you grab a flat steel bar and push one end under the edge."
+  },
+  {
+   "action": "fail_slip",
+   "say": "But it just slips off the round cap. There's nothing to push against."
+  },
+  {
+   "action": "lip",
+   "say": "So you add a little lip that hooks under the edge, and a top that rests on the cap."
+  },
+  {
+   "action": "lever",
+   "say": "Now the cap top is the pivot. Your hand moves far, the lip moves a tiny bit, with way more force."
+  },
+  {
+   "action": "pop",
+   "say": "The teeth bend up one by one, and the cap pops off. That's a lever."
+  },
+  {
+   "action": "loop",
+   "say": "A long handle, a short hook, a pivot in between. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "pop",
+   "word": "lever"
+  }
+ ],
+ "description": "A bottle opener is a lever. The lip hooks under the edge of the crimped crown cap while the opener rests on the cap top, which becomes the pivot. A long handle and a short distance to the lip multiply your force, enough to bend the cap's crimped teeth open. Built from zero: cap, bar, lip, pivot, handle.\n\nSources:\nWikipedia, Bottle opener: https://en.wikipedia.org/wiki/Bottle_opener\nWikipedia, Bottle cap (crown cork, 21 flutes): https://en.wikipedia.org/wiki/Bottle_cap\nWikipedia, Lever: https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #bottleopener #lever #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

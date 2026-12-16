@@ -1,0 +1,47 @@
+{
+ "topic": "pocket_knife",
+ "title": "Why a Pocket Knife Can't Snap Shut",
+ "style": "build",
+ "beats": [
+  {
+   "action": "hinge",
+   "say": "A blade on a pivot inside a handle. So you can fold it away in your pocket."
+  },
+  {
+   "action": "fail_fold",
+   "say": "But push on the blade while cutting, and it folds right back toward your fingers."
+  },
+  {
+   "action": "wedge",
+   "say": "So you jam a little wedge behind the blade."
+  },
+  {
+   "action": "fail_lost",
+   "say": "But it falls out and gets lost the first day."
+  },
+  {
+   "action": "liner",
+   "say": "So you cut a strip into the steel liner inside the handle and bend it inward a little."
+  },
+  {
+   "action": "snap",
+   "say": "When the blade opens, the strip springs sideways and slides in right behind it."
+  },
+  {
+   "action": "lock",
+   "say": "Now pushing the blade just pushes on the strip. It can't fold. That's a liner lock."
+  },
+  {
+   "action": "loop",
+   "say": "To close it, you push the strip aside with your thumb. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "lock",
+   "word": "liner lock"
+  }
+ ],
+ "description": "A liner lock knife has a section of the steel handle liner cut and bent inward to act as a leaf spring. When the blade swings fully open, the spring arm moves sideways behind the blade's tang, so any closing force presses against the end of the liner instead of folding the blade. Pushing the liner aside releases it. Built from zero: blade, pivot, handle, bent liner spring.\n\nSources:\nWikipedia, Liner lock: https://en.wikipedia.org/wiki/Liner_lock\nWikipedia, Pocketknife (locking blades): https://en.wikipedia.org/wiki/Pocketknife\n\n#HowItTicks #pocketknife #engineering #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

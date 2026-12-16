@@ -1,0 +1,47 @@
+{
+ "topic": "roller_blind",
+ "title": "Why a Roller Blind Stops Where You Let Go",
+ "style": "build",
+ "beats": [
+  {
+   "action": "roll",
+   "say": "A sheet of fabric rolled on a tube. So you pull it down over the window."
+  },
+  {
+   "action": "fail_drop",
+   "say": "But let go and it unrolls all the way to the floor."
+  },
+  {
+   "action": "spring",
+   "say": "So you hide a long spring inside the tube. Pulling down winds it tighter."
+  },
+  {
+   "action": "fail_snap",
+   "say": "But now it shoots straight back up the moment you let go. Bang."
+  },
+  {
+   "action": "pawl",
+   "say": "So you add a little latch on the end that drops into notches when the tube turns slowly."
+  },
+  {
+   "action": "hold",
+   "say": "Now let go gently, the latch catches, and the blind stays put."
+  },
+  {
+   "action": "tug",
+   "say": "Give it a quick tug, the tube spins fast, the latch gets flung out of the way, and it rolls up. That's the ratchet."
+  },
+  {
+   "action": "loop",
+   "say": "Slow means stop. Fast means go. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "tug",
+   "word": "ratchet"
+  }
+ ],
+ "description": "A spring roller blind has a coiled spring inside the roller that winds tighter as the blind is pulled down. A pawl on the end of the roller drops into ratchet notches when the roller turns slowly, holding the blind in place. A quick tug spins the roller fast enough that centrifugal effect keeps the pawl away from the notches, so the spring rolls the blind up. Built from zero: roller, spring, pawl, ratchet.\n\nSources:\nEngineer Fix, How pull-down window shades work: https://engineerfix.com/how-do-pull-down-window-shades-work/\nWikipedia, Window blind: https://en.wikipedia.org/wiki/Window_blind\n\n#HowItTicks #rollerblind #ratchet #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}

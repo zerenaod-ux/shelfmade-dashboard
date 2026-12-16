@@ -1,0 +1,47 @@
+{
+ "topic": "spinning_top",
+ "title": "Why a Spinning Top Refuses to Fall",
+ "style": "build",
+ "beats": [
+  {
+   "action": "top",
+   "say": "A wooden cone on a sharp point. So you stand it up on the table."
+  },
+  {
+   "action": "fail_fall",
+   "say": "But it falls over instantly. The point is way too small to balance on."
+  },
+  {
+   "action": "spin",
+   "say": "So you spin it, fast."
+  },
+  {
+   "action": "stand",
+   "say": "And now it stands up. A spinning thing fights any push that tries to tip its axis."
+  },
+  {
+   "action": "precess",
+   "say": "Gravity still pulls, but instead of falling, the top just leans and slowly circles."
+  },
+  {
+   "action": "fail_slow",
+   "say": "But friction at the point keeps stealing speed. It wobbles more and more, and down it goes."
+  },
+  {
+   "action": "spin_again",
+   "say": "So you spin it again. That's angular momentum."
+  },
+  {
+   "action": "loop",
+   "say": "It isn't balanced. It's too busy spinning to fall. Which is why"
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "spin_again",
+   "word": "angular momentum"
+  }
+ ],
+ "description": "A spinning top has angular momentum along its axis. When gravity tries to tip it over, the resulting torque changes the direction of that angular momentum sideways instead, so the top precesses (its axis slowly circles) rather than falling. Friction at the tip and air drag gradually slow the spin; as it slows the wobble grows until the top falls. Built from zero: cone, point, spin.\n\nSources:\nWikipedia, Top: https://en.wikipedia.org/wiki/Top\nWikipedia, Precession: https://en.wikipedia.org/wiki/Precession\nWikipedia, Angular momentum: https://en.wikipedia.org/wiki/Angular_momentum\n\n#HowItTicks #spinningtop #physics #howthingswork #engineering #science",
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+}
