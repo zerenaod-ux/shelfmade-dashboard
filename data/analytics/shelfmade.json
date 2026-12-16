@@ -17,7 +17,7 @@
    "avgSeconds": 15,
    "avgPercent": 59.81000000000001,
    "subsGained": 3,
-   "engagedPct": 42.7
+   "engagedPct": 42.5
   },
   {
    "id": "BMne6TFjLpk",
@@ -363,7 +363,11 @@
    "privacy": "public",
    "views": 47,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 12,
+   "avgPercent": 26.86,
+   "subsGained": 0,
+   "engagedPct": 8.5
   },
   {
    "id": "88SeG1rSwzc",
@@ -766,10 +770,10 @@
    "views": 30,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 20,
-   "avgPercent": 37.25,
+   "avgSeconds": 18,
+   "avgPercent": 34.64,
    "subsGained": 0,
-   "engagedPct": 27.6
+   "engagedPct": 30.0
   },
   {
    "id": "D3aLO1j24s8",
@@ -1339,7 +1343,11 @@
    "privacy": "public",
    "views": 12,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 25,
+   "avgPercent": 4.68,
+   "subsGained": 0,
+   "engagedPct": 60.0
   },
   {
    "id": "BBgga4igaVo",
@@ -1724,6 +1732,16 @@
    "avgPercent": 0,
    "subsGained": 0,
    "engagedPct": 0.0
+  },
+  {
+   "id": "7p-tIgNnXas",
+   "title": "Seneca: Give Without Expecting Return \ud83c\udf81",
+   "published": "2026-12-16T18:04:50Z",
+   "duration": "PT46S",
+   "privacy": "public",
+   "views": 6,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "GwLgOSLtoJs",
@@ -2230,6 +2248,20 @@
    "engagedPct": 0.0
   },
   {
+   "id": "JlR5Qt1ALk8",
+   "title": "Do duties unlock higher virtues?",
+   "published": "2026-11-08T03:01:43Z",
+   "duration": "PT34S",
+   "privacy": "public",
+   "views": 3,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0,
+   "engagedPct": 0.0
+  },
+  {
    "id": "eimcxgtfNtc",
    "title": "Are philosophers secretly self\u2011deceived?",
    "published": "2026-10-17T15:03:20Z",
@@ -2408,8 +2440,8 @@
    "views": 2,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 7,
-   "avgPercent": 1.76,
+   "avgSeconds": 19,
+   "avgPercent": 4.71,
    "subsGained": 0,
    "engagedPct": 100.0
   },
@@ -2426,20 +2458,6 @@
    "avgPercent": 71.92,
    "subsGained": 0,
    "engagedPct": 100.0
-  },
-  {
-   "id": "qreV4UF_HS4",
-   "title": "The Character of Man, Theophrastus' greatest work, was begun on his ninetieth birthday",
-   "published": "2026-11-10T18:04:55Z",
-   "duration": "PT43S",
-   "privacy": "public",
-   "views": 2,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
   },
   {
    "id": "lX71jEZ8QNg",
@@ -2945,11 +2963,7 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": null
+   "comments": 1
   },
   {
    "id": "kUoGL2GChQM",
@@ -2989,11 +3003,7 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": null
+   "comments": 1
   },
   {
    "id": "Fr2eN7YNd_4",
