@@ -1,0 +1,18 @@
+name: ht3d-daily
+# How It Ticks 3D: start the next queued film render by itself, twice a day (owner 2026-12-16: 3 to 4 videos a day
+# automatically). One render at a time; each takes about 2 to 3 hours on free CPU. Delivery to the review app is
+# content-engine ht3d-cpu-deliver. Never posts.
+on:
+  schedule:
+    - cron: '23 8,20 * * *'   # 2:23 AM and 2:23 PM CT
+  workflow_dispatch:
+permissions: {actions: write, contents: read}
+concurrency: {group: ht3d-daily, cancel-in-progress: false}
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: python tools/ht3d_daily.py

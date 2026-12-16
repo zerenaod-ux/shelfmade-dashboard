@@ -1,0 +1,51 @@
+"""How It Ticks 3D: start the next film render on free GitHub CPU by itself (owner 2026-12-16: "3 to 4 videos every day
+automatically"). Before this, 3D films were started by hand, so only 1 a day reached the review app.
+
+Each run (2 a day, ht3d-daily.yml): if no ht3d-film-cpu render is running or queued, pick the first topic in
+content-engine data/scenes/ht3d-cpu-queue.json that is not delivered and has no finished "(CPU)" release here, check its
+script and scene exist, and start ht3d-film-cpu for it. content-engine ht3d-cpu-deliver (every 30 min) then checks the
+film and opens the review card. Never posts anything. Usage: python tools/ht3d_daily.py [--dry]"""
+import json, os, subprocess, sys
+from pathlib import Path
+
+REPO = os.environ.get('GITHUB_REPOSITORY', 'zerenaod-ux/shelfmade-dashboard')
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def gh(*a):
+    return subprocess.run(['gh', *a], check=True, capture_output=True, text=True).stdout
+
+
+def main(dry=False):
+    runs = json.loads(gh('api', f'repos/{REPO}/actions/workflows/ht3d-film-cpu.yml/runs?per_page=10'))['workflow_runs']
+    busy = [r['id'] for r in runs if r['status'] in ('queued', 'in_progress', 'waiting', 'requested', 'pending')]
+    if busy:
+        print('a 3D render is already running:', busy); return 0
+    q = json.loads(gh('api', '-H', 'Accept: application/vnd.github.raw',
+                      'repos/zerenaod-ux/content-engine/contents/data/scenes/ht3d-cpu-queue.json?ref=main'))
+    rels = json.loads(gh('api', f'repos/{REPO}/releases?per_page=100'))
+    done = {r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '' for r in rels
+            if r['tag_name'].startswith('ht3d-') and not r['tag_name'].startswith('ht3d-cpucheck') and '(CPU)' in (r.get('name') or '')}
+    pending = []
+    for f in q['films']:
+        t = f['topic']
+        if f.get('delivered') or f.get('skip') or f.get('problem'):
+            continue
+        if any(r['tag_name'].startswith(f'ht3d-{t}-') and '(CPU)' in (r.get('name') or '') for r in rels):
+            continue
+        if not (ROOT / 'scripts' / 'ht3d' / f'{t}.json').is_file() or not (ROOT / 'motion_modal' / 'scenes' / f'{t}.py').is_file():
+            print('skip, script or scene missing:', t); continue
+        pending.append((t, f.get('title')))
+    if pending:
+        first, rest = pending[0][0], [t for t, _ in pending[1:3]]   # a chain of up to 3 films, one after another
+        print('next 3D films:', first, rest)
+        if not dry:
+            gh('api', '-X', 'POST', f'repos/{REPO}/actions/workflows/ht3d-film-cpu.yml/dispatches', '-f', 'ref=master',
+               '-f', f'inputs[topic]={first}', '-f', 'inputs[samples]=40', '-f', 'inputs[chunks]=14', '-f', f"inputs[next]={','.join(rest)}")
+        return 0
+    print('nothing left in the 3D queue: new scenes are needed (scripts/ht3d/<topic>.json + motion_modal/scenes/<topic>.py)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main('--dry' in sys.argv))
