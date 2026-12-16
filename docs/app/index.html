@@ -326,6 +326,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
       <div class="tile"><b id="k-health">–</b><span>Status</span></div>
     </div>
     <button class="btnline pri" data-go="health" type="button">Publishing status · YouTube, TikTok, Instagram ›</button>
+    <div id="h-morning"></div>
     <div id="h-ap"></div>
     <div id="sys-switch" role="tablist" aria-label="Choose a system">
       <button type="button" data-sys="all" class="on"><i></i>All</button>
@@ -768,10 +769,30 @@ function loadHome(){
      $('sub').textContent=days.length?('Numbers from '+days[days.length-1]):'No numbers yet';
      box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys();cache.home=1})
    .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
+  loadMorning();
   apBanner($('h-ap'));
   loadScore();
   updateReviewCounts();
   jget(RAW+'publish/selfcheck.json').then(function(c){$('k-health').textContent=c?(c.level==='ok'?'OK':'Check'):'?'});
+}
+
+/* 2026-12-16 owner: "every morning at 6 I check all six systems, restart anything that failed, and put a one-card summary
+   in your Studio app". Built by morning-check.yml (tools/morning_check.py) into docs/app/status/morning.json. */
+function loadMorning(){
+  var box=$('h-morning');if(!box)return;
+  jget(RAW+'docs/app/status/morning.json?'+Date.now()).then(function(m){
+    box.textContent='';if(!m)return;
+    var c=el('div','banner');c.style.setProperty('--c',m.ok?'var(--ok)':'var(--bad)');
+    var hd=el('b','',(m.ok?'✔ Morning check: all systems fine':'⚠ Morning check: needs a look'));c.appendChild(hd);
+    c.appendChild(el('p','muted',m.at+(m.restarted?' · restarted '+m.restarted+' failed job'+(m.restarted>1?'s':''):'')+' · '+m.posts_today+' post'+(m.posts_today==1?'':'s')+' scheduled today'));
+    (m.systems||[]).forEach(function(x){var r=el('div','');r.style.margin='6px 0';
+      var t=x.missing?'no report yet':x.stale?'report is old':(x.ok?'fine':((x.failed||[]).length+' failed'+((x.stuck||[]).length?', '+x.stuck.length+' stuck':'')));
+      r.appendChild(el('b','',(x.ok?'✔ ':'✖ ')+(x.label||x.repo)+': '));r.appendChild(el('span','',t));
+      (x.failed||[]).forEach(function(f){r.appendChild(el('div','muted','• '+f.workflow+' ('+f.when+'): '+f.note))});
+      (x.stuck||[]).forEach(function(w){r.appendChild(el('div','muted','• '+w+': waiting in GitHub’s queue over 2 hours'))});
+      c.appendChild(r)});
+    c.appendChild(el('p','muted','Scanner runs on the Mac: see the Scanner tab.'));
+    box.appendChild(c)}).catch(function(){});
 }
 
 /* Daily scorecard: views and likes each new YouTube video had at 24 hours, by system and style. Built by public_stats.py. */

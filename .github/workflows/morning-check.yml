@@ -1,0 +1,27 @@
+name: morning-check
+# Owner 2026-12-16: every morning about 6 AM CT, check all systems, restart failed production runs once, and show one
+# "Morning check" card on the Studio app Home (docs/app/status/morning.json). content-engine, geary-town and Eri-Doodles
+# run their own check at 10:40 UTC and leave their status in content-engine data/status/; this joins them. tools/morning_check.py
+on:
+  schedule:
+    - cron: '52 10 * * *'
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: morning-check, cancel-in-progress: false}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          python tools/morning_check.py own /tmp/morning-own.json 'publish/state*.json'
+          python tools/morning_check.py join docs/app/status/morning.json
+      - run: |
+          git config user.name 'morning-check'; git config user.email 'bot@users.noreply.github.com'
+          git add -f docs/app/status/morning.json; git diff --cached --quiet && exit 0
+          git commit -qm "morning check"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
