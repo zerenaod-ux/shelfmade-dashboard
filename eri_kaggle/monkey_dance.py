@@ -11,6 +11,45 @@ os.makedirs('/kaggle/working/out', exist_ok=True)
 os.environ['HF_HOME'] = '/tmp/hf'; os.environ['HF_HUB_ENABLE_HF_TRANSFER'] = '1'
 subprocess.run('pip install -q -U "git+https://github.com/huggingface/diffusers@refs/pull/14412/head" transformers accelerate bitsandbytes hf_transfer '
                'sentencepiece protobuf imageio imageio-ffmpeg ftfy 2>&1 | tail -2', shell=True)
+# 2026-12-15: the pipeline imports decord, which has no wheel for Kaggle's Python 3.13. A small stand-in reads the
+# (already resized) driving clip with imageio-ffmpeg and offers the few decord calls the pipeline uses.
+os.makedirs('/tmp/shim', exist_ok=True)
+open('/tmp/shim/decord.py', 'w').write(r'''
+import numpy as np
+_BRIDGE = 'native'
+class _NDArray(np.ndarray):
+    def asnumpy(self): return np.asarray(self)
+def _wrap(a):
+    if _BRIDGE == 'torch':
+        import torch; return torch.from_numpy(np.ascontiguousarray(a))
+    return np.ascontiguousarray(a).view(_NDArray)
+class _Ctx:
+    def __init__(self, i=0): self.i = i
+def cpu(i=0): return _Ctx(i)
+def gpu(i=0): return _Ctx(i)
+class _Bridge:
+    @staticmethod
+    def set_bridge(b):
+        global _BRIDGE; _BRIDGE = b
+bridge = _Bridge()
+def set_bridge(b): _Bridge.set_bridge(b)
+class VideoReader:
+    def __init__(self, path, ctx=None, width=-1, height=-1, num_threads=0, **kw):
+        import imageio_ffmpeg
+        g = imageio_ffmpeg.read_frames(str(path)); meta = next(g)
+        w, h = meta['size']; self._fps = float(meta.get('fps') or 16)
+        fr = [np.frombuffer(b, np.uint8).reshape(h, w, 3) for b in g]
+        if width > 0 and height > 0 and (width, height) != (w, h):
+            from PIL import Image
+            fr = [np.asarray(Image.fromarray(f).resize((width, height))) for f in fr]
+        self._f = np.stack(fr)
+    def __len__(self): return len(self._f)
+    def __getitem__(self, i): return _wrap(self._f[i])
+    def get_batch(self, idx): return _wrap(self._f[list(np.asarray(idx).reshape(-1).tolist())])
+    def get_avg_fps(self): return self._fps
+    def seek(self, i): pass
+''')
+sys.path.insert(0, '/tmp/shim')
 import torch
 log('gpus', torch.cuda.device_count(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
 IN = os.path.dirname(sorted(glob.glob('/kaggle/input/**/ref.png', recursive=True))[0]); log('input', IN, os.listdir(IN))
