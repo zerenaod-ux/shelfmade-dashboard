@@ -1,7 +1,7 @@
 {
- "updated": 1797273652,
- "measured_posts": 41,
- "avg_views": 17.0,
+ "updated": 1797404517,
+ "measured_posts": 40,
+ "avg_views": 17.4,
  "per_type": {
   "contrarian": {
    "posts": 4,
@@ -9,11 +9,11 @@
   },
   "author": {
    "posts": 14,
-   "avg": 17.6
+   "avg": 17.7
   },
   "warning": {
-   "posts": 6,
-   "avg": 21.5
+   "posts": 5,
+   "avg": 25.0
   },
   "myth": {
    "posts": 5,
@@ -32,11 +32,11 @@
  "weights": {
   "quote": 1.0,
   "contrarian": 1.0,
-  "warning": 1.264,
+  "warning": 1.132,
   "myth": 1.0,
   "sting": 1.0,
-  "curiosity": 0.485,
-  "author": 1.033
+  "curiosity": 0.476,
+  "author": 1.027
  },
  "source": "github youtube analytics"
 }

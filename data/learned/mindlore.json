@@ -1,46 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Focus hooks on hyper-relatable everyday micro-behaviors and somatic sensations (e.g., staring into the fridge, warm cheeks, earworms, doorway forgetting).",
-   "Use direct second-person 'Why You [Verb]' formulations that promise an immediate, concrete biological or psychological explanation.",
-   "Pair specific, mundane physical reactions with emotional payoff (e.g., small mistakes causing heavy guilt, panic making mouth dry).",
-   "Anchor public-domain source material invisibly beneath practical everyday phenomena rather than leading with historical context."
+   "Frame titles around ultra-relatable physical or visceral sensations (e.g., 'Warm Chest', 'Old Scents', 'Stare Inside Fridge') that explain everyday human quirks.",
+   "Use the explicit 'Why [Specific Everyday Behavior] [Physical Outcome]' title format, opening with concrete, visual scenarios.",
+   "Keep scripts tightly paced around standard short length (~30\u201342 seconds) focused on a single psychological mechanism rather than broad academic theories.",
+   "Include expressive visual emojis at the end of titles to boost clickability on mobile feeds."
   ],
   "avoid": [
-   "Avoid academic book titles, historical authors, or archival citations (e.g., M\u00fcnsterberg, 1890 blueprints, book subtitles) in titles and hooks.",
-   "Avoid vague, abstract philosophical questions that open with 'Can you...', 'Does your...', or 'Is [concept] a trap?'.",
-   "Avoid impersonal, clinical efficiency or workplace theory topics."
+   "Avoid abstract philosophical questions (e.g., 'Do you truly know yourself?', 'Is self-consciousness a trap?').",
+   "Avoid academic book titles, author citations, or historical references in the title (e.g., 'Munsterberg', '1890 blueprint', 'The Analysis of Mind').",
+   "Avoid vague or overly broad 'Why do we...' questions that lack a specific sensory anchor."
   ],
-  "title_style": "High-velocity titles strictly follow the pattern 'Why You [Perform Specific Mundane Action / Physical Reflex]' punctuated with a single relevant emoji.",
+  "title_style": "Winning titles use a direct 'Why [You/Specific Action] [Physical Sensation/Outcome]' structure with concrete sensory imagery and a relevant emoji.",
   "next_tests": [
-   "Test visceral bodily reflex hooks versus social anxiety quirks (e.g., 'Why Your Voice Cracks Under Pressure' vs. 'Why Eye Contact Feels Dangerous').",
-   "Test tight 25-30 second scripts against 45-50 second scripts using identical 'Why You [Action]' concepts to measure retention spikes."
+   "Test a 30-second versus 45-second version of a video on physical anxiety symptoms ('Why Your Palms Sweat Before Public Speaking').",
+   "Test a 3-part micro-series focusing exclusively on optical/facial phenomena ('Why Eyes Dilate', 'Why Face Flushes', 'Why Jaw Clenches')."
   ],
-  "n": 158,
-  "best_vpd": 66.76,
-  "best_title": "Why You Stare Inside The Fridge \ud83e\uddca"
+  "n": 160,
+  "best_vpd": 216.84,
+  "best_title": "Why Altruism Makes Your Chest Warm \ud83e\udec0"
  },
  "full": {
   "do_more": [
-   "Package long-form videos as structured, authoritative studies (e.g. 'Guided reading' or specific practical subtopics like 'Observation and interpretation') which dominate the highest retention rates (20-44%).",
-   "Explore physical, observable psychology and instincts (Darwin's facial expressions and emotional cues) rather than vague sociological theorizing.",
-   "Frame questions around visceral personal autonomy and internal conflict (e.g. 'Do you choose your face, or does it choose you?').",
-   "Anchor concepts to concrete real-world utility like productivity, efficiency, and direct human behavior."
+   "Focus hooks on internal mental conflict (e.g., holding contradictory beliefs or facial expression feedback loop) rather than general group psychology.",
+   "Use direct personal confrontation titles using 'Do you...?' paired with specific author names in the standard format '| [Author Name]'.",
+   "Target classic public-domain works by Gustave Le Bon or Charles Darwin that tackle visible human features or paradoxical internal thoughts.",
+   "Aim for the standard format length (~42 seconds) which shows higher retainment and engagement compared to ultra-short or dry academic readings."
   ],
   "avoid": [
-   "Generic rhetorical opening hooks that start with 'You notice [x], but why does that happen?' or repetitive crowd psychology themes from Gustave Le Bon.",
-   "Abstract, detached academic questions without personal stakes (e.g. 'Do symbols drive social change?' or 'Why do we accept suggestions?').",
-   "Passive sensory topics that sound like mild cognitive trivia ('Why we notice so little...')."
+   "Avoid meta questions about crowd mentality or group opinion amplification.",
+   "Avoid dry, textbook-style titles like 'Reading X' or vague academic topics like 'What does psychoanalysis say...'.",
+   "Avoid opening scripts with observational intros like 'You notice your opinions shift...'"
   ],
-  "title_style": "Combine a direct existential paradox or authoritative work title with high-stakes personal agency (e.g., 'Book Title \u00b7 Guided reading' or 'Do you choose X, or does it choose you? | Author').",
+  "title_style": "High-performing titles frame a personal, direct question about a specific self-contradiction or physical trait, followed by the author's name (e.g., 'Do you [action/state]? | [Author]').",
   "next_tests": [
-   "Test a 'Guided Reading / Deep Breakdown' format using Darwin's physical biology vs. a direct narrative case study.",
-   "Test an provocative, identity-challenging question hook (e.g., 'Are your habits actually yours?') against a structured academic chapter title.",
-   "Test William James applied to immediate emotional regulation rather than passive attention topics."
+   "Test a Sigmund Freud text focusing on personal self-deception using a direct 'Do you...?' hook.",
+   "Test a William James text focused on physical action driving emotion rather than attention perception."
   ],
-  "n": 43,
-  "best_vpd": 0.61,
-  "best_title": "Psychology: Briefer Course \u00b7 Observation and interpretation \u00b7 Reading 4"
+  "n": 46,
+  "best_vpd": 8.5,
+  "best_title": "Do you hold contradictory beliefs at once? | Gustave Le Bon"
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-16"
 }
