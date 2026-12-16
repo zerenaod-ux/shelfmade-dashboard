@@ -112,6 +112,9 @@ BEAT = 1.4   # punch pace: longest time one framing stays on screen
 def faces(img):
     """Leo (left) and Mia (right) face boxes as (cx, cy, w) in pixels, from OpenCV's free face finder. None if not found."""
     p = HERE / 'haar_face_alt2.xml'   # bundled copy (Intel open source license inside), so any OpenCV build works
+    # 2026-12-16: some OpenCV builds ship without the face finder. Never stop the daily video for that:
+    # fall back to plain framing (owner rule: always keep posting).
+    if not hasattr(cv2, 'CascadeClassifier'): return None, None
     c = cv2.CascadeClassifier(str(p))
     if c.empty(): return None, None
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)

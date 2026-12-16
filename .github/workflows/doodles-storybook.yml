@@ -21,7 +21,7 @@ jobs:
         with: {python-version: '3.11'}
       - run: |
           command -v ffmpeg >/dev/null || { timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
-          pip install --quiet numpy opencv-python-headless soundfile kokoro-onnx==0.6.1 kaggle six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode
+          pip install --quiet numpy "opencv-python-headless>=4.8,<5" soundfile kokoro-onnx==0.6.1 kaggle six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode
       - name: Write today's story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
