@@ -1,28 +1,35 @@
 {
- "updated": "2026-12-15T02:35:39+00:00",
+ "updated": "2026-12-16T03:32:36+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only. Geary Town is not set up yet.",
  "problems": [],
  "groups": {
   "shelfmade": {
    "Older style": {
-    "videos": 2,
-    "views24": 0,
-    "likes24": 0,
-    "avg_views24": 0,
-    "avg_likes24": 0.0
+    "videos": 5,
+    "views24": 41,
+    "likes24": 1,
+    "avg_views24": 8,
+    "avg_likes24": 0.2
    }
   },
   "mindlore": {
    "Older style": {
-    "videos": 1,
-    "views24": 85,
-    "likes24": 0,
-    "avg_views24": 85,
-    "avg_likes24": 0.0
+    "videos": 3,
+    "views24": 627,
+    "likes24": 6,
+    "avg_views24": 209,
+    "avg_likes24": 2.0
    }
   },
   "howitticks": {
+   "3D": {
+    "videos": 1,
+    "views24": 1177,
+    "likes24": 37,
+    "avg_views24": 1177,
+    "avg_likes24": 37.0
+   },
    "Older style": {
     "videos": 2,
     "views24": 1704,
@@ -33,8 +40,8 @@
   },
   "doodles": {
    "Older style": {
-    "videos": 1,
-    "views24": 1,
+    "videos": 2,
+    "views24": 2,
     "likes24": 0,
     "avg_views24": 1,
     "avg_likes24": 0.0
@@ -43,16 +50,124 @@
  },
  "videos": [
   {
-   "id": "Krm0ET9S-sI",
+   "id": "2bOuW9kV2uM",
+   "system": "mindlore",
+   "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
+   "published": "2026-12-16T03:00:55+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 155,
+   "likes_now": 1,
+   "age_h": 0.5
+  },
+  {
+   "id": "xU6ZQGN73rg",
    "system": "shelfmade",
-   "title": "How Arctic Foxes Outsmart Snowstorms \ud83e\udd8a",
-   "published": "2026-12-15T00:00:25+00:00",
+   "title": "Why Your Brain Runs On Batteries \ud83d\udd0b",
+   "published": "2026-12-16T00:00:24+00:00",
    "style": "",
    "views24": null,
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 2.6
+   "age_h": 3.5
+  },
+  {
+   "id": "axN4I2PmMiU",
+   "system": "howitticks",
+   "title": "How a Retractable Dog Leash Works \u2699",
+   "published": "2026-12-15T22:30:21+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 317,
+   "likes_now": 12,
+   "age_h": 5.0
+  },
+  {
+   "id": "fyfThO9IPMA",
+   "system": "doodles",
+   "title": "Leo Tried the Oldest Trick for the Last Cookie \ud83c\udf6a | Leo & Mia",
+   "published": "2026-12-15T19:19:23+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 2,
+   "likes_now": 0,
+   "age_h": 8.2
+  },
+  {
+   "id": "C2DyhzlqRS8",
+   "system": "howitticks",
+   "title": "How a Tiny Ball Makes Your Pen Write \u2699\ufe0f",
+   "published": "2026-12-15T18:21:13+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 1086,
+   "likes_now": 20,
+   "age_h": 9.2
+  },
+  {
+   "id": "hHc-MncaHFU",
+   "system": "gearytown",
+   "title": "Geary and the Five Balloons (Part 2 of 3) #Shorts",
+   "published": "2026-12-15T17:36:48+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 9.9
+  },
+  {
+   "id": "2uPJEppZVAs",
+   "system": "gearytown",
+   "title": "Geary and the Five Balloons (Part 1 of 3) #Shorts",
+   "published": "2026-12-15T17:36:47+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 25,
+   "likes_now": 8,
+   "age_h": 9.9
+  },
+  {
+   "id": "2AfAbMj1b-Y",
+   "system": "gearytown",
+   "title": "Geary and the Five Balloons | Geary Town",
+   "published": "2026-12-15T12:45:35+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 25,
+   "likes_now": 8,
+   "age_h": 14.8
+  },
+  {
+   "id": "-H37SKB1H5U",
+   "system": "shelfmade",
+   "title": "How Arctic Foxes Outsmart Winter \u2744",
+   "published": "2026-12-15T03:02:11+00:00",
+   "style": "",
+   "views24": 40,
+   "likes24": 0,
+   "views_now": 41,
+   "likes_now": 0,
+   "age_h": 24.5
+  },
+  {
+   "id": "Krm0ET9S-sI",
+   "system": "shelfmade",
+   "title": "How Arctic Foxes Outsmart Snowstorms \ud83e\udd8a",
+   "published": "2026-12-15T00:00:25+00:00",
+   "style": "",
+   "views24": 1,
+   "likes24": 1,
+   "views_now": 1,
+   "likes_now": 1,
+   "age_h": 27.5
   },
   {
    "id": "tuC3lDUYUH4",
@@ -60,11 +175,11 @@
    "title": "Why Stress Makes Your Body Freeze \ud83e\uddca",
    "published": "2026-12-14T23:03:39+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 341,
-   "likes_now": 4,
-   "age_h": 3.5
+   "views24": 448,
+   "likes24": 6,
+   "views_now": 472,
+   "likes_now": 6,
+   "age_h": 28.5
   },
   {
    "id": "IQWDAKYzfV8",
@@ -72,11 +187,11 @@
    "title": "Why a Tiny Ball Locks Your Seatbelt \u2699\ufe0f",
    "published": "2026-12-14T18:31:32+00:00",
    "style": "3D",
-   "views24": null,
-   "likes24": null,
-   "views_now": 1160,
+   "views24": 1177,
+   "likes24": 37,
+   "views_now": 1186,
    "likes_now": 37,
-   "age_h": 8.1
+   "age_h": 33.0
   },
   {
    "id": "JRQqIm2kxkM",
@@ -84,11 +199,11 @@
    "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
    "published": "2026-12-14T18:06:51+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 87,
+   "views24": 94,
+   "likes24": 0,
+   "views_now": 98,
    "likes_now": 0,
-   "age_h": 8.5
+   "age_h": 33.4
   },
   {
    "id": "RvjEVFN-7Io",
@@ -96,11 +211,11 @@
    "title": "Why We Overvalue Things We Own \ud83d\ude32",
    "published": "2026-12-14T18:06:30+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 8.5
+   "age_h": 33.4
   },
   {
    "id": "GhT3Xc2QZZU",
@@ -108,11 +223,11 @@
    "title": "How Four Words Ruin Your Day \ud83d\ude31 | Leo & Mia",
    "published": "2026-12-14T18:05:31+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 1,
+   "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 8.5
+   "age_h": 33.5
   },
   {
    "id": "GpOxuyZLIis",
@@ -124,7 +239,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 26.6
+   "age_h": 51.5
   },
   {
    "id": "UKeLPRRr2Gg",
@@ -134,9 +249,9 @@
    "style": "",
    "views24": 85,
    "likes24": 0,
-   "views_now": 97,
+   "views_now": 99,
    "likes_now": 0,
-   "age_h": 27.5
+   "age_h": 52.5
   },
   {
    "id": "Y37nf-Huc2g",
@@ -146,9 +261,9 @@
    "style": "",
    "views24": 787,
    "likes24": 8,
-   "views_now": 920,
-   "likes_now": 9,
-   "age_h": 28.1
+   "views_now": 998,
+   "likes_now": 10,
+   "age_h": 53.0
   },
   {
    "id": "xTtfy1xmuMs",
@@ -158,9 +273,9 @@
    "style": "",
    "views24": 917,
    "likes24": 7,
-   "views_now": 1224,
+   "views_now": 1228,
    "likes_now": 9,
-   "age_h": 32.1
+   "age_h": 57.0
   },
   {
    "id": "kUoGL2GChQM",
@@ -172,7 +287,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 32.5
+   "age_h": 57.5
   },
   {
    "id": "AkDnL9fjADQ",
@@ -184,7 +299,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 32.6
+   "age_h": 57.5
   },
   {
    "id": "Zy1mLQdwmwI",
@@ -196,7 +311,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 47.5
+   "age_h": 72.5
   },
   {
    "id": "zm7AFEO6250",
@@ -206,9 +321,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 349,
+   "views_now": 352,
    "likes_now": 4,
-   "age_h": 47.6
+   "age_h": 72.5
   },
   {
    "id": "Ylxy6FpM934",
@@ -218,9 +333,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 21,
+   "views_now": 26,
    "likes_now": 0,
-   "age_h": 50.6
+   "age_h": 75.5
   },
   {
    "id": "dXn9Os8mL9Q",
@@ -230,9 +345,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
+   "views_now": 12,
    "likes_now": 0,
-   "age_h": 50.6
+   "age_h": 75.5
   },
   {
    "id": "o96uZ9FjGKc",
@@ -242,9 +357,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1225,
+   "views_now": 1227,
    "likes_now": 9,
-   "age_h": 52.1
+   "age_h": 77.0
   },
   {
    "id": "UEF3HL1iAfo",
@@ -256,7 +371,7 @@
    "likes24": null,
    "views_now": 768,
    "likes_now": 3,
-   "age_h": 56.5
+   "age_h": 81.5
   },
   {
    "id": "foN8O9Gq2xI",
@@ -268,7 +383,7 @@
    "likes24": null,
    "views_now": 30,
    "likes_now": 0,
-   "age_h": 56.5
+   "age_h": 81.5
   },
   {
    "id": "MFKXtx0pz0U",
@@ -280,7 +395,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 71.6
+   "age_h": 96.5
   },
   {
    "id": "NPHfhSXtTRk",
@@ -292,7 +407,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 74.6
+   "age_h": 99.5
   },
   {
    "id": "1-RCXZAFSjM",
@@ -304,7 +419,7 @@
    "likes24": null,
    "views_now": 76,
    "likes_now": 0,
-   "age_h": 75.5
+   "age_h": 100.5
   },
   {
    "id": "WN34zQGqZqk",
@@ -314,9 +429,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1202,
+   "views_now": 1203,
    "likes_now": 18,
-   "age_h": 80.1
+   "age_h": 105.0
   },
   {
    "id": "fBFcLCnIka8",
@@ -328,7 +443,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 80.5
+   "age_h": 105.4
   },
   {
    "id": "n76zWeDgRaU",
@@ -340,7 +455,7 @@
    "likes24": null,
    "views_now": 140,
    "likes_now": 1,
-   "age_h": 95.6
+   "age_h": 120.5
   },
   {
    "id": "9c344nTL9GE",
@@ -352,7 +467,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 95.6
+   "age_h": 120.5
   },
   {
    "id": "t-t3lalLYOI",
@@ -364,7 +479,7 @@
    "likes24": null,
    "views_now": 6,
    "likes_now": 0,
-   "age_h": 95.6
+   "age_h": 120.5
   },
   {
    "id": "4iz4lmOgpR4",
@@ -376,7 +491,7 @@
    "likes24": null,
    "views_now": 11,
    "likes_now": 0,
-   "age_h": 98.6
+   "age_h": 123.5
   },
   {
    "id": "YXhEij7lpgo",
@@ -388,7 +503,7 @@
    "likes24": null,
    "views_now": 255,
    "likes_now": 0,
-   "age_h": 99.5
+   "age_h": 124.5
   },
   {
    "id": "qlEOZmhkPGY",
@@ -398,9 +513,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1321,
+   "views_now": 1322,
    "likes_now": 10,
-   "age_h": 100.1
+   "age_h": 125.0
   },
   {
    "id": "SfUXBUPd4Co",
@@ -412,7 +527,7 @@
    "likes24": null,
    "views_now": 1297,
    "likes_now": 19,
-   "age_h": 104.1
+   "age_h": 129.0
   },
   {
    "id": "VrzeqqTVbe8",
@@ -424,7 +539,7 @@
    "likes24": null,
    "views_now": 29,
    "likes_now": 1,
-   "age_h": 104.5
+   "age_h": 129.4
   },
   {
    "id": "aTKr4tEvyyY",
@@ -436,7 +551,7 @@
    "likes24": null,
    "views_now": 15,
    "likes_now": 0,
-   "age_h": 104.5
+   "age_h": 129.4
   },
   {
    "id": "Kv36P_rr7MY",
@@ -448,7 +563,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 104.5
+   "age_h": 129.5
   },
   {
    "id": "8vmKVQcfVqU",
@@ -460,7 +575,7 @@
    "likes24": null,
    "views_now": 32,
    "likes_now": 0,
-   "age_h": 119.6
+   "age_h": 144.5
   },
   {
    "id": "I7-W0BvJbsw",
@@ -472,7 +587,7 @@
    "likes24": null,
    "views_now": 284,
    "likes_now": 3,
-   "age_h": 119.6
+   "age_h": 144.5
   },
   {
    "id": "hKTUgzLLKUo",
@@ -484,7 +599,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 122.6
+   "age_h": 147.5
   },
   {
    "id": "pnp7OZO0fJA",
@@ -496,7 +611,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 122.6
+   "age_h": 147.5
   },
   {
    "id": "35Sy5ej2N88",
@@ -506,9 +621,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1150,
+   "views_now": 1155,
    "likes_now": 9,
-   "age_h": 124.1
+   "age_h": 149.0
   },
   {
    "id": "tF8PAEBV3Yw",
@@ -518,9 +633,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 497,
+   "views_now": 498,
    "likes_now": 2,
-   "age_h": 128.1
+   "age_h": 153.0
   },
   {
    "id": "g89AyIXHR5E",
@@ -532,7 +647,7 @@
    "likes24": null,
    "views_now": 15,
    "likes_now": 0,
-   "age_h": 128.5
+   "age_h": 153.4
   },
   {
    "id": "fRLEmhTG_dg",
@@ -544,7 +659,7 @@
    "likes24": null,
    "views_now": 80,
    "likes_now": 1,
-   "age_h": 128.5
+   "age_h": 153.4
   },
   {
    "id": "EjL5HV6eh3E",
@@ -556,7 +671,7 @@
    "likes24": null,
    "views_now": 27,
    "likes_now": 1,
-   "age_h": 143.6
+   "age_h": 168.5
   },
   {
    "id": "3ULgPsJpiV0",
@@ -568,7 +683,7 @@
    "likes24": null,
    "views_now": 51,
    "likes_now": 1,
-   "age_h": 147.5
+   "age_h": 172.5
   },
   {
    "id": "nNoE-M2z72g",
@@ -580,7 +695,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 152.6
+   "age_h": 177.5
   },
   {
    "id": "vFsgAmS38IQ",
@@ -592,7 +707,7 @@
    "likes24": null,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 200.5
+   "age_h": 225.5
   },
   {
    "id": "p82xPddG5A8",
@@ -604,7 +719,7 @@
    "likes24": null,
    "views_now": 7,
    "likes_now": 2,
-   "age_h": 215.6
+   "age_h": 240.5
   },
   {
    "id": "PrsMpgpwMRc",
@@ -616,7 +731,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 224.5
+   "age_h": 249.5
   },
   {
    "id": "0U7ZPMDMDog",
@@ -628,7 +743,7 @@
    "likes24": null,
    "views_now": 7,
    "likes_now": 1,
-   "age_h": 239.6
+   "age_h": 264.5
   },
   {
    "id": "HEG-NL08T1I",
@@ -640,7 +755,7 @@
    "likes24": null,
    "views_now": 5,
    "likes_now": 1,
-   "age_h": 248.5
+   "age_h": 273.4
   },
   {
    "id": "ZS85CSEvhss",
@@ -650,117 +765,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 16,
+   "views_now": 17,
    "likes_now": 2,
-   "age_h": 263.6
-  },
-  {
-   "id": "uFMFNprmEX8",
-   "system": "doodles",
-   "title": "How Secrets Stress Your Brain \ud83c\udf88 | Leo & Mia",
-   "published": "2026-12-04T00:00:03+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 2,
-   "likes_now": 0,
-   "age_h": 266.6
-  },
-  {
-   "id": "3wIJUofQ6eE",
-   "system": "doodles",
-   "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
-   "published": "2026-12-03T18:06:07+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 267,
-   "likes_now": 4,
-   "age_h": 272.5
-  },
-  {
-   "id": "5x22GJr8m8w",
-   "system": "doodles",
-   "title": "How to Choose Milk or Cereal First \ud83e\udd63 | Leo & Mia",
-   "published": "2026-12-03T03:01:43+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 3,
-   "likes_now": 0,
-   "age_h": 287.6
-  },
-  {
-   "id": "PmEqMr8jHsI",
-   "system": "howitticks",
-   "title": "Why Egg\u2011Beater Blades Spin Faster Than Crank \u2699\ufe0f",
-   "published": "2026-11-28T22:30:38+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 153,
-   "likes_now": 1,
-   "age_h": 388.1
-  },
-  {
-   "id": "RZVpWanR9JU",
-   "system": "howitticks",
-   "title": "Why a Geneva Drive Makes Precise Steps \u2699\ufe0f",
-   "published": "2026-11-27T22:30:42+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 215,
-   "likes_now": 2,
-   "age_h": 412.1
-  },
-  {
-   "id": "im8axSSNA78",
-   "system": "howitticks",
-   "title": "Why a Pin Tumbler Lock Stays Locked \u2699\ufe0f",
-   "published": "2026-11-27T18:31:26+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 231,
-   "likes_now": 5,
-   "age_h": 416.1
-  },
-  {
-   "id": "tIzenlHK2VI",
-   "system": "howitticks",
-   "title": "How a Thermostat Resets When Cooled \u2699\ufe0f",
-   "published": "2026-11-26T18:30:49+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 86,
-   "likes_now": 0,
-   "age_h": 440.1
-  },
-  {
-   "id": "93Ozi-c4XsI",
-   "system": "howitticks",
-   "title": "Why a Ratchet Wrench Stops Backward Motion \u2699\ufe0f",
-   "published": "2026-11-24T22:30:48+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 298,
-   "likes_now": 3,
-   "age_h": 484.1
-  },
-  {
-   "id": "pWnt47bYJm0",
-   "system": "howitticks",
-   "title": "How entry angle controls fiber reflection \u2699\ufe0f",
-   "published": "2026-11-24T18:31:28+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 83,
-   "likes_now": 1,
-   "age_h": 488.1
+   "age_h": 288.5
   }
  ]
 }
