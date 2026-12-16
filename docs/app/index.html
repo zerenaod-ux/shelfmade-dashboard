@@ -812,6 +812,20 @@ function loadToday(){
       if(soon.length)row(false,'Renew soon: '+soon.join('; ')+'.');else if(next)row(true,'Keys fine. Next renewal '+next+'.');
       if(dg&&dg.text){var d=el('details','');d.style.margin='8px 0';var sm=el('summary','','Weekly digest ('+dg.week+')');d.appendChild(sm);var p=el('p','');p.style.whiteSpace='pre-line';p.textContent=dg.text;d.appendChild(p);extra.appendChild(d)}
     });
+    // 2026-12-17 one daily view: each channel's best YouTube video of the last 2 days, and Shorts still at 0 views after 12 h
+    // (a sign the upload is stuck, private or held back). Same scorecard.json as the "First 24 hours" card; read-only.
+    var ch=el('div','');c.appendChild(ch);
+    jget(RAW+'docs/app/scorecard.json?'+Date.now()).then(function(s){
+      if(!s||!s.videos)return;var best=[],zero=[];
+      BR.forEach(function(b){var vs=s.videos.filter(function(v){return v.system===b.k&&v.age_h!=null});
+        var rec=vs.filter(function(v){return v.age_h<=48});
+        if(rec.length){var top=rec.reduce(function(a,v){return (v.views_now||0)>(a.views_now||0)?v:a});best.push(b.n+' '+nf(top.views_now||0))}
+        var z=vs.filter(function(v){return v.age_h>=12&&v.age_h<=72&&!(v.views_now>0)}).length;if(z)zero.push(z+' '+b.n)});
+      function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));
+        var bt=el('button','chip','Open');bt.type='button';bt.style.marginLeft='auto';bt.onclick=function(){var h=$('h-score');if(h)h.scrollIntoView({behavior:'smooth'})};r.appendChild(bt);ch.appendChild(r)}
+      if(best.length)row(true,'Channels, best YouTube video of the last 2 days: '+best.join(' · ')+'.');
+      if(zero.length)row(false,'Still 0 views after 12 hours (last 3 days): '+zero.join(', ')+'. Worth a look in YouTube Studio.');
+    }).catch(function(){});
     var tp=scanFeed();
     if(tp){var sl=el('div','');c.appendChild(sl);
       fetch('https://ntfy.sh/'+tp+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
