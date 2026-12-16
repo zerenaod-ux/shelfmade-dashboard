@@ -10,13 +10,14 @@ p = Flux2KleinPipeline.from_pretrained('black-forest-labs/FLUX.2-klein-4B', torc
 p.enable_model_cpu_offload()
 BASE = ('Photorealistic full-body photo of a cute young vervet monkey standing upright on two legs like a person, '
         'friendly happy face, big bright eyes, soft grey-olive fur, dark face, white brow, '
-        'wearing a white Eritrean cotton gabi shawl over the shoulders with a colorful woven tilet border '
-        '(green, yellow, red pattern), arms free at the sides, whole body from head to feet visible, centered, '
+        'wearing a knee-length white Eritrean cotton tunic (kemis) with short sleeves and loose white trousers, '
+        'a colorful woven tilet border (green, yellow, red pattern) at the tunic hem and neckline, '
+        'and a light white gabi shawl over one shoulder, fully covered body, arms free at the sides, whole body from head to feet visible, centered, '
         'standing on the floor, plain light warm-beige studio background, soft even lighting, sharp focus, '
         'kid-friendly, not scary. ')
 JOBS = [('monkey_a', BASE + 'Front view, looking at the camera, gentle smile.', 7),
         ('monkey_b', BASE + 'Front view, looking at the camera, playful grin, slight head tilt.', 21),
-        ('monkey_c', BASE.replace('gabi shawl over the shoulders', 'short white vest with a tilet-trimmed edge') + 'Front view, smiling.', 33),
+        ('monkey_c', BASE + 'Front view, smiling.', 33),
         ('monkey_d', BASE + 'Front view, arms slightly raised in a happy dance pose.', 47)]
 for name, prompt, seed in JOBS:
     t = time.time()
