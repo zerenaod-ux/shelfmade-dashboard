@@ -1,0 +1,60 @@
+name: eri-kaggle
+# Eri-Doodles (owner 2026-12-15): run one Kaggle FREE-GPU kernel from eri_kaggle/<kernel>.py, optionally with a private
+# Kaggle dataset made from repo folder eri_kaggle/data/<dataset>. Output files go to release eri-kaggle-<kernel>-<run>.
+# Private dance tests only (a realistic monkey dancing from a clip). Nothing is posted.
+on:
+  workflow_dispatch:
+    inputs:
+      kernel: {description: 'kernel file name without .py (in eri_kaggle/)', default: 'monkey_stills'}
+      dataset: {description: 'optional folder under eri_kaggle/data/ to attach as a private dataset', default: ''}
+      queue_min: {description: 'give up if queued longer than (minutes)', default: '60'}
+      run_min: {description: 'give up if running longer than (minutes)', default: '600'}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode kaggle
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          K: ${{ inputs.kernel }}
+          D: ${{ inputs.dataset }}
+          QMIN: ${{ inputs.queue_min }}
+          RMIN: ${{ inputs.run_min }}
+        run: |
+          case "$K$D" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+          case "$QMIN" in ''|*[!0-9]*) QMIN=60;; esac; case "$RMIN" in ''|*[!0-9]*) RMIN=600;; esac
+          test -f "eri_kaggle/$K.py"
+          SLUG=minddoodles/eri-${K//_/-}; DS=""
+          if [ -n "$D" ]; then
+            DSID=minddoodles/eri-${D//_/-}; mkdir -p ds && cp -r eri_kaggle/data/$D/* ds/
+            echo "{\"title\":\"eri ${D//_/ }\",\"id\":\"$DSID\",\"licenses\":[{\"name\":\"other\"}]}" > ds/dataset-metadata.json
+            kaggle datasets version -p ds -m "update $GITHUB_RUN_ID" -r zip 2>/dev/null || kaggle datasets create -p ds -r zip
+            for i in $(seq 1 20); do s=$(kaggle datasets status $DSID 2>&1 | tail -1); echo "dataset: $s"; echo "$s" | grep -qi ready && break; sleep 15; done
+            DS="\"$DSID\""
+          fi
+          mkdir -p k out && cp "eri_kaggle/$K.py" k/
+          echo "{\"id\":\"$SLUG\",\"title\":\"eri ${K//_/ }\",\"code_file\":\"$K.py\",\"language\":\"python\",\"kernel_type\":\"script\",\"is_private\":true,\"enable_gpu\":true,\"enable_internet\":true,\"dataset_sources\":[${DS}],\"competition_sources\":[],\"kernel_sources\":[],\"model_sources\":[]}" > k/kernel-metadata.json
+          cat k/kernel-metadata.json
+          kaggle kernels push -p k
+          t0=$(date +%s); started=""
+          while true; do
+            sleep 60; s=$(kaggle kernels status $SLUG 2>&1 | tail -1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
+            case "$s" in *complete*) break;; *error*|*cancel*|*fail*) echo "kernel failed"; kaggle kernels output $SLUG -p out || true; ls out; tail -80 out/*.log 2>/dev/null; exit 1;; esac
+            if echo "$s" | grep -q running && [ -z "$started" ]; then started=$(date +%s); fi
+            if echo "$s" | grep -q queued && [ $(( $(date +%s) - t0 )) -gt $(( QMIN * 60 )) ]; then echo "queued too long"; exit 1; fi
+            if [ -n "$started" ] && [ $(( $(date +%s) - started )) -gt $(( RMIN * 60 )) ]; then echo "ran too long"; kaggle kernels output $SLUG -p out || true; break; fi
+          done
+          kaggle kernels output $SLUG -p out
+          ls -la out out/out 2>/dev/null | head -60
+      - if: always()
+        env: {GH_TOKEN: '${{ github.token }}', K: '${{ inputs.kernel }}'}
+        run: |
+          d=out/out; [ -d "$d" ] || d=out
+          f=$(ls $d/*.png $d/*.mp4 $d/*.txt $d/*.json out/*.log 2>/dev/null | head -40)
+          [ -n "$f" ] && gh release create "eri-kaggle-${K//_/-}-${{ github.run_id }}" --prerelease --title "eri kaggle $K ${{ github.run_id }}" --notes "Eri-Doodles private Kaggle job output" $f || echo "no files"
