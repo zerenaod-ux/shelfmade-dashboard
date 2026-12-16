@@ -5,6 +5,12 @@
    "at": "2026-12-15T12:45:00.000Z",
    "day": "2026-12-15",
    "by": "buffer (before the YouTube API path existed)"
+  },
+  "ce-20261215-1349-gearyep002": {
+   "video": "Srr_LXvnVmw",
+   "at": "2026-12-17T13:30:00.000Z",
+   "day": "2026-12-17",
+   "by": "youtube-api"
   }
  },
  "shorts": {
@@ -25,6 +31,21 @@
    "at": "2026-12-15T17:36:17+00:00",
    "by": "youtube-api",
    "due": "2026-12-16T21:45:00.000Z"
+  },
+  "ce-20261215-1349-gearyep002/short-part1": {
+   "video": "DGJ9J5gX424",
+   "due": "2026-12-17T17:30:00.000Z",
+   "by": "youtube-api"
+  },
+  "ce-20261215-1349-gearyep002/short-part2": {
+   "video": "_4VYNr-QWpA",
+   "due": "2026-12-17T21:40:00.000Z",
+   "by": "youtube-api"
+  },
+  "ce-20261215-1349-gearyep002/short-part3": {
+   "video": "zYeCqodjI48",
+   "due": "2026-12-18T17:30:00.000Z",
+   "by": "youtube-api"
   }
  }
 }
