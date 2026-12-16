@@ -2,8 +2,8 @@ name: kids-yt
 # Geary Town FULL episodes straight to YouTube (owner 2026-12-15: full videos via the YouTube API, Shorts via Buffer).
 # Same Google API app as the other channels; the Geary Town key is the secret YT_REFRESH_TOKEN_GEARY.
 on:
-  schedule:
-    - cron: '25 */3 * * *'
+  # schedule: moved to the private repo geary-town on 2026-12-16 (repo split phase 2). Manual runs only here.
+  #   - cron: '25 */3 * * *'
   workflow_dispatch:
     inputs:
       check: {description: 'key check only (uploads nothing)', default: '0'}
