@@ -1124,7 +1124,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms';
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='S',SCAN_V3OPEN=true;
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1151,7 +1151,13 @@ function loadScanner(){
     // 2026-12-14 owner: every heads-up and open run of the day, behind an arrow (its own feed: <topic>-heat)
     fetch('https://ntfy.sh/'+topic+'-heat/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t2){
       var h=null;t2.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')h=o}catch(e){}});
-      try{SCAN_DAYHEAT=h?JSON.parse(h.message):null}catch(e){SCAN_DAYHEAT=null}renderScanner(host,d)}).catch(function(){renderScanner(host,d)});
+      try{SCAN_DAYHEAT=h?JSON.parse(h.message):null}catch(e){SCAN_DAYHEAT=null}
+      // 2026-12-15 owner: Scanner V3 grades (test). V3 on the Mac sends them to <topic>-v3, 5 to 10 AM CT only (ntfy limit is shared with V2).
+      fetch('https://ntfy.sh/'+topic+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t3){
+        var rows={},day=null;t3.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var m=JSON.parse(o.message);if(!m.v3)return;
+          if(day&&m.day!==day&&m.day>day)rows={};if(!day||m.day>=day){day=m.day;(m.rows||[]).forEach(function(x){rows[x.s+' '+x.t]=x})}}catch(e){}});
+        SCAN_V3={day:day,rows:Object.keys(rows).map(function(k){return rows[k]})};renderScanner(host,d)}).catch(function(){SCAN_V3=null;renderScanner(host,d)})
+      }).catch(function(){renderScanner(host,d)});
   }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
   SCAN_TIMER=setTimeout(function tick(){var a=document.activeElement;if(currentTab()!=='scanner')return;if(a&&a.type==='search')SCAN_TIMER=setTimeout(tick,60000);else loadScanner()},60000);
 }
@@ -1232,6 +1238,21 @@ function renderScanner(host,d){
       g2.appendChild(el('p','sc-rule','Watch only. Dec 15 test (15% stop, 30% target): 0 wins, 6 losses, 26 flat out of 32.'));
       if(SCAN_HOPEN)only.slice().reverse().forEach(function(x){row(x,g2,false)});host.appendChild(g2)}
   }
+  // 2026-12-15 owner: Scanner V3 section (grades on top of V2's alarms; marks only, nothing hidden)
+  (function(){var c=el('div','card hu-card'+(SCAN_V3TAB==='S'?' hu-card-good':''));var hd=el('div','hu-head');hd.appendChild(el('b','','\u2605 Scanner V3 grades (test)'));
+    var rows=(SCAN_V3&&SCAN_V3.rows)||[],cnt=function(g){return rows.filter(function(x){return x.g===g}).length};
+    hd.appendChild(el('span','hu-count',String(cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(host,d)};hd.appendChild(tg);c.appendChild(hd);
+    if(SCAN_V3OPEN){
+      c.appendChild(el('p','sc-rule','STRONG = 2+ good signs and no warning. Better odds, not a sure thing: set your stop. Sent 5 to 10 AM CT only. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
+      var tb=el('p','');[['S','Strong'],['C','Check'],['W','Weak']].forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+cnt(p[0]));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(host,d)};tb.appendChild(b)});c.appendChild(tb);
+      var L={up13:'Up 13%+',newhigh:'New high',headsup:'Heads-up first',sweetclimb:'8:45-10 ET climb',down:'Down day',openburst:'Open burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'},bad={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
+      var shown=rows.filter(function(x){return x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
+      if(!shown.length)c.appendChild(el('p','muted',SCAN_V3&&SCAN_V3.day?'None in this group.':'No V3 grades yet today. They come 5 to 10 AM CT while the V3 window is open on the Mac.'));
+      shown.forEach(function(x){var r=el('div','hu-row'+(x.g==='S'?' hu-good':''));var lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.up!=null)lf.appendChild(el('span','hu-px',(x.up>0?'+':'')+x.up+'%'));r.appendChild(lf);
+        var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));(x.m||[]).forEach(function(k){md.appendChild(el('span','sc-tag'+(bad[k]?'':' sc-ok'),(bad[k]?'! ':'+ ')+(L[k]||k)))});r.appendChild(md);
+        var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';r.appendChild(ch);c.appendChild(r)});
+    }
+    host.appendChild(c)})();
   if((d.heat||[]).length){
     var hc=el('div','card');hc.appendChild(el('p','sc-rule','Live now. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
     // 2026-12-14 owner: every heating stock gets a Chart button, like the alarms
