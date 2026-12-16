@@ -105,24 +105,35 @@ Proposed (waiting for owner yes): build-from-zero beat template with 2 fail gags
 ## Build style template (2026-12-15, owner yes 20:30 CT; first test: vacuum_v2)
 Storytelling copied from the codebruh study above. The LOOK stays ours: realistic, shiny studio 3D (coated plastic, brushed
 metal, see-through shell). NO people, no hands (owner 20:32 CT: "Our look is realistic and shiny, keep this. And don't put a person.").
-- Script (scripts/ht3d/<topic>.json): `"style": "build"`, `"captions": "words"`, a surprising `title`, `keywords` (part names).
+- Script (scripts/ht3d/<topic>.json): `"style": "build"`, NO `"captions"` key (owner 2026-12-16: no subtitles), a surprising `title`, `keywords` (part names).
   Beats follow the chain: need, then a part, then a problem ("But ..."), then the fix ("So you add ..."), then its name
   ("That's the ..."). A new problem every 6 to 8 s. Second person, plain words. Two funny failures shown on screen, then fixed.
-  60 to 90 s. The last beat ends mid sentence ("... and that's how") so it loops into the first line. Description lists real sources.
+  60 to 90 s. Ending (owner 2026-12-16: "that's how" was flat, make it more attractive): a short payoff that echoes the title's
+  surprise, then a mid-sentence hook that runs straight into the first line. vacuum v3: "It never sucked. The air pushed. Which is
+  why..." -> "If you want a clean floor, you need moving air." Keep the ending under the loop shot length (about 3 s). Description lists real sources.
 - Voice (tools/ht3d_voice.py): a build script is voiced sentence by sentence (0.18 s gap) and each sentence's real
   start/end is stored in beat["sents"]; other topics are unchanged.
 - Captions (tools/ht3d_words_mux.py, called by ht3d_mux.py for `"captions": "words"`): one big FredokaOne word at a time,
   centered at 72% height, timed by syllables inside each real sentence, part names yellow, title small at the top for 2.6 s.
-  No sentence caption, no badge. (This overrides the 2026-12-14 no-subtitles rule for build-style films only.)
+  No sentence caption, no badge. NOT USED ANY MORE: owner review 2026-12-16 of the vacuum test: "we don't need subtitle".
+  Build films carry no burned subtitles or text (the 2026-12-14 no-subtitles rule again applies to every style) unless Naod says otherwise.
+  Mux at -16 LUFS stereo (vacuum v2 came out at -26 LUFS mono; v3 fixed with loudnorm).
 - Scene: one set, the object assembles in place (parts pop in with a small overshoot when their name is said), the camera cuts
   to the part each beat talks about. Fails are shown with particles (names `mist_*`, `crumb*`: silent in foley).
   Name parts so foley fits: spinning `rotor`/`wheel` whir; hoses `shroud_*` (not `pipe`, which sounds like water).
 - Delivery: add the film to content-engine data/scenes/ht3d-cpu-queue.json. A `"style_test"` entry may be 40 to 92 s and gets
   videos.json `"no_post": true` plus the `style-test` label: approving it files it under Saved but no publisher posts it
   (ce_publisher never_post, tools/yt_ht.py) and the autopilot never decides it.
-- To make every remaining film this way: give each queued topic a build script (style build, captions words, 60 to 90 s,
+- To make every remaining film this way: give each queued topic a build script (style build, no captions, 60 to 90 s,
   two fails), rebuild its scene as an assembly on one set, and widen the deliver length check to 40 to 92 s for all films
   (drop `no_post` once the owner approves the style).
+
+## Vacuum style test v3 (2026-12-16 04:20 CT)
+Owner review of v2 (card #158): "it is good... we don't need subtitle... the ending... can be more attractive... everything
+else is perfect." v3 = same v2 picture (film.mp4 of ht3d-vacuum_v2-49704469040, caption-free), last line re-voiced with the same
+Kokoro af_heart voice ("It never sucked. The air pushed. Which is why", 3.0 s, fits the loop shot, ends on a clean rug that loops
+into the opening crumbs), part foley from motion.json, plain mux without text, loudnorm -16 LUFS stereo. No re-render. Card #159,
+tag ce-20261216-0420-vacuumv3 (no_post). #158 closed as superseded.
 
 ## Title rule: curiosity titles (2026-12-15 21:21 CT, owner: "rename all everything like that")
 Our best titles name the hidden part or the surprise: "Why the Orange Carrier Turns Slower" (1,322 views), "Why a Tiny Ball

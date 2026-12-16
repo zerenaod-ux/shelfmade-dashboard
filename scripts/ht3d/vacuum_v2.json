@@ -2,26 +2,71 @@
  "topic": "vacuum_v2",
  "title": "A vacuum cleaner doesn't suck. The air pushes.",
  "style": "build",
- "captions": "words",
  "beats": [
-  {"action": "box", "say": "If you want a clean floor, you need moving air. So you put a fan inside a box."},
-  {"action": "fail_blow", "say": "Switch it on and, surprise, it blows. Now the dust is everywhere."},
-  {"action": "flip", "say": "So you turn the fan around. It throws air out the back, and the box runs low on air."},
-  {"action": "hose", "say": "Now the room's air pushes in through a hose and carries the crumbs with it. So a vacuum doesn't really suck. The air pushes."},
-  {"action": "fail_spray", "say": "But the crumbs fly straight into the fan, get chopped up, and blast out the back. Right onto your clean towels."},
-  {"action": "bag", "say": "So you put a cloth bag in front of the fan. Air slips through its tiny holes, and the dirt stays inside. That's the dust bag."},
-  {"action": "motor", "say": "But a weak fan barely pulls. So you add an electric motor that spins it more than ten thousand times a minute."},
-  {"action": "brush", "say": "But the rug's fibers grip the dirt. So you add a spinning brush that beats it loose. That's the brush roll."},
-  {"action": "hepa", "say": "The finest dust still sneaks out the back. So one last filter catches almost every speck. That's the HEPA filter."},
-  {"action": "loop", "say": "Plug it in, push it across the rug, and that's how"}
+  {
+   "action": "box",
+   "say": "If you want a clean floor, you need moving air. So you put a fan inside a box."
+  },
+  {
+   "action": "fail_blow",
+   "say": "Switch it on and, surprise, it blows. Now the dust is everywhere."
+  },
+  {
+   "action": "flip",
+   "say": "So you turn the fan around. It throws air out the back, and the box runs low on air."
+  },
+  {
+   "action": "hose",
+   "say": "Now the room's air pushes in through a hose and carries the crumbs with it. So a vacuum doesn't really suck. The air pushes."
+  },
+  {
+   "action": "fail_spray",
+   "say": "But the crumbs fly straight into the fan, get chopped up, and blast out the back. Right onto your clean towels."
+  },
+  {
+   "action": "bag",
+   "say": "So you put a cloth bag in front of the fan. Air slips through its tiny holes, and the dirt stays inside. That's the dust bag."
+  },
+  {
+   "action": "motor",
+   "say": "But a weak fan barely pulls. So you add an electric motor that spins it more than ten thousand times a minute."
+  },
+  {
+   "action": "brush",
+   "say": "But the rug's fibers grip the dirt. So you add a spinning brush that beats it loose. That's the brush roll."
+  },
+  {
+   "action": "hepa",
+   "say": "The finest dust still sneaks out the back. So one last filter catches almost every speck. That's the HEPA filter."
+  },
+  {
+   "action": "loop",
+   "say": "It never sucked. The air pushed. Which is why"
+  }
  ],
  "keywords": [
-  {"beat": "flip", "word": "back"},
-  {"beat": "bag", "word": "dust bag"},
-  {"beat": "motor", "word": "motor"},
-  {"beat": "brush", "word": "brush roll"},
-  {"beat": "hepa", "word": "HEPA filter"}
+  {
+   "beat": "flip",
+   "word": "back"
+  },
+  {
+   "beat": "bag",
+   "word": "dust bag"
+  },
+  {
+   "beat": "motor",
+   "word": "motor"
+  },
+  {
+   "beat": "brush",
+   "word": "brush roll"
+  },
+  {
+   "beat": "hepa",
+   "word": "HEPA filter"
+  }
  ],
  "description": "A vacuum cleaner doesn't really suck. Its fan throws air out the back, the air pressure inside drops, and the room's air pushes in through the hose, carrying the dirt. Built from zero: fan, flipped fan, hose, dust bag, motor, brush roll, HEPA filter.\n\nSources:\nHowStuffWorks, How Vacuum Cleaners Work: https://home.howstuffworks.com/vacuum-cleaner.htm\nExplain That Stuff, Vacuum cleaners: https://www.explainthatstuff.com/vacuumcleaner.html\nWikipedia, Universal motor (vacuum motors often exceed 10,000 RPM): https://en.wikipedia.org/wiki/Universal_motor\nWikipedia, HEPA (US DOE standard: at least 99.97% of 0.3 micrometre particles): https://en.wikipedia.org/wiki/HEPA\n\n#HowItTicks #vacuum #howthingswork #engineering #science",
- "note_2026_12_15": "Owner style test: storytelling copied from the codebruh drone Short (build from zero, But / So you / That's the, two on-screen fails, one set, word-by-word captions, surprising title, loop ending). Look stays realistic and shiny 3D. No people."
+ "note_2026_12_15": "Owner style test: storytelling copied from the codebruh drone Short (build from zero, But / So you / That's the, two on-screen fails, one set, word-by-word captions, surprising title, loop ending). Look stays realistic and shiny 3D. No people.",
+ "note_2026_12_16": "Owner review: no subtitles, more attractive ending. v3 delivered from the same picture with the new last line (card #159)."
 }
