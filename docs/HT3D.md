@@ -79,7 +79,7 @@ publish/youtube_one_a_day.py released the extra bookings, the publisher rebooked
 YouTube Dec 15 12:30 PM CT. TikTok and Instagram keep two a day. Two a day on YouTube would need the YouTube API key.
 
 ## YouTube moved to the YouTube API (2026-12-15 12:30 PM CT, owner yes)
-* Key: YT_REFRESH_TOKEN_HOWITTICKS (shelfmade-dashboard secret, howitticks.channel@gmail.com, checked: channel UCXjX-Qu_SeFJN-oV4C2JjSQ).
+* Key: YT_REFRESH_TOKEN_HOWITTICKS (shelfmade-dashboard secret, the How It Ticks Google account, checked: channel UCXjX-Qu_SeFJN-oV4C2JjSQ).
 * tools/yt_ht.py + .github/workflows/ht-yt.yml (every 3 hours): approved How It Ticks videos get YouTube slots 12:30 and
   16:30 CT, 2 a day, up to 6 booked ahead, uploaded private with their publish time. Same order and title rules as
   content-engine ce_publisher.py (3D first, newest first), read from a checkout of content-engine. State:

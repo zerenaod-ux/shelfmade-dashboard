@@ -2,7 +2,7 @@
 
 What it does:
   1. asks for the Google "Desktop app" client JSON you already used for ShelfMade/MindLore/Doodles (same Google API app),
-  2. opens Google sign-in: pick howitticks.channel@gmail.com and the How It Ticks channel, then press Allow,
+  2. opens Google sign-in: pick the How It Ticks Google account and the How It Ticks channel, then press Allow,
   3. checks the key really belongs to How It Ticks (channel UCXjX-Qu_SeFJN-oV4C2JjSQ),
   4. copies the key to the clipboard. Paste it as the GitHub secret YT_REFRESH_TOKEN_HOWITTICKS in shelfmade-dashboard.
 The key is never printed or saved to a file.
@@ -36,7 +36,7 @@ def main():
     redirect = 'http://127.0.0.1:%d/callback' % srv.server_port
     p = {'client_id': c['client_id'], 'redirect_uri': redirect, 'response_type': 'code', 'scope': SCOPES, 'state': state,
          'code_challenge': challenge, 'code_challenge_method': 'S256', 'access_type': 'offline', 'prompt': 'consent select_account'}
-    print('A browser opens. Choose howitticks.channel@gmail.com and the How It Ticks channel, then Allow.')
+    print('A browser opens. Choose the How It Ticks Google account and the How It Ticks channel, then Allow.')
     subprocess.run(['open', 'https://accounts.google.com/o/oauth2/v2/auth?' + urllib.parse.urlencode(p)])
     end = time.time() + 300
     while not got and time.time() < end: srv.handle_request()

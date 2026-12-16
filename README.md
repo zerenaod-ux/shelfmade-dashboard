@@ -1,5 +1,8 @@
 # Automated content studio
 
+> Read PRIVACY-RULES.md before any change: what may be public, what must stay private.
+
+
 Code for three automated channels. Plans, notes and private operating documents are kept elsewhere.
 
 ## 2026-11-13 — Content Engine Approve/Skip review (append-only)
