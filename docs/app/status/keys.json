@@ -1,0 +1,9 @@
+{
+ "note": "Dates only, never key values (PRIVACY-RULES.md). Update this file when a key is renewed.",
+ "keys": [
+  {"name": "Review delivery key (CE_DELIVERY_TOKEN)", "used_by": "Geary Town and Eri-Doodles sending videos to the review app", "made": "2026-12-16", "expires": "2027-12-16", "renew": "https://github.com/settings/personal-access-tokens"},
+  {"name": "YouTube keys (How It Ticks, Geary Town, others)", "used_by": "uploads, titles, view counts", "made": null, "expires": null, "renew": "Google keys have no fixed end date; the key checks warn if one stops working"},
+  {"name": "Modal render key (Geary Town)", "used_by": "Geary Town GPU renders", "made": "2026-12-15", "expires": null, "renew": "No end date"},
+  {"name": "Kaggle key", "used_by": "free GPU stills and the monkey dance", "made": null, "expires": null, "renew": "No end date"}
+ ]
+}

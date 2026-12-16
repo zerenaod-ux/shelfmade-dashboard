@@ -799,6 +799,16 @@ function loadToday(){
       line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted automatically. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (checked '+m.at+')');
       line(true,(m.posts_today||0)+' post'+(m.posts_today==1?'':'s')+' scheduled today across all channels.','health')}
     else line(false,'Morning check not run yet today.');
+    // 2026-12-16: key reminders (dates only) and the Sunday digest
+    var extra=el('div','');c.appendChild(extra);
+    Promise.all([jget(RAW+'docs/app/status/keys.json?'+Date.now()).catch(function(){return null}),jget(RAW+'docs/app/status/digest.json?'+Date.now()).catch(function(){return null})]).then(function(a){
+      var k=a[0],dg=a[1],now=Date.now(),soon=[],next=null;
+      ((k&&k.keys)||[]).forEach(function(x){if(!x.expires)return;var d=(Date.parse(x.expires+'T12:00:00Z')-now)/864e5;
+        if(d<=30)soon.push(x.name+(d<0?' EXPIRED '+x.expires:' expires '+x.expires+' ('+Math.ceil(d)+' days)'));if(!next||x.expires<next)next=x.expires});
+      function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));extra.appendChild(r)}
+      if(soon.length)row(false,'Renew soon: '+soon.join('; ')+'.');else if(next)row(true,'Keys fine. Next renewal '+next+'.');
+      if(dg&&dg.text){var d=el('details','');d.style.margin='8px 0';var sm=el('summary','','Weekly digest ('+dg.week+')');d.appendChild(sm);var p=el('p','');p.style.whiteSpace='pre-line';p.textContent=dg.text;d.appendChild(p);extra.appendChild(d)}
+    });
     var tp=scanFeed();
     if(tp){var sl=el('div','');c.appendChild(sl);
       fetch('https://ntfy.sh/'+tp+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
