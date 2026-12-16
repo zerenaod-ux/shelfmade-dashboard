@@ -73,7 +73,11 @@ with torch.no_grad():
                                 device='cpu', dtype=torch.bfloat16)
 pe, ne = pe.to(torch.float16), ne.to(torch.float16)
 pipe.text_encoder = None; import gc; gc.collect()
-pipe.transformer.to('cuda'); pipe.vae.to('cuda')
+pipe.to('cuda')
+# 2026-12-16 fix: run 49769439591 died with "mat1 is on cpu" in time_proj: the pipeline still picked the CPU as its
+# device after the text encoder ran there. Pin the execution device to the GPU.
+type(pipe)._execution_device = property(lambda self: torch.device('cuda'))
+log('pipeline device', pipe._execution_device, 'transformer', next(pipe.transformer.parameters()).device)
 log('vram after load GB', round(torch.cuda.memory_allocated() / 1e9, 2))
 ref = Image.open(refs[0]).convert('RGB')
 # reference picture fitted into the portrait frame on its own background colour
@@ -89,7 +93,7 @@ for a in range(0, n, SEG - 1):
     k = (len(seg) - 1) // 4 * 4 + 1     # VACE wants 4k+1 frames
     seg = seg[:k]
     log('segment from frame', a, 'frames', k)
-    res = pipe(video=seg, mask=[white] * k, reference_images=[canvas], prompt_embeds=pe, negative_prompt_embeds=ne,
+    res = pipe(video=seg, mask=[white] * k, reference_images=[canvas], prompt_embeds=pe.to('cuda'), negative_prompt_embeds=ne.to('cuda'),
                height=H, width=W, num_frames=k, num_inference_steps=STEPS, guidance_scale=GUIDE,
                generator=torch.Generator('cuda').manual_seed(SEED), output_type='pil').frames[0]
     out += res if not out else res[1:]   # segments share one frame
