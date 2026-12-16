@@ -1,0 +1,32 @@
+name: ht-learn
+# How It Ticks learning loop (owner yes 2026-12-16): daily read-only views snapshot of every How It Ticks video; every Sunday
+# evening CT it compares title pattern, opener, look and length and updates docs/app/ht-learning.json, which content-engine
+# reads when it picks topics and titles (studio_lib/winners.py) and the Studio app shows on the How It Ticks Status card.
+on:
+  schedule:
+    - cron: '10 1 * * *'   # 7:10 PM CT; the Sunday run updates the rules
+  workflow_dispatch:
+    inputs:
+      force: {description: '1 = update the rules now (not only on Sunday)', default: '0'}
+permissions: {contents: write}
+concurrency: {group: ht-learn, cancel-in-progress: false}
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+          HT_LEARN_FORCE: ${{ inputs.force || '0' }}
+        run: python tools/ht_learn.py
+      - if: always()
+        run: |
+          git config user.name 'ht-learn-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/howitticks/views-history.json data/howitticks/ht-learning-log.json docs/app/ht-learning.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "ht learn: views snapshot"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
