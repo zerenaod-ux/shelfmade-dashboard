@@ -795,8 +795,8 @@ function loadToday(){
     var n=rows.length,parts=Object.keys(by).map(function(k){return by[k]+' '+k});
     if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
     else line(!n,n?n+' video'+(n>1?'s':'')+' waiting for you: '+parts.join(', ')+'.':'Nothing waiting for you.',n?'review':null);
-    if(m){var bad=[],fixed=0;(m.systems||[]).forEach(function(x){fixed+=(x.restarted||[]).length;(x.failed||[]).forEach(function(f){if(!/restarted/.test(f.note))bad.push(f.workflow)})});
-      line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted on its own. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (checked '+m.at+')');
+    if(m){var bad=[],fixed=0;(m.systems||[]).forEach(function(x){fixed+=(x.restarted||[]).length;(x.failed||[]).forEach(function(f){if(!/^restarted/.test(f.note||''))bad.push(f.workflow)})});
+      line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted automatically. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (checked '+m.at+')');
       line(true,(m.posts_today||0)+' post'+(m.posts_today==1?'':'s')+' scheduled today across all channels.','health')}
     else line(false,'Morning check not run yet today.');
     var tp=scanFeed();
