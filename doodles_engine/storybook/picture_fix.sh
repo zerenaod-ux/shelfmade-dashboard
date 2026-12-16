@@ -1,0 +1,17 @@
+#!/bin/bash
+# Picture check + remake for one storybook story (used by doodles-storybook.yml and doodles-sb-fix.yml).
+# usage: picture_fix.sh <work dir with story.json> <stills dir> <story id> <max Kaggle queue minutes>
+set -e
+W="$1"; ST="$2"; ID="$3"; QMIN="${4:-90}"
+case "$ID" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+python doodles_engine/storybook/daily.py check "$W" "$ST"
+python doodles_engine/storybook/picture_check.py check "$W/story.json" "$ST" "$W/pics.json" | tee "$W/pics.log"
+grep -q 'remake:' "$W/pics.log" || exit 0
+F=doodles_engine/cutout/sb/fix/$ID; mkdir -p $F; cp "$ST/master_0.png" $F/master_0.png
+python doodles_engine/storybook/picture_check.py jobs "$W/story.json" "$W/pics.json" "sb/fix/$ID/master_0.png" $F/jobs.json
+git config user.name 'doodles-bot'; git config user.email 'bot@users.noreply.github.com'
+git add $F && git commit -qm "doodles storybook: remake stills for $ID (picture check)"
+for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
+sleep 20
+if bash doodles_engine/storybook/kaggle_stills.sh "sb/fix/$ID/jobs.json" "$W/fix" minddoodles/doodles-storybook "$QMIN"; then :; else echo "remake run failed; mismatched stills fall back"; mkdir -p "$W/fix"; fi
+python doodles_engine/storybook/picture_check.py pick "$W/story.json" "$ST" "$W/pics.json" "$W/fix"

@@ -42,22 +42,15 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           QMIN: ${{ inputs.queue_min || '90' }}
-        run: |
-          mkdir -p k st
-          sed "s#^JOBS = 'stills_jobs.json'#JOBS = 'sb/$SB_ID.json'#" doodles_engine/cutout/stills_kernel.py > k/stills_kernel.py && grep -n '^JOBS' k/stills_kernel.py
-          echo '{"id":"minddoodles/doodles-storybook","title":"doodles storybook","code_file":"stills_kernel.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[],"model_sources":[]}' > k/kernel-metadata.json
-          kaggle kernels push -p k
-          t0=$(date +%s)
-          while true; do
-            sleep 45; s=$(kaggle kernels status minddoodles/doodles-storybook 2>&1 | tail -1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
-            case "$s" in *complete*) break;; *error*|*cancel*|*fail*) kaggle kernels output minddoodles/doodles-storybook -p st || true; tail -40 st/*.log 2>/dev/null; exit 1;; esac
-            if echo "$s" | grep -q queued && [ $(( $(date +%s) - t0 )) -gt $(( QMIN * 60 )) ]; then echo "queued too long"; exit 1; fi
-          done
-          kaggle kernels output minddoodles/doodles-storybook -p st
-          d=st/out; [ -d "$d" ] || d=st; mkdir -p stills; cp $d/*.png stills/; ls stills
+        run: bash doodles_engine/storybook/kaggle_stills.sh "sb/$SB_ID.json" stills minddoodles/doodles-storybook "$QMIN"
+      - name: Picture check (2026-12-16; remake only stills that do not show their line)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          QMIN: ${{ inputs.queue_min || '90' }}
+        run: bash doodles_engine/storybook/picture_fix.sh work stills "$SB_ID" "$QMIN"
       - name: Render
         run: |
-          python doodles_engine/storybook/daily.py check work stills
           python doodles_engine/storybook/make.py work/story.json stills work/final.mp4
           python doodles_engine/storybook/daily.py pack work work/final.mp4
       - name: Release (opens the Doodles review card)

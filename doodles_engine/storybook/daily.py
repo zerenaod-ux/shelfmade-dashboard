@@ -52,7 +52,7 @@ Place: {place}. Season/time: {season}. Leo wears {leo}. Mia wears {mia}. Kind of
 Must NOT repeat these recent titles or ideas: {recent}
 
 Rules:
-- 8 to 10 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 55 to 85 words in total.
+- 9 to 11 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 60 to 90 words in total (about 20 s read briskly).
 - Shot 1 is the hook and uses "pic": "master" (the opening picture): its line must grab attention at once (a want, a problem,
   a dare), and the opening picture must show it.
 - Every other shot has "pic": "act" and "act": what CHANGES in the picture versus the opening picture, written for an image
@@ -94,7 +94,7 @@ def pick(pool, used, rnd):
 def valid(s):
     why = []
     sh = s.get('shots') or []
-    if not 8 <= len(sh) <= 10: why.append('%d shots' % len(sh))
+    if not 8 <= len(sh) <= 11: why.append('%d shots' % len(sh))
     words = sum(len(str(x.get('say', '')).split()) for x in sh)
     if not 50 <= words <= 95: why.append('%d words' % words)
     for i, x in enumerate(sh):
@@ -159,7 +159,7 @@ def write(out):
     story, why, cands = None, [], []
     if nxt:
         hk = getattr(bank, 'HOOKS', {}).get(nxt['id'])
-        story = {'title': hk[1] if hk else nxt['title'], 'hook': hk[0] if hk else '', 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
+        story = {'title': hk[1] if hk else nxt['title'], 'hook': hk[0] if hk else '', 'extra': hk[2] if hk and len(hk) > 2 else '', 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
                  'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in nxt['shots']]}
         place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], 'bank'
         print('BANK story', nxt['id'], flush=True)
@@ -199,6 +199,8 @@ def write(out):
             still = 'a%02d_0' % i
         else: still = 'master_0'
         shots.append({'still': still, 'say': x['say'].strip(), 'cam': x['cam'], 'hold': 0.3})
+    if str(story.get('extra') or '').strip() and len(shots) > 2:   # one more beat of real content before the punchline (about 20 s)
+        shots.insert(len(shots) - 1, {'still': shots[-2]['still'], 'say': story['extra'].strip(), 'cam': 'faces', 'hold': 0.3})
     shots[0]['hold'] = 0.15; shots[-1]['hold'] = 1.0
     for x in shots[-2:]: x['pre'] = 0.3   # a beat of silence before the twist and the punchline (comic timing)
     if shots[-1]['cam'] in ('push', 'still'): shots[-1]['cam'] = 'faces'

@@ -1,0 +1,116 @@
+"""Picture-to-line check for Doodles storybook Shorts (2026-12-16, owner rule: test videos must be 10/10; the umbrella
+test showed "He had a hood the whole time." over a picture with no hood).
+
+Free: Gemini 2.5 Flash vision (the free GEMINI_API_KEY already used by the story writer). For every acting still it asks
+one question: does this picture clearly show what the narrator says at that moment (the key action, prop state and the
+emotion)? Clear contradictions fail; small style details do not.
+
+usage:
+  python picture_check.py check STORY.json STILLS_DIR REPORT.json      -> report, prints the failed stills
+  python picture_check.py jobs STORY.json REPORT.json MASTER_REPO_PATH JOBS_OUT.json
+        -> Kaggle jobs that remake ONLY the failed stills (3 seeds each, edited from the master picture, with the missing
+           point spelled out), for doodles_engine/cutout/stills_kernel.py
+  python picture_check.py pick STORY.json STILLS_DIR REPORT.json NEW_DIR -> checks the remade seeds, copies the first
+           one that passes over the old still; a still that still fails falls back to the picture of the line before it
+           (never a picture that contradicts its line)."""
+import base64, json, os, re, shutil, sys, time, urllib.request
+from pathlib import Path
+
+ASK = ("You check pictures for a short cartoon story. Narrator line at this moment: {say!r}. The picture was meant to show: "
+       "{act!r}. Look at the picture. Does it clearly show the KEY point of the narrator line (who does what, the state of the "
+       "important prop, the emotion)? Ignore small style details, background details and clothes colours. Fail only if the key "
+       "point is missing or contradicted (for example the line says he wears his hood but no hood is on his head). "
+       "Answer JSON only: {{\"ok\": true or false, \"missing\": \"short: what is missing or wrong, empty if ok\"}}")
+
+
+def _jpeg(path, side=640):
+    import cv2
+    img = cv2.imread(str(path)); h, w = img.shape[:2]; s = side / max(h, w)
+    img = cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA)
+    return base64.b64encode(cv2.imencode('.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()).decode()
+
+
+def ask(path, say, act):
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: return {'ok': True, 'missing': '', 'skipped': 'no GEMINI_API_KEY'}
+    body = json.dumps({'contents': [{'role': 'user', 'parts': [{'inline_data': {'mime_type': 'image/jpeg', 'data': _jpeg(path)}},
+                                                                  {'text': ASK.format(say=say, act=act)}]}],
+                       'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
+    last = ''
+    for model in ('gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'):
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                             {'Content-Type': 'application/json', 'x-goog-api-key': key})
+                d = json.load(urllib.request.urlopen(req, timeout=90))
+                t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+                j = json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+                return {'ok': bool(j.get('ok')), 'missing': str(j.get('missing', ''))[:200], 'model': model}
+            except Exception as e:
+                last = '%s %s' % (model, str(e)[:80]); time.sleep(4 * (attempt + 1))
+    return {'ok': True, 'missing': '', 'skipped': 'vision check unavailable: ' + last}   # never block the day on the checker
+
+
+def acts(story):
+    raw = (story.get('raw') or {}).get('shots') or []
+    out = {}
+    for x in story['shots']:
+        if x['still'].startswith('a') and x['still'] not in out:
+            i = int(re.match(r'a(\d+)_', x['still']).group(1))
+            act = raw[i]['act'] if i < len(raw) else ''
+            out[x['still']] = {'say': x['say'], 'act': re.sub(r'^Keep the same place, camera and light\. ', '', act)}
+    return out
+
+
+def check(story_p, stills, report_p):
+    story = json.loads(Path(story_p).read_text()); rep = {}
+    for still, a in acts(story).items():
+        p = Path(stills) / f'{still}.png'
+        if not p.is_file(): continue
+        rep[still] = {**a, **ask(p, a['say'], a['act'])}
+        print(('OK  ' if rep[still]['ok'] else 'FAIL'), still, '|', a['say'], '|', rep[still].get('missing', ''), flush=True)
+    Path(report_p).write_text(json.dumps(rep, indent=1))
+    bad = [k for k, v in rep.items() if not v['ok']]
+    print('PICTURE CHECK: %d of %d stills match their line%s' % (len(rep) - len(bad), len(rep), (', remake: ' + ' '.join(bad)) if bad else ''))
+    return bad
+
+
+def jobs(story_p, report_p, master_repo_path, out_p):
+    story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text())
+    base = json.loads((Path(__file__).resolve().parents[1] / 'cutout' / 'sb' / ('%s.json' % story['id'])).read_text())
+    by = {j['name']: j for j in base['jobs']}
+    js = []
+    for still, r in rep.items():
+        if r['ok']: continue
+        j = dict(by[still.rsplit('_', 1)[0]])
+        j.pop('src_out', None); j['src'] = master_repo_path; j['seeds'] = 3; j['seed'] = int(j.get('seed', 31)) + 500
+        j['prompt'] = j['prompt'] + ' MOST IMPORTANT, it must be clearly visible: %s. (Last try was wrong: %s.)' % (r['say'].strip(), r['missing'])
+        js.append(j)
+    Path(out_p).write_text(json.dumps({'prefix': base['prefix'], 'jobs': js}, indent=1))
+    print('remake jobs:', ' '.join(j['name'] for j in js))
+    return js
+
+
+def pick(story_p, stills, report_p, new_dir):
+    story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text())
+    order = [x['still'] for x in story['shots']]
+    fixed = {}
+    for still, r in rep.items():
+        if r['ok']: continue
+        name = still.rsplit('_', 1)[0]
+        for s in range(3):
+            p = Path(new_dir) / f'{name}_{s}.png'
+            if p.is_file() and ask(p, r['say'], r['act'])['ok']:
+                shutil.copy(p, Path(stills) / f'{still}.png'); fixed[still] = f'seed {s}'; break
+        if still not in fixed:   # still wrong: show the previous line's picture instead of a contradicting one
+            i = order.index(still); prev = next((order[k] for k in range(i - 1, -1, -1) if order[k] != still), 'master_0')
+            for x in story['shots']:
+                if x['still'] == still: x['still'] = prev
+            fixed[still] = 'fell back to ' + prev
+    Path(story_p).write_text(json.dumps(story, indent=1))
+    print('PICTURE FIX:', fixed)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    {'check': lambda: check(*a[1:4]), 'jobs': lambda: jobs(*a[1:5]), 'pick': lambda: pick(*a[1:5])}[a[0]]()

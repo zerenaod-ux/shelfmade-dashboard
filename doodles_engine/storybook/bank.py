@@ -190,20 +190,21 @@ BANK = [
 
 
 # 2026-12-16 punch pace (make.py): each story opens with a FLASH-FORWARD, the payoff picture plus this short tease line,
-# and gets a title that teases the joke. Keyed by id; stories without an entry use their own title and a generic tease.
+# and gets a title that teases the joke. The third item is one more beat of real content, spoken over the picture of the
+# line before the punchline (it only restates what that picture shows), so the Short reaches about 20 s without slowing down. Keyed by id; stories without an entry use their own title and a generic tease.
 HOOKS = {
-    'umbrella': ('Who got the umbrella?', 'She Had the Only Umbrella ☔ | Leo & Mia'),
-    'gift': ('Why is Leo buried in paper?', 'The Box Inside the Box Inside the Box 🎁 | Leo & Mia'),
-    'gym': ('How did Leo end up with the pink one?', 'He Said He Lifts. Then This 💪 | Leo & Mia'),
-    'plant': ('A whole week of care. Look closer.', 'He Kept This Plant Alive... Sort Of 🪴 | Leo & Mia'),
-    'bowling': ('Leo never misses. Watch his fingers.', 'He Never Misses... Until His Fingers 🎳 | Leo & Mia'),
-    'library': ('Quiet library. Very loud snack.', 'The Loudest Snack in a Quiet Library 🤫 | Leo & Mia'),
-    'snowman': ('He built it himself. Mostly.', 'Leo Built This Snowman. Mostly ⛄ | Leo & Mia'),
-    'pancakes': ('Why is everything white?', 'No Recipe Needed, He Said 🥞 | Leo & Mia'),
-    'suitcase': ('Two people. One suitcase. Why?', 'He Packed Everything Except One Thing 🧳 | Leo & Mia'),
-    'puzzle': ('Three days. One missing piece. Guess who.', 'Who Hid the Last Puzzle Piece? 🧩 | Leo & Mia'),
-    'lights': ('Twenty minutes of knots. Then this.', 'He Untangled for 20 Minutes. She Took 2 Seconds 🎄 | Leo & Mia'),
-    'hotsauce': ('Why is Leo steaming?', 'One Drop, She Said. He Used the Bottle 🌶️ | Leo & Mia'),
-    'selfie': ('Where did Leo go?', 'The Sunset Selfie Went Wrong 🌅 | Leo & Mia'),
-    'movie': ('What made Leo scream?', 'He Never Gets Scared. Then This Ad 🍿 | Leo & Mia'),
+    'umbrella': ('Who got the umbrella?', 'She Had the Only Umbrella ☔ | Leo & Mia', 'Mia looked at her umbrella. Then at his hood.'),
+    'gift': ('Why is Leo buried in paper?', 'The Box Inside the Box Inside the Box 🎁 | Leo & Mia', 'Leo read it twice.'),
+    'gym': ('How did Leo end up with the pink one?', 'He Said He Lifts. Then This 💪 | Leo & Mia', 'He held it like a trophy.'),
+    'plant': ('A whole week of care. Look closer.', 'He Kept This Plant Alive... Sort Of 🪴 | Leo & Mia', 'Very, very close.'),
+    'bowling': ('Leo never misses. Watch his fingers.', 'He Never Misses... Until His Fingers 🎳 | Leo & Mia', 'Not even a glance.'),
+    'library': ('Quiet library. Very loud snack.', 'The Loudest Snack in a Quiet Library 🤫 | Leo & Mia', 'Pssssst. Very loud.'),
+    'snowman': ('He built it himself. Mostly.', 'Leo Built This Snowman. Mostly ⛄ | Leo & Mia', 'A perfect fit.'),
+    'pancakes': ('Why is everything white?', 'No Recipe Needed, He Said 🥞 | Leo & Mia', 'She was still chewing.'),
+    'suitcase': ('Two people. One suitcase. Why?', 'He Packed Everything Except One Thing 🧳 | Leo & Mia', 'Closed. Finally.'),
+    'puzzle': ('Three days. One missing piece. Guess who.', 'Who Hid the Last Puzzle Piece? 🧩 | Leo & Mia', 'All three days.'),
+    'lights': ('Twenty minutes of knots. Then this.', 'He Untangled for 20 Minutes. She Took 2 Seconds 🎄 | Leo & Mia', 'Every single bulb.'),
+    'hotsauce': ('Why is Leo steaming?', 'One Drop, She Said. He Used the Bottle 🌶️ | Leo & Mia', 'Real steam.'),
+    'selfie': ('Where did Leo go?', 'The Sunset Selfie Went Wrong 🌅 | Leo & Mia', 'Mia did not answer.'),
+    'movie': ('What made Leo scream?', 'He Never Gets Scared. Then This Ad 🍿 | Leo & Mia', 'Leo said it was the music.'),
 }

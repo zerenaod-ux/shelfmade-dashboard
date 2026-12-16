@@ -1,0 +1,35 @@
+name: doodles-sb-fix
+# 2026-12-16: run the picture check (and remake mismatched stills on free Kaggle) for an EXISTING storybook release
+# doodles-sb-<id>. Output: release doodles-sbfix-<id>-<run> with the fixed stills.zip and story.json. Nothing posts.
+on:
+  workflow_dispatch:
+    inputs:
+      sb_id: {description: 'story id, e.g. 20261215-a11e', required: true}
+      queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
+permissions:
+  contents: write
+concurrency: {group: doodles-storybook, cancel-in-progress: false}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - env: {ID: '${{ inputs.sb_id }}'}
+        run: case "$ID" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet numpy opencv-python-headless kaggle six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode
+      - env: {GH_TOKEN: '${{ github.token }}', ID: '${{ inputs.sb_id }}'}
+        run: |
+          mkdir -p work stills && cd work && gh release download "doodles-sb-$ID" -p story.json -p stills.zip && unzip -oq stills.zip -d ../stills && ls ../stills
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          ID: ${{ inputs.sb_id }}
+          QMIN: ${{ inputs.queue_min }}
+        run: bash doodles_engine/storybook/picture_fix.sh work stills "$ID" "$QMIN"
+      - env: {GH_TOKEN: '${{ github.token }}', ID: '${{ inputs.sb_id }}'}
+        run: |
+          cd stills && zip -q ../stills.zip *.png && cd ..
+          gh release create "doodles-sbfix-$ID-${{ github.run_id }}" stills.zip work/story.json work/pics.json --prerelease --title "Doodles storybook $ID picture fix" --notes "Picture check and remake. Review only, nothing posts."
