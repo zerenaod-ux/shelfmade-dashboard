@@ -986,6 +986,11 @@ function ceHealth(host){
   var c=el('section','card chan');c.id='howitticks-publishing';c.style.setProperty('--c','var(--hi)');
   c.appendChild(el('h3','','How It Ticks · Publishing'));c.appendChild(el('p','pub-meta','Approved videos, separated by platform. Times are Chicago time.'));host.appendChild(c);
   var progress=el('section','pub-production');c.appendChild(progress);productionStatus(progress);
+  // 2026-12-16 owner yes: How It Ticks learns from its own views (shelfmade-dashboard ht-learn, rules update Sunday evening)
+  (function(){var lp=el('p','pub-meta','How It Ticks learning: loading...');c.appendChild(lp);
+    fetch('./ht-learning.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var rs=d.rules||{},ks=Object.keys(rs).filter(function(k){return rs[k]});
+      var t=ks.map(function(k){var x=rs[k];return x.prefer+' beats '+x.demote+' '+x.ratio+'x ('+x.n[x.prefer]+' vs '+x.n[x.demote]+' videos)'}).join(' · ');
+      lp.textContent='How It Ticks learning ('+ceDate(d.updated)+', '+d.videos+' videos): '+(t||'no clear winner yet, collecting 48 h and 7 day views')+'.'}).catch(function(){lp.textContent='How It Ticks learning: no report yet.'})})();
   c.appendChild(el('div','skel'));
   Promise.all([jget(CE_RAW+'data/scenes/review/index.json'),jget(CE_RAW+'publish/state.json'),jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'publish/live.json'),jget(CE_RAW+'publish/ce-autopilot.json')]).then(function(r){
     c.querySelectorAll('.skel').forEach(function(x){x.remove()});
