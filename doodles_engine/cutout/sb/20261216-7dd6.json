@@ -1,0 +1,188 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A cozy living room with a sofa and a window. Leo and Mia stand side by side facing the camera next to a small side table. On the table is a small droopy potted plant with a few green leaves. Leo (left: a young adult man in his twenties, curly dark hair, wearing grey hoodie and cap) and Mia (right: a young adult woman in her twenties, short dark bob, wearing pink cardigan), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 668,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia points at the droopy plant with a serious face. Leo salutes with a confident grin. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up a long blank paper list toward the camera with a proud grin (no writing on it). Mia raises one eyebrow. The droopy plant is on the table. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo pours water from a small watering can into the plant pot with a proud face. Mia nods. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo pours water from the small watering can into the pot again, looking at his wristwatch. Mia frowns. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo pours a big bucket of water into the plant pot. Water overflows onto the table. Mia's eyes go wide. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The plant pot overflows with water and a puddle spreads on the wet table. Leo gives a proud thumbs-up. Mia holds her head with both hands. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds a small speaker next to the plant with his eyes closed and a peaceful smile. The table is wet. Mia looks confused. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the small speaker up to the plant and sings dramatically with one arm stretched out. The table is wet. Mia stares with her mouth open. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds an open picture book toward the plant with a gentle face. The table is wet. Mia has a flat face. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo wraps a tiny knitted blanket around the plant pot with a gentle smile. The table is wet. Mia stares, speechless. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sings with his eyes closed and one hand on his chest, leaning close to the plant. The table is wet. Mia covers her ears with both hands. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The plant is completely droopy, its leaves limp and brown. The table is wet. Leo stares at it with teary eyes. Mia sighs. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo kneels by the table holding the pot with the limp brown plant, crying big cartoon tears. The table is wet. Mia pats his head. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds one limp brown leaf between two fingers, squinting at it closely. Leo looks hopeful. The table is wet. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the whole plant up out of the pot, showing a plastic stem with no roots, with a deadpan face. Leo's jaw drops. The table is wet. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the plastic plant up close to his face with a shocked, hurt look. Mia pats his shoulder with a deadpan face. The table is wet. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo hugs the plastic plant to his chest with a proud smile. Mia covers her face with one hand. The table is wet. Leo keeps wearing grey hoodie and cap and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  }
+ ]
+}
