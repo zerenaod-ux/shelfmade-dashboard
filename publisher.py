@@ -8,7 +8,10 @@ from zoneinfo import ZoneInfo
 
 B = Path(__file__).resolve().parent
 BRAND = os.environ.get('PUBLISH_BRAND', 'shelfmade')
-SUF = '' if BRAND == 'shelfmade' else '-' + BRAND   # mindlore -> posting-slots-mindlore.json, doodles -> posting-slots-doodles.json
+SUF = '' if BRAND == 'shelfmade' else '-' + BRAND
+# 2026-12-16 channel study: Doodles is a comedy cartoon but was uploaded as Education (27). YouTube uses the category to
+# understand a video; Doodles now goes up as Comedy (23). The other brands stay Education.
+YT_CATEGORY = '23' if BRAND == 'doodles' else '27'   # mindlore -> posting-slots-mindlore.json, doodles -> posting-slots-doodles.json
 CFG = json.loads((B / ('posting-slots%s.json' % SUF)).read_text())
 CHANNELS = {
     'shelfmade': {'youtube': '6acef48c778b240e2f0201d8', 'instagram': '6acef38d778b240e2f01f97b', 'tiktok': '6acef41b778b240e2f01fe44'},
@@ -195,7 +198,7 @@ def main():
         print('  ', plat, due, (item['title'] or '')[:50])
         if not LIVE or creates >= MAX_CREATES:
             continue
-        meta = {'youtube': {'title': item['title'], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': '27'},
+        meta = {'youtube': {'title': item['title'], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': YT_CATEGORY},
                 'instagram': {'type': 'reel', 'shouldShareToFeed': True}, 'tiktok': {'title': item['title']}}[plat]
         inp = {'channelId': CHANNELS[plat], 'text': item['text'], 'schedulingType': 'automatic', 'mode': 'customScheduled', 'needsApproval': False,
                'saveToDraft': False, 'assets': [{'video': {'url': item['url'], 'metadata': {'thumbnailOffset': 1000}}}], 'metadata': {plat: meta}, 'dueAt': due}

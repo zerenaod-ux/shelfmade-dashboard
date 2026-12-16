@@ -42,7 +42,7 @@ for vid, slot in plan:
         if not tgt: print('no target slot for', k); continue
         due = newdue.get((slot, plat)) or tgt[1]['due']; item = items.get(k)
         if not item: print('skip', k, 'not approved item'); continue
-        meta = {'youtube': {'title': item['title'], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': '27'},
+        meta = {'youtube': {'title': item['title'], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': '23'},
                 'instagram': {'type': 'reel', 'shouldShareToFeed': True}, 'tiktok': {'title': item['title']}}[plat]
         inp = {'channelId': P.CHANNELS[plat], 'text': item['text'], 'schedulingType': 'automatic', 'mode': 'customScheduled', 'needsApproval': False, 'saveToDraft': False,
                'assets': [{'video': {'url': item['url'], 'metadata': {'thumbnailOffset': 1000}}}], 'metadata': {plat: meta}, 'dueAt': due}

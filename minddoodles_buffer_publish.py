@@ -115,7 +115,7 @@ def _upload(path, fingerprint):
 def _payload(platform, title, caption, url, due=None):
     metadata = {'instagram': {'type': 'reel', 'shouldShareToFeed': True, 'isAiGenerated': True},
                 'tiktok': {'isAiGenerated': True},
-                'youtube': {'title': title[:100], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': '27'}}
+                'youtube': {'title': title[:100], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': '23'}}
     out = {'channelId': ALL_CHANNELS[platform], 'text': caption, 'schedulingType': 'automatic', 'mode': 'customScheduled' if due else 'shareNow',
             'needsApproval': False, 'saveToDraft': False,
             'assets': [{'video': {'url': url, 'metadata': {'thumbnailOffset': 1000}}}],
