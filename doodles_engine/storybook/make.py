@@ -13,6 +13,17 @@ Sound: Kokoro narrator (free, af_heart), the soft plucked music that Geary Town 
 synth sound effects. Speech is levelled to -16 LUFS.
 
 usage: python make.py STORY.json STILLS_DIR OUT.mp4 [--preview t1,t2]
+PUNCH PACE (2026-12-16, owner: "always post, improve instead of stopping"; YouTube study run 49782433214: viewers watched
+26% of each Doodles Short and only 35% were real views, so the slow start and long held shots lost them). With
+story "pace": "punch" (the daily default since then):
+  * shot 1 is a FLASH-FORWARD: the payoff picture with a short tease line ("How did this happen?" style) in the first
+    1 to 2 seconds, then the story from the start;
+  * every shot is cut into beats of at most 1.4 s, and each beat has its own framing found from the real faces in the
+    still (OpenCV face finder, haar_face_alt2.xml): Leo close, Mia close, both faces, or wide; the camera keeps moving
+    inside every beat, so no picture is held still for long;
+  * faces are big: single-face beats frame one face at about 40 % of the screen width;
+  * the narrator keeps the same voice with tighter pauses (speed 1.0, 0.3 s after a line, a 0.3 s beat before the twist and the punchline) and the last shot ends on the same picture and framing as
+    the first frame, so the Short loops.
 STORY.json: {"voice": "af_heart", "speed": 0.95, "shots": [{"still": "cookie_close_0", "say": "One cookie.",
              "hold": 0.6, "cam": "push", "breathe": false}, ...]}"""
 import json, math, subprocess, sys, tempfile, urllib.request
@@ -47,8 +58,9 @@ def voices(story, tmp):
 
 def timing(story, clips):
     t, sh = 0., []
+    punch = story.get('pace') == 'punch'
     for i, (s, c) in enumerate(zip(story['shots'], clips)):
-        pre = LEAD if i == 0 else s.get('pre', 0.15)
+        pre = (0.08 if punch else LEAD) if i == 0 else s.get('pre', 0.06 if punch else 0.15)
         d = pre + len(c) / SR + s.get('hold', 0.5)
         sh.append({**s, 't0': t, 't1': t + d, 'vstart': t + pre})
         t += d
@@ -94,6 +106,79 @@ def frame(img, char, mask, kind, u, t, breathe):
     return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
+BEAT = 1.4   # punch pace: longest time one framing stays on screen
+
+
+def faces(img):
+    """Leo (left) and Mia (right) face boxes as (cx, cy, w) in pixels, from OpenCV's free face finder. None if not found."""
+    p = HERE / 'haar_face_alt2.xml'   # bundled copy (Intel open source license inside), so any OpenCV build works
+    c = cv2.CascadeClassifier(str(p))
+    if c.empty(): return None, None
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    fs = [(x + w / 2, y + h / 2, w) for x, y, w, h in c.detectMultiScale(g, 1.1, 4, minSize=(W // 12, W // 12))
+          if w >= 0.12 * W and y + h / 2 < 0.55 * H]
+    left = max([f for f in fs if f[0] < W / 2], key=lambda f: f[2], default=None)
+    right = max([f for f in fs if f[0] >= W / 2], key=lambda f: f[2], default=None)
+    return left, right
+
+
+def framing(kind, fl, fr):
+    """(zoom, cx, cy) for a framing: 'leo', 'mia', 'both' or 'wide', aimed at the real faces."""
+    fl = fl or (0.36 * W, 0.27 * H, 0.22 * W); fr = fr or (0.68 * W, 0.34 * H, 0.21 * W)
+    if kind in ('leo', 'mia'):
+        f, o = (fl, fr) if kind == 'leo' else (fr, fl)
+        z = min(1.85, max(1.2, 0.42 * W / f[2])); hw = W / (2 * z); cx = f[0]
+        if kind == 'leo': edge = o[0] - o[2] / 2; cx = min(cx, max(f[0] - 0.10 * W, edge - hw - 0.01 * W))   # never half a face at the edge
+        else: edge = o[0] + o[2] / 2; cx = max(cx, min(f[0] + 0.10 * W, edge + hw + 0.01 * W))
+        return z, cx, f[1] + 0.12 * H / z
+    if kind == 'both':
+        span = abs(fr[0] - fl[0]) + (fl[2] + fr[2]) / 2
+        z = min(1.7, max(1.1, 0.86 * W / span))
+        return z, (fl[0] + fr[0]) / 2, (fl[1] + fr[1]) / 2 + 0.16 * H / z
+    return 1.06, W / 2, (fl[1] + fr[1]) / 2 + 0.30 * H / 1.06
+
+
+def punch_frame(img, z, cx, cy):
+    hx, hy = W / (2 * z), H / (2 * z)
+    cx = min(max(cx, hx), W - hx); cy = min(max(cy, hy), H - hy)
+    M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+
+
+HINT = {'pushleo': ['leo', 'both', 'leo'], 'pushmia': ['mia', 'both', 'mia'], 'faces': ['both', 'leo', 'mia'],
+        'push': ['both', 'leo', 'mia'], 'pull': ['wide', 'both', 'mia'], 'still': ['both', 'mia', 'leo'],
+        'left': ['leo', 'both', 'mia'], 'right': ['mia', 'both', 'leo']}
+
+
+def beats(shots, face_of):
+    """Cut every shot into beats of at most BEAT seconds, each with its own framing and a small push or pull."""
+    out, prev = [], None
+    for i, s in enumerate(shots):
+        d = s['t1'] - s['t0']; n = max(1, math.ceil(d / BEAT - 1e-6))
+        order = HINT.get(s.get('cam', 'push'), HINT['push'])
+        if s.get('frame'): order = [s['frame']] + [o for o in order if o != s['frame']]
+        if order[0] == prev and n == 1 and len(order) > 1 and s['still'] == shots[i - 1]['still']: order = order[1:] + order[:1]
+        fl, fr = face_of[s['still']]
+        for k in range(n):
+            kind = order[k % len(order)]
+            z, cx, cy = framing(kind, fl, fr)
+            a, b = s['t0'] + d * k / n, s['t0'] + d * (k + 1) / n
+            out.append({'t0': a, 't1': b, 'still': s['still'], 'kind': kind, 'z': z, 'cx': cx, 'cy': cy,
+                        'dir': 1 if (len(out) % 2 == 0) else -1})
+            prev = kind
+    # loop: the first beat and the last beat show the same picture and framing; the last one pulls back to where the first starts
+    if len(out) > 1 and out[0]['still'] == out[-1]['still']:
+        out[-1].update({k: out[0][k] for k in ('kind', 'z', 'cx', 'cy')}); out[0]['dir'] = 1; out[-1]['dir'] = -1
+    return out
+
+
+def beat_frame(img, b, t):
+    u = ease((t - b['t0']) / max(1e-6, b['t1'] - b['t0']))
+    snap = 1 - min(1, (t - b['t0']) / 0.22)   # a quick little punch-in at each cut
+    z = b['z'] * ((0.97 + 0.07 * u) if b['dir'] > 0 else (1.04 - 0.07 * u)) * (1 - 0.025 * snap * snap)
+    return punch_frame(img, z, b['cx'] + 6 * math.sin(t * 0.7), b['cy'] + 4 * math.sin(t * 0.5))
+
+
 def load_still(d, name):
     img = cv2.imread(str(Path(d) / f'{name}.png'))
     img = cv2.resize(img, (round(img.shape[1] * H / img.shape[0]), H), interpolation=cv2.INTER_AREA)
@@ -133,6 +218,26 @@ def main(story_p, stills, out, preview=None):
             mk = cv2.GaussianBlur(mk, (0, 0), 1.0)
         cache[s['still']] = (img, img, mk)
     times = preview or [i / FPS for i in range(int(total * FPS))]
+    if story.get('pace') == 'punch':
+        face_of = {}
+        master = cache.get('master_0', next(iter(cache.values())))[0]
+        mf = faces(master)
+        for k, v in cache.items():
+            fl, fr = faces(v[0]); face_of[k] = (fl or mf[0], fr or mf[1])
+        bs = beats(shots, face_of)
+        def render(t):
+            b = next((x for x in bs if x['t0'] <= t < x['t1']), bs[-1]); return beat_frame(cache[b['still']][0], b, t)
+        if preview:
+            for t in times: cv2.imwrite(f"{out}.p{t:05.2f}.jpg", render(t))
+            print('previews', len(times)); return
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                               '-i', str(tmpd / 'mix.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
+                               '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
+        for t in times: ff.stdin.write(render(t).tobytes())
+        ff.stdin.close(); ff.wait()
+        print(f'OK {out} {total:.1f} s, {len(shots)} shots, {len(bs)} beats (punch pace)')
+        Path(out).with_suffix('.shots.json').write_text(json.dumps({'shots': shots, 'beats': bs}, indent=1, default=float))
+        return
     if preview:
         for t in times:
             s = next(x for x in shots if x['t0'] <= t < x['t1']); img, ch, mk = cache[s['still']]

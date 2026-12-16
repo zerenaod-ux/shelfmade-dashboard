@@ -187,3 +187,23 @@ BANK = [
        ('It was a toothpaste commercial.', 'Leo sits with the bucket on his head and a flat red-faced stare, popcorn all over him. Mia laughs hard with her eyes closed.', 'faces'),
        ('Mia saved it. Forever.', 'Mia holds up her phone recording Leo, back of the phone to the camera, laughing. Leo sits with the bucket on his head, popcorn everywhere, defeated.', 'pushmia')]),
 ]
+
+
+# 2026-12-16 punch pace (make.py): each story opens with a FLASH-FORWARD, the payoff picture plus this short tease line,
+# and gets a title that teases the joke. Keyed by id; stories without an entry use their own title and a generic tease.
+HOOKS = {
+    'umbrella': ('Who got the umbrella?', 'She Had the Only Umbrella ☔ | Leo & Mia'),
+    'gift': ('Why is Leo buried in paper?', 'The Box Inside the Box Inside the Box 🎁 | Leo & Mia'),
+    'gym': ('How did Leo end up with the pink one?', 'He Said He Lifts. Then This 💪 | Leo & Mia'),
+    'plant': ('A whole week of care. Look closer.', 'He Kept This Plant Alive... Sort Of 🪴 | Leo & Mia'),
+    'bowling': ('Leo never misses. Watch his fingers.', 'He Never Misses... Until His Fingers 🎳 | Leo & Mia'),
+    'library': ('Quiet library. Very loud snack.', 'The Loudest Snack in a Quiet Library 🤫 | Leo & Mia'),
+    'snowman': ('He built it himself. Mostly.', 'Leo Built This Snowman. Mostly ⛄ | Leo & Mia'),
+    'pancakes': ('Why is everything white?', 'No Recipe Needed, He Said 🥞 | Leo & Mia'),
+    'suitcase': ('Two people. One suitcase. Why?', 'He Packed Everything Except One Thing 🧳 | Leo & Mia'),
+    'puzzle': ('Three days. One missing piece. Guess who.', 'Who Hid the Last Puzzle Piece? 🧩 | Leo & Mia'),
+    'lights': ('Twenty minutes of knots. Then this.', 'He Untangled for 20 Minutes. She Took 2 Seconds 🎄 | Leo & Mia'),
+    'hotsauce': ('Why is Leo steaming?', 'One Drop, She Said. He Used the Bottle 🌶️ | Leo & Mia'),
+    'selfie': ('Where did Leo go?', 'The Sunset Selfie Went Wrong 🌅 | Leo & Mia'),
+    'movie': ('What made Leo scream?', 'He Never Gets Scared. Then This Ad 🍿 | Leo & Mia'),
+}

@@ -70,13 +70,14 @@ Rules:
 - "cam" for each shot, one of: push, pull, still, left, right, pushleo, pushmia, faces (faces = tight on both faces, props out of shot).
 - "master": one paragraph describing the opening picture: {place}, both characters standing or sitting side by side facing the camera,
   waist-up, the key props visible, the light and mood.
-- "title": 4 to 8 words for YouTube with one emoji, not clickbait, ends with " | Leo & Mia".
+- "title": 4 to 8 words for YouTube with one emoji that TEASES the joke without giving the ending away (e.g. "He Said He Lifts. Then This"), true to the story, ends with " | Leo & Mia".
+- "hook": a tease line of at most 8 words spoken over the LAST picture at the very start (a flash-forward), e.g. "Why is Leo steaming?" or "Who got the umbrella?". It must make people want to see how it happened, and it must match the last picture.
 - "caption": two short lines (a teaser and a question for the comments), then 5 hashtags including #AnimationDoodles #LeoAndMia #Shorts.
 ONLY Leo and Mia exist in the pictures: no other people, kids, crowds, staff or animals, and the narrator never mentions anyone else.
 Model of the tone (do not copy the topic): "One cookie." / "Two very hungry people." / "Leo had a plan." / "\"Look, Mia! A puppy!\" said Leo." /
 "Mia did not look. Mia never looks." / "Plan B. There was no plan B." / "Then Mia did something Leo never saw coming. She shared." /
 "Just... not equally." / "Mia always wins."  Short, concrete, visual, a clear want, a plan, a fail, a twist that pays off.
-JSON: {{"title":"","idea":"one line","master":"","shots":[{{"say":"","pic":"close|master|act","act":"","cam":""}}],"caption":""}}"""
+JSON: {{"title":"","hook":"","idea":"one line","master":"","shots":[{{"say":"","pic":"close|master|act","act":"","cam":""}}],"caption":""}}"""
 
 
 def season(d):
@@ -157,7 +158,8 @@ def write(out):
     nxt = next((b for b in bank.BANK if b['id'] not in used), None)
     story, why, cands = None, [], []
     if nxt:
-        story = {'title': nxt['title'], 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
+        hk = getattr(bank, 'HOOKS', {}).get(nxt['id'])
+        story = {'title': hk[1] if hk else nxt['title'], 'hook': hk[0] if hk else '', 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
                  'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in nxt['shots']]}
         place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], 'bank'
         print('BANK story', nxt['id'], flush=True)
@@ -196,9 +198,15 @@ def write(out):
                          'src_out': 'master_0', 'w': 1088, 'h': 1920, 'seed': 31 + i, 'seeds': 1})
             still = 'a%02d_0' % i
         else: still = 'master_0'
-        shots.append({'still': still, 'say': x['say'].strip(), 'cam': x['cam'], 'hold': 0.45})
-    shots[0]['hold'] = 0.3; shots[-1]['hold'] = 1.4
+        shots.append({'still': still, 'say': x['say'].strip(), 'cam': x['cam'], 'hold': 0.3})
+    shots[0]['hold'] = 0.15; shots[-1]['hold'] = 1.0
+    for x in shots[-2:]: x['pre'] = 0.3   # a beat of silence before the twist and the punchline (comic timing)
     if shots[-1]['cam'] in ('push', 'still'): shots[-1]['cam'] = 'faces'
+    # 2026-12-16 punch pace: open with a flash-forward (the payoff picture + a tease line); the Short ends on that same
+    # picture, so it loops. See make.py "PUNCH PACE".
+    hook = str(story.get('hook') or '').strip() or 'Wait for the ending.'
+    shots[-1]['frame'] = 'both'
+    shots.insert(0, {'still': shots[-1]['still'], 'say': hook, 'cam': 'faces', 'frame': 'both', 'hold': 0.15})
     prefix = json.loads((ROOT / 'doodles_engine' / 'cutout' / 'stills_jobs8.json').read_text())['prefix']
     prefix['scene'] = ("Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; "
                        "Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes "
@@ -210,7 +218,7 @@ def write(out):
                          "No logos, no brand marks, no readable text. Change ONLY this, nothing else: ")
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     (JOBS_DIR / ('%s.json' % sid)).write_text(json.dumps({'prefix': prefix, 'jobs': jobs}, indent=1))
-    full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 0.95,
+    full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 1.0, 'pace': 'punch',
             'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story}
     (out / 'story.json').write_text(json.dumps(full, indent=1))
     hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {})})
