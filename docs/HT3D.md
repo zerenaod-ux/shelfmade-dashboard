@@ -123,3 +123,28 @@ metal, see-through shell). NO people, no hands (owner 20:32 CT: "Our look is rea
 - To make every remaining film this way: give each queued topic a build script (style build, captions words, 60 to 90 s,
   two fails), rebuild its scene as an assembly on one set, and widen the deliver length check to 40 to 92 s for all films
   (drop `no_post` once the owner approves the style).
+
+## Title rule: curiosity titles (2026-12-15 21:21 CT, owner: "rename all everything like that")
+Our best titles name the hidden part or the surprise: "Why the Orange Carrier Turns Slower" (1,322 views), "Why a Tiny Ball
+Locks Your Seatbelt" (1,186), "How a Tiny Ball Makes Your Pen Write" (1,087). Weakest: "How a Retractable Dog Leash Works" (309 in 5 h).
+- Still How/Why, 4-8 words, one ⚙️ at the end, under ~60 characters (ce_publisher.title_ok).
+- Never "How a X Works". Name the hidden part (spring, gas, scissors, siphon) or the surprise (needs no battery, never sees your car).
+- Every claim must be true and shown in the film's beats. ce_publisher.title_plain() prints a NOTE for the old form.
+
+| Film | Old title | New title |
+|---|---|---|
+| dog_leash (YT axN4I2PmMiU, public) | How a Retractable Dog Leash Works | How a Snail-Shell Spring Reels In Your Leash |
+| gate_arm (YT 22L1u21owS4, Dec 16) | How a Parking Gate Knows You Are There | Why a Parking Gate Never Sees Your Car |
+| deadbolt (YT iAybas2ccIc, Dec 16) | How a Deadbolt Really Locks Your Door | Why You Can't Push a Deadbolt Back In |
+| power_window (YT dNLJivBEJBA, Dec 17) | How a Car Window Goes Up | How Hidden Scissors Lift Your Car Window |
+| chair_lift (YT 9jMnQwqKhko, Dec 17) | How Your Office Chair Lifts You | How Trapped Gas Lifts Your Office Chair |
+| toaster (YT D-TdPTAznWk, Dec 18) | How a Toaster Knows When to Pop | How a Bending Metal Strip Pops Your Toast |
+| egg_timer (queue) | How a Kitchen Timer Counts Down | Why a Kitchen Timer Needs No Battery |
+| toilet_siphon (queue) | How a Toilet Flush Pulls It All Away | Why Your Toilet Flush Is Secretly a Siphon |
+| disc_brake (queue) | How a Bike Disc Brake Stops You | How One Finger Stops a Speeding Bike |
+| cuckoo_clock (queue) | How a Cuckoo Clock Makes Its Bird Sing | How Two Tiny Bellows Make a Cuckoo Sing |
+| umbrella ce-20261212-0253 | How One Push Opens Umbrella | How One Push Opens an Umbrella (grammar) |
+
+Where: content-engine videos.json, review index, ht3d-cpu-queue.json; Buffer TikTok/Instagram posts via content-engine
+workflow ce-retitle-posts. YouTube: tools/yt_retitle.py + workflow ht-yt-retitle (hourly, no-op when titles match). It needs the
+How It Ticks key with edit rights: tools/howitticks_youtube_key.py now asks for the full `youtube` scope; the old key could only upload.

@@ -1,0 +1,29 @@
+name: ht-yt-retitle
+# How It Ticks: push curiosity titles to videos already on YouTube (owner 2026-12-15). Hourly; no-op when titles match.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: ht-yt, cancel-in-progress: false}
+jobs:
+  retitle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: zerenaod-ux/content-engine, ref: main, path: ce}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+        run: python tools/yt_retitle.py
+      - if: always()
+        run: |
+          git config user.name 'ht-yt-bot'; git config user.email 'bot@users.noreply.github.com'
+          rm -rf ce; git add -f data/howitticks/yt-api-state.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "ht yt: titles changed"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
