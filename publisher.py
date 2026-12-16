@@ -91,7 +91,10 @@ def creative_first(waiting):
     (STYLE.txt in the build zip, carried by review_publish/review_decide) or, for MindLore, when gh_story_short.py listed
     its title in data/mindlore/creative-titles.json. Posts already in Buffer are never moved or cancelled."""
     ct = set(load(B / 'data' / 'mindlore' / 'creative-titles.json', [])) if BRAND == 'mindlore' else set()
-    return sorted(waiting, key=lambda i: not (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct))
+    # 2026-12-16 breakout follow-ups (breakout.py) post first of all, while the winner's topic is hot
+    hf = B / ('data/mindlore/story-shorts.json' if BRAND == 'mindlore' else 'data/story-shorts-%s.json' % BRAND)
+    bt = {str(i.get('title', '')).strip() for i in load(hf, {'items': []}).get('items', []) if i.get('breakout')}
+    return sorted(waiting, key=lambda i: (str(i.get('title', '')).strip() not in bt, not (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct)))
 
 
 def is_creative(i, ct):

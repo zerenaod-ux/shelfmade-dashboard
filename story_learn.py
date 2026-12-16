@@ -28,6 +28,10 @@ def run(brand):
             avg = {k: s[0] / s[1] for k, s in sums.items() if s[1] >= 1}
             top = max(avg.values()) if avg else 1.0
             out[kind] = {k: round(v / top, 3) for k, v in avg.items()}
+    # 2026-12-16 breakout follow-ups (breakout.py): a theme that broke out keeps full weight for 14 days
+    today = datetime.date.today().isoformat()
+    for t, b in (load(B / ('data/breakouts-%s.json' % brand), {}).get('boost') or {}).items():
+        if b.get('until', '') >= today: out['theme'][t] = max(float(out['theme'].get(t, 0)), float(b.get('w', 1.0)))
     (B / ('data/story-learn-%s.json' % brand)).write_text(json.dumps(out, indent=1))
     print('story_learn: %s matched %d posts%s' % (brand, len(got), '' if len(got) >= 3 else ' (needs 3 to start learning)'))
 if __name__ == '__main__':

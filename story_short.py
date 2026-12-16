@@ -42,8 +42,15 @@ def proven_theme(h):
     except Exception:
         return ''
 _LEARN = {'on': ''}
+_BRK = {'src': '', 'views': 0}
 def pick_theme(h):
     used = [i.get('theme') for i in h['items'][-30:]]
+    try:   # 2026-12-16 BREAKOUT follow-up (breakout.py) goes first: same angle as a Short that just beat 2x our median
+        bf = B / ('data/breakout-ideas-%s.json' % BRAND); bq = load(bf, [])
+        if bq:
+            it = bq.pop(0); bf.write_text(json.dumps(bq, indent=1, ensure_ascii=False))
+            _BRK.update(src=it.get('source_title', ''), views=it.get('source_views', 0)); print('breakout follow-up theme:', it['theme'], flush=True); return it['theme']
+    except Exception: pass
     try:   # G4: a cloned winner idea goes first (MindLore)
         wf = B / ('data/winner-ideas-%s.json' % BRAND); q = load(wf, [])
         # owner 2026-11-23: a copied winner idea is used at most once in every 20 videos, and never if it matches the last 10 videos
@@ -83,7 +90,7 @@ def one(llm_call):
     # vidIQ 2026-12-09 (docs/vidiq/mindlore-2026-12-09.md): viewers left after about 23 s of 50-70 s Shorts. MindLore is now about 30 s by default (70-90 words).
     # S12 TEST (docs/vidiq/VIRAL-STUDY-LOOP.md): small psychology channels got 300k-1.5M views with 8-12 s single-claim Shorts. 3 of every 14 days are 30-45 word micro Shorts, measured later.
     _lo, _hi, exp, _words = 60, 100, '', '70-90'
-    if not SM:
+    if not SM and not _BRK['src']:
         try:
             _cut = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
             if sum(1 for i in h['items'] if i.get('exp') == 's12' and i.get('date', '') >= _cut) < 3: exp = 's12'; _lo, _hi, _words = 25, 50, '30-45'
@@ -105,6 +112,9 @@ def one(llm_call):
     base += ('\nSILENT HOOK (STRICT): the hook (first sentence) is shown as big text from the first frame. It must name an everyday moment a viewer '
              'can picture instantly with the sound off (a blush, a song stuck in your head, a smell from childhood), in at most 12 words. '
              'Then explain it the way you would to a curious 10-year-old: plain words, one clear cause at a time, end on the payoff, never a sign-off.\n')
+    if _BRK['src']:
+        base += ('\nFOLLOW-UP (STRICT): this continues our breakout Short "%s" (%s views). Copy its format exactly: a myth-busting first sentence ("You think ..."), '
+                 'a "Why ..." public_title with one emoji, about 30 to 40 seconds (70-95 words), named real studies with year and place. A fresh subject: THEME above.\n' % (_BRK['src'], _BRK['views']))
     if SM: base += '\nSERIES: this is Part %d of 3 about the same book. %s Put "Part %d" at the end of public_title. Use a different famous line or idea than the earlier parts (titles so far: %s).\n' % (part, 'Start with the most famous idea of the book.' if part == 1 else 'End with a hook that makes the viewer want Part %d.' % min(part + 1, 3) if part < 3 else 'Close the series with the takeaway.', part, recent[-3:])
     base += '\nONE OPTIONAL STYLE (use it ONLY if none of the last 5 titles used a body feeling; our best MindLore Short, 2026-11-09, "Why a deadline makes your stomach knot"): start from an everyday BODY FEELING the viewer has had (knot in the stomach, racing heart, sweaty hands, chills), speak straight to them ("You feel..."), give a surprising reason from real research with TWO real numbers, and keep it about 30 seconds. When the theme allows, a title like "Why a deadline makes your stomach knot" (Why + everyday thing + makes your + body feeling) is welcome; it is a statement about the viewer, not a yes/no question.\n'
     prompt = base; bad = ['no usable answer']; d = None
@@ -120,7 +130,7 @@ def one(llm_call):
         if re.search(r'[_#*]', nar): bad.append('no underscores, hashtags or stage directions')
         _tw = set(re.findall(r'[a-z]{4,}', str(d.get('public_title', '')).lower())) - {'your', 'why', 'how', 'what', 'that', 'this', 'with', 'from', 'when'}
         _hit = sorted(_tw & _recent_words)
-        if not SM and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
+        if not SM and not _BRK['src'] and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
         if not bad: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
         if not bad:
             v, rep = story_rules.verify_claims(d); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
@@ -128,15 +138,20 @@ def one(llm_call):
         print('story_short: attempt %d rejected: %s' % (attempt + 1, bad[:3]), flush=True)
         prompt = base + '\nYour last attempt failed these checks, fix them: ' + '; '.join(bad[:6])
     else:
+        if _BRK['src']:   # keep the follow-up idea for the next try
+            bf = B / ('data/breakout-ideas-%s.json' % BRAND); bq = load(bf, [])
+            bq.insert(0, {'theme': theme, 'source_title': _BRK['src'], 'source_views': _BRK['views']}); bf.write_text(json.dumps(bq, indent=1, ensure_ascii=False))
+            _BRK.update(src='', views=0)
         return None
     sid = 'st-%s-%s' % (datetime.date.today().strftime('%y%m%d'), hashlib.md5(d['hook'].encode()).hexdigest()[:5])
     bk = theme.split(' by ') if SM else ['', '']
     out = {'book_id': sid, 'title': bk[0], 'author': bk[-1] if SM else '', 'brand': BRAND, 'story_short': True, 'public_title': str(d.get('public_title') or d['hook'])[:95], 'hook': d['hook'], 'thumbnail_headline': str(d.get('thumb', ''))[:40].upper(),
            'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp}
     OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
+    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'breakout': _BRK['src'], 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))
     print('story_short: wrote', sid, '-', out['public_title'], flush=True)
+    _BRK.update(src='', views=0)
     return sid
 def main(n):
     sys.path.insert(0, str(B))
