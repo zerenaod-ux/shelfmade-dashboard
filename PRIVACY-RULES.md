@@ -7,7 +7,7 @@ Read this before every new implementation, repo, doc, workflow or file. These ru
 Only what free GitHub hosting needs:
 - **shelfmade-dashboard (public):** the Studio app (docs/app), its data files, workflows and code.
 - **content-engine (public):** gh-pages videos for review, review cards, workflows and code.
-Everything else goes in a private repo: **geary-town**, **Eri-Doodles**, **scanner-v2**, and **studio-private** for docs, once Naod creates it.
+Everything else goes in a private repo: **geary-town**, **Eri-Doodles**, **scanner-v2**, and **studio-private** for all docs (moved there 2026-12-16; code comments saying `docs/X.md` mean `studio-private/<repo>/docs/X.md`). The main work log is studio-private/shelfmade-dashboard/docs/OWNER-WORK-LOG.md.
 
 ## Never put in a public repo
 - Emails, real names, Mac user paths (/Users/...), home address, phone numbers, account ids beyond public channel ids.
