@@ -1034,6 +1034,10 @@ function ceHealth(host){
   c.appendChild(el('h3','','How It Ticks · Publishing'));c.appendChild(el('p','pub-meta','Approved videos, separated by platform. Times are Chicago time.'));host.appendChild(c);
   var progress=el('section','pub-production');c.appendChild(progress);productionStatus(progress);
   // 2026-12-16 owner yes: How It Ticks learns from its own views (shelfmade-dashboard ht-learn, rules update Sunday evening)
+  // 2026-12-16 owner: the posting rule in plain words (content-engine posting-slots.json)
+  (function(){var pr=el('p','pub-meta','Posting rule: loading...');c.appendChild(pr);
+    fetch(CE_RAW+'posting-slots.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
+      pr.textContent='Posting rule: '+(d.only_3d?'only the new 3D style, ':'')+'2 videos a day on YouTube (12:30 and 4:30 PM), TikTok (6:00 and 8:30 PM) and Instagram (7:00 and 9:00 PM), Chicago time.'+(d.only_3d?' Older-style videos stay approved but are not posted for now. New 3D films: up to 3 a day.':'')}).catch(function(){pr.textContent='Posting rule: unavailable.'})})();
   (function(){var lp=el('p','pub-meta','How It Ticks learning: loading...');c.appendChild(lp);
     fetch('./ht-learning.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var rs=d.rules||{},ks=Object.keys(rs).filter(function(k){return rs[k]});
       var t=ks.map(function(k){var x=rs[k];return x.prefer+' beats '+x.demote+' '+x.ratio+'x ('+x.n[x.prefer]+' vs '+x.n[x.demote]+' videos)'}).join(' · ');
