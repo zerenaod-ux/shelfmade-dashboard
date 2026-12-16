@@ -29,9 +29,9 @@ def token():
     return a
 
 
-def upload(access, url, title, publish_at=None):
+def upload(access, url, title, publish_at=None, description=None):
     status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}
-    meta = {'snippet': {'title': title[:100], 'description': title + DESC, 'categoryId': '27', 'defaultLanguage': 'en'},
+    meta = {'snippet': {'title': title[:100], 'description': description or (title + DESC), 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {**status, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'v.mp4'
@@ -42,6 +42,50 @@ def upload(access, url, title, publish_at=None):
                    'X-Upload-Content-Length': str(size)}) as r: session = r.headers['Location']
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT', 1800) as r:
             return json.load(r)
+
+
+def set_thumbnail(access, video_id, url):
+    """Custom thumbnail (needs a verified channel); failure is only printed, the video stays up."""
+    try:
+        with http(url, headers={'User-Agent': 'ht-yt'}, timeout=120) as r: img = r.read()
+        with http('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + video_id, img,
+                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/jpeg'}, 'POST') as r: json.load(r)
+        print('thumbnail set', video_id)
+    except Exception as e:
+        print('thumbnail not set:', str(e)[:200])
+
+
+LONG_SLOT = (10, 0); LONG_AHEAD = 2   # owner 2026-12-16: full videos (5 to 6 approved 3D Shorts) as normal YouTube videos
+
+
+def schedule_long(access, state, now):
+    """Approved full videos (review tag ce-long-*) go to YouTube as normal (not Short) videos at 10:00 Chicago, at most one
+    a day, with the chapter list as the description and the custom thumbnail."""
+    import datetime
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo('America/Chicago')
+    idx = json.loads(Path('ce/data/scenes/review/index.json').read_text())
+    vids = {v['tag']: v for v in json.loads(Path('ce/data/scenes/videos.json').read_text())}
+    todo = [i for i in idx.get('items', []) if i.get('folder') == 'saved' and str(i.get('tag', '')).startswith('ce-long-')
+            and i['tag'] not in state['done'] and vids.get(i['tag'], {}).get('video')]
+    days = {v.get('due', '')[:10] for k, v in state['done'].items() if k.startswith('ce-long-')}
+    ahead = sum(1 for k, v in state['done'].items() if k.startswith('ce-long-') and v.get('due', '') > now.strftime('%Y-%m-%dT%H:%M:%S'))
+    print('full videos waiting', len(todo), '| booked ahead', ahead)
+    for item in todo[:max(0, LONG_AHEAD - ahead)]:
+        v = vids[item['tag']]; due = None
+        for off in range(0, 20):
+            d = (now.astimezone(tz) + datetime.timedelta(days=off)).date()
+            t = datetime.datetime(d.year, d.month, d.day, *LONG_SLOT, tzinfo=tz)
+            z = t.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            if t > now + datetime.timedelta(minutes=30) and z[:10] not in days: due = z; break
+        if not due: break
+        title = (v.get('title') or item.get('title') or '').strip()
+        desc = (v.get('description') or title) + '\n\n#howitticks #explained #science #howthingswork'
+        res = upload(access, v['video'], title, due, desc)
+        if v.get('thumbnail') and res.get('id'): set_thumbnail(access, res['id'], v['thumbnail'])
+        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'kind': 'full'}
+        days.add(due[:10]); STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
+        print('SCHEDULED FULL', item['tag'], due, title)
 
 
 SLOTS = ((12, 30), (16, 30)); AHEAD = 6
@@ -61,7 +105,7 @@ def schedule(access, state, now):
     ce_state = json.loads(Path('ce/publish/state.json').read_text())
     merged = {'done': {**ce_state.get('done', {}), **{t + '/youtube': v for t, v in state['done'].items()}}}
     waiting = [i for i in P.newest_waiting(approved, merged, 'youtube') if 'youtube' in P.platforms_for(i)]
-    taken = {v.get('due') for v in state['done'].values() if v.get('due')}
+    taken = {v.get('due') for k, v in state['done'].items() if v.get('due') and not k.startswith('ce-long-')}   # full videos have their own slot
     ahead = sum(1 for d in taken if d and d > now.strftime('%Y-%m-%dT%H:%M:%S'))
     free = []
     for off in range(0, 20):
@@ -98,6 +142,7 @@ def main():
         print('UP NOW', tag, 'https://youtube.com/shorts/' + str(res.get('id')))
     if not os.environ.get('HT_NOW') and Path('ce/ce_publisher.py').is_file():
         schedule(access, state, datetime.datetime.now(datetime.timezone.utc))
+        schedule_long(access, state, datetime.datetime.now(datetime.timezone.utc))
 
 
 if __name__ == '__main__':
