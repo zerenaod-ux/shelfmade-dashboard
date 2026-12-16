@@ -1,0 +1,188 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "An empty bright gym with a weight rack and mirrors. Leo and Mia stand side by side facing the camera. On the floor in front of Leo lies a HUGE black barbell with big plates. Next to Mia on a bench lies one TINY pink dumbbell. Leo (left: a young adult man in his twenties, curly dark hair, wearing grey hoodie and cap) and Mia (right: a young adult woman in her twenties, short dark bob, wearing sports jacket), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 192,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo flexes both arms at the mirror with a cocky grin. Mia rolls her eyes with her arms crossed. The huge barbell is on the floor. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia crosses her arms with one eyebrow raised. Leo grins confidently and flexes one arm. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo points proudly at the huge black barbell on the floor with his chin up. Mia keeps her arms crossed. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stretches both arms high above his head with a cocky grin. Mia keeps her arms crossed. The huge barbell is on the floor. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo bends down touching his toes with a strained face and his tongue out. Mia looks at her wristwatch, bored. The huge barbell is on the floor. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo bends down gripping the huge barbell with both hands, face red, cheeks puffed. The barbell is still on the floor. Mia watches with arms crossed. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo still bends over the huge barbell, which has not moved from the floor. His face is very red and his eyes are squeezed shut. Mia smirks. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo still grips the barbell on the floor with sweat drops on his forehead. Mia looks at her wristwatch, bored. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo kneels next to the huge barbell and whispers to it with a serious face, one hand on the bar. Mia stares with a flat face. The barbell is on the floor. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo grips the huge barbell again with both hands, face purple, eyes bulging; the barbell has not moved from the floor. Mia covers her smile with one hand. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the tiny pink dumbbell up in one hand with a sweet smile. Leo stands next to the barbell, out of breath, red face. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo waves one hand dismissively with his nose in the air, out of breath. Mia holds the tiny pink dumbbell out toward him with a sweet smile. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the tiny pink dumbbell high above his head with both arms like a champion, triumphant face. Mia gives a slow thumbs-up with a flat face. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo curls the tiny pink dumbbell up to his face with a fierce, sweaty face. Mia counts on her fingers with a deadpan face. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds up two fingers with raised eyebrows. Leo sits on the bench, exhausted and sweating, holding the tiny pink dumbbell. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo hugs the tiny pink dumbbell with a proud grin. Mia shakes her head with her eyes closed, smiling. The huge barbell is still on the floor. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The huge black barbell lies on the floor in the front. Leo, in the back, hugs the tiny pink dumbbell and looks away nervously. Mia smirks. Leo keeps wearing grey hoodie and cap and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  }
+ ]
+}
