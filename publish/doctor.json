@@ -8,19 +8,11 @@
   "doodles": 2,
   "Verify Doodles complete dialogue": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "publisher-mindlore": 1,
+  "publisher-mindlore": 2,
   "eri-kaggle": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-04 07:36Z",
-   "msg": "yt-publish-shelfmade: AI patch in yt_publish.py: ensures groups() is only called when the regex matches, avoiding AttributeError for unexpected duration strings -> re-run started"
-  },
-  {
-   "t": "12-04 07:36Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-04 07:51Z",
    "msg": "VERIFIED fix for yt-publish-shelfmade (AI patch in yt_publish.py: ensures groups() is only called when the regex matches, avoiding AttributeError for unexpected duration strings)"
@@ -252,9 +244,17 @@
   {
    "t": "12-16 08:56Z",
    "msg": "eri-kaggle: no safe automatic fix found"
+  },
+  {
+   "t": "12-16 10:56Z",
+   "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-16 10:56Z",
+   "msg": "publisher-mindlore: no safe automatic fix found"
   }
  ],
- "at": "2026-12-16T08:56:29Z",
+ "at": "2026-12-16T10:56:16Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
