@@ -153,6 +153,22 @@ class _T:
     def concat(self, ts, *a, **k): return torch.cat(self._fix(ts), *a, **k)
     def stack(self, ts, *a, **k): return torch.stack(self._fix(ts), *a, **k)
 if NG > 1: _wm.torch = _T()
+# 2026-12-15: the PR's attention asserts flash-attn 2, which does not run on T4 (Turing). Use PyTorch SDPA instead
+# (memory-efficient kernel on T4, fp16). Same [batch, length, heads, dim] layout as the Wan original.
+import torch.nn.functional as _F
+def _sdpa(q, k, v, q_lens=None, k_lens=None, dropout_p=0., softmax_scale=None, q_scale=None, causal=False,
+          window_size=(-1, -1), deterministic=False, dtype=None, version=None, **_):
+    od = q.dtype; dev = q.device
+    if q_scale is not None: q = q * q_scale
+    q, k, v = (x.to(dev, torch.float16).transpose(1, 2) for x in (q, k, v))
+    mask = None
+    if k_lens is not None:
+        kl = torch.as_tensor(k_lens, device=dev).reshape(-1)
+        mask = (torch.arange(k.shape[2], device=dev)[None, :] < kl[:, None])[:, None, None, :]
+    o = _F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal, scale=softmax_scale)
+    return o.transpose(1, 2).contiguous().to(od)
+for _n in ('flash_attention', 'attention'):
+    if hasattr(_wm, _n): setattr(_wm, _n, _sdpa); log('attention ->', _n, 'uses SDPA')
 log('transformer split', getattr(tr, 'hf_device_map', {}) and sorted(set(tr.hf_device_map.values())),
     {i: round(torch.cuda.memory_allocated(i) / 1e9, 1) for i in range(NG)})
 tecls = getattr(transformers, idx['text_encoder'][1])
