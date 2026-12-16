@@ -41,7 +41,7 @@ def load(p, d):
         return d
 
 
-DAILY_MAX = {'youtube': 2}   # Buffer allows only 2 YouTube posts per channel per day
+DAILY_MAX = {'youtube': 1}   # 2026-12-16: Buffer now allows only 1 YouTube post per channel per day (its own error said so)
 
 
 def _days(iso):
@@ -208,7 +208,7 @@ def main():
         # 2026-12-13: Buffer said "maximum number of posts YouTube allows in a day". That day is full: move the post to the
         # next free day instead of failing the whole run (it failed 6 runs in a row before this).
         tries = 0
-        while not cp.get('post') and 'maximum number of posts' in json.dumps(r) and tries < 4 and creates < MAX_CREATES:
+        while not cp.get('post') and 'maximum number of posts' in json.dumps(r) and tries < 8 and creates < MAX_CREATES:
             tries += 1
             full_days.setdefault(plat, set()).update(_days(due))
             nxt = free_slots(plat, taken_all[plat], now, full_days[plat])
@@ -232,6 +232,9 @@ def main():
                 break
     if LIVE:
         STATE.write_text(json.dumps(state, indent=1))
+    soft = [f for f in failures if 'maximum number of posts' in f[2]]
+    if failures and len(soft) == len(failures):   # 2026-12-16: only full days; the next run books them, no red failure
+        print('Buffer days full for %d post(s); they wait for the next run (not a failure)' % len(soft)); failures = []
     if failures:
         print('PUBLISHER HANDOFF FAILED: %d post(s) were rejected by Buffer' % len(failures))
         sys.exit(1)
