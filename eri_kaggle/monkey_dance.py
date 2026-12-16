@@ -3,6 +3,7 @@
   /kaggle/input/eri-dance-in/ref.png (the monkey), driver.mp4 (the dance clip). Output: /kaggle/working/out/dance.mp4
 The 14B model is loaded in 4-bit (bitsandbytes) and split across the two T4s; fp16 compute (T4 has no bf16)."""
 import subprocess, os, time, sys, json, inspect, glob
+os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'  # 2026-12-15: less fragmentation (OOM fix)
 t0 = time.time()
 def log(*a):
     print(f'[{round(time.time() - t0)}s]', *a, flush=True)
@@ -123,9 +124,15 @@ def remap_transformer():
     if miss: sys.exit(1)
     return '/tmp/tr'
 TRDIR = remap_transformer()
-tr = tcls.from_pretrained(TRDIR, torch_dtype=torch.float16, device_map={'': 0},
+# 2026-12-15 OOM fix: all on GPU 0 left 0.5 GB for activations. Split the 4-bit transformer over BOTH T4s
+# (GPU only, no CPU entry, so bitsandbytes accepts it); accelerate moves activations between the cards.
+NG = torch.cuda.device_count()
+tmap = 'balanced' if NG > 1 else {'': 0}
+tr = tcls.from_pretrained(TRDIR, torch_dtype=torch.float16, device_map=tmap,
+                          max_memory={i: ('6GiB' if i == 0 else '11GiB') for i in range(NG)} if NG > 1 else None,
                           quantization_config=DBnb(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.float16))
-log('transformer on gpu0', round(torch.cuda.memory_allocated(0) / 1e9, 1), 'GB')
+log('transformer split', getattr(tr, 'hf_device_map', {}) and sorted(set(tr.hf_device_map.values())),
+    {i: round(torch.cuda.memory_allocated(i) / 1e9, 1) for i in range(NG)})
 tecls = getattr(transformers, idx['text_encoder'][1])
 te = tecls.from_pretrained(mid, subfolder='text_encoder', torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
 log('text encoder on cpu (bf16)')
@@ -167,10 +174,15 @@ try:
     out = pipe(**kw, generator=torch.Generator('cuda:0').manual_seed(int(cfg.get('seed', 5))))
 except Exception as e:
     import traceback; log('FAILED', repr(e)); log(traceback.format_exc()[-3000:])
+    if isinstance(e, torch.OutOfMemoryError): raise  # 2026-12-15: no doomed retry after OOM
     if isinstance(kw.get(vid_key), str):
         log('retry with frames list'); kw[vid_key] = load_video('/tmp/drv.mp4')
         out = pipe(**kw, generator=torch.Generator('cuda:0').manual_seed(int(cfg.get('seed', 5))))
     else: raise
-frames = out.frames[0]; log('generated', len(frames), 'frames in', round(time.time() - t), 's')
+frames = out.frames[0] if out is not None and getattr(out, 'frames', None) is not None else None
+if frames is None or len(frames) == 0: log('NO FRAMES RETURNED'); sys.exit(1)  # 2026-12-15: fail loudly
+log('generated', len(frames), 'frames in', round(time.time() - t), 's',
+    'peak GB', {i: round(torch.cuda.max_memory_allocated(i) / 1e9, 1) for i in range(torch.cuda.device_count())})
 export_to_video(frames, '/kaggle/working/out/dance.mp4', fps=FPS)
+if not os.path.exists('/kaggle/working/out/dance.mp4'): log('dance.mp4 missing'); sys.exit(1)
 log('done')
