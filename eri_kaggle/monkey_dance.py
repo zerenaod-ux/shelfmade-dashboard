@@ -13,7 +13,7 @@ subprocess.run('pip install -q -U "git+https://github.com/huggingface/diffusers"
                'sentencepiece protobuf imageio imageio-ffmpeg ftfy 2>&1 | tail -2', shell=True)
 import torch
 log('gpus', torch.cuda.device_count(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
-IN = glob.glob('/kaggle/input/*')[0]; log('input', IN, os.listdir(IN))
+IN = os.path.dirname(sorted(glob.glob('/kaggle/input/**/ref.png', recursive=True))[0]); log('input', IN, os.listdir(IN))
 ref, drv = os.path.join(IN, 'ref.png'), os.path.join(IN, 'driver.mp4')
 cfg = json.load(open(os.path.join(IN, 'cfg.json'))) if os.path.exists(os.path.join(IN, 'cfg.json')) else {}
 H, W = int(cfg.get('h', 832)), int(cfg.get('w', 480)); SECONDS = float(cfg.get('seconds', 15)); FPS = int(cfg.get('fps', 16))
