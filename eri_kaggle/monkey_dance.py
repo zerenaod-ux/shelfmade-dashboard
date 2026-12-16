@@ -164,8 +164,15 @@ def _sdpa(q, k, v, q_lens=None, k_lens=None, dropout_p=0., softmax_scale=None, q
     mask = None
     if k_lens is not None:
         kl = torch.as_tensor(k_lens, device=dev).reshape(-1)
-        mask = (torch.arange(k.shape[2], device=dev)[None, :] < kl[:, None])[:, None, None, :]
-    o = _F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal, scale=softmax_scale)
+        if int(kl.min()) < k.shape[2]:
+            mask = (torch.arange(k.shape[2], device=dev)[None, :] < kl[:, None])[:, None, None, :]
+    # memory-efficient kernel only (never the math kernel that builds the full attention matrix), queries in chunks
+    from torch.nn.attention import sdpa_kernel, SDPBackend
+    outs = []
+    with sdpa_kernel([SDPBackend.EFFICIENT_ATTENTION]):
+        for i in range(0, q.shape[2], 8192):
+            outs.append(_F.scaled_dot_product_attention(q[:, :, i:i + 8192], k, v, attn_mask=mask, is_causal=causal, scale=softmax_scale))
+    o = torch.cat(outs, 2) if len(outs) > 1 else outs[0]
     return o.transpose(1, 2).contiguous().to(od)
 for _n in ('flash_attention', 'attention'):
     if hasattr(_wm, _n): setattr(_wm, _n, _sdpa); log('attention ->', _n, 'uses SDPA')
@@ -203,6 +210,8 @@ if vid_key is None: log('no video argument found'); sys.exit(1)
 from diffusers.utils import load_video
 kw[vid_key] = '/tmp/drv.mp4' if cfg.get('video_as_path', True) else load_video('/tmp/drv.mp4')
 if 'flow_solver' in P: kw['flow_solver'] = 'euler'
+if 'clip_len' in P and cfg.get('clip_len'): kw['clip_len'] = int(cfg['clip_len'])  # frames per pass (4n+1); smaller = less memory
+log('clip_len default', P['clip_len'].default if 'clip_len' in P else None, 'first_num default', P['first_num'].default if 'first_num' in P else None)
 if 'num_frames' in P:
     n = int(SECONDS * FPS); kw['num_frames'] = n - (n - 1) % 4
 kw = {k: v for k, v in kw.items() if k in P}
