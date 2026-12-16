@@ -179,11 +179,15 @@ def main():
     metric = 'v7'
     old = json.loads(OUT.read_text()) if OUT.is_file() else {}
     old_rules = old.get('rules', {})
-    rules, changes = dict(old_rules), []
+    # Only exact 48-hour or 7-day views can set a rule; "views so far" mixes old and new videos, so it is shown as an early signal only.
+    rules = {k: v for k, v in old_rules.items() if v and v.get('metric') in ('7-day views', '48-hour views')}
+    changes, signals = [], {}
     for k, t in tables.items():
         d = decide(t)
         cur = old_rules.get(k)
         if d: d['metric'] = {'v7': '7-day views', 'v48': '48-hour views', 'views2d': 'views so far'}[chosen[k]]
+        if d and chosen[k] == 'views2d':
+            signals[k] = d; continue
         if d and (not cur or cur.get('prefer') != d['prefer']) and len(changes) < 2:
             rules[k] = d; changes.append({'at': NOW.isoformat(timespec='minutes'), 'rule': k, 'now': d,
                                           'was': cur, 'why': f"{d['prefer']} median {d['median'][d['prefer']]} views (n={d['n'][d['prefer']]}) vs "
@@ -196,7 +200,7 @@ def main():
         hint.append(f"{good} got {d['ratio']}x the {d.get('metric', 'views')} of {bad[0].lower() + bad[1:]} ({d['n'][d['prefer']]} vs {d['n'][d['demote']]} videos, {d['confidence']} confidence)")
     top = sorted(rs, key=lambda r: -r['views'])[:5]
     report = {'updated': NOW.isoformat(timespec='minutes'), 'policy': 'ht-learning-v1', 'metric': {k: names[m] for k, m in chosen.items()},
-              'videos': len(rs), 'tables': tables, 'rules': rules, 'hint': '. '.join(hint),
+              'videos': len(rs), 'tables': tables, 'rules': rules, 'early_signals': signals, 'hint': '. '.join(hint),
               'top': [{'title': r['title'], 'views': r['views'], 'age_days': r['age_days']} for r in top],
               'bottom': [{'title': r['title'], 'views': r['views'], 'age_days': r['age_days']} for r in sorted([r for r in rs if r['age_days'] >= 2], key=lambda r: r['views'])[:3]],
               'changes': changes, 'rows': rs}
@@ -204,7 +208,7 @@ def main():
     log = json.loads(LOG.read_text()) if LOG.is_file() else []
     log.append({'at': report['updated'], 'videos': len(rs), 'metric': report['metric'], 'changes': changes, 'hint': report['hint']})
     LOG.write_text(json.dumps(log[-60:], indent=1, ensure_ascii=False) + '\n')
-    print(json.dumps({k: report[k] for k in ('videos', 'metric', 'tables', 'hint', 'changes', 'top', 'bottom')}, indent=1, ensure_ascii=False))
+    print(json.dumps({k: report[k] for k in ('videos', 'metric', 'tables', 'hint', 'early_signals', 'changes', 'top', 'bottom')}, indent=1, ensure_ascii=False))
 
 
 if __name__ == '__main__':
