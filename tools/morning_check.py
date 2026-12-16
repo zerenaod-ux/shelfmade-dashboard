@@ -55,7 +55,11 @@ def posts_today(globs):
 def own(out, globs):
     repo = os.environ['GITHUB_REPOSITORY']; name = repo.split('/')[1]
     now = datetime.datetime.now(datetime.timezone.utc); since = now - datetime.timedelta(hours=24)
-    runs = api(f'repos/{repo}/actions/runs?per_page=100&created=>{since.strftime("%Y-%m-%dT%H:%M:%SZ")}')['workflow_runs']
+    runs = []
+    for page in range(1, 6):   # busy repos run hundreds of jobs a day: read up to 500 runs
+        got = api(f'repos/{repo}/actions/runs?per_page=100&page={page}&created=>{since.strftime("%Y-%m-%dT%H:%M:%SZ")}')['workflow_runs']
+        runs += got
+        if len(got) < 100: break
     latest = {}
     for r in runs:   # newest first: keep the latest run of each workflow
         latest.setdefault(r['name'], r)
