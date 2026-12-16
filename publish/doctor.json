@@ -7,16 +7,10 @@
   "doodles-full": 2,
   "doodles": 2,
   "Verify Doodles complete dialogue": 2,
-  ".github/workflows/ht3d-seatbelt.yml": 2,
-  "publisher-mindlore": 2,
-  "eri-kaggle": 1
+  ".github/workflows/ht3d-seatbelt.yml": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-04 07:51Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-04 15:19Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
@@ -252,9 +246,13 @@
   {
    "t": "12-16 11:55Z",
    "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-16 17:06Z",
+   "msg": "doodles-storybook: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-16T11:55:10Z",
+ "at": "2026-12-16T17:06:51Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
