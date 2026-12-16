@@ -34,7 +34,40 @@ import transformers
 idx = json.load(open(hf_hub_download(mid, 'model_index.json'))); log('model_index', {k: v for k, v in idx.items() if isinstance(v, list)})
 from diffusers import BitsAndBytesConfig as DBnb
 tcls = getattr(diffusers, idx['transformer'][1])
-tr = tcls.from_pretrained(mid, subfolder='transformer', torch_dtype=torch.float16, device_map={'': 0},
+# 2026-12-15: the PR's transformer names its layers blocks.N.block.* but the published weights use blocks.N.*,
+# so the layers stayed empty. Rename the keys shard by shard into /tmp/tr and load from there.
+def remap_transformer():
+    import re, glob as G
+    from huggingface_hub import snapshot_download
+    from safetensors import safe_open
+    from safetensors.torch import save_file
+    from accelerate import init_empty_weights
+    src = snapshot_download(mid, allow_patterns=['transformer/*']) + '/transformer'
+    cfgd = json.load(open(src + '/config.json'))
+    with init_empty_weights():
+        m = tcls.from_config(cfgd)
+    want = set(m.state_dict().keys()); del m
+    os.makedirs('/tmp/tr', exist_ok=True)
+    import shutil; shutil.copy(src + '/config.json', '/tmp/tr/config.json')
+    idxf = G.glob(src + '/*.index.json'); wmap = {}; got = set(); unk = []
+    for f in sorted(G.glob(src + '/*.safetensors')):
+        out = {}
+        with safe_open(f, 'pt') as h:
+            for k in h.keys():
+                nk = k if k in want else re.sub(r'^blocks\.(\d+)\.', r'blocks.\1.block.', k)
+                if nk not in want: unk.append(k); nk = k
+                out[nk] = h.get_tensor(k); got.add(nk); wmap[nk] = os.path.basename(f)
+        save_file(out, '/tmp/tr/' + os.path.basename(f), metadata={'format': 'pt'}); del out
+        try: os.remove(os.path.realpath(f))
+        except Exception: pass
+        log('remapped', os.path.basename(f))
+    if idxf: json.dump({'metadata': {}, 'weight_map': wmap}, open('/tmp/tr/' + os.path.basename(idxf[0]), 'w'))
+    miss = sorted(want - got)
+    log('remap: unknown ckpt keys', len(unk), unk[:8], 'still missing', len(miss), miss[:8])
+    if miss: sys.exit(1)
+    return '/tmp/tr'
+TRDIR = remap_transformer()
+tr = tcls.from_pretrained(TRDIR, torch_dtype=torch.float16, device_map={'': 0},
                           quantization_config=DBnb(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.float16))
 log('transformer on gpu0', round(torch.cuda.memory_allocated(0) / 1e9, 1), 'GB')
 tecls = getattr(transformers, idx['text_encoder'][1])
