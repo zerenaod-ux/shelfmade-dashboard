@@ -87,3 +87,17 @@ YouTube Dec 15 12:30 PM CT. TikTok and Instagram keep two a day. Two a day on Yo
 * Buffer posts only TikTok and Instagram for How It Ticks now (content-engine posting-slots.json youtube = []); the 5
   YouTube posts that were booked in Buffer were taken back (publish/cancel_posts.py, state "moved_to_api").
 * Pen (missed Dec 14) uploaded public Dec 15 12:20 PM CT: https://youtube.com/shorts/C2DyhzlqRS8
+
+## Reference study 2026-12-15: "Drone propellers do NOT all spin the same way" (codebruh, 330K views, 96 s)
+Owner asked: make the remaining How It Ticks videos the way this creator explains. Studied the full transcript and 12 frames.
+- **Story = build it from zero.** Start with the dumbest version ("put four propellers on a board"), hit a problem, fix it, name the part: "But [problem]. So you [add part]. That's the [name]." A new problem every 6 to 8 s, so there is always a reason to keep watching.
+- **Funny failures on screen.** "Surprise, you're a fidget spinner" (the body spins), "now it can't even get off the ground", "you're about to crash". The fail is shown, then fixed.
+- **Second person, plain words.** "You put", "you grab the controller". No jargon until the part is named.
+- **One set, one object growing.** Everything happens on one picnic table in one backyard; parts are added in place. Rare cutaways: a macro of the chip, a person holding the controller, an indoor floor.
+- **Look:** toon/hand-drawn 3D with outlines and warm colors, not glossy realistic.
+- **Captions:** one word at a time, big, centered low. (We currently run no captions.)
+- **Title:** a surprising claim that contradicts what people think ("do NOT all spin the same way"), not "How X works".
+- **Length 96 s**, fast cuts each line. Ends mid-sentence ("And that's how") so it loops into the first line.
+- **Description:** short summary, 5 real sources, music credit (Kevin MacLeod, CC BY).
+Gap vs our HT3D: we start from the finished object and x-ray it (problem, xray, secret...), 40 to 60 s, no captions, realistic materials, "How a X..." titles.
+Proposed (waiting for owner yes): build-from-zero beat template with 2 fail gags, one set with the object assembling, word-by-word captions, toon outline look test, contrarian titles, 60 to 95 s, sources in the description. One test film first, then switch the queue.
