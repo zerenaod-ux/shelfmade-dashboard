@@ -208,3 +208,139 @@ HOOKS = {
     'selfie': ('Where did Leo go?', 'The Sunset Selfie Went Wrong 🌅 | Leo & Mia', 'Mia did not answer.'),
     'movie': ('What made Leo scream?', 'He Never Gets Scared. Then This Ad 🍿 | Leo & Mia', 'Leo said it was the music.'),
 }
+
+
+# 2026-12-16 owner: "they are very short" (16 to 20 s). MORE adds real story beats (two escalating attempts or
+# misunderstandings and a quick button), not slower reading, so each Short runs about 25 to 35 s. Each entry:
+# (insert AFTER this original shot index, say, act, cam). Inserted acts never add a lasting change that later
+# original shots would contradict. When a story has MORE, its HOOKS "extra" line is not used.
+MORE = {
+    'gym': [
+        (2, 'First, a warm-up.', 'Leo stretches both arms high above his head with a cocky grin. Mia keeps her arms crossed. The huge barbell is on the floor.', 'pushleo'),
+        (2, 'A very long warm-up.', 'Leo bends down touching his toes with a strained face and his tongue out. Mia looks at her wristwatch, bored. The huge barbell is on the floor.', 'still'),
+        (5, 'Plan B: a pep talk.', 'Leo kneels next to the huge barbell and whispers to it with a serious face, one hand on the bar. Mia stares with a flat face. The barbell is on the floor.', 'pushleo'),
+        (5, 'The barbell did not care.', 'Leo grips the huge barbell again with both hands, face purple, eyes bulging; the barbell has not moved from the floor. Mia covers her smile with one hand.', 'push'),
+        (6, 'Leo said, "That one is for babies."', 'Leo waves one hand dismissively with his nose in the air, out of breath. Mia holds the tiny pink dumbbell out toward him with a sweet smile.', 'faces'),
+        (7, 'Ten reps. Full speed.', 'Leo curls the tiny pink dumbbell up to his face with a fierce, sweaty face. Mia counts on her fingers with a deadpan face.', 'faces'),
+        (7, 'Mia counted to two.', 'Mia holds up two fingers with raised eyebrows. Leo sits on the bench, exhausted and sweating, holding the tiny pink dumbbell.', 'still')],
+    'plant': [
+        (1, 'Leo had a plan. A big one.', 'Leo holds up a long blank paper list toward the camera with a proud grin (no writing on it). Mia raises one eyebrow. The droopy plant is on the table.', 'pushleo'),
+        (3, 'The plant was swimming.', 'The plant pot overflows with water and a puddle spreads on the wet table. Leo gives a proud thumbs-up. Mia holds her head with both hands.', 'still'),
+        (5, 'He tucked it in with a blanket.', 'Leo wraps a tiny knitted blanket around the plant pot with a gentle smile. The table is wet. Mia stares, speechless.', 'pushleo'),
+        (5, 'He sang it a lullaby.', 'Leo sings with his eyes closed and one hand on his chest, leaning close to the plant. The table is wet. Mia covers her ears with both hands.', 'faces'),
+        (6, 'A whole week of love. Nothing.', 'Leo kneels by the table holding the pot with the limp brown plant, crying big cartoon tears. The table is wet. Mia pats his head.', 'pushleo'),
+        (8, 'Leo watered a plastic plant for a week.', 'Leo holds the plastic plant up close to his face with a shocked, hurt look. Mia pats his shoulder with a deadpan face. The table is wet.', 'faces'),
+        (8, 'He still says it looked happier.', 'Leo hugs the plastic plant to his chest with a proud smile. Mia covers her face with one hand. The table is wet.', 'pull')],
+    'bowling': [
+        (2, 'He checked the wind.', 'Leo holds up one finger in the air with a serious squint, the blue ball under his other arm. Mia stares with a flat face, holding her pink ball.', 'pushleo'),
+        (2, 'Indoors.', 'Mia gestures at the ceiling with one open hand and a deadpan face, holding her pink ball. Leo still holds up his finger, serious, the blue ball under his arm.', 'faces'),
+        (4, 'Mia had an idea.', 'Mia holds up a small bottle of hand lotion with a clever smile. Leo holds up his hand with the blue ball stuck on his fingers, hopeful.', 'pushmia'),
+        (4, 'A lot of lotion.', 'Leo\'s hand and the blue ball stuck on his fingers drip with white lotion. Leo makes a disgusted face. Mia squeezes the lotion bottle.', 'still'),
+        (7, 'Leo said it was his ball.', 'Leo points at himself proudly with his thumb, chin up. Mia stares with her arms crossed. Far behind them all ten pins are down.', 'pushleo'),
+        (7, 'So Mia gave it back.', 'Mia hands the blue ball to Leo with a sweet smile. Leo takes it confidently. Far behind them the ten pins stand again.', 'still'),
+        (7, 'His fingers got stuck again.', 'Leo holds up his hand with the blue ball stuck on his fingers again, panicked, wide eyes. Mia laughs with her eyes closed, holding her pink ball.', 'faces')],
+    'library': [
+        (1, 'He had a plan: be a ninja.', 'Leo looks left and right with narrowed sneaky eyes, both hands hovering over the bag of chips. Mia reads her book.', 'pushleo'),
+        (3, 'He tried the other corner.', 'Leo turns the half-open chip bag sideways and pinches another corner with a careful face. Mia glares at him over her book.', 'still'),
+        (3, 'Crinkle. Crinkle.', 'Leo freezes holding the chip bag, sweat on his forehead, a guilty grin. Mia lowers her book and glares harder.', 'faces'),
+        (5, 'He let it melt. It took a while.', 'Leo sits very still with a chip in his mouth, cheeks puffed, eyes crossed, both hands flat on the table. Mia turns a page.', 'pushleo'),
+        (5, 'Mia was proud of him.', 'Mia gives Leo a small approving nod with a soft smile. Leo gives a tiny thumbs-up, cheeks full.', 'faces'),
+        (7, 'So Leo opened the chips. All the way.', 'Leo tears the chip bag wide open with a huge happy grin, chips spilling onto the table. Mia has red cheeks, soda foam on the table.', 'push'),
+        (7, 'Fair is fair.', 'Leo crunches a big handful of chips with a huge grin. Mia hides her red face behind her book. Soda foam and chips on the table.', 'faces')],
+    'snowman': [
+        (1, 'Leo called it modern art.', 'Leo frames the lumpy snowman with his fingers like a picture frame, squinting like an artist. Mia holds her round snowball, unimpressed.', 'pushleo'),
+        (3, 'Leo gave it a pep talk.', 'Leo stands in front of the lumpy snowman with both fists clenched, giving a passionate speech. Mia holds her round snowball with her eyebrows raised.', 'still'),
+        (4, 'He put it back on.', 'Leo holds the snowman\'s head in both hands, lifting it back onto the body, tongue out in focus. Mia holds her round snowball.', 'pushleo'),
+        (4, 'Off again.', 'The snowman\'s head lies in the snow at its feet again, the carrot nose pointing up. Leo throws his empty hands up in frustration. Mia bites her lip, holding her snowball.', 'still'),
+        (4, 'And again.', 'Leo lies face down in the snow next to the snowman\'s head on the ground, defeated. Mia holds her round snowball, trying not to laugh.', 'push'),
+        (7, 'Then Mia made a tiny one next to it.', 'A tiny perfect snowman with a little carrot nose stands next to the fixed snowman. Mia points at it with a sweet smile. Leo frowns.', 'still'),
+        (7, 'It looked just like Leo.', 'Leo crouches next to the tiny snowman, comparing faces with a squint. Mia laughs with her eyes closed. The fixed snowman stands behind them.', 'faces')],
+    'pancakes': [
+        (1, '"I am a natural," said Leo.', 'Leo cracks an egg over the mixing bowl with one hand and a cocky grin; bits of eggshell drop into the bowl. Mia winces.', 'pushleo'),
+        (1, 'Extra crunch.', 'Leo picks a piece of eggshell out of the bowl with a shrug. Mia stares at him with a flat face.', 'still'),
+        (3, 'He flipped the pancake. Hard.', 'Leo, covered in white flour, holds the frying pan up high with both hands, eyes looking at the ceiling. Mia ducks, clean.', 'push'),
+        (3, 'It did not come down.', 'Leo, covered in white flour, looks up at the ceiling holding an empty frying pan, confused. Mia looks up too, mouth open.', 'faces'),
+        (3, 'Pancake number two.', 'Leo, covered in white flour, pours batter into the frying pan with a determined face. Mia shakes her head slowly.', 'still'),
+        (7, 'Then the first pancake came down.', 'A flat pancake now sits on top of Leo\'s head; Leo is covered in white flour and freezes with wide eyes. Mia gasps, hugging the bag of flour.', 'faces'),
+        (7, 'Breakfast was served.', 'Leo, covered in white flour with a pancake on his head, gives a thumbs-up. Mia laughs so hard she cries, hugging the bag of flour.', 'pull')],
+    'suitcase': [
+        (3, 'Three umbrellas. Just in case.', 'Leo holds up three closed umbrellas at once with a serious face. Mia covers her eyes with one hand. The giant suitcase stands beside him.', 'pushleo'),
+        (3, 'A toaster. Just in case.', 'Leo holds up a shiny toaster with a proud grin. Mia stares at him with a flat face. The giant suitcase stands beside him.', 'still'),
+        (6, 'They bounced. It bounced back.', 'Leo and Mia both sit on the giant suitcase with puffed cheeks, clothes sticking out of the sides, the lid bulging up under them.', 'push'),
+        (6, 'Something inside squeaked.', 'Leo and Mia sit on the giant suitcase and freeze, looking down at it, surprised. A yellow rubber duck peeks out of the zipper.', 'faces'),
+        (8, 'It was in the suitcase.', 'Leo points slowly down at the closed giant suitcase under him with a horrified face. Mia puts her face in her hands.', 'faces'),
+        (8, 'At the very bottom.', 'The giant suitcase lies open with clothes everywhere and Leo digs inside up to his shoulders. Mia stands with a hand on her hip.', 'still'),
+        (8, 'Under the toaster.', 'Leo holds up a plain passport (no text) and the shiny toaster with a sheepish grin, clothes everywhere. Mia stares at him with a flat face.', 'faces')],
+    'puzzle': [
+        (3, 'He checked his socks.', 'Leo holds one foot up and peers into his sock with a frantic face, cereal on his pajamas. Mia sits calmly.', 'pushleo'),
+        (3, 'He even asked the puzzle.', 'Leo leans over the puzzle and whispers to the empty hole with pleading eyes, cereal on his pajamas. Mia sits calmly.', 'faces'),
+        (3, 'The puzzle did not answer.', 'Leo lies flat on his back on the floor, staring at the ceiling, cereal on his pajamas. Mia sits calmly with a small smile.', 'still'),
+        (5, 'Leo noticed her hand.', 'Leo squints suspiciously at Mia\'s hidden hand, cereal on his pajamas. Mia smiles innocently with one hand behind her back.', 'pushleo'),
+        (5, '"Show me your hand," said Leo.', 'Leo points at Mia. Mia shows her other hand, empty, with an innocent smile. Leo has cereal on his pajamas.', 'faces'),
+        (5, '"The other hand."', 'Leo crosses his arms with a stern face, cereal on his pajamas. Mia\'s innocent smile freezes.', 'still'),
+        (7, 'Then she broke it up. To do it again.', 'Mia sweeps the finished puzzle into a box with a happy grin. Leo lies on the floor with his mouth open in a silent scream, cereal on his pajamas.', 'push')],
+    'lights': [
+        (2, 'Five minutes later.', 'Leo pulls a strand with gritted teeth; the unlit tangled lights are wrapped around one wrist. Mia holds the plug.', 'still'),
+        (2, 'He tried pulling harder.', 'Leo leans back pulling the tangled unlit lights with both hands, face red. Mia holds the plug, eyebrows raised.', 'push'),
+        (4, 'He could not feel his arms.', 'Leo, wrapped from neck to knees in unlit tangled lights, wiggles with a panicked face. Mia covers her mouth to hide a laugh, holding the plug.', 'faces'),
+        (4, 'Mia had an idea.', 'Mia holds up the plug with a sneaky grin and one raised eyebrow. Leo, wrapped in the unlit lights, shakes his head no with wide eyes.', 'pushmia'),
+        (6, 'Leo looked amazing.', 'Leo, wrapped in the glowing colorful lights in the dusk, looks down at himself in wonder. Mia gives two thumbs-up.', 'pushleo'),
+        (7, 'Then Mia added a bow.', 'Leo, glowing in the colorful lights, now has a big red bow on top of his head and a flat face. Mia claps happily.', 'still'),
+        (7, 'He stayed up until New Year.', 'Leo, glowing in the colorful lights with the big red bow on his head, stands stiff by the door like a statue, deadpan. Mia sips from a mug of hot cocoa next to him, smiling.', 'pull')],
+    'hotsauce': [
+        (2, 'Leo laughed at her.', 'Leo laughs with his head back and one hand on his belly. Mia holds up one finger, unamused.', 'pushleo'),
+        (3, 'Then he added a little more.', 'Leo shakes a second red hot sauce bottle over his red pizza slice with a confident grin; the empty bottle lies on the table. Mia\'s eyes are wide.', 'still'),
+        (5, 'He said it was fine.', 'Leo gives a shaky thumbs-up with a bright red face and watering eyes. Mia leans in, staring at him.', 'faces'),
+        (5, 'His ears did not agree.', 'Leo\'s ears glow bright red and his face is red and sweating. Mia points at his ears with a grin.', 'pushleo'),
+        (6, 'He took the milk.', 'Leo gulps the glass of milk with his eyes squeezed shut, steam coming from his ears, red face. Mia watches with a grin.', 'push'),
+        (7, 'Then Mia tried one drop.', 'Mia puts one tiny drop of red sauce on her pizza slice and takes a calm bite. Leo, with a milk mustache, watches wide-eyed.', 'pushmia'),
+        (7, 'She asked for more.', 'Mia holds up her empty plate with a calm smile, not sweating at all. Leo, with a milk mustache, stares with his jaw dropped.', 'faces')],
+    'selfie': [
+        (3, 'Then Leo made a face.', 'Leo crosses his eyes and sticks out his tongue at the phone. Mia holds the phone up, her smile gone.', 'pushleo'),
+        (3, 'On purpose.', 'Leo grins mischievously. Mia lowers the phone slightly and glares at him.', 'faces'),
+        (3, 'Mia counted to three.', 'Mia holds the phone up with a strict face and three fingers raised on her free hand. Leo stands straight like a soldier.', 'still'),
+        (5, 'Leo said, "Tomorrow, then."', 'In the night, Leo points at the dark sky with a hopeful smile. Mia holds the phone with a flat face.', 'pushleo'),
+        (7, 'Leo tried his own selfie.', 'In the night, Leo holds his own phone up at arm\'s length with a big grin, back of the phone to the camera. Mia smiles at her own phone, ignoring him.', 'pushleo'),
+        (7, 'The flash was on.', 'In the night, a bright white flash from Leo\'s phone lights his face; his eyes are squeezed shut. Mia looks over, startled.', 'push'),
+        (7, 'Best photo of the year.', 'In the night, Leo shows his phone to Mia proudly (screen facing her, not the camera), still squinting. Mia laughs with her eyes closed.', 'faces')],
+    'movie': [
+        (1, 'He put his feet up.', 'Leo leans back with his feet up and one hand behind his head, smug, the popcorn bucket on his lap. Mia takes popcorn from his bucket.', 'pushleo'),
+        (3, 'A door creaked on screen.', 'Leo\'s eyes are huge and his hair stands up, clutching the popcorn bucket. Mia calmly eats one piece of popcorn.', 'faces'),
+        (3, 'Leo hid behind the popcorn.', 'Leo holds the popcorn bucket in front of his face, only his wide eyes peeking over the top. Mia calmly eats popcorn.', 'pushleo'),
+        (5, 'He said he was stretching.', 'Leo, with the popcorn bucket on his head and popcorn all over him, stretches his arms with a fake casual smile. Mia laughs.', 'faces'),
+        (5, 'Mia got him a new bucket.', 'Mia holds out a full new popcorn bucket to Leo with a sweet smile. Leo, the empty bucket still on his head and popcorn all over him, takes it carefully.', 'still'),
+        (6, 'Then the real movie started.', 'In the dark, Leo grips the new popcorn bucket with huge eyes, popcorn all over him. Mia leans forward, excited.', 'push'),
+        (6, 'Leo watched it through his fingers.', 'Leo peeks through his fingers with huge eyes, popcorn all over him. Mia smiles at the screen.', 'faces'),
+        (6, 'The whole movie.', 'Leo still peeks through his fingers, sunk low in his seat, popcorn everywhere. Mia smiles sleepily.', 'pull')],
+}
+
+# 2026-12-16: two more beats each, so the bank stories land at about 25 to 30 s.
+for _k, _v in {
+    'gym': [(0, 'He said it in front of the mirror. Twice.', 'Leo flexes both arms at the mirror with a cocky grin. Mia rolls her eyes with her arms crossed. The huge barbell is on the floor.', 'pushleo'), (8, 'The barbell is still there. Waiting.', 'The huge black barbell lies on the floor in the front. Leo, in the back, hugs the tiny pink dumbbell and looks away nervously. Mia smirks.', 'pull')],
+    'plant': [(2, 'Every hour. On the hour.', 'Leo pours water from the small watering can into the pot again, looking at his wristwatch. Mia frowns.', 'still'), (4, 'Mostly opera.', 'Leo holds the small speaker up to the plant and sings dramatically with one arm stretched out. The table is wet. Mia stares with her mouth open.', 'faces')],
+    'bowling': [(0, 'Not once. Not ever. Never.', 'Leo taps his chest with his fist and a very serious face, holding the blue ball under his arm. Mia smirks, holding her pink ball.', 'pushleo'), (5, 'His fingers were bright red. And very free.', 'Leo wiggles his red, lotion-shiny fingers in front of his face with relief. Mia holds the blue ball, laughing.', 'faces')],
+    'library': [(0, 'So quiet you could hear a page turn.', 'Mia slowly turns a page of her book with a calm face. Leo sits very still, staring at the bag of chips.', 'push'), (4, 'Leo nodded. Very slowly.', 'Leo nods very slowly with wide careful eyes, frozen holding the half-open chip bag. Mia keeps one finger on her lips.', 'faces')],
+    'snowman': [(2, 'It was very round. Suspiciously round.', 'Mia holds up her perfect round snowball next to her face with a sweet smile. Leo narrows his eyes at it suspiciously.', 'faces'), (5, '"Fine," said Leo. "Just this once."', "Leo turns his face away with his arms crossed and holds one hand out toward Mia. Mia smiles, holding the snowball. The snowman's head is on the ground.", 'pushleo')],
+    'pancakes': [(2, 'The kitchen went white.', "A big white cloud of flour fills the kitchen; only Leo's blinking eyes show inside it. Mia waves the flour away from her clean face.", 'push'), (5, 'It was crunchy. On the inside.', 'Mia chews slowly with a polite smile and watering eyes. Leo, covered in flour, leans in with a hopeful face.', 'faces')],
+    'suitcase': [(1, 'A toothbrush. A sweater. Done.', 'Mia shows a toothbrush and a folded sweater with a calm smile, her tiny backpack open. Leo stares at it, confused. The giant suitcase stands beside him.', 'pushmia'), (4, 'He pulled. The zipper pulled back.', 'Leo leans back pulling the zipper with both hands, face red, the giant suitcase still open and stuffed. Mia shakes her head.', 'push')],
+    'puzzle': [(1, 'They checked the box. Empty.', 'Leo holds the empty puzzle box upside down with a worried face. Mia sits calmly with her hands folded.', 'still'), (6, 'Leo did not blink for a full minute.', 'Leo stares at Mia with wide unblinking eyes, cereal on his pajamas. Mia holds the last puzzle piece and smiles sweetly.', 'faces')],
+    'lights': [(1, 'Step one: find the end.', 'Leo holds the tangled ball of lights close to his face, squinting at it like a detective. Mia holds the plug.', 'pushleo'), (5, 'Leo said, "Wait."', 'Leo, wrapped from neck to knees in unlit lights, opens his eyes wide with a pleading face. Mia holds the plug next to the socket with a sneaky smile.', 'faces')],
+    'hotsauce': [(1, 'The hottest one in the house.', 'Mia holds the tiny red hot sauce bottle up next to her face with a wicked grin. Leo looks at it with a confident smile.', 'pushmia'), (4, 'Leo smiled. Very calmly. Too calmly.', 'Leo smiles calmly with a single drop of sweat on his forehead, chewing. Mia leans in, squinting at him.', 'faces')],
+    'selfie': [(1, 'Take two.', 'Mia holds the phone up again with a determined smile. Leo stands ready with a stiff grin.', 'still'), (6, 'Mia said nothing. For a long time.', 'In the night, Mia stares at Leo with a flat face, holding the phone. Leo keeps his thumbs-up, slowly losing his grin.', 'faces')],
+    'movie': [(2, 'Leo stopped chewing.', 'Leo freezes with one piece of popcorn halfway to his open mouth, wide eyes. Mia watches the screen calmly.', 'pushleo'), (4, 'Popcorn. Everywhere. Even in his ears.', 'Leo sits with the empty bucket on his head, popcorn on his sweater, lap and in his hair, frozen. Mia picks one piece of popcorn off his shoulder and eats it.', 'faces')],
+}.items():
+    MORE[_k] = MORE[_k] + _v
+
+
+def expand(b):
+    """The story's shots with the MORE beats inserted (2026-12-16, ~25 to 35 s)."""
+    shots = [dict(x) for x in b['shots']]
+    out, extra = [], {}
+    for after, say, act, cam in MORE.get(b['id'], []):
+        extra.setdefault(after, []).append({'say': say, 'act': act, 'cam': cam})
+    for i, x in enumerate(shots):
+        out.append(x)
+        out.extend(extra.get(i, []))
+    return out
+MORE['lights'] = MORE['lights'] + [(3, 'He talked to the knots. Nicely, at first.', 'Leo frowns at a big knot of unlit lights on his arm and scolds it with one finger raised. Mia holds the plug, smiling.', 'pushleo')]
+MORE['selfie'] = MORE['selfie'] + [(4, 'Mia held her breath. Leo held his smile.', 'Mia holds the phone up very still with her cheeks puffed, holding her breath. Leo smiles perfectly, frozen.', 'faces')]

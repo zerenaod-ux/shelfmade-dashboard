@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
+      test: {description: '1 = test only: the story is not used up, release doodles-sbtest-<id>, no review card, nothing posts', default: '0'}
 permissions:
   contents: write
 concurrency: {group: doodles-storybook, cancel-in-progress: false}
@@ -34,7 +35,7 @@ jobs:
       - name: Save the stills jobs (Kaggle reads them from the repo)
         run: |
           git config user.name 'doodles-bot'; git config user.email 'bot@users.noreply.github.com'
-          git add doodles_engine/cutout/sb/$SB_ID.json data/doodles/storybook-history.json
+          if [ "${{ inputs.test }}" = "1" ]; then git checkout -- data/doodles/storybook-history.json; git add doodles_engine/cutout/sb/$SB_ID.json; else git add doodles_engine/cutout/sb/$SB_ID.json data/doodles/storybook-history.json; fi
           git commit -qm "doodles storybook: story $SB_ID"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
           sleep 20
@@ -57,4 +58,5 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           cd stills && zip -q ../stills.zip *.png && cd ..
+          if [ "${{ inputs.test }}" = "1" ]; then gh release create "doodles-sbtest-$SB_ID" work/final.mp4 work/story.json stills.zip work/pics.json --prerelease --title "Doodles storybook TEST $SB_ID" --notes "Test only, never posts."; exit 0; fi
           gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"

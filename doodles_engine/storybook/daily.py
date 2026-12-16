@@ -52,7 +52,7 @@ Place: {place}. Season/time: {season}. Leo wears {leo}. Mia wears {mia}. Kind of
 Must NOT repeat these recent titles or ideas: {recent}
 
 Rules:
-- 9 to 11 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 60 to 90 words in total (about 20 s read briskly).
+- 14 to 18 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 95 to 140 words in total (about 25 to 35 s read briskly; owner 2026-12-16: longer with MORE STORY, never slower).
 - Shot 1 is the hook and uses "pic": "master" (the opening picture): its line must grab attention at once (a want, a problem,
   a dare), and the opening picture must show it.
 - Every other shot has "pic": "act" and "act": what CHANGES in the picture versus the opening picture, written for an image
@@ -64,8 +64,9 @@ Rules:
   something, or swap places. Write only what a single still picture can show.
 - CONTINUITY: a lasting change (a stain, glitter on a sweater, a broken cup, an empty plate, a hat put on) must be written again in
   EVERY later "act", so the pictures stay consistent.
-- Story shape: setup (what they want), a plan or problem, it goes wrong, then a twist that pays off the setup. The funniest line
-  is the last one. Concrete, visual, never vague lines like "laughter filled the room".
+- Story shape: setup (what they want), a first attempt that goes wrong, a SECOND bigger attempt or misunderstanding that goes
+  even more wrong, then a twist that pays off the setup, the punchline, and one quick button line after it (a tiny extra joke).
+  The funniest line is the punchline; the button is short. Concrete, visual, never vague lines like "laughter filled the room".
 - End with a twist and a short punchline. The last shot should be a clear emotional picture (laugh, shock, proud grin).
 - "cam" for each shot, one of: push, pull, still, left, right, pushleo, pushmia, faces (faces = tight on both faces, props out of shot).
 - "master": one paragraph describing the opening picture: {place}, both characters standing or sitting side by side facing the camera,
@@ -94,9 +95,9 @@ def pick(pool, used, rnd):
 def valid(s):
     why = []
     sh = s.get('shots') or []
-    if not 8 <= len(sh) <= 11: why.append('%d shots' % len(sh))
+    if not 14 <= len(sh) <= 18: why.append('%d shots' % len(sh))
     words = sum(len(str(x.get('say', '')).split()) for x in sh)
-    if not 50 <= words <= 95: why.append('%d words' % words)
+    if not 90 <= words <= 145: why.append('%d words' % words)
     for i, x in enumerate(sh):
         if len(str(x.get('say', '')).split()) > 16: why.append('shot %d too long' % (i + 1))
         if i > 0 and x.get('pic') == 'act' and len(str(x.get('act', ''))) < 25: why.append('shot %d has no acting' % (i + 1))
@@ -159,8 +160,10 @@ def write(out):
     story, why, cands = None, [], []
     if nxt:
         hk = getattr(bank, 'HOOKS', {}).get(nxt['id'])
-        story = {'title': hk[1] if hk else nxt['title'], 'hook': hk[0] if hk else '', 'extra': hk[2] if hk and len(hk) > 2 else '', 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
-                 'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in nxt['shots']]}
+        more = bool(getattr(bank, 'MORE', {}).get(nxt['id']))   # 2026-12-16 owner "very short": more real beats, ~25 to 35 s
+        src = bank.expand(nxt) if more else nxt['shots']
+        story = {'title': hk[1] if hk else nxt['title'], 'hook': hk[0] if hk else '', 'extra': '' if more else (hk[2] if hk and len(hk) > 2 else ''), 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
+                 'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in src]}
         place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], 'bank'
         print('BANK story', nxt['id'], flush=True)
     for attempt in range(0 if story else 8):
