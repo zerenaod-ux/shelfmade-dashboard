@@ -9,6 +9,9 @@ on:
       tags:
         description: "Release tags to fix, space separated"
         required: true
+permissions:
+  contents: write   # 2026-12-17: the run failed 403 on upload with the default read-only token
+
 jobs:
   fix:
     runs-on: ubuntu-latest
