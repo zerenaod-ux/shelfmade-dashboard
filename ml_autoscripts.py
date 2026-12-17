@@ -330,11 +330,13 @@ def _gate_ml(c, d):
             if v is None: os.environ.pop(k, None)
             else: os.environ[k] = v
 def _story_gate(d):
-    """Strict storytelling rules + Wikipedia check of the named researchers. Never blocks when the checker itself is missing."""
-    try:
-        import story_rules
-    except ImportError:
-        return []
+    """Strict storytelling rules + Wikipedia check of the named researchers.
+    2026-12-16 (owner): the rules may NEVER be skipped silently. An audit of 94 full-video scripts found 47
+    that break the rules, and the two soft fallbacks here were how they got through: a missing story_rules
+    used to report "no problems", and a missing rules text used to let the script be written without them.
+    Both now stop that script instead. Nothing else in the run is affected: the caller treats this like any
+    other rejected draft and moves on, so the system keeps going."""
+    import story_rules
     bad = story_rules.check(d, 'shelfmade' if SH else 'mindlore')
     if not bad:
         v, rep = story_rules.verify_claims(d); bad = v
@@ -484,10 +486,11 @@ def make_one():
         pass
     if not SH:
         extra += ML_RULES
-    try:   # STRICT STORYTELLING RULES (story_rules.py): every new script is told this way
-        import story_rules; extra += story_rules.rules('shelfmade' if SH else 'mindlore')
-    except Exception as e:
-        print('ml_autoscripts: story rules unavailable:', str(e)[:80], flush=True)
+    # STRICT STORYTELLING RULES (story_rules.py): every new script is told this way.
+    # 2026-12-16 (owner): no longer wrapped in a soft try. If the rules cannot be loaded the script is not
+    # written at all, because a script written without them is worse than no script.
+    import story_rules
+    extra += story_rules.rules('shelfmade' if SH else 'mindlore')
     if not SH:
         try:   # MindLore series: everyday question title + radar pattern (ml_series.py)
             import ml_series; extra += ml_series.brief()
