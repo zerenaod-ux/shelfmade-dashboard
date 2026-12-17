@@ -1,46 +1,46 @@
 {
  "short": {
   "do_more": [
-   "Use 'standard' length (approx 42s) instead of 'tight' or 'micro', as all top performers with >10 vpd are standard.",
-   "Feature specific, tangible social micro-aggressions (e.g., 'One Rude Comment', 'Honest Feedback') rather than abstract psychological concepts ('Planning Fallacy', 'Confidence Curve').",
-   "Focus on immediate, visceral emotional reactions (panic, hurt, rage) triggered by a specific, small event, rather than long-term habits or background traits.",
-   "Ensure the hook is a direct, personal statement or specific scenario ('How I Rate...', 'Why One...') that implies a clear cause-and-effect within the first 3 seconds."
+   "Start titles with a clear \"Why\" or \"How\" followed by a specific, everyday situation that viewers instantly recognize",
+   "Add a relevant emoji that signals the emotion of the video and keep the \"| Leo & Mia\" tag in every title",
+   "Keep the video length in the standard range (~40\u201145 seconds) to allow a quick setup, punchline, and takeaway",
+   "Open the first 3 seconds with a vivid, relatable conflict or question that promises a psychology insight",
+   "Focus on universal social\u2011psych topics (feedback, comments, ratings, confidence, daily frustrations) rather than obscure objects"
   ],
   "avoid": [
-   "Do not use abstract psychological terms in titles (e.g., 'Trap', 'Fallacy', 'Curve'); they underperform compared to concrete social situations.",
-   "Avoid 'micro' or 'tight' variants for new experiments; they show high drop-off or low reach in this channel's history.",
-   "Avoid topics involving inanimate objects having agency unless the emotional stakes are absurdly high (e.g., 'Stapler Revolting' failed, but 'Smart Toaster Starts Fighting' had slightly higher retention, though still low\u2014stick to human-to-human conflict).",
-   "Do not repeat 'Leo & Mia' in the title if the hook is already strong; the top performers often omit it or keep it minimal, while bottom performers often include episode numbers or redundant tags."
+   "Using vague or overly niche objects as the main hook (e.g., toasters, plants, socks)",
+   "Titles without the \"Why/How\" structure or without an emoji and the \"| Leo & Mia\" suffix",
+   "Videos shorter than 30 seconds (tight variant) that don\u2019t give enough time for a hook and payoff",
+   "Relying on random absurd premises that lack a clear psychological angle"
   ],
-  "title_style": "Use specific, low-stakes social conflict scenarios with high emotional intensity (e.g., 'rude comment', 'honest feedback') phrased as a direct cause-and-effect question or statement, avoiding jargon.",
+  "title_style": "Use a \"Why/How + specific everyday scenario + surprising consequence\" format, add an expressive emoji, and end with \"| Leo & Mia\" for consistency",
   "next_tests": [
-   "Test a 'standard' length video on 'Why Explaining A Joke Kills It \ud83d\ude10' focusing on the immediate social awkwardness of over-explanation.",
-   "Test a 'standard' length video on 'When You Apologize Too Much \ud83d\ude47' focusing on the power dynamic shift in a conversation.",
-   "Test a 'standard' length video on 'Why You Check Your Phone To Avoid Eye Contact \ud83d\udc40' focusing on the fidgety anxiety of a one-on-one chat."
+   "A/B test titles with and without emojis to see impact on click\u2011through rate",
+   "Create two versions of the same script: one 30\u2011second (tight) and one 42\u2011second (standard) to compare retention",
+   "Try opening hooks that pose a direct question versus a bold statement and measure average watch percent"
   ],
   "n": 84,
-  "best_vpd": 19.05,
+  "best_vpd": 19.02,
   "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
  "updated": "2026-12-17",
  "full": {
   "do_more": [
-   "Start titles with a clear \"How\" or \"Why\" hook that promises a specific outcome or mishap",
-   "Add a relatable, humor\u2011driven scenario (e.g., a failed run, a messy shortcut) that viewers can picture instantly",
-   "Include an emoji that reinforces the video's tone and makes the thumbnail pop",
-   "Keep the premise focused on one concrete problem or lesson rather than broad themes",
-   "Play up Leo\u2019s quirky failures and Mia\u2019s snarky commentary for comedic contrast"
+   "Focus on high-relatability physical or digital mishaps (like the 5K run or deleting photos) rather than abstract schedule failures (like 4:30 AM panic or work deadlines).",
+   "Use titles that describe a specific, visual outcome or action ('How Leo Fails His First 5K', 'How to Delete...') instead of vague noun phrases ('The 5 PM Slide Deck Disaster').",
+   "Incorporate a clear 'before and after' or 'attempt vs. result' structure that makes the progression easy to follow for a 3+ minute video.",
+   "Keep the emotional tone light and playful (indicated by the use of emojis in top titles) to encourage sharing among peers."
   ],
   "avoid": [
-   "Generic episode labels like \"Ep. 5\" or vague titles such as \"The Panic\"",
-   "Overly abstract or emotional hooks (e.g., panic, milestone) without a clear funny payoff",
-   "Long, multi\u2011part premises that dilute the core joke"
+   "Avoid topics related to professional stress, work deadlines, or workplace disasters, which showed the lowest engagement regardless of length.",
+   "Do not use titles that sound like dramatic milestones or warning shots (e.g., 'The 4:30 AM Panic', 'Ep. 5 Milestone') as they likely deter casual viewers.",
+   "Avoid overly complex setups where the 'psychology' concept is the primary focus rather than a funny situational outcome."
   ],
-  "title_style": "Use a concise \"How/Why + specific goofy scenario + emoji\" format that promises a quick, funny lesson",
+  "title_style": "Use 'How [Character] [Specific Action/Outcome]' or 'How to [Simple Task]' formats with a relatable, low-stakes physical or digital context, often accompanied by a playful emoji.",
   "next_tests": [
-   "Film a 30\u2011second \"tight\" version of a \"How Leo ...\" concept to see if shorter length boosts VPD",
-   "Swap the emoji at the end of the title for a different one (e.g., \ud83e\udd23 vs \ud83d\ude02) and track click\u2011through rates",
-   "Create a \"What NOT to do\" style title (e.g., \"Don\u2019t Let This 5K Fail You!\") and compare performance to standard \"How\" titles"
+   "Script a skit about Leo trying to learn a new hobby (like cooking or drawing) that ends in a funny, recognizable disaster, titled 'How Leo Ruins Dinner [Emoji]'.",
+   "Create a video about Leo's inability to say no, titled 'How Leo Says Yes to Everything [Emoji]', focusing on the chaotic accumulation of tasks.",
+   "Experiment with a 'Life Hack' angle where Leo tries a viral productivity tip that backfires spectacularly, titled 'How Leo Tries the 5-Second Rule [Emoji]'."
   ],
   "n": 7,
   "best_vpd": 0.27,

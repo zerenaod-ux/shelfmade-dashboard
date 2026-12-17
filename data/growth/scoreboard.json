@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:33:27+00:00",
+ "updated": "2026-12-17T18:58:38+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
@@ -16,7 +16,7 @@
      "id": "fRLEmhTG_dg",
      "title": "Why Your Phone Dies Up North \ud83d\udcf1",
      "views": 80,
-     "vpd": 9.98,
+     "vpd": 9.96,
      "age_days": 8.0,
      "avg_percent": 33.75,
      "subs": 0
@@ -25,7 +25,7 @@
      "id": "fTbM9vlEoO4",
      "title": "How a Pen Flows Ink Smoothly \ud83d\udd8a",
      "views": 73,
-     "vpd": 6.62,
+     "vpd": 6.61,
      "age_days": 11.0,
      "avg_percent": 44.72,
      "subs": 0
@@ -43,8 +43,8 @@
      "id": "ziyOF2DL1IE",
      "title": "How Woodpeckers Beat Brain Shocks \u26a1",
      "views": 96,
-     "vpd": 6.14,
-     "age_days": 15.6,
+     "vpd": 6.13,
+     "age_days": 15.7,
      "avg_percent": 247.01,
      "subs": 0
     },
@@ -52,7 +52,7 @@
      "id": "foN8O9Gq2xI",
      "title": "Why Plants Whisper Through Roots \ud83c\udf31",
      "views": 30,
-     "vpd": 5.98,
+     "vpd": 5.95,
      "age_days": 5.0,
      "avg_percent": 34.64,
      "subs": 0
@@ -64,7 +64,7 @@
      "title": "How Tiny Rounding Grows Your Savings \ud83e\ude99",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 16.6,
+     "age_days": 16.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -504,7 +504,7 @@
   "mindlore": {
    "totals": {
     "videos": 210,
-    "views": 11689,
+    "views": 11699,
     "likes": 174,
     "subs": 16,
     "est_watch_hours": 70.2
@@ -516,7 +516,7 @@
      "id": "UEF3HL1iAfo",
      "title": "Why Altruism Makes Your Chest Warm \ud83e\udec0",
      "views": 771,
-     "vpd": 153.59,
+     "vpd": 153.06,
      "age_days": 5.0,
      "avg_percent": 36.84,
      "subs": 0
@@ -525,8 +525,8 @@
      "id": "zm7AFEO6250",
      "title": "Why Old Scents Unlock Deep Memories \ud83c\udf38",
      "views": 351,
-     "vpd": 75.54,
-     "age_days": 4.6,
+     "vpd": 75.26,
+     "age_days": 4.7,
      "avg_percent": 35.99,
      "subs": 1
     },
@@ -534,7 +534,7 @@
      "id": "YXhEij7lpgo",
      "title": "Why You Stare Inside The Fridge \ud83e\uddca",
      "views": 255,
-     "vpd": 37.43,
+     "vpd": 37.33,
      "age_days": 6.8,
      "avg_percent": 48.78,
      "subs": 0
@@ -543,8 +543,8 @@
      "id": "I7-W0BvJbsw",
      "title": "Why Direct Glares Make Cheeks Warm \ud83d\ude33",
      "views": 284,
-     "vpd": 37.14,
-     "age_days": 7.6,
+     "vpd": 37.06,
+     "age_days": 7.7,
      "avg_percent": 28.84,
      "subs": 0
     },
@@ -552,7 +552,7 @@
      "id": "JRQqIm2kxkM",
      "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
      "views": 107,
-     "vpd": 35.45,
+     "vpd": 35.24,
      "age_days": 3.0,
      "avg_percent": 56.3,
      "subs": 0
@@ -621,7 +621,7 @@
      "value": "opens with a direct word (know, stop, why, how, your...)",
      "n": 88,
      "median_vpd": 1.5,
-     "lift": 2.51,
+     "lift": 2.5,
      "rest_median_vpd": 0.34
     },
     {
@@ -647,8 +647,8 @@
      "feature": "question title",
      "value": "not a question",
      "n": 109,
-     "median_vpd": 0.94,
-     "lift": 1.57,
+     "median_vpd": 0.93,
+     "lift": 1.55,
      "rest_median_vpd": 0.17
     },
     {
@@ -757,7 +757,7 @@
      "n": 29,
      "median_vpd": 0.17,
      "lift": 0.28,
-     "rest_median_vpd": 0.94
+     "rest_median_vpd": 0.93
     },
     {
      "metric": "vpd",
@@ -766,7 +766,7 @@
      "n": 29,
      "median_vpd": 0.17,
      "lift": 0.28,
-     "rest_median_vpd": 0.94
+     "rest_median_vpd": 0.93
     }
    ],
    "retention_lifts": [
@@ -944,13 +944,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 1925,
+    "views": 1935,
     "likes": 30,
     "subs": 2,
     "videos": -11
    },
    "change_7d": {
-    "views": 3573,
+    "views": 3583,
     "likes": 34,
     "subs": 4,
     "videos": -3
@@ -959,7 +959,7 @@
   "doodles": {
    "totals": {
     "videos": 94,
-    "views": 1610,
+    "views": 1611,
     "likes": 56,
     "subs": 3,
     "est_watch_hours": 8.0
@@ -971,7 +971,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 267,
-     "vpd": 19.05,
+     "vpd": 19.02,
      "age_days": 14.0,
      "avg_percent": 17.44,
      "subs": 1
@@ -980,7 +980,7 @@
      "id": "qGad1uVq6Bw",
      "title": "Why One Rude Comment Ruins Your Day \ud83d\ude20 | Leo & Mia",
      "views": 277,
-     "vpd": 17.29,
+     "vpd": 17.27,
      "age_days": 16.0,
      "avg_percent": 43.7,
      "subs": 0
@@ -989,8 +989,8 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 236,
-     "vpd": 12.66,
-     "age_days": 18.6,
+     "vpd": 12.64,
+     "age_days": 18.7,
      "avg_percent": 21.86,
      "subs": 1
     },
@@ -1007,7 +1007,7 @@
      "id": "Kv17uQhceY4",
      "title": "Why Your Dinner Gets Low Rating \ud83d\ude15 | Leo & Mia",
      "views": 78,
-     "vpd": 4.33,
+     "vpd": 4.32,
      "age_days": 18.0,
      "avg_percent": 23.75,
      "subs": 0
@@ -1019,7 +1019,7 @@
      "title": "How Friends Steal Your Laugh \ud83d\ude02 | Leo & Mia",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 19.6,
+     "age_days": 19.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -1345,13 +1345,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 12,
+    "views": 13,
     "likes": 0,
     "subs": 0,
     "videos": 3
    },
    "change_7d": {
-    "views": 37,
+    "views": 38,
     "likes": 2,
     "subs": 0,
     "videos": 8

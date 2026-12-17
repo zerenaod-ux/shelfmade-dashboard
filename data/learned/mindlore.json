@@ -1,43 +1,49 @@
 {
  "short": {
   "do_more": [
-   "Use titles structured as 'Why [Relatable Visceral/Physical Experience] [Emoji]' (e.g., 'Why Altruism Makes Your Chest Warm \ud83e\udec0' or 'Why You Stare Inside The Fridge \ud83e\uddca').",
-   "Focus topics on highly relatable, physical body responses (warm chest, dry mouth, blushing, heart racing) or universal micro-habits rather than abstract theory.",
-   "Keep video length standard (around 42 seconds) to build enough context for public domain book insights while keeping audience retention high."
+   "Lead with visceral, specific physical sensations in titles (e.g., 'Chest Warm', 'Cheeks Warm', 'Heart Race') rather than abstract concepts like 'self-consciousness' or 'subconscious'.",
+   "Target universal, low-stakes micro-behaviors that everyone recognizes in themselves (e.g., staring in a fridge, yawning, songs getting stuck) instead of high-level philosophical questions.",
+   "Keep the first 3 seconds focused on a relatable, immediate sensory moment rather than a rhetorical question or a historical book reference.",
+   "Prioritize topics where the viewer feels 'seen' by a specific, awkward, or weird habit they have, creating an instant 'that's so me' connection."
   ],
   "avoid": [
-   "Abstract or philosophical question titles like 'Do you truly know yourself?' or 'Is self-consciousness a trap?'.",
-   "Academic or book-name titles such as 'Psychology and Industrial Efficiency' or 'The 1890 blueprint...'.",
-   "Vague meta-questions about memory or social class that do not anchor into a tangible physical sensation."
+   "Using titles that are open-ended questions ('Do you know yourself?', 'Why do we laugh?') as they lack a promise of specific insight.",
+   "Referencing specific historical figures (James, Dunsterberg) or book titles in the hook; the audience wants the feeling, not the citation.",
+   "Addressing complex, high-effort topics like 'industrial efficiency', 'class', or 'eugenics' in a short format; they create cognitive friction and low relatability.",
+   "Using abstract nouns as the main subject of the title (e.g., 'The Analysis of Mind', 'Human Nature') instead of the viewer's experience."
   ],
-  "title_style": "High-performing titles frame public domain concepts around a specific, everyday physical or behavioral sensation using the 'Why [Specific Sensation/Behavior] [Emoji]' formula.",
+  "title_style": "Use 'Why [Specific Body Part/Sensation] [Does Weird Thing]' to promise a direct, physical explanation for a universal micro-behavior.",
   "next_tests": [
-   "Test standard-length (~42s) videos exploring involuntary facial micro-expressions (e.g., 'Why Your Eyes Twitch When Stressed \ud83d\udc41\ufe0f') grounded in Darwin's public-domain texts.",
-   "Test tight-length (~30s) videos targeting specific physical micro-habits (e.g., 'Why You Bite Your Lip When Thinking \ud83d\udc44') to see if shorter formats boost retention above 60%."
+   "Test a 'Why [Common Annoyance] Feels Like [Physical Pain]' angle (e.g., 'Why Waiting in Line Feels Like Itching') to expand on the 'fridge' and 'waiting' success.",
+   "Create a short focused on a sudden, involuntary physical reaction (e.g., 'Why Your Stomach Drops on A Rollercoaster') to see if the 'visceral sensation' pattern holds outside of social anxiety contexts.",
+   "Re-run a top-performing viral topic (like 'Yawning') but with a completely different visual hook (e.g., starting with a slow-motion close-up of eyes) to isolate if the title or the visual delivery is the primary driver."
   ],
   "n": 160,
-  "best_vpd": 153.63,
+  "best_vpd": 153.06,
   "best_title": "Why Altruism Makes Your Chest Warm \ud83e\udec0"
  },
  "full": {
   "do_more": [
-   "Use provocative, direct personal questions that challenge the viewer's self-perception (e.g., 'Do you hold contradictory beliefs at once?')",
-   "Pair classic texts with modern self-analysis hooks rather than academic labels like 'Guided reading' or textbook chapter titles",
-   "Focus on internal psychological friction\u2014cognitive dissonance, facial expression dynamics, and unconscious self-deception",
-   "Include famous author names prominently in the title (e.g., Gustave Le Bon, Charles Darwin) to lend historical authority"
+   "Begin each script with a direct personal question that frames the viewer\u2019s own experience (e.g., \"Do you ever...?\")",
+   "Pick paradox\u2011or identity\u2011focused topics that create cognitive tension (contradictory beliefs, self\u2011choice, hidden influences)",
+   "Tie the concept to a recognizable public\u2011domain figure and mention the name in the title for authority",
+   "Keep the opening hook under 30\u202fseconds and the total video around 3\u20114\u202fminutes to maintain high watch\u2011through",
+   "Inject curiosity\u2011driving language that promises a surprising answer or practical insight"
   ],
   "avoid": [
-   "Academic, lecture-style titles such as 'How We Think \u00b7 Reading 1' or generic abstract concepts like 'Do symbols drive social change?'",
-   "Vague passive questions like 'Why do we accept suggestions?' which fail to confront the individual viewer",
-   "Over-indexing on exhaustion/boredom topics or dry industrial efficiency frames without a personal psychological hook"
+   "Generic, academic\u2011sounding titles without a viewer\u2011focused question",
+   "Long, slow introductions that exceed 30\u202fseconds",
+   "Repeating the exact same group\u2011opinion hook pattern that was rejected",
+   "Choosing obscure topics that lack an immediate personal relevance"
   ],
-  "title_style": "Winning titles combine a challenging direct-address question about an uncomfortable mental paradox with a clear reference to a foundational author.",
+  "title_style": "Use a concise, viewer\u2011question format followed by a famous name, e.g., \"Do you ___? | [Famous Psychologist]\"",
   "next_tests": [
-   "Test a Sigmund Freud text focusing on modern repressed impulses using the direct hook: 'Are your hidden motives controlling your daily choices? | Sigmund Freud'",
-   "Test a William James text on habit formation re-framed as an internal dilemma: 'Is your daily routine a conscious choice or a mental prison? | William James'"
+   "Experiment two versions of the intro length: a 20\u2011second hook vs a 35\u2011second hook, measuring watch\u2011percent",
+   "Try a new hook style that starts with \"What if you could\u2026?\" while keeping the \"| [Name]\" title pattern",
+   "Create a thumbnail that visually illustrates the paradox (e.g., split\u2011face) and compare click\u2011through rates against the current style"
   ],
   "n": 33,
-  "best_vpd": 5.87,
+  "best_vpd": 5.85,
   "best_title": "Do you hold contradictory beliefs at once? | Gustave Le Bon"
  },
  "updated": "2026-12-17"

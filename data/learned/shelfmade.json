@@ -1,47 +1,37 @@
 {
  "short": {
   "do_more": [
-   "Use a concrete \"Why/How/What secret\" hook that promises a surprising fact",
-   "Add a relevant emoji to the title to catch the eye",
-   "Focus on tangible, visual phenomena (nature, tech, everyday quirks)",
-   "Keep scripts tight (~30 seconds) with fast\u2011paced narration",
-   "Start with a hook question or bold claim in the first 3 seconds"
+   "Use a curiosity\u2011driven hook that starts with \"Why X\" or \"How X\" and immediately offers a surprising fact or benefit. Keep the script tight (~30\u202fs) so viewers finish in one go and feel rewarded. Use simple, everyday language and vivid imagery that can be shown in the first 3\u202fs. Add a single emoji to the title or overlay to signal the topic and add visual interest. Structure the script with a clear problem, a quick reveal, and a concise takeaway to keep average watch time high."
   ],
   "avoid": [
-   "Vague philosophical questions without a clear hook",
-   "Generic \"What is...\" titles lacking specificity",
-   "Longer, slower explanations (>45 seconds)",
-   "Titles without emojis or visual cues"
+   "Avoid overly academic or philosophical phrasing that feels dense or abstract; titles like \"Do you fear death like Socrates?\" or \"Was the Art of War mistranslated?\" tend to under\u2011engage. Do not use generic \"in 60 seconds\" formats or overly long titles; keep wording concise. Avoid too many words or a heavy focus on the source author; the audience wants a quick, actionable insight."
   ],
-  "title_style": "Start with a punchy \"Why/How/What\" phrase, add a relevant emoji, and promise a surprising insight in under 40 characters",
+  "title_style": "Curiosity\u2011driven \"Why X\" or \"How X\" hooks with a single emoji, short, punchy wording that promises a surprising fact or benefit, delivered in a tight ~30\u202fs format.",
   "next_tests": [
-   "Try swapping a \"Why\" hook for a \"What secret\" hook on similar topics",
-   "Create two versions of a script: one 30\u202fs tight and one 45\u202fs standard, compare VPD",
-   "Add emojis to previously low\u2011performing titles and measure lift"
+   "1. Test a \"Did you know X?\" question hook with a 20\u202fs version versus a 30\u202fs version to see if shorter length boosts completion. 2. Add a bold text overlay in the first 3\u202fs showing the key surprising fact, then cut to the full script. 3. Experiment with two emoji styles (one generic, one specific to the topic) to gauge impact on click\u2011through and watch time."
   ],
   "n": 176,
-  "best_vpd": 9.98,
+  "best_vpd": 9.96,
   "best_title": "Why Your Phone Dies Up North \ud83d\udcf1"
  },
  "full": {
   "do_more": [
-   "Prioritize 'How [Process] Works' or 'Why [Common Habit] Fails' titles that promise a specific mechanism or counter-intuitive truth rather than vague philosophical questions.",
-   "Use second-person direct address ('Your', 'You') and high-stakes emotional stakes (suffering, sleep ruin, stress) to create immediate personal relevance.",
-   "Incorporate specific, tangible metaphors or objects (cacao, jar, light, bedroom) into the title to ground abstract public-domain concepts in the physical world.",
-   "Target a 3-5 minute runtime where the 'avgPercent' retention is high (20-25%), indicating the audience is committing to the full explanation rather than dropping off early.",
-   "Frame content as a warning or uncomfortable truth ('Ruskin had a warning', 'uncomfortable line') rather than gentle advice, as this generates higher engagement and shares."
+   "Start every script with a concrete, visual hook in the first 5\u201110 seconds (e.g., a surprising fact, a striking question, or an emoji\u2011enhanced title).",
+   "Pick topics that can be shown with vivid, easily sourced public\u2011domain imagery or animation (food transformations, light phenomena, sleep science, everyday tech).",
+   "Frame the headline as a \"How\" or \"Why\" question that promises a clear benefit or insight for the viewer\u2019s own life.",
+   "Keep the core narrative tight \u2013 aim for ~30\u2011second \u201ctight\u201d segments that deliver one key point before moving to the next, maintaining 20\u201130% average watch\u2011through.",
+   "Add a relatable personal angle (e.g., \u201cYour bedroom light\u201d, \u201cYour daily drive\u201d, \u201cYour suffering\u201d) to make abstract concepts feel immediate."
   ],
   "avoid": [
-   "Titles that are abstract rhetorical questions without a concrete object or mechanism (e.g., 'Do your thoughts create your reality?').",
-   "Vague self-help platitudes or generic adjectives that lack a specific hook (e.g., 'Put effort into practice').",
-   "Content that feels like a lecture or 'teaching' moment ('You were taught... wrong') unless backed by a strong counter-intuitive reveal.",
-   "Over-reliance on famous authors' names (Nietzsche, Lao Tzu, Seneca) as the primary hook, as this underperforms compared to mechanism-based or problem-solution titles."
+   "Open with vague philosophical statements or generic advice that lacks a visual hook.",
+   "Use titles without a clear \"How/Why\" curiosity driver or without emojis that catch the eye.",
+   "Rely on long, abstract phrasing that doesn\u2019t promise a concrete takeaway within the first few seconds."
   ],
-  "title_style": "Winning titles combine a specific, tangible subject with a direct second-person implication of a problem or surprising mechanism (e.g., 'Why Your Bedroom Light Ruins Sleep').",
+  "title_style": "Lead with a \"How/Why\" question, add a relatable personal hook, and sprinkle a relevant emoji for instant visual appeal.",
   "next_tests": [
-   "Create a 'How X Becomes Y' video using a completely different public-domain source (e.g., 'How Iron Becomes Steel') to test if the mechanism-explainer format is scalable across topics.",
-   "Produce a 'Warning' style video targeting a modern habit (e.g., 'Why Your Morning Coffee Ruins Focus') using a public-domain source on physiology or psychology, keeping the runtime under 4 minutes.",
-   "Test a 'Counter-Intuitive' angle where the title suggests a common belief is wrong (e.g., 'Why Resting Makes You Tired') to see if it outperforms the standard 'How/Why' structure."
+   "Create two versions of the same topic: one with a 30\u2011second tight edit and one with a 42\u2011second standard edit; compare VPD and avg\u2011watch percent.",
+   "Add emojis to three low\u2011performing titles and rewrite them as \"How/Why\" questions; measure lift in views per day.",
+   "Produce a series of \"Everyday Science\" videos (food, light, sleep) using high\u2011contrast public\u2011domain visuals and track whether VPD exceeds the current average."
   ],
   "n": 52,
   "best_vpd": 2.51,
