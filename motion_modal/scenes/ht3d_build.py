@@ -2,6 +2,7 @@
 on the vacuum film: realistic shiny studio look, no people or hands, one set, parts pop in as the story builds them, two
 funny fails, a camera shot per beat, no subtitles, a loop ending). A film module = its objects + update(t) + one SHOTS dict
 keyed by beat name. Every value is a function of time, so any frame range renders on its own."""
+import os
 import math
 from ht3d_common import *  # noqa: F401,F403
 
@@ -127,7 +128,9 @@ def move_cam(cam, tgt, plan, shots, t):
     d = (pos - look).length; cam.location = pos + breathe(t, d); tgt.location = look; cam.data.lens = lens
 
 
-CUTS_PER_BEAT = 3   # 2026-12-17. Full measurements: studio-private/shelfmade-dashboard/docs/HT3D-PACING.md
+# 2026-12-17. Overridable so the old and new pacing can be rendered from the same commit and compared
+# frame by frame. Default stays 3. CUTS_PER_BEAT=1 reproduces the original one-dolly-per-beat film.
+CUTS_PER_BEAT = max(1, int(os.environ.get('CUTS_PER_BEAT', '3')))   # measurements: studio-private/shelfmade-dashboard/docs/HT3D-PACING.md
 
 
 def shot(at, b, p0, p1, look, lens0, lens1=None, cuts=CUTS_PER_BEAT):

@@ -9,6 +9,7 @@ on:
       samples: {description: 'render samples (Modal used 40)', default: '40'}
       chunks: {description: 'parallel CPU jobs (max 20 at once on the free plan)', default: '18'}
       frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
+      cuts: {description: 'camera cuts per beat (1 = the old one-dolly-per-beat pacing, 3 = current)', default: ''}
       next: {description: 'optional: topics to render after this one, comma list (a chain keeps at most one film per chain running)', default: ''}
 jobs:
   voice:
@@ -57,6 +58,7 @@ jobs:
         env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU}
         run: |
           N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; I=${{ matrix.i }}
+          if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; echo "pacing override: $CUTS_PER_BEAT cuts per beat"; fi
           if [ -n "${{ inputs.frames }}" ]; then export FRAMES="${{ inputs.frames }}"; F0=1;
           else STEP=$(( (N + C - 1) / C )); F0=$(( I * STEP + 1 )); F1=$(( F0 + STEP - 1 )); [ $F1 -gt $N ] && F1=$N; export F0 F1; fi
           echo "frames $F0-${F1:-list} of $N  (nproc $(nproc))"
@@ -112,7 +114,7 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           cd parts && zip -q ../frames.zip *.png && cd ..
-          gh release create "ht3d-cpucheck-${{ inputs.topic }}-${{ github.run_id }}" frames.zip --title "How It Ticks 3D CPU look check ${{ inputs.topic }}" --notes "CPU frames for comparison (not a film)" --prerelease
+          gh release create "ht3d-cpucheck-${{ inputs.topic }}-cuts${{ inputs.cuts || 3 }}-${{ github.run_id }}" frames.zip --title "How It Ticks 3D CPU look check ${{ inputs.topic }}" --notes "CPU frames for comparison (not a film)" --prerelease
       - if: inputs.frames == ''
         env: {HT3D_TOPIC: "${{ inputs.topic }}", GH_TOKEN: '${{ github.token }}'}
         run: |
