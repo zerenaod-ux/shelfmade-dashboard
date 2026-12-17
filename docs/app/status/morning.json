@@ -1,73 +1,52 @@
 {
- "at": "2026-12-16 04:55 CT",
- "day": "2026-12-16",
- "ok": false,
- "restarted": 2,
- "posts_today": 18,
+ "at": "2026-12-17 10:58 CT",
+ "day": "2026-12-17",
+ "ok": true,
+ "restarted": 0,
+ "posts_today": 24,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-16T10:55:29Z",
-   "runs": 100,
-   "workflows": 35,
-   "failed": [
-    {
-     "workflow": "publisher-mindlore",
-     "when": "2026-12-16 08:54 UTC",
-     "note": "not restarted (posts, tests or paid renders are never re-run)"
-    },
-    {
-     "workflow": "watchdog",
-     "when": "2026-12-16 05:53 UTC",
-     "note": "restarted"
-    }
-   ],
+   "at": "2026-12-17T16:58:31Z",
+   "runs": 259,
+   "workflows": 47,
+   "failed": [],
    "stuck": [],
-   "restarted": [
-    "watchdog"
-   ],
-   "posts_today": 13,
-   "ok": false
+   "restarted": [],
+   "posts_today": 17,
+   "ok": true
   },
   {
    "repo": "content-engine",
    "label": "How It Ticks, review app",
-   "at": "2026-12-16T10:53:45Z",
-   "runs": 100,
-   "workflows": 18,
-   "failed": [
-    {
-     "workflow": "Original How It Ticks full video",
-     "when": "2026-12-16 04:50 UTC",
-     "note": "restarted"
-    }
-   ],
+   "at": "2026-12-17T16:53:11Z",
+   "runs": 68,
+   "workflows": 13,
+   "failed": [],
    "stuck": [],
-   "restarted": [
-    "Original How It Ticks full video"
-   ],
+   "restarted": [],
    "posts_today": 4,
-   "ok": false
+   "ok": true
   },
   {
    "repo": "geary-town",
    "label": "Geary Town",
-   "at": "2026-12-16T10:53:46Z",
-   "runs": 9,
-   "workflows": 6,
+   "at": "2026-12-17T16:56:01Z",
+   "runs": 8,
+   "workflows": 3,
    "failed": [],
    "stuck": [],
    "restarted": [],
-   "posts_today": 1,
+   "posts_today": 3,
    "ok": true
   },
   {
    "repo": "Eri-Doodles",
    "label": "Eri-Doodles",
-   "at": "2026-12-16T10:53:56Z",
-   "runs": 8,
-   "workflows": 4,
+   "at": "2026-12-17T16:53:14Z",
+   "runs": 2,
+   "workflows": 2,
    "failed": [],
    "stuck": [],
    "restarted": [],
