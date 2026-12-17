@@ -306,6 +306,13 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 .fx-ttl b{font-size:13px;letter-spacing:.6px}
 .fx-big{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin:0 0 10px;box-shadow:var(--shadow);cursor:pointer}
 .fx-big:last-child{margin-bottom:0}
+
+/* 2026-12-17 top tier. Measured over Dec 15-17: a STRONG that also clears the day's earlier high by 5%+
+   held 90% of the time (22 alarms); the rest held 28% (25 alarms). Separated on all three days.
+   This is DISPLAY ONLY - it reads vs_hod, which the feed already carries as `hi`. No grade changes, no
+   scanner rule changes, so the Fri-Thu study stays clean. */
+.fx-big.fx-prime{border:2px solid var(--ok);background:linear-gradient(180deg,rgba(52,199,89,.22),transparent 72%)}
+.fx-tag.fx-prime-tag{background:var(--ok);color:#fff;font-weight:800}
 .fx-run{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(184,150,63,.16),transparent 70%)}
 .fx-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .fx-sym{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.05}
@@ -1314,6 +1321,10 @@ function renderFocus(host){
   // one is happening NOW. RUNNER ones are marked gold instead of being pushed to the top, so a brand new
   // alarm is never buried under an old one.
   strong.sort(function(a,b){return a.t<b.t?1:(a.t>b.t?-1:0)});
+  // 2026-12-17: a STRONG clearing the day's earlier high by 5%+ held 90% over Dec 15-17 vs 28% for the rest,
+  // and it separated on every one of the three days. Shown as a top tier, still newest-first within it.
+  function isPrime(x){return x.hi!=null&&x.hi>=5}
+  strong=strong.filter(isPrime).concat(strong.filter(function(x){return !isPrime(x)}));
   var c=el('div','fx-card'+(strong.length?'':' fx-none'));
   var t=el('p','fx-ttl');t.appendChild(el('b','','\u2605 Look at these first'));
   t.appendChild(el('span','',strong.length?(strong.length+' strong today'):'nothing strong yet'));
@@ -1322,17 +1333,19 @@ function renderFocus(host){
     c.appendChild(el('p','fx-why',isToday?'No strong alarm yet today. Anything weaker is below, and is usually a skip.':'No grades yet today. They start arriving at 3 AM your time.'));
     host.appendChild(c);return}
   strong.slice(0,6).forEach(function(x){
-    var b=el('button','fx-big'+(x.run?' fx-run':''));b.type='button';
+    var b=el('button','fx-big'+(isPrime(x)?' fx-prime':'')+(x.run?' fx-run':''));b.type='button';
     var top=el('div','fx-top');
     top.appendChild(el('span','fx-sym',x.s));
     if(x.up!=null)top.appendChild(el('span','fx-up',(x.up>0?'+':'')+x.up+'%'));
     top.appendChild(el('span','fx-when',ctTime(x.t)));
     b.appendChild(top);
+    if(isPrime(x))b.appendChild(el('span','fx-tag fx-prime-tag','\u2714 CLEARS THE DAY HIGH BY '+x.hi+'%'));
     if(x.run)b.appendChild(el('span','fx-tag fx-gold','\u2605 BIG RUN profile'));
     (x.m||[]).forEach(function(k){b.appendChild(el('span','fx-tag'+(V3BAD[k]?' fx-warn':''),(V3BAD[k]?'! ':'+ ')+(V3LAB[k]||k)))});
-    b.appendChild(el('p','fx-why',x.run
-      ? 'Matches the profile that ran 50%+ most often. Still set your stop.'
-      : 'Two or more good signs and no killer warning. Better odds, not a sure thing.'));
+    b.appendChild(el('p','fx-why',isPrime(x)
+      ? 'Clears the day\u2019s earlier high by 5%+. Over Dec 15-17 these held 90% of the time (20 of 22); strongs under 5% held 28%. Still set your stop.'
+      : (x.run ? 'Matches the profile that ran 50%+ most often. Still set your stop.'
+               : 'Two or more good signs and no killer warning. It is NOT clearing the day\u2019s earlier high by 5%, and those held 28% over Dec 15-17.')));
     b.onclick=function(){window.open('https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US','_blank','noopener')};
     c.appendChild(b)});
   if(strong.length>6)c.appendChild(el('p','fx-hint','+'+(strong.length-6)+' more strong today, in the list below.'));
