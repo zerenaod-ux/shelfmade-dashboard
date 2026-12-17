@@ -65,5 +65,19 @@ jobs:
           [ ${#F[@]} -eq 0 ] && { echo "Nothing built"; exit 1; }
           TAG=mlfull-$(date -u +%Y%m%d-%H%M)
           gh release create "$TAG" "${F[@]}" --title "MindLore full videos $TAG" --notes "Built automatically. Review before posting."
+          # 2026-12-17 owner: "why they are not showing the video? why they are as a file?"
+          # The zip is not playable, so a finished video never reached his review app. Pull the MP4 out of each
+          # zip and upload it to the SAME release next to the zip, named after the tag, so it has a direct
+          # playable URL the review app can use. The zip stays for the thumbnail and the post text.
+          for z in "${F[@]}"; do
+            n=$(basename "$z" .zip)
+            d=$(mktemp -d); unzip -qo "$z" -d "$d" || continue
+            m=$(find "$d" -name '*.mp4' -size +1M | head -1)
+            [ -n "$m" ] || { rm -rf "$d"; continue; }
+            cp "$m" "out/$n.mp4"
+            gh release upload "$TAG" "out/$n.mp4" --clobber || echo "mp4 upload failed for $n"
+            echo "PLAYABLE https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$n.mp4"
+            rm -rf "$d" "out/$n.mp4"
+          done
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add gh-state/built-full-mindlore.json; git add -f data/look-log-*.json data/style-log-*.json 2>/dev/null || true; git commit -m "Record built full videos"; for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep 8; done
