@@ -1,0 +1,37 @@
+name: full-video-playable
+# 2026-12-17 owner: "why they are not showing the video? why they are as a file?"
+# Full videos were released as zips only, so the review app had nothing playable to show. The builders now
+# upload the MP4 too. This workflow does the same for releases made BEFORE that change: give it a tag and it
+# pulls the MP4 out of the zip and uploads it to that same release.
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "Release tags to fix, space separated"
+        required: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAGS: ${{ inputs.tags }}
+          R: ${{ github.repository }}
+        run: |
+          set -u
+          for TAG in $TAGS; do
+            echo "=== $TAG ==="
+            d=$(mktemp -d); cd "$d"
+            gh release download "$TAG" -R "$R" -p '*.zip' || { echo "no zip on $TAG"; cd - >/dev/null; continue; }
+            for z in *.zip; do
+              n=$(basename "$z" .zip)
+              u=$(mktemp -d); unzip -qo "$z" -d "$u" || continue
+              m=$(find "$u" -name '*.mp4' -size +1M | head -1)
+              [ -n "$m" ] || { echo "no mp4 inside $z"; continue; }
+              cp "$m" "$n.mp4"
+              gh release upload "$TAG" "$n.mp4" -R "$R" --clobber && \
+                echo "PLAYABLE https://github.com/$R/releases/download/$TAG/$n.mp4"
+              rm -rf "$u" "$n.mp4"
+            done
+            cd - >/dev/null; rm -rf "$d"
+          done
