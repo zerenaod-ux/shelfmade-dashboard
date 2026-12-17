@@ -1,15 +1,15 @@
 {
- "updated": 1797404517,
- "measured_posts": 40,
- "avg_views": 17.4,
+ "updated": 1797532157,
+ "measured_posts": 36,
+ "avg_views": 18.9,
  "per_type": {
   "contrarian": {
    "posts": 4,
    "avg": 30.5
   },
   "author": {
-   "posts": 14,
-   "avg": 17.7
+   "posts": 12,
+   "avg": 19.9
   },
   "warning": {
    "posts": 5,
@@ -17,11 +17,11 @@
   },
   "myth": {
    "posts": 5,
-   "avg": 18.2
+   "avg": 18.4
   },
   "curiosity": {
-   "posts": 9,
-   "avg": 8.1
+   "posts": 7,
+   "avg": 9.6
   },
   "sting": {
    "posts": 3,
@@ -32,11 +32,11 @@
  "weights": {
   "quote": 1.0,
   "contrarian": 1.0,
-  "warning": 1.132,
+  "warning": 1.066,
   "myth": 1.0,
   "sting": 1.0,
-  "curiosity": 0.476,
-  "author": 1.027
+  "curiosity": 0.491,
+  "author": 1.041
  },
  "source": "github youtube analytics"
 }

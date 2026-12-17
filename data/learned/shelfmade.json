@@ -1,47 +1,51 @@
 {
  "short": {
   "do_more": [
-   "Focus on highly specific physical or everyday mechanics rather than vague abstract philosophy (e.g., how phones die in the cold, woodpecker brains, pen ink flow).",
-   "Use direct, curiosity-inducing 'Why [everyday mystery] [surprising outcome]' or 'How [specific creature/object] [defies logic]' title structures.",
-   "Target standard length (about 42 seconds) which consistently yields higher viewer retention and completion rates over ultra-short clips."
+   "Use a concrete \"Why/How/What secret\" hook that promises a surprising fact",
+   "Add a relevant emoji to the title to catch the eye",
+   "Focus on tangible, visual phenomena (nature, tech, everyday quirks)",
+   "Keep scripts tight (~30 seconds) with fast\u2011paced narration",
+   "Start with a hook question or bold claim in the first 3 seconds"
   ],
   "avoid": [
-   "Avoid generic, open-ended philosophical questions that sound like homework prompts (e.g., 'Is suffering optional?', 'What is justice?').",
-   "Avoid formulaic 'in 60 seconds' summaries or aggressive negative framing like '[Author] would hate how you live'.",
-   "Avoid abstract self-help hooks that lack a tangible physical anchor."
+   "Vague philosophical questions without a clear hook",
+   "Generic \"What is...\" titles lacking specificity",
+   "Longer, slower explanations (>45 seconds)",
+   "Titles without emojis or visual cues"
   ],
-  "title_style": "Winning titles use concrete physical subjects paired with a clear curiosity trigger and a single descriptive emoji (e.g., 'Why Your Phone Dies Up North \ud83d\udcf1').",
+  "title_style": "Start with a punchy \"Why/How/What\" phrase, add a relevant emoji, and promise a surprising insight in under 40 characters",
   "next_tests": [
-   "Test bridging classical book insights with modern physical science (e.g., 'Why Cold Baths Reset Focus \ud83e\uddd8\u200d\u2642\ufe0f' referencing Stoic habits).",
-   "Test a standard (~42s) format focusing on quirky animal behavior mechanics pulled from classic natural history texts."
+   "Try swapping a \"Why\" hook for a \"What secret\" hook on similar topics",
+   "Create two versions of a script: one 30\u202fs tight and one 45\u202fs standard, compare VPD",
+   "Add emojis to previously low\u2011performing titles and measure lift"
   ],
-  "n": 173,
-  "best_vpd": 12.23,
+  "n": 176,
+  "best_vpd": 9.98,
   "best_title": "Why Your Phone Dies Up North \ud83d\udcf1"
  },
  "full": {
   "do_more": [
-   "Use curiosity\u2011driven question or \u201cHow/Why/Can you\u2026\u201d openings that address the viewer directly",
-   "Add a relevant emoji to the title for visual punch",
-   "Keep the core hook under 8\u20119 words to make it instantly scannable",
-   "Aim for a tight edit (~30\u202fseconds) that delivers the promise quickly",
-   "Highlight a surprising fact or practical benefit within the first 5\u202fseconds"
+   "Prioritize 'How [Process] Works' or 'Why [Common Habit] Fails' titles that promise a specific mechanism or counter-intuitive truth rather than vague philosophical questions.",
+   "Use second-person direct address ('Your', 'You') and high-stakes emotional stakes (suffering, sleep ruin, stress) to create immediate personal relevance.",
+   "Incorporate specific, tangible metaphors or objects (cacao, jar, light, bedroom) into the title to ground abstract public-domain concepts in the physical world.",
+   "Target a 3-5 minute runtime where the 'avgPercent' retention is high (20-25%), indicating the audience is committing to the full explanation rather than dropping off early.",
+   "Frame content as a warning or uncomfortable truth ('Ruskin had a warning', 'uncomfortable line') rather than gentle advice, as this generates higher engagement and shares."
   ],
   "avoid": [
-   "Generic, statement\u2011only titles without a clear benefit",
-   "Long, literary\u2011sounding titles that lack a hook",
-   "Skipping emojis or visual cues in the thumbnail/title",
-   "Videos that run longer than ~45\u202fseconds without a strong pacing"
+   "Titles that are abstract rhetorical questions without a concrete object or mechanism (e.g., 'Do your thoughts create your reality?').",
+   "Vague self-help platitudes or generic adjectives that lack a specific hook (e.g., 'Put effort into practice').",
+   "Content that feels like a lecture or 'teaching' moment ('You were taught... wrong') unless backed by a strong counter-intuitive reveal.",
+   "Over-reliance on famous authors' names (Nietzsche, Lao Tzu, Seneca) as the primary hook, as this underperforms compared to mechanism-based or problem-solution titles."
   ],
-  "title_style": "Start with a curiosity\u2011driven \u201cHow/Why/Can you\u2026?\u201d phrase, speak to the viewer, and punctuate with a relevant emoji",
+  "title_style": "Winning titles combine a specific, tangible subject with a direct second-person implication of a problem or surprising mechanism (e.g., 'Why Your Bedroom Light Ruins Sleep').",
   "next_tests": [
-   "A/B test tight (\u224830\u202fs) vs standard (\u224842\u202fs) video lengths on the same hook",
-   "Create two versions of a title: one with an emoji and one without, measuring vpd",
-   "Swap a question\u2011style title for a statement\u2011style title on a high\u2011performing topic to see impact"
+   "Create a 'How X Becomes Y' video using a completely different public-domain source (e.g., 'How Iron Becomes Steel') to test if the mechanism-explainer format is scalable across topics.",
+   "Produce a 'Warning' style video targeting a modern habit (e.g., 'Why Your Morning Coffee Ruins Focus') using a public-domain source on physiology or psychology, keeping the runtime under 4 minutes.",
+   "Test a 'Counter-Intuitive' angle where the title suggests a common belief is wrong (e.g., 'Why Resting Makes You Tired') to see if it outperforms the standard 'How/Why' structure."
   ],
-  "n": 60,
-  "best_vpd": 3.64,
+  "n": 52,
+  "best_vpd": 2.51,
   "best_title": "How Cacao Becomes Chocolate Bar \ud83c\udf6b"
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }

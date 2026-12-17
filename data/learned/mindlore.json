@@ -1,45 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Frame titles around ultra-relatable physical or visceral sensations (e.g., 'Warm Chest', 'Old Scents', 'Stare Inside Fridge') that explain everyday human quirks.",
-   "Use the explicit 'Why [Specific Everyday Behavior] [Physical Outcome]' title format, opening with concrete, visual scenarios.",
-   "Keep scripts tightly paced around standard short length (~30\u201342 seconds) focused on a single psychological mechanism rather than broad academic theories.",
-   "Include expressive visual emojis at the end of titles to boost clickability on mobile feeds."
+   "Use titles structured as 'Why [Relatable Visceral/Physical Experience] [Emoji]' (e.g., 'Why Altruism Makes Your Chest Warm \ud83e\udec0' or 'Why You Stare Inside The Fridge \ud83e\uddca').",
+   "Focus topics on highly relatable, physical body responses (warm chest, dry mouth, blushing, heart racing) or universal micro-habits rather than abstract theory.",
+   "Keep video length standard (around 42 seconds) to build enough context for public domain book insights while keeping audience retention high."
   ],
   "avoid": [
-   "Avoid abstract philosophical questions (e.g., 'Do you truly know yourself?', 'Is self-consciousness a trap?').",
-   "Avoid academic book titles, author citations, or historical references in the title (e.g., 'Munsterberg', '1890 blueprint', 'The Analysis of Mind').",
-   "Avoid vague or overly broad 'Why do we...' questions that lack a specific sensory anchor."
+   "Abstract or philosophical question titles like 'Do you truly know yourself?' or 'Is self-consciousness a trap?'.",
+   "Academic or book-name titles such as 'Psychology and Industrial Efficiency' or 'The 1890 blueprint...'.",
+   "Vague meta-questions about memory or social class that do not anchor into a tangible physical sensation."
   ],
-  "title_style": "Winning titles use a direct 'Why [You/Specific Action] [Physical Sensation/Outcome]' structure with concrete sensory imagery and a relevant emoji.",
+  "title_style": "High-performing titles frame public domain concepts around a specific, everyday physical or behavioral sensation using the 'Why [Specific Sensation/Behavior] [Emoji]' formula.",
   "next_tests": [
-   "Test a 30-second versus 45-second version of a video on physical anxiety symptoms ('Why Your Palms Sweat Before Public Speaking').",
-   "Test a 3-part micro-series focusing exclusively on optical/facial phenomena ('Why Eyes Dilate', 'Why Face Flushes', 'Why Jaw Clenches')."
+   "Test standard-length (~42s) videos exploring involuntary facial micro-expressions (e.g., 'Why Your Eyes Twitch When Stressed \ud83d\udc41\ufe0f') grounded in Darwin's public-domain texts.",
+   "Test tight-length (~30s) videos targeting specific physical micro-habits (e.g., 'Why You Bite Your Lip When Thinking \ud83d\udc44') to see if shorter formats boost retention above 60%."
   ],
   "n": 160,
-  "best_vpd": 216.84,
+  "best_vpd": 153.63,
   "best_title": "Why Altruism Makes Your Chest Warm \ud83e\udec0"
  },
  "full": {
   "do_more": [
-   "Focus hooks on internal mental conflict (e.g., holding contradictory beliefs or facial expression feedback loop) rather than general group psychology.",
-   "Use direct personal confrontation titles using 'Do you...?' paired with specific author names in the standard format '| [Author Name]'.",
-   "Target classic public-domain works by Gustave Le Bon or Charles Darwin that tackle visible human features or paradoxical internal thoughts.",
-   "Aim for the standard format length (~42 seconds) which shows higher retainment and engagement compared to ultra-short or dry academic readings."
+   "Use provocative, direct personal questions that challenge the viewer's self-perception (e.g., 'Do you hold contradictory beliefs at once?')",
+   "Pair classic texts with modern self-analysis hooks rather than academic labels like 'Guided reading' or textbook chapter titles",
+   "Focus on internal psychological friction\u2014cognitive dissonance, facial expression dynamics, and unconscious self-deception",
+   "Include famous author names prominently in the title (e.g., Gustave Le Bon, Charles Darwin) to lend historical authority"
   ],
   "avoid": [
-   "Avoid meta questions about crowd mentality or group opinion amplification.",
-   "Avoid dry, textbook-style titles like 'Reading X' or vague academic topics like 'What does psychoanalysis say...'.",
-   "Avoid opening scripts with observational intros like 'You notice your opinions shift...'"
+   "Academic, lecture-style titles such as 'How We Think \u00b7 Reading 1' or generic abstract concepts like 'Do symbols drive social change?'",
+   "Vague passive questions like 'Why do we accept suggestions?' which fail to confront the individual viewer",
+   "Over-indexing on exhaustion/boredom topics or dry industrial efficiency frames without a personal psychological hook"
   ],
-  "title_style": "High-performing titles frame a personal, direct question about a specific self-contradiction or physical trait, followed by the author's name (e.g., 'Do you [action/state]? | [Author]').",
+  "title_style": "Winning titles combine a challenging direct-address question about an uncomfortable mental paradox with a clear reference to a foundational author.",
   "next_tests": [
-   "Test a Sigmund Freud text focusing on personal self-deception using a direct 'Do you...?' hook.",
-   "Test a William James text focused on physical action driving emotion rather than attention perception."
+   "Test a Sigmund Freud text focusing on modern repressed impulses using the direct hook: 'Are your hidden motives controlling your daily choices? | Sigmund Freud'",
+   "Test a William James text on habit formation re-framed as an internal dilemma: 'Is your daily routine a conscious choice or a mental prison? | William James'"
   ],
-  "n": 46,
-  "best_vpd": 8.5,
+  "n": 33,
+  "best_vpd": 5.87,
   "best_title": "Do you hold contradictory beliefs at once? | Gustave Le Bon"
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }
