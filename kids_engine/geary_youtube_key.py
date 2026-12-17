@@ -12,7 +12,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 GEARY = 'UCj9nEDXYrXoy4jGYrs9PRNA'
-SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly'
+# 2026-12-17: THIS IS THE STALE COPY. The live one is geary-town/kids_engine/geary_youtube_key.py - run that.
+# Kept in step so nobody runs this one and gets a key that cannot change a posted video or upload subtitles.
+SCOPES = ('https://www.googleapis.com/auth/youtube.upload '
+          'https://www.googleapis.com/auth/youtube.readonly '
+          'https://www.googleapis.com/auth/youtube.force-ssl')
 
 
 def main():
