@@ -299,6 +299,24 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 .sc-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 10px}.sc-grid>div{display:flex;flex-direction:column}
 .sc-k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sc-v{font-size:14px;font-weight:700}
 .sc-on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+/* 2026-12-17 owner: "make the things I have to most focus on show at first look". Big, readable, top of the tab. */
+.fx-card{border:2px solid var(--ok);border-radius:20px;padding:14px;margin:12px 0;background:linear-gradient(180deg,rgba(52,199,89,.14),transparent 70%)}
+.fx-none{border:1px solid var(--line);background:none}
+.fx-ttl{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.fx-ttl b{font-size:13px;letter-spacing:.6px}
+.fx-big{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin:0 0 10px;box-shadow:var(--shadow);cursor:pointer}
+.fx-big:last-child{margin-bottom:0}
+.fx-run{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(184,150,63,.16),transparent 70%)}
+.fx-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fx-sym{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.05}
+.fx-up{font-size:22px;font-weight:800;color:var(--ok)}
+.fx-when{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.fx-tag{display:inline-block;margin:8px 6px 0 0;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--okbg);color:var(--ok)}
+.fx-tag.fx-warn{background:var(--warnbg);color:var(--warn)}
+.fx-tag.fx-gold{background:rgba(184,150,63,.18);color:var(--gold)}
+.fx-why{margin:8px 0 0;font-size:14px;line-height:1.45}
+.fx-hint{margin:10px 0 0;font-size:12px;color:var(--mut)}
+
 .sc-flag{color:var(--warn);font-size:13px;margin:10px 0 0}.sc-act{display:flex;gap:8px;margin-top:12px}
 </style>
 </head>
@@ -1215,7 +1233,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='S',SCAN_V3OPEN=true;
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='S',SCAN_V3OPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1252,15 +1270,57 @@ function loadScanner(){
   }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
   SCAN_TIMER=setTimeout(function tick(){var a=document.activeElement;if(currentTab()!=='scanner')return;if(a&&a.type==='search')SCAN_TIMER=setTimeout(tick,60000);else loadScanner()},60000);
 }
+
+// 2026-12-17 owner: "make it the things that I have to most focus things like in a short time ... they should
+// show in a first look in my app". One card, at the very top of the Scanner tab, holding ONLY today's STRONG
+// alarms. Big type, the reason in plain words, biggest mover first, RUNNER ones marked gold. Everything else
+// stays below, unchanged. Heads-up rows are left out on purpose: they are not alarms and do not ring.
+var V3LAB={up13:'Up 13%+',newhigh:'New high of day',headsup:'Heads-up first',sweetclimb:'Climb setup',down:'Down on the day',openburst:'Opening-minute burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'};
+var V3BAD={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
+function renderFocus(host){
+  var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+  var isToday=SCAN_V3&&SCAN_V3.day===etToday;
+  var rows=(isToday&&SCAN_V3.rows)||[];
+  // STRONG alarms only. Not heads-ups (x.e), because those never ring and win far less often.
+  var strong=rows.filter(function(x){return x.g==='S'&&!x.e});
+  // NEWEST first. 2026-12-17: sorting by size was wrong for live trading. WIMI showed only +23% at its alarm
+  // and then ran +376%, so the gain at alarm time does not tell you which one matters. What matters is which
+  // one is happening NOW. RUNNER ones are marked gold instead of being pushed to the top, so a brand new
+  // alarm is never buried under an old one.
+  strong.sort(function(a,b){return a.t<b.t?1:(a.t>b.t?-1:0)});
+  var c=el('div','fx-card'+(strong.length?'':' fx-none'));
+  var t=el('p','fx-ttl');t.appendChild(el('b','','\u2605 Look at these first'));
+  t.appendChild(el('span','',strong.length?(strong.length+' strong today'):'nothing strong yet'));
+  c.appendChild(t);
+  if(!strong.length){
+    c.appendChild(el('p','fx-why',isToday?'No strong alarm yet today. Anything weaker is below, and is usually a skip.':'No grades yet today. They start arriving at 3 AM your time.'));
+    host.appendChild(c);return}
+  strong.slice(0,6).forEach(function(x){
+    var b=el('button','fx-big'+(x.run?' fx-run':''));b.type='button';
+    var top=el('div','fx-top');
+    top.appendChild(el('span','fx-sym',x.s));
+    if(x.up!=null)top.appendChild(el('span','fx-up',(x.up>0?'+':'')+x.up+'%'));
+    top.appendChild(el('span','fx-when',ctTime(x.t)));
+    b.appendChild(top);
+    if(x.run)b.appendChild(el('span','fx-tag fx-gold','\u2605 BIG RUN profile'));
+    (x.m||[]).forEach(function(k){b.appendChild(el('span','fx-tag'+(V3BAD[k]?' fx-warn':''),(V3BAD[k]?'! ':'+ ')+(V3LAB[k]||k)))});
+    b.appendChild(el('p','fx-why',x.run
+      ? 'Matches the profile that ran 50%+ most often. Still set your stop.'
+      : 'Two or more good signs and no killer warning. Better odds, not a sure thing.'));
+    b.onclick=function(){window.open('https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US','_blank','noopener')};
+    c.appendChild(b)});
+  if(strong.length>6)c.appendChild(el('p','fx-hint','+'+(strong.length-6)+' more strong today, in the list below.'));
+  c.appendChild(el('p','fx-hint','Tap one to open its chart. Everything weaker is below.'));
+  host.appendChild(c)}
   // 2026-12-15 owner: Scanner V3 section (grades on top of V2's alarms; marks only, nothing hidden)
 function renderV3(host,d){var c=el('div','card hu-card'+(SCAN_V3TAB==='S'?' hu-card-good':''));var hd=el('div','hu-head');hd.appendChild(el('b','','\u2605 Scanner V3 grades (test)'));
     var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),isToday=SCAN_V3&&SCAN_V3.day===etToday;   // 2026-12-16 owner saw yesterday's grades: show today only
     var rows=(isToday&&SCAN_V3.rows)||[],cnt=function(g){return rows.filter(function(x){return x.g===g}).length};
     hd.appendChild(el('span','hu-count',String(cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(host,d)};hd.appendChild(tg);c.appendChild(hd);
     if(SCAN_V3OPEN){
-      c.appendChild(el('p','sc-rule','STRONG = 2+ good signs and no warning. Better odds, not a sure thing: set your stop. Grades arrive from 3 AM CT; STRONG rings 5 to 10 AM CT. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
+      c.appendChild(el('p','sc-rule','STRONG = 2+ good signs and no killer warning. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT, the whole session. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
       var tb=el('p','');[['S','Strong'],['C','Check'],['W','Weak']].forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+cnt(p[0]));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(host,d)};tb.appendChild(b)});c.appendChild(tb);
-      var L={up13:'Up 13%+',newhigh:'New high',headsup:'Heads-up first',sweetclimb:'8:45-10 ET climb',down:'Down day',openburst:'Open burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'},bad={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
+      var L=V3LAB,bad=V3BAD;
       var shown=rows.filter(function(x){return x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
       if(!shown.length)c.appendChild(el('p','muted',isToday?'None in this group today.':('No V3 grades yet today'+(SCAN_V3&&SCAN_V3.day?' (last ones were from '+SCAN_V3.day.slice(5).replace('-','/')+')':'')+'. They arrive from 3 AM CT while V3 runs on the Mac.')));
       shown.forEach(function(x){var r=el('div','hu-row'+(x.g==='S'?' hu-good':''));var lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.up!=null)lf.appendChild(el('span','hu-px',(x.up>0?'+':'')+x.up+'%'));r.appendChild(lf);
@@ -1270,6 +1330,7 @@ function renderV3(host,d){var c=el('div','card hu-card'+(SCAN_V3TAB==='S'?' hu-c
     host.appendChild(c)}
 function renderScanner(host,d){
   host.textContent='';
+  renderFocus(host);   // 2026-12-17: first thing on the screen, before the tiles and every other section
   var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=15&&d.state==='scanning';
   var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
   function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
