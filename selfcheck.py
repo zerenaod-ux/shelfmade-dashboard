@@ -54,7 +54,7 @@ def _why_not_posting(brand):
         appr = {'shelfmade': 'approved.json', 'mindlore': 'approved-mindlore.json', 'doodles': 'approved-doodles.json'}[brand]; st = {'shelfmade': 'state.json', 'mindlore': 'state-mindlore.json', 'doodles': 'state-doodles.json'}[brand]
         done = jl('publish/' + st, {}).get('done', {}); wait = [i for i in jl('publish/' + appr, {}).get('items', []) if i['id'] not in done]
         if not wait: out.append('no approved videos waiting (builder not producing / nothing approved)')
-        for wf in {'shelfmade': ['shelfmade-whiteboard.yml', 'publisher.yml'], 'mindlore': ['mindlore-story-short.yml', 'publisher-mindlore.yml'], 'doodles': ['doodles.yml', 'publisher-doodles.yml']}[brand]:
+        for wf in {'shelfmade': ['shelfmade-whiteboard.yml', 'publisher.yml'], 'mindlore': ['mindlore-story-short.yml', 'publisher-mindlore.yml'], 'doodles': ['doodles-storybook.yml', 'publisher-doodles.yml']}[brand]:
             rr = [r for r in last_run(wf) if r.get('status') == 'completed']
             if rr and rr[0].get('conclusion') != 'success': out.append('%s last run %s' % (wf, rr[0].get('conclusion')))
             if rr and (age_h(rr[0].get('createdAt', '')) or 0) > 36 and wf.startswith(brand if brand != 'doodles' else 'doodles'): out.append('%s has not run for %.0f h' % (wf, age_h(rr[0]['createdAt'])))
@@ -94,7 +94,7 @@ def main():
     rec('Growth scoreboard', h is not None and h <= 120, 'updated %s h ago' % (round(h) if h is not None else '?'),
         'ALERT: growth scoreboard is stale', lambda: sh('gh', 'workflow', 'run', 'analytics.yml', '--repo', REPO))
     # 2 Doodles last run
-    runs = [r for r in last_run('doodles.yml') if r.get('status') == 'completed']
+    runs = [r for r in last_run('doodles-storybook.yml') if r.get('status') == 'completed']   # 2026-12-17: doodles.yml is retired; the storybook is the daily Doodles system
     ok = bool(runs) and runs[0].get('conclusion') == 'success' and (age_h(runs[0].get('createdAt', '')) or 999) <= 40
     rec('Doodles daily run', ok, 'last: %s %s' % (runs[0].get('conclusion'), runs[0].get('createdAt', '')[:16]) if runs else 'no run found', 'ALERT: Doodles daily run not succeeding')
     # 3 best-of-3 judge visible in new stories

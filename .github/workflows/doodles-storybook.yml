@@ -10,9 +10,30 @@ on:
       test: {description: '1 = test only: the story is not used up, release doodles-sbtest-<id>, no review card, nothing posts', default: '0'}
 permissions:
   contents: write
+  actions: read   # the 'once' job reads today's runs
 concurrency: {group: doodles-storybook, cancel-in-progress: false}
 jobs:
+  # 2026-12-17: kick.py now starts this run when GitHub skips the 2:17 AM timer; if GitHub's own late timer fires after
+  # that, skip it so the day gets one story, not two. Manual runs always go ahead.
+  once:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=1
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/doodles-storybook.yml/runs?per_page=20&created=>=$(date -u +%Y-%m-%d)" \
+                --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.conclusion == "success" or .status == "in_progress" or .status == "queued"))] | length' || echo 0)
+            [ "${n:-0}" -gt 0 ] && go=0 && echo "a story run already happened today, skipping this late timer"
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   make:
+    needs: once
+    if: needs.once.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -55,7 +76,8 @@ jobs:
           python doodles_engine/storybook/make.py work/story.json stills work/final.mp4
           python doodles_engine/storybook/daily.py pack work work/final.mp4
       - name: Release (opens the Doodles review card)
-        env: {GH_TOKEN: '${{ github.token }}'}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd stills && zip -q ../stills.zip *.png && cd ..
           if [ "${{ inputs.test }}" = "1" ]; then gh release create "doodles-sbtest-$SB_ID" work/final.mp4 work/story.json stills.zip work/pics.json --prerelease --title "Doodles storybook TEST $SB_ID" --notes "Test only, never posts."; exit 0; fi
