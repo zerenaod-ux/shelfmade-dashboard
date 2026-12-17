@@ -1,0 +1,178 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A colorful bowling alley. Leo and Mia stand side by side facing the camera at the start of a lane, waist-up. Leo holds a shiny blue bowling ball, Mia holds a pink bowling ball. Far behind them at the end of the lane stand ten white pins. Leo (left: a young adult man in his twenties, curly dark hair, wearing striped polo shirt) and Mia (right: a young adult woman in her twenties, short dark bob, wearing red hoodie), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 475,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo taps his chest with his fist and a very serious face, holding the blue ball under his arm. Mia smirks, holding her pink ball. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the blue ball close to his chin with both hands, squinting with intense focus. Mia smirks, holding her pink ball. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo has his eyes closed and his cheeks puffed with a big breath, holding the blue ball. Mia raises an eyebrow. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up one finger in the air with a serious squint, the blue ball under his other arm. Mia stares with a flat face, holding her pink ball. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia gestures at the ceiling with one open hand and a deadpan face, holding her pink ball. Leo still holds up his finger, serious, the blue ball under his arm. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds his hand up with the blue bowling ball stuck on his fingers, panicked, wide eyes. Mia's mouth drops open. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia grips the blue ball with both hands while Leo leans back with the ball still on his fingers. Both have strained faces. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds up a small bottle of hand lotion with a clever smile. Leo holds up his hand with the blue ball stuck on his fingers, hopeful. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo's hand and the blue ball stuck on his fingers drip with white lotion. Leo makes a disgusted face. Mia squeezes the lotion bottle. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the blue ball in her hands, surprised. Leo holds up his free red fingers, relieved. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo wiggles his red, lotion-shiny fingers in front of his face with relief. Mia holds the blue ball, laughing. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia's hands are empty and she looks at Leo with a casual face. Far behind them all ten pins are knocked down. Leo stares at the pins. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia blows on her fingernails smugly. Leo stands frozen with a shocked face. Far behind them all ten pins are down. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo points at himself proudly with his thumb, chin up. Mia stares with her arms crossed. Far behind them all ten pins are down. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia hands the blue ball to Leo with a sweet smile. Leo takes it confidently. Far behind them the ten pins stand again. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up his hand with the blue ball stuck on his fingers again, panicked, wide eyes. Mia laughs with her eyes closed, holding her pink ball. Leo keeps wearing striped polo shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  }
+ ]
+}
