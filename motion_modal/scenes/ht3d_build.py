@@ -127,6 +127,34 @@ def move_cam(cam, tgt, plan, shots, t):
     d = (pos - look).length; cam.location = pos + breathe(t, d); tgt.location = look; cam.data.lens = lens
 
 
-def shot(at, b, p0, p1, look, lens0, lens1=None):
-    """A slow dolly that lasts exactly the beat b."""
-    return dolly(p0, p1, look, at(b, 0), at(b, 1), lens0, lens1)
+CUTS_PER_BEAT = 3   # 2026-12-17. Full measurements: studio-private/shelfmade-dashboard/docs/HT3D-PACING.md
+
+
+def shot(at, b, p0, p1, look, lens0, lens1=None, cuts=CUTS_PER_BEAT):
+    """The beat, cut into `cuts` shots instead of one slow drift.
+
+    2026-12-17. Measured against a reference Short the owner sent (YouTube guSDI7_dIGc, a 47 s ratchet
+    explainer): that film makes about 24 camera moves in 47 s, one every 1.9 s, and alternates a wide
+    context shot with a macro push on the part being named. Our films had ONE slow dolly per beat: at a
+    median of 8 beats over ~45 s that is one move every 5.6 s, three times slower. That is the "speed"
+    difference, and it is the whole of it - the scripts and the 3D were already close.
+
+    Each beat is now cut into three: wide, macro push, wide. Every sub-shot travels its own slice of the
+    original dolly path, and the gap between slices is what makes the cut hard instead of a drift.
+    8 beats x 3 = 24 shots, which is the reference's rate. No scene file needs changing.
+    """
+    t0, t1 = at(b, 0), at(b, 1)
+    P0, P1, L = Vector(p0), Vector(p1), Vector(look)
+    lens1 = lens0 if lens1 is None else lens1
+
+    def f(t):
+        u = span(t, t0, t1)
+        i = min(int(u * cuts), cuts - 1)          # which sub-shot we are in
+        v = u * cuts - i                          # how far through it
+        a, c = (i + .15) / cuts, (i + .85) / cuts  # its slice of the path; the .15 gap IS the cut
+        w = a + (c - a) * v
+        pos, lens = P0.lerp(P1, w), lens0 + (lens1 - lens0) * w
+        if i % 2:                                  # the middle shot pushes in on the part being named
+            pos, lens = L.lerp(pos, .72), lens * 1.25
+        return pos, L, lens
+    return f
