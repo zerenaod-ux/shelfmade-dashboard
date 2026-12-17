@@ -1,9 +1,41 @@
 {
- "updated": "2026-12-17T14:05:27+00:00",
+ "updated": "2026-12-17T22:42:37+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
- "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only. Geary Town is not set up yet.",
+ "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
  "problems": [],
  "groups": {
+  "howitticks": {
+   "3D": {
+    "videos": 4,
+    "views24": 3010,
+    "likes24": 73,
+    "avg_views24": 752,
+    "avg_likes24": 18.2
+   },
+   "Older style": {
+    "videos": 3,
+    "views24": 2805,
+    "likes24": 36,
+    "avg_views24": 935,
+    "avg_likes24": 12.0
+   }
+  },
+  "shelfmade": {
+   "Creative": {
+    "videos": 1,
+    "views24": 13,
+    "likes24": 0,
+    "avg_views24": 13,
+    "avg_likes24": 0.0
+   },
+   "Older style": {
+    "videos": 6,
+    "views24": 41,
+    "likes24": 1,
+    "avg_views24": 7,
+    "avg_likes24": 0.2
+   }
+  },
   "mindlore": {
    "Creative": {
     "videos": 1,
@@ -18,31 +50,6 @@
     "likes24": 6,
     "avg_views24": 209,
     "avg_likes24": 2.0
-   }
-  },
-  "shelfmade": {
-   "Older style": {
-    "videos": 6,
-    "views24": 41,
-    "likes24": 1,
-    "avg_views24": 7,
-    "avg_likes24": 0.2
-   }
-  },
-  "howitticks": {
-   "3D": {
-    "videos": 2,
-    "views24": 2157,
-    "likes24": 56,
-    "avg_views24": 1078,
-    "avg_likes24": 28.0
-   },
-   "Older style": {
-    "videos": 3,
-    "views24": 2805,
-    "likes24": 36,
-    "avg_views24": 935,
-    "avg_likes24": 12.0
    }
   },
   "doodles": {
@@ -66,6 +73,78 @@
  },
  "videos": [
   {
+   "id": "9jMnQwqKhko",
+   "system": "howitticks",
+   "title": "How Trapped Gas Lifts Your Office Chair \u2699\ufe0f",
+   "published": "2026-12-17T22:30:28+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 0.2
+  },
+  {
+   "id": "_4VYNr-QWpA",
+   "system": "gearytown",
+   "title": "Bea's Muddy Day (Part 2 of 3) #Shorts",
+   "published": "2026-12-17T21:40:15+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 1.0
+  },
+  {
+   "id": "dNLJivBEJBA",
+   "system": "howitticks",
+   "title": "How Hidden Scissors Lift Your Car Window \u2699\ufe0f",
+   "published": "2026-12-17T18:30:31+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 37,
+   "likes_now": 0,
+   "age_h": 4.2
+  },
+  {
+   "id": "QD16YV99KmE",
+   "system": "doodles",
+   "title": "How The Biggest Box Gifts \ud83c\udf81 | Leo & Mia",
+   "published": "2026-12-17T18:05:31+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 1,
+   "likes_now": 0,
+   "age_h": 4.6
+  },
+  {
+   "id": "DGJ9J5gX424",
+   "system": "gearytown",
+   "title": "Bea's Muddy Day (Part 1 of 3) #Shorts",
+   "published": "2026-12-17T17:30:39+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 5.2
+  },
+  {
+   "id": "jYubu6ugCcI",
+   "system": "howitticks",
+   "title": "How 10 Everyday Machines Really Work \u2699\ufe0f",
+   "published": "2026-12-17T16:00:17+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 1,
+   "likes_now": 0,
+   "age_h": 6.7
+  },
+  {
    "id": "Srr_LXvnVmw",
    "system": "gearytown",
    "title": "Bea's Muddy Day | Geary Town",
@@ -73,9 +152,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 0.6
+   "views_now": 1,
+   "likes_now": 1,
+   "age_h": 9.2
   },
   {
    "id": "hN9cvYeSi48",
@@ -85,9 +164,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 402,
-   "likes_now": 7,
-   "age_h": 11.1
+   "views_now": 424,
+   "likes_now": 6,
+   "age_h": 19.7
   },
   {
    "id": "zO_QwwPWhAk",
@@ -97,9 +176,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 2,
+   "views_now": 11,
    "likes_now": 1,
-   "age_h": 14.1
+   "age_h": 22.7
   },
   {
    "id": "PAXSM0lkgEk",
@@ -109,9 +188,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 4,
+   "views_now": 10,
    "likes_now": 1,
-   "age_h": 14.1
+   "age_h": 22.7
   },
   {
    "id": "iAybas2ccIc",
@@ -119,11 +198,11 @@
    "title": "Why You Can't Push a Deadbolt Back In \u2699\ufe0f",
    "published": "2026-12-16T22:30:39+00:00",
    "style": "3D",
-   "views24": null,
-   "likes24": null,
-   "views_now": 84,
+   "views24": 105,
+   "likes24": 2,
+   "views_now": 106,
    "likes_now": 2,
-   "age_h": 15.6
+   "age_h": 24.2
   },
   {
    "id": "22L1u21owS4",
@@ -131,11 +210,11 @@
    "title": "Why a Parking Gate Never Sees Your Car \u2699\ufe0f",
    "published": "2026-12-16T18:30:22+00:00",
    "style": "3D",
-   "views24": null,
-   "likes24": null,
-   "views_now": 551,
-   "likes_now": 13,
-   "age_h": 19.6
+   "views24": 748,
+   "likes24": 15,
+   "views_now": 936,
+   "likes_now": 16,
+   "age_h": 28.2
   },
   {
    "id": "7p-tIgNnXas",
@@ -143,11 +222,11 @@
    "title": "Seneca: Give Without Expecting Return \ud83c\udf81",
    "published": "2026-12-16T18:04:50+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 12,
+   "views24": 13,
+   "likes24": 0,
+   "views_now": 14,
    "likes_now": 0,
-   "age_h": 20.0
+   "age_h": 28.6
   },
   {
    "id": "2bOuW9kV2uM",
@@ -157,9 +236,9 @@
    "style": "Creative",
    "views24": 968,
    "likes24": 17,
-   "views_now": 1159,
+   "views_now": 1161,
    "likes_now": 18,
-   "age_h": 35.1
+   "age_h": 43.7
   },
   {
    "id": "xU6ZQGN73rg",
@@ -171,7 +250,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 38.1
+   "age_h": 46.7
   },
   {
    "id": "axN4I2PmMiU",
@@ -181,9 +260,9 @@
    "style": "3D",
    "views24": 980,
    "likes24": 19,
-   "views_now": 999,
+   "views_now": 1002,
    "likes_now": 19,
-   "age_h": 39.6
+   "age_h": 48.2
   },
   {
    "id": "fyfThO9IPMA",
@@ -195,7 +274,7 @@
    "likes24": 0,
    "views_now": 7,
    "likes_now": 0,
-   "age_h": 42.8
+   "age_h": 51.4
   },
   {
    "id": "C2DyhzlqRS8",
@@ -205,9 +284,9 @@
    "style": "",
    "views24": 1101,
    "likes24": 21,
-   "views_now": 1095,
+   "views_now": 1098,
    "likes_now": 21,
-   "age_h": 43.7
+   "age_h": 52.4
   },
   {
    "id": "2ESloPb5Kpw",
@@ -217,9 +296,9 @@
    "style": "",
    "views24": 0,
    "likes24": 0,
-   "views_now": 0,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 44.5
+   "age_h": 53.1
   },
   {
    "id": "hHc-MncaHFU",
@@ -229,9 +308,9 @@
    "style": "",
    "views24": 0,
    "likes24": 0,
-   "views_now": 0,
+   "views_now": 2,
    "likes_now": 0,
-   "age_h": 44.5
+   "age_h": 53.1
   },
   {
    "id": "2uPJEppZVAs",
@@ -243,7 +322,7 @@
    "likes24": 8,
    "views_now": 26,
    "likes_now": 8,
-   "age_h": 44.5
+   "age_h": 53.1
   },
   {
    "id": "2AfAbMj1b-Y",
@@ -255,7 +334,7 @@
    "likes24": 8,
    "views_now": 25,
    "likes_now": 8,
-   "age_h": 49.3
+   "age_h": 58.0
   },
   {
    "id": "-H37SKB1H5U",
@@ -267,7 +346,7 @@
    "likes24": 0,
    "views_now": 47,
    "likes_now": 0,
-   "age_h": 59.1
+   "age_h": 67.7
   },
   {
    "id": "Krm0ET9S-sI",
@@ -279,7 +358,7 @@
    "likes24": 1,
    "views_now": 1,
    "likes_now": 1,
-   "age_h": 62.1
+   "age_h": 70.7
   },
   {
    "id": "tuC3lDUYUH4",
@@ -289,9 +368,9 @@
    "style": "",
    "views24": 448,
    "likes24": 6,
-   "views_now": 487,
+   "views_now": 488,
    "likes_now": 6,
-   "age_h": 63.0
+   "age_h": 71.6
   },
   {
    "id": "IQWDAKYzfV8",
@@ -301,9 +380,9 @@
    "style": "3D",
    "views24": 1177,
    "likes24": 37,
-   "views_now": 1309,
+   "views_now": 1311,
    "likes_now": 41,
-   "age_h": 67.6
+   "age_h": 76.2
   },
   {
    "id": "JRQqIm2kxkM",
@@ -315,7 +394,7 @@
    "likes24": 0,
    "views_now": 107,
    "likes_now": 0,
-   "age_h": 68.0
+   "age_h": 76.6
   },
   {
    "id": "RvjEVFN-7Io",
@@ -327,7 +406,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 68.0
+   "age_h": 76.6
   },
   {
    "id": "GhT3Xc2QZZU",
@@ -339,7 +418,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 68.0
+   "age_h": 76.6
   },
   {
    "id": "GpOxuyZLIis",
@@ -351,7 +430,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 86.1
+   "age_h": 94.7
   },
   {
    "id": "UKeLPRRr2Gg",
@@ -363,7 +442,7 @@
    "likes24": 0,
    "views_now": 99,
    "likes_now": 0,
-   "age_h": 87.0
+   "age_h": 95.7
   },
   {
    "id": "Y37nf-Huc2g",
@@ -375,7 +454,7 @@
    "likes24": 8,
    "views_now": 998,
    "likes_now": 11,
-   "age_h": 87.6
+   "age_h": 96.2
   },
   {
    "id": "xTtfy1xmuMs",
@@ -387,7 +466,7 @@
    "likes24": 7,
    "views_now": 1235,
    "likes_now": 10,
-   "age_h": 91.6
+   "age_h": 100.2
   },
   {
    "id": "kUoGL2GChQM",
@@ -399,7 +478,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 92.0
+   "age_h": 100.6
   },
   {
    "id": "AkDnL9fjADQ",
@@ -411,7 +490,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 92.1
+   "age_h": 100.7
   },
   {
    "id": "Zy1mLQdwmwI",
@@ -423,7 +502,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 107.0
+   "age_h": 115.7
   },
   {
    "id": "zm7AFEO6250",
@@ -435,7 +514,7 @@
    "likes24": null,
    "views_now": 351,
    "likes_now": 4,
-   "age_h": 107.0
+   "age_h": 115.7
   },
   {
    "id": "Ylxy6FpM934",
@@ -447,7 +526,7 @@
    "likes24": null,
    "views_now": 28,
    "likes_now": 0,
-   "age_h": 110.1
+   "age_h": 118.7
   },
   {
    "id": "dXn9Os8mL9Q",
@@ -459,7 +538,7 @@
    "likes24": null,
    "views_now": 12,
    "likes_now": 0,
-   "age_h": 110.1
+   "age_h": 118.7
   },
   {
    "id": "o96uZ9FjGKc",
@@ -471,7 +550,7 @@
    "likes24": null,
    "views_now": 1228,
    "likes_now": 10,
-   "age_h": 111.6
+   "age_h": 120.2
   },
   {
    "id": "UEF3HL1iAfo",
@@ -483,7 +562,7 @@
    "likes24": null,
    "views_now": 771,
    "likes_now": 3,
-   "age_h": 116.0
+   "age_h": 124.6
   },
   {
    "id": "foN8O9Gq2xI",
@@ -495,7 +574,7 @@
    "likes24": null,
    "views_now": 30,
    "likes_now": 0,
-   "age_h": 116.0
+   "age_h": 124.6
   },
   {
    "id": "MFKXtx0pz0U",
@@ -507,7 +586,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 131.1
+   "age_h": 139.7
   },
   {
    "id": "NPHfhSXtTRk",
@@ -519,7 +598,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 134.1
+   "age_h": 142.7
   },
   {
    "id": "1-RCXZAFSjM",
@@ -531,7 +610,7 @@
    "likes24": null,
    "views_now": 76,
    "likes_now": 0,
-   "age_h": 135.0
+   "age_h": 143.7
   },
   {
    "id": "WN34zQGqZqk",
@@ -541,9 +620,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1207,
+   "views_now": 1208,
    "likes_now": 19,
-   "age_h": 139.6
+   "age_h": 148.2
   },
   {
    "id": "fBFcLCnIka8",
@@ -555,7 +634,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 140.0
+   "age_h": 148.6
   },
   {
    "id": "n76zWeDgRaU",
@@ -565,9 +644,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 140,
+   "views_now": 141,
    "likes_now": 1,
-   "age_h": 155.1
+   "age_h": 163.7
   },
   {
    "id": "9c344nTL9GE",
@@ -579,7 +658,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 155.1
+   "age_h": 163.7
   },
   {
    "id": "t-t3lalLYOI",
@@ -591,7 +670,7 @@
    "likes24": null,
    "views_now": 6,
    "likes_now": 0,
-   "age_h": 155.1
+   "age_h": 163.7
   },
   {
    "id": "4iz4lmOgpR4",
@@ -603,7 +682,7 @@
    "likes24": null,
    "views_now": 11,
    "likes_now": 0,
-   "age_h": 158.1
+   "age_h": 166.7
   },
   {
    "id": "YXhEij7lpgo",
@@ -615,7 +694,7 @@
    "likes24": null,
    "views_now": 255,
    "likes_now": 0,
-   "age_h": 159.0
+   "age_h": 167.7
   },
   {
    "id": "qlEOZmhkPGY",
@@ -627,7 +706,7 @@
    "likes24": null,
    "views_now": 1324,
    "likes_now": 11,
-   "age_h": 159.6
+   "age_h": 168.2
   },
   {
    "id": "SfUXBUPd4Co",
@@ -639,7 +718,7 @@
    "likes24": null,
    "views_now": 1298,
    "likes_now": 20,
-   "age_h": 163.6
+   "age_h": 172.2
   },
   {
    "id": "VrzeqqTVbe8",
@@ -651,7 +730,7 @@
    "likes24": null,
    "views_now": 30,
    "likes_now": 1,
-   "age_h": 164.0
+   "age_h": 172.6
   },
   {
    "id": "aTKr4tEvyyY",
@@ -663,7 +742,7 @@
    "likes24": null,
    "views_now": 15,
    "likes_now": 0,
-   "age_h": 164.0
+   "age_h": 172.6
   },
   {
    "id": "Kv36P_rr7MY",
@@ -675,7 +754,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 164.0
+   "age_h": 172.7
   },
   {
    "id": "8vmKVQcfVqU",
@@ -687,7 +766,7 @@
    "likes24": null,
    "views_now": 32,
    "likes_now": 0,
-   "age_h": 179.1
+   "age_h": 187.7
   },
   {
    "id": "I7-W0BvJbsw",
@@ -699,7 +778,7 @@
    "likes24": null,
    "views_now": 284,
    "likes_now": 3,
-   "age_h": 179.1
+   "age_h": 187.7
   },
   {
    "id": "hKTUgzLLKUo",
@@ -711,79 +790,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 182.1
-  },
-  {
-   "id": "pnp7OZO0fJA",
-   "system": "mindlore",
-   "title": "Why we notice so little of what is in front of us | William James",
-   "published": "2026-12-10T00:00:21+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 182.1
-  },
-  {
-   "id": "35Sy5ej2N88",
-   "system": "howitticks",
-   "title": "Why Ball Bearings Enable Smooth Shaft Spin \u2699\ufe0f",
-   "published": "2026-12-09T22:30:39+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 1158,
-   "likes_now": 10,
-   "age_h": 183.6
-  },
-  {
-   "id": "tF8PAEBV3Yw",
-   "system": "howitticks",
-   "title": "Why a Stapler Bends Staples Only With Paper \u2699\ufe0f",
-   "published": "2026-12-09T18:31:41+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 499,
-   "likes_now": 3,
-   "age_h": 187.6
-  },
-  {
-   "id": "g89AyIXHR5E",
-   "system": "mindlore",
-   "title": "Why Insults Stick In Memory \ud83d\udccc",
-   "published": "2026-12-09T18:07:45+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 15,
-   "likes_now": 0,
-   "age_h": 188.0
-  },
-  {
-   "id": "fRLEmhTG_dg",
-   "system": "shelfmade",
-   "title": "Why Your Phone Dies Up North \ud83d\udcf1",
-   "published": "2026-12-09T18:06:51+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 80,
-   "likes_now": 1,
-   "age_h": 188.0
-  },
-  {
-   "id": "EjL5HV6eh3E",
-   "system": "mindlore",
-   "title": "Why Loneliness Feels Real \ud83d\ude14",
-   "published": "2026-12-09T03:02:18+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 27,
-   "likes_now": 1,
-   "age_h": 203.1
+   "age_h": 190.7
   }
  ]
 }
