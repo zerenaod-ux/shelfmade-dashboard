@@ -103,6 +103,7 @@ def build(book):
  # The recorded promise must be the words actually spoken, including curated drafts.
  script['hook']=re.split(r'(?<=[.!?])\s+',script['sections'][0]['narration'].strip())[0]
  script.setdefault('public_title',script['title'][:100]);script['creative_policy']=cq.VERSION
+ story_gate(script,book)
  try:source=json.loads(SUMMARY.read_text()).get(book,{})
  except (OSError,ValueError):source={}
  evidence=[];curated=(BASE/('cinematic-scripts-mindlore' if ML else 'cinematic-scripts')/(f'{book}-'+os.environ['ML_VARIANT']+'.json' if ML and os.environ.get('ML_VARIANT') else f'{book}.json')).exists()
@@ -137,3 +138,39 @@ def available_books():
   except ValueError:continue
   books.append(book)
  return books
+
+
+def story_gate(script,book):
+ """PERMANENT story-rules gate for FULL VIDEOS (owner, 2026-12-16: "fix this permanently").
+
+ Until today the strict storytelling rules were only applied when a script was WRITTEN. A script already
+ sitting in cinematic-scripts/ or cinematic-scripts-mindlore/ was built with no style check at all, so an
+ audit of the 94 waiting scripts found 47 that break the rules - no checkable claims, no evidence years,
+ missing pivot lines, no loop back to the opening, and 15 containing the banned word "subscribe".
+
+ This runs inside cinematic_content.build(), which is the ONE place every path goes through: the renderer
+ (cinematic_pipeline.build), the eligibility check (full_jobs.script_for) and the writer (ml_autoscripts).
+ So no full video on either channel can be built from an off-style script again, however old it is.
+
+ It RAISES on a break, and that is deliberate and safe: gh_ml_full_build.py already catches it, marks that
+ one book skipped and moves to the next script, so the builder keeps running and the channel keeps posting.
+ Set FULL_STORY_GATE=report to log the problems instead of raising (for auditing only, never in a build).
+ """
+ import os
+ try:
+  import story_rules
+ except Exception as e:
+  raise ValueError('Story rules could not be loaded (%s); refusing to build a full video without them.'%e.__class__.__name__)
+ brand='mindlore' if ML else 'shelfmade'
+ sections=script.get('sections') or []
+ draft={'narration':' '.join((x.get('narration') or '') for x in sections),
+        'hook':script.get('hook',''),
+        'claims':script.get('claims') or [],
+        'public_title':script.get('public_title') or script.get('title') or ''}
+ bad=list(story_rules.check(draft,brand) or [])
+ if len(draft['claims'])<2:bad.append('needs at least 2 real checkable claims with who/year/place (has %d)'%len(draft['claims']))
+ if not bad:return script
+ message='Script %s breaks the story rules: %s'%(book,'; '.join(bad[:6]))
+ if os.environ.get('FULL_STORY_GATE')=='report':
+  print('STORY GATE (report only):',message,flush=True);return script
+ raise ValueError(message)
