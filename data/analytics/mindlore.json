@@ -1,10 +1,20 @@
 {
  "brand": "mindlore",
  "channel": "MindLore",
- "subscribers": "15",
- "collected": "2026-12-16",
+ "subscribers": "16",
+ "collected": "2026-12-17",
  "note": "",
  "videos": [
+  {
+   "id": "2bOuW9kV2uM",
+   "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
+   "published": "2026-12-16T03:00:55Z",
+   "duration": "PT38S",
+   "privacy": "public",
+   "views": 1160,
+   "likes": 18,
+   "comments": 1
+  },
   {
    "id": "6tz6Hvcipk0",
    "title": "Your Kids Expect Shock",
@@ -20,22 +30,12 @@
    "engagedPct": 59.1
   },
   {
-   "id": "2bOuW9kV2uM",
-   "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
-   "published": "2026-12-16T03:00:55Z",
-   "duration": "PT38S",
-   "privacy": "public",
-   "views": 928,
-   "likes": 17,
-   "comments": 1
-  },
-  {
    "id": "UEF3HL1iAfo",
    "title": "Why Altruism Makes Your Chest Warm \ud83e\udec0",
    "published": "2026-12-12T18:04:47Z",
    "duration": "PT31S",
    "privacy": "public",
-   "views": 768,
+   "views": 771,
    "likes": 3,
    "comments": 1,
    "avgSeconds": 11,
@@ -49,13 +49,23 @@
    "published": "2026-12-14T23:03:39Z",
    "duration": "PT16S",
    "privacy": "public",
-   "views": 484,
+   "views": 487,
    "likes": 6,
    "comments": 1,
    "avgSeconds": 11,
    "avgPercent": 73.94,
    "subsGained": 0,
    "engagedPct": 23.7
+  },
+  {
+   "id": "hN9cvYeSi48",
+   "title": "Why You Hum Without Realizing It \ud83c\udfb6",
+   "published": "2026-12-17T03:01:52Z",
+   "duration": "PT33S",
+   "privacy": "public",
+   "views": 409,
+   "likes": 6,
+   "comments": 0
   },
   {
    "id": "uOqGecmhSTs",
@@ -81,7 +91,7 @@
    "likes": 4,
    "comments": 1,
    "avgSeconds": 11,
-   "avgPercent": 35.88,
+   "avgPercent": 35.99,
    "subsGained": 1,
    "engagedPct": 26.5
   },
@@ -189,11 +199,11 @@
    "published": "2026-12-11T03:02:26Z",
    "duration": "PT1M5S",
    "privacy": "public",
-   "views": 140,
+   "views": 141,
    "likes": 1,
    "comments": 1,
    "avgSeconds": 30,
-   "avgPercent": 46.25,
+   "avgPercent": 46.86,
    "subsGained": 1,
    "engagedPct": 42.9
   },
@@ -259,7 +269,7 @@
    "published": "2026-12-14T18:06:51Z",
    "duration": "PT17S",
    "privacy": "public",
-   "views": 106,
+   "views": 107,
    "likes": 0,
    "comments": 1,
    "avgSeconds": 9,
@@ -374,10 +384,10 @@
    "views": 83,
    "likes": 1,
    "comments": 0,
-   "avgSeconds": 14,
-   "avgPercent": 39.32,
+   "avgSeconds": 18,
+   "avgPercent": 51.080000000000005,
    "subsGained": 0,
-   "engagedPct": 33.3
+   "engagedPct": 27.3
   },
   {
    "id": "leCHsYO2yWM",
@@ -441,23 +451,9 @@
    "likes": 0,
    "comments": 2,
    "avgSeconds": 19,
-   "avgPercent": 28.939999999999998,
+   "avgPercent": 29.189999999999998,
    "subsGained": 0,
    "engagedPct": 40.8
-  },
-  {
-   "id": "2uytrhv7SeI",
-   "title": "Why Animals Play Games",
-   "published": "2026-11-10T23:01:33Z",
-   "duration": "PT1M",
-   "privacy": "public",
-   "views": 75,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 22,
-   "avgPercent": 37.11,
-   "subsGained": 0,
-   "engagedPct": 40.0
   },
   {
    "id": "Nw9hdA-AyGs",
@@ -544,6 +540,20 @@
    "engagedPct": 29.5
   },
   {
+   "id": "X9Z1e8QV6PQ",
+   "title": "Why Silence Heals Your Brain",
+   "published": "2026-11-11T03:02:00Z",
+   "duration": "PT1M6S",
+   "privacy": "public",
+   "views": 60,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 26,
+   "avgPercent": 40.74,
+   "subsGained": 0,
+   "engagedPct": 50.9
+  },
+  {
    "id": "xPmE_Y7DFjI",
    "title": "The Expression Of The Emotions",
    "published": "2026-10-23T04:21:54Z",
@@ -570,20 +580,6 @@
    "avgPercent": 53.21,
    "subsGained": 1,
    "engagedPct": 51.7
-  },
-  {
-   "id": "X9Z1e8QV6PQ",
-   "title": "Why Silence Heals Your Brain",
-   "published": "2026-11-11T03:02:00Z",
-   "duration": "PT1M6S",
-   "privacy": "public",
-   "views": 57,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 26,
-   "avgPercent": 40.74,
-   "subsGained": 0,
-   "engagedPct": 50.9
   },
   {
    "id": "uMGBg4McEfU",
@@ -636,10 +632,10 @@
    "views": 55,
    "likes": 2,
    "comments": 0,
-   "avgSeconds": 55,
-   "avgPercent": 33.73,
+   "avgSeconds": 53,
+   "avgPercent": 32.59,
    "subsGained": 0,
-   "engagedPct": 60.0
+   "engagedPct": 60.5
   },
   {
    "id": "_l6TVDbYKnE",
@@ -1408,10 +1404,10 @@
    "views": 22,
    "likes": 0,
    "comments": 0,
-   "avgSeconds": 124,
-   "avgPercent": 72.5,
+   "avgSeconds": 154,
+   "avgPercent": 89.61,
    "subsGained": 0,
-   "engagedPct": 55.6
+   "engagedPct": 50.0
   },
   {
    "id": "z9hWcaXaosE",
@@ -1810,20 +1806,6 @@
    "avgPercent": 27.9,
    "subsGained": 0,
    "engagedPct": 33.3
-  },
-  {
-   "id": "lMXaBBTZsps",
-   "title": "Pain of Isolation",
-   "published": "2026-11-10T21:02:09Z",
-   "duration": "PT1M",
-   "privacy": "public",
-   "views": 15,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 21,
-   "avgPercent": 35.78,
-   "subsGained": 0,
-   "engagedPct": 66.7
   },
   {
    "id": "IuMXZIOMMXc",
@@ -2268,6 +2250,16 @@
    "avgPercent": 27.08,
    "subsGained": 0,
    "engagedPct": 33.3
+  },
+  {
+   "id": "PAXSM0lkgEk",
+   "title": "Why do you suddenly overthink a minor mistake? | Freud",
+   "published": "2026-12-17T00:00:23Z",
+   "duration": "PT8M35S",
+   "privacy": "public",
+   "views": 5,
+   "likes": 1,
+   "comments": 0
   },
   {
    "id": "vcqR_YZVpvg",
@@ -2776,10 +2768,10 @@
    "comments": 0
   },
   {
-   "id": "1POmp39yeBA",
-   "title": "Why Easy Tasks Feel Impossible \ud83d\ude15",
-   "published": "2026-11-28T20:04:43Z",
-   "duration": "PT8M34S",
+   "id": "h5Vvl6pbuxE",
+   "title": "Why Tying Knots Improves Memory \ud83e\udea2",
+   "published": "2026-11-25T21:42:55Z",
+   "duration": "PT8M",
    "privacy": "private",
    "views": 0,
    "likes": 0,
@@ -2816,9 +2808,9 @@
    "comments": 0
   },
   {
-   "id": "PAXSM0lkgEk",
-   "title": "Why do you suddenly overthink a minor mistake? | Freud",
-   "published": "2026-11-07T19:45:13Z",
+   "id": "P8P40XX9vbk",
+   "title": "Why do you jump to conclusions so quickly? | John Dewey",
+   "published": "2026-11-07T21:51:56Z",
    "duration": "PT8M35S",
    "privacy": "private",
    "views": 0,
