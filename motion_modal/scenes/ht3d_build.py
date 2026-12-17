@@ -120,6 +120,17 @@ def beat_plan(at, order, end):
     for b in order:
         plan += [(at(b, 0), b), (at(b, 1), b)]
     plan.append((end + 1, order[-1]))
+    # 2026-12-17. Print the beat and sub-shot table into the render log. The timeline only exists inside the
+    # render, so checking a specific cut meant guessing which frame numbers to render - and I guessed wrong,
+    # spending two CPU renders on a window that straddled a beat boundary instead of a sub-shot one. With this
+    # table in the log, the exact frame either side of any cut is readable instead of guessable.
+    fps = 24
+    print(f"BEAT TABLE (fps {fps}, {CUTS_PER_BEAT} cuts per beat, film {end:.2f}s):", flush=True)
+    for b in order:
+        t0, t1 = at(b, 0), at(b, 1)
+        subs = [t0 + (t1 - t0) * (i / CUTS_PER_BEAT) for i in range(CUTS_PER_BEAT)]
+        print(f"  {b:12s} {t0:6.2f}-{t1:5.2f}s  frames {int(t0*fps):4d}-{int(t1*fps):4d}  "
+              f"sub-shot cuts at frames {[int(x*fps) for x in subs]}", flush=True)
     return plan
 
 
