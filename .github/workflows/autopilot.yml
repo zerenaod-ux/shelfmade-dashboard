@@ -43,4 +43,4 @@ jobs:
           git add -f publish/autopilot.json publish/approved.json publish/approved-mindlore.json publish/approved-mlfull.json publish/approved-shfull.json publish/approved-doodles.json publish/approved-ddfull.json data/learned/skips.json 2>/dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -qm "autopilot: pass"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 6; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 6; done

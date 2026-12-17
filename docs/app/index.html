@@ -345,7 +345,6 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
       <div class="tile"><b id="k-health">–</b><span>Status</span></div>
     </div>
     <button class="btnline pri" data-go="health" type="button">Publishing status · YouTube, TikTok, Instagram ›</button>
-    <div id="h-morning"></div>
     <div id="h-ap"></div>
     <div id="sys-switch" role="tablist" aria-label="Choose a system">
       <button type="button" data-sys="all" class="on"><i></i>All</button>
@@ -791,7 +790,7 @@ function loadHome(){
      $('sub').textContent=days.length?('Numbers from '+days[days.length-1]):'No numbers yet';
      box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys();cache.home=1})
    .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
-  loadMorning();
+  // loadMorning(); 2026-12-17: merged into the Today card (one card, not two)
   apBanner($('h-ap'));
   loadScore();
   updateReviewCounts().then(loadToday,loadToday);
@@ -801,8 +800,8 @@ function loadHome(){
 /* 2026-12-16 owner: "be creative over how all six systems are handled, how easy we can make them". One "Today" card on top of
    Home answers the questions he asked most this week (anything waiting for me? did anything break? what posts today? any
    strong scanner alarm?) from data the app already loads. Read-only: it changes nothing. */
-function todayChan(t){t=String(t||'').replace(/^STYLE TEST,\s*/,'');var m=t.match(/^Review (ML|SM|SH|DD|DO)\b/);
-  if(m)return {ML:'MindLore',SM:'ShelfMade',SH:'ShelfMade',DD:'Doodles',DO:'Doodles'}[m[1]];var i=t.indexOf(':');return i>0?t.slice(0,i):'Other'}
+function todayChan(t){t=String(t||'').replace(/^STYLE TEST,\s*/,'');var m=t.match(/^Review (ML|SM|SH|DD|DO|DOODLES|MINDLORE|SHELFMADE)\b/i);
+  if(m)return {ML:'MindLore',SM:'ShelfMade',SH:'ShelfMade',DD:'Doodles',DO:'Doodles',DOODLES:'Doodles',MINDLORE:'MindLore',SHELFMADE:'ShelfMade'}[m[1].toUpperCase()];var i=t.indexOf(':');return i>0?t.slice(0,i):'Other'}
 function loadToday(){
   var box=$('h-today');if(!box)return;
   var rows=[].concat(reviewCoreRows||[],reviewCeRows||[]),by={};
@@ -817,7 +816,18 @@ function loadToday(){
     if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
     else line(!n,n?n+' video'+(n>1?'s':'')+' waiting for you: '+parts.join(', ')+'.':'Nothing waiting for you.',n?'review':null);
     if(m){var bad=[],fixed=0;(m.systems||[]).forEach(function(x){fixed+=(x.restarted||[]).length;(x.failed||[]).forEach(function(f){if(!/^restarted/.test(f.note||''))bad.push(f.workflow)})});
-      line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted automatically. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (checked '+m.at+')');
+      line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted automatically. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (morning check '+m.at+')');
+      // 2026-12-17 one daily view: the old separate "Morning check" banner now lives here as a tap-to-open list per system
+      var sys=el('details','');sys.style.margin='0 0 8px 26px';sys.appendChild(el('summary','muted','Each system'));
+      (m.systems||[]).forEach(function(x){var r=el('div','');r.style.margin='6px 0';
+        var t=x.missing?'no report yet':x.stale?'report is old':(x.ok?'fine':((x.failed||[]).length+' failed'+((x.stuck||[]).length?', '+x.stuck.length+' stuck':'')));
+        r.appendChild(el('b','',(x.ok?'✔ ':'✖ ')+(x.label||x.repo)+': '));r.appendChild(el('span','',t));
+        (x.failed||[]).forEach(function(f){r.appendChild(el('div','muted','• '+f.workflow+' ('+f.when+'): '+f.note))});
+        (x.stuck||[]).forEach(function(w){r.appendChild(el('div','muted','• '+w+': waiting in GitHub’s queue over 2 hours'))});
+        sys.appendChild(r)});
+      sys.appendChild(el('p','muted','Scanner runs on the Mac: see the Scanner tab.'));c.appendChild(sys);
+      // and anything that broke AFTER the morning check (public repos only; same rule: the latest run of a workflow failed)
+      var live=el('div','');c.appendChild(live);todayLive(m,live);
       line(true,(m.posts_today||0)+' post'+(m.posts_today==1?'':'s')+' scheduled today across all channels.','health')}
     else line(false,'Morning check not run yet today.');
     // 2026-12-16: key reminders (dates only) and the Sunday digest
@@ -855,8 +865,24 @@ function loadToday(){
         var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab('scanner')};r.appendChild(b);sl.appendChild(r)}).catch(function(){})}
     box.appendChild(c)});
 }
+/* 2026-12-17: failures since the morning check, read live from GitHub's public Actions list (no key, 2 calls per Home load).
+   A workflow counts only if its LATEST run since the check failed, so one that failed and then passed is not shown. */
+function todayLive(m,box){
+  var since=null;(m.systems||[]).forEach(function(x){if(x.at&&(!since||x.at<since))since=x.at});if(!since)return;
+  var repos=[['shelfmade-dashboard','ShelfMade, MindLore, Doodles'],['content-engine','How It Ticks, review app']];
+  Promise.all(repos.map(function(rp){return fetch('https://api.github.com/repos/zerenaod-ux/'+rp[0]+'/actions/runs?per_page=100&created=%3E'+encodeURIComponent(since))
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var latest={},bad=[];
+      (d.workflow_runs||[]).forEach(function(r){if(r.status==='completed'&&!latest[r.name])latest[r.name]=r});
+      Object.keys(latest).forEach(function(k){var c=latest[k].conclusion;if(c==='failure'||c==='timed_out'||c==='startup_failure')bad.push(k)});
+      return {n:rp[1],bad:bad}})})).then(function(a){
+    var bad=[];a.forEach(function(x){if(x.bad.length)bad.push(x.n+': '+x.bad.join(', '))});box.textContent='';
+    var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
+    r.appendChild(el('b','',bad.length?'⚠':'✔'));r.appendChild(el('span','',bad.length?'Broke since the morning check, still failing: '+bad.join('; ')+'. The daily run fixes these; nothing for you to do unless it stays here tomorrow.':'Nothing broke since the morning check.'));
+    box.appendChild(r)}).catch(function(){});
+}
 /* 2026-12-16 owner: "every morning at 6 I check all six systems, restart anything that failed, and put a one-card summary
-   in your Studio app". Built by morning-check.yml (tools/morning_check.py) into docs/app/status/morning.json. */
+   in your Studio app". Built by morning-check.yml (tools/morning_check.py) into docs/app/status/morning.json.
+   2026-12-17: no longer shown on Home (its details moved into the Today card); kept for reference. */
 function loadMorning(){
   var box=$('h-morning');if(!box)return;
   jget(RAW+'docs/app/status/morning.json?'+Date.now()).then(function(m){

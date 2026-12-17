@@ -43,7 +43,7 @@ jobs:
           OK=0
           for i in 1 2 3 4 5 6; do
             if git pull --rebase -q && git push -q; then OK=1; break; fi
-            git rebase --abort 2>/dev/null; git reset -q --hard origin/master
+            git rebase --abort 2>/dev/null || true; git reset -q --hard origin/master
             python review_decide.py || true
             python sweep.py || true
             git add -f publish/approved.json publish/approved-mindlore.json publish/approved-mlfull.json publish/approved-shfull.json publish/approved-doodles.json publish/approved-ddfull.json publish/style-approvals.json data/learned/skips.json 2>/dev/null || true

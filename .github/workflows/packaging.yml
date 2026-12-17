@@ -36,4 +36,4 @@ jobs:
           git add -f data/growth/title_proposals.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "packaging: title proposals"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 6; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 6; done

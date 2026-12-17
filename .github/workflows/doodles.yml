@@ -95,4 +95,4 @@ jobs:
           git add -f data/doodles/held.json 2>/dev/null || true
           git diff --cached --quiet && { echo "no state change"; exit 0; }
           git commit -qm "doodles: state"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; python3 doodles_engine/git_heal.py; sleep 5; done
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null || true; python3 doodles_engine/git_heal.py; sleep 5; done

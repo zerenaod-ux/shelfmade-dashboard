@@ -39,4 +39,4 @@ jobs:
           git add -f data/growth/title_proposals.json data/growth/title_log.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "titles: applied/reverted"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 6; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 6; done
