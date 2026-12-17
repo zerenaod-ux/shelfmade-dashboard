@@ -1,16 +1,25 @@
 {
- "updated": "2026-12-17T06:59:43+00:00",
+ "updated": "2026-12-17T14:05:27+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only. Geary Town is not set up yet.",
- "problems": [
-  "How It Ticks feed unavailable (HTTP Error 503: Service Unavailable)",
-  "ShelfMade feed unavailable (HTTP Error 503: Service Unavailable)",
-  "MindLore feed unavailable (HTTP Error 503: Service Unavailable)",
-  "AnimationDoodles feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town channel page unavailable (HTTP Error 503: Service Unavailable)"
- ],
+ "problems": [],
  "groups": {
+  "mindlore": {
+   "Creative": {
+    "videos": 1,
+    "views24": 968,
+    "likes24": 17,
+    "avg_views24": 968,
+    "avg_likes24": 17.0
+   },
+   "Older style": {
+    "videos": 3,
+    "views24": 627,
+    "likes24": 6,
+    "avg_views24": 209,
+    "avg_likes24": 2.0
+   }
+  },
   "shelfmade": {
    "Older style": {
     "videos": 6,
@@ -53,18 +62,33 @@
     "avg_views24": 13,
     "avg_likes24": 4.0
    }
-  },
-  "mindlore": {
-   "Older style": {
-    "videos": 3,
-    "views24": 627,
-    "likes24": 6,
-    "avg_views24": 209,
-    "avg_likes24": 2.0
-   }
   }
  },
  "videos": [
+  {
+   "id": "Srr_LXvnVmw",
+   "system": "gearytown",
+   "title": "Bea's Muddy Day | Geary Town",
+   "published": "2026-12-17T13:30:31+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 0.6
+  },
+  {
+   "id": "hN9cvYeSi48",
+   "system": "mindlore",
+   "title": "Why You Hum Without Realizing It \ud83c\udfb6",
+   "published": "2026-12-17T03:01:52+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 402,
+   "likes_now": 7,
+   "age_h": 11.1
+  },
   {
    "id": "zO_QwwPWhAk",
    "system": "shelfmade",
@@ -73,9 +97,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 7.0
+   "views_now": 2,
+   "likes_now": 1,
+   "age_h": 14.1
   },
   {
    "id": "PAXSM0lkgEk",
@@ -85,9 +109,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1,
+   "views_now": 4,
    "likes_now": 1,
-   "age_h": 7.0
+   "age_h": 14.1
   },
   {
    "id": "iAybas2ccIc",
@@ -97,9 +121,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 48,
+   "views_now": 84,
    "likes_now": 2,
-   "age_h": 8.5
+   "age_h": 15.6
   },
   {
    "id": "22L1u21owS4",
@@ -109,9 +133,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 197,
-   "likes_now": 6,
-   "age_h": 12.5
+   "views_now": 551,
+   "likes_now": 13,
+   "age_h": 19.6
   },
   {
    "id": "7p-tIgNnXas",
@@ -121,9 +145,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 6,
+   "views_now": 12,
    "likes_now": 0,
-   "age_h": 12.9
+   "age_h": 20.0
   },
   {
    "id": "2bOuW9kV2uM",
@@ -131,11 +155,11 @@
    "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
    "published": "2026-12-16T03:00:55+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 930,
-   "likes_now": 17,
-   "age_h": 28.0
+   "views24": 968,
+   "likes24": 17,
+   "views_now": 1159,
+   "likes_now": 18,
+   "age_h": 35.1
   },
   {
    "id": "xU6ZQGN73rg",
@@ -147,7 +171,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 31.0
+   "age_h": 38.1
   },
   {
    "id": "axN4I2PmMiU",
@@ -157,9 +181,9 @@
    "style": "3D",
    "views24": 980,
    "likes24": 19,
-   "views_now": 981,
+   "views_now": 999,
    "likes_now": 19,
-   "age_h": 32.5
+   "age_h": 39.6
   },
   {
    "id": "fyfThO9IPMA",
@@ -169,9 +193,9 @@
    "style": "",
    "views24": 5,
    "likes24": 0,
-   "views_now": 6,
+   "views_now": 7,
    "likes_now": 0,
-   "age_h": 35.7
+   "age_h": 42.8
   },
   {
    "id": "C2DyhzlqRS8",
@@ -181,9 +205,9 @@
    "style": "",
    "views24": 1101,
    "likes24": 21,
-   "views_now": 1093,
+   "views_now": 1095,
    "likes_now": 21,
-   "age_h": 36.6
+   "age_h": 43.7
   },
   {
    "id": "2ESloPb5Kpw",
@@ -195,7 +219,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 37.4
+   "age_h": 44.5
   },
   {
    "id": "hHc-MncaHFU",
@@ -207,7 +231,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 37.4
+   "age_h": 44.5
   },
   {
    "id": "2uPJEppZVAs",
@@ -219,7 +243,7 @@
    "likes24": 8,
    "views_now": 26,
    "likes_now": 8,
-   "age_h": 37.4
+   "age_h": 44.5
   },
   {
    "id": "2AfAbMj1b-Y",
@@ -231,7 +255,7 @@
    "likes24": 8,
    "views_now": 25,
    "likes_now": 8,
-   "age_h": 42.2
+   "age_h": 49.3
   },
   {
    "id": "-H37SKB1H5U",
@@ -243,7 +267,7 @@
    "likes24": 0,
    "views_now": 47,
    "likes_now": 0,
-   "age_h": 52.0
+   "age_h": 59.1
   },
   {
    "id": "Krm0ET9S-sI",
@@ -255,7 +279,7 @@
    "likes24": 1,
    "views_now": 1,
    "likes_now": 1,
-   "age_h": 55.0
+   "age_h": 62.1
   },
   {
    "id": "tuC3lDUYUH4",
@@ -265,9 +289,9 @@
    "style": "",
    "views24": 448,
    "likes24": 6,
-   "views_now": 484,
+   "views_now": 487,
    "likes_now": 6,
-   "age_h": 55.9
+   "age_h": 63.0
   },
   {
    "id": "IQWDAKYzfV8",
@@ -277,9 +301,9 @@
    "style": "3D",
    "views24": 1177,
    "likes24": 37,
-   "views_now": 1308,
+   "views_now": 1309,
    "likes_now": 41,
-   "age_h": 60.5
+   "age_h": 67.6
   },
   {
    "id": "JRQqIm2kxkM",
@@ -289,9 +313,9 @@
    "style": "",
    "views24": 94,
    "likes24": 0,
-   "views_now": 106,
+   "views_now": 107,
    "likes_now": 0,
-   "age_h": 60.9
+   "age_h": 68.0
   },
   {
    "id": "RvjEVFN-7Io",
@@ -303,7 +327,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 60.9
+   "age_h": 68.0
   },
   {
    "id": "GhT3Xc2QZZU",
@@ -315,7 +339,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 60.9
+   "age_h": 68.0
   },
   {
    "id": "GpOxuyZLIis",
@@ -327,7 +351,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 79.0
+   "age_h": 86.1
   },
   {
    "id": "UKeLPRRr2Gg",
@@ -339,7 +363,7 @@
    "likes24": 0,
    "views_now": 99,
    "likes_now": 0,
-   "age_h": 80.0
+   "age_h": 87.0
   },
   {
    "id": "Y37nf-Huc2g",
@@ -351,7 +375,7 @@
    "likes24": 8,
    "views_now": 998,
    "likes_now": 11,
-   "age_h": 80.5
+   "age_h": 87.6
   },
   {
    "id": "xTtfy1xmuMs",
@@ -363,7 +387,7 @@
    "likes24": 7,
    "views_now": 1235,
    "likes_now": 10,
-   "age_h": 84.5
+   "age_h": 91.6
   },
   {
    "id": "kUoGL2GChQM",
@@ -375,7 +399,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 84.9
+   "age_h": 92.0
   },
   {
    "id": "AkDnL9fjADQ",
@@ -387,7 +411,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 85.0
+   "age_h": 92.1
   },
   {
    "id": "Zy1mLQdwmwI",
@@ -399,7 +423,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 100.0
+   "age_h": 107.0
   },
   {
    "id": "zm7AFEO6250",
@@ -411,7 +435,7 @@
    "likes24": null,
    "views_now": 351,
    "likes_now": 4,
-   "age_h": 100.0
+   "age_h": 107.0
   },
   {
    "id": "Ylxy6FpM934",
@@ -423,7 +447,7 @@
    "likes24": null,
    "views_now": 28,
    "likes_now": 0,
-   "age_h": 103.0
+   "age_h": 110.1
   },
   {
    "id": "dXn9Os8mL9Q",
@@ -435,7 +459,7 @@
    "likes24": null,
    "views_now": 12,
    "likes_now": 0,
-   "age_h": 103.0
+   "age_h": 110.1
   },
   {
    "id": "o96uZ9FjGKc",
@@ -447,7 +471,7 @@
    "likes24": null,
    "views_now": 1228,
    "likes_now": 10,
-   "age_h": 104.5
+   "age_h": 111.6
   },
   {
    "id": "UEF3HL1iAfo",
@@ -457,9 +481,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 768,
+   "views_now": 771,
    "likes_now": 3,
-   "age_h": 108.9
+   "age_h": 116.0
   },
   {
    "id": "foN8O9Gq2xI",
@@ -471,7 +495,7 @@
    "likes24": null,
    "views_now": 30,
    "likes_now": 0,
-   "age_h": 108.9
+   "age_h": 116.0
   },
   {
    "id": "MFKXtx0pz0U",
@@ -483,7 +507,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 124.0
+   "age_h": 131.1
   },
   {
    "id": "NPHfhSXtTRk",
@@ -495,7 +519,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 127.0
+   "age_h": 134.1
   },
   {
    "id": "1-RCXZAFSjM",
@@ -507,7 +531,7 @@
    "likes24": null,
    "views_now": 76,
    "likes_now": 0,
-   "age_h": 127.9
+   "age_h": 135.0
   },
   {
    "id": "WN34zQGqZqk",
@@ -517,9 +541,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 1206,
+   "views_now": 1207,
    "likes_now": 19,
-   "age_h": 132.5
+   "age_h": 139.6
   },
   {
    "id": "fBFcLCnIka8",
@@ -531,7 +555,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 132.9
+   "age_h": 140.0
   },
   {
    "id": "n76zWeDgRaU",
@@ -543,7 +567,7 @@
    "likes24": null,
    "views_now": 140,
    "likes_now": 1,
-   "age_h": 148.0
+   "age_h": 155.1
   },
   {
    "id": "9c344nTL9GE",
@@ -555,7 +579,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 148.0
+   "age_h": 155.1
   },
   {
    "id": "t-t3lalLYOI",
@@ -567,7 +591,7 @@
    "likes24": null,
    "views_now": 6,
    "likes_now": 0,
-   "age_h": 148.0
+   "age_h": 155.1
   },
   {
    "id": "4iz4lmOgpR4",
@@ -579,7 +603,7 @@
    "likes24": null,
    "views_now": 11,
    "likes_now": 0,
-   "age_h": 151.0
+   "age_h": 158.1
   },
   {
    "id": "YXhEij7lpgo",
@@ -591,7 +615,7 @@
    "likes24": null,
    "views_now": 255,
    "likes_now": 0,
-   "age_h": 151.9
+   "age_h": 159.0
   },
   {
    "id": "qlEOZmhkPGY",
@@ -603,7 +627,7 @@
    "likes24": null,
    "views_now": 1324,
    "likes_now": 11,
-   "age_h": 152.5
+   "age_h": 159.6
   },
   {
    "id": "SfUXBUPd4Co",
@@ -615,7 +639,7 @@
    "likes24": null,
    "views_now": 1298,
    "likes_now": 20,
-   "age_h": 156.5
+   "age_h": 163.6
   },
   {
    "id": "VrzeqqTVbe8",
@@ -627,7 +651,7 @@
    "likes24": null,
    "views_now": 30,
    "likes_now": 1,
-   "age_h": 156.9
+   "age_h": 164.0
   },
   {
    "id": "aTKr4tEvyyY",
@@ -639,7 +663,7 @@
    "likes24": null,
    "views_now": 15,
    "likes_now": 0,
-   "age_h": 156.9
+   "age_h": 164.0
   },
   {
    "id": "Kv36P_rr7MY",
@@ -651,7 +675,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 156.9
+   "age_h": 164.0
   },
   {
    "id": "8vmKVQcfVqU",
@@ -663,7 +687,7 @@
    "likes24": null,
    "views_now": 32,
    "likes_now": 0,
-   "age_h": 172.0
+   "age_h": 179.1
   },
   {
    "id": "I7-W0BvJbsw",
@@ -675,7 +699,7 @@
    "likes24": null,
    "views_now": 284,
    "likes_now": 3,
-   "age_h": 172.0
+   "age_h": 179.1
   },
   {
    "id": "hKTUgzLLKUo",
@@ -687,7 +711,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 175.0
+   "age_h": 182.1
   },
   {
    "id": "pnp7OZO0fJA",
@@ -699,7 +723,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 175.0
+   "age_h": 182.1
   },
   {
    "id": "35Sy5ej2N88",
@@ -711,7 +735,7 @@
    "likes24": null,
    "views_now": 1158,
    "likes_now": 10,
-   "age_h": 176.5
+   "age_h": 183.6
   },
   {
    "id": "tF8PAEBV3Yw",
@@ -723,7 +747,7 @@
    "likes24": null,
    "views_now": 499,
    "likes_now": 3,
-   "age_h": 180.5
+   "age_h": 187.6
   },
   {
    "id": "g89AyIXHR5E",
@@ -735,7 +759,7 @@
    "likes24": null,
    "views_now": 15,
    "likes_now": 0,
-   "age_h": 180.9
+   "age_h": 188.0
   },
   {
    "id": "fRLEmhTG_dg",
@@ -747,7 +771,7 @@
    "likes24": null,
    "views_now": 80,
    "likes_now": 1,
-   "age_h": 180.9
+   "age_h": 188.0
   },
   {
    "id": "EjL5HV6eh3E",
@@ -759,31 +783,7 @@
    "likes24": null,
    "views_now": 27,
    "likes_now": 1,
-   "age_h": 196.0
-  },
-  {
-   "id": "3ULgPsJpiV0",
-   "system": "mindlore",
-   "title": "Why Mimicry Builds Your Tribe \ud83e\udd1d",
-   "published": "2026-12-08T23:03:21+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 51,
-   "likes_now": 1,
-   "age_h": 199.9
-  },
-  {
-   "id": "nNoE-M2z72g",
-   "system": "doodles",
-   "title": "How to Get Your Laugh Back \ud83d\ude02 | Leo & Mia",
-   "published": "2026-12-08T18:02:37+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 205.0
+   "age_h": 203.1
   }
  ]
 }
