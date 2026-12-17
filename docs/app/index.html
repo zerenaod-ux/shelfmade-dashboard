@@ -1335,10 +1335,19 @@ function renderScanner(host,d){
   var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
   function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
   var waiting=d&&age<=40&&/^waiting/.test(d.state||'');
-  tile(live?'Live':(waiting?'Closed':(d?'Off':'–')),d?(live?'Scanning now':(waiting?'Market closed. Scans 3 AM to 3 PM CT':'Last update '+age+' min ago. Is the Mac awake?')):'No update yet');
+  tile(live?'Live':(waiting?'Closed':(d?'Off':'–')),d?(live?'Scanning now':(waiting?'Market closed. Scans 3 AM to 3 PM CT':'No update for '+age+' min')):'No update yet');
   var sm=(d&&d.summary)||{};tile(String(sm.alarms==null?'–':sm.alarms),'Alarms today');
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
+  // 2026-12-17 owner: "The Mac is already awake. Why the last update 116 minutes ago?" He was right. The tile
+  // used to blame the Mac, but a stale feed usually means the free notification service hit its shared daily
+  // limit, not that the Mac stopped. Measured that day: V2 alone sent 210 messages and flagged itself blocked.
+  // Say both causes, and say which one is more likely, instead of sending him to check a Mac that is fine.
+  if(d&&age>25&&!waiting){var wb=el('div','card');wb.style.borderLeft='4px solid var(--warn)';
+    wb.appendChild(el('p','lab','The list below is '+age+' minutes old'));
+    wb.appendChild(el('p','','Most likely the free notification service used up today\u2019s messages, which V2 and V3 share. It resets overnight. The scanner itself keeps running and keeps recording on the Mac, so nothing is lost: only the updates to this phone stop.'));
+    wb.appendChild(el('p','sc-rule','If the Mac really is asleep or off, this looks the same. Check the Mac only if it has been stale since before the market opened.'));
+    host.appendChild(wb)}
   if(d){var nw=new Date(),sent=new Date(d.at*1000);function hm(x){var h=x.getHours();return (h%12||12)+':'+String(x.getMinutes()).padStart(2,'0')+':'+String(x.getSeconds()).padStart(2,'0')}
     host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (every 5 to 8 minutes; alarms ring right away)'))}
   renderV3(host,d);
