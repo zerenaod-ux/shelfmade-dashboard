@@ -261,7 +261,7 @@ def main():
             s['avg_views24'] = round(s['views24'] / s['videos'])
             s['avg_likes24'] = round(s['likes24'] / s['videos'], 1)
     out = {'updated': stamp, 'source': 'YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.',
-           'not_available': 'TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only. Geary Town is not set up yet.',
+           'not_available': 'TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.',
            'problems': problems, 'groups': groups, 'videos': rows[:60]}
     (B / 'docs' / 'app').mkdir(parents=True, exist_ok=True)
     (B / 'docs' / 'app' / 'scorecard.json').write_text(json.dumps(out, indent=1))
