@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T21:22:13+00:00",
+ "at": "2026-12-17T19:50:23+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -10,17 +10,17 @@
   {
    "name": "Jobs",
    "level": "warn",
-   "text": "last run failed: clip-fetch, Verify Doodles complete dialogue, doodles-full"
+   "text": "last run failed: clip-fetch, Verify Doodles complete dialogue"
   },
   {
    "name": "Alerts",
    "level": "bad",
-   "text": "6 open: ALERT: Learning + scoreboard job not wor; ALERT: approved videos missing from the ; ALERT: Doodles using too much free GPU"
+   "text": "6 open: ALERT: Doodles daily run not succeeding; ALERT: approved videos missing from the ; ALERT: Doodles using too much free GPU"
   },
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 1 days ago"
+   "text": "weekly key test success, 2 days ago"
   },
   {
    "name": "Doodles stories",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "0 videos open (autopilot clears them when ON)"
+   "text": "1 videos open (autopilot clears them when ON)"
   }
  ]
 }
