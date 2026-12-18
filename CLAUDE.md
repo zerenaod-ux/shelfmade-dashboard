@@ -20,3 +20,17 @@ So, with every change:
   2. Write the NUMBER and the DATE the decision rests on, and say which metric it is (views? retention?
      watch time?). A bare percentage with no metric named is how this went wrong.
   3. When a past decision turns out to be wrong, say so in the note. Do not quietly overwrite it.
+
+## How It Ticks 3D: Blender's log (2026-12-18)
+
+`ht3d-film-cpu.yml` used to pipe Blender straight into `grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback'`, so
+everything else Blender printed was discarded AT THE PIPE. That is why the BEAT TABLE added to
+`motion_modal/scenes/ht3d_build.py` to diagnose the empty opening never reached anyone. It was recorded at the
+time as "the workflow does not save Blender's stdout". That was wrong: it was filtering it, three lines into the
+step.
+
+Now the full log goes to `blender-<chunk>.log` and is uploaded as artifact `blender-log-<chunk>`, kept 7 days.
+The console still shows the same four patterns plus the beat table.
+
+If you add a diagnostic print to a Blender scene script, check it against that grep first, or it will vanish and
+you will spend a build finding out.
