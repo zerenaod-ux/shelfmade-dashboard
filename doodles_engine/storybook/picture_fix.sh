@@ -10,7 +10,8 @@ grep -q 'remake:' "$W/pics.log" || exit 0
 F=doodles_engine/cutout/sb/fix/$ID; mkdir -p $F; cp "$ST/master_0.png" $F/master_0.png
 python doodles_engine/storybook/picture_check.py jobs "$W/story.json" "$W/pics.json" "sb/fix/$ID/master_0.png" $F/jobs.json
 git config user.name 'doodles-bot'; git config user.email 'bot@users.noreply.github.com'
-git add $F && git commit -qm "doodles storybook: remake stills for $ID (picture check)"
+# 2026-12-18: -f because .gitignore hides *.png; without it master_0.png never reached GitHub, so every remake run on Kaggle died with a 404
+git add -f $F && git commit -qm "doodles storybook: remake stills for $ID (picture check)"
 for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
 sleep 20
 if bash doodles_engine/storybook/kaggle_stills.sh "sb/fix/$ID/jobs.json" "$W/fix" minddoodles/doodles-storybook "$QMIN"; then :; else echo "remake run failed; mismatched stills fall back"; mkdir -p "$W/fix"; fi
