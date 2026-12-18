@@ -1,0 +1,138 @@
+"""MindLore Shorts straight to YouTube, scheduled ahead, instead of through Buffer.
+
+2026-12-17, owner: "There should be two video per day."
+MindLore was already configured for two YouTube slots (17:00 and 21:00 Chicago, chosen on 2026-12-12 for best
+median views). It was getting one, because on 2026-12-16 publisher.py gained a GLOBAL cap,
+DAILY_MAX = {'youtube': 1}, after Buffer refused a second post on a DIFFERENT channel. That cap silently took
+MindLore's second slot every day since.
+How It Ticks hit the same wall on 2026-12-15 and the fix was to stop sending YouTube through Buffer at all and
+upload straight to the YouTube API, which has no such limit. This does the same for MindLore. Buffer keeps
+Instagram and TikTok, which it handles fine.
+
+The owner's idea, and the reason this schedules rather than posts: there are 24 approved MindLore Shorts that
+have never been posted. Each is uploaded PRIVATE with a publishAt time, so YouTube releases it on its own at
+17:00 and 21:00 and a week of runway sits visible in Studio. A booking can still be pulled or changed before it
+goes out, which is why this books AHEAD days at a time rather than all 24 at once.
+
+A Short needs no special endpoint: to YouTube it is a vertical video under three minutes.
+
+  (default)   DRY RUN - prints exactly what it would book, uploads nothing
+  LIVE=1      actually upload and schedule
+State: data/mindlore/yt-api-state.json
+"""
+import datetime, json, os, sys, tempfile, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+CHANNEL = 'UC0HKWwSPFOSG12--0dtp5Zw'
+STATE = Path('data/mindlore/yt-api-state.json')
+APPROVED = Path('publish/approved-mindlore.json')
+BUFFER_STATE = Path('publish/state-mindlore.json')
+SLOTS = ((17, 0), (21, 0))
+AHEAD = 14                      # bookings held open at once: a week at two a day
+TZ = ZoneInfo('America/Chicago')
+LIVE = os.environ.get('LIVE') == '1'
+DESC_TAIL = '\n\n#mindlore #psychology #mindset #Shorts'
+
+
+def http(url, data=None, headers=None, method=None, timeout=300):
+    try:
+        return urllib.request.urlopen(urllib.request.Request(url, data, headers or {}, method=method), timeout=timeout)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError('HTTP %s %s' % (e.code, e.read(400).decode('utf-8', 'replace')))
+
+
+def token():
+    body = urllib.parse.urlencode({'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
+                                   'refresh_token': os.environ['YT_REFRESH_TOKEN_MINDLORE'], 'grant_type': 'refresh_token'}).encode()
+    with http('https://oauth2.googleapis.com/token', body, {'Content-Type': 'application/x-www-form-urlencoded'}) as r:
+        access = json.load(r)['access_token']
+    # never upload to the wrong channel: the same Google app serves every brand
+    with http('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', headers={'Authorization': 'Bearer ' + access}) as r:
+        got = [i['id'] for i in json.load(r).get('items', [])]
+    if got != [CHANNEL]:
+        raise SystemExit('key is not MindLore (got %s, expected %s)' % (got, CHANNEL))
+    return access
+
+
+def upload(access, url, title, description, publish_at):
+    meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
+            'status': {'privacyStatus': 'private', 'publishAt': publish_at,
+                       'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / 'v.mp4'
+        with http(url, headers={'User-Agent': 'ml-yt'}, timeout=600) as r, p.open('wb') as f:
+            f.write(r.read())
+        size = p.stat().st_size
+        with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+                  json.dumps(meta).encode(),
+                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json',
+                   'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)}) as r:
+            session = r.headers['Location']
+        with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4',
+                                                  'Content-Length': str(size)}, 'PUT', 1800) as r:
+            return json.load(r)
+
+
+def waiting():
+    """Approved MindLore YouTube items never posted by Buffer and not already booked here, oldest first."""
+    ap = json.loads(APPROVED.read_text())['items']
+    buffered = {k.split('/')[0] for k in (json.loads(BUFFER_STATE.read_text()).get('done') or {})}
+    booked = set(json.loads(STATE.read_text()).get('done', {})) if STATE.is_file() else set()
+    out = []
+    for i in ap:
+        tag = i.get('id') or i.get('tag')
+        if not tag or i.get('platform') != 'youtube' or not i.get('url'):
+            continue
+        if tag in buffered or tag in booked:
+            continue
+        out.append(i)
+    return out
+
+
+def free_slots(state, now, want):
+    taken = {v.get('due') for v in state.get('done', {}).values() if v.get('due')}
+    out = []
+    for off in range(0, 40):
+        d = (now.astimezone(TZ) + datetime.timedelta(days=off)).date()
+        for h, m in SLOTS:
+            t = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=TZ)
+            z = t.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            if t > now + datetime.timedelta(minutes=30) and z not in taken:
+                out.append(z)
+            if len(out) >= want:
+                return out
+    return out
+
+
+def main():
+    state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    booked_ahead = sum(1 for v in state.get('done', {}).values()
+                       if (v.get('due') or '') > now.strftime('%Y-%m-%dT%H:%M:%S'))
+    todo = waiting()
+    room = max(0, AHEAD - booked_ahead)
+    print('waiting %d | already booked ahead %d | room for %d' % (len(todo), booked_ahead, room))
+    if not todo or not room:
+        print('nothing to do'); return
+    slots = free_slots(state, now, room)
+    access = token() if LIVE else None
+    for item, due in zip(todo[:room], slots):
+        tag = item['id']; title = item['title']
+        desc = (item.get('text') or title)
+        if '#mindlore' not in desc.lower():
+            desc = desc + DESC_TAIL
+        local = datetime.datetime.fromisoformat(due.replace('Z', '+00:00')).astimezone(TZ).strftime('%a %d %b %H:%M')
+        print('%s  %s  %s' % (local, tag, title[:60]))
+        if not LIVE:
+            continue
+        res = upload(access, item['url'], title, desc, due)
+        state.setdefault('done', {})[tag] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
+        print('   SCHEDULED https://youtu.be/%s' % res.get('id'))
+    print('LIVE: booked %d' % min(room, len(todo), len(slots)) if LIVE else 'DRY RUN - nothing uploaded')
+
+
+if __name__ == '__main__':
+    main()
