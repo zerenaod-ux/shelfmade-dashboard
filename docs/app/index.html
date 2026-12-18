@@ -527,7 +527,7 @@ function apBanner(host){
 /* Where each system's booking list and approved list live. How It Ticks reads its own repository. */
 /* 2026-12-18: Shorts booked straight on YouTube (not through Buffer) sit in their own file. Read here once, so Home, Status, the
    video queue and the posting plan all count them. How It Ticks keeps bare tags there; the app uses tag/platform. */
-var DIRECT={shelfmade:1,mindlore:1,howitticks:1};
+var DIRECT={shelfmade:1,mindlore:1,doodles:1,howitticks:1};
 function stateFiles(b){var l=b.ce?[jget(CE_RAW+'publish/state.json')]:b.s.map(function(f){return jget(RAW+'publish/'+f)});
   if(DIRECT[b.k])l.push(jget(RAW+'data/'+b.k+'/yt-api-state.json').then(function(x){if(!x||!b.ce)return x;var d={};Object.keys(x.done||{}).forEach(function(k){d[k+'/youtube']=x.done[k]});return {done:d}}).catch(function(){return null}));
   return l}
