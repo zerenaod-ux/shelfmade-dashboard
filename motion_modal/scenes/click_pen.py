@@ -89,15 +89,39 @@ SHOTS = {
 PLAN = beat_plan(at, ORDER, END)
 
 
+# 2026-12-18. THE EMPTY OPENING, FOUND AND FIXED. Measured, not guessed.
+#
+# Naod's reference Short lands its payoff at 3-4 s. This film showed NOTHING for the first 3.5 s: frame 20
+# (0.83 s) and frame 65 (2.7 s) are an empty, out-of-focus desk corner, frame 110 (4.6 s) is a half-built blur,
+# and only by frame 200 (8.3 s) does the pen read. Rendered and looked at, not inferred.
+#
+# Cause: every pen part was keyed to appear as a FRACTION of the opening beat, and nobody had measured how long
+# that beat is. The beat table (now readable in blender-logs.zip on the release) says `tube` runs 0.35-7.39 s.
+# So the old fractions landed at:
+#     BAR    .45 -> 3.52 s      BTN .62 -> 4.71 s      REFILL .70 -> 5.28 s      SPR .78 -> 5.84 s
+# The barrel is the first thing on screen, so the film opened on 3.5 seconds of empty desk.
+#
+# Ruled out earlier, and still ruled out: the CUTS_PER_BEAT pacing change (frames 20/65 are empty at cuts=1 and
+# cuts=3, identically) and camera shake (breathe() is about 1 mm). Neither was ever the cause.
+#
+# Fixed by compressing the same build-up into the FRONT of the beat instead of its back half. Order and effect
+# are unchanged; only the timing moves:
+#     BAR    .08 -> 0.91 s      BTN .18 -> 1.62 s      REFILL .26 -> 2.18 s      SPR .34 -> 2.74 s
+# First object on screen at 0.91 s instead of 3.52 s.
+#
+# Checked across all 44 scenes: most bring their first object in at .05-.25 of the opening beat, so this was not
+# systemic. TWO OTHERS ARE STILL OUT OF LINE and are NOT touched here, because neither has been rendered and
+# looked at: mech_pencil (LEADP .25, BAR .5) and scissors (SCREW .4 of 'pivot'). Measure them the same way -
+# render a few opening frames, read the beat table off the release - before changing either.
 def update(t):
-    show(BAR, pop(t, at('tube', .45))); show(REFILL, pop(t, at('tube', .7))); 
-    show(BTN, pop(t, at('tube', .62)))
+    show(BAR, pop(t, at('tube', .08))); show(REFILL, pop(t, at('tube', .26))); 
+    show(BTN, pop(t, at('tube', .18)))
     show(HOOK, pop(t, at('hook', .25)) * (1 - span(t, at('cam', .05), at('cam', .2))))
     cs = pop(t, at('cam', .3)); show(CAM, cs); show(NOTCH, cs)
     p = press(t); o = tip_out(t)
     jolt = wobble(t, at('fail_up', .3), .9, .004, 7)            # the refill bounces when it shoots back in
     REFILL.location = (0, 0, -.006 * o + jolt)
-    show(SPR, pop(t, at('tube', .78)), (1, 1, 1 - .45 * o))
+    show(SPR, pop(t, at('tube', .34)), (1, 1, 1 - .45 * o))
     BTN.location = (0, 0, TIP_Z + .138 - .005 * p - .003 * o)
     CAM.rotation_euler = (0, 0, cam_turn(t)); CAM.location = (0, 0, TIP_Z + .118 - .004 * o)
     # fail 2: the pen tips over into a shirt pocket and leaks
