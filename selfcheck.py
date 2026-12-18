@@ -30,12 +30,35 @@ def age_h(iso):
         return None
 
 
+CAUSE_SEP = ' | LIKELY CAUSE:'
+
+
 def alert(title, body, open_it):
+    """Open one Issue per check, and close it when the check passes again.
+
+    2026-12-18 BUG FIX. These Issues promised "This Issue closes itself when the check passes again" and NEVER DID.
+    Eight of them were open on the Doodles checks alone, the oldest from 2026-11-07, two of them saying Doodles had
+    not posted - while Doodles was posting fine.
+
+    The cause: a failing posting check appends the cause to the TITLE (line ~197,
+    `'ALERT: %s has not posted for over a day' % b + _why_not_posting(b)`), and a PASSING check appends nothing.
+    Matching was `i['title'] == title`, so on a pass it looked for the bare title and never found the card that
+    had been opened with the cause attached. It could not close its own Issue. The same mismatch also meant a
+    second failure with a DIFFERENT cause opened a SECOND card instead of reusing the open one, which is why
+    there were two "has not posted" Issues rather than one.
+
+    Fixed by matching on the stable part of the title, before the cause. Closing now works, and a repeat failure
+    updates the existing card instead of stacking a new one.
+    """
+    key = title.split(CAUSE_SEP)[0].strip()
     try:
-        r = sh('gh', 'issue', 'list', '--repo', REPO, '--state', 'open', '--search', title + ' in:title', '--json', 'number,title')
-        found = [i for i in json.loads(r.stdout or '[]') if i['title'] == title]
+        r = sh('gh', 'issue', 'list', '--repo', REPO, '--state', 'open', '--search', key + ' in:title', '--json', 'number,title')
+        found = [i for i in json.loads(r.stdout or '[]') if i['title'].split(CAUSE_SEP)[0].strip() == key]
         if open_it and not found:
             sh('gh', 'issue', 'create', '--repo', REPO, '--title', title, '--body', body)
+        if open_it and found:
+            # same problem, possibly a new cause: comment on the open card rather than opening another one
+            sh('gh', 'issue', 'comment', str(found[0]['number']), '--repo', REPO, '--body', 'Still failing.\n\n' + body)
         if not open_it:
             for i in found:
                 sh('gh', 'issue', 'close', str(i['number']), '--repo', REPO, '--comment', 'Fixed by itself: the check passes again.')
@@ -202,11 +225,24 @@ def main():
     rec('Service probes', not dd, 'all probes fine' if not dd else '; '.join('%s down %dx' % (r['name'], r['down_recent']) for r in dd), 'ALERT: a free service is failing')
     # 12 DOODLES GPU BUDGET (H2): Kaggle free GPU is ~30h/week. 3 stories/day normally; drop to 2 if the last 7 days used > 24h, back to 3 under 18h.
     try:
-        r = sh('gh', 'run', 'list', '--repo', REPO, '--workflow', 'doodles.yml', '--limit', '40', '--json', 'createdAt,updatedAt,status')
+        # 2026-12-18 BUG FIX. This measured `doodles.yml` only - the DIALOGUE builder. Storybook became the live
+        # Doodles builder on 2026-12-15 and check #2 above was repointed to it on 2026-12-17, but THIS check was
+        # not. So since 2026-12-15 the GPU budget has been measuring a workflow that was no longer the channel's,
+        # and #523's "29.9 h in 7 days" described the old builder. Parking doodles.yml this afternoon would have
+        # made it worse in a quiet way: this check would read 0 h, auto-raise the cap, and report fine for ever
+        # while the live builder's GPU use went completely unwatched - and I had just doubled that builder to two
+        # runs a day. Now it measures every Doodles builder, live or parked, so unparking one cannot hide it.
         mins = 0.0
-        for x in json.loads(r.stdout or '[]'):
-            c = datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')); u = datetime.datetime.fromisoformat(x['updatedAt'].replace('Z', '+00:00'))
-            if (NOW - c).total_seconds() <= 7 * 86400 and x.get('status') == 'completed': mins += (u - c).total_seconds() / 60
+        for _wf in ('doodles-storybook.yml', 'doodles.yml'):
+            r = sh('gh', 'run', 'list', '--repo', REPO, '--workflow', _wf, '--limit', '40', '--json', 'createdAt,updatedAt,status')
+            for x in json.loads(r.stdout or '[]'):
+                c = datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')); u = datetime.datetime.fromisoformat(x['updatedAt'].replace('Z', '+00:00'))
+                if (NOW - c).total_seconds() <= 7 * 86400 and x.get('status') == 'completed': mins += (u - c).total_seconds() / 60
+        # NOTE 2026-12-18: this cap writes guard.json['doodles_count'], which is the COUNT INPUT OF THE PARKED
+        # doodles.yml. The live storybook builder has no count input; its rate is its two cron lines and its
+        # STORIES_PER_DAY guard. So the number below throttles nothing today. Left in place rather than removed,
+        # because it works the moment doodles.yml is unparked. Recorded here so the next reader is not misled by
+        # a cap that looks live and is not.
         g = jl('publish/guard.json', {}); cap = int(g.get('doodles_count', 3)); new = cap
         if mins > 24 * 60: new = 2
         elif mins < 18 * 60: new = 3
