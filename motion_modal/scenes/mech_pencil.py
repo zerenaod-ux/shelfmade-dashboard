@@ -76,8 +76,16 @@ SHOTS = {
 PLAN = beat_plan(at, ORDER, END)
 
 
+# 2026-12-18. SAME EMPTY OPENING AS click_pen, measured the same way and fixed the same way.
+# Beat table from the build log: `tube` runs 0.35-5.68 s. So the old cues landed at
+#     LEADP .25 -> 1.68 s      BAR .5 -> 3.02 s
+# and frame 20 (0.83 s) was rendered and LOOKED AT: an empty, out-of-focus desk corner. Nothing on screen.
+# Moved to the front of the beat, same order, same effect:
+#     LEADP .06 -> 0.67 s      BAR .12 -> 0.99 s
+# This was flagged on 2026-12-18 but deliberately NOT changed until it had been rendered and seen, because the
+# click_pen work had already produced three wrong guesses that day.
 def update(t):
-    show(BAR, pop(t, at('tube', .5))); show(LEADP, pop(t, at('tube', .25)))
+    show(BAR, pop(t, at('tube', .12))); show(LEADP, pop(t, at('tube', .06)))
     tip, clutch, op, press = state(t)
     j = jaws_on(t); show(CL, j); show(RING, pop(t, at('jaws', .75)))
     show(BTN, pop(t, at('click', .05))); show(SPR, pop(t, at('rubber', .55)), (1, 1, 1 - .25 * press))
