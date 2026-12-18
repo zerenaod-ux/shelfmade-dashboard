@@ -48,7 +48,16 @@ class ActionBeatPacing(unittest.TestCase):
    with patch.dict(os.environ,{'DOODLES_SPLIT':'1','MODAL_TOKEN_ID':'x'}):
     r=prepare(p)
    self.assertEqual(r['action_beats_expected'],18.0)   # six action shots, 3 s each (2026-12-13);self.assertFalse(r['changed'])
+   # 2026-12-18. RAISING THE FLOOR TO 40 s CHANGED THIS CASE, AND IT IS AN OPERATIONAL RISK, NOT A TEST DETAIL.
+   # An action story carries 45-58 words. Its talk alone measures about 23.5 s. It only reaches 40-60 s because
+   # up to six 3-second action beats (18 s) are added, and those beats are GENERATED ON THE GPU. With no Modal
+   # token the beats are not counted, so talk alone must carry the whole video - and 23.5 s is now below the
+   # 40 s floor, so the story is HELD instead of built. Under the old 22 s floor it built as a 23.5 s video.
+   # Consequence: with no GPU, action stories cannot post at all. The owner's standing rule is to keep posting,
+   # so the fix is for the writer to fall back to the pure-conversation form (95-115 words, no GPU needed,
+   # lands at 40-60 s on talk alone) whenever the GPU is unavailable. Flagged to the owner 2026-12-18.
    with patch.dict(os.environ,{'MODAL_TOKEN_ID':''}):
-    self.assertEqual(prepare(p)['action_beats_expected'],0.)   # no Modal: no action beats are counted
+    with self.assertRaises(ValueError):   # held: an action story without its GPU beats is under the 40 s floor
+     prepare(p)
 
 if __name__=='__main__':unittest.main()

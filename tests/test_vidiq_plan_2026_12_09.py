@@ -139,10 +139,18 @@ class DoodlesShorts(unittest.TestCase):
     def setUp(self):
         sys.path.insert(0, str(ROOT / 'doodles_engine'))
 
-    def test_short_length_is_22_to_40_seconds_and_60_to_72_words(self):
+    def test_short_length_is_40_to_60_seconds_and_95_to_115_words(self):
+        """2026-12-18: THIS TEST USED TO ASSERT 22-40 s AND 60-72 WORDS. That decision is reversed.
+
+        It came from a Dec 9 vidIQ note that 66-second Shorts kept only 18-27% of viewers. That figure is
+        RETENTION PERCENT, not views. Read off the live channel on Dec 18: every video past 200 views is about
+        66 s (277, 267, 236), and every Short since the Dec 11 switch to 22-40 s got under 10 views. The short
+        format kept a higher percentage of a vanished audience. Owner's call: 40-60 s for both story kinds.
+        The old assertion is kept in this docstring on purpose, so the reversal is on the record.
+        """
         import dialogue_quality as q
-        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (22.0, 60.0, 60, 72))   # 2026-12-13 owner: up to 60 s
-        self.assertEqual(q.POLICY, 'short-feeling-v1')
+        self.assertEqual((q.MIN_SECONDS, q.MAX_SECONDS, q.MIN_WORDS, q.MAX_WORDS), (40.0, 60.0, 95, 115))
+        self.assertEqual(q.POLICY, 'full-length-v1')
 
     def test_writer_asks_for_feeling_hook_feeling_title_and_sendable_end(self):
         src = (ROOT / 'doodles_engine/story_writer.py').read_text()

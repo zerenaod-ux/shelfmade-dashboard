@@ -3,3 +3,20 @@
 Read and follow PRIVACY-RULES.md before any change (owner rule, 2026-12-16). Run its check before every push to a public repo. New docs go to the private docs repo.
 
 Docs and the work log live in the PRIVATE repo zerenaod-ux/studio-private (moved 2026-12-16). Never add docs here.
+
+## Notes rule (owner, 2026-12-18) — NON-NEGOTIABLE
+
+Every change updates its notes IN THE SAME CHANGE. Not afterwards, not in a follow-up commit.
+A note that outlived the thing it described is a lie the next person acts on.
+
+What this cost us, and why the rule exists: a Dec 9 note said 66-second Doodles Shorts kept only 18-27% of
+viewers. That is RETENTION PERCENT, not views. The length was cut to 22-40 s on the strength of it, views
+fell from 277 to single digits, and the note was never revisited. On Dec 18 it was still being quoted back
+to the owner as a reason not to go longer. The code was not wrong. The note was simply old, and nobody
+had written down what happened next.
+
+So, with every change:
+  1. Update the note or doc that the change makes untrue, in the same edit.
+  2. Write the NUMBER and the DATE the decision rests on, and say which metric it is (views? retention?
+     watch time?). A bare percentage with no metric named is how this went wrong.
+  3. When a past decision turns out to be wrong, say so in the note. Do not quietly overwrite it.

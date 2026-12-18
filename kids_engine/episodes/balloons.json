@@ -1,0 +1,193 @@
+{
+ "episode": "balloons",
+ "title": "Tikka Saves the Balloons | Learn Colors and Count to 4",
+ "lesson": "colors red, yellow, blue, green; counting 1 to 4; matching",
+ "voice": "af_bella",
+ "speed": 0.86,
+ "beats": [
+  {
+   "action": "hello",
+   "say": "Hi, friends! I'm Tikka, the little tow truck. Beep, beep!",
+   "hold": 0.6
+  },
+  {
+   "action": "tree",
+   "say": "Oh no! Look up. Four balloons are stuck in the tall tree.",
+   "hold": 0.6
+  },
+  {
+   "action": "hook",
+   "say": "Let's help them come down. Ready? Here comes my hook!",
+   "hold": 0.4
+  },
+  {
+   "action": "red",
+   "say": "This balloon is red. Red! Can you say red?",
+   "hold": 1.8
+  },
+  {
+   "action": "red2",
+   "say": "Red, like a juicy apple.",
+   "hold": 0.6
+  },
+  {
+   "action": "yellow",
+   "say": "Here comes the next one. This balloon is yellow. Yellow! Can you say yellow?",
+   "hold": 1.8
+  },
+  {
+   "action": "yellow2",
+   "say": "Yellow, like the warm sunshine.",
+   "hold": 0.6
+  },
+  {
+   "action": "blue",
+   "say": "One more. This balloon is blue. Blue! Can you say blue?",
+   "hold": 1.8
+  },
+  {
+   "action": "blue2",
+   "say": "Blue, like the big sky.",
+   "hold": 0.6
+  },
+  {
+   "action": "green",
+   "say": "And the last one. This balloon is green. Green! Can you say green?",
+   "hold": 1.8
+  },
+  {
+   "action": "green2",
+   "say": "Green, like the soft grass.",
+   "hold": 0.8
+  },
+  {
+   "action": "count",
+   "say": "Now let's count them together.",
+   "hold": 0.5
+  },
+  {
+   "action": "n1",
+   "say": "One.",
+   "hold": 0.5
+  },
+  {
+   "action": "n2",
+   "say": "Two.",
+   "hold": 0.5
+  },
+  {
+   "action": "n3",
+   "say": "Three.",
+   "hold": 0.5
+  },
+  {
+   "action": "n4",
+   "say": "Four! Four balloons!",
+   "hold": 0.8
+  },
+  {
+   "action": "boxes",
+   "say": "Each balloon wants to go home to its box. Let's match the colors!",
+   "hold": 0.6
+  },
+  {
+   "action": "mred",
+   "say": "Red goes in the red box.",
+   "hold": 0.7
+  },
+  {
+   "action": "myellow",
+   "say": "Yellow goes in the yellow box.",
+   "hold": 0.7
+  },
+  {
+   "action": "mblue",
+   "say": "Blue goes in the blue box.",
+   "hold": 0.7
+  },
+  {
+   "action": "mgreen",
+   "say": "And green goes in the green box.",
+   "hold": 0.8
+  },
+  {
+   "action": "quiz",
+   "say": "Now let's play a little game. I point, and you say the color!",
+   "hold": 0.5
+  },
+  {
+   "action": "q1",
+   "say": "What color is this box?",
+   "hold": 2.2
+  },
+  {
+   "action": "a1",
+   "say": "Yellow! Great job!",
+   "hold": 0.6
+  },
+  {
+   "action": "q2",
+   "say": "And this one?",
+   "hold": 2.2
+  },
+  {
+   "action": "a2",
+   "say": "Green! You are so smart!",
+   "hold": 0.6
+  },
+  {
+   "action": "q3",
+   "say": "What color is this box?",
+   "hold": 2.2
+  },
+  {
+   "action": "a3",
+   "say": "Red! Wonderful!",
+   "hold": 0.6
+  },
+  {
+   "action": "q4",
+   "say": "And the last one?",
+   "hold": 2.2
+  },
+  {
+   "action": "a4",
+   "say": "Blue! You got them all!",
+   "hold": 0.8
+  },
+  {
+   "action": "chant",
+   "say": "Red, yellow, blue and green. The happiest colors I have seen!",
+   "hold": 0.5
+  },
+  {
+   "action": "chant2",
+   "say": "Red, yellow, blue and green. The happiest colors I have seen!",
+   "hold": 0.8
+  },
+  {
+   "action": "cheer",
+   "say": "Red, yellow, blue, and green. We did it! Hooray!",
+   "hold": 1.2
+  },
+  {
+   "action": "bye",
+   "say": "Thank you for helping me today. See you next time, friends. Beep, beep!",
+   "hold": 1.4
+  }
+ ],
+ "shorts": [
+  {
+   "name": "short1",
+   "from": "hello",
+   "to": "yellow2",
+   "title": "Can You Say These Colors? Tikka the Tow Truck"
+  },
+  {
+   "name": "short2",
+   "from": "quiz",
+   "to": "a4",
+   "title": "Color Game With Tikka the Tow Truck"
+  }
+ ]
+}

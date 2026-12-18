@@ -2,9 +2,14 @@ name: doodles
 on:
   push:
     paths: ['publish/doodles.trigger']   # on-demand single-short check; scheduled runs keep three
-  schedule:
-    - cron: '37 7 * * *'   # 1:30 AM Chicago (CST)
-    - cron: '37 19 * * *'  # 1:37 PM Chicago: same-day retry, runs only if the morning Kaggle stage failed
+  # PARKED 2026-12-18 (owner, by voice). This is the DIALOGUE/ACTION builder. STORYBOOK is the live format since
+  # 2026-12-15, and all three were firing on timers at once, which is how the wrong format got described to the
+  # owner. Nothing here is deleted: the code, the inputs and workflow_dispatch all still work, so a manual run or
+  # an unpark is one step. To unpark, uncomment the two lines below AND change the LIVE line at the top of
+  # studio-private/shelfmade-dashboard/docs/DOODLES-FORMATS.md in the same edit.
+  # schedule:
+  #   - cron: '37 7 * * *'   # 1:30 AM Chicago (CST)
+  #   - cron: '37 19 * * *'  # 1:37 PM Chicago: same-day retry, runs only if the morning Kaggle stage failed
   workflow_dispatch:
     inputs:
       count:
