@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
+      verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
 permissions: {contents: write}
 concurrency: {group: yt-mindlore-shorts, cancel-in-progress: false}
 jobs:
@@ -24,6 +25,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
           LIVE: ${{ inputs.live || '0' }}
+          VERIFY: ${{ inputs.verify || '0' }}
         run: python3 tools/yt_mindlore.py
       - name: Save what was booked
         if: ${{ inputs.live == '1' }}

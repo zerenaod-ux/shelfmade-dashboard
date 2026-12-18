@@ -105,8 +105,36 @@ def free_slots(state, now, want):
     return out
 
 
+def verify(access, state):
+    """Ask YouTube what it actually holds, rather than trusting our own state file.
+
+    2026-12-17: the upload call returns a video id, which proves the upload landed but NOT that the publishAt
+    time stuck. This reads each booking back from YouTube and prints its real privacyStatus and publishAt.
+    """
+    ids = [v['video'] for v in state.get('done', {}).values() if v.get('video')]
+    if not ids:
+        print('nothing booked to verify'); return
+    ok = bad = 0
+    for i in range(0, len(ids), 50):
+        chunk = ','.join(ids[i:i + 50])
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=' + chunk,
+                  headers={'Authorization': 'Bearer ' + access}) as r:
+            items = json.load(r).get('items', [])
+        for it in items:
+            st = it['status']; pub = st.get('publishAt')
+            when = (datetime.datetime.fromisoformat(pub.replace('Z', '+00:00')).astimezone(TZ).strftime('%a %d %b %H:%M')
+                    if pub else '-')
+            good = st.get('privacyStatus') == 'private' and pub
+            ok, bad = ok + bool(good), bad + (not good)
+            print('  %s  %-18s  %-9s  %s' % ('OK ' if good else 'BAD', when, st.get('privacyStatus'),
+                                             it['snippet']['title'][:48]))
+    print('VERIFIED %d scheduled, %d not as expected' % (ok, bad))
+
+
 def main():
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
+    if os.environ.get('VERIFY') == '1':
+        verify(token(), state); return
     now = datetime.datetime.now(datetime.timezone.utc)
     booked_ahead = sum(1 for v in state.get('done', {}).values()
                        if (v.get('due') or '') > now.strftime('%Y-%m-%dT%H:%M:%S'))
