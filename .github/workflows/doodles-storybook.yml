@@ -4,6 +4,10 @@ name: doodles-storybook
 on:
   schedule:
     - cron: '17 8 * * *'    # 2:17 AM CT
+    # 2026-12-18 owner said yes to TWO Doodles videos a day, so there is a second build. The posting side was
+    # fixed in the same change (yt-doodles-shorts.yml, straight to YouTube instead of Buffer, slots 12:00 and
+    # 21:00 Chicago) - a second build with the old one-a-day posting cap would only have stacked up videos.
+    - cron: '17 14 * * *'   # 8:17 AM CT, the day's second story
   workflow_dispatch:
     inputs:
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
@@ -14,7 +18,10 @@ permissions:
 concurrency: {group: doodles-storybook, cancel-in-progress: false}
 jobs:
   # 2026-12-17: kick.py now starts this run when GitHub skips the 2:17 AM timer; if GitHub's own late timer fires after
-  # that, skip it so the day gets one story, not two. Manual runs always go ahead.
+  # that, skip it. Manual runs always go ahead.
+  # 2026-12-18: the day's limit is now TWO stories, not one (owner). This guard used to skip any scheduled run when
+  # ANY successful run existed today, so adding the second timer alone would have changed nothing - the 8:17 AM run
+  # would have been skipped every single day by the 2:17 AM one. The cap is what had to move, not just the schedule.
   once:
     runs-on: ubuntu-latest
     outputs:
@@ -28,7 +35,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             n=$(gh api "repos/${{ github.repository }}/actions/workflows/doodles-storybook.yml/runs?per_page=20&created=>=$(date -u +%Y-%m-%d)" \
                 --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.conclusion == "success" or .status == "in_progress" or .status == "queued"))] | length' || echo 0)
-            [ "${n:-0}" -gt 0 ] && go=0 && echo "a story run already happened today, skipping this late timer"
+            [ "${n:-0}" -ge "${STORIES_PER_DAY:-2}" ] && go=0 && echo "already $n story runs today (limit ${STORIES_PER_DAY:-2}), skipping this late timer"
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
   make:

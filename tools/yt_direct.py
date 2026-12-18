@@ -35,6 +35,19 @@ BRANDS = {
                   'approved': 'publish/approved.json', 'buffer_state': 'publish/state.json',
                   'state': 'data/shelfmade/yt-api-state.json', 'slots': ((12, 0), (21, 0)),
                   'tail': '\n\n#shelfmade #books #reading #Shorts'},
+    # 2026-12-18 owner: "yes" to two Doodles videos a day. Doodles was still on Buffer for YouTube and therefore
+    # still stuck on ONE post a day by the global DAILY_MAX cap added 2026-12-16 - the cap that came from Buffer
+    # refusing a second post on a DIFFERENT channel. MindLore and How It Ticks were moved off Buffer for exactly
+    # this; Doodles was missed. The channel's own direct-upload credentials already exist and are already proven:
+    # YT_REFRESH_TOKEN_DOODLES has been uploading Doodles FULL videos through yt_publish.py. Same channel, same
+    # token, so nothing new had to be authorised.
+    # Slots: 12:00 and 21:00 Chicago. 12:00 is where its one daily post already goes (18:00 UTC, 11 of the last 14
+    # bookings). 21:00 is the second slot, matching the evening slot MindLore and ShelfMade both use. NOT claimed
+    # to be optimal for this channel: no slot study has been run for Doodles, unlike MindLore's on 2026-12-12.
+    'doodles':   {'channel': 'UCETrxRe0L8j8_fWRERAP-7w', 'token': 'YT_REFRESH_TOKEN_DOODLES',
+                  'approved': 'publish/approved-doodles.json', 'buffer_state': 'publish/state-doodles.json',
+                  'state': 'data/doodles/yt-api-state.json', 'slots': ((12, 0), (21, 0)),
+                  'tail': '\n\n#animationdoodles #comedy #cartoon #Shorts'},
 }
 BRAND = os.environ.get('BRAND', 'mindlore')
 if BRAND not in BRANDS:

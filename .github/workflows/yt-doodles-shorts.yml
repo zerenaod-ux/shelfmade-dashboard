@@ -1,0 +1,41 @@
+name: yt-doodles-shorts
+# Animation Doodles Shorts straight to YouTube, scheduled ahead, instead of through Buffer.
+# 2026-12-18 owner said yes to two videos a day. Doodles was still on Buffer for YouTube, so the global
+# DAILY_MAX = {'youtube': 1} cap (publisher.py, added 2026-12-16 after Buffer refused a second post on a
+# DIFFERENT channel) was holding it to one a day. This is the same fix MindLore got on 2026-12-17 and How It
+# Ticks on 2026-12-15. Buffer keeps Instagram and TikTok, which it handles fine.
+# The channel's direct-upload token already existed and was already in use for Doodles FULL videos.
+# Dry run by default. live=1 uploads and schedules. See studio-private docs/DOODLES-FORMATS.md.
+on:
+  schedule:
+    - cron: '25 */6 * * *'   # offset from mindlore (:35) and shelfmade (:45) so the three do not collide
+  workflow_dispatch:
+    inputs:
+      live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
+      verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
+permissions: {contents: write}
+concurrency: {group: yt-doodles-shorts, cancel-in-progress: false}
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+          LIVE: ${{ inputs.live || '0' }}
+          VERIFY: ${{ inputs.verify || '0' }}
+          BRAND: doodles
+        run: python3 tools/yt_direct.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "publisher-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f data/doodles/yt-api-state.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "no state change"; exit 0; }
+          git commit -qm "yt-doodles-shorts: state"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
