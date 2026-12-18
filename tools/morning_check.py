@@ -52,6 +52,17 @@ def posts_today(globs):
     return n
 
 
+def booked_ahead(globs):
+    """Private repos only (the app cannot read their state files): the upcoming post times, nothing else."""
+    now, out = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M'), []
+    for g in globs:
+        for f in glob.glob(g):
+            try: js = json.load(open(f)); done = {**js.get('done', {}), **js.get('shorts', {})}
+            except Exception: continue
+            out += [t for v in done.values() if isinstance(v, dict) for t in [v.get('due') or v.get('at')] if t and t > now]
+    return sorted(out)
+
+
 def own(out, globs):
     repo = os.environ['GITHUB_REPOSITORY']; name = repo.split('/')[1]
     now = datetime.datetime.now(datetime.timezone.utc); since = now - datetime.timedelta(hours=24)
@@ -82,6 +93,7 @@ def own(out, globs):
     st = {'repo': name, 'label': REPOS.get(name, name), 'at': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'runs': len(runs),
           'workflows': len(latest), 'failed': failed, 'stuck': stuck, 'restarted': rerun, 'posts_today': posts_today(globs),
           'ok': not failed and not stuck}
+    if name in ('geary-town', 'Eri-Doodles'): st['booked'] = booked_ahead(globs)   # 2026-12-18: posting plan in the app
     json.dump(st, open(out, 'w'), indent=1); print(json.dumps(st, indent=1))
 
 

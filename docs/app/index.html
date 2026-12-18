@@ -525,7 +525,12 @@ function apBanner(host){
 
 /* ---------- Home ---------- */
 /* Where each system's booking list and approved list live. How It Ticks reads its own repository. */
-function stateFiles(b){return b.ce?[jget(CE_RAW+'publish/state.json')]:b.s.map(function(f){return jget(RAW+'publish/'+f)})}
+/* 2026-12-18: Shorts booked straight on YouTube (not through Buffer) sit in their own file. Read here once, so Home, Status, the
+   video queue and the posting plan all count them. How It Ticks keeps bare tags there; the app uses tag/platform. */
+var DIRECT={shelfmade:1,mindlore:1,howitticks:1};
+function stateFiles(b){var l=b.ce?[jget(CE_RAW+'publish/state.json')]:b.s.map(function(f){return jget(RAW+'publish/'+f)});
+  if(DIRECT[b.k])l.push(jget(RAW+'data/'+b.k+'/yt-api-state.json').then(function(x){if(!x||!b.ce)return x;var d={};Object.keys(x.done||{}).forEach(function(k){d[k+'/youtube']=x.done[k]});return {done:d}}).catch(function(){return null}));
+  return l}
 function approvedFiles(b){
   if(!b.ce)return b.a.map(function(f){return jget(RAW+'publish/'+f)});
   return [jget(CE_RAW+'data/scenes/review/index.json').then(function(x){if(!x)return null;var it=[];
@@ -566,7 +571,7 @@ function soonCard(b){
     for(var i=1;i<cells.length;i++){cells[i].children[1].textContent='Not used';cells[i].children[2].textContent='13+ apps'}
     hd.textContent='Loading…';
     var CE='https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/';
-    Promise.all([jget(RAW+'data/analytics/gearytown.json'),jget(CE+'data/scenes/kids-queue.json'),jget(CE+'publish/state-kids.json'),jget(CE+'data/scenes/review/index.json'),jget(RAW+'kids_engine/status.json')]).then(function(r){
+    Promise.all([jget(RAW+'data/analytics/gearytown.json'),jget(CE+'data/scenes/kids-queue.json'),jget(CE+'publish/state-kids.json'),jget(CE+'data/scenes/review/index.json'),jget(RAW+'kids_engine/status.json'),jget(RAW+'docs/app/status/morning.json')]).then(function(r){
       var a=r[0]||{},q=(r[1]||{}).done||{},st=(r[2]||{}),idx=(r[3]||{}).items||[],ks=r[4]||{};
       var vids=a.videos||[],views=vids.reduce(function(t,v){return t+(v.views||0)},0);
       big.firstChild.textContent=views.toLocaleString();cells[0].children[1].textContent=(a.subscribers!=null?a.subscribers+' subs':'Connected');
@@ -574,6 +579,8 @@ function soonCard(b){
       var inReview=idx.filter(function(i){return kidsTags[i.tag]&&i.folder!=='saved'&&i.folder!=='delete'}).length+Object.keys(kidsTags).filter(function(t){return !idx.some(function(i){return i.tag===t})}).length;
       var now=new Date().toISOString(),done=st.done||{},sched=0,posted=0;Object.keys(done).forEach(function(k){if(done[k].due>now)sched++;else posted++});
       var fail=Object.keys(st.failed||{}).length;
+      // 2026-12-18: Geary posts through the YouTube API; the Buffer list above is retired and always said 0 scheduled
+      var gb=(((r[5]||{}).systems||[]).filter(function(x){return x.repo==='geary-town'})[0]||{}).booked;if(gb){sched=gb.filter(function(t){return Date.parse(t)>Date.now()}).length;posted=vids.length}
       hd.textContent='Waiting for your review '+inReview+' · Scheduled '+sched+' · Posted '+posted+(fail?' · Needs retry '+fail:'')+
         (ks.pilot?' · Latest: '+ks.pilot.title+' ('+ks.pilot.state+')':'')});
   }
@@ -835,8 +842,9 @@ function loadToday(){
       sys.appendChild(el('p','muted','Scanner runs on the Mac: see the Scanner tab.'));c.appendChild(sys);
       // and anything that broke AFTER the morning check (public repos only; same rule: the latest run of a workflow failed)
       var live=el('div','');c.appendChild(live);todayLive(m,live);
-      line(true,(m.posts_today||0)+' post'+(m.posts_today==1?'':'s')+' scheduled today across all channels.','health')}
+    }
     else line(false,'Morning check not run yet today.');
+    var plan=el('div','');c.appendChild(plan);loadPlan(m,plan);   // 2026-12-18 posting plan, all channels
     // 2026-12-16: key reminders (dates only) and the Sunday digest
     var extra=el('div','');c.appendChild(extra);
     Promise.all([jget(RAW+'docs/app/status/keys.json?'+Date.now()).catch(function(){return null}),jget(RAW+'docs/app/status/digest.json?'+Date.now()).catch(function(){return null})]).then(function(a){
@@ -871,6 +879,37 @@ function loadToday(){
         r.appendChild(el('b','',st.length?'★':'○'));r.appendChild(el('span','',n3?('Scanner: '+n3+' alarm'+(n3>1?'s':'')+' graded today'+(st.length?', STRONG: '+st.join(', '):', none STRONG yet')+'.'):'Scanner: no graded alarms yet today.'));
         var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab('scanner')};r.appendChild(b);sl.appendChild(r)}).catch(function(){})}
     box.appendChild(c)});
+}
+/* 2026-12-18 one posting plan for every channel: what goes out today, what is next, and how far ahead each channel is booked.
+   Live from the booking lists (Buffer, direct YouTube, full videos). Geary Town is a private repo: its times come with the
+   morning check. A platform whose last booking is under 24 h away is flagged. Read-only. */
+function loadPlan(m,box){
+  var now=Date.now(),day=function(t){return new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Chicago'})},today=day(now),
+    hm=function(t){return new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})},
+    md=function(t){return new Date(t).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})};
+  var pn={};PL.forEach(function(p){pn[p[0]]=p[1]});
+  Promise.all(BR.map(function(b){
+    if(b.k==='gearytown'){var g=((m&&m.systems)||[]).filter(function(x){return x.repo==='geary-town'})[0];
+      return Promise.resolve(g&&g.booked?{b:b,rows:g.booked.map(function(t){return {t:Date.parse(t),p:'youtube'}}),old:g.posts_today||0}:null)}
+    if(b.soon)return Promise.resolve(null);
+    return Promise.all(stateFiles(b)).then(function(S){var rows=[],ok=S.some(Boolean);
+      S.forEach(function(s){var d=(s&&s.done)||{};Object.keys(d).forEach(function(k){var v=d[k]||{};if(/^SKIPPED/.test(v.remote||'')||v.skipped)return;
+        var full=/full$/.test(k)||/^ce-long-/.test(k),t=Date.parse(v.due||(full&&v.video?v.at:''));if(!t)return;
+        var pm=/(youtube|tiktok|instagram)/.exec(k);rows.push({t:t,p:pm?pm[1]:'youtube',full:full})})});
+      return ok?{b:b,rows:rows}:{b:b,bad:1,rows:[]}})})).then(function(all){
+    all=all.filter(Boolean);box.textContent='';
+    var todays=0,left=0,next=null,low=[],bad=[],det=el('details','');det.style.margin='0 0 8px 26px';det.appendChild(el('summary','muted','Posting plan by channel'));
+    all.forEach(function(c){if(c.bad){bad.push(c.b.n);return}
+      var td=c.rows.filter(function(r){return day(r.t)===today}),n=Math.max(td.length,c.old||0),up=td.filter(function(r){return r.t>now}).length;todays+=n;left+=up;
+      c.rows.forEach(function(r){if(r.t>now&&(!next||r.t<next.t))next={t:r.t,p:r.p,n:c.b.n}});
+      var until=[];PL.forEach(function(p){var l=c.rows.filter(function(r){return r.p===p[0]&&!r.full});if(!l.length)return;
+        var e=Math.max.apply(null,l.map(function(r){return r.t}));if(e<now+864e5)low.push(c.b.n+' on '+p[1]);
+        until.push(p[1]+(e>now?' until '+md(e):' nothing booked'))});
+      var r=el('div','');r.style.margin='6px 0';r.appendChild(el('b','',c.b.n+': '));r.appendChild(el('span','',n+' today'+(up?' ('+up+' still to come)':'')+'. '+(until.join(', ')||'Nothing booked')+'.'));det.appendChild(r)});
+    function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));box.appendChild(r)}
+    row(!bad.length,todays+' post'+(todays===1?'':'s')+' today across all channels, '+left+' still to come.'+(next?' Next: '+next.n+' on '+pn[next.p]+', '+(day(next.t)===today?'':md(next.t)+' ')+hm(next.t)+' CT.':'')+(bad.length?' Could not read: '+bad.join(', ')+'.':''));
+    if(low.length)row(false,'Running low, under a day booked: '+low.join(', ')+'.');
+    box.appendChild(det)}).catch(function(){box.textContent='';box.appendChild(el('p','muted','Posting plan unavailable right now.'))});
 }
 /* 2026-12-17: failures since the morning check, read live from GitHub's public Actions list (no key, 2 calls per Home load).
    A workflow counts only if its LATEST run since the check failed, so one that failed and then passed is not shown. */

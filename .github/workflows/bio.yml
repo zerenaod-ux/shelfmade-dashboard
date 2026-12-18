@@ -27,5 +27,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: bio
+          name: github-pages-${{ github.run_attempt }}   # 2026-12-18: a re-run made a second "github-pages" file and could never pass
       - id: dep
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with: {artifact_name: 'github-pages-${{ github.run_attempt }}'}
+      - if: steps.dep.outcome == 'failure'   # GitHub sometimes cannot see the file it just stored: wait, then try once more
+        run: sleep 45
+      - if: steps.dep.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: {artifact_name: 'github-pages-${{ github.run_attempt }}'}
