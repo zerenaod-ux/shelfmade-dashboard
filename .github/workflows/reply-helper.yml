@@ -51,4 +51,4 @@ jobs:
           git add -f data/doodles/comment_ideas.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "reply helper: handled comments"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done; B=$(git rev-parse --abbrev-ref HEAD); test "$(git rev-parse HEAD)" = "$(git rev-parse origin/$B 2>/dev/null)" || { echo "::error::push failed after every retry - this commit was NOT saved"; exit 1; }

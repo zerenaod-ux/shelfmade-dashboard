@@ -32,4 +32,4 @@ jobs:
           git add -f publish/state-mlfull.json 2>/dev/null || true
           git diff --cached --quiet && { echo "no state change"; exit 0; }
           git commit -qm "yt-publish: state"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done; B=$(git rev-parse --abbrev-ref HEAD); test "$(git rev-parse HEAD)" = "$(git rev-parse origin/$B 2>/dev/null)" || { echo "::error::push failed after every retry - this commit was NOT saved"; exit 1; }
