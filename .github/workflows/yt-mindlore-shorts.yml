@@ -4,8 +4,13 @@ name: yt-mindlore-shorts
 # the YouTube API does not. Same fix How It Ticks got on 2026-12-15. Buffer keeps Instagram and TikTok.
 # Dry run by default. live=1 uploads and schedules.
 on:
+  # 2026-12-18: was every 6 hours, copied along with no reason recorded anywhere. AHEAD=14 is a week of
+  # runway at two a day and the run is idempotent, so extra passes do nothing. What matters is booking soon
+  # after APPROVAL, which is a commit to this brand's approved list. Same change made to Doodles the same day.
+  push:
+    paths: ['publish/approved-mindlore.json']
   schedule:
-    - cron: '35 */6 * * *'
+    - cron: '35 12 * * *'   # once a day, safety net only
   workflow_dispatch:
     inputs:
       live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}

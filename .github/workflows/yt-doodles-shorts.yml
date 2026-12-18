@@ -7,8 +7,18 @@ name: yt-doodles-shorts
 # The channel's direct-upload token already existed and was already in use for Doodles FULL videos.
 # Dry run by default. live=1 uploads and schedules. See studio-private docs/DOODLES-FORMATS.md.
 on:
+  # 2026-12-18, owner asked why this ran every 6 hours and told me to investigate rather than defend it.
+  # Answer: there was no reason. The 6-hour cron was copied from yt-mindlore-shorts.yml, and nothing in any doc
+  # or commit ever justified it there either. The facts that settle it:
+  #   - AHEAD=14 bookings, which is a WEEK of runway at two a day. Missing a booking pass costs nothing, because
+  #     the next week is already scheduled on YouTube.
+  #   - the run is idempotent: it books only what is unbooked, so extra passes do nothing but spend a runner.
+  # So polling 4x a day was never the right shape. What actually matters is booking a Short SOON AFTER IT IS
+  # APPROVED, not at a fixed hour. Approval is a commit to publish/approved-doodles.json, so that is the trigger.
+  push:
+    paths: ['publish/approved-doodles.json']   # book within a minute of approval, instead of up to 6 hours later
   schedule:
-    - cron: '25 */6 * * *'   # offset from mindlore (:35) and shelfmade (:45) so the three do not collide
+    - cron: '25 11 * * *'   # 5:25 AM CT, once a day, purely as a safety net if a push trigger is ever missed
   workflow_dispatch:
     inputs:
       live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
