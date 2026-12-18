@@ -1,0 +1,37 @@
+name: yt-shelfmade-shorts
+# ShelfMade Shorts straight to YouTube, scheduled ahead, instead of through Buffer.
+# 2026-12-17 owner: "There should be two video per day." Buffer caps this channel at one YouTube post a day;
+# the YouTube API does not. Same fix How It Ticks got on 2026-12-15. Buffer keeps Instagram and TikTok.
+# Dry run by default. live=1 uploads and schedules.
+on:
+  schedule:
+    - cron: '45 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
+      verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
+permissions: {contents: write}
+concurrency: {group: yt-shelfmade-shorts, cancel-in-progress: false}
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
+          LIVE: ${{ inputs.live || '0' }}
+          VERIFY: ${{ inputs.verify || '0' }}
+          BRAND: shelfmade
+        run: python3 tools/yt_direct.py
+      - name: Save what was booked
+        if: ${{ inputs.live == '1' }}
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -f data/shelfmade/yt-api-state.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "shelfmade: booked Shorts on YouTube"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done

@@ -26,7 +26,8 @@ jobs:
           YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
           LIVE: ${{ inputs.live || '0' }}
           VERIFY: ${{ inputs.verify || '0' }}
-        run: python3 tools/yt_mindlore.py
+          BRAND: mindlore
+        run: python3 tools/yt_direct.py
       - name: Save what was booked
         if: ${{ inputs.live == '1' }}
         run: |

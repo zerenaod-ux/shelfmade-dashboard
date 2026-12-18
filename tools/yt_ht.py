@@ -88,7 +88,7 @@ def schedule_long(access, state, now):
         print('SCHEDULED FULL', item['tag'], due, title)
 
 
-SLOTS = ((12, 30), (16, 30)); AHEAD = 6
+SLOTS = ((12, 30), (16, 30)); AHEAD = 14   # 2026-12-17: was 6 (3 days). 94 approved videos were queued behind a 3-day runway; 14 gives a week.
 
 
 def schedule(access, state, now):

@@ -1,4 +1,4 @@
-"""MindLore Shorts straight to YouTube, scheduled ahead, instead of through Buffer.
+"""Shorts straight to YouTube, scheduled ahead, instead of through Buffer. Brand chosen by BRAND env.
 
 2026-12-17, owner: "There should be two video per day."
 MindLore was already configured for two YouTube slots (17:00 and 21:00 Chicago, chosen on 2026-12-12 for best
@@ -24,15 +24,31 @@ import datetime, json, os, sys, tempfile, urllib.error, urllib.parse, urllib.req
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-CHANNEL = 'UC0HKWwSPFOSG12--0dtp5Zw'
-STATE = Path('data/mindlore/yt-api-state.json')
-APPROVED = Path('publish/approved-mindlore.json')
-BUFFER_STATE = Path('publish/state-mindlore.json')
-SLOTS = ((17, 0), (21, 0))
-AHEAD = 14                      # bookings held open at once: a week at two a day
+# 2026-12-17: generalised from the MindLore-only version so ShelfMade reuses it rather than a second copy.
+# Slots are each brand's own, already chosen from its best median views (posting-slots*.json).
+BRANDS = {
+    'mindlore': {'channel': 'UC0HKWwSPFOSG12--0dtp5Zw', 'token': 'YT_REFRESH_TOKEN_MINDLORE',
+                 'approved': 'publish/approved-mindlore.json', 'buffer_state': 'publish/state-mindlore.json',
+                 'state': 'data/mindlore/yt-api-state.json', 'slots': ((17, 0), (21, 0)),
+                 'tail': '\n\n#mindlore #psychology #mindset #Shorts'},
+    'shelfmade': {'channel': 'UCI4dLh_Uz4HrNq7NOetzbxQ', 'token': 'YT_REFRESH_TOKEN_SHELFMADE',
+                  'approved': 'publish/approved.json', 'buffer_state': 'publish/state.json',
+                  'state': 'data/shelfmade/yt-api-state.json', 'slots': ((12, 0), (21, 0)),
+                  'tail': '\n\n#shelfmade #books #reading #Shorts'},
+}
+BRAND = os.environ.get('BRAND', 'mindlore')
+if BRAND not in BRANDS:
+    raise SystemExit('unknown BRAND %r, expected one of %s' % (BRAND, sorted(BRANDS)))
+C = BRANDS[BRAND]
+CHANNEL = C['channel']
+STATE = Path(C['state'])
+APPROVED = Path(C['approved'])
+BUFFER_STATE = Path(C['buffer_state'])
+SLOTS = C['slots']
+AHEAD = int(os.environ.get('AHEAD', '14'))   # bookings held open at once: a week at two a day
 TZ = ZoneInfo('America/Chicago')
 LIVE = os.environ.get('LIVE') == '1'
-DESC_TAIL = '\n\n#mindlore #psychology #mindset #Shorts'
+DESC_TAIL = C['tail']
 
 
 def http(url, data=None, headers=None, method=None, timeout=300):
@@ -44,14 +60,14 @@ def http(url, data=None, headers=None, method=None, timeout=300):
 
 def token():
     body = urllib.parse.urlencode({'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
-                                   'refresh_token': os.environ['YT_REFRESH_TOKEN_MINDLORE'], 'grant_type': 'refresh_token'}).encode()
+                                   'refresh_token': os.environ[C['token']], 'grant_type': 'refresh_token'}).encode()
     with http('https://oauth2.googleapis.com/token', body, {'Content-Type': 'application/x-www-form-urlencoded'}) as r:
         access = json.load(r)['access_token']
     # never upload to the wrong channel: the same Google app serves every brand
     with http('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', headers={'Authorization': 'Bearer ' + access}) as r:
         got = [i['id'] for i in json.load(r).get('items', [])]
     if got != [CHANNEL]:
-        raise SystemExit('key is not MindLore (got %s, expected %s)' % (got, CHANNEL))
+        raise SystemExit('key is not %s (got %s, expected %s)' % (BRAND, got, CHANNEL))
     return access
 
 
@@ -140,7 +156,7 @@ def main():
                        if (v.get('due') or '') > now.strftime('%Y-%m-%dT%H:%M:%S'))
     todo = waiting()
     room = max(0, AHEAD - booked_ahead)
-    print('waiting %d | already booked ahead %d | room for %d' % (len(todo), booked_ahead, room))
+    print('%s: waiting %d | already booked ahead %d | room for %d' % (BRAND, len(todo), booked_ahead, room))
     if not todo or not room:
         print('nothing to do'); return
     slots = free_slots(state, now, room)
@@ -148,7 +164,7 @@ def main():
     for item, due in zip(todo[:room], slots):
         tag = item['id']; title = item['title']
         desc = (item.get('text') or title)
-        if '#mindlore' not in desc.lower():
+        if DESC_TAIL.split()[0].lower() not in desc.lower():
             desc = desc + DESC_TAIL
         local = datetime.datetime.fromisoformat(due.replace('Z', '+00:00')).astimezone(TZ).strftime('%a %d %b %H:%M')
         print('%s  %s  %s' % (local, tag, title[:60]))
