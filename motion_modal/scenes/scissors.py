@@ -70,7 +70,13 @@ def update(t):
     apart = span(t, at('fail_slide', .3), at('fail_slide', .6)) * (1 - span(t, at('pivot', .05), at('pivot', .4)))
     A.location = (.02 * apart, .04 * apart, .0016 + .002 * apart); B.location = (.02 * apart, -.045 * apart, -.0016 - .03 * apart)
     A.rotation_euler = (math.radians(-25) * apart, 0, math.radians(ang)); B.rotation_euler = (math.radians(30) * apart, 0, -math.radians(ang))
-    for g in (A, B): show(g, pop(t, at('blades', .15)))
+    # 2026-12-18. SAME EMPTY OPENING as click_pen and mech_pencil. Beat table: `blades` runs 0.35-5.66 s, so
+    # .15 put the blades on screen at 1.15 s and frame 20 (0.83 s) was EMPTY.
+    # It looked worse here than in the other two and I first called it a camera fault, "seeing past the set".
+    # WRONG, and the render disproved it: frame 65 shows the blades tight and sharp. This scene's backdrop is
+    # near-black by design (studio(..., back=(.05,.05,.06))), so an empty frame reads as black rather than as a
+    # beige desk. Same cause, different-looking symptom. Checking frame 65 is what settled it.
+    for g in (A, B): show(g, pop(t, at('blades', .04)))   # 0.56 s
     show(SCREW, pop(t, at('pivot', .4)))
     # the cardboard: bends in fail 1, sits near the tips, then slides deep toward the hinge
     x = card_x(t); show(CARDG, pop(t, at('blades', .5)))
