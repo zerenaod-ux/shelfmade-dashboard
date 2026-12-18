@@ -82,10 +82,15 @@ PLAN = beat_plan(at, ORDER, END)
 # and frame 20 (0.83 s) was rendered and LOOKED AT: an empty, out-of-focus desk corner. Nothing on screen.
 # Moved to the front of the beat, same order, same effect:
 #     LEADP .06 -> 0.67 s      BAR .12 -> 0.99 s
+# THEN CORRECTED, after looking at the re-render. That first attempt put the LEAD on screen before the
+# BARREL, and frame 20 showed a thin black stick floating in mid-air with no pencil around it. Not empty
+# any more, but meaningless. The barrel is the object a viewer recognises, so it has to lead:
+#     BAR .04 -> 0.56 s       LEADP .12 -> 0.99 s
+# The lead then slides into a pencil that is already there, which is what the narration describes.
 # This was flagged on 2026-12-18 but deliberately NOT changed until it had been rendered and seen, because the
 # click_pen work had already produced three wrong guesses that day.
 def update(t):
-    show(BAR, pop(t, at('tube', .12))); show(LEADP, pop(t, at('tube', .06)))
+    show(BAR, pop(t, at('tube', .04))); show(LEADP, pop(t, at('tube', .12)))
     tip, clutch, op, press = state(t)
     j = jaws_on(t); show(CL, j); show(RING, pop(t, at('jaws', .75)))
     show(BTN, pop(t, at('click', .05))); show(SPR, pop(t, at('rubber', .55)), (1, 1, 1 - .25 * press))
