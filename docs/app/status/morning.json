@@ -1,21 +1,27 @@
 {
- "at": "2026-12-18 10:30 CT",
+ "at": "2026-12-18 14:11 CT",
  "day": "2026-12-18",
- "ok": true,
+ "ok": false,
  "restarted": 0,
  "posts_today": 21,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-18T16:30:48Z",
-   "runs": 250,
-   "workflows": 44,
-   "failed": [],
+   "at": "2026-12-18T20:11:37Z",
+   "runs": 246,
+   "workflows": 45,
+   "failed": [
+    {
+     "workflow": "yt-doodles-shorts",
+     "when": "2026-12-18 20:02 UTC",
+     "note": "not restarted (posts, tests or paid renders are never re-run)"
+    }
+   ],
    "stuck": [],
    "restarted": [],
    "posts_today": 16,
-   "ok": true
+   "ok": false
   },
   {
    "repo": "content-engine",
@@ -32,14 +38,28 @@
   {
    "repo": "geary-town",
    "label": "Geary Town",
-   "at": "2026-12-18T16:29:49Z",
-   "runs": 29,
+   "at": "2026-12-18T19:56:29Z",
+   "runs": 30,
    "workflows": 7,
    "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 1,
-   "ok": true
+   "ok": true,
+   "booked": [
+    "2026-12-19T13:30:00.000Z",
+    "2026-12-19T17:30:00.000Z",
+    "2026-12-19T21:40:00.000Z",
+    "2026-12-20T17:30:00.000Z",
+    "2026-12-21T13:30:00.000Z",
+    "2026-12-21T17:30:00.000Z",
+    "2026-12-21T21:40:00.000Z",
+    "2026-12-22T17:30:00.000Z",
+    "2026-12-23T13:30:00.000Z",
+    "2026-12-23T17:30:00.000Z",
+    "2026-12-23T21:40:00.000Z",
+    "2026-12-24T17:30:00.000Z"
+   ]
   },
   {
    "repo": "Eri-Doodles",
