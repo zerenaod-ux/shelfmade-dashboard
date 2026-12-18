@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T19:50:23+00:00",
+ "at": "2026-12-18T17:51:45+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -15,12 +15,12 @@
   {
    "name": "Alerts",
    "level": "bad",
-   "text": "6 open: ALERT: Doodles daily run not succeeding; ALERT: approved videos missing from the ; ALERT: Doodles using too much free GPU"
+   "text": "4 open: ALERT: Doodles using too much free GPU; ALERT: Kaggle GPU failing (Doodles pause; ALERT: doodles has not posted for over a"
   },
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 2 days ago"
+   "text": "weekly key test success, 3 days ago"
   },
   {
    "name": "Doodles stories",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "1 videos open (autopilot clears them when ON)"
+   "text": "0 videos open (autopilot clears them when ON)"
   }
  ]
 }
