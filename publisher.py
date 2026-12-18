@@ -123,6 +123,13 @@ def backup_old(state, q, now, ct):
     return n
 
 
+def direct_youtube():
+    """Shorts tools/yt_direct.py already booked straight on YouTube: ({post id}, [due times]). 2026-12-18: both posters read
+    the same approved list, so without this Buffer would post the same Short to YouTube a second time."""
+    done = load(B / 'data' / BRAND / 'yt-api-state.json', {}).get('done') or {}
+    return set(done), [v['due'] for v in done.values() if isinstance(v, dict) and v.get('due')]
+
+
 def main():
     q = load(B / 'publish' / 'queue.json', {'items': []}) if BRAND == 'shelfmade' else {'items': []}
     q['items'] = list(q.get('items', [])) + list(load(B / 'publish' / ('approved%s.json' % SUF), {'items': []}).get('items', []))
@@ -131,7 +138,8 @@ def main():
         _t = (_i.get('platform'), _i.get('title'), _i.get('text'))
         if _t in _k and not _i.get('due_at'): continue   # a re-post (due_at) repeats a failed post on purpose
         _k.add(_t); _u.append(_i)
-    q['items'] = _u
+    _direct, _direct_due = direct_youtube()
+    q['items'] = [i for i in _u if i['id'] not in _direct]
     state = load(STATE, {'done': {}})
     try:
         import guard
@@ -199,7 +207,7 @@ def main():
         waiting = creative_first([i for i in q['items'] if i['platform'] == plat and i['id'] not in state['done']])
         _new = [i for i in waiting if is_creative(i, _ct)]
         if _new and CFG.get('old_style_backup', True): waiting = _new   # old style only when no new-style video waits (backup)
-        taken = taken_all[plat] = set(held[plat])
+        taken = taken_all[plat] = set(held[plat]) | (set(_direct_due) if plat == 'youtube' else set())   # a day booked directly is full
         room = max(0, cap - len(held[plat]))
         for item in waiting[:room]:
             slots = free_slots(plat, taken, now)

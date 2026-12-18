@@ -108,6 +108,9 @@ def waiting():
 
 def free_slots(state, now, want):
     taken = {v.get('due') for v in state.get('done', {}).values() if v.get('due')}
+    # 2026-12-18: times Buffer already holds for this channel's YouTube are taken too (two Shorts were booked for the same minute)
+    held = (json.loads(BUFFER_STATE.read_text()).get('done') or {}) if BUFFER_STATE.is_file() else {}
+    taken |= {v['due'] for k, v in held.items() if 'youtube' in k and isinstance(v, dict) and v.get('due')}
     out = []
     for off in range(0, 40):
         d = (now.astimezone(TZ) + datetime.timedelta(days=off)).date()
