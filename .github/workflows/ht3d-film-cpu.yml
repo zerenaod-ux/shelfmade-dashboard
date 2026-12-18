@@ -117,6 +117,10 @@ jobs:
         with: {name: voice, path: work}
       - uses: actions/download-artifact@v4
         with: {pattern: 'part-*', path: parts, merge-multiple: true}
+      - uses: actions/download-artifact@v4   # 2026-12-18: Blender's full logs, to go ON THE RELEASE (see below)
+        if: always()
+        continue-on-error: true
+        with: {pattern: 'blender-log-*', path: blog, merge-multiple: true}
       - uses: actions/download-artifact@v4
         if: inputs.frames == ''
         continue-on-error: true
@@ -125,7 +129,13 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           cd parts && zip -q ../frames.zip *.png && cd ..
-          gh release create "ht3d-cpucheck-${{ inputs.topic }}-cuts${{ inputs.cuts || 3 }}-${{ github.run_id }}" frames.zip --title "How It Ticks 3D CPU look check ${{ inputs.topic }}" --notes "CPU frames for comparison (not a film)" --prerelease
+          # 2026-12-18. The log was first uploaded as an ARTIFACT. Artifact downloads go through
+          # productionresultssa*.blob.core.windows.net, which this workspace cannot reach (403) - a limit already
+          # written down days ago, and I built the fix with an artifact anyway. RELEASE assets are reachable, so
+          # the log rides on the release. The artifact upload is kept too: it costs nothing and the runner-side
+          # download is what puts the file here.
+          zip -q -j blender-logs.zip blog/*.log 2>/dev/null || true
+          gh release create "ht3d-cpucheck-${{ inputs.topic }}-cuts${{ inputs.cuts || 3 }}-${{ github.run_id }}" frames.zip $(ls blender-logs.zip 2>/dev/null) --title "How It Ticks 3D CPU look check ${{ inputs.topic }}" --notes "CPU frames for comparison (not a film). blender-logs.zip holds Blender's full stdout, including the BEAT TABLE." --prerelease
       - if: inputs.frames == ''
         env: {HT3D_TOPIC: "${{ inputs.topic }}", GH_TOKEN: '${{ github.token }}'}
         run: |
@@ -134,7 +144,8 @@ jobs:
           echo "frames in film: $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/film.mp4) of ${{ needs.voice.outputs.n }}"
           test -f work/motion.json && echo "motion.json ok" || echo "no motion.json: sound falls back to picture motion"
           python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
-          gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
+          zip -q -j blender-logs.zip blog/*.log 2>/dev/null || true   # 2026-12-18: the full-film release referenced this zip but only the look-check step built it
+          gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) $(ls blender-logs.zip 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
 
   next:
     # 2026-12-14: chain the remaining films so only a couple run at once (the free plan shares 20 jobs with the daily runs).

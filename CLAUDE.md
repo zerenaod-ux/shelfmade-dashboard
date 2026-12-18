@@ -34,3 +34,11 @@ The console still shows the same four patterns plus the beat table.
 
 If you add a diagnostic print to a Blender scene script, check it against that grep first, or it will vanish and
 you will spend a build finding out.
+
+### 2026-12-18 addendum: artifacts cannot be read from the agent workspace
+
+Build logs and files meant to be READ here must go on a RELEASE, not an artifact. Artifact downloads resolve to
+productionresultssa*.blob.core.windows.net, which this workspace is not allowed to reach (HTTP 403). Releases are
+reachable. This was already known and written down, and the first version of the Blender-log fix used an artifact
+anyway, costing a build to find out. The artifact upload is kept as well, because the runner-side download is what
+collects the files for the release.
