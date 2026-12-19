@@ -1,4 +1,4 @@
-"""How It Ticks 3D (owner 2026-12-14): narrate a 3D film with the channel voice (since 2026-12-19: Kokoro am_adam mixed with am_fenrir, brightened; was af_heart; free, CPU)
+"""How It Ticks 3D (owner 2026-12-14): narrate a 3D film with the channel voice (since 2026-12-19: Kokoro af_bella, faster and brightened; was af_heart; free, CPU)
 and write timeline.json: when each beat starts and ends. The Blender film and the captions follow this timeline.
 Usage: python tools/ht3d_voice.py SCRIPT.json OUTDIR [ASSET_DIR]
 SCRIPT.json (scripts/ht3d/<topic>.json): {"topic", "title", "beats": [{"action", "say"}, ...]}. Each topic's script
@@ -22,7 +22,12 @@ import os
 # "option 4 ... make this permanent in how it ticks system". Option 4 = Adam mixed with a stronger voice
 # (65% am_adam + 35% am_fenrir), speed 0.90, then pitch up 3%, a presence lift at 3.2 kHz and light compression.
 # Adam alone at 0.81 is parked: HT3D_VOICE=am_adam HT3D_SPEED=0.81 HT3D_FX=0.
-VOICE = os.environ.get('HT3D_VOICE', 'am_adam:0.65+am_fenrir:0.35')
+# 2026-12-19 11:28 AM CT, ten minutes later, owner changed the pick: "Bella ... the same stronger voice, faster and
+# brighter. make this permanent ... since all the videos in how it ticks started with her just we need to fix the speed
+# energy". So: a woman's voice again (the channel's films so far use af_heart, also a woman), Kokoro af_bella, with
+# the same treatment: speed 0.90, pitch up 3%, presence lift, light compression, steady flow.
+# Parked: the Adam + Fenrir mix (HT3D_VOICE='am_adam:0.65+am_fenrir:0.35'), Adam alone, and af_heart.
+VOICE = os.environ.get('HT3D_VOICE', 'af_bella')
 SPEED = float(os.environ.get('HT3D_SPEED', '0.90'))   # measured on click_pen with Adam alone: 0.86 = 3.25 words a second, 0.78 = 2.74
 FX = os.environ.get('HT3D_FX', '1') != '0'
 FX_CHAIN = ('asetrate=24000*1.03,aresample=24000,atempo=1/1.03,equalizer=f=3200:t=q:w=1.0:g=3.5,'

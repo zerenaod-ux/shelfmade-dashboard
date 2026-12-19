@@ -51,14 +51,14 @@ def _say(text, voice, pr):
 
 
 # ---- 2026-12-19: the How It Ticks voice for ShelfMade (owner: "can you make shelfmade to use the same as well the voice").
-# Same recipe as tools/ht3d_voice.py: Kokoro am_adam 65% + am_fenrir 35%, speed 0.90, pitch up 3%, presence lift, light
+# Same recipe as tools/ht3d_voice.py: Kokoro af_bella (first pick that morning was am_adam 65% + am_fenrir 35%), speed 0.90, pitch up 3%, presence lift, light
 # compression. Free, runs on the job's own CPU. Switch: WB_VOICE_ENGINE=kokoro. The Microsoft Andrew voice above is
 # PARKED, not deleted: WB_VOICE_ENGINE=edge brings it back, and it is also the automatic fallback if Kokoro fails, so
 # the daily video is never lost to a voice problem.
 # One real difference: Microsoft's voice reports when each word is spoken; Kokoro does not. Word times here are
 # ESTIMATED inside each sentence from word length (sentence start and end are exact). The drawing follows these times.
 K_BASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/'
-K_MIX = (('am_adam', 0.65), ('am_fenrir', 0.35)); K_SPEED = 0.90
+K_MIX = (('af_bella', 1.0),); K_SPEED = 0.90   # 11:28 AM CT the owner changed the pick from the Adam + Fenrir mix to Bella, same treatment. Parked mix: (('am_adam', 0.65), ('am_fenrir', 0.35))
 K_FX = ('asetrate=24000*1.03,aresample=24000,atempo=1/1.03,equalizer=f=3200:t=q:w=1.0:g=3.5,'
         'equalizer=f=180:t=q:w=1.0:g=-1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=3')
 _K = {}
@@ -108,7 +108,7 @@ def _say_kokoro(text, pr):
 
 
 def run_kokoro(panels, work):
-    work = Path(work); print('voice: kokoro am_adam+am_fenrir (How It Ticks voice)', flush=True)
+    work = Path(work); print('voice: kokoro ' + '+'.join(n for n, _ in K_MIX) + ' (How It Ticks voice)', flush=True)
     timings, wavs = [], []
     for pi, p in enumerate(panels):
         sents = [s['say'] for s in p['sentences']]; chunks, tokens, t = [], [], 0.0
