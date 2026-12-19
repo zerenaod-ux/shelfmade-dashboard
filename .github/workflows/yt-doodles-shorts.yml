@@ -23,6 +23,7 @@ on:
     inputs:
       live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
+      park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-doodles-shorts, cancel-in-progress: false}
 jobs:
@@ -37,7 +38,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
-          LIVE: ${{ inputs.live || '0' }}
+          # 2026-12-19 BUG FIX: this was `inputs.live || '0'`. On a timer or an approval push there ARE no inputs, so
+          # every automatic run was a DRY RUN and booked nothing - confirmed in the log of scheduled run 50302466020
+          # ("LIVE: 0"). Every booking so far had been a manual dispatch. Automatic runs are live now; a manual
+          # dispatch still defaults to a dry run.
+          LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '0' }}
+          PARK: ${{ inputs.park || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: doodles
         run: python3 tools/yt_direct.py

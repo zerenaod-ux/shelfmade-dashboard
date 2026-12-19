@@ -126,8 +126,11 @@ def backup_old(state, q, now, ct):
 def direct_youtube():
     """Shorts tools/yt_direct.py already booked straight on YouTube: ({post id}, [due times]). 2026-12-18: both posters read
     the same approved list, so without this Buffer would post the same Short to YouTube a second time."""
-    done = load(B / 'data' / BRAND / 'yt-api-state.json', {}).get('done') or {}
-    return set(done), [v['due'] for v in done.values() if isinstance(v, dict) and v.get('due')]
+    _st = load(B / 'data' / BRAND / 'yt-api-state.json', {})
+    done = _st.get('done') or {}
+    # 2026-12-19: PARKED videos (tools/yt_direct.py park(), owner took them off the schedule) are no longer in 'done'.
+    # Without this line Buffer would see them as never posted and put them on YouTube itself.
+    return set(done) | set(_st.get('parked') or {}), [v['due'] for v in done.values() if isinstance(v, dict) and v.get('due')]
 
 
 def main():

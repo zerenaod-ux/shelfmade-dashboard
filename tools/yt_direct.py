@@ -107,7 +107,8 @@ def waiting():
     """Approved MindLore YouTube items never posted by Buffer and not already booked here, oldest first."""
     ap = json.loads(APPROVED.read_text())['items']
     buffered = {k.split('/')[0] for k in (json.loads(BUFFER_STATE.read_text()).get('done') or {})}
-    booked = set(json.loads(STATE.read_text()).get('done', {})) if STATE.is_file() else set()
+    _st = json.loads(STATE.read_text()) if STATE.is_file() else {}
+    booked = set(_st.get('done', {})) | set(_st.get('parked', {}))   # 2026-12-19: parked videos are never booked again
     out = []
     for i in ap:
         tag = i.get('id') or i.get('tag')
@@ -176,8 +177,53 @@ def verify(access, state):
     print('VERIFIED %d scheduled, %d not as expected' % (ok, bad))
 
 
+def park(access, state, tags):
+    """PARK: take scheduled videos OFF the schedule without deleting anything. Owner, 2026-12-19, by voice, about the
+    old-style MindLore Shorts that the direct path had booked ahead of the creative ones: "park them, the old one,
+    away, somewhere ... remove them from the schedule."
+
+    For each tag: the video stays on YouTube as PRIVATE with its publish time cleared, and its record moves from
+    state['done'] to state['parked'] with the slot it used to hold. Parked videos are never booked again by this
+    tool, and publisher.py's direct_youtube() also skips them so Buffer cannot post them either.
+    To bring one back: move its record from 'parked' back out (delete it there) and it becomes bookable again, or
+    set a publish time on it in YouTube Studio. Every write is read back from YouTube before it is recorded."""
+    done = state.setdefault('done', {}); parked = state.setdefault('parked', {})
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    for tag in tags:
+        rec = done.get(tag)
+        if not rec or not rec.get('video'):
+            print('  SKIP %s: not a booked video here' % tag); continue
+        if (rec.get('due') or '') <= now:
+            print('  SKIP %s: already public (%s) - parking only removes FUTURE slots' % (tag, rec.get('due'))); continue
+        vid = rec['video']; hdr = {'Authorization': 'Bearer ' + access}
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
+            items = json.load(r).get('items', [])
+        if not items:
+            print('  SKIP %s: YouTube does not return video %s' % (tag, vid)); continue
+        old = items[0]['status']
+        new = {'privacyStatus': 'private'}                      # no publishAt = no longer scheduled
+        for k in ('license', 'embeddable', 'publicStatsViewable'):
+            if k in old: new[k] = old[k]
+        if 'selfDeclaredMadeForKids' in old: new['selfDeclaredMadeForKids'] = old['selfDeclaredMadeForKids']
+        body = json.dumps({'id': vid, 'status': new}).encode()
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status', body,
+                  dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r:
+            json.load(r)
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
+            back = json.load(r)['items'][0]['status']
+        if back.get('privacyStatus') != 'private' or back.get('publishAt'):
+            print('  FAILED %s: YouTube still shows %s / %s' % (tag, back.get('privacyStatus'), back.get('publishAt'))); continue
+        parked[tag] = dict(rec, was_due=rec.get('due'), parked_at=now, why='owner 2026-12-19: old style, off the schedule')
+        parked[tag].pop('due', None); done.pop(tag, None)
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
+        print('  PARKED %s  %s  (was %s)  %s' % (tag, vid, rec.get('due', '')[:16], (rec.get('title') or '')[:44]))
+    print('PARK DONE: %d parked in total, %d still booked' % (len(parked), len(done)))
+
+
 def main():
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
+    if os.environ.get('PARK', '').strip():
+        park(token(), state, [t.strip() for t in os.environ['PARK'].split(',') if t.strip()]); return
     if os.environ.get('VERIFY') == '1':
         verify(token(), state); return
     now = datetime.datetime.now(datetime.timezone.utc)

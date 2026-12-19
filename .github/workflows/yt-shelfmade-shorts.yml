@@ -15,6 +15,7 @@ on:
     inputs:
       live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
+      park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-shelfmade-shorts, cancel-in-progress: false}
 jobs:
@@ -29,12 +30,17 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
-          LIVE: ${{ inputs.live || '0' }}
+          # 2026-12-19 BUG FIX: this was `inputs.live || '0'`. On a timer or an approval push there ARE no inputs, so
+          # every automatic run was a DRY RUN and booked nothing - confirmed in the log of scheduled run 50302466020
+          # ("LIVE: 0"). Every booking so far had been a manual dispatch. Automatic runs are live now; a manual
+          # dispatch still defaults to a dry run.
+          LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '0' }}
+          PARK: ${{ inputs.park || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: shelfmade
         run: python3 tools/yt_direct.py
       - name: Save what was booked
-        if: ${{ inputs.live == '1' }}
+        if: always()
         run: |
           git config user.name github-actions; git config user.email actions@github.com
           git add -f data/shelfmade/yt-api-state.json 2>/dev/null || true
