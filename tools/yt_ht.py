@@ -175,11 +175,39 @@ def swap(access, state, tag, new_url):
     print('SWAP DONE', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'parked at', HOLD)
 
 
+def replace(access, state, pairs):
+    """REPLACE scheduled videos with re-voiced files, for a key that can upload but cannot change a video
+    (the How It Ticks key, found 2026-12-19). Owner 2026-12-19: the permanent Bella voice goes on the films that are
+    already scheduled ("they should need to change ... do them all").
+
+    For each 'tag|url': the new file is uploaded private into the SAME slot with the SAME title, and the state points
+    the tag at the new video. The OLD video cannot be parked by this key, so its id is written to state['to_park'].
+    Until someone sets it to Private in YouTube Studio, TWO videos hold that slot. Park them straight after this run
+    and move each entry from 'to_park' to 'parked'. Nothing is deleted."""
+    import datetime
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
+    for tag, url in pairs:
+        rec = state['done'].get(tag)
+        if not rec or not rec.get('video') or (rec.get('due') or '') <= now:
+            print('REPLACE skipped, not a future booking:', tag); continue
+        if rec.get('voice') == 'bella':
+            print('REPLACE skipped, already replaced:', tag); continue
+        res = upload(access, url, rec['title'], rec['due']); new_id = res.get('id')
+        if not new_id: print('REPLACE FAILED, no id returned, old booking untouched:', tag); continue
+        old = rec['video']
+        state.setdefault('to_park', {})[old] = {'tag': tag, 'title': rec['title'], 'was_due': rec['due'], 'why': 'replaced by ' + new_id + ' (Bella voice)'}
+        state['done'][tag] = dict(rec, video=new_id, swapped_from=old, voice='bella')
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
+        print('REPLACED', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'must be parked in Studio')
+
+
 def main():
     import datetime
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
     vids = {v['tag']: v for v in json.load(http(RAW + 'data/scenes/videos.json', headers={'User-Agent': 'ht-yt'}))}
     access = token()
+    if '|' in os.environ.get('HT_REPLACE', ''):
+        replace(access, state, [tuple(y.strip() for y in x.split('|', 1)) for x in os.environ['HT_REPLACE'].split(';') if '|' in x]); return
     if '|' in os.environ.get('HT_SWAP', ''):
         tag, url = os.environ['HT_SWAP'].split('|', 1); swap(access, state, tag.strip(), url.strip()); return
     for pair in [x for x in os.environ.get('HT_NOW', '').split(';') if '|' in x]:
