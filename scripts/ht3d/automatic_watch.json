@@ -12,7 +12,7 @@
   },
   {
    "action": "rotor",
-   "say": "This half moon of heavy metal is the rotor. Every time your wrist moves, it swings around."
+   "say": "This half moon of heavy metal is the rotor. Every time your wrist moves, it swings around. Like a tiny playground swing."
   },
   {
    "action": "gears",
@@ -24,16 +24,17 @@
   },
   {
    "action": "secret",
-   "say": "Here's the secret: the spring can't slip back, because a tiny clicker lets the gears turn only one way."
+   "say": "Here's the secret: the spring can't slip back, because a tiny clicker lets the gears turn only one way. Like a turnstile at the subway."
   },
   {
    "action": "power",
-   "say": "Then the spring slowly unwinds all day, pushing the hands around, one tick at a time."
+   "say": "Then the spring slowly unwinds all day, pushing the hands around, one tick at a time. Like a wind-up toy, only slower."
   },
   {
    "action": "loop",
    "say": "So every swing of your arm is quietly charging the watch on your wrist."
   }
  ],
- "badge": "Self-Winding Watch"
+ "badge": "Self-Winding Watch",
+ "note_2026_12_19": "Lines lengthened 133 -> 150 words for the permanent Bella voice (3.45 words a second): the old script would run 39 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

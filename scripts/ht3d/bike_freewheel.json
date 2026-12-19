@@ -12,11 +12,11 @@
   },
   {
    "action": "pawls",
-   "say": "Riding along those teeth are tiny catches called pawls. A little spring pushes each one up."
+   "say": "Riding along those teeth are tiny catches called pawls. A little spring pushes each one up. Like little doorstops."
   },
   {
    "action": "pedal",
-   "say": "When you pedal, the pawls jam into the teeth, so the gear drags the whole wheel along."
+   "say": "When you pedal, the pawls jam into the teeth, so the gear drags the whole wheel along. Like a wrench gripping a bolt."
   },
   {
    "action": "coast",
@@ -24,7 +24,7 @@
   },
   {
    "action": "click",
-   "say": "Now each slanted tooth slides under a pawl and lifts it, then the pawl snaps back down. Click!"
+   "say": "Now each slanted tooth slides under a pawl and lifts it, then the pawl snaps back down. Click! Like a stick dragged along a fence."
   },
   {
    "action": "backward",
@@ -35,5 +35,6 @@
    "say": "So every click you hear is a tiny pawl, snapping over a steel tooth."
   }
  ],
- "badge": "Bike Hub Clicks"
+ "badge": "Bike Hub Clicks",
+ "note_2026_12_19": "Lines lengthened 126 -> 142 words for the permanent Bella voice (3.45 words a second): the old script would run 37 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

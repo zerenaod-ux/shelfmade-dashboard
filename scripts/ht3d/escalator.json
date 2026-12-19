@@ -12,7 +12,7 @@
   },
   {
    "action": "tracks",
-   "say": "The front wheels roll on one track, and the back wheels roll on a second track."
+   "say": "The front wheels roll on one track, and the back wheels roll on a second track. Like two railroads, one for each end of the step."
   },
   {
    "action": "climb",
@@ -28,12 +28,13 @@
   },
   {
    "action": "under",
-   "say": "Then the flat step flips under and rides back down, upside down, to start again."
+   "say": "Then the flat step flips under and rides back down, upside down, to start again. Like a conveyor belt."
   },
   {
    "action": "loop",
    "say": "Two tracks, four little wheels, and the stairs fold flat for you every single time."
   }
  ],
- "badge": "Escalator Step Secret"
+ "badge": "Escalator Step Secret",
+ "note_2026_12_19": "Lines lengthened 129 -> 143 words for the permanent Bella voice (3.45 words a second): the old script would run 37 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

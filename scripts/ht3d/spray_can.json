@@ -9,15 +9,15 @@
   },
   {
    "action": "fail_fade",
-   "say": "But as the can empties, the air spreads out, the push gets weaker, and it just dribbles."
+   "say": "But as the can empties, the air spreads out, the push gets weaker, and it just dribbles. Like a balloon going soft."
   },
   {
    "action": "liquid",
-   "say": "So instead of air, you use a gas squeezed so hard it turns liquid."
+   "say": "So instead of air, you use a gas squeezed so hard it turns liquid. Like the fuel in a lighter."
   },
   {
    "action": "vapor",
-   "say": "Some of it boils into gas at the top. That gas pushes down on the paint."
+   "say": "Some of it boils into gas at the top. That gas pushes down on the paint. Like steam lifting a pot lid."
   },
   {
    "action": "fail_air",
@@ -25,7 +25,7 @@
   },
   {
    "action": "tube",
-   "say": "So you add a straw down to the bottom, and a valve at the top."
+   "say": "So you add a straw down to the bottom, and a valve at the top. That's the dip tube."
   },
   {
    "action": "refill",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "Most aerosol cans use a liquefied gas propellant. Inside the can some propellant is liquid and some is vapour above it; as product leaves, more liquid evaporates, so the vapour pressure stays roughly constant (at a given temperature) until the liquid propellant runs out. A dip tube draws product from the bottom, and the valve opens when the actuator is pressed. Built from zero: can, propellant, dip tube, valve.\n\nSources:\nBritish Aerosol Manufacturers' Association, Aerosols resource: https://www.ase.org.uk/system/files/Aerosols%20Resource%20from%20BAMA.pdf\nWikipedia, Aerosol spray dispenser: https://en.wikipedia.org/wiki/Aerosol_spray_dispenser\n\n#HowItTicks #spraycan #pressure #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 122 -> 143 words for the permanent Bella voice (3.45 words a second): the old script would run 35 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

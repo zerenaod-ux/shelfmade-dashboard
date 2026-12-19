@@ -8,7 +8,7 @@
   },
   {
    "action": "chain",
-   "say": "A strong chain pulls the train up the hill, hooked under the car."
+   "say": "A strong chain pulls the train up the hill, hooked under the car. Like a ski lift for the train."
   },
   {
    "action": "track",
@@ -20,7 +20,7 @@
   },
   {
    "action": "clack",
-   "say": "As the car climbs, the arm slides up each tooth, then drops off the edge. Clack!"
+   "say": "As the car climbs, the arm slides up each tooth, then drops off the edge. Clack! Like a stick along a picket fence."
   },
   {
    "action": "snap",
@@ -28,12 +28,13 @@
   },
   {
    "action": "catch",
-   "say": "But the arm drops behind the next tooth and jams against it. The car stops right there."
+   "say": "But the arm drops behind the next tooth and jams against it. The car stops right there. Like a doorstop."
   },
   {
    "action": "loop",
    "say": "So that clack is a safety lock, ready to catch you all the way up."
   }
  ],
- "badge": "Coaster Clack Secret"
+ "badge": "Coaster Clack Secret",
+ "note_2026_12_19": "Lines lengthened 125 -> 142 words for the permanent Bella voice (3.45 words a second): the old script would run 36 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

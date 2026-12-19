@@ -5,19 +5,19 @@
  "beats": [
   {
    "action": "pot",
-   "say": "Water in a pot. So you heat it to cook beans."
+   "say": "Water in a pot. So you heat it to cook beans. And you wait. And wait."
   },
   {
    "action": "fail_stuck",
-   "say": "But the water stops getting hotter at one hundred degrees. It just turns to steam and leaves."
+   "say": "But the water stops getting hotter at one hundred degrees. It just turns to steam and leaves. Like a bucket that's already full."
   },
   {
    "action": "lid",
-   "say": "So you lock on a lid with a rubber seal. Now the steam is trapped."
+   "say": "So you lock on a lid with a rubber seal. Now the steam is trapped. Like a jar screwed shut."
   },
   {
    "action": "fail_boom",
-   "say": "But the pressure keeps climbing, and the lid starts to shake."
+   "say": "But the pressure keeps climbing, and the lid starts to shake. Like a soda bottle you keep shaking."
   },
   {
    "action": "valve",
@@ -29,7 +29,7 @@
   },
   {
    "action": "done",
-   "say": "Hotter water, way faster cooking. That's the pressure valve."
+   "say": "Hotter water, way faster cooking. Dinner in a fraction of the time. That's the pressure valve."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "Water's boiling point depends on pressure. A pressure cooker seals steam inside with a gasketed lid, raising the pressure to about 1 bar (15 psi) above atmospheric, at which water boils at roughly 120 degrees C instead of 100. A weighted valve or spring regulator vents steam to hold that pressure, and safety valves release it if the vent blocks. The hotter water cooks food much faster. Built from zero: pot, sealed lid, weighted valve.\n\nSources:\nWikipedia, Pressure cooking: https://en.wikipedia.org/wiki/Pressure_cooking\nHyperPhysics, Pressure cooker: http://hyperphysics.phy-astr.gsu.edu/hbase/thermo/precook.html\n\n#HowItTicks #pressurecooker #physics #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 116 -> 146 words for the permanent Bella voice (3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

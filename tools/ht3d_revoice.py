@@ -7,7 +7,7 @@ film is one stretch of video, and the new voice only changes how LONG each beat 
 film at the old beat times and plays each beat a little faster or slower so it lasts exactly as long as the new line.
 Sounds (ht3d_foley) are measured again from the retimed film by ht3d_mux, so they stay in step.
 
-Usage: python tools/ht3d_revoice.py OLD_film.mp4 OLD_timeline.json NEW_timeline.json OUT_film.mp4
+Usage: python tools/ht3d_revoice.py OLD_film.mp4 OLD_timeline.json NEW_timeline.json OUT_film.mp4 [OLD_motion.json OUT_motion.json]
 Prints every beat's old length, new length and speed. Stops if any beat would play faster than 1.6x or slower than
 0.6x: that is no longer the same motion, and that film needs a real render (or a script change) instead."""
 import json, subprocess, sys
@@ -16,7 +16,22 @@ from pathlib import Path
 FPS, LO, HI = 24, 0.6, 1.6
 
 
-def main(film, old_tl, new_tl, out):
+def retime_motion(src, dst, oe, ne, fps_new=24):
+    """The per-part motion record (motion.json: one pose per frame) retimed the same way as the picture, so every part's
+    own sound still lands on its own movement."""
+    m = json.loads(Path(src).read_text()); fps = m['fps']; n_new = int(round(ne[-1] * fps_new))
+
+    def old_time(t):
+        for i in range(len(ne) - 1):
+            if t <= ne[i + 1] or i == len(ne) - 2:
+                u = (t - ne[i]) / max(ne[i + 1] - ne[i], 1e-9); return oe[i] + min(max(u, 0.), 1.) * (oe[i + 1] - oe[i])
+    idx = [int(round(old_time(f / fps_new) * fps)) for f in range(n_new)]
+    parts = {k: [v[min(max(i, 0), len(v) - 1)] for i in idx] for k, v in m['parts'].items() if v}
+    Path(dst).write_text(json.dumps({**m, 'fps': fps_new, 'seconds': round(ne[-1], 3), 'parts': parts}))
+    print('MOTION retimed: %d parts, %d frames' % (len(parts), n_new))
+
+
+def main(film, old_tl, new_tl, out, motion_in=None, motion_out=None):
     old = json.loads(Path(old_tl).read_text())['beats']; new = json.loads(Path(new_tl).read_text())['beats']
     if [b['action'] for b in old] != [b['action'] for b in new]:
         raise SystemExit('beats differ between the old film and the new script: %s vs %s' % ([b['action'] for b in old], [b['action'] for b in new]))
@@ -38,6 +53,7 @@ def main(film, old_tl, new_tl, out):
     want = new[-1]['end']
     print('RETIMED %.2f s (new voice %.2f s)' % (d, want))
     if abs(d - want) > 0.25: raise SystemExit('retimed film and new voice differ by %.2f s' % (d - want))
+    if motion_in and Path(motion_in).is_file(): retime_motion(motion_in, motion_out, oe, ne)
 
 
 if __name__ == '__main__':

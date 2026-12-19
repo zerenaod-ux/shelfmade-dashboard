@@ -12,11 +12,11 @@
   },
   {
    "action": "wind",
-   "say": "Every twist of the key winds that spring tighter and tighter, storing the push from your fingers."
+   "say": "Every twist of the key winds that spring tighter and tighter, storing the push from your fingers. Like coiling a garden hose tight."
   },
   {
    "action": "lock",
-   "say": "A tiny catch clicks over a toothed wheel, so the spring can't spin back while you wind."
+   "say": "A tiny catch clicks over a toothed wheel, so the spring can't spin back while you wind. Like the clicks of a zip tie."
   },
   {
    "action": "release",
@@ -35,5 +35,6 @@
    "say": "So every race starts with a twist of your fingers, saved inside a spring."
   }
  ],
- "badge": "Wind-Up Car Secret"
+ "badge": "Wind-Up Car Secret",
+ "note_2026_12_19": "Lines lengthened 130 -> 143 words for the permanent Bella voice (3.45 words a second): the old script would run 38 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

@@ -16,11 +16,11 @@
   },
   {
    "action": "catch",
-   "say": "Right then, the sharp point of the hook zooms past and grabs that loop."
+   "say": "Right then, the sharp point of the hook zooms past and grabs that loop. Like a finger hooking a rubber band."
   },
   {
    "action": "wrap",
-   "say": "The hook swings the loop all the way around a little spool of bottom thread."
+   "say": "The hook swings the loop all the way around a little spool of bottom thread. Like a jump rope swinging around a kid."
   },
   {
    "action": "lock",
@@ -35,5 +35,6 @@
    "say": "Down, catch, wrap, lock. Fifteen times every second, one stitch at a time."
   }
  ],
- "badge": "Sewing Machine Hook"
+ "badge": "Sewing Machine Hook",
+ "note_2026_12_19": "Lines lengthened 127 -> 142 words for the permanent Bella voice (3.45 words a second): the old script would run 37 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

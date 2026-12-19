@@ -16,7 +16,7 @@
   },
   {
    "action": "piston",
-   "say": "But to do that, the spring has to push a piston through a tube full of thick oil."
+   "say": "But to do that, the spring has to push a piston through a tube full of thick oil. Like pushing a spoon through honey."
   },
   {
    "action": "secret",
@@ -24,7 +24,7 @@
   },
   {
    "action": "slow",
-   "say": "Squeezing through that little hole takes time, so the door can only close slowly and gently."
+   "say": "Squeezing through that little hole takes time, so the door can only close slowly and gently. Like a balloon with a pinhole."
   },
   {
    "action": "latch",
@@ -35,5 +35,6 @@
    "say": "So every quiet door is really a spring fighting a tiny trickle of oil."
   }
  ],
- "badge": "Door Closer Secret"
+ "badge": "Door Closer Secret",
+ "note_2026_12_19": "Lines lengthened 135 -> 147 words for the permanent Bella voice (3.45 words a second): the old script would run 39 s, under the 40 to 60 s rule. One everyday comparison added to a few parts, the way the owner's stapler reference talks. Same beats, no new actions."
 }

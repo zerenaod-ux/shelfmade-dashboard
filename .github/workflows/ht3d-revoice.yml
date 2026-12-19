@@ -1,0 +1,43 @@
+name: ht3d-revoice
+# How It Ticks 3D: put the permanent voice (Bella, owner 2026-12-19) on films that are ALREADY rendered, without
+# rendering them again. tools/ht3d_revoice.py plays each beat of the old picture a little faster or slower so it lasts
+# as long as the new line; sounds are made again from the retimed picture and part motion. About 5 minutes a film on
+# one free CPU runner, against an hour of 18 runners for a render. Makes a release only. Posts nothing, replaces nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      films: {description: 'JSON list of "topic|source release tag", e.g. ["click_pen|ht3d-click_pen-50084694130"]', default: '[]'}
+permissions: {contents: write}
+jobs:
+  revoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {film: '${{ fromJson(inputs.films) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null && break; test $t = 3 && exit 1; sleep 15; done && pip install --quiet kokoro-onnx==0.6.1 soundfile pillow numpy
+      - env: {GH_TOKEN: '${{ github.token }}', FILM: '${{ matrix.film }}'}
+        run: |
+          set -e
+          TOPIC="${FILM%%|*}"; SRC="${FILM##*|}"; echo "TOPIC=$TOPIC" >> "$GITHUB_ENV"; echo "SRC=$SRC" >> "$GITHUB_ENV"
+          test -f "scripts/ht3d/$TOPIC.json"
+          mkdir -p old work
+          gh release download "$SRC" -D old -p film.mp4 -p timeline.json
+          gh release download "$SRC" -D old -p motion.json || echo "no motion.json on $SRC: sounds come from the picture's motion"
+          python tools/ht3d_voice.py "scripts/ht3d/$TOPIC.json" work work
+          python tools/ht3d_revoice.py old/film.mp4 old/timeline.json work/timeline.json work/film.mp4 old/motion.json work/motion.json
+          HT3D_TOPIC="$TOPIC" python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "$TOPIC-3d.mp4"
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TOPIC-3d.mp4"); echo "REVOICED $TOPIC $D s"
+          python - "$D" <<'PY'
+          import sys
+          d = float(sys.argv[1])
+          if not 40 <= d <= 60: sys.exit('film is %.1f s, outside the 40 to 60 s rule: lengthen or trim the script first' % d)
+          PY
+          gh release create "ht3d-$TOPIC-rv-${{ github.run_id }}" "$TOPIC-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) \
+            --title "How It Ticks 3D (revoiced, Bella) - $TOPIC ${{ github.run_id }}" \
+            --notes "Same picture as $SRC, retimed to the permanent voice (owner 2026-12-19). $D s. Not posted by this job."
