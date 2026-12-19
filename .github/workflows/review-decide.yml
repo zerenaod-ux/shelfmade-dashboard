@@ -5,6 +5,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write   # 2026-12-19: to start the booking jobs after an approval (see the last step)
 concurrency:
   group: review-decide
   cancel-in-progress: false
@@ -33,6 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python sweep.py || true
+      - name: Note whether anything was approved
+        run: echo "APPROVED=$(git status --porcelain publish/ | grep -c 'approved' || true)" >> "$GITHUB_ENV"
       - name: Save approvals
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,3 +56,13 @@ jobs:
             git commit -qm "review: decision"; sleep $((RANDOM % 6 + 3))
           done
           [ "$OK" = 1 ] || { echo "could not record the approval"; exit 1; }
+      # 2026-12-19. The Shorts booking jobs were set on 2026-12-18 to start "on approval" (a push to publish/approved-*.json).
+      # They never did: this job pushes with GitHub's own token, and GitHub does not start other jobs from such a push.
+      # Seen today: two Doodles videos approved at 18:55 UTC and no booking run followed. Starting a job by hand IS
+      # allowed with this token, so do exactly that. live=1, or a hand-started run is only a dry run.
+      - name: Book what was just approved
+        if: always() && env.APPROVED != '0' && env.APPROVED != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for w in yt-doodles-shorts yt-mindlore-shorts yt-shelfmade-shorts; do gh workflow run "$w.yml" -f live=1 || echo "could not start $w"; done
