@@ -344,3 +344,29 @@ def expand(b):
     return out
 MORE['lights'] = MORE['lights'] + [(3, 'He talked to the knots. Nicely, at first.', 'Leo frowns at a big knot of unlit lights on his arm and scolds it with one finger raised. Mia holds the plug, smiling.', 'pushleo')]
 MORE['selfie'] = MORE['selfie'] + [(4, 'Mia held her breath. Leo held his smile.', 'Mia holds the phone up very still with her cheeks puffed, holding her breath. Leo smiles perfectly, frozen.', 'faces')]
+
+
+# 2026-12-19 LENGTH: owner asked on 2026-12-18 for 40 to 60 s Shorts. That change was made in the DIALOGUE engine, which
+# is parked, and missed this file, which is what actually posts. Measured (ffprobe on final.mp4): snowman 33.6 s
+# (Dec 19), library 34.4 s (Dec 18); about 0.39 s per word counted here. So a story needs 105 to 150 words.
+# More beats of real story, never slower reading (owner 2026-12-16). Never add a beat after the LAST shot: its
+# picture is the opening hook. Metric: video length in seconds, not views.
+MORE['suitcase'] = MORE['suitcase'] + [
+    (3, 'A snorkel. For a city trip.', 'Leo wears a snorkel and diving mask on his face and stands very seriously. Mia blinks at him. The giant suitcase stands beside him.', 'pushleo'),
+    (3, 'A frying pan. Just in case.', 'Leo holds a frying pan up high like a trophy with a proud grin. Mia pinches the bridge of her nose. The giant suitcase stands beside him.', 'still'),
+    (3, '"In case of what?" Mia asked.', 'Mia spreads both hands, asking. Leo thinks hard with one finger on his chin. The giant suitcase stands beside him.', 'pushmia'),
+    (3, 'Leo thought. Then packed a second duck.', 'Leo holds up two yellow rubber ducks, one in each hand, proud. Mia stares at him with a flat face. The giant suitcase stands beside him.', 'faces'),
+    (4, 'He tried asking nicely.', 'Leo kneels with his hands pressed together, pleading with the open stuffed giant suitcase. Mia looks at her wristwatch.', 'pushleo'),
+    (5, 'It lifted him up instead.', 'Leo sits on the bulging lid of the giant suitcase, raised high with his legs dangling and a worried face. Mia looks up at him.', 'push'),
+    (7, 'They did not dare move.', 'The giant suitcase is closed. Leo and Mia sit on it frozen, wide eyes, hands gripping its edges.', 'faces'),
+    (7, 'Boarding in two minutes.', 'Leo and Mia sit on the closed giant suitcase. Mia points toward the big window and the plane outside. Leo gives a relaxed thumbs up.', 'pushmia'),
+]
+MORE['puzzle'] = MORE['puzzle'] + [
+    (0, 'Leo placed nine hundred. He counted.', 'Leo points proudly at the nearly finished puzzle with a smug grin. Mia nods calmly. The puzzle has one hole.', 'pushleo'),
+    (2, 'Under the rug. Nothing.', 'Leo lifts a corner of the rug and peers under it with a frantic face. Mia sits calmly. The puzzle has one hole.', 'push'),
+    (2, 'Behind the plant. A sock.', 'Leo holds up one lost sock next to a potted plant with a confused face. Mia sits calmly. The puzzle has one hole.', 'still'),
+    (3, 'Mia offered him tea.', 'Mia holds a cup of tea out toward Leo with a sweet smile. Leo lies flat on his back on the floor, cereal on his pajamas.', 'pushmia'),
+    (4, 'She even hummed a little.', 'Mia hums with her eyes closed and a small smile, hands folded. Leo, cereal on his pajamas, stares at her, puzzled.', 'pushmia'),
+    (5, 'Mia looked at the ceiling.', 'Mia looks up at the ceiling, whistling, one hand still hidden behind her back. Leo leans closer with a stern face, cereal on his pajamas.', 'faces'),
+    (6, '"Since day one," said Mia.', 'Mia shrugs happily, holding the last puzzle piece. Leo holds his head with both hands, cereal on his pajamas.', 'faces'),
+]

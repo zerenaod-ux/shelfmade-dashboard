@@ -52,7 +52,7 @@ Place: {place}. Season/time: {season}. Leo wears {leo}. Mia wears {mia}. Kind of
 Must NOT repeat these recent titles or ideas: {recent}
 
 Rules:
-- 14 to 18 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 95 to 140 words in total (about 25 to 35 s read briskly; owner 2026-12-16: longer with MORE STORY, never slower).
+- 20 to 24 shots. Each "say" is ONE narrator sentence or two very short ones, at most 12 words. 125 to 155 words in total (about 45 to 58 s read briskly; owner 2026-12-18: Shorts run 40 to 60 s; owner 2026-12-16: longer with MORE STORY, never slower).
 - Shot 1 is the hook and uses "pic": "master" (the opening picture): its line must grab attention at once (a want, a problem,
   a dare), and the opening picture must show it.
 - Every other shot has "pic": "act" and "act": what CHANGES in the picture versus the opening picture, written for an image
@@ -95,9 +95,14 @@ def pick(pool, used, rnd):
 def valid(s):
     why = []
     sh = s.get('shots') or []
-    if not 14 <= len(sh) <= 18: why.append('%d shots' % len(sh))
+    # LENGTH, 2026-12-19. Owner asked on 2026-12-18 for 40 to 60 s Shorts. That change went into the DIALOGUE engine
+    # (parked) and missed this one, the LIVE one. Measured on the two videos built since: 18 shots / 91 words = 33.6 s
+    # (Dec 19) and 18 shots / 93 words = 34.4 s (Dec 18), so 0.37 s a word with the hook and the holds. 115 words is
+    # about 42 s, 160 words about 59 s. Metric: video LENGTH in seconds (ffprobe on final.mp4), not views.
+    # Was: 14 to 18 shots, 90 to 145 words (2026-12-16, "about 25 to 35 s").
+    if not 18 <= len(sh) <= 26: why.append('%d shots' % len(sh))
     words = sum(len(str(x.get('say', '')).split()) for x in sh)
-    if not 90 <= words <= 145: why.append('%d words' % words)
+    if not 115 <= words <= 160: why.append('%d words' % words)
     for i, x in enumerate(sh):
         if len(str(x.get('say', '')).split()) > 16: why.append('shot %d too long' % (i + 1))
         if i > 0 and x.get('pic') == 'act' and len(str(x.get('act', ''))) < 25: why.append('shot %d has no acting' % (i + 1))
