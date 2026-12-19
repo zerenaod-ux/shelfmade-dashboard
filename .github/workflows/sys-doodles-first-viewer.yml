@@ -28,7 +28,7 @@ jobs:
             MP4=$(find w -name 'final.mp4' -o -name '*.mp4' | grep -v stills | head -1)
             echo "## $TAG" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
             TITLE=$(python -c "import json;print(json.load(open('w/story.json'))['title'])")
-            python systems/doodles/stations/check/check.py "$MP4" "$TITLE" | tee w/rule-check.txt >> "$GITHUB_STEP_SUMMARY" || true
+            python systems/doodles/stations/check/check.py "$MP4" "$TITLE" | tee w/rule-check.txt | tee -a "$GITHUB_STEP_SUMMARY" || true
             python systems/doodles/stations/check/first_viewer.py "$MP4" w/story.json w/first-viewer.json | tee -a "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
             gh release upload "$TAG" w/first-viewer.json w/rule-check.txt --clobber
