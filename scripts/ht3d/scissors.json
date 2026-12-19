@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "blades",
-   "say": "Two flat steel blades, crossed. So you push them together to cut cardboard."
+   "say": "Two flat steel blades, crossed, like two butter knives in one hand. So you push them together to cut cardboard."
   },
   {
    "action": "fail_slide",
@@ -13,11 +13,11 @@
   },
   {
    "action": "pivot",
-   "say": "So you add a pivot screw through the middle. Now each blade is a lever."
+   "say": "So you add a pivot screw through the middle. Now each blade is a lever. Like a seesaw, it turns around one fixed point."
   },
   {
    "action": "tip",
-   "say": "You try cutting at the tips."
+   "say": "You try cutting at the tips. Way out at the end."
   },
   {
    "action": "fail_tip",
@@ -25,11 +25,11 @@
   },
   {
    "action": "hinge",
-   "say": "So you slide the cardboard deep, right next to the hinge."
+   "say": "So you slide the cardboard deep, right next to the hinge. Like a nutcracker, where the nut sits close to the joint."
   },
   {
    "action": "cut",
-   "say": "Long handles, short distance to the cut, and your squeeze gets multiplied. Snip. That's leverage."
+   "say": "Long handles, short distance to the cut, and your squeeze gets multiplied. A small push from your hand becomes a big bite at the blade. Snip. That's leverage."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "Scissors are a pair of levers joined at a pivot. The force at the cut equals your hand force times the handle length divided by the distance from the pivot to the cut. Cutting near the hinge makes that distance short, so the force on the material is much larger than at the tips. Built from zero: blades, pivot, handles.\n\nSources:\nWikipedia, Scissors: https://en.wikipedia.org/wiki/Scissors\nWikipedia, Lever (mechanical advantage): https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #scissors #lever #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 107 -> 152 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 31 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions."
 }

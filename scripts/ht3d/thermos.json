@@ -5,27 +5,27 @@
  "beats": [
   {
    "action": "cup",
-   "say": "Hot coffee in a steel cup. So you wait an hour."
+   "say": "Pour hot coffee into a plain steel cup. Then go do something else for an hour."
   },
   {
    "action": "fail_cold",
-   "say": "But it's cold. The heat leaked through the metal, and the air carried it away."
+   "say": "But it's cold. The heat leaked through the metal, and the air carried it away. Like a hot pan handle, the metal passes heat straight to your hand and the room."
   },
   {
    "action": "walls",
-   "say": "So you add a second wall around the first, with a gap in between."
+   "say": "So you add a second wall around the first, with a gap in between. Like a cup inside a cup. That's the double wall."
   },
   {
    "action": "vacuum",
-   "say": "Then you pump every bit of air out of the gap. No air, so heat can't travel through it."
+   "say": "Then you pump every bit of air out of the gap. No air, so heat can't travel through it. Heat needs something to ride on, and you just took it away."
   },
   {
    "action": "fail_glow",
-   "say": "But the coffee still glows invisible heat rays straight across the empty gap."
+   "say": "But the coffee still glows invisible heat rays straight across the empty gap. The same way the sun warms your face through empty space."
   },
   {
    "action": "mirror",
-   "say": "So you make the walls shiny like mirrors, to bounce the rays back in."
+   "say": "So you make the walls shiny like mirrors, to bounce the rays back in. That's the silvered lining."
   },
   {
    "action": "stopper",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A vacuum flask has two walls with the air removed from the gap between them. With almost no gas in the gap, heat cannot pass by conduction or convection; the facing surfaces are made shiny to reflect infrared radiation, and a stopper prevents heat loss from steam and air at the top. The remaining loss is mostly through the neck and stopper, which is why it cools over many hours. Built from zero: cup, second wall, vacuum, mirror walls, stopper.\n\nSources:\nWikipedia, Vacuum flask: https://en.wikipedia.org/wiki/Vacuum_flask\nWikipedia, Thermal radiation: https://en.wikipedia.org/wiki/Thermal_radiation\n\n#HowItTicks #thermos #heat #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 108 -> 166 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 31 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions."
 }
