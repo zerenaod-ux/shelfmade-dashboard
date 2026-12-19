@@ -130,6 +130,17 @@ def main():
     # 4 Kaggle status
     ks = jl('data/doodles/kaggle-status.json', {})
     ka = age_h(ks.get('at', '') or ks.get('updated', ''))
+    # 2026-12-19: kaggle-status.json is written only by doodles.yml (the DIALOGUE builder, not the channel's builder
+    # since 2026-12-15, parked 2026-12-18) and kaggle-status.yml. Storybook renders its stills on Kaggle every day but
+    # never touches that file, so it went 96 h stale and #678 "Kaggle GPU failing or silent" fired on 2026-12-19 while
+    # Kaggle was working daily. A successful storybook run IS a Kaggle check, so the freshest of the two counts.
+    try:
+        _r = sh('gh', 'run', 'list', '--repo', REPO, '--workflow', 'doodles-storybook.yml', '--limit', '10', '--json', 'createdAt,conclusion')
+        _ok = [x['createdAt'] for x in json.loads(_r.stdout or '[]') if x.get('conclusion') == 'success']
+        _sa = age_h(_ok[0]) if _ok else None
+        if _sa is not None and (ka is None or _sa < ka): ka = _sa
+    except Exception:
+        pass
     rec('Kaggle GPU', ks.get('ok', True) and (ka is None or ka <= 96), 'ok=%s, checked %s h ago' % (ks.get('ok'), round(ka) if ka is not None else '?'), 'ALERT: Kaggle GPU failing or silent')
     # 4b approved-but-never-queued: an Issue closed as approved/auto-approved must have its posts in the approved files (a lost save once dropped 3 Shorts)
     try:

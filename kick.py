@@ -5,6 +5,12 @@ import json, subprocess, datetime, sys, time, random
 GRACE = 100   # minutes: GitHub delays of ~2.5 h were observed; after that we start it ourselves
 MAXLATE = 14 * 60
 JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=daily
+    # 2026-12-19: the day's SECOND storybook build (owner: two Doodles a day) and the three once-a-day Shorts booking
+    # safety runs were added on 2026-12-18 WITHOUT being listed here. Next morning GitHub's scheduler dropped hours of
+    # timers (storybook 08:17 arrived at 14:12; the 11:25, 12:35 and 13:45 booking runs never fired at all), and
+    # nothing kicked them because this list did not know they existed. Any new daily cron in this repo needs a line here.
+    ('doodles-storybook.yml', 14, 17, None), ('yt-doodles-shorts.yml', 11, 25, None),
+    ('yt-mindlore-shorts.yml', 12, 35, None), ('yt-shelfmade-shorts.yml', 13, 45, None),
     ('radar.yml', 7, 7, None), ('doodles-storybook.yml', 8, 17, None),   # 2026-12-17: was doodles.yml (retired, disabled); the storybook timer was skipped Dec 16 and 7 h late Dec 17
     
     ('shelfmade-whiteboard.yml', 12, 10, None),   # mindlore-2d removed 2026-12-09: long MindLore videos paused (0-1 views each, docs/vidiq/mindlore-2026-12-09.md)
