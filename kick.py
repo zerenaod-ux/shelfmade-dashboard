@@ -10,6 +10,7 @@ JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=dai
     # timers (storybook 08:17 arrived at 14:12; the 11:25, 12:35 and 13:45 booking runs never fired at all), and
     # nothing kicked them because this list did not know they existed. Any new daily cron in this repo needs a line here.
     ('doodles-storybook.yml', 14, 17, None), ('yt-doodles-shorts.yml', 11, 25, None),
+    ('morning-check.yml', 10, 52, None),   # 2026-12-19: owner asked 2026-12-16 for a check 'every morning at 6'. Its timer (4:52 AM CT) really ran at 10:58, 10:30 and 9:37 AM CT on Dec 17, 18, 19 and nothing restarted it.
     ('yt-mindlore-shorts.yml', 12, 35, None), ('yt-shelfmade-shorts.yml', 13, 45, None),
     ('radar.yml', 7, 7, None), ('doodles-storybook.yml', 8, 17, None),   # 2026-12-17: was doodles.yml (retired, disabled); the storybook timer was skipped Dec 16 and 7 h late Dec 17
     
