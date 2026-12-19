@@ -21,9 +21,10 @@ sky(sc, float(os.environ.get('SKY', '.026')), 38, 150)
 sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.6'))   # -1.6 measured locally: mean pixel 130 to 158 of 255; at 0 it was 190 to 209 and pale
 
 # ---------------- materials ----------------
-BENCH = mat('bench', (.62, .44, .26), .5, coat=.25, bump=.15)
+BENCH = mat('bench', (.27, .15, .08), .45, coat=.3, bump=.15)   # dark walnut since 2026-12-19: on the first full render (50525405722) bench, support and workpiece were all tan and whole frames read as one beige block
 PLANK = mat('plank', (.78, .6, .38), .55, coat=.15, bump=.2)
-WORK = mat('workpiece', (.5, .3, .16), .5, coat=.2, bump=.2)
+WORK = mat('workpiece', (.86, .7, .48), .5, coat=.2, bump=.2)     # pale maple: a clear edge against the dark bench
+MAT_ = mat('cutting_mat', (.06, .2, .17), .75, bump=.05)           # a dark green cutting mat under the blade: yellow print and bare steel both stand out
 WALL = mat('wall', (.36, .6, .68), .85)                     # a cool wall, so the warm wood and the yellow tape stand out
 BLOCK = mat('wallblock', (.86, .86, .84), .7, bump=.1)
 YEL = plastic('case_yellow', (.95, .62, .02), .3); BLK = mat('rubber', (.03, .03, .035), .6)
@@ -55,7 +56,7 @@ MX = -18.                   # the mouth of the case: where the blade comes out
 XE = 24.                    # the edge we measure to (end of the workpiece, and later the face of the wall)
 TH = .22                    # hook thickness (a real one is about 1 mm; a little thicker here so the eye can see the slide)
 W, LMAX = 2.5, 130.
-SUPPORT = box('support', (-17, 0, (ZB - .09) / 2), (46, 9, ZB - .09), PLANK, .12, 1)          # x from -40 to 6
+SUPPORT = box('support', (-17, 0, (ZB - .09) / 2), (46, 9, ZB - .09), MAT_, .12, 1)          # x from -40 to 6
 WORKP = group('workp', (18, 0, 0), [box('workpiece', (18, 0, (ZB - .09) / 2), (12, 5, ZB - .09), WORK, .1, 1)])   # x 12..24
 WALLB = group('wallb', (XE + 3, 0, 0), [box('wall_block', (XE + 3, 9.2, 7), (6, 21.6, 14), BLOCK, .04, 0)])   # face at x = XE, y from -1.6 on: the camera looks along the face from y < -1.6
 
@@ -260,15 +261,15 @@ HK = (XE, 0, ZB - .5)                 # where the hook is while we measure
 SHOTS = {
     # frame 1: the hook, big, already sliding in and out, the camera already travelling; then the hand and the workshop
     'wiggle': two('wiggle', .42, ((16.6, -8.2, 16.4), (15.6, -7.0, 15.6), HT, HT, 70, 82),
-                  ((30, -24, 20), (24, -19, 17.5), (4, -3, 14), (6, -3, 13.6), 34, 40)),
-    'strip': shot(at, 'strip', (-9, -13, 24), (-5, -10, 19), (-7, 0, ZB), 34, 40),
+                  ((30, -24, 20), (24, -19, 17.5), (1.5, -3, 14), (3, -3, 13.6), 32, 36)),
+    'strip': shot(at, 'strip', (-10, -11, 16), (-6, -8, 11.5), (-7, 0, ZB), 48, 56),   # closer since 2026-12-19: the strip was a thin line in a wide empty frame
     'fail_flop': shot(at, 'fail_flop', (17, -27, 8.5), (13, -20, 6), (9, 0, 1.4), 36, 42),
     'curve': two('curve', .5, ((30, -9, 6), (24, -15, 8), (15, 0, ZB), (14, 0, ZB), 40, 44),
                  ((30.5, -1.2, 3.1), (28.6, -.6, 2.9), (10, 0, ZB + .1), (10, 0, ZB + .1), 60, 66)),   # then straight down the gutter
-    'fail_long': two('fail_long', .55, ((30, -16, 7), (62, -22, 9), (34, 0, ZB), (70, 0, ZB), 34, 30),
+    'fail_long': two('fail_long', .55, ((30, -11, 5), (62, -15, 6.5), (34, 0, ZB), (70, 0, ZB), 34, 32),
                      ((120, -60, 34), (132, -74, 42), (44, 0, 1), (44, 0, 1), 26, 24)),
     'spring': two('spring', .46, ((-21.2, -30, 8), (-21.2, -22, 6.2), (-21.2, 0, ZB + 2.9), (-21.2, 0, ZB + 2.9), 55, 60),
-                  ((-6, -42, 12), (-9, -37, 10), (-8.5, 0, ZB + 1.8), (-8.5, 0, ZB + 1.6), 30, 32)),
+                  ((4, -21, 8.5), (-3, -16, 6.5), (-15, 0, ZB + 1.8), (-15, 0, ZB + 1.6), 36, 42)),   # closer since 2026-12-19: case and blade were small in an empty bench
     'hook': two('hook', .45, ((17.5, -8, 4.6), (16.5, -7, 4.2), (11.6, 0, ZB - .2), (11.6, 0, ZB - .2), 60, 72),
                 ((34, -16, 8.5), (30, -11, 6), (20, 0, ZB - .4), (23, 0, ZB - .4), 40, 54)),
     'fail_hook': two('fail_hook', .42, ((24.9, -12, 2.9), (24.5, -10.5, 2.6), HK, HK, 95, 110),
