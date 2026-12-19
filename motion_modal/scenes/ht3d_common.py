@@ -29,7 +29,11 @@ def setup():
 
 def sky(sc, strength=.3, elevation=35, rotation=140):
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree
-    s = nt.nodes.new('ShaderNodeTexSky'); s.sky_type = 'NISHITA'; s.sun_elevation = math.radians(elevation); s.sun_rotation = math.radians(rotation)
+    s = nt.nodes.new('ShaderNodeTexSky')
+    try: s.sky_type = 'NISHITA'                 # Blender 4.2, the version the films render on
+    except TypeError: s.sky_type = 'MULTIPLE_SCATTERING'   # Blender 5 renamed it; only used for quick local look checks (2026-12-19)
+    if s.sky_type != 'NISHITA': strength *= .12            # Blender 5's sky is far brighter (measured: mean pixel 220 of 255 at .22); look checks only
+    s.sun_elevation = math.radians(elevation); s.sun_rotation = math.radians(rotation)
     nt.links.new(s.outputs['Color'], nt.nodes['Background'].inputs['Color']); nt.nodes['Background'].inputs['Strength'].default_value = strength
 
 

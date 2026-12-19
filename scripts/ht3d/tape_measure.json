@@ -1,0 +1,56 @@
+{
+ "topic": "tape_measure",
+ "title": "Why the Hook on Your Tape Measure Is Loose",
+ "style": "build",
+ "badge": "Loose On Purpose",
+ "beats": [
+  {
+   "action": "wiggle",
+   "say": "The hook on your tape measure wiggles. That's on purpose. Build one from scratch and you'll see why."
+  },
+  {
+   "action": "strip",
+   "say": "Start with a flat steel ribbon, and print numbers on it."
+  },
+  {
+   "action": "fail_flop",
+   "say": "But pull it out, and it flops like a wet noodle."
+  },
+  {
+   "action": "curve",
+   "say": "So you press a shallow curve into it, like a rain gutter. Now it reaches straight out by itself. That's the cupped blade."
+  },
+  {
+   "action": "fail_long",
+   "say": "But ten feet of steel won't fit in your pocket."
+  },
+  {
+   "action": "spring",
+   "say": "So you wind it around a coiled spring in a case. Pull, and the spring tightens. Let go, and it reels itself home, like a window blind. That's the recoil spring."
+  },
+  {
+   "action": "hook",
+   "say": "Now rivet a little hook on the end, to grab the edge of a board."
+  },
+  {
+   "action": "fail_hook",
+   "say": "But the hook has thickness. Hook it over an edge, then push it against a wall, and one of them is wrong by exactly that much."
+  },
+  {
+   "action": "slide",
+   "say": "So the rivets sit in tiny slots. Pull, and the hook slides out. Push, and it slides in. By exactly its own thickness. That's the true zero hook."
+  },
+  {
+   "action": "end",
+   "say": "So go wiggle yours. If it's loose, it isn't broken. It's the most accurate part of the tape."
+  }
+ ],
+ "keywords": [
+  {
+   "beat": "slide",
+   "word": "true zero hook"
+  }
+ ],
+ "description": "The metal hook on the end of a tape measure is loose on purpose. Its rivets sit in short slots, so the hook slides by about its own thickness. Hooked over an edge and pulled, it slides out and the inside face of the hook is zero. Pushed against a wall, it slides in and the outside face is zero. Either way the reading is true. Built from zero: a flat steel ribbon that flops, the cupped blade that stands out by itself, the recoil spring that reels it into the case, and the sliding true zero hook.\n\nSources:\nStanley Tools, tape measure anatomy (true zero hook, blade standout).\nFine Homebuilding, How a tape measure works.\nPopular Mechanics, The hook on your tape measure moves for a reason.",
+ "note_2026_12_19": "SHOWCASE film, owner 2026-12-19: 'focus on one video ... make it amazing and send it to my app'. Opens on the payoff (a real tape in a lit workshop, the hook wiggling close to the camera), then builds it from zero in the stapler-reference way of talking. Ends on a FULL line the viewer can check on their own tape; no 'Which is why' loop on this one, on purpose."
+}
