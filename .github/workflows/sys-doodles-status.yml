@@ -1,0 +1,38 @@
+name: sys-doodles-status
+# Studio road plan 2026-12-19, steps 0.6 and 0.7: the new Doodles system (systems/doodles) builds ONE CARD PER VIDEO
+# from the old records and checks the owner's rules (systems/doodles/rules.yml). Read-only on the old records.
+# Its own records go to its OWN branch (sys-doodles), so it never collides with the 60 jobs that push to master.
+# The job ends RED when a rule is broken (for example a day with fewer than two YouTube posts), so it is seen.
+on:
+  schedule:
+    - cron: '9 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sys-doodles-status
+  cancel-in-progress: false
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Tests of the Doodles system
+        run: python -m unittest discover -s systems/doodles/tests -p 'test_*.py'
+      - name: Cards and status
+        id: st
+        run: |
+          mkdir -p out
+          python systems/doodles/cards.py . out/cards
+          set +e; python systems/doodles/status.py . out/status.json | tee out/status.txt; echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"; set -e
+          cp systems/doodles/rules.yml out/rules.yml
+      - name: Save to the system's own branch
+        run: |
+          cd out && git init -q -b sys-doodles && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "Doodles cards and status $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-doodles
+      - name: Red when a rule is broken
+        run: test "${{ steps.st.outputs.rc }}" = "0"

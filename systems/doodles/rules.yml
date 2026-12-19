@@ -1,0 +1,15 @@
+# Animation Doodles: the owner's rules. The ONLY place they live for the new Doodles system (systems/doodles).
+# Read by stations/check/check.py and status.py. Plain "key: value" lines so no extra library is needed.
+# Changing a rule = changing this file. Notes: studio-private doodles/HANDBOOK.md.
+length_seconds_min: 40          # owner 2026-12-18; metric: ffprobe length of the final video
+length_seconds_max: 60
+posts_per_day: 2                # owner: two Doodles a day
+youtube_slots_chicago: 12:00, 21:00
+live_engine: storybook
+narrator_voice: af_heart        # as live on 2026-12-19 (doodles_engine/storybook/daily.py)
+narrator_speed: 0.95
+title_words_min: 4              # storybook writer rule
+title_words_max: 8
+booked_ahead_days_min: 1        # status warns when tomorrow has fewer YouTube posts than posts_per_day
+review: owner_approves_in_app_before_booking
+never: pause_posting, delete_video_or_version

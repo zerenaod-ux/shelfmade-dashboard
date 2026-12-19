@@ -1,0 +1,55 @@
+"""ONE CARD PER VIDEO for Animation Doodles (studio road plan 2026-12-19, step 0.6).
+
+Phase "mirror": the cards are BUILT FROM the old records and change nothing in them. They show what one record per
+video looks like and let status.py and the rule checks work from a single place. When Doodles posts from the new
+system, the stations write the card directly and this mirror is parked.
+
+Old records read (repo root): publish/approved-doodles.json (approvals, one row per platform),
+publish/state-doodles.json (Buffer bookings), data/doodles/yt-api-state.json (YouTube API bookings).
+Usage: python systems/doodles/cards.py [repo_root] [out_dir]
+"""
+import json, sys, datetime
+from pathlib import Path
+
+
+def jl(p, d):
+    try: return json.loads(Path(p).read_text())
+    except Exception: return d
+
+
+def build(root, now=None):
+    root = Path(root); now = now or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
+    approved = jl(root / 'publish/approved-doodles.json', {}).get('items', [])
+    buf = jl(root / 'publish/state-doodles.json', {}).get('done', {})
+    api = jl(root / 'data/doodles/yt-api-state.json', {})
+    cards = {}
+    for it in approved:
+        vid, plat = it['id'].split('-dd-') if '-dd-' in it['id'] else (it['id'], it.get('platform', ''))
+        c = cards.setdefault(vid, {'id': vid, 'system': 'doodles', 'kind': 'short', 'title': it.get('title', ''),
+                                   'style': it.get('style', ''), 'file': it.get('url', ''), 'review': {'decision': 'approved'},
+                                   'publish': {}, 'problems': []})
+        p = {'approved': True, 'state': 'waiting'}
+        b, a = buf.get(it['id']), api.get('done', {}).get(it['id'])
+        if b and a:
+            c['problems'].append('%s is booked by BOTH Buffer and the YouTube API' % it['id'])
+        rec, by = (a, 'youtube-api') if a else (b, 'buffer') if b else (None, None)
+        if rec:
+            due = (rec.get('due') or '')[:19]
+            p.update({'by': by, 'slot': rec.get('due'), 'remote': rec.get('video') or rec.get('remote'),
+                      'state': 'public' if due and due <= now else 'booked'})
+        for k, v in api.get('parked', {}).items():
+            if k.split('@')[0] == it['id']: p['state'] = 'parked'; p['why'] = v.get('why')
+        c['publish'][plat] = p
+    return cards
+
+
+def main(root='.', out='cards'):
+    cards = build(root); out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    for vid, c in cards.items():
+        (out / (vid + '.json')).write_text(json.dumps(c, indent=1, ensure_ascii=False) + '\n')
+    print('cards', len(cards), 'with problems', sum(1 for c in cards.values() if c['problems']))
+    return cards
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:3])
