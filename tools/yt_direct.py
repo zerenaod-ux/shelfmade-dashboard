@@ -177,12 +177,15 @@ def verify(access, state):
     print('VERIFIED %d scheduled, %d not as expected' % (ok, bad))
 
 
+HOLD = os.environ.get('PARK_HOLD', '2030-01-01T00:00:00Z')   # holding date for parked videos; see park()
+
+
 def park(access, state, tags):
     """PARK: take scheduled videos OFF the schedule without deleting anything. Owner, 2026-12-19, by voice, about the
     old-style MindLore Shorts that the direct path had booked ahead of the creative ones: "park them, the old one,
     away, somewhere ... remove them from the schedule."
 
-    For each tag: the video stays on YouTube as PRIVATE with its publish time cleared, and its record moves from
+    For each tag: the video stays on YouTube as PRIVATE with its publish time moved to the HOLD date, and its record moves from
     state['done'] to state['parked'] with the slot it used to hold. Parked videos are never booked again by this
     tool, and publisher.py's direct_youtube() also skips them so Buffer cannot post them either.
     To bring one back: move its record from 'parked' back out (delete it there) and it becomes bookable again, or
@@ -201,7 +204,15 @@ def park(access, state, tags):
         if not items:
             print('  SKIP %s: YouTube does not return video %s' % (tag, vid)); continue
         old = items[0]['status']
-        new = {'privacyStatus': 'private'}                      # no publishAt = no longer scheduled
+        # 2026-12-19, FIRST ATTEMPT FAILED AND THE READ-BACK CAUGHT IT: sending status with no publishAt does NOT
+        # clear a schedule. All ten videos came back still private with their original publish times, so nothing was
+        # recorded as parked. Google's videos.update reference (checked the same morning) documents how to SET
+        # publishAt and nothing about clearing it; the only other route, flipping to unlisted and back, would mark
+        # the video as published, and publishAt "can only be set if ... the video has never been published" - a
+        # one-way door. So parking uses the documented call: move the publish time to a far-away HOLDING DATE.
+        # The video stays private and out of every near slot. It is NOT literally unscheduled: it carries that
+        # holding date until someone clears it in YouTube Studio (Visibility -> Private) or reschedules it.
+        new = {'privacyStatus': 'private', 'publishAt': HOLD}
         for k in ('license', 'embeddable', 'publicStatsViewable'):
             if k in old: new[k] = old[k]
         if 'selfDeclaredMadeForKids' in old: new['selfDeclaredMadeForKids'] = old['selfDeclaredMadeForKids']
@@ -211,9 +222,9 @@ def park(access, state, tags):
             json.load(r)
         with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
             back = json.load(r)['items'][0]['status']
-        if back.get('privacyStatus') != 'private' or back.get('publishAt'):
+        if back.get('privacyStatus') != 'private' or (back.get('publishAt') or '')[:10] != HOLD[:10]:
             print('  FAILED %s: YouTube still shows %s / %s' % (tag, back.get('privacyStatus'), back.get('publishAt'))); continue
-        parked[tag] = dict(rec, was_due=rec.get('due'), parked_at=now, why='owner 2026-12-19: old style, off the schedule')
+        parked[tag] = dict(rec, was_due=rec.get('due'), parked_at=now, holding_publishAt=HOLD, why='owner 2026-12-19: old style, off the schedule')
         parked[tag].pop('due', None); done.pop(tag, None)
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('  PARKED %s  %s  (was %s)  %s' % (tag, vid, rec.get('due', '')[:16], (rec.get('title') or '')[:44]))
