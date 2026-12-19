@@ -68,42 +68,53 @@
    "by": "youtube-api"
   },
   "ce-20261214-1801-toiletflush": {
-   "video": "fpceIpkSAmA",
+   "video": "H6H7IUu7M0U",
    "due": "2026-12-19T22:30:00.000Z",
    "title": "Why Your Toilet Flush Is Secretly a Siphon \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "fpceIpkSAmA",
+   "voice": "bella"
   },
   "ce-20261216-1000-clickpen": {
-   "video": "v_9CRNHph2g",
+   "video": "hsJZNANQFfU",
    "due": "2026-12-20T18:30:00.000Z",
    "title": "Why a Click Pen Remembers Up and Down \u2699",
    "by": "youtube-api",
-   "swapped_from": "U-OCzwpSUGA",
-   "film": "release ht3d-click_pen-50414391687"
+   "swapped_from": "v_9CRNHph2g",
+   "film": "release ht3d-click_pen-50414391687",
+   "voice": "bella"
   },
   "ce-20261214-1803-discbrake": {
-   "video": "8_hAk-DzV2E",
+   "video": "KIhdJ9v7uow",
    "due": "2026-12-20T22:30:00.000Z",
    "title": "How One Finger Stops a Speeding Bike \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "8_hAk-DzV2E",
+   "voice": "bella"
   },
   "ce-20261214-1906": {
-   "video": "2_ppsAPidnc",
+   "video": "y-hHu8-jP98",
    "due": "2026-12-21T18:30:00.000Z",
    "title": "How a Sewing Machine Ties Every Stitch \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "2_ppsAPidnc",
+   "voice": "bella"
   },
   "ce-20261214-1905": {
-   "video": "Db7C6fYOtfk",
+   "video": "n2wp6x9Hskg",
    "due": "2026-12-21T22:30:00.000Z",
    "title": "How a Watch Winds Itself \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "Db7C6fYOtfk",
+   "voice": "bella"
   },
   "ce-20261214-1955": {
-   "video": "mCrUnWsT6Xg",
+   "video": "hf2flTS1zGM",
    "due": "2026-12-22T18:30:00.000Z",
    "title": "Why a Bike Clicks When You Coast \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "mCrUnWsT6Xg",
+   "voice": "bella"
   },
   "ce-20261214-2005": {
    "video": "Op6rkKeGaWU",
@@ -165,6 +176,44 @@
    "parked_at": "2026-12-19",
    "how": "YouTube Studio, set to Private with no publish time",
    "why": "duplicate upload: run 50377214457 (2026-12-18 20:00 UTC) uploaded it, then could not reach GitHub to save state and still ended green; the next run uploaded LeuoftQj8X8 for the same slot"
+  }
+ },
+ "to_park": {
+  "fpceIpkSAmA": {
+   "tag": "ce-20261214-1801-toiletflush",
+   "title": "Why Your Toilet Flush Is Secretly a Siphon \u2699",
+   "was_due": "2026-12-19T22:30:00.000Z",
+   "why": "replaced by H6H7IUu7M0U (Bella voice)"
+  },
+  "v_9CRNHph2g": {
+   "tag": "ce-20261216-1000-clickpen",
+   "title": "Why a Click Pen Remembers Up and Down \u2699",
+   "was_due": "2026-12-20T18:30:00.000Z",
+   "why": "replaced by hsJZNANQFfU (Bella voice)"
+  },
+  "8_hAk-DzV2E": {
+   "tag": "ce-20261214-1803-discbrake",
+   "title": "How One Finger Stops a Speeding Bike \u2699",
+   "was_due": "2026-12-20T22:30:00.000Z",
+   "why": "replaced by KIhdJ9v7uow (Bella voice)"
+  },
+  "2_ppsAPidnc": {
+   "tag": "ce-20261214-1906",
+   "title": "How a Sewing Machine Ties Every Stitch \u2699",
+   "was_due": "2026-12-21T18:30:00.000Z",
+   "why": "replaced by y-hHu8-jP98 (Bella voice)"
+  },
+  "Db7C6fYOtfk": {
+   "tag": "ce-20261214-1905",
+   "title": "How a Watch Winds Itself \u2699",
+   "was_due": "2026-12-21T22:30:00.000Z",
+   "why": "replaced by n2wp6x9Hskg (Bella voice)"
+  },
+  "mCrUnWsT6Xg": {
+   "tag": "ce-20261214-1955",
+   "title": "Why a Bike Clicks When You Coast \u2699",
+   "was_due": "2026-12-22T18:30:00.000Z",
+   "why": "replaced by hf2flTS1zGM (Bella voice)"
   }
  }
 }
