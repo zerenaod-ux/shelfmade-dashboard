@@ -265,8 +265,8 @@ SHOTS = {
     'strip': shot(at, 'strip', (-10, -11, 16), (-6, -8, 11.5), (-7, 0, ZB), 48, 56),   # closer since 2026-12-19: the strip was a thin line in a wide empty frame
     'fail_flop': shot(at, 'fail_flop', (17, -27, 8.5), (13, -20, 6), (9, 0, 1.4), 36, 42),
     'curve': two('curve', .5, ((30, -9, 6), (24, -15, 8), (15, 0, ZB), (14, 0, ZB), 40, 44),
-                 ((30.5, -1.2, 3.1), (28.6, -.6, 2.9), (10, 0, ZB + .1), (10, 0, ZB + .1), 60, 66)),   # then straight down the gutter
-    'fail_long': two('fail_long', .55, ((30, -11, 5), (62, -15, 6.5), (34, 0, ZB), (70, 0, ZB), 34, 32),
+                 ((37, -3.2, 5.2), (33.5, -2.2, 4.4), (16, 0, ZB + .1), (16, 0, ZB + .1), 50, 56)),   # then straight down the gutter
+    'fail_long': two('fail_long', .55, ((22, -10, 4.5), (50, -13, 6), (24, 0, ZB), (52, 0, ZB - .5), 34, 32),
                      ((120, -60, 34), (132, -74, 42), (44, 0, 1), (44, 0, 1), 26, 24)),
     'spring': two('spring', .46, ((-21.2, -30, 8), (-21.2, -22, 6.2), (-21.2, 0, ZB + 2.9), (-21.2, 0, ZB + 2.9), 55, 60),
                   ((4, -21, 8.5), (-3, -16, 6.5), (-15, 0, ZB + 1.8), (-15, 0, ZB + 1.6), 36, 42)),   # closer since 2026-12-19: case and blade were small in an empty bench
