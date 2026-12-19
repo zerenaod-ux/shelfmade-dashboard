@@ -45,3 +45,12 @@ class DoodlesSystem(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FirstViewer(unittest.TestCase):
+    def test_verdict_and_words(self):
+        sys.path.insert(0, str(S / 'stations' / 'check')); import first_viewer as F
+        r = R.load()
+        self.assertTrue(F.verdict({'score': 8}, r)['passed']); self.assertFalse(F.verdict({'score': 4}, r)['passed'])
+        self.assertIsNone(F.verdict({'skipped': 'no key'}, r)['passed'])      # never blocks when the model is away
+        self.assertEqual(F.first_words({'hook': 'Leo said', 'shots': [{'say': 'he could cook.'}]}), 'Leo said he could cook.')

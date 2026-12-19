@@ -1,0 +1,75 @@
+"""FIRST VIEWER (studio idea A3, 2026-12-19): before a video reaches the owner, a vision model looks at the first
+three seconds the way a stranger scrolling Shorts would, and answers: keep watching or swipe away, and why.
+
+Usage: python systems/doodles/stations/check/first_viewer.py final.mp4 story.json [out.json]
+Needs ffmpeg and GEMINI_API_KEY (the same free key the storybook picture check already uses). Without the key or
+when the model cannot be reached it reports "skipped" and never blocks a build.
+REPORT ONLY today: it writes its score and reasons; it does not stop a video. rules.yml first_viewer_min_score is
+the line a video will have to reach once the scores have been compared with real "stayed to watch" numbers."""
+import base64, json, os, re, subprocess, sys, tempfile, time, urllib.request
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import rules as R
+
+TIMES = (0.1, 1.0, 2.0, 3.0)
+ASK = ("You are a stranger scrolling YouTube Shorts on a phone with no idea what this channel is. These four pictures are "
+       "the video at 0.1, 1, 2 and 3 seconds, in order. Title: {title!r}. The narrator's first words: {words!r}. "
+       "Judge ONLY the first three seconds. Would you keep watching or swipe away? Be strict and honest; most Shorts are "
+       "swiped. Answer JSON only: {{\"score\": 1 to 10 (10 = cannot look away), \"sees\": \"what is on screen in the very "
+       "first picture, one short line\", \"moves\": true or false (does the picture clearly change between the four frames), "
+       "\"why\": \"the main reason for the score, one line\", \"fix\": \"one concrete change to the first two seconds\"}}")
+
+
+def frames(video):
+    d = Path(tempfile.mkdtemp()); out = []
+    for k, t in enumerate(TIMES):
+        f = d / ('f%d.jpg' % k)
+        subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t), '-i', str(video), '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '5', str(f), '-y'], check=False)
+        if f.exists(): out.append(base64.b64encode(f.read_bytes()).decode())
+    return out
+
+
+def first_words(story, n=22):
+    says = ' '.join(str(s.get('say', '')) for s in (story.get('shots') or []))
+    return ' '.join(((story.get('hook') or '') + ' ' + says).split()[:n])
+
+
+def ask(imgs, title, words):
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: return {'skipped': 'no GEMINI_API_KEY'}
+    if len(imgs) < 3: return {'skipped': 'could not read frames from the video'}
+    parts = [{'inline_data': {'mime_type': 'image/jpeg', 'data': b}} for b in imgs] + [{'text': ASK.format(title=title, words=words)}]
+    body = json.dumps({'contents': [{'role': 'user', 'parts': parts}],
+                       'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
+    last = ''
+    for model in ('gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'):
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                             {'Content-Type': 'application/json', 'x-goog-api-key': key})
+                d = json.load(urllib.request.urlopen(req, timeout=90))
+                t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+                j = json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+                return {'score': int(j.get('score', 0)), 'sees': str(j.get('sees', ''))[:160], 'moves': bool(j.get('moves')),
+                        'why': str(j.get('why', ''))[:220], 'fix': str(j.get('fix', ''))[:220], 'model': model}
+            except Exception as e:
+                last = '%s %s' % (model, str(e)[:80]); time.sleep(4 * (attempt + 1))
+    return {'skipped': 'vision model unavailable: ' + last}
+
+
+def verdict(res, rules):
+    if 'skipped' in res: return dict(res, passed=None)
+    return dict(res, min_score=rules.get('first_viewer_min_score', 7), passed=res['score'] >= rules.get('first_viewer_min_score', 7))
+
+
+def main(video, story_json, out=None):
+    story = json.loads(Path(story_json).read_text())
+    res = verdict(ask(frames(video), story.get('title', ''), first_words(story)), R.load())
+    res['title'] = story.get('title', ''); res['first_words'] = first_words(story)
+    print('FIRST VIEWER', json.dumps(res, ensure_ascii=False))
+    if out: Path(out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + '\n')
+    return res
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

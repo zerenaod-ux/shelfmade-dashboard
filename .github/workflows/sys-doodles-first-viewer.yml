@@ -1,0 +1,35 @@
+name: sys-doodles-first-viewer
+# Studio idea A3 (2026-12-19): run the rule check and the First Viewer on a built Doodles video, by release tag.
+# Report only. The result is attached to the same release as first-viewer.json and rule-check.txt and shown in the
+# job summary. Used to prove the First Viewer on real videos and to score older videos against their real numbers.
+on:
+  workflow_dispatch:
+    inputs:
+      tags: {description: 'release tags, space separated (doodles-sb-...)', required: true}
+permissions:
+  contents: write
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAGS: ${{ inputs.tags }}
+        run: |
+          for TAG in $TAGS; do
+            rm -rf w && mkdir w && gh release download "$TAG" -D w
+            (cd w && for z in *.zip; do unzip -qo "$z" -d "x_${z%.zip}"; done)
+            MP4=$(find w -name 'final.mp4' -o -name '*.mp4' | grep -v stills | head -1)
+            echo "## $TAG" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+            TITLE=$(python -c "import json;print(json.load(open('w/story.json'))['title'])")
+            python systems/doodles/stations/check/check.py "$MP4" "$TITLE" | tee w/rule-check.txt >> "$GITHUB_STEP_SUMMARY" || true
+            python systems/doodles/stations/check/first_viewer.py "$MP4" w/story.json w/first-viewer.json | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            gh release upload "$TAG" w/first-viewer.json w/rule-check.txt --clobber
+          done

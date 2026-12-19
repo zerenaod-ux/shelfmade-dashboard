@@ -13,3 +13,4 @@ title_words_max: 8
 booked_ahead_days_min: 1        # status warns when tomorrow has fewer YouTube posts than posts_per_day
 review: owner_approves_in_app_before_booking
 never: pause_posting, delete_video_or_version
+first_viewer_min_score: 7       # idea A3. REPORT ONLY until the scores are compared with real stayed-to-watch numbers
