@@ -1,9 +1,34 @@
 {
- "updated": "2026-12-19T13:01:50+00:00",
+ "updated": "2026-12-19T17:31:46+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
  "problems": [],
  "groups": {
+  "gearytown": {
+   "Older style": {
+    "videos": 8,
+    "views24": 55,
+    "likes24": 17,
+    "avg_views24": 7,
+    "avg_likes24": 2.1
+   }
+  },
+  "howitticks": {
+   "Older style": {
+    "videos": 5,
+    "views24": 2808,
+    "likes24": 36,
+    "avg_views24": 562,
+    "avg_likes24": 7.2
+   },
+   "3D": {
+    "videos": 6,
+    "views24": 3151,
+    "likes24": 76,
+    "avg_views24": 525,
+    "avg_likes24": 12.7
+   }
+  },
   "mindlore": {
    "Creative": {
     "videos": 3,
@@ -36,31 +61,6 @@
     "avg_likes24": 0.2
    }
   },
-  "howitticks": {
-   "3D": {
-    "videos": 6,
-    "views24": 3151,
-    "likes24": 76,
-    "avg_views24": 525,
-    "avg_likes24": 12.7
-   },
-   "Older style": {
-    "videos": 4,
-    "views24": 2806,
-    "likes24": 36,
-    "avg_views24": 702,
-    "avg_likes24": 9.0
-   }
-  },
-  "gearytown": {
-   "Older style": {
-    "videos": 7,
-    "views24": 55,
-    "likes24": 17,
-    "avg_views24": 8,
-    "avg_likes24": 2.4
-   }
-  },
   "doodles": {
    "Older style": {
     "videos": 4,
@@ -73,6 +73,30 @@
  },
  "videos": [
   {
+   "id": "7gCpD8aQyoQ",
+   "system": "gearytown",
+   "title": "Can I ride on your roof rack? | Bea's Shape Stops #Shorts",
+   "published": "2026-12-19T17:30:34+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 0.0
+  },
+  {
+   "id": "h7fZrVbHJoU",
+   "system": "gearytown",
+   "title": "Shape Bus Stops! \ud83d\udd35 Learn Shapes for Toddlers | Geary Town",
+   "published": "2026-12-19T13:30:07+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 4.0
+  },
+  {
    "id": "r5LKEo0UVXw",
    "system": "mindlore",
    "title": "Why You Get A Second Wind \ud83c\udfc3",
@@ -80,9 +104,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 372,
+   "views_now": 375,
    "likes_now": 2,
-   "age_h": 10.0
+   "age_h": 14.5
   },
   {
    "id": "YhZ7KAe15kY",
@@ -92,9 +116,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 27,
+   "views_now": 28,
    "likes_now": 0,
-   "age_h": 10.0
+   "age_h": 14.5
   },
   {
    "id": "mFEk4odtwLg",
@@ -106,7 +130,7 @@
    "likes24": null,
    "views_now": 29,
    "likes_now": 0,
-   "age_h": 10.0
+   "age_h": 14.5
   },
   {
    "id": "AfB1JURo83Q",
@@ -118,7 +142,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 13.0
+   "age_h": 17.5
   },
   {
    "id": "fDa1hXcortA",
@@ -128,9 +152,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 68,
+   "views_now": 76,
    "likes_now": 1,
-   "age_h": 14.0
+   "age_h": 18.5
   },
   {
    "id": "s2oBWSQcOPU",
@@ -140,9 +164,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 4,
+   "views_now": 6,
    "likes_now": 0,
-   "age_h": 14.5
+   "age_h": 19.0
   },
   {
    "id": "D-TdPTAznWk",
@@ -154,7 +178,7 @@
    "likes24": null,
    "views_now": 44,
    "likes_now": 0,
-   "age_h": 18.5
+   "age_h": 23.0
   },
   {
    "id": "sGsmc-WIcDc",
@@ -166,7 +190,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 18.9
+   "age_h": 23.4
   },
   {
    "id": "3xcGleKKJes",
@@ -176,9 +200,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 8,
+   "views_now": 9,
    "likes_now": 0,
-   "age_h": 19.0
+   "age_h": 23.5
   },
   {
    "id": "zYeCqodjI48",
@@ -186,11 +210,11 @@
    "title": "Bea's Muddy Day (Part 3 of 3) #Shorts",
    "published": "2026-12-18T17:30:31+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 19.5
+   "age_h": 24.0
   },
   {
    "id": "ZxQmm8sB9lU",
@@ -198,11 +222,11 @@
    "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
    "published": "2026-12-18T16:00:11+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 2,
+   "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 21.0
+   "age_h": 25.5
   },
   {
    "id": "I8UcwQSaxYM",
@@ -212,9 +236,9 @@
    "style": "Creative",
    "views24": 577,
    "likes24": 5,
-   "views_now": 662,
-   "likes_now": 6,
-   "age_h": 34.0
+   "views_now": 671,
+   "likes_now": 7,
+   "age_h": 38.5
   },
   {
    "id": "Y8nOe7WR1UI",
@@ -226,7 +250,7 @@
    "likes24": 0,
    "views_now": 7,
    "likes_now": 0,
-   "age_h": 34.0
+   "age_h": 38.5
   },
   {
    "id": "5zKRIKw6UQU",
@@ -238,7 +262,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 37.0
+   "age_h": 41.5
   },
   {
    "id": "Fr2eN7YNd_4",
@@ -250,7 +274,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 37.0
+   "age_h": 41.5
   },
   {
    "id": "9jMnQwqKhko",
@@ -262,7 +286,7 @@
    "likes24": 0,
    "views_now": 8,
    "likes_now": 0,
-   "age_h": 38.5
+   "age_h": 43.0
   },
   {
    "id": "_4VYNr-QWpA",
@@ -274,7 +298,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 39.4
+   "age_h": 43.9
   },
   {
    "id": "dNLJivBEJBA",
@@ -284,9 +308,9 @@
    "style": "3D",
    "views24": 136,
    "likes24": 3,
-   "views_now": 156,
+   "views_now": 157,
    "likes_now": 3,
-   "age_h": 42.5
+   "age_h": 47.0
   },
   {
    "id": "QD16YV99KmE",
@@ -298,7 +322,7 @@
    "likes24": 0,
    "views_now": 7,
    "likes_now": 0,
-   "age_h": 42.9
+   "age_h": 47.4
   },
   {
    "id": "DGJ9J5gX424",
@@ -310,7 +334,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 43.5
+   "age_h": 48.0
   },
   {
    "id": "jYubu6ugCcI",
@@ -322,7 +346,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 45.0
+   "age_h": 49.5
   },
   {
    "id": "Srr_LXvnVmw",
@@ -334,7 +358,7 @@
    "likes24": 1,
    "views_now": 7,
    "likes_now": 1,
-   "age_h": 47.5
+   "age_h": 52.0
   },
   {
    "id": "hN9cvYeSi48",
@@ -346,7 +370,7 @@
    "likes24": 6,
    "views_now": 493,
    "likes_now": 6,
-   "age_h": 58.0
+   "age_h": 62.5
   },
   {
    "id": "zO_QwwPWhAk",
@@ -356,9 +380,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 35,
+   "views_now": 41,
    "likes_now": 1,
-   "age_h": 61.0
+   "age_h": 65.5
   },
   {
    "id": "PAXSM0lkgEk",
@@ -370,7 +394,7 @@
    "likes24": null,
    "views_now": 11,
    "likes_now": 1,
-   "age_h": 61.0
+   "age_h": 65.5
   },
   {
    "id": "iAybas2ccIc",
@@ -382,7 +406,7 @@
    "likes24": 2,
    "views_now": 137,
    "likes_now": 2,
-   "age_h": 62.5
+   "age_h": 67.0
   },
   {
    "id": "22L1u21owS4",
@@ -394,7 +418,7 @@
    "likes24": 15,
    "views_now": 1087,
    "likes_now": 16,
-   "age_h": 66.5
+   "age_h": 71.0
   },
   {
    "id": "7p-tIgNnXas",
@@ -406,7 +430,7 @@
    "likes24": 0,
    "views_now": 14,
    "likes_now": 0,
-   "age_h": 67.0
+   "age_h": 71.4
   },
   {
    "id": "2bOuW9kV2uM",
@@ -418,7 +442,7 @@
    "likes24": 17,
    "views_now": 1162,
    "likes_now": 18,
-   "age_h": 82.0
+   "age_h": 86.5
   },
   {
    "id": "xU6ZQGN73rg",
@@ -430,7 +454,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 85.0
+   "age_h": 89.5
   },
   {
    "id": "axN4I2PmMiU",
@@ -442,7 +466,7 @@
    "likes24": 19,
    "views_now": 1003,
    "likes_now": 19,
-   "age_h": 86.5
+   "age_h": 91.0
   },
   {
    "id": "fyfThO9IPMA",
@@ -452,9 +476,9 @@
    "style": "",
    "views24": 5,
    "likes24": 0,
-   "views_now": 7,
+   "views_now": 8,
    "likes_now": 0,
-   "age_h": 89.7
+   "age_h": 94.2
   },
   {
    "id": "C2DyhzlqRS8",
@@ -466,7 +490,7 @@
    "likes24": 21,
    "views_now": 1099,
    "likes_now": 21,
-   "age_h": 90.7
+   "age_h": 95.2
   },
   {
    "id": "2ESloPb5Kpw",
@@ -478,7 +502,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 91.4
+   "age_h": 95.9
   },
   {
    "id": "hHc-MncaHFU",
@@ -490,7 +514,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 91.4
+   "age_h": 95.9
   },
   {
    "id": "2uPJEppZVAs",
@@ -502,7 +526,7 @@
    "likes24": 8,
    "views_now": 27,
    "likes_now": 8,
-   "age_h": 91.4
+   "age_h": 95.9
   },
   {
    "id": "2AfAbMj1b-Y",
@@ -514,7 +538,7 @@
    "likes24": 8,
    "views_now": 25,
    "likes_now": 8,
-   "age_h": 96.3
+   "age_h": 100.8
   },
   {
    "id": "-H37SKB1H5U",
@@ -526,7 +550,7 @@
    "likes24": 0,
    "views_now": 47,
    "likes_now": 0,
-   "age_h": 106.0
+   "age_h": 110.5
   },
   {
    "id": "Krm0ET9S-sI",
@@ -538,7 +562,7 @@
    "likes24": 1,
    "views_now": 1,
    "likes_now": 1,
-   "age_h": 109.0
+   "age_h": 113.5
   },
   {
    "id": "tuC3lDUYUH4",
@@ -550,7 +574,7 @@
    "likes24": 6,
    "views_now": 493,
    "likes_now": 6,
-   "age_h": 110.0
+   "age_h": 114.5
   },
   {
    "id": "IQWDAKYzfV8",
@@ -562,7 +586,7 @@
    "likes24": 37,
    "views_now": 1313,
    "likes_now": 41,
-   "age_h": 114.5
+   "age_h": 119.0
   },
   {
    "id": "JRQqIm2kxkM",
@@ -574,7 +598,7 @@
    "likes24": 0,
    "views_now": 108,
    "likes_now": 0,
-   "age_h": 114.9
+   "age_h": 119.4
   },
   {
    "id": "RvjEVFN-7Io",
@@ -586,7 +610,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 114.9
+   "age_h": 119.4
   },
   {
    "id": "GhT3Xc2QZZU",
@@ -598,7 +622,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 114.9
+   "age_h": 119.4
   },
   {
    "id": "GpOxuyZLIis",
@@ -610,7 +634,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 133.0
+   "age_h": 137.5
   },
   {
    "id": "UKeLPRRr2Gg",
@@ -622,7 +646,7 @@
    "likes24": 0,
    "views_now": 99,
    "likes_now": 0,
-   "age_h": 134.0
+   "age_h": 138.5
   },
   {
    "id": "Y37nf-Huc2g",
@@ -634,7 +658,7 @@
    "likes24": 8,
    "views_now": 998,
    "likes_now": 11,
-   "age_h": 134.5
+   "age_h": 139.0
   },
   {
    "id": "xTtfy1xmuMs",
@@ -646,7 +670,7 @@
    "likes24": 7,
    "views_now": 1235,
    "likes_now": 10,
-   "age_h": 138.5
+   "age_h": 143.0
   },
   {
    "id": "kUoGL2GChQM",
@@ -658,7 +682,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 139.0
+   "age_h": 143.5
   },
   {
    "id": "AkDnL9fjADQ",
@@ -670,7 +694,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 139.0
+   "age_h": 143.5
   },
   {
    "id": "Zy1mLQdwmwI",
@@ -682,7 +706,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 154.0
+   "age_h": 158.5
   },
   {
    "id": "zm7AFEO6250",
@@ -694,7 +718,7 @@
    "likes24": null,
    "views_now": 351,
    "likes_now": 4,
-   "age_h": 154.0
+   "age_h": 158.5
   },
   {
    "id": "Ylxy6FpM934",
@@ -706,7 +730,7 @@
    "likes24": null,
    "views_now": 28,
    "likes_now": 0,
-   "age_h": 157.0
+   "age_h": 161.5
   },
   {
    "id": "dXn9Os8mL9Q",
@@ -718,7 +742,7 @@
    "likes24": null,
    "views_now": 12,
    "likes_now": 0,
-   "age_h": 157.0
+   "age_h": 161.5
   },
   {
    "id": "o96uZ9FjGKc",
@@ -730,7 +754,7 @@
    "likes24": null,
    "views_now": 1228,
    "likes_now": 10,
-   "age_h": 158.5
+   "age_h": 163.0
   },
   {
    "id": "UEF3HL1iAfo",
@@ -742,7 +766,7 @@
    "likes24": null,
    "views_now": 771,
    "likes_now": 3,
-   "age_h": 163.0
+   "age_h": 167.4
   },
   {
    "id": "foN8O9Gq2xI",
@@ -754,7 +778,7 @@
    "likes24": null,
    "views_now": 30,
    "likes_now": 0,
-   "age_h": 163.0
+   "age_h": 167.5
   },
   {
    "id": "MFKXtx0pz0U",
@@ -766,31 +790,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 178.0
-  },
-  {
-   "id": "NPHfhSXtTRk",
-   "system": "shelfmade",
-   "title": "How 90 Minutes Resets Your Brain \ud83e\udde0",
-   "published": "2026-12-12T00:00:23+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 181.0
-  },
-  {
-   "id": "1-RCXZAFSjM",
-   "system": "mindlore",
-   "title": "Why Yawning Is Contagious \ud83e\udd14",
-   "published": "2026-12-11T23:03:33+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 76,
-   "likes_now": 0,
-   "age_h": 182.0
+   "age_h": 182.5
   }
  ]
 }
