@@ -74,10 +74,12 @@
    "by": "youtube-api"
   },
   "ce-20261216-1000-clickpen": {
-   "video": "U-OCzwpSUGA",
+   "video": "v_9CRNHph2g",
    "due": "2026-12-20T18:30:00.000Z",
    "title": "Why a Click Pen Remembers Up and Down \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "U-OCzwpSUGA",
+   "film": "release ht3d-click_pen-50414391687"
   },
   "ce-20261214-1803-discbrake": {
    "video": "8_hAk-DzV2E",
@@ -138,6 +140,17 @@
    "due": "2026-12-25T18:30:00.000Z",
    "title": "Why a Heavy Door Never Slams Shut \u2699",
    "by": "youtube-api"
+  }
+ },
+ "parked": {
+  "ce-20261216-1000-clickpen@U-OCzwpSUGA": {
+   "video": "U-OCzwpSUGA",
+   "title": "Why a Click Pen Remembers Up and Down \u2699",
+   "by": "youtube-api",
+   "was_due": "2026-12-20T18:30:00.000Z",
+   "parked_at": "2026-12-19",
+   "how": "YouTube Studio, set to Private with no publish time (the API key for this channel may upload only, so it could not park it)",
+   "why": "replaced by v_9CRNHph2g: this film opened on 3.5 s of empty desk"
   }
  }
 }

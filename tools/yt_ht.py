@@ -145,6 +145,13 @@ def swap(access, state, tag, new_url):
     if not rec or not rec.get('video') or not rec.get('due'):
         raise SystemExit('swap: %s is not a scheduled video here' % tag)
     hdr = {'Authorization': 'Bearer ' + access}
+    # 2026-12-19, found the hard way: the How It Ticks key may UPLOAD only. The first swap uploaded the new film, then
+    # got HTTP 403 "insufficient authentication scopes" parking the old one, leaving TWO videos in one slot until the
+    # old one was set to Private by hand in YouTube Studio. So check the key BEFORE uploading anything.
+    with http('https://oauth2.googleapis.com/tokeninfo?access_token=' + access) as r: scopes = json.load(r).get('scope', '').split()
+    if not {'https://www.googleapis.com/auth/youtube', 'https://www.googleapis.com/auth/youtube.force-ssl'} & set(scopes):
+        raise SystemExit('swap: this key can upload but cannot change a video, so the old one could not be parked. Nothing was '
+                         'uploaded. Park the old video in YouTube Studio (Private), then upload with HT_NOW or re-run.')
     res = upload(access, new_url, rec['title'], rec['due'])
     new_id = res.get('id')
     if not new_id: raise SystemExit('swap: upload returned no id; the old booking is untouched')
