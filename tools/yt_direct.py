@@ -116,6 +116,19 @@ def waiting():
         if tag in buffered or tag in booked:
             continue
         out.append(i)
+    # 2026-12-19 BUG FIX. Owner's rule of 2026-12-14 (7:26 PM CT): videos in the new CREATIVE look post FIRST, before
+    # any older-style video still waiting. That rule lives in publisher.py (creative_first) and this direct path,
+    # built 2026-12-17/18, never carried it over. It booked the backlog oldest-first, so twelve OLD-STYLE MindLore
+    # Shorts (gh567-gh616, made Dec 11-14) were scheduled ahead of every creative one, and two went public before
+    # the owner spotted an old-style video on the channel on 2026-12-19. Same ordering as the publisher now:
+    # creative first, the rest keep their order (stable sort).
+    ct = set()
+    if BRAND == 'mindlore':
+        try:
+            ct = set(json.loads(Path('data/mindlore/creative-titles.json').read_text()))
+        except Exception:
+            ct = set()
+    out.sort(key=lambda i: not (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct))
     return out
 
 
