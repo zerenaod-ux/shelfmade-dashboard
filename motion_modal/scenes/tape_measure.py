@@ -16,13 +16,15 @@ from ht3d_build import *  # noqa: F401,F403
 import numpy as np
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
-sky(sc, float(os.environ.get('SKY', '.026')), 38, 150)   # an open, sky-lit room: .22 washed the whole frame out (mean pixel 220 of 255 on Blender 4.2, look check 50521734824); sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.3'))
+# an open, sky-lit room: sky .22 washed the whole frame out (mean pixel 220 of 255 on Blender 4.2, look check 50521734824)
+sky(sc, float(os.environ.get('SKY', '.026')), 38, 150)
+sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.6'))   # -1.6 measured locally: mean pixel 130 to 158 of 255; at 0 it was 190 to 209 and pale
 
 # ---------------- materials ----------------
 BENCH = mat('bench', (.62, .44, .26), .5, coat=.25, bump=.15)
 PLANK = mat('plank', (.78, .6, .38), .55, coat=.15, bump=.2)
 WORK = mat('workpiece', (.5, .3, .16), .5, coat=.2, bump=.2)
-WALL = mat('wall', (.72, .8, .84), .85)
+WALL = mat('wall', (.36, .6, .68), .85)                     # a cool wall, so the warm wood and the yellow tape stand out
 BLOCK = mat('wallblock', (.86, .86, .84), .7, bump=.1)
 YEL = plastic('case_yellow', (.95, .62, .02), .3); BLK = mat('rubber', (.03, .03, .035), .6)
 SHELL = xray('case_xray', (1., .8, .3), .2)
