@@ -16,7 +16,7 @@ from ht3d_build import *  # noqa: F401,F403
 import numpy as np
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
-sky(sc, float(os.environ.get('SKY', '.22')), 38, 150); sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.3'))
+sky(sc, float(os.environ.get('SKY', '.026')), 38, 150)   # an open, sky-lit room: .22 washed the whole frame out (mean pixel 220 of 255 on Blender 4.2, look check 50521734824); sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.3'))
 
 # ---------------- materials ----------------
 BENCH = mat('bench', (.62, .44, .26), .5, coat=.25, bump=.15)
