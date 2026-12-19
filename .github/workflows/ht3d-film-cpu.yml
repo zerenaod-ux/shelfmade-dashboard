@@ -7,7 +7,7 @@ on:
     inputs:
       topic: {description: 'topic (scripts/ht3d/<topic>.json)', default: 'egg_timer'}
       samples: {description: 'render samples (Modal used 40)', default: '40'}
-      chunks: {description: 'parallel CPU jobs (max 20 at once on the free plan)', default: '18'}
+      chunks: {description: 'parallel CPU jobs. Capped at 12 since 2026-12-19: GitHub free allows 20 jobs at once for the WHOLE account, all repos together; 18 here left 2 for every other system for 2 hours', default: '12'}
       frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
       cuts: {description: 'camera cuts per beat (1 = the old one-dolly-per-beat pacing, 3 = current)', default: ''}
       next: {description: 'optional: topics to render after this one, comma list (a chain keeps at most one film per chain running)', default: ''}
@@ -33,7 +33,7 @@ jobs:
           python - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
           n = int(json.load(open('work/timeline.json'))['seconds'] * 24)
-          c = 1 if "${{ inputs.frames }}" else min(max(int("${{ inputs.chunks }}"), 1), 20)
+          c = 1 if "${{ inputs.frames }}" else min(max(int("${{ inputs.chunks }}"), 1), 12)
           print('n=%d' % n); print('idx=' + json.dumps(list(range(c))))
           EOF
       - uses: actions/upload-artifact@v4

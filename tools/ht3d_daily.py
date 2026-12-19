@@ -51,7 +51,7 @@ def main(dry=False):
         print('next 3D films:', first, rest)
         if not dry:
             gh('api', '-X', 'POST', f'repos/{REPO}/actions/workflows/ht3d-film-cpu.yml/dispatches', '-f', 'ref=master',
-               '-f', f'inputs[topic]={first}', '-f', 'inputs[samples]=40', '-f', 'inputs[chunks]=14', '-f', f"inputs[next]={','.join(rest)}")
+               '-f', f'inputs[topic]={first}', '-f', 'inputs[samples]=40', '-f', 'inputs[chunks]=12', '-f', f"inputs[next]={','.join(rest)}")
         return 0
     print('nothing left in the 3D queue: new scenes are needed (scripts/ht3d/<topic>.json + motion_modal/scenes/<topic>.py)')
     return 0
