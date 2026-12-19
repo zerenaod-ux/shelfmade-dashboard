@@ -5,14 +5,11 @@
   "blender-test": 2,
   "scene-factory": 1,
   "doodles": 2,
-  ".github/workflows/ht3d-seatbelt.yml": 2
+  ".github/workflows/ht3d-seatbelt.yml": 2,
+  "ht-yt": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-06 00:31Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-06 07:24Z",
    "msg": "bio-page: no safe automatic fix found"
@@ -248,9 +245,13 @@
   {
    "t": "12-18 20:04Z",
    "msg": "morning-check: no safe automatic fix found"
+  },
+  {
+   "t": "12-19 23:59Z",
+   "msg": "ht-yt: no safe automatic fix found"
   }
  ],
- "at": "2026-12-19T19:20:52Z",
+ "at": "2026-12-19T23:59:12Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
