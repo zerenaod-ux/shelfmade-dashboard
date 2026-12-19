@@ -210,10 +210,11 @@ def length(t):
     if t < B['spring'][0]: return 44 + 84 * span(t, at('fail_long', .05), at('fail_long', .8))
     if t < B['hook'][0]:
         reel_in = 128 - 120 * span(t, at('spring', .2), at('spring', .42))
-        pull = 26 * span(t, at('spring', .5), at('spring', .64)) * (1 - span(t, at('spring', .78), at('spring', .84)))
-        return reel_in + pull
+        pull = 16 * span(t, at('spring', .5), at('spring', .64)) * (1 - span(t, at('spring', .76), at('spring', .81)))
+        again = 22 * span(t, at('spring', .9), at('spring', .99))          # pulled out once more, ready for its hook
+        return reel_in + pull + again
     if t < B['fail_hook'][0]:
-        return 8 + 22 * span(t, at('hook', .02), at('hook', .25)) + (L_HOOK - 30) * span(t, at('hook', .55), at('hook', .8))
+        return 30 + (L_HOOK - 30) * span(t, at('hook', .5), at('hook', .72))
     if t < B['slide'][0]:                                           # rigid hook: against the wall the steel stops one hook-thickness short
         return L_HOOK - TH * span(t, at('fail_hook', .5), at('fail_hook', .62))
     return L_HOOK                                                   # sliding hook: the steel never has to move
@@ -265,9 +266,9 @@ SHOTS = {
     'fail_long': two('fail_long', .55, ((30, -16, 7), (62, -22, 9), (34, 0, ZB), (70, 0, ZB), 34, 30),
                      ((120, -60, 34), (132, -74, 42), (44, 0, 1), (44, 0, 1), 26, 24)),
     'spring': two('spring', .46, ((-21.2, -30, 8), (-21.2, -22, 6.2), (-21.2, 0, ZB + 2.9), (-21.2, 0, ZB + 2.9), 55, 60),
-                  ((-10, -30, 11), (-8, -25, 9), (-14, 0, ZB + 1.6), (-13, 0, ZB + 1.4), 40, 44)),
-    'hook': two('hook', .42, ((17.5, -8, 4.6), (16.5, -7, 4.2), (11.6, 0, ZB - .2), (11.6, 0, ZB - .2), 60, 72),
-                ((33, -14, 7.5), (30, -11, 6), (22, 0, ZB - .4), (23, 0, ZB - .4), 44, 54)),
+                  ((-6, -42, 12), (-9, -37, 10), (-8.5, 0, ZB + 1.8), (-8.5, 0, ZB + 1.6), 30, 32)),
+    'hook': two('hook', .45, ((17.5, -8, 4.6), (16.5, -7, 4.2), (11.6, 0, ZB - .2), (11.6, 0, ZB - .2), 60, 72),
+                ((34, -16, 8.5), (30, -11, 6), (20, 0, ZB - .4), (23, 0, ZB - .4), 40, 54)),
     'fail_hook': two('fail_hook', .42, ((24.9, -12, 2.9), (24.5, -10.5, 2.6), HK, HK, 95, 110),
                      ((24.6, -11, 2.7), (24.2, -9.5, 2.4), HK, HK, 110, 125)),
     'slide': two('slide', .5, ((24.3, -9.5, 2.5), (24.1, -8.8, 2.3), HK, HK, 120, 135),
@@ -295,11 +296,11 @@ def update(t):
     BLADE.hide_render = False
     # --- the hook rides the steel's end ---
     tip = Vector(pts[NY // 2]); end_dir = (Vector(pts[NY // 2]) - Vector(pts[NY + NY // 2])).normalized()
-    has_hook = h or t >= at('hook', .28)
+    has_hook = h or t >= at('hook', .1)
     off = hook_off(t)
     HOOK.rotation_mode = 'XYZ'; HOOK.rotation_euler = (0, -math.atan2(end_dir.z, end_dir.x), 0)
     HOOK.location = tip + end_dir * off + Vector((0, 0, .05))
-    show(HOOK, 1. if h else pop(t, at('hook', .28)))
+    show(HOOK, 1. if h else pop(t, at('hook', .1)))
     for k2, r in enumerate(RIVETS):
         r.location = tip + end_dir * (-.45 - .9 * k2 + TH / 2 + TH / 2) + Vector((0, 0, .1)); show(r, 1. if has_hook else 0.)
     # --- zero line and the right / wrong glow (only where we measure) ---
@@ -327,7 +328,7 @@ def update(t):
     wound = max(0., 128. - L)
     wr = 2.05 + .75 * wound / 128.; show(WOUND, 1. if inner else 0., (wr, wr, 1))      # local z is the reel's axle
     REEL.rotation_euler = (0, L / 2.2, 0)
-    spiral(3.2 + 2.6 * min(L, 128.) / 128. + (2.2 * max(0., L - 8) / 26. if t > at('spring', .45) else 0.), L / 2.2)
+    spiral(3.2 + 2.6 * min(L, 128.) / 128. + (2.2 * max(0., L - 8) / 16. if t > at('spring', .45) else 0.), L / 2.2)
     # --- the hand ---
     show(HAND, 1. if h else 0.); HAND.location = CASE.location + Vector((0, 0, 0)); HAND.rotation_euler = (0, .02, 0)
     key.location = tip + Vector((4, -9, 8)); key.data.energy = 40 if h else 70

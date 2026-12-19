@@ -47,7 +47,8 @@ def voice_of(k, spec):
 def brighten(x, sr):
     """The option 4 sound. Same length out as in, so timeline.json stays true."""
     if not FX: return x
-    import subprocess, tempfile
+    import shutil, subprocess, tempfile
+    if not shutil.which('ffmpeg'): raise SystemExit('ffmpeg is missing: the permanent voice needs it for its brightened sound. Install ffmpeg in this job; do not ship a film in a different-sounding voice.')
     with tempfile.TemporaryDirectory() as d:
         a, b = Path(d) / 'a.wav', Path(d) / 'b.wav'; sf.write(a, x, sr)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(a), '-af', FX_CHAIN, str(b)], check=True)
