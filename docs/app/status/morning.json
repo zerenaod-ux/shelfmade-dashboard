@@ -1,33 +1,33 @@
 {
- "at": "2026-12-18 14:11 CT",
- "day": "2026-12-18",
+ "at": "2026-12-19 09:37 CT",
+ "day": "2026-12-19",
  "ok": false,
  "restarted": 0,
- "posts_today": 21,
+ "posts_today": 22,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-18T20:11:37Z",
-   "runs": 246,
+   "at": "2026-12-19T15:37:41Z",
+   "runs": 223,
    "workflows": 45,
    "failed": [
     {
-     "workflow": "yt-doodles-shorts",
-     "when": "2026-12-18 20:02 UTC",
+     "workflow": "ht-yt",
+     "when": "2026-12-19 15:36 UTC",
      "note": "not restarted (posts, tests or paid renders are never re-run)"
     }
    ],
    "stuck": [],
    "restarted": [],
-   "posts_today": 16,
+   "posts_today": 15,
    "ok": false
   },
   {
    "repo": "content-engine",
    "label": "How It Ticks, review app",
-   "at": "2026-12-18T16:28:27Z",
-   "runs": 80,
+   "at": "2026-12-19T15:35:00Z",
+   "runs": 70,
    "workflows": 13,
    "failed": [],
    "stuck": [],
@@ -38,16 +38,15 @@
   {
    "repo": "geary-town",
    "label": "Geary Town",
-   "at": "2026-12-18T19:56:29Z",
-   "runs": 30,
-   "workflows": 7,
+   "at": "2026-12-19T15:36:01Z",
+   "runs": 13,
+   "workflows": 4,
    "failed": [],
    "stuck": [],
    "restarted": [],
-   "posts_today": 1,
+   "posts_today": 3,
    "ok": true,
    "booked": [
-    "2026-12-19T13:30:00.000Z",
     "2026-12-19T17:30:00.000Z",
     "2026-12-19T21:40:00.000Z",
     "2026-12-20T17:30:00.000Z",
@@ -64,14 +63,15 @@
   {
    "repo": "Eri-Doodles",
    "label": "Eri-Doodles",
-   "at": "2026-12-18T16:28:32Z",
+   "at": "2026-12-19T15:35:10Z",
    "runs": 2,
    "workflows": 1,
    "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 0,
-   "ok": true
+   "ok": true,
+   "booked": []
   }
  ]
 }
