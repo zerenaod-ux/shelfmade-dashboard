@@ -82,10 +82,21 @@ jobs:
         run: |
           python doodles_engine/storybook/make.py work/story.json stills work/final.mp4
           python doodles_engine/storybook/daily.py pack work work/final.mp4
+      - name: Check station (owner's rules, systems/doodles/rules.yml)
+        # 2026-12-19, studio road plan: every built video is measured against the rules file. REPORT ONLY for now: a
+        # failed rule is written to the job summary and to rule-check.txt in the release, and does not stop the video,
+        # because the first builds at the new 40 to 60 s length are not measured yet. It becomes a hard stop (rebuild
+        # instead of review) once three builds in a row pass.
+        run: |
+          set +e
+          python systems/doodles/stations/check/check.py work/final.mp4 "$(python -c "import json;print(json.load(open('work/story.json'))['title'])")" | tee work/rule-check.txt
+          echo "RULES_RC=${PIPESTATUS[0]}" >> "$GITHUB_ENV"
+          { echo '### Doodles rule check'; echo '```'; cat work/rule-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
       - name: Release (opens the Doodles review card)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd stills && zip -q ../stills.zip *.png && cd ..
           if [ "${{ inputs.test }}" = "1" ]; then gh release create "doodles-sbtest-$SB_ID" work/final.mp4 work/story.json stills.zip work/pics.json --prerelease --title "Doodles storybook TEST $SB_ID" --notes "Test only, never posts."; exit 0; fi
-          gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"
+          gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip work/rule-check.txt --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"
