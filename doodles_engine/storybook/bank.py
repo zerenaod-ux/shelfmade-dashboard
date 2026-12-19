@@ -370,3 +370,43 @@ MORE['puzzle'] = MORE['puzzle'] + [
     (5, 'Mia looked at the ceiling.', 'Mia looks up at the ceiling, whistling, one hand still hidden behind her back. Leo leans closer with a stern face, cereal on his pajamas.', 'faces'),
     (6, '"Since day one," said Mia.', 'Mia shrugs happily, holding the last puzzle piece. Leo holds his head with both hands, cereal on his pajamas.', 'faces'),
 ]
+# 2026-12-19, same reason: the last four stories, each about 30 s before (77 to 82 words). Only Leo and Mia appear.
+MORE['lights'] = MORE['lights'] + [
+    (0, 'Last year took three hours.', 'Leo stares at the tangled ball of unlit lights in his hands with a tired face. Mia holds the plug and nods.', 'pushleo'),
+    (1, 'There was no end.', 'Leo turns the tangled ball of unlit lights around and around, searching it with a confused face. Mia holds the plug.', 'push'),
+    (2, 'The knot got a friend.', 'Leo stares in shock at two big knots in the unlit lights, the lights wrapped around one wrist. Mia holds the plug.', 'pushleo'),
+    (3, 'Then not so nicely.', 'Leo shouts at a big knot on his arm with his mouth wide open, unlit lights wrapped around his arms and shoulders. Mia holds the plug and covers one ear.', 'faces'),
+    (3, 'Mia offered to help. Leo said no.', 'Mia reaches one hand toward the lights. Leo, his arms and shoulders wrapped in unlit lights, turns away with his chin up.', 'pushmia'),
+    (4, 'A bad idea, Leo was sure.', 'Leo, wrapped from neck to knees in unlit tangled lights, narrows his eyes at Mia. Mia holds the plug with an innocent smile.', 'faces'),
+    (6, 'Even the snow looked impressed.', 'Leo, wrapped in the glowing colorful lights in the dusk, with snowflakes sparkling in the colors around him. Mia looks up, smiling.', 'pull'),
+    (6, 'Mia took forty photos.', 'Mia holds her phone up taking pictures, back of the phone to the camera, grinning. Leo, wrapped in the glowing colorful lights, poses with his chin up.', 'pushmia'),
+]
+MORE['hotsauce'] = MORE['hotsauce'] + [
+    (0, 'He says it a lot.', 'Leo points at himself with a proud grin, chest out. Mia rolls her eyes. The pizza and the tiny red bottle are on the table.', 'pushleo'),
+    (1, 'The bottle was very small. Suspiciously small.', 'Leo holds the tiny red bottle between two fingers and squints at it, unimpressed. Mia grins.', 'pushleo'),
+    (2, '"Drops are for beginners," he said.', 'Leo twists the cap off the tiny red bottle with a smug face. Mia leans back with her arms crossed.', 'still'),
+    (4, '"See? Nothing," said Leo.', 'Leo spreads his hands with a calm smile and one drop of sweat on his forehead, the red pizza slice in front of him. Mia leans in, squinting.', 'faces'),
+    (5, 'His eyes filed a complaint.', 'Tears stream down Leo\'s bright red sweating face, his lips pressed tight. Mia holds out a napkin.', 'pushleo'),
+    (5, 'He fanned his tongue.', 'Leo sticks his tongue out and fans it with both hands, bright red sweating face. Mia grins.', 'faces'),
+    (6, 'All of it. In one breath.', 'Leo holds the glass upside down over his open mouth for the last drop of milk, red face, steam coming from his ears. Mia watches with a grin.', 'pushleo'),
+]
+MORE['selfie'] = MORE['selfie'] + [
+    (0, 'Mia had waited all week.', 'Mia points happily at the golden sunset behind them, the phone in her other hand. Leo nods.', 'pushmia'),
+    (2, 'Take three. Leo yawned.', 'Mia holds the phone up with a strained smile. Leo yawns with his mouth wide open.', 'faces'),
+    (2, 'Take four. Leo checked his teeth.', 'Leo bares his teeth wide at the phone like a mirror. Mia holds the phone up, one eye twitching.', 'pushleo'),
+    (3, 'Leo moved on two.', 'Leo leans far out to one side with a silly grin. Mia holds the phone up with three fingers raised, glaring at him.', 'faces'),
+    (3, 'The sun started to hurry.', 'The sun sits low and orange-red on the skyline behind them. Mia glances back at it with a worried face, phone up. Leo fixes his hair.', 'pull'),
+    (4, 'Mia pressed the button.', 'Mia taps the phone with her thumb, tongue out in focus. Leo smiles perfectly at the phone.', 'pushmia'),
+    (5, 'Mia did not want tomorrow.', 'In the night, Mia holds the phone down at her side and stares ahead with a flat face. Leo smiles hopefully.', 'pushmia'),
+    (6, 'Leo lowered his thumb. Slowly.', 'In the night, Leo holds his thumbs-up half lowered with a nervous smile. Mia stares at him with a flat face, holding the phone.', 'faces'),
+]
+MORE['movie'] = MORE['movie'] + [
+    (0, 'Mia picked the scariest one.', 'Mia grins with excitement and points ahead at the screen. Leo sits relaxed with the popcorn bucket on his lap.', 'pushmia'),
+    (1, 'He even yawned.', 'Leo yawns big with one hand over his mouth, the popcorn bucket on his lap. Mia gives him a side look.', 'pushleo'),
+    (1, '"Wake me at the scary part."', 'Leo closes his eyes and pretends to sleep with a smug smile, the popcorn bucket on his lap. Mia shakes her head.', 'faces'),
+    (2, 'Leo checked behind him. Twice.', 'Leo twists around to look over the back of his red seat with wide eyes, hugging the popcorn bucket. Mia watches the screen calmly.', 'pushleo'),
+    (3, 'His popcorn started shaking.', 'Leo\'s hands tremble on the popcorn bucket and pieces bounce out, his eyes huge. Mia calmly eats one piece of popcorn.', 'push'),
+    (3, 'Something bright filled the screen.', 'Bright white light from the screen falls on both faces. Leo\'s mouth opens wide, eyes huge, clutching the popcorn bucket. Mia squints.', 'faces'),
+    (4, 'The whole theater heard it.', 'Leo sinks low in his red seat with the empty bucket on his head and popcorn all over him. Mia looks left and right, biting her lip not to laugh.', 'pull'),
+    (5, 'Leo hugged it like a pillow.', 'Leo hugs the full new popcorn bucket to his chest with both arms, the empty bucket still on his head and popcorn all over him. Mia pats his shoulder.', 'pushleo'),
+]
