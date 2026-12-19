@@ -220,8 +220,16 @@ def park(access, state, tags):
         with http('https://www.googleapis.com/youtube/v3/videos?part=status', body,
                   dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r:
             json.load(r)
-        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
-            back = json.load(r)['items'][0]['status']
+        # 2026-12-19: the second run set the holding date correctly on all ten, but an IMMEDIATE read-back returned
+        # publishAt None and every one was marked FAILED. A separate verify run a minute later showed all ten at the
+        # holding date. YouTube's read after a write lags by a few seconds, so read back patiently before judging.
+        import time as _t
+        for _try in range(6):
+            _t.sleep(4)
+            with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
+                back = json.load(r)['items'][0]['status']
+            if (back.get('publishAt') or '')[:10] == HOLD[:10]:
+                break
         if back.get('privacyStatus') != 'private' or (back.get('publishAt') or '')[:10] != HOLD[:10]:
             print('  FAILED %s: YouTube still shows %s / %s' % (tag, back.get('privacyStatus'), back.get('publishAt'))); continue
         parked[tag] = dict(rec, was_due=rec.get('due'), parked_at=now, holding_publishAt=HOLD, why='owner 2026-12-19: old style, off the schedule')
