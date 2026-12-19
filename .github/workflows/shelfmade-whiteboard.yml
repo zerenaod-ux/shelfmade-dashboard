@@ -22,6 +22,9 @@ on:
       creative:
         description: 'true = CREATIVE test on top of hook (living pictures, ink splats, page flips, Pip the buddy, -16 LUFS voice). Works only with test=true and hook=true'
         default: 'false'
+      voice:
+        description: 'edge = Microsoft Andrew (parked 2026-12-19), kokoro = the How It Ticks voice. Empty = the daily default'
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -59,7 +62,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
       - name: Python packages
         if: steps.gate.outputs.go == '1'
-        run: pip install --quiet numpy opencv-python-headless pillow edge-tts requests
+        run: pip install --quiet numpy opencv-python-headless pillow edge-tts requests kokoro-onnx soundfile
       - name: Build (up to 4 tries, same topic)
         if: steps.gate.outputs.go == '1'
         env:
@@ -69,6 +72,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           CE_VOICE_ENGINE: edge
+          WB_VOICE_ENGINE: ${{ inputs.voice || 'edge' }}   # 2026-12-19: 'kokoro' = the How It Ticks voice (owner asked). Daily default stays 'edge' until one test build is checked
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
           WB_HOOK_OPEN: ${{ vars.SHELFMADE_CREATIVE || '1' }}   # owner approved the creative style 2026-12-14 (issue 618): ON for the daily Shorts. Off: repo variable SHELFMADE_CREATIVE=0

@@ -50,6 +50,82 @@ def _say(text, voice, pr):
     raise RuntimeError('voice failed: ' + str(last)[:200])
 
 
+# ---- 2026-12-19: the How It Ticks voice for ShelfMade (owner: "can you make shelfmade to use the same as well the voice").
+# Same recipe as tools/ht3d_voice.py: Kokoro am_adam 65% + am_fenrir 35%, speed 0.90, pitch up 3%, presence lift, light
+# compression. Free, runs on the job's own CPU. Switch: WB_VOICE_ENGINE=kokoro. The Microsoft Andrew voice above is
+# PARKED, not deleted: WB_VOICE_ENGINE=edge brings it back, and it is also the automatic fallback if Kokoro fails, so
+# the daily video is never lost to a voice problem.
+# One real difference: Microsoft's voice reports when each word is spoken; Kokoro does not. Word times here are
+# ESTIMATED inside each sentence from word length (sentence start and end are exact). The drawing follows these times.
+K_BASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/'
+K_MIX = (('am_adam', 0.65), ('am_fenrir', 0.35)); K_SPEED = 0.90
+K_FX = ('asetrate=24000*1.03,aresample=24000,atempo=1/1.03,equalizer=f=3200:t=q:w=1.0:g=3.5,'
+        'equalizer=f=180:t=q:w=1.0:g=-1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=3')
+_K = {}
+
+
+def _kokoro():
+    if 'k' not in _K:
+        import os, urllib.request
+        from kokoro_onnx import Kokoro
+        d = Path(os.environ.get('KOKORO_DIR') or (Path.home() / '.cache' / 'kokoro')); d.mkdir(parents=True, exist_ok=True)
+        for name in ('kokoro-v1.0.int8.onnx', 'voices-v1.0.bin'):
+            if not (d / name).is_file(): urllib.request.urlretrieve(K_BASE + name, d / name)
+        k = Kokoro(str(d / 'kokoro-v1.0.int8.onnx'), str(d / 'voices-v1.0.bin'))
+        _K['k'] = k; _K['v'] = sum(k.get_voice_style(n) * w for n, w in K_MIX)
+    return _K['k'], _K['v']
+
+
+def word_times(text, dur):
+    """Estimated (word, start, end) inside one sentence of length dur: longer words and words before a comma take longer."""
+    ws = text.split()
+    if not ws: return []
+    wt = [len(re.sub(r"[^A-Za-z0-9']", '', w)) + 1.5 + (2.0 if w[-1:] in ',;:' else 0.0) for w in ws]
+    tot = sum(wt); out, t = [], 0.0
+    for w, x in zip(ws, wt):
+        d = dur * x / tot; out.append((w, t, t + d * 0.9)); t += d
+    return out
+
+
+def _say_kokoro(text, pr):
+    k, v = _kokoro(); rate, pitch, vol = pr
+    speed = min(1.05, max(0.80, K_SPEED * (1 + (rate - BASE_RATE) / 100.0)))   # the same per-sentence energy rules as above
+    a, sr = k.create(text, voice=v, speed=speed, lang='en-us'); a = np.asarray(a, np.float32)
+    nz = np.nonzero(np.abs(a) > 0.01)[0]
+    if len(nz): a = a[max(0, nz[0] - int(.03 * sr)): nz[-1] + int(.04 * sr)]
+    fr = int(.01 * sr); keep, run = [], 0
+    for j in range(0, len(a), fr):   # cap pauses inside the sentence at 0.22 s
+        run = run + 1 if np.abs(a[j:j + fr]).max() < 0.01 else 0
+        if run <= 22: keep.append(a[j:j + fr])
+    a = np.concatenate(keep) if keep else a
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', 'pipe:0', '-af', K_FX,
+                        '-ar', str(SR), '-ac', '1', '-f', 's16le', 'pipe:1'], input=a.astype('<f4').tobytes(), capture_output=True)
+    if r.returncode or not r.stdout: raise RuntimeError('kokoro fx failed')
+    pcm = np.frombuffer(r.stdout, np.int16)
+    gain = min(1.0, 0.82 * (1 + vol / 100.0)) * 32767.0 / max(1, int(np.abs(pcm).max()))
+    pcm = np.clip(pcm.astype(np.float32) * gain, -32767, 32767).astype(np.int16)
+    return pcm, word_times(text, len(pcm) / SR)
+
+
+def run_kokoro(panels, work):
+    work = Path(work); print('voice: kokoro am_adam+am_fenrir (How It Ticks voice)', flush=True)
+    timings, wavs = [], []
+    for pi, p in enumerate(panels):
+        sents = [s['say'] for s in p['sentences']]; chunks, tokens, t = [], [], 0.0
+        for i, s in enumerate(sents):
+            rate, pitch, vol, pause = prosody(s, i, len(sents), pi == 0)
+            pcm, words = _say_kokoro(s, (rate, pitch, vol)); pause = min(pause, 0.16)   # steady flow, like the reference
+            for w, a, b in words: tokens.append({'text': w, 'start': t + a, 'end': t + b})
+            chunks += [pcm, np.zeros(int(pause * SR), np.int16)]; t += len(pcm) / SR + pause
+        data = np.concatenate(chunks) if chunks else np.zeros(SR, np.int16)
+        wav = work / ('p%02d.wav' % pi)
+        with wave.open(str(wav), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(data.astype('<i2').tobytes())
+        timings.append({'tokens': tokens, 'duration': len(data) / SR}); wavs.append(str(wav))
+        (work / ('p%02d.json' % pi)).write_text(json.dumps(timings[-1]))
+    return timings, wavs
+
+
 def pick_voice():
     import os, time
     if os.environ.get('WB_VOICE'): return os.environ['WB_VOICE']
@@ -63,6 +139,10 @@ def pick_voice():
 
 
 def run(panels, work, voice=None):
+    import os
+    if os.environ.get('WB_VOICE_ENGINE', 'edge') == 'kokoro' and not voice:
+        try: return run_kokoro(panels, work)
+        except Exception as e: print('KOKORO VOICE FAILED, using the parked Microsoft voice for this video:', str(e)[:200], flush=True)
     work = Path(work); voice = voice or pick_voice(); print('voice:', voice, flush=True)
     timings, wavs = [], []
     for pi, p in enumerate(panels):
