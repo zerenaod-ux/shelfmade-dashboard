@@ -128,11 +128,53 @@ def schedule(access, state, now):
         print('SCHEDULED', item['tag'], due, title)
 
 
+HOLD = '2030-01-01T00:00:00Z'   # holding publish date for a parked video; YouTube's API cannot clear a publish time
+
+
+def swap(access, state, tag, new_url):
+    """SWAP a scheduled video for a rebuilt one WITHOUT DELETING ANYTHING. Owner 2026-12-19, about click_pen: the
+    scheduled film (U-OCzwpSUGA, 2026-12-20 18:30 UTC) opened on 3.5 s of empty desk; the rebuilt film
+    (release ht3d-click_pen-50414391687) shows the pen by 1 s. Owner's standing rule: never delete, park.
+
+    Order is deliberate. The NEW film is uploaded first, private, into the same slot with the same title. Only when
+    YouTube has returned its id is the OLD video moved to the holding date (2030-01-01, private) and read back. If
+    the upload fails the old booking is untouched and the slot is not lost. If the old one cannot be parked this
+    stops with an error, because two videos would then publish in one slot."""
+    import time
+    rec = state['done'].get(tag)
+    if not rec or not rec.get('video') or not rec.get('due'):
+        raise SystemExit('swap: %s is not a scheduled video here' % tag)
+    hdr = {'Authorization': 'Bearer ' + access}
+    res = upload(access, new_url, rec['title'], rec['due'])
+    new_id = res.get('id')
+    if not new_id: raise SystemExit('swap: upload returned no id; the old booking is untouched')
+    print('SWAP uploaded new', new_id, 'for', rec['due'])
+    old = rec['video']
+    body = json.dumps({'id': old, 'status': {'privacyStatus': 'private', 'publishAt': HOLD, 'selfDeclaredMadeForKids': False,
+                                             'containsSyntheticMedia': True}}).encode()
+    with http('https://www.googleapis.com/youtube/v3/videos?part=status', body, dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: json.load(r)
+    back = {}
+    for _ in range(8):   # YouTube's read after a write lags a few seconds (seen on MindLore the same morning)
+        time.sleep(4)
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + old, headers=hdr) as r: back = json.load(r)['items'][0]['status']
+        if (back.get('publishAt') or '')[:10] == HOLD[:10]: break
+    if back.get('privacyStatus') != 'private' or (back.get('publishAt') or '')[:10] != HOLD[:10]:
+        state['done'][tag] = dict(rec, video=new_id, swapped_from=old); STATE.write_text(json.dumps(state, indent=1) + '\n')
+        raise SystemExit('swap: NEW video %s is scheduled but OLD video %s is STILL scheduled (%s). Park it by hand in Studio now.' % (new_id, old, back.get('publishAt')))
+    state.setdefault('parked', {})[tag + '@' + old] = dict(rec, was_due=rec['due'], holding_publishAt=HOLD, why='replaced by ' + new_id + ' (rebuilt film)')
+    state['parked'][tag + '@' + old].pop('due', None)
+    state['done'][tag] = dict(rec, video=new_id, swapped_from=old)
+    STATE.write_text(json.dumps(state, indent=1) + '\n')
+    print('SWAP DONE', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'parked at', HOLD)
+
+
 def main():
     import datetime
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
     vids = {v['tag']: v for v in json.load(http(RAW + 'data/scenes/videos.json', headers={'User-Agent': 'ht-yt'}))}
     access = token()
+    if '|' in os.environ.get('HT_SWAP', ''):
+        tag, url = os.environ['HT_SWAP'].split('|', 1); swap(access, state, tag.strip(), url.strip()); return
     for pair in [x for x in os.environ.get('HT_NOW', '').split(';') if '|' in x]:
         tag, title = pair.split('|', 1)
         if tag in state['done']: print('already on YouTube:', tag); continue
