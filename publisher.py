@@ -208,6 +208,12 @@ def main():
     taken_all, full_days = {}, {}
     for plat in CHANNELS:
         waiting = creative_first([i for i in q['items'] if i['platform'] == plat and i['id'] not in state['done']])
+        # 2026-12-19: Doodles YouTube belongs to tools/yt_direct.py (two slots a day, 12:00 and 21:00 Chicago). Checked
+        # live that day: Buffer (1 YouTube post a day) had taken EVERY approved Doodles video for the next free day
+        # (Dec 19, 20, 21 at 12:00), so the direct path always found "waiting 0" and the channel stayed at one a day.
+        # Videos Buffer already holds stay with Buffer. Switch back with "youtube_direct_only": false in the config.
+        if plat == 'youtube' and CFG.get('youtube_direct_only', BRAND == 'doodles'):
+            print('YouTube for %s is booked by tools/yt_direct.py, not Buffer: %d left for it' % (BRAND, len(waiting))); waiting = []
         _new = [i for i in waiting if is_creative(i, _ct)]
         if _new and CFG.get('old_style_backup', True): waiting = _new   # old style only when no new-style video waits (backup)
         taken = taken_all[plat] = set(held[plat]) | (set(_direct_due) if plat == 'youtube' else set())   # a day booked directly is full

@@ -46,6 +46,17 @@ def main():
             alive = [x for x in rs if x['status'] == 'in_progress' or (x['status'] == 'queued' and age(x) <= 75) or x.get('conclusion') == 'success']
             if stuck and not alive:
                 start(wf, since, 'stuck'); continue
+            # 2026-12-19: a job with TWO timers a day (doodles-storybook 08:17 and 14:17). The morning run arrived 6 h late,
+            # at 14:12, inside the afternoon timer's window, so it was counted as the afternoon run and the second build
+            # was never started. Count runs since the FIRST timer against the number of timers already due.
+            dues = sorted(now.replace(hour=h2, minute=m2, second=0, microsecond=0) for w2, h2, m2, d2 in JOBS if w2 == wf)
+            n_due = sum(1 for d in dues if d <= due)
+            if n_due > 1:
+                first = dues[0] - datetime.timedelta(minutes=5)
+                got = [x for x in runs if datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')) >= first
+                       and (x['status'] in ('in_progress', 'queued') or x.get('conclusion') == 'success')]
+                if len(got) < n_due:
+                    start(wf, since, 'kicked: %d of %d runs today' % (len(got), n_due)); continue
             if rs:   # RETRY_ONCE: self-repair - if every run today failed and there is only one, try once more (never a third time)
                 if len(rs) == 1 and rs[0]['status'] == 'completed' and rs[0]['conclusion'] == 'failure' and late >= 20:
                     start(wf, since, 'retried once')
