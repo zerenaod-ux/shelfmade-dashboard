@@ -85,9 +85,22 @@ jobs:
         if: always()
         with: {name: look-frames, path: fr/, retention-days: 3, if-no-files-found: warn}
 
+  bank:
+    # 2026-12-20 E5 render bank: take a turn before the 12 render jobs start. Waits while another heavy render runs or
+    # more than 8 of the account's 20 job slots are taken by others, at most 90 min, then goes ahead (posting never stops).
+    # Full renders only; a frames look check is small and never waits. Report in the run log (tools/render_bank.py).
+    needs: voice
+    if: inputs.frames == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions: {actions: read, contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: python3 tools/render_bank.py gate ht3d-film-cpu 90
   render:
-    needs: [voice, look]
-    if: always() && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped')
+    needs: [voice, look, bank]
+    if: always() && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped') && (needs.bank.result == 'success' || needs.bank.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
