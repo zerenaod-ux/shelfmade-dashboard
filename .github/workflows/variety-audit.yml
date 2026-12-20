@@ -1,0 +1,31 @@
+name: variety-audit
+# 2026-12-20: owner said his channels' videos "look like one video". Measures how alike the covers and titles are, per channel,
+# Shorts and long videos apart (tools/variety_audit.py). Report only. Result goes on branch sys-variety (audit.json).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 9 * * 1'
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
+      YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
+      YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+      YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q pillow numpy
+      - run: python tools/variety_audit.py /tmp/audit.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git config user.name 'variety-audit'; git config user.email 'bot@users.noreply.github.com'
+          git fetch -q origin sys-variety && git checkout -q -B sys-variety FETCH_HEAD || git checkout -q --orphan sys-variety
+          git rm -rq --cached . 2>/dev/null || true
+          cp /tmp/audit.json audit.json; git add -f audit.json; git commit -qm "variety audit" && git push -q origin sys-variety
