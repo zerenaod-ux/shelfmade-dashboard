@@ -527,6 +527,7 @@ def covers(access, state, which):
     Reads each cover back from YouTube and says whether YouTube shows the picture that was set (pHash distance)."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from systems.shared import variety_guard as vg
+    urls = {(i.get('id') or i.get('tag')): i.get('url') for i in json.loads(APPROVED.read_text())['items']}
     if which.strip() == 'check':   # read back only: does YouTube now show the cover that was set?
         for tag, rec in sorted(state.get('done', {}).items(), key=lambda kv: kv[1].get('due', '')):
             c = rec.get('cover')
@@ -538,6 +539,16 @@ def covers(access, state, which):
                 with http(shown, timeout=60) as r: d = vg.ham(vg.phash(r.read()), int(c['hash'], 16))
                 c['youtube_shows_distance'] = d
                 print('  CHECK %s %s %s  YouTube shows the set cover: %s (distance %d) %s' % (tag, rec['video'], rec.get('due', '')[:16], 'YES' if d <= 8 else 'NO', d, shown))
+                if d > 8 and os.environ.get('COVER_WHERE') == '1':   # which frame of the video does YouTube show instead?
+                    from PIL import Image
+                    with http(shown, timeout=60) as r: sh = vg.phash(r.read())
+                    with tempfile.TemporaryDirectory() as tmp:
+                        p = Path(tmp) / 'v.mp4'
+                        with http(urls.get(tag), headers={'User-Agent': 'ml-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
+                        fr = vg._frames(p, 21)
+                    dur = fr[-1][0] / 0.92 if fr else 1
+                    best = min(((vg.ham(vg.phash_img(im), sh), tt) for tt, im in fr), default=(64, 0))
+                    print('     YouTube shows the frame nearest %.1f s (%.0f%% of the video), distance %d' % (best[1], 100 * best[1] / dur, best[0]))
             except Exception as e:
                 print('  CHECK %s failed: %s' % (tag, str(e)[:100]))
         STATE.write_text(json.dumps(state, indent=1) + '\n'); return

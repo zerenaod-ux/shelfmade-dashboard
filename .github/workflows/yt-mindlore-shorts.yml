@@ -42,6 +42,7 @@ jobs:
           LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '1' }}
           PARK: ${{ inputs.park || '' }}
           COVERS: ${{ inputs.covers || '' }}
+          COVER_WHERE: '1'
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: mindlore
         run: python3 tools/yt_direct.py
