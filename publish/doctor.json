@@ -7,18 +7,11 @@
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
   "ht3d-film-cpu": 2,
-  "sys-mindlore-status": 1
+  "ht3d-revoice": 1,
+  "mindlore-story-short": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-06 18:12Z",
-   "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-06 20:13Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-06 20:13Z",
    "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
@@ -250,9 +243,17 @@
   {
    "t": "12-20 19:33Z",
    "msg": "sys-mindlore-status: no safe automatic fix found"
+  },
+  {
+   "t": "12-20 20:08Z",
+   "msg": "ht3d-revoice: no safe automatic fix found"
+  },
+  {
+   "t": "12-20 20:08Z",
+   "msg": "mindlore-story-short: no safe automatic fix found"
   }
  ],
- "at": "2026-12-20T19:33:54Z",
+ "at": "2026-12-20T20:08:49Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
