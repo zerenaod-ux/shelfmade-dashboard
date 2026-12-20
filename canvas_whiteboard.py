@@ -772,13 +772,13 @@ class Renderer:
     def _strong_move(self, out, t):
         """STRONG OPEN motion (2026-12-20, second try). The first try (finished picture + big words, build 50634274949) scored
         4 and 4 with the First Viewer (first 3 seconds, 0-10), the same as before: 'almost completely static'. So the picture
-        now POPS in on frame 1 (from 80% size with a small overshoot in 0.4 s) and the camera keeps pushing in until 3 s."""
+        now POPS in on frame 1 (from 90% size with a small overshoot in 0.4 s) and the camera keeps pushing in until 3 s."""
         u = min(1.0, t / 0.4)
-        pop = 0.80 + 0.20 * (1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2) if u < 1 else 1.0   # ease-out with overshoot
+        pop = 0.90 + 0.10 * (1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2) if u < 1 else 1.0   # ease-out with overshoot
         z = pop * (1 + 0.14 * smooth(min(1.0, t / STRONG_MOVE)))
         if abs(z - 1) < 0.002: return out
         M = cv2.getRotationMatrix2D((W / 2, H * 0.30), math.sin(t * 2.1) * 1.2, z)   # centred on the picture, a slight sway
-        return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)   # REPLICATE drew a striped band at the edge on frame 1 (test 50635384170)
 
     def _preroll(self):
         """STRONG OPEN: do the drawing that belongs before frame 1 (first picture, its colour, its paint splat)."""
@@ -924,6 +924,7 @@ class Renderer:
         crop = self.world[y0:y0 + h, x0:x0 + w]
         if CREATIVE: crop = self._alive_crop(crop.copy(), x0, y0, t)
         out = cv2.resize(crop, (W, H), interpolation=cv2.INTER_AREA if w > W else cv2.INTER_LINEAR)
+        if self._head and t < STRONG_MOVE: out = self._strong_move(out, t)   # moves the picture only: Pip, logo and words stay still
         if self.vis > 0.03 and not (self._head and t <= self._head['end']):   # strong open: no pencil scribbling under the big words
             sc = W / vw; tx, ty = (self.tip[0] - x0) * sc, (self.tip[1] - y0) * sc
             off = (1 - smooth(self.vis)) * 320
@@ -951,7 +952,6 @@ class Renderer:
                 if abs(t - td) < 0.12:
                     a = 1 - abs(t - td) / 0.12; out = (out.astype(np.float32) * (1 - 0.8 * a) + 255 * 0.8 * a).astype(np.uint8)
         if self._caps and not (self._head and t <= self._head['end'] + 0.35): self._caption(out, t)
-        if self._head and t < STRONG_MOVE: out = self._strong_move(out, t)
         if self._head: self._headline(out, t)
         lx, ly = self.logo_xy; lh, lw = self.logo.shape
         reg = out[ly:ly + lh, lx:lx + lw].astype(np.float32); a = self.logo[:, :, None]
