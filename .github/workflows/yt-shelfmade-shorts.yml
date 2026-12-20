@@ -12,6 +12,12 @@ on:
   schedule:
     - cron: '45 13 * * *'   # once a day, safety net only
     - cron: '50 1,7,19 * * *'   # 2026-12-20: three more passes. Approvals are pushed by a bot, and a bot push does not start this job, so a video approved after 13:45 UTC used to wait a day. Each pass is idempotent.
+  # 2026-12-20: book right after the review job. Approvals are committed by a bot and a bot's push starts no job
+  # (the push trigger above never fired for them), so gh691 and gh692, approved 13:32 UTC, would have waited for the
+  # next timer. The review job runs every 30 minutes and after each build; a pass with nothing waiting does nothing.
+  workflow_run:
+    workflows: [review-publish]
+    types: [completed]
   workflow_dispatch:
     inputs:
       # 2026-12-20: default was '0' (dry run). kick.py restarts a dropped timer with a plain dispatch, which carries the
