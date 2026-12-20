@@ -28,3 +28,17 @@ def test_local_only_raises_and_counts(capsys):
         pass
     assert lab_ask.STATS['local'] == before + 1
     assert 'LAB RAN ON LOCAL RULES ONLY: title lab' in capsys.readouterr().out
+
+
+def test_default_path_is_shared_ai(monkeypatch):
+    """2026-12-20: labs use systems/shared/ai.py, the one AI path."""
+    lab_ask.GAP = 0
+    import importlib
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    ai = importlib.import_module('systems.shared.ai')
+    seen = {}
+    def fake(system, prompt, label='ai', **kw):
+        seen['label'] = label; return {'ok': 1}
+    monkeypatch.setattr(ai, 'ask_json', fake)
+    assert lab_ask.make('title lab')('s', 'p') == {'ok': 1}
+    assert seen['label'] == 'title lab'

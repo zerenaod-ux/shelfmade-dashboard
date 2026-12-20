@@ -40,6 +40,30 @@ def _candidates(panel, avoid):
     return out
 
 
+# 2026-12-20 4:30 PM CT: "Room N" was the last fallback and is as empty as "The Room". When a room has no usable word, the
+# title comes from the book's idea (the Short's claim after the author, the book title, the other rooms' words); only if all
+# of those are used up, from a fixed list of concrete objects that fit a whiteboard drawing.
+OBJECTS = ['The Lantern', 'The Compass', 'The Mirror', 'The Anchor', 'The Bridge', 'The Clock', 'The Seed', 'The Ladder',
+           'The Map', 'The Candle', 'The Window', 'The River']
+
+
+def _idea_words(script, avoid):
+    src = []
+    title = str(script.get('title', ''))
+    src.append(title.split(':', 1)[1] if ':' in title else title)
+    for k in ('claim', 'idea', 'book', 'hook'):
+        if script.get(k): src.append(str(script[k]))
+    for p in script.get('panels') or []:
+        for s in p.get('sentences') or []: src.append(s.get('say'))
+    seen, out = set(), []
+    for x in src:
+        for w in words(x):
+            lw = w.lower().strip("'")
+            if len(lw) < 4 or lw in STOP or lw in FILLER or lw in avoid or lw in seen: continue
+            seen.add(lw); out.append(w.strip("'"))
+    return out
+
+
 def fix(script):
     panels = script.get('panels') or []
     author = set(x.lower() for x in words(str(script.get('title', '')).split(':')[0]))
@@ -50,8 +74,9 @@ def fix(script):
     for i, p in enumerate(panels):
         old = p.get('title')
         if not generic(old): continue
-        c = _candidates(p, used | author)
-        new = ('The ' + c[0][:1].upper() + c[0][1:]) if c else 'Room %d' % (i + 1)
+        c = _candidates(p, used | author) or _idea_words(script, used | author)
+        if c: new = 'The ' + c[0][:1].upper() + c[0][1:]
+        else: new = next(x for x in OBJECTS if x.lower().split()[-1] not in used)   # never "Room N" (2026-12-20)
         new = new[:28]
         p['title'] = new; used.update(x.lower() for x in words(new))
         changed.append({'room': i + 1, 'was': old, 'now': new})

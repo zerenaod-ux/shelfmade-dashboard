@@ -20,9 +20,15 @@ def test_fix_rewrites_from_content_and_keeps_good():
     assert out['room_titles'][0]['was'] == 'The Room'
 
 
-def test_no_words_falls_back_to_number():
-    s = {'title': 'X: y', 'panels': [{'title': 'The Room', 'sentences': [{'say': 'It is so.', 'item': None}]}]}
-    assert rt.fix(s)['panels'][0]['title'] == 'Room 1'
+def test_never_room_number_uses_idea_then_objects():
+    """2026-12-20: 'Room N' must never ship. With no word in the room, the book's idea gives the title; with nothing at all, a concrete object."""
+    s = {'title': 'Seneca: Time Slips Away', 'panels': [{'title': 'The Room', 'sentences': [{'say': 'It is so.', 'item': None}]}]}
+    t1 = rt.fix(s)['panels'][0]['title']
+    assert not t1.startswith('Room') and not rt.generic(t1) and t1 in ('The Time', 'The Slips', 'The Away')
+    s2 = {'title': 'X: y', 'panels': [{'title': 'The Room', 'sentences': [{'say': 'It is so.', 'item': None}]},
+                                     {'title': 'Next idea', 'sentences': [{'say': 'So it is.', 'item': None}]}]}
+    ts = [p['title'] for p in rt.fix(s2)['panels']]
+    assert ts == ['The Lantern', 'The Compass']
 
 
 def test_demand_radar_full_name_beats_shared_surname():
