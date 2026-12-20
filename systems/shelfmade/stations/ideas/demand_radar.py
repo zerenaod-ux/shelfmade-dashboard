@@ -28,12 +28,21 @@ def _load(p, d):
 
 
 def match(title, books):
+    """Which author a video title is about. 2026-12-20: a bare surname matched the wrong author when two share it
+    ("Lao Tzu would hate how you live." was tagged Sun Tzu, both end in Tzu). Now: full author name or book title first,
+    over all books; a surname alone only when exactly one author on the shelf has it."""
     t = (title or '').lower()
     for b in books:
         au = b.get('author', '')
-        last = au.lower().split()[-1] if au else ''
-        if (last and re.search(r'\b%s\b' % re.escape(last), t)) or (b.get('title') and b['title'].lower() in t):
+        if (au and re.search(r'\b%s\b' % re.escape(au.lower()), t)) or (b.get('title') and b['title'].lower() in t):
             return au
+    owners = {}
+    for b in books:
+        au = b.get('author', '')
+        if au: owners.setdefault(au.lower().split()[-1], set()).add(au)
+    for last, aus in owners.items():
+        if len(aus) == 1 and re.search(r'\b%s\b' % re.escape(last), t):
+            return next(iter(aus))
     return None
 
 

@@ -240,6 +240,16 @@ def main(argv):
     else:
         topic, outdir = argv[0], argv[1]; minutes = float(argv[2]) if len(argv) > 2 else 9
         script = wb_writer.write(topic, 1 if kind == 'short' else minutes, short=(kind == 'short'), cache=os.environ.get('WB_CACHE'))
+    # ROOM TITLES (2026-12-20): a generic room name ("The Room", "Next idea") never reaches the video or the hold beat;
+    # it is rewritten from the room's own words, no model needed. systems/shelfmade/stations/script/room_titles.py
+    if kind == 'short' and '--demo' not in sys.argv:
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / 'systems' / 'shelfmade' / 'stations' / 'script'))
+            import room_titles
+            script = room_titles.fix(script)
+            if script.get('room_titles'): print('ROOM TITLES fixed', json.dumps(script['room_titles'], ensure_ascii=False), flush=True)
+        except Exception as _e:
+            print('ROOM TITLES skipped:', str(_e)[:160], flush=True)
     # TITLE LAB (studio idea D4, 2026-12-20): several titles with the SAME claim, filtered by the variety guard, scored blind
     # against this channel's most and least viewed Shorts (YouTube views); the writer's title stays unless one scores higher.
     # systems/shelfmade/stations/script/title_lab.py. Off: systems/shelfmade/rules.yml title_lab: off.
@@ -250,14 +260,15 @@ def main(argv):
             import title_lab, rules as _sr, llm as _llm
             _rl = _sr.load()
             if str(_rl.get('title_lab', 'on')).lower() != 'off' and wb_writer.book_mode():
-                script = title_lab.apply(script, lambda s, p: _llm.json_call(s, p, temperature=0.8, max_tokens=700), int(_rl.get('title_lab_candidates', 6)))
+                import lab_ask   # 2026-12-20: Gemini then llm.py, spaced, retried, and logged when it falls to local rules
+                script = title_lab.apply(script, lab_ask.make('title lab', 0.8, 700), int(_rl.get('title_lab_candidates', 6)))
                 _tr = script.get('title_lab', {})
                 _hp = Path(__file__).resolve().parent / 'data' / 'wb-history.json'
                 try: _hist = json.loads(_hp.read_text())
                 except Exception: _hist = []
                 if title_lab.remember(_hist, script, _tr): _hp.write_text(json.dumps(_hist, indent=1, ensure_ascii=False))
                 print('TITLE LAB', json.dumps({'picked': _tr.get('picked'), 'score': _tr.get('picked_score'), 'writer': _tr.get('writer'),
-                                               'writer_score': _tr.get('writer_score'), 'by': _tr.get('by'),
+                                               'writer_score': _tr.get('writer_score'), 'by': _tr.get('by'), 'models': lab_ask.summary(),
                                                'dropped': [c.get('dropped') for c in _tr.get('candidates', []) if c.get('dropped')]}, ensure_ascii=False), flush=True)
         except Exception as _e:
             print('TITLE LAB skipped:', str(_e)[:160], flush=True)
@@ -267,7 +278,7 @@ def main(argv):
     if kind == 'short' and '--demo' not in sys.argv:
         try:
             _sys = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
-            sys.path[:0] = [str(_sys), str(_sys / 'stations' / 'script')]
+            sys.path[:0] = [str(_sys), str(_sys / 'stations' / 'script'), str(_sys.parent / 'shared')]
             import opening_lab, rules as _sr, llm as _llm
             _rl = _sr.load()
             if str(_rl.get('opening_lab', 'on')).lower() != 'off' and wb_writer.book_mode():
@@ -275,13 +286,14 @@ def main(argv):
                 try: _hist = json.loads(_hp.read_text())
                 except Exception: _hist = []
                 _last = int(_rl.get('opening_no_repeat_last', 8))
-                script = opening_lab.apply(script, lambda s, p: _llm.json_call(s, p, temperature=0.9, max_tokens=900), int(_rl.get('opening_lab_candidates', 5)),
+                import lab_ask
+                script = opening_lab.apply(script, lab_ask.make('opening lab', 0.9, 900), int(_rl.get('opening_lab_candidates', 5)),
                                            opening_lab.recent_patterns(_hist, _last) if _last > 0 else [])
                 _r = script.get('opening_lab', {})
                 if opening_lab.remember(_hist, script, _r):   # OPENING VARIETY: the next build sees this pattern (a test build never saves the history file)
                     _hp.write_text(json.dumps(_hist, indent=1, ensure_ascii=False))
                 print('OPENING LAB', json.dumps({'picked': _r.get('picked'), 'total': _r.get('picked_total'), 'writer': _r.get('writer_line'),
-                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'n': len(_r.get('candidates', [])), 'pattern': _r.get('pattern'), 'recent': _r.get('recent_patterns')}, ensure_ascii=False), flush=True)
+                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'models': lab_ask.summary(), 'n': len(_r.get('candidates', [])), 'pattern': _r.get('pattern'), 'recent': _r.get('recent_patterns')}, ensure_ascii=False), flush=True)
         except Exception as _e:
             print('OPENING LAB skipped:', str(_e)[:160], flush=True)
     # 2026-12-20 SECOND LIFE (idea B6): a rebuilt book must not look like its old Short: a new title (variety guard rules);
