@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write   # 2026-12-20: to start the booking jobs after an approval (see last step)
 concurrency:
   group: review-decide
   cancel-in-progress: false
@@ -44,3 +45,14 @@ jobs:
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -qm "autopilot: pass"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 6; done
+      - name: Start the booking jobs (an approval by this job must be booked now, not at the next timer)
+        # 2026-12-20: autopilot approved Doodles card #698 at 19:25 UTC; its push is a bot push, which starts no
+        # workflow, so nothing booked it and Dec 21 kept 1 of 2 YouTube posts (Doodles status red). review-decide
+        # already starts these jobs after an owner decision; autopilot did not. Each booking job only books what is
+        # approved and waiting, so starting them with nothing new is harmless.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git log -1 --format=%s | grep -q "autopilot: pass" || { echo "no approval saved this pass"; exit 0; }
+          for w in yt-doodles-shorts yt-mindlore-shorts yt-shelfmade-shorts; do gh workflow run "$w.yml" -f live=1 || echo "could not start $w"; done
