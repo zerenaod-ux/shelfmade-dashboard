@@ -10,7 +10,7 @@ def loud(url):
     print('    search:', url.split('filter=')[-1][:110] if 'openalex' in url else url.split('srsearch=')[-1][:90], '->', len(items), 'results;', ' | '.join(str(x.get('title', ''))[:60] for x in items[:3]))
     return r
 INVENTED = {'sections': [{'narration': 'You pick what you know. 70 percent of decisions favor the familiar. Anthony Greenwald showed it in 1998.'}],
-            'claims': [{'claim': '70% of decisions favor the familiar option', 'who': 'Anthony Greenwald', 'year': '1998', 'place': 'University of Washington'}]}
+            'claims': [{'claim': '70% of decisions favor the familiar option', 'who': 'Anthony Greenwald', 'year': '1998', 'place': 'University of Washington', 'paper': 'The familiarity preference in everyday decisions'}]}
 t = json.load(open(ROOT / 'systems/mindlore/test-stories/st-261220-icewt.json'))
 # the card #700 script, with its first claim also naming the 60 second trial the narration says (in memory only; the card is not touched)
 t['claims'][0]['claim'] = 'Participants held a hand in cold water for 60 seconds, then for 90 seconds whose last 30 seconds were about one degree warmer; about 69 percent chose to repeat the longer trial'

@@ -86,11 +86,12 @@ def main(n):
         ev = story_rules.evidence_lines(s)
         text = _ft(s['public_title']) + '\n\n' + s['hook'] + '\n\n' + (s['send_line'] + '\n\n' if s.get('send_line') else '') + ('Evidence: ' + '; '.join(ev) + '\n\n' if ev else '') + ('Book: %s by %s. Classic books, explained on ShelfMade.\n\n' % (s.get('title', ''), s.get('author', '')) if BRAND == 'shelfmade' else 'MindLore: how your mind works, from real research.\n\n') + tags
         z = folder / 'zip'; z.mkdir(exist_ok=True); shutil.copy(folder / 'ml2d_SHORT.mp4', z / 'final.mp4'); (z / 'POST_THIS.txt').write_text(text)
+        if load(p, {}).get('source_check') == 'unverified': (z / 'SOURCES_UNVERIFIED.txt').write_text('The strict source check could not match every claim to a real paper. Never auto-approved; the owner decides.\n')   # 2026-12-20
         if load(folder / 'ml2d-plan.json', {}).get('look') == 'creative':   # mark it so the publisher posts it first
             ct = load(CREATIVE_TITLES, []); ct.append(text.split('\n', 1)[0].strip()); CREATIVE_TITLES.parent.mkdir(parents=True, exist_ok=True)
             CREATIVE_TITLES.write_text(json.dumps(ct[-500:], indent=1, ensure_ascii=False))
         if load(folder / 'ml2d-plan.json', {}).get('look') == 'creative': (z / 'STYLE.txt').write_text('creative\n')   # posts first (publisher.creative_first)
-        subprocess.run('cd %s && zip -q %s final.mp4 POST_THIS.txt%s' % (z, Path('out').resolve() / ('%s-story-%s.zip' % ('sm' if BRAND == 'shelfmade' else 'ml', sid)), ' STYLE.txt' if (z / 'STYLE.txt').is_file() else ''), shell=True, check=True)
+        subprocess.run('cd %s && zip -q %s final.mp4 POST_THIS.txt%s' % (z, Path('out').resolve() / ('%s-story-%s.zip' % ('sm' if BRAND == 'shelfmade' else 'ml', sid)), (' STYLE.txt' if (z / 'STYLE.txt').is_file() else '') + (' SOURCES_UNVERIFIED.txt' if (z / 'SOURCES_UNVERIFIED.txt').is_file() else '')), shell=True, check=True)
         try:   # learning log: which scenes / actions / props this video used (story_learn.py matches it to real views later)
             plan = load(folder / 'ml2d-plan.json', {}).get('beats', []); lg = Path('data/story-learn-log-%s.json' % BRAND); L = load(lg, {'items': []})
             L['items'].append({'id': sid, 'look': load(folder / 'ml2d-plan.json', {}).get('look', 'old'), 'title': s.get('public_title', ''), 'theme': s.get('theme', ''), 'acts': sorted({b['act'] for b in plan}), 'bgs': sorted({b['bg'] for b in plan}), 'props': sorted({p['k'] for b in plan for p in b.get('props', [])})})

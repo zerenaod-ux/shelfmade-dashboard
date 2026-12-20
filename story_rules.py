@@ -24,7 +24,7 @@ CORE = (
     '7. NEVER write: welcome, in this video, let\'s dive, delve, in conclusion, subscribe, thanks for watching, stay tuned, without further ado.\n'
     '9. EXPLICIT3 - the FIRST THREE SENTENCES must be shaped like this (copy the shape, not the words): sentence 1 = a plain claim about the viewer with you/your; sentence 2 = the surprise from your chosen angle (a study, a history fact or an everyday habit), using a word like actually, really, years ago, century, then, used to, history or research; sentence 3 = THE FINDING FIRST, then who found it. Lead with the number or the surprising fact and put the researcher and the year AFTER it ("Your focus lasts 8 seconds. Microsoft measured that in 2015." NOT "In 2015, Microsoft researchers measured about 8 seconds of focus."). RETENTION EVIDENCE 2026-12-16: on the most-watched MindLore Short, viewers hold 100 percent or more through the first 4.5 seconds, so the hook works, and then collapse from 55 percent to 23 percent between second 7 and second 12, exactly where the old "In <year>, <researcher>" opening of sentence 3 lands. The best-holding Short on the channel loses only 7 points across that same window. The attribution arriving before the payoff is what loses them, not the hook. Three examples of DIFFERENT angles (never copy their subjects): (A study) "You check your phone 90 times a day. Your attention is not what you think it is. In 2015, Microsoft researchers measured about 8 seconds of focus." (B history) "You drink coffee to wake up. Coffee was once banned in a city. In 1511, officials in Mecca closed the coffeehouses." (C habit) "You hum when you are nervous. That habit is actually calming your body. In 2018, researchers measured about 15 percent lower stress after humming." NEVER use the word "ancient" more than once in a script, and never as the opening angle two videos in a row.\n'
     '10. QUESTIONS - a full video needs at least 3 question sentences (for example "So why do we believe that?", "What did the researchers find?", "Does it still hold today?"), each answered with a fact right after it. A Short needs at least 1. Never use an underscore character anywhere.\n'
-    '8. Return an extra JSON field "claims": [{"claim":"what the study found","who":"researcher or group, e.g. Richard Lee","year":"1966 or 1960s","place":"where"}] with at least 2 real, checkable claims that you actually use in the narration. EVERY number and year you say in the narration must also appear in one of these claims, and each claim must be a real published finding by that researcher in that year: it is checked against a database of published papers.\n')
+    '8. Return an extra JSON field "claims": [{"claim":"what the study found, in the words the paper itself uses","who":"researcher or group, e.g. Richard Lee","year":"1966 or 1960s","place":"where","paper":"the exact title of the published paper or book"}] with at least 2 real, checkable claims that you actually use in the narration. EVERY number and year you say in the narration must also appear in one of these claims, and each claim must be a real published finding by that researcher in that year: it is checked against a database of published papers.\n')
 SHELF = ('\nSHELFMADE ANGLE: the video is "a book vs today". Open with a claim about the viewer\'s life, then show what the old book said about it and what later research found (named researcher, year, number). '
          'Be fair to the book: say what it got right and where research differs.\n')
 MIND = ('\nMINDLORE ANGLE: a surprising truth about the viewer\'s own life, backed by a named real study, a real history fact (with a year) or an everyday habit explained by research. Pick the angle that fits the topic; the word "ancient" is allowed at most once and is not required.\n')
@@ -163,8 +163,10 @@ def _years(y):
     return (base - 1, base + 10) if m.group(3) or re.search(r"\d0s", y) else (base - 1, base + 1)
 
 def _get(url):
+    import time
     last = None
-    for _ in range(3):
+    for wait in (0.3, 3, 8):   # paced, and a rate limit (HTTP 429) gets a longer wait instead of a false "unreachable"
+        time.sleep(wait)
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'MindLoreFactCheck/2.0 (public educational channel)'})
             with urllib.request.urlopen(req, timeout=20) as r: return json.loads(r.read().decode('utf-8', 'ignore'))
@@ -189,6 +191,15 @@ def match_claim(c, fetch=_get):
     if not sur or not yr: return False, 'no who or no year'
     if len(topic) < 2: return False, 'claim text too thin to check'
     need = 3 if len(topic) >= 4 else 2   # a real source shares at least 3 of the claim's topic words
+    title = str(c.get('paper', '')).strip()
+    if len(_words(title)) >= 2:   # the paper's own title: the strongest test (an invented finding has no real paper by that author)
+        tw = _words(title)
+        r = fetch('https://api.openalex.org/works?per-page=10&select=title,publication_year,authorships&filter=publication_year:%d-%d,title.search:%s'
+                  % (yr[0] - 1, yr[1] + 1, urllib.parse.quote(' '.join(_qwords(title, 6)))))
+        for w in (r.get('results') or []):
+            names = ' '.join((a.get('author') or {}).get('display_name', '') for a in (w.get('authorships') or [])).lower()
+            if any(s in names for s in sur) and len(tw & _words(w.get('title') or '')) >= max(2, int(0.6 * len(tw))):
+                return True, 'paper (title): %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
     base = 'https://api.openalex.org/works?per-page=50&select=title,publication_year,authorships,abstract_inverted_index&filter=publication_year:%d-%d,raw_author_name.search:%s' % (yr[0], yr[1], urllib.parse.quote(sur[0]))
     for extra in ['', ',title_and_abstract.search:' + urllib.parse.quote(' '.join(_qwords(c.get('claim', ''), 1)))]:
         for w in (fetch(base + extra).get('results') or []):

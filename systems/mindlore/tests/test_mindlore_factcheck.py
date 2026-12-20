@@ -42,3 +42,12 @@ def test_unreachable_blocks():
 def test_shelfmade_keeps_soft_check():
     import inspect
     assert 'strict=False' in inspect.signature(sr.verify_claims).__str__() or 'strict' in inspect.signature(sr.verify_claims).parameters
+
+def test_paper_title_match():
+    def f(url):
+        if 'title.search' in url: return PAPER
+        return {'results': [], 'query': {'search': []}, 'data': []}
+    ok, why = sr.match_claim({'claim': 'x y', 'who': 'Daniel Kahneman', 'year': '1993', 'paper': 'When more pain is preferred to less: adding a better end'}, f)
+    assert ok and 'title' in why
+    ok, _ = sr.match_claim({'claim': 'people favor familiar options', 'who': 'Anthony Greenwald', 'year': '1998', 'paper': 'Familiarity drives everyday decisions'}, f)
+    assert not ok

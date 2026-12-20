@@ -172,7 +172,7 @@ def one(llm_call):
                  'The first sentence still speaks to the viewer ("You think you would notice a gorilla."). The public_title still starts with Why or How, '
                  'but it must NOT contain the words You or Your: it names the thing (for example "Why Half Missed the Gorilla \U0001f98d", "How Three Lines Fooled a Room \U0001f4cf").\n' % LANES[lane][0])
     if not SM: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
-    prompt = base; bad = ['no usable answer']; d = None
+    prompt = base; bad = ['no usable answer']; d = None; _strict_only = None
     for attempt in range(4):
         try: d = llm_call(prompt)
         except Exception as e: print('story_short: writer failed:', str(e)[:120], flush=True); continue
@@ -191,15 +191,22 @@ def one(llm_call):
         if not bad and lane in LANES and re.search(r'\byou(r)?\b', str(d.get('public_title', '')), re.I): bad = ['the public_title of this lane must not contain You or Your; name the experiment, the people or the thing']
         if not bad:
             v, rep = story_rules.verify_claims(d, strict=(BRAND == 'mindlore')); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
+            if v and BRAND == 'mindlore': _strict_only = json.loads(json.dumps(d))   # passed every other rule; only the source check failed
         if not bad: break
         print('story_short: attempt %d rejected: %s' % (attempt + 1, bad[:3]), flush=True)
         prompt = base + '\nYour last attempt failed these checks, fix them: ' + '; '.join(bad[:6])
     else:
-        if _BRK['src']:   # keep the follow-up idea for the next try
-            bf = B / ('data/breakout-ideas-%s.json' % BRAND); bq = load(bf, [])
-            bq.insert(0, {'theme': theme, 'source_title': _BRK['src'], 'source_views': _BRK['views']}); bf.write_text(json.dumps(bq, indent=1, ensure_ascii=False))
-            _BRK.update(src='', views=0)
-        return None
+        if _strict_only is not None:
+            # 2026-12-20 SOURCE VALVE: the strict source check refused every draft, but one draft passed every other rule.
+            # It is built (MindLore keeps posting) and marked UNVERIFIED: review_publish then never auto-approves it, so it
+            # only goes out if the owner reads it and approves it in the review app.
+            d = _strict_only; d['source_check'] = 'unverified'; print('story_short: SOURCES UNVERIFIED, built for manual review only', flush=True)
+        else:
+            if _BRK['src']:   # keep the follow-up idea for the next try
+                bf = B / ('data/breakout-ideas-%s.json' % BRAND); bq = load(bf, [])
+                bq.insert(0, {'theme': theme, 'source_title': _BRK['src'], 'source_views': _BRK['views']}); bf.write_text(json.dumps(bq, indent=1, ensure_ascii=False))
+                _BRK.update(src='', views=0)
+            return None
     lab = {}
     if BRAND == 'mindlore' and exp != 's12' and _guard('mindlore_opening_lab'):   # OPENING LAB (studio idea A1, 2026-12-20)
         try:
@@ -210,7 +217,7 @@ def one(llm_call):
     sid = 'st-%s-%s' % (datetime.date.today().strftime('%y%m%d'), hashlib.md5(d['hook'].encode()).hexdigest()[:5])
     bk = theme.split(' by ') if SM else ['', '']
     out = {'book_id': sid, 'title': bk[0], 'author': bk[-1] if SM else '', 'brand': BRAND, 'story_short': True, 'public_title': str(d.get('public_title') or d['hook'])[:95], 'hook': d['hook'], 'thumbnail_headline': str(d.get('thumb', ''))[:40].upper(),
-           'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp, 'lane': lane, 'opening': lab.get('type', ''), 'opening_lab': lab}
+           'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp, 'lane': lane, 'opening': lab.get('type', ''), 'opening_lab': lab, 'source_check': d.get('source_check', 'verified' if BRAND == 'mindlore' else '')}
     OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'breakout': _BRK['src'], 'lane': lane, 'opening': lab.get('type', ''), 'opening_changed': bool(lab.get('changed')), 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))

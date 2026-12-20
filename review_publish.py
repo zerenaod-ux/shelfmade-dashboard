@@ -278,6 +278,8 @@ def main():
                 try: _mf = json.loads(open('data/doodles/mouth_flags.json').read()).get(z.stem, [])
                 except Exception: _mf = []
                 okq, ql = qc(video, title, text, False, known_titles(seen), _mf)
+                if (d / 'SOURCES_UNVERIFIED.txt').is_file():   # 2026-12-20 MindLore source valve: never auto-approved
+                    okq = False; ql.append('NO  sources not verified: a claim could not be matched to a real paper. Read the facts before approving.')
                 url = cloud_upload(video, brand)
                 data = {'book': z.stem, 'tag': tag, 'title': title, 'text': text, 'url': url, 'brand': brand}
                 if (d / 'STYLE.txt').is_file(): data['style'] = (d / 'STYLE.txt').read_text().strip()[:20]   # CREATIVE_FIRST (2026-12-14)
