@@ -386,14 +386,22 @@ def retitle(access, state, pairs):
             items = json.load(r).get('items', [])
         if not items: print('RETITLE skipped, YouTube does not show', vid); continue
         sn = items[0]['snippet']; old = sn['title']
+        if old == new[:100]:
+            print('RETITLE %s %s  YouTube already shows %r' % (tag, vid, old))
+            if rec.get('title') != old: rec.setdefault('title_before', rec.get('title')); rec['title'] = old; STATE.write_text(json.dumps(state, indent=1) + '\n')
+            continue
         body = {'id': vid, 'snippet': {'title': new[:100], 'description': sn.get('description', '').replace(old, new), 'categoryId': sn.get('categoryId', '27'),
                                        'defaultLanguage': sn.get('defaultLanguage', 'en')}}
         if sn.get('tags'): body['snippet']['tags'] = sn['tags']
         with http('https://www.googleapis.com/youtube/v3/videos?part=snippet', json.dumps(body).encode(),
                   {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json'}, 'PUT') as r:
             json.load(r)
-        with http('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + vid, headers={'Authorization': 'Bearer ' + access}) as r:
-            it = json.load(r)['items'][0]
+        import time
+        for _try in range(6):   # the first run read the OLD title back right after a successful write (run of 2026-12-20): YouTube answers late
+            time.sleep(10)
+            with http('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + vid, headers={'Authorization': 'Bearer ' + access}) as r:
+                it = json.load(r)['items'][0]
+            if it['snippet']['title'] == new[:100]: break
         ok = it['snippet']['title'] == new[:100]
         print('RETITLE %s %s  was %r  YouTube now shows %r  %s %s' % (tag, vid, old, it['snippet']['title'], it['status'].get('privacyStatus'), it['status'].get('publishAt')))
         if ok:
