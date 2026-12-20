@@ -62,7 +62,10 @@ jobs:
           # 2026-12-20 a hand-checked test script: build ONLY it. Test mode never commits, so clearing the folder here is
           # local to this runner. A daily build can never take this path.
           if [ "$TEST" = "true" ] && [ -n "$STORY_IN" ]; then
-            mkdir -p out gh-state; rm -f story-shorts/mindlore/*.json; cp "$STORY_IN" story-shorts/mindlore/
+            mkdir -p out gh-state; rm -f story-shorts/mindlore/*.json
+            # 2026-12-20: the input says <id> but this copied it as a path, so story=st-261220-twosl failed (run 50670753850, doctor #714). An id now resolves to systems/mindlore/test-stories/<id>.json
+            [ -f "$STORY_IN" ] || STORY_IN="systems/mindlore/test-stories/${STORY_IN%.json}.json"
+            cp "$STORY_IN" story-shorts/mindlore/
             python gh_story_short.py 1; ls -lh out/*.zip || true; exit 0
           fi
           echo "MINDLORE_CREATIVE (effective) = $MINDLORE_CREATIVE  (1 = creative look, 0 = old look; test=$TEST)"
