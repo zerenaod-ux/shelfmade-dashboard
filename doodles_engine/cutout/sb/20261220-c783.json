@@ -1,0 +1,268 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "An airport gate with big windows and a plane outside. Leo and Mia stand side by side facing the camera. Next to Leo stands a GIANT overstuffed suitcase, closed. Mia wears a tiny backpack. Leo (left: a young adult man in his twenties, curly dark hair, wearing green puffer jacket and beanie) and Mia (right: a young adult woman in her twenties, short dark bob, wearing yellow raincoat), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 582,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds her tiny backpack up proudly with one hand. Leo stands beside his giant suitcase. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia shows a toothbrush and a folded sweater with a calm smile, her tiny backpack open. Leo stares at it, confused. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo hugs his giant suitcase with both arms, proud. Mia stares at it with wide eyes. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up a yellow rubber duck with a very serious face. Mia raises her eyebrows. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up three closed umbrellas at once with a serious face. Mia covers her eyes with one hand. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up a shiny toaster with a proud grin. Mia stares at him with a flat face. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo wears a snorkel and diving mask on his face and stands very seriously. Mia blinks at him. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds a frying pan up high like a trophy with a proud grin. Mia pinches the bridge of her nose. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia spreads both hands, asking. Leo thinks hard with one finger on his chin. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up two yellow rubber ducks, one in each hand, proud. Mia stares at him with a flat face. The giant suitcase stands beside him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The giant suitcase lies open, stuffed with clothes. Leo kneels beside it pulling the zipper with a red face. Mia has a hand on her hip. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans back pulling the zipper with both hands, face red, the giant suitcase still open and stuffed. Mia shakes her head. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo kneels with his hands pressed together, pleading with the open stuffed giant suitcase. Mia looks at her wristwatch. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits on top of the giant suitcase, clothes sticking out of the sides, with a strained face. Mia has a hand on her hip. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits on the bulging lid of the giant suitcase, raised high with his legs dangling and a worried face. Mia looks up at him. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo and Mia both sit on top of the giant suitcase, pushing down, with strained faces. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo and Mia both sit on the giant suitcase with puffed cheeks, clothes sticking out of the sides, the lid bulging up under them. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo and Mia sit on the giant suitcase and freeze, looking down at it, surprised. A yellow rubber duck peeks out of the zipper. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The giant suitcase is closed. Leo and Mia sit on it and raise their hands together in triumph. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The giant suitcase is closed. Leo and Mia sit on it frozen, wide eyes, hands gripping its edges. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo and Mia sit on the closed giant suitcase. Mia points toward the big window and the plane outside. Leo gives a relaxed thumbs up. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits on the closed suitcase holding his empty hands up with a horrified face. Mia slowly turns to look at him with a flat face. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo points slowly down at the closed giant suitcase under him with a horrified face. Mia puts her face in her hands. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  },
+  {
+   "name": "a24",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The giant suitcase lies open with clothes everywhere and Leo digs inside up to his shoulders. Mia stands with a hand on her hip. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 55,
+   "seeds": 1
+  },
+  {
+   "name": "a25",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds up a plain passport (no text) and the shiny toaster with a sheepish grin, clothes everywhere. Mia stares at him with a flat face. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 56,
+   "seeds": 1
+  }
+ ]
+}
