@@ -1,0 +1,253 @@
+{
+ "rows": [
+  {
+   "label": "ballpoint_pen",
+   "wins": 5,
+   "games": 7,
+   "stayed": 52.9
+  },
+  {
+   "label": "toaster",
+   "wins": 5,
+   "games": 7,
+   "stayed": 6.8
+  },
+  {
+   "label": "toilet_siphon",
+   "wins": 5,
+   "games": 7,
+   "stayed": 41.3
+  },
+  {
+   "label": "gate_arm",
+   "wins": 3,
+   "games": 7,
+   "stayed": 41.4
+  },
+  {
+   "label": "power_window",
+   "wins": 3,
+   "games": 7,
+   "stayed": 37.1
+  },
+  {
+   "label": "egg_timer",
+   "wins": 3,
+   "games": 7,
+   "stayed": 30.8
+  },
+  {
+   "label": "dog_leash",
+   "wins": 2,
+   "games": 7,
+   "stayed": 50.6
+  },
+  {
+   "label": "deadbolt",
+   "wins": 2,
+   "games": 7,
+   "stayed": 31.8
+  }
+ ],
+ "spearman_vs_stayed": -0.025,
+ "films_with_numbers": 8,
+ "pairs_answered": 28,
+ "pairs": [
+  {
+   "a": "dog_leash",
+   "b": "ballpoint_pen",
+   "winner": "ballpoint_pen",
+   "why": "The macro zoom on the pen tip writing and creating ink patterns is visually more captivating immediately than the static dog shot.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "ballpoint_pen",
+   "b": "gate_arm",
+   "winner": "ballpoint_pen",
+   "why": "The pen tip moves closer across the sequence, creating immediate curiosity about how it writes.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "deadbolt",
+   "b": "ballpoint_pen",
+   "winner": "ballpoint_pen",
+   "why": "Video B's macro view of writing with ink and clear title create immediate curiosity.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "ballpoint_pen",
+   "b": "power_window",
+   "winner": "ballpoint_pen",
+   "why": "The macro camera zoom-in and dramatic loop writing creates an immediate visual hook that sparks curiosity compared to the car animation.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toaster",
+   "b": "ballpoint_pen",
+   "winner": "toaster",
+   "why": "The animation of the toaster mechanism actively revealing parts holds viewer attention better than standard writing.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "ballpoint_pen",
+   "b": "egg_timer",
+   "winner": "ballpoint_pen",
+   "why": "The dramatic physics question combined with the moving pen tip keeps viewers curious.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toilet_siphon",
+   "b": "ballpoint_pen",
+   "winner": "toilet_siphon",
+   "why": "The animation shows clear dynamic changes with water filling and flushing, whereas the pen video barely moves.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "gate_arm",
+   "b": "dog_leash",
+   "winner": "gate_arm",
+   "why": "Video A features a car appearing out of nowhere by the parking gate, creating an intriguing moment that hooks viewers past the 3-second mark.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "dog_leash",
+   "b": "deadbolt",
+   "winner": "dog_leash",
+   "why": "Video A features a cute moving animated dog and a dynamic leash action that instantly grabs curiosity compared to the static door closeups of B.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "power_window",
+   "b": "dog_leash",
+   "winner": "power_window",
+   "why": "The clear cutaway view inside the car door immediately sparks curiosity about the mechanical mechanism.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "dog_leash",
+   "b": "toaster",
+   "winner": "toaster",
+   "why": "The closeup shots of the sleek toaster and suspenseful hook create immediate curiosity.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "egg_timer",
+   "b": "dog_leash",
+   "winner": "egg_timer",
+   "why": "Video A immediately reveals the intriguing inner mechanism of a kitchen timer right at the start, engaging curious viewers.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "dog_leash",
+   "b": "toilet_siphon",
+   "winner": "dog_leash",
+   "why": "Video A introduces a dynamic 3D animal animation and mechanism reveal right from the start, grabbing viewer attention faster than static plumbing footage.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "deadbolt",
+   "b": "gate_arm",
+   "winner": "deadbolt",
+   "why": "Video A provides a clear, high-detail closeup of the lock mechanism that instantly satisfies viewer curiosity.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "gate_arm",
+   "b": "power_window",
+   "winner": "gate_arm",
+   "why": "Video A immediately visualizes a car approaching a system, creating a clear mystery about sensor mechanisms, whereas Video B shows a static door close-up before",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toaster",
+   "b": "gate_arm",
+   "winner": "toaster",
+   "why": "Video A features a clear mechanical mechanism breakdown with smooth close-ups that immediately hook viewer curiosity.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "gate_arm",
+   "b": "egg_timer",
+   "winner": "gate_arm",
+   "why": "Video A immediately introduces dynamic motion with a car entering and the gate lifting, sparking curiosity about the hidden mechanism.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toilet_siphon",
+   "b": "gate_arm",
+   "winner": "toilet_siphon",
+   "why": "Video A features dynamic fluid simulations and water effects that immediately grab visual interest better than a static road scene.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "power_window",
+   "b": "deadbolt",
+   "winner": "power_window",
+   "why": "The animation of a car window lifting dynamically captures curiosity faster than a static door lock closeup.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "deadbolt",
+   "b": "toaster",
+   "winner": "deadbolt",
+   "why": "Video A's extreme close-up of an unusual key mechanism creates stronger immediate curiosity than Video B's generic toaster.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "egg_timer",
+   "b": "deadbolt",
+   "winner": "egg_timer",
+   "why": "The bright kitchen timer animation and intriguing no-battery mechanism spark immediate curiosity in the first three seconds.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "deadbolt",
+   "b": "toilet_siphon",
+   "winner": "toilet_siphon",
+   "why": "Video B dynamically zooms into the toilet bowl with splashing water graphics, creating a more visually engaging opening hook than Video A's static door close-up",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toaster",
+   "b": "power_window",
+   "winner": "toaster",
+   "why": "The smooth movement of the toaster lever and clicking sound immediately capture curiosity before the title reveals the topic.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "power_window",
+   "b": "egg_timer",
+   "winner": "power_window",
+   "why": "Video A opens with a clear 3D cutaway visualization of mechanical parts moving inside a car door, sparking more immediate curiosity than a static-looking kitche",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toilet_siphon",
+   "b": "power_window",
+   "winner": "toilet_siphon",
+   "why": "The animation of water movement and flushing inside a toilet bowl is more visually dynamic than a car window remaining stationary.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "egg_timer",
+   "b": "toaster",
+   "winner": "egg_timer",
+   "why": "Clear close-up mechanical movement in the first few frames creates instant curiosity.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toaster",
+   "b": "toilet_siphon",
+   "winner": "toaster",
+   "why": "Video A promises an intriguing mechanical secret inside a common appliance within the first three seconds.",
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "a": "toilet_siphon",
+   "b": "egg_timer",
+   "winner": "toilet_siphon",
+   "why": "Dynamic flushing water action and clear visualization hook curiosity instantly.",
+   "model": "gemini-flash-lite-latest"
+  }
+ ]
+}
