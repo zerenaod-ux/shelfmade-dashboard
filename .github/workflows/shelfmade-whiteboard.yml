@@ -25,6 +25,9 @@ on:
       strong:
         description: '1 = strong open on, 0 = off, empty = systems/shelfmade/rules.yml strong_open (first picture finished and the claim in big words at frame 1)'
         default: ''
+      topics:
+        description: 'force the topic: one topic, or two split by || (short1 gets the first, short2 the second). Empty = the picker. Used 2026-12-20 to rebuild booked Shorts in the Andrew voice'
+        default: ''
       voice:
         description: 'edge = Microsoft Andrew (the daily default again since 2026-12-20), kokoro = Bella (parked for ShelfMade). Empty = the daily default'
         default: ''
@@ -81,6 +84,7 @@ jobs:
           WB_VOICE_ENGINE: ${{ inputs.voice || 'edge' }}
           WB_EDGE_RATE: '20'
           WB_EDGE_FX: '1'
+          FORCED: ${{ github.event.inputs.topics }}
           WB_STRONG_OPEN: ${{ inputs.strong }}   # 2026-12-20 strong open; empty = the rule in systems/shelfmade/rules.yml
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
@@ -89,7 +93,8 @@ jobs:
         run: |
           mkdir -p out
           KIND=short; MIN=1; [ "$JOB" = "long" ] && { KIND=long; MIN=13; }
-          for i in 1 2 3 4 5 6; do TOPIC="$(python wb_auto.py | tail -1)" && break; sleep 120; done
+          if [ -n "$FORCED" ]; then if [ "$JOB" = "short2" ] && [[ "$FORCED" == *"||"* ]]; then TOPIC="${FORCED#*||}"; else TOPIC="${FORCED%%||*}"; fi; fi
+          [ -n "$TOPIC" ] || for i in 1 2 3 4 5 6; do TOPIC="$(python wb_auto.py | tail -1)" && break; sleep 120; done
           [ -n "$TOPIC" ] || { echo "no topic"; exit 1; }
           echo "TOPIC: $TOPIC"
           export WB_CACHE="$PWD/out/cache-$JOB.json"

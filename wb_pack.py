@@ -15,5 +15,6 @@ with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f:
         _ol = _j.loads((d / 'script.json').read_text()).get('opening_lab')
         if _ol: f.writestr('OPENING_LAB.json', _j.dumps(_ol, indent=1, ensure_ascii=False))
     except Exception: pass
-    if (d / 'STYLE.txt').exists(): f.write(d / 'STYLE.txt', 'STYLE.txt')   # creative style marker (2026-12-14): posts first
+    if (d / 'STYLE.txt').exists(): f.write(d / 'STYLE.txt', 'STYLE.txt')
+    if (d / 'script.json').exists(): f.write(d / 'script.json', 'script.json')   # 2026-12-20: kept so a booked Short can be re-voiced later from its own script (the Andrew return found none saved)   # creative style marker (2026-12-14): posts first
 print(z, z.stat().st_size // 1024, 'KB')

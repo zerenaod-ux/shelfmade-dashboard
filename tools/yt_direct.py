@@ -375,6 +375,44 @@ def swap_louder(access, state, tags):
     print('SWAP DONE: %d replaced' % n)
 
 
+def revoice(access, state, pairs):
+    """REVOICE (2026-12-20, owner 1:51 PM CT: ShelfMade back to the Andrew voice, "even the ones scheduled").
+    pairs = [(post id, release tag)]: the release holds a NEW build of the same book idea in the Andrew voice (a booked
+    Short cannot be re-voiced in place: its script was not saved). For each booking still more than 20 minutes away:
+    the new final.mp4 goes up with its own title and text into the SAME publish time; only when YouTube returns the new
+    video is the old one moved to the holding date (parked, private, NOT deleted). Safe to run twice (voice 'andrew' = done)."""
+    import subprocess, zipfile
+    done = state.setdefault('done', {}); parked = state.setdefault('parked', {})
+    now = datetime.datetime.now(datetime.timezone.utc); stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    edge = (now + datetime.timedelta(minutes=20)).strftime('%Y-%m-%dT%H:%M:%S'); n = 0
+    for tag, rel in pairs:
+        rec = done.get(tag)
+        if not rec or (rec.get('due') or '') <= edge: print('  SKIP %s: not booked ahead here' % tag); continue
+        if rec.get('voice') == 'andrew': print('  KEEP %s: already Andrew (%s)' % (tag, rec.get('video'))); continue
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run(['gh', 'release', 'download', rel, '-D', tmp, '-p', '*.zip'], capture_output=True, text=True)
+            zs = list(Path(tmp).glob('*.zip'))
+            if r.returncode or not zs: print('  SKIP %s: release %s not readable %s' % (tag, rel, r.stderr[-200:])); continue
+            with zipfile.ZipFile(zs[0]) as z: z.extractall(tmp)
+            post = (Path(tmp) / 'POST_THIS.txt').read_text().strip().split('\n\n', 1)
+            title, desc = post[0].strip(), (post[1].strip() if len(post) > 1 else post[0].strip())
+            if DESC_TAIL.split()[0].lower() not in desc.lower(): desc += DESC_TAIL
+            res = upload(access, (Path(tmp) / 'final.mp4').resolve().as_uri(), title, desc, rec['due'])
+        if not res.get('id'): print('  FAILED %s: no new video returned, the old one stays' % tag); continue
+        oldvid = rec['video']
+        done[tag] = {'video': res['id'], 'due': rec['due'], 'title': title, 'by': 'youtube-api', 'voice': 'andrew', 'from_release': rel,
+                     'lufs_before': LAST_LUFS[0], 'lufs_after': LAST_LUFS[1], 'replaces': oldvid, 'swapped_at': stamp}
+        key = '%s@%s' % (tag, oldvid)
+        parked[key] = dict(rec, was_due=rec.get('due'), parked_at=stamp, holding_publishAt=HOLD, hold_confirmed=False,
+                           why='2026-12-20: replaced by the Andrew-voice upload %s (owner: Bella not interesting, back to Andrew)' % res['id'])
+        parked[key].pop('due', None); STATE.write_text(json.dumps(state, indent=1) + '\n')
+        ok = _hold(access, oldvid); parked[key]['hold_confirmed'] = ok; STATE.write_text(json.dumps(state, indent=1) + '\n')
+        n += 1
+        print('  %s %s  new %s %r (%.1f LUFS)  old %s %s' % ('REVOICED' if ok else 'REVOICED BUT OLD ONE STILL ON ITS SLOT', tag, res['id'], title,
+              LAST_LUFS[1] or 0, oldvid, 'parked' if ok else 'NOT parked'))
+    print('REVOICE DONE: %d replaced' % n)
+
+
 def retitle(access, state, pairs):
     """RETITLE (2026-12-20): correct the title of a booked video on YouTube. RETITLE='gh695=Bennett: Habit Shapes Character'.
     First use: gh695 was booked as "Bennet: ..." (the author is Arnold Bennett). Reads the video, writes the new title and
@@ -418,6 +456,8 @@ def main():
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
     if os.environ.get('RETITLE', '').strip():
         retitle(token(), state, [x for x in os.environ['RETITLE'].split('|') if x.strip()]); return
+    if os.environ.get('REVOICE', '').strip():
+        revoice(token(), state, [tuple(y.strip() for y in x.split('=', 1)) for x in os.environ['REVOICE'].split(',') if '=' in x]); return
     if os.environ.get('SWAP', '').strip():
         if LUFS_TARGET is None: raise SystemExit('no sound target for brand %s' % BRAND)
         swap_louder(token(), state, [t.strip() for t in os.environ['SWAP'].split(',') if t.strip()]); return
