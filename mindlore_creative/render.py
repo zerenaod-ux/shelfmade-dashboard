@@ -939,7 +939,8 @@ def v4_setup(cfg, T, scenes):
         pay = T.lwords[hd['pay_line']][0][1]
         t0 = max(float(hd['t0']), V4['out'] + 0.5); t1 = min(float(hd['t1']), pay - 0.6)
         if t1 - t0 >= 2.5 and pay > t1 + 1.0:
-            V4['hold'] = dict(hd, t0=t0, t1=t1, pay_t=pay)
+            marks = sorted({s[0] for s in scenes[1:] if s[0] < pay - 0.3}) + [pay]   # one dot per scene up to the answer (the last dot)
+            V4['hold'] = dict(hd, t0=t0, t1=t1, pay_t=pay, marks=marks[-8:])
             print('HOLD BEAT', round(t0, 2), '-', round(t1, 2), 'pay at', round(pay, 2), flush=True)
     print('V4 hook form', V4['form'], '| hook words', len(V4['hook']), '| chips', [(c['text'], round(c['t'], 1)) for c in V4['chips']], flush=True)
 
@@ -1081,15 +1082,22 @@ def v4_hold(ctx, t):
     ctx.set_font_face(FONTFACE)
     if ask:
         kin = back(prog(t, hd['t0'] - 0.3, 0.35)); kout = prog(t, hd['t1'], 0.3); a = min(1, prog(t, hd['t0'] - 0.3, 0.3) * 2.5) * (1 - kout)
-        s = hd['ask']; ctx.set_font_size(64); tw = ctx.text_extents(s)[4]; pw, ph = tw + 120, 150
+        s = hd['ask']; ctx.set_font_size(64); tw = ctx.text_extents(s)[4]; pw, ph = tw + 120, 160
         ctx.save(); ctx.translate(W / 2, 1660 + 120 * (1 - kin) + 60 * kout)
         _rrect(ctx, -pw / 2, -ph / 2, pw, ph, 44); rgba(ctx, (0.06, 0.045, 0.15), 0.94 * a); ctx.fill_preserve()
         rgba(ctx, YEL, a); ctx.set_line_width(7); ctx.stroke()
         ctx.move_to(-tw / 2, -2); rgba(ctx, WHITE, a); ctx.show_text(s)
-        fr = clamp((t - hd['t0']) / max(0.1, hd['pay_t'] - hd['t0']))   # how far to the answer
-        bx, bw = -pw / 2 + 48, pw - 96
-        _rrect(ctx, bx, 34, bw, 18, 9); rgba(ctx, (0.25, 0.2, 0.45), a); ctx.fill()
-        if fr > 0.01: _rrect(ctx, bx, 34, max(18, bw * fr), 18, 9); rgba(ctx, YEL, a); ctx.fill()
+        # progress: one dot per scene, lit as its scene starts (it visibly moves in the 4 to 9.5 s window); the last dot,
+        # the answer, is a ? (first test, mltest-creative-20261220-2203: one bar filling toward 29.8 s barely moved)
+        mk = hd.get('marks') or [hd['pay_t']]; n = len(mk); gap = min(70, (pw - 120) / max(1, n - 1)); x0 = -gap * (n - 1) / 2
+        for i, tm in enumerate(mk):
+            x = x0 + gap * i; on = t >= tm - 0.05; last = i == n - 1
+            if i: stroke(ctx, [(x - gap + 14, 44), (x - 14, 44)], YEL if on else (0.25, 0.2, 0.45), 5, a)
+            if last:
+                disc(ctx, x, 44, 17, (0.25, 0.2, 0.45), a); ctx.set_font_size(30); qw = ctx.text_extents('?')[4]
+                ctx.move_to(x - qw / 2, 55); rgba(ctx, YEL, a * (0.6 + 0.4 * math.sin(t * 6) ** 2)); ctx.show_text('?')
+            else:
+                k = back(prog(t, tm - 0.05, 0.25)); disc(ctx, x, 44, 11 + 3 * k if on else 9, YEL if on else (0.25, 0.2, 0.45), a)
         ctx.restore()
     if pay:
         k = back(prog(t, hd['pay_t'] - 0.2, 0.3)); a = min(1, prog(t, hd['pay_t'] - 0.2, 0.2) * 3) * (1 - prog(t, hd['pay_t'] + 1.5, 0.3))
