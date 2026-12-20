@@ -96,14 +96,6 @@
    "lufs_before": -15.6,
    "lufs_after": -14.2
   },
-  "gh693-youtube": {
-   "video": "mHWxTNN6x1E",
-   "due": "2026-12-25T03:00:00.000Z",
-   "title": "Epictetus: Control What You Can \ud83c\udf3f",
-   "by": "youtube-api",
-   "lufs_before": -14.2,
-   "lufs_after": -14.2
-  },
   "gh694-youtube": {
    "video": "HatdH0MhWas",
    "due": "2026-12-25T18:00:00.000Z",
@@ -270,6 +262,17 @@
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "2026-12-20: replaced by the louder upload SPGHXwiP5Y0 (owner: Bella too low)",
    "hold_confirmed": true
+  },
+  "gh693-youtube": {
+   "video": "mHWxTNN6x1E",
+   "title": "Epictetus: Control What You Can \ud83c\udf3f",
+   "by": "youtube-api",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "was_due": "2026-12-25T03:00:00.000Z",
+   "parked_at": "2026-12-20T13:42:57Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "owner 2026-12-19: old style, off the schedule"
   }
  }
 }
