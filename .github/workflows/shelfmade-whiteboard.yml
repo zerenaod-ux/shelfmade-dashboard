@@ -22,6 +22,9 @@ on:
       creative:
         description: 'true = CREATIVE test on top of hook (living pictures, ink splats, page flips, Pip the buddy, -16 LUFS voice). Works only with test=true and hook=true'
         default: 'false'
+      hold:
+        description: '1 = hold beat on (sticky note 4.5-10.5 s, pay-off at the last room), 0 = off, empty = systems/shelfmade/rules.yml hold_beat'
+        default: ''
       strong:
         description: '1 = strong open on, 0 = off, empty = systems/shelfmade/rules.yml strong_open (first picture finished and the claim in big words at frame 1)'
         default: ''
@@ -85,6 +88,7 @@ jobs:
           WB_EDGE_RATE: '0'   # MEASURED 2026-12-20: +20% gave Andrew 0.24 s a word on How It Ticks (too fast for 40-60 s); +0% is about 0.29, Bella's pace. Per-sentence energy (hook +8, exclaim +8) comes on top
           WB_EDGE_FX: '1'
           FORCED: ${{ github.event.inputs.topics }}
+          WB_HOLD_BEAT: ${{ inputs.hold }}   # 2026-12-20 experiment 2; empty = the rule in systems/shelfmade/rules.yml
           WB_STRONG_OPEN: ${{ inputs.strong }}   # 2026-12-20 strong open; empty = the rule in systems/shelfmade/rules.yml
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}

@@ -13,6 +13,33 @@ def hook_open(kind): return kind == 'short' and os.environ.get('WB_HOOK_OPEN', '
 def creative_on(kind): return hook_open(kind) and os.environ.get('WB_CREATIVE', '0') == '1'
 # STRONG OPEN (2026-12-20): a hook-open Short starts with its first picture FINISHED and the first sentence in big words.
 # Reason and measurements: canvas_whiteboard.py STRONG OPEN. Off: WB_STRONG_OPEN=0 or systems/shelfmade/rules.yml strong_open: off.
+def hold_beat(kind):
+    """HOLD BEAT switch (2026-12-20, experiment 2 of idea A4). rules.yml hold_beat: on, off, or run_parity (on for builds whose
+    GitHub run id is odd, so both daily Shorts of a build share it and the strong-open A/B, which splits short1/short2 inside
+    a build, stays balanced across it). WB_HOLD_BEAT=1/0 forces it for a test run."""
+    if not hook_open(kind) or os.environ.get('WB_HOLD_BEAT', '') == '0': return False
+    if os.environ.get('WB_HOLD_BEAT', '') == '1': return True
+    try:
+        _s = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
+        if str(_s) not in sys.path: sys.path.insert(0, str(_s))
+        import rules as _sr
+        v = str(_sr.load().get('hold_beat', 'off')).lower()
+        if v == 'run_parity':
+            rid = os.environ.get('GITHUB_RUN_ID', '')
+            return rid.isdigit() and int(rid) % 2 == 1
+        return v == 'on'
+    except Exception:
+        return False
+
+
+def tease_for(script, spec):
+    """The hold beat's words: an open question about the LAST room, paid off when that room starts."""
+    n = len(spec['panels'])
+    if n < 2: return None
+    last = str(script['panels'][-1].get('title', '')).strip() or 'the last one'
+    return {'ask': 'Stay for #%d: %s' % (n, last), 'pay': '#%d: %s' % (n, last), 't0': 4.5, 't1': 10.5, 'pay_t': (float(spec['panels'][-1]['start']) if float(spec['panels'][-1]['start']) > 12.0 else None)}
+
+
 def strong_open(kind):
     if not hook_open(kind) or os.environ.get('WB_STRONG_OPEN', '') == '0': return False
     if os.environ.get('WB_STRONG_OPEN', '') == '1': return True          # a test run can switch it on before the rule does
@@ -171,6 +198,8 @@ def build(script, outdir, fps=30, kind='long'):
     (out / 'script.json').write_text(json.dumps(script, indent=1))
     spec = make_spec(script, timings)
     spec['strong_open'] = strong_open(kind)
+    if hold_beat(kind):
+        spec['tease'] = tease_for(script, spec); print('HOLD BEAT on:', spec['tease'], flush=True)
     import wb_cover, re as _re
     _t = fix_title(script['title']); _e = _re.findall(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', _t)
     spec['cover'] = {'title': _re.sub(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]', '', _t).strip(), 'emoji': _e[0] if _e else '\U0001F4A1'}

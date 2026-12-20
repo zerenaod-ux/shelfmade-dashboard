@@ -432,6 +432,7 @@ class Renderer:
         self.moods = sorted((float(a), b) for a, b in spec.get('moods', []))
         self.punches = sorted(float(x) for x in spec.get('punches', []))
         self._head = self._build_head(spec.get('headline')) if (HOOK and spec.get('strong_open')) else None
+        self._tease = self._build_tease(spec.get('tease')) if HOOK else None   # HOLD BEAT (2026-12-20), see _build_tease
         self._prerolled = not (HOOK and spec.get('strong_open'))
         if self._head: self._defer_pre_label(self._head['end'])
         self._caps = self._build_caps(spec.get('captions', [])) if VERT and not CREATIVE else []   # creative: no subtitles (owner rule)
@@ -760,6 +761,51 @@ class Renderer:
         end = float(hd.get('end', times[-1] + 0.8))
         return {'var': variants, 'times': times, 'end': end, 'h': hh}
 
+    def _build_tease(self, ts):
+        """HOLD BEAT (2026-12-20, ShelfMade experiment 2). The leaving-point map (idea A2, run 50673289568, 8 Shorts, YouTube
+        audienceWatchRatio normalised to the start) found 19 of 24 big drops at 4.7 to 11 s, right AFTER the opening, and only
+        4 of 24 in the first 3 s. So a sticky note slides in at about 4.5 s with an open question ('Stay for #3: <last room>')
+        and leaves at about 10.5 s; when the last room starts, the same note pops back as the pay-off. One change only: no
+        sound, no camera move. spec['tease'] = {'ask', 'pay', 't0', 't1', 'pay_t'}; None = off."""
+        if not ts or not ts.get('ask'): return None
+        from PIL import ImageFont
+        import wb_cover
+        path = next((f for f in wb_cover.FONTS if __import__('os').path.exists(f)), None)
+        if not path: return None
+        def note(text):
+            font = ImageFont.truetype(path, 44 if VERT else 36); probe = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+            words, lines, cur = text.split(), [], ''
+            for w in words:
+                nxt = (cur + ' ' + w).strip()
+                if cur and probe.textlength(nxt, font=font) > W * 0.82: lines.append(cur); cur = w
+                else: cur = nxt
+            if cur: lines.append(cur)
+            lines = lines[:2]; lh = int(font.size * 1.2)
+            nw = int(max(probe.textlength(l, font=font) for l in lines)) + 56; nh = lh * len(lines) + 40
+            im = Image.new('RGBA', (nw + 24, nh + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle((16, 18, nw + 16, nh + 18), 14, fill=(0, 0, 0, 70))                  # soft shadow
+            d.rounded_rectangle((8, 8, nw + 8, nh + 8), 14, fill=(255, 226, 92, 255), outline=(40, 34, 20, 255), width=3)
+            for i, l in enumerate(lines): d.text((36, 26 + i * lh), l, font=font, fill=(30, 28, 34, 255))
+            im = im.rotate(-3, resample=Image.BICUBIC, expand=True)
+            a = np.array(im); return a[:, :, :3][:, :, ::-1].astype(np.float32), a[:, :, 3:4].astype(np.float32) / 255.0
+        ask = note(ts['ask']); pay = note(ts.get('pay') or ts['ask'])
+        return {'ask': ask, 'pay': pay, 't0': float(ts.get('t0', 4.5)), 't1': float(ts.get('t1', 10.5)), 'pay_t': ts.get('pay_t')}
+
+    def _tease_draw(self, out, t):
+        tz = self._tease
+        if tz is None: return
+        for key, t0, t1 in (('ask', tz['t0'], tz['t1']), ('pay', tz['pay_t'], (tz['pay_t'] or 0) + 1.6)):
+            if t0 is None or not (t0 <= t < t1): continue
+            bgr, al = tz[key]; h, w = al.shape[:2]
+            u_in = smooth(min(1.0, (t - t0) / 0.35)); u_out = smooth(min(1.0, max(0.0, (t1 - t) / 0.3)))
+            x = int(W - w - 18 + (1 - u_in) * (w + 40)); y = int(H * (0.655 if VERT else 0.62)) - h // 2 + int(math.sin(t * 2.4) * 4)
+            x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h)
+            if x1 <= x0 or y1 <= y0: continue
+            a = al[y0 - y:y1 - y, x0 - x:x1 - x] * u_out
+            reg = out[y0:y1, x0:x1].astype(np.float32)
+            out[y0:y1, x0:x1] = (reg * (1 - a) + bgr[y0 - y:y1 - y, x0 - x:x1 - x] * a).astype(np.uint8)
+            return
+
     def _defer_pre_label(self, hend):
         """STRONG OPEN label fix (2026-12-20, seen on gh704): the first picture is finished before frame 1, so its label
         ('Time', 'Home'...) was already written on the wall and showed faintly through the big words. The label is now
@@ -970,6 +1016,7 @@ class Renderer:
                     a = 1 - abs(t - td) / 0.12; out = (out.astype(np.float32) * (1 - 0.8 * a) + 255 * 0.8 * a).astype(np.uint8)
         if self._caps and not (self._head and t <= self._head['end'] + 0.35): self._caption(out, t)
         if self._head: self._headline(out, t)
+        if self._tease: self._tease_draw(out, t)
         lx, ly = self.logo_xy; lh, lw = self.logo.shape
         reg = out[ly:ly + lh, lx:lx + lw].astype(np.float32); a = self.logo[:, :, None]
         out[ly:ly + lh, lx:lx + lw] = (reg * (1 - a) + np.array(INK['k'], np.float32) * a).astype(np.uint8)
