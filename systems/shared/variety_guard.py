@@ -168,11 +168,35 @@ def pick_cover(brand, video, cfg=None, n=12):
     return buf.getvalue(), best[1], best[2], best[3]
 
 
+def seed_from_youtube(brand, access, http, cfg=None):
+    """First run on a channel: the history starts with the covers YouTube already shows for its last uploads, so the very
+    first new cover is compared with what viewers see today, not with nothing."""
+    cfg = cfg or settings(brand); h = load(brand)
+    if h.get('covers'): return 0
+    with http('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true', None, {'Authorization': 'Bearer ' + access}) as r:
+        up = json.load(r)['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+    with http('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=%d&playlistId=%s' % (cfg['cover_last_n'], up), None,
+              {'Authorization': 'Bearer ' + access}) as r:
+        items = json.load(r).get('items', [])
+    n = 0
+    for it in reversed(items):
+        th = it['snippet'].get('thumbnails', {}); u = (th.get('high') or th.get('medium') or th.get('default') or {}).get('url')
+        try:
+            with http(u) as r: hh = phash(r.read())
+        except Exception: continue
+        h.setdefault('covers', []).append({'id': it['snippet']['resourceId']['videoId'], 'hash': '%016x' % hh, 'at': it['snippet'].get('publishedAt'), 'seed': True})
+        h.setdefault('titles', []).append({'id': it['snippet']['resourceId']['videoId'], 'title': it['snippet'].get('title'), 'at': it['snippet'].get('publishedAt'), 'seed': True})
+        n += 1
+    save(brand, h); print('   variety history seeded from YouTube: %d covers' % n); return n
+
+
 def set_cover(brand, access, video_id, video_path, http, cfg=None):
     """Pick and set a different cover for one uploaded video; record it. Never raises: posting must go on."""
     cfg = cfg or settings(brand)
     if not on(cfg): return None
     try:
+        try: seed_from_youtube(brand, access, http, cfg)
+        except Exception as e: print('   variety seed skipped:', str(e)[:120])
         img, h, d, note = pick_cover(brand, video_path, cfg)
         r = http('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=%s&uploadType=media' % video_id, img,
                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/jpeg'}, 'POST')
