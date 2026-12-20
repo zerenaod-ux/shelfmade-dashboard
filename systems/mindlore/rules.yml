@@ -47,3 +47,9 @@ cover_last_n: 20
 title_last_n: 10
 title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
 title_like: 0.5            # nor share half or more of its topic words with one
+
+# HOLD BEAT (2026-12-20, A4 experiment 1). Leaving map run 50684899952 (39 Shorts, audienceWatchRatio): 95% still watching
+# at 3 s, 12% at the end, biggest falls 4.5 to 9 s. A pill "Stay for the answer" with a bar that fills toward the answer
+# shows from about 4 s to 9.5 s; THE ANSWER pops when the last line starts. mindlore_creative/plan.py hold_on().
+# off | on | run_parity (odd GitHub run id = on: the weekly experiment's two arms). Judged on averageViewPercentage.
+hold_beat: off

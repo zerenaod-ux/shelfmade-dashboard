@@ -141,9 +141,34 @@ def plan(story):
     if look_v4(story):
         cfg['look'] = 'v4'; cfg['hook'] = {'ids': ids[:h], 'form': hook_form(sents[0])}
         cfg['chips'] = fact_chips(story, lines, set(ids[:h]) | {last})
+    # HOLD BEAT (2026-12-20, idea A4 experiment 1 for MindLore): the leaving map (run 50684899952, 39 Shorts, metric
+    # audienceWatchRatio) showed 95% still watching at 3 s, 12% at the end, biggest falls 4.5 to 9 s: viewers stay
+    # through the hook and leave right after it. So from about 4 s to 9.5 s a small pill at the bottom promises the
+    # answer, with a bar that fills toward the moment the last line (the answer) starts, and pops THE ANSWER there.
+    # Words are fixed (nothing new is claimed). Switch: hold_on() below.
+    if cfg.get('look') == 'v4' and hold_on():
+        cfg['hold'] = {'ask': 'Stay for the answer', 'pay': 'THE ANSWER', 't0': 4.2, 't1': 9.6, 'pay_line': last}
     # the hook's two shots are one sentence: keep the pause between them very short
     if h == 2: cfg['gaps'][0] = 0.08
     return cfg
+
+
+def hold_on():
+    """HOLD BEAT switch. systems/mindlore/rules.yml hold_beat: on, off, or run_parity (on for builds whose GitHub run id
+    is odd, so the daily builds split into two arms for the weekly experiment). ML_HOLD=1/0 forces it for a test run."""
+    if os.environ.get('ML_HOLD', '') == '0': return False
+    if os.environ.get('ML_HOLD', '') == '1': return True
+    try:
+        sp = Path(__file__).resolve().parents[1] / 'systems' / 'mindlore'
+        if str(sp) not in sys.path: sys.path.insert(0, str(sp))
+        import rules as _mr
+        v = str(_mr.load().get('hold_beat', 'off')).lower()
+        if v == 'run_parity':
+            rid = os.environ.get('GITHUB_RUN_ID', '')
+            return rid.isdigit() and int(rid) % 2 == 1
+        return v == 'on'
+    except Exception:
+        return False
 
 
 def look_v4(story):

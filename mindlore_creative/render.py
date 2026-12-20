@@ -904,7 +904,7 @@ def pick_icon(*texts):
 #      and the claims only: nothing new is stated.
 #   3. DEPTH: drifting light dots behind everything and a slow breathing camera.
 # On only when the plan says look = v4 (plan.py: env ML_LOOK=v4 or the story's own "look"). Off = the look of 2026-12-14.
-V4 = {'on': False, 'hook': [], 'form': 'scene', 'strike': 9e9, 'out': 9e9, 'chips': [], 'lay': None}
+V4 = {'on': False, 'hook': [], 'form': 'scene', 'strike': 9e9, 'out': 9e9, 'chips': [], 'lay': None, 'hold': None}
 SMALL = set('a an the of to in on at for and or but is are was were be it its this that with from by as your you'.split())
 
 
@@ -933,6 +933,14 @@ def v4_setup(cfg, T, scenes):
     V4['chips'] = V4['chips'][:7]
     for i, c in enumerate(V4['chips']):
         c['end'] = min(c['t'] + 3.4, V4['chips'][i + 1]['t'] - 0.3) if i + 1 < len(V4['chips']) else c['t'] + 3.4
+    V4['hold'] = None
+    hd = cfg.get('hold')
+    if hd and hd.get('pay_line') in T.lwords:
+        pay = T.lwords[hd['pay_line']][0][1]
+        t0 = max(float(hd['t0']), V4['out'] + 0.5); t1 = min(float(hd['t1']), pay - 0.6)
+        if t1 - t0 >= 2.5 and pay > t1 + 1.0:
+            V4['hold'] = dict(hd, t0=t0, t1=t1, pay_t=pay)
+            print('HOLD BEAT', round(t0, 2), '-', round(t1, 2), 'pay at', round(pay, 2), flush=True)
     print('V4 hook form', V4['form'], '| hook words', len(V4['hook']), '| chips', [(c['text'], round(c['t'], 1)) for c in V4['chips']], flush=True)
 
 
@@ -1062,13 +1070,44 @@ def v4_chips(ctx, t):
         ctx.restore()
 
 
+def v4_hold(ctx, t):
+    """HOLD BEAT: a pill at the bottom from about 4 s to 9.5 s, 'Stay for the answer', with a bar that fills toward the
+    moment the answer (the last line) starts; it pops back as THE ANSWER for 1.6 s when that line starts."""
+    hd = V4.get('hold')
+    if not hd: return
+    ask = hd['t0'] - 0.3 <= t <= hd['t1'] + 0.3
+    pay = hd['pay_t'] - 0.2 <= t <= hd['pay_t'] + 1.8
+    if not (ask or pay): return
+    ctx.set_font_face(FONTFACE)
+    if ask:
+        kin = back(prog(t, hd['t0'] - 0.3, 0.35)); kout = prog(t, hd['t1'], 0.3); a = min(1, prog(t, hd['t0'] - 0.3, 0.3) * 2.5) * (1 - kout)
+        s = hd['ask']; ctx.set_font_size(64); tw = ctx.text_extents(s)[4]; pw, ph = tw + 120, 150
+        ctx.save(); ctx.translate(W / 2, 1660 + 120 * (1 - kin) + 60 * kout)
+        _rrect(ctx, -pw / 2, -ph / 2, pw, ph, 44); rgba(ctx, (0.06, 0.045, 0.15), 0.94 * a); ctx.fill_preserve()
+        rgba(ctx, YEL, a); ctx.set_line_width(7); ctx.stroke()
+        ctx.move_to(-tw / 2, -2); rgba(ctx, WHITE, a); ctx.show_text(s)
+        fr = clamp((t - hd['t0']) / max(0.1, hd['pay_t'] - hd['t0']))   # how far to the answer
+        bx, bw = -pw / 2 + 48, pw - 96
+        _rrect(ctx, bx, 34, bw, 18, 9); rgba(ctx, (0.25, 0.2, 0.45), a); ctx.fill()
+        if fr > 0.01: _rrect(ctx, bx, 34, max(18, bw * fr), 18, 9); rgba(ctx, YEL, a); ctx.fill()
+        ctx.restore()
+    if pay:
+        k = back(prog(t, hd['pay_t'] - 0.2, 0.3)); a = min(1, prog(t, hd['pay_t'] - 0.2, 0.2) * 3) * (1 - prog(t, hd['pay_t'] + 1.5, 0.3))
+        s = hd['pay']; ctx.set_font_size(86); tw = ctx.text_extents(s)[4]; pw, ph = tw + 110, 150
+        ctx.save(); ctx.translate(W / 2, 1660); sc = 0.6 + 0.4 * k; ctx.scale(sc, sc)
+        _rrect(ctx, -pw / 2, -ph / 2, pw, ph, 44); rgba(ctx, YEL, 0.96 * a); ctx.fill()
+        ctx.move_to(-tw / 2, 30); rgba(ctx, (0.06, 0.045, 0.15), a); ctx.show_text(s); ctx.restore()
+
+
 def v4_layer(t):
     """The v4 overlay for time t (premultiplied BGRA), or None when nothing is on screen."""
     if not V4['on']: return None
     live = (t <= V4['out'] + 0.35 and V4['hook']) or any(c['t'] - 0.3 <= t <= c['end'] + 0.3 for c in V4['chips'])
+    hd = V4.get('hold')
+    if hd and ((hd['t0'] - 0.3 <= t <= hd['t1'] + 0.3) or (hd['pay_t'] - 0.2 <= t <= hd['pay_t'] + 1.8)): live = True
     if not live: return None
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
-    v4_hook(ctx, t); v4_chips(ctx, t)
+    v4_hook(ctx, t); v4_chips(ctx, t); v4_hold(ctx, t)
     return np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
 
 
