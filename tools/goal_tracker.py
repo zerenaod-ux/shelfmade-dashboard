@@ -32,8 +32,11 @@ def by_type(tok, days):
     q = urllib.parse.urlencode({'ids': 'channel==MINE', 'startDate': start.isoformat(), 'endDate': end.isoformat(),
                                 'metrics': 'views,estimatedMinutesWatched', 'dimensions': 'creatorContentType'})
     out = {}
-    for row in call('https://youtubeanalytics.googleapis.com/v2/reports?' + q, tok=tok).get('rows') or []:
-        out[row[0]] = {'views': int(row[1]), 'minutes': int(row[2])}
+    rep = call('https://youtubeanalytics.googleapis.com/v2/reports?' + q, tok=tok)
+    print('RAW', days, 'days', json.dumps(rep.get('rows'))[:300])   # 2026-12-20: first run read 0 everywhere; show what YouTube sent
+    for row in rep.get('rows') or []:
+        k = ''.join(ch for ch in str(row[0]).upper() if ch.isalpha())   # SHORTS / shorts, VIDEO_ON_DEMAND / videoOnDemand
+        out[{'VIDEOONDEMAND': 'VIDEO_ON_DEMAND'}.get(k, k)] = {'views': int(row[1]), 'minutes': int(row[2])}
     return out
 
 
