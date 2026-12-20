@@ -189,8 +189,6 @@ def match_claim(c, fetch=_get):
     who = str(c.get('who', '')); yr = _years(c.get('year', '')); topic = _words(c.get('claim', ''))
     sur = _surnames(who)
     if not sur or not yr: return False, 'no who or no year'
-    if len(topic) < 2: return False, 'claim text too thin to check'
-    need = 3 if len(topic) >= 4 else 2   # a real source shares at least 3 of the claim's topic words
     title = str(c.get('paper', '')).strip()
     if len(_words(title)) >= 2:   # the paper's own title: the strongest test (an invented finding has no real paper by that author)
         tw = _words(title)
@@ -200,6 +198,8 @@ def match_claim(c, fetch=_get):
             names = ' '.join((a.get('author') or {}).get('display_name', '') for a in (w.get('authorships') or [])).lower()
             if any(s in names for s in sur) and len(tw & _words(w.get('title') or '')) >= max(2, int(0.6 * len(tw))):
                 return True, 'paper (title): %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
+    if len(topic) < 2: return False, 'claim text too thin to check'
+    need = 3 if len(topic) >= 4 else 2   # a real source shares at least 3 of the claim's topic words
     base = 'https://api.openalex.org/works?per-page=50&select=title,publication_year,authorships,abstract_inverted_index&filter=publication_year:%d-%d,raw_author_name.search:%s' % (yr[0], yr[1], urllib.parse.quote(sur[0]))
     for extra in ['', ',title_and_abstract.search:' + urllib.parse.quote(' '.join(_qwords(c.get('claim', ''), 1)))]:
         for w in (fetch(base + extra).get('results') or []):
