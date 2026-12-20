@@ -471,6 +471,48 @@ def set_doorway(ctx, t, x, light):
     stroke(ctx, [(40, 1460), (1040, 1460)], PURP, 8, 0.9)
 
 
+def set_room(ctx, t, x, light):
+    """2026-12-20: an indoor room (back wall, side walls, door, a picture, a ceiling lamp) for act scenes whose sentence
+    happens in a room, a class or an office. Before this, a 'room' was drawn as a house icon (card #706)."""
+    bx0, bx1, by0, by1 = 170, 910, 470, 1300
+    fill_poly(ctx, [(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1)], (0.045, 0.04, 0.1), 0.95)
+    for a, b in (((0, 300), (bx0, by0)), ((1080, 300), (bx1, by0)), ((0, 1700), (bx0, by1)), ((1080, 1700), (bx1, by1))):
+        stroke(ctx, [a, b], light, 6, 0.55)
+    stroke(ctx, [(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1)], light, 7, 0.9, 1, True)
+    dx0, dy0 = bx1 - 190, by1 - 400   # the door, ajar, light coming through
+    fill_poly(ctx, [(dx0, dy0), (dx0 + 140, dy0), (dx0 + 140, by1), (dx0, by1)], light, 0.16 + 0.05 * math.sin(t * 2))
+    stroke(ctx, [(dx0, by1), (dx0, dy0), (dx0 + 140, dy0), (dx0 + 140, by1)], light, 7, 0.95)
+    disc(ctx, dx0 + 118, dy0 + 210, 9, light, 0.9)
+    px, py = bx0 + 90, by0 + 120   # a picture on the wall
+    stroke(ctx, [(px, py), (px + 170, py), (px + 170, py + 120), (px, py + 120)], MAG, 5, 0.75, 1, True)
+    stroke(ctx, [(px + 20, py + 100), (px + 70, py + 45), (px + 110, py + 85), (px + 150, py + 30)], CYAN, 4, 0.7)
+    stroke(ctx, [(540, 300), (540, 380)], light, 4, 0.6)   # ceiling lamp
+    stroke(ctx, _arc(540, 400, 40, math.pi, 2 * math.pi, 12), light, 6, 0.85)
+    for k in range(9):   # floor boards in perspective
+        stroke(ctx, [(bx0 + k * (bx1 - bx0) / 8, by1), (-200 + k * 185, 1920)], light, 3, 0.22)
+
+
+def set_stage(ctx, t, x, light):
+    stage_floor(ctx, t, 1.0, light); spotlight(ctx, 760, 0.8)
+
+
+ACT_SETTINGS = [   # the place a sentence happens in, first match wins; drawn behind the act scene's objects
+    (r"\b(spotlight|stage|audience|on show)\b", 'stage'),
+    (r"\b(room|class(room)?|office|lecture|meeting|party|hallway|lab)\b", 'room'),
+    (r"\b(night|sleep|slept|bed|bedroom|dark|a\.?m\b|midnight|dream)", 'window'),
+    (r"\b(street|city|town|crowd(ed)?|subway|train|station|mall)\b", 'city'),
+    (r"\b(morning|sunrise|wake|woke|dawn|sun)\b", 'sunrise'),
+    (r"\b(door|doorway|entered|enter|walked in)\b", 'doorway'),
+]
+
+
+def act_setting(text):
+    low = str(text).lower()
+    for rx, name in ACT_SETTINGS:
+        if re.search(rx, low): return name
+    return None
+
+
 # ---------------- scenes ----------------
 class Ctx:
     """Per-frame drawing context: neon layer (glows) and plain layer, plus camera punch requests."""
@@ -1417,12 +1459,18 @@ def build_story(T, order=None):
     ACT_COLS = [YEL, CYAN, MAG, GREEN, ORNG, PURP]
     def make_act(a, n):
         slot = a['slot']; icons = a['icons'][:3]
+        place = a.get('place') or act_setting(' '.join(T.text[l] for l in T.slots[slot]))
+        if place == 'room' and len(icons) > 1: icons = [ic for ic in icons if ic[0] != 'house'] or icons   # the room itself is drawn now
         fr = a.get('fraction')
         if fr: icons = icons[:2]
         if fr: lay = {1: [(640, 690, 1.2)], 2: [(400, 680, 1.0), (800, 740, 1.0)]}[len(icons)]
         else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[len(icons)]
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
+            if place:   # the place the sentence happens in, drawn faintly behind its objects
+                ctx.push_group(); {'room': set_room, 'window': set_window, 'city': set_city, 'sunrise': set_sunrise,
+                                   'doorway': set_doorway, 'stage': set_stage}[place](ctx, t, 150, ACT_COLS[n % len(ACT_COLS)])
+                ctx.pop_group_to_source(); ctx.paint_with_alpha(0.5 * smooth(prog(t, t0 - 0.2, 0.5)))
             times = []   # the first object is on screen from the first moment of the scene; the others arrive with their words
             for i, (nm, w) in enumerate(icons):
                 tw_ = T.w(slot, w) - 0.3 if w else t0 + 0.35
@@ -1491,6 +1539,9 @@ def build_story(T, order=None):
             mx = 150 if len(icons) != 1 else 170
             if idea and not fr: mx = 125
             mo(ctx, mx if not fr else 135, 1500, 0.95 if not fr else 0.8, POSES[pose], face, GREEN, t, look=0.6)
+            if re.search(r"\b(shirt|t-shirt|wearing|wore|hoodie|outfit)\b", txt):   # the shirt the sentence talks about is on Mo
+                _s = 0.95 if not fr else 0.8; _x = mx if not fr else 135
+                draw_icon(ctx, 'star', _x - 5, 1500 - 215 * _s, 0.17 * _s, smooth(prog(t, T.vis[slot] + 0.3, 0.6)), t)
             if tip is not None: pen_tip(ctx, tip, YEL)
             cam['punch'] = [(tm, 0.05) for tm in times]
         act.floor = ACT_COLS[n % len(ACT_COLS)]

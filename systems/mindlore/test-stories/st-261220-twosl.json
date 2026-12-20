@@ -1,0 +1,44 @@
+{
+ "book_id": "st-261220-twosl",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "act": true,
+ "icon": "moon",
+ "lane": "history",
+ "public_title": "Why People Once Slept Twice A Night 🌙",
+ "hook": "You think waking up at 3 a.m. means something is wrong.",
+ "thumbnail_headline": "TWO SLEEPS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think waking up at 3 a.m. means something is wrong. For most of history, it was normal. Historian Roger Ekirch found hundreds of old diaries and court records that mention a first sleep and a second sleep. Between them, people woke in the dark of night to pray, think, or visit a neighbor. Then cheap lamps and long workdays squeezed sleep into one block. In 1992, Thomas Wehr kept volunteers in 14 hours of darkness every night, and their sleep split in two again. So that 3 a.m. wake-up? It may be your old sleep coming back."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Historical records such as diaries and court records in pre-industrial Britain refer to a first sleep and a second sleep, with a waking interval at night",
+   "who": "Roger Ekirch",
+   "year": "2001",
+   "place": "Virginia Tech (American Historical Review)",
+   "paper": "Sleep We Have Lost: Pre-industrial Slumber in the British Isles"
+  },
+  {
+   "claim": "Volunteers kept in 14 hours of darkness each night developed sleep split into two segments with a waking interval, biphasic sleep",
+   "who": "Thomas Wehr",
+   "year": "1992",
+   "place": "National Institute of Mental Health (Journal of Sleep Research)",
+   "paper": "In short photoperiods, human sleep is biphasic"
+  }
+ ],
+ "send_line": "Send this to the friend who always wakes up at 3 a.m.",
+ "source_url": "https://doi.org/10.1111/j.1365-2869.1992.tb00019.x",
+ "theme": "history: segmented sleep (Roger Ekirch 2001; Thomas Wehr 1992)",
+ "exp": "",
+ "opening": "myth",
+ "opening_lab": {
+  "note": "hand-written test script for look v5 with place backdrops (2026-12-20 1:55 PM CT). Facts: Ekirch 2001 AHR 106(2) 343-386 (hundreds of references to first and second sleep); Wehr 1992 J Sleep Res 1(2) 103-107 (14 hours of darkness, sleep became biphasic)."
+ }
+}
