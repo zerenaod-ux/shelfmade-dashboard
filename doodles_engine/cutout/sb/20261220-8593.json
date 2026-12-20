@@ -1,0 +1,268 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A snowy front porch of a house at dusk. Leo and Mia stand side by side facing the camera. Leo holds a huge tangled ball of holiday string lights (not lit). Mia holds the plug end of the light cord. Leo (left: a young adult man in his twenties, curly dark hair, wearing red flannel shirt) and Mia (right: a young adult woman in her twenties, short dark bob, wearing white puffer jacket and scarf), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 572,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stares at the tangled ball of unlit lights in his hands with a tired face. Mia holds the plug and nods. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the tangled ball of lights up with a confident grin and one eyebrow raised. Mia is skeptical, holding the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the tangled ball of lights close to his face, squinting at it like a detective. Mia holds the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo turns the tangled ball of unlit lights around and around, searching it with a confused face. Mia holds the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo calmly pulls one strand of the lights with his eyes half closed, serene. Mia watches holding the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo pulls a strand with gritted teeth; the unlit tangled lights are wrapped around one wrist. Mia holds the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans back pulling the tangled unlit lights with both hands, face red. Mia holds the plug, eyebrows raised. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stares in shock at two big knots in the unlit lights, the lights wrapped around one wrist. Mia holds the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The unlit string lights are wrapped around Leo's arms and shoulders, tangled. He looks frustrated. Mia raises an eyebrow, holding the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo frowns at a big knot of unlit lights on his arm and scolds it with one finger raised. Mia holds the plug, smiling. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo shouts at a big knot on his arm with his mouth wide open, unlit lights wrapped around his arms and shoulders. Mia holds the plug and covers one ear. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia reaches one hand toward the lights. Leo, his arms and shoulders wrapped in unlit lights, turns away with his chin up. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo is wrapped from neck to knees in unlit tangled string lights like a mummy, only his face showing, defeated. Mia holds the plug, smiling. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, wrapped from neck to knees in unlit tangled lights, wiggles with a panicked face. Mia covers her mouth to hide a laugh, holding the plug. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds up the plug with a sneaky grin and one raised eyebrow. Leo, wrapped in the unlit lights, shakes his head no with wide eyes. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, wrapped from neck to knees in unlit tangled lights, narrows his eyes at Mia. Mia holds the plug with an innocent smile. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia pushes the plug into a socket on the porch wall with a sneaky smile. Leo, wrapped in the unlit lights, has wide eyes. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, wrapped from neck to knees in unlit lights, opens his eyes wide with a pleading face. Mia holds the plug next to the socket with a sneaky smile. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, wrapped from neck to knees in the string lights, now glowing in bright colors in the dusk, looks surprised. Mia laughs with her eyes closed. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, wrapped in the glowing colorful lights in the dusk, looks down at himself in wonder. Mia gives two thumbs-up. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, wrapped in the glowing colorful lights in the dusk, with snowflakes sparkling in the colors around him. Mia looks up, smiling. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds her phone up taking pictures, back of the phone to the camera, grinning. Leo, wrapped in the glowing colorful lights, poses with his chin up. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, glowing in the colorful lights, poses with a proud grin and a thumbs-up. Mia holds up her phone to take a picture, back of the phone to the camera. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  },
+  {
+   "name": "a24",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, glowing in the colorful lights, now has a big red bow on top of his head and a flat face. Mia claps happily. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 55,
+   "seeds": 1
+  },
+  {
+   "name": "a25",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo, glowing in the colorful lights with the big red bow on his head, stands stiff by the door like a statue, deadpan. Mia sips from a mug of hot cocoa next to him, smiling. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 56,
+   "seeds": 1
+  }
+ ]
+}
