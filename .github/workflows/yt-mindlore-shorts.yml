@@ -13,7 +13,8 @@ on:
     - cron: '35 12 * * *'   # once a day, safety net only
   workflow_dispatch:
     inputs:
-      live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
+      # 2026-12-20: default was '0'. A restart by kick.py is a workflow_dispatch with no inputs, so every restarted run was a DRY RUN that booked nothing (found by the ShelfMade helper, fixed there first). Default is live now; pass live=0 for a dry run.
+      live: {description: '1 = upload and schedule, 0 = dry run', default: '1'}
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
       park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
 permissions: {contents: write}
@@ -34,7 +35,7 @@ jobs:
           # every automatic run was a DRY RUN and booked nothing - confirmed in the log of scheduled run 50302466020
           # ("LIVE: 0"). Every booking so far had been a manual dispatch. Automatic runs are live now; a manual
           # dispatch still defaults to a dry run.
-          LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '0' }}
+          LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '1' }}
           PARK: ${{ inputs.park || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: mindlore
