@@ -192,9 +192,14 @@ def one(llm_call):
         if not bad:
             v, rep = story_rules.verify_claims(d, strict=(BRAND == 'mindlore')); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
             if v and BRAND == 'mindlore': _strict_only = json.loads(json.dumps(d))   # passed every other rule; only the source check failed
+            if BRAND == 'mindlore' and story_rules.LAST_OK:   # 2026-12-20: keep every claim matched to a real paper (verified study bank)
+                try: story_rules.bank_add([c for c, _ in story_rules.LAST_OK], str(B), {(str(c.get('who', '')).lower(), str(c.get('year'))): w for c, w in story_rules.LAST_OK})
+                except Exception as e: print('story_short: bank not saved:', str(e)[:80], flush=True)
         if not bad: break
         print('story_short: attempt %d rejected: %s' % (attempt + 1, bad[:3]), flush=True)
         prompt = base + '\nYour last attempt failed these checks, fix them: ' + '; '.join(bad[:6])
+        if BRAND == 'mindlore' and any('real source' in b or 'number' in b for b in bad):
+            prompt += story_rules.bank_prompt(str(B))   # 2026-12-20: offer studies already matched to real papers
     else:
         if _strict_only is not None:
             # 2026-12-20 SOURCE VALVE: the strict source check refused every draft, but one draft passed every other rule.

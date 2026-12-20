@@ -147,6 +147,9 @@ should since some such than that the their them then there these they this those
 when where which while who whom why will with would you your study studies researchers research found finding findings showed
 show shows percent per cent group groups year years time times asked chose people's than""".split())
 NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])')
+# 2026-12-20 1:45 PM CT: a clock time ("3 a.m.") or an ordinal ("19th century") is not a statistic. The Dec 20 daily
+# build refused a true Ekirch sleep script only because of "around 3 a.m." (run 50659625549).
+NOT_STAT = re.compile(r"\b\d{1,2}(?::\d\d)?\s*(?:a\.?\s?m\b\.?|p\.?\s?m\b\.?|o'clock)|\b\d+(?:st|nd|rd|th)\b", re.I)
 
 def _words(s):
     return {w[:5] for w in re.findall(r"[a-z]{4,}", str(s).lower()) if w not in STOPW}
@@ -226,7 +229,10 @@ def match_claim(c, fetch=_get):
             return True, 'wikipedia: ' + r.get('title', '')
     return False, 'no real source carries this who, year and finding'
 
+LAST_OK = []   # (claim, matched source) of the last verify_strict call, for the verified study bank
+
 def verify_strict(d, fetch=_get):
+    del LAST_OK[:]
     cl = [c for c in (d.get('claims') or []) if isinstance(c, dict)]
     narr = ' '.join(s.get('narration', '') for s in (d.get('sections') or [])) or str(d.get('narration', ''))
     bad, report, ok_claims = [], [], []
@@ -236,11 +242,40 @@ def verify_strict(d, fetch=_get):
         except Exception as e:
             return ['the source search could not be reached; no script passes without its sources checked'], ['source search unreachable: %s' % str(e)[:80]]
         report.append('%s %s: %s' % (c.get('who', ''), c.get('year', ''), ('OK ' if ok else 'NOT MATCHED ') + why))
-        if ok: ok_claims.append(c)
+        if ok: ok_claims.append(c); LAST_OK.append((c, why))
         else: bad.append('no real source found for "%s" (%s %s); use only findings you are certain of, with the real author and year' % (str(c.get('claim', ''))[:70], c.get('who', ''), c.get('year', '')))
     good_txt = ' '.join('%s %s' % (c.get('claim', ''), c.get('year', '')) for c in ok_claims)
     good_nums = set(NUM.findall(good_txt))
-    for n in NUM.findall(narr):
+    for n in NUM.findall(NOT_STAT.sub(' ', narr)):
         if n not in good_nums:
             bad.append('the number %s in the narration is not in any checked claim; put it in a claim with its real source or remove it' % n); report.append('number %s: no checked source' % n)
     return bad, report
+
+
+# 2026-12-20 1:45 PM CT: VERIFIED STUDY BANK. Every claim the strict check matched to a real paper is kept, with the
+# matched paper. The writer is shown these on its later tries, so a refused draft can be rewritten around a study that is
+# known to be real instead of being held for the owner. Measured before: Dec 20 daily build 0 of 2 verified (both held).
+BANK = 'data/mindlore/verified-claims.json'
+
+def bank_load(root='.'):
+    import os
+    try: return json.load(open(os.path.join(root, BANK)))
+    except Exception: return []
+
+def bank_add(claims_ok, root='.', why=None):
+    import os
+    b = bank_load(root); seen = {(x.get('who', '').lower(), str(x.get('year'))) for x in b}
+    for c in claims_ok:
+        k = (str(c.get('who', '')).lower(), str(c.get('year')))
+        if k in seen: continue
+        b.append({k2: c.get(k2) for k2 in ('claim', 'who', 'year', 'place', 'paper')} | {'matched': (why or {}).get(k, '')}); seen.add(k)
+    os.makedirs(os.path.dirname(os.path.join(root, BANK)), exist_ok=True)
+    json.dump(b, open(os.path.join(root, BANK), 'w'), indent=1, ensure_ascii=False)
+    return b
+
+def bank_prompt(root='.', used=(), n=12):
+    b = [x for x in bank_load(root) if str(x.get('who', '')).lower() not in {u.lower() for u in used}]
+    if not b: return ''
+    return ('\nVERIFIED STUDIES (our source check matched each to its real paper). If a claim of yours was refused, build the Short '
+            'around ONE of these instead, with this exact who, year and paper title, and only numbers stated here: ' +
+            ' | '.join('%s %s, "%s": %s' % (x['who'], x['year'], x.get('paper') or '', x['claim']) for x in b[:n]) + '\n')

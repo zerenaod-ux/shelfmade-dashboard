@@ -2,7 +2,7 @@ name: sys-mindlore-factcheck
 # 2026-12-20: live proof of the MindLore strict source check (story_rules.verify_strict). The agent workspace cannot reach
 # OpenAlex, so the proof runs here. Goes red if the invented line passes or the true script fails.
 on: {workflow_dispatch: {}}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   proof:
     runs-on: ubuntu-latest
@@ -11,3 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: python -m pip install -q pytest && python -m pytest -q systems/mindlore/tests/test_mindlore_factcheck.py
       - run: python systems/mindlore/stations/check/fact_proof.py
+      # 2026-12-20: seed the verified study bank from the live check, and save it (only matched studies are kept)
+      - run: python systems/mindlore/stations/check/bank_seed.py
+      - run: |
+          git config user.name "mindlore-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f data/mindlore/verified-claims.json && git commit -m "MindLore verified study bank (live check)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin master && git push -q && break; sleep 5; done
+

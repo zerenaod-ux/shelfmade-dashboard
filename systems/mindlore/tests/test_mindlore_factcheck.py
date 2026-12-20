@@ -51,3 +51,22 @@ def test_paper_title_match():
     assert ok and 'title' in why
     ok, _ = sr.match_claim({'claim': 'people favor familiar options', 'who': 'Anthony Greenwald', 'year': '1998', 'paper': 'Familiarity drives everyday decisions'}, f)
     assert not ok
+
+def test_clock_time_and_ordinal_are_not_statistics():
+    nar = 'People woke around 3 a.m. in the 19th century, at 4 pm too. About 30 percent did.'
+    left = sr.NUM.findall(sr.NOT_STAT.sub(' ', nar))
+    assert left == ['30'], left
+
+def test_bank_add_and_prompt(tmp_path):
+    sr.bank_add([{'claim': 'cold water, longer trial', 'who': 'Daniel Kahneman', 'year': '1993', 'paper': 'When more pain is preferred to less'}], str(tmp_path))
+    sr.bank_add([{'claim': 'dup', 'who': 'Daniel Kahneman', 'year': '1993'}], str(tmp_path))   # same who+year: not added twice
+    assert len(sr.bank_load(str(tmp_path))) == 1
+    p = sr.bank_prompt(str(tmp_path))
+    assert 'Kahneman 1993' in p and 'When more pain' in p
+    assert sr.bank_prompt(str(tmp_path), used=['Daniel Kahneman']) == ''
+
+def test_verify_strict_records_matched_claims():
+    d = story('In 1993, Kahneman had people hold a hand in cold water; 69 percent chose to repeat the longer trial.',
+              [{'claim': 'subjects held a hand in cold water and 69 percent chose to repeat the longer trial with a warmer end', 'who': 'Daniel Kahneman', 'year': '1993'}])
+    sr.verify_strict(d, fake)
+    assert sr.LAST_OK and sr.LAST_OK[0][0]['who'] == 'Daniel Kahneman'
