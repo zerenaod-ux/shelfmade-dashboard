@@ -39,4 +39,5 @@ jobs:
                   except Exception as e: print(it['id'], name, 'failed', e)
           PY
           gh release delete variety-peek -y --cleanup-tag 2>/dev/null || true
+          find peek -type f -size 0 -delete
           gh release create variety-peek peek/*.jpg --title 'variety peek (report only)' --notes 'covers YouTube shows' --prerelease
