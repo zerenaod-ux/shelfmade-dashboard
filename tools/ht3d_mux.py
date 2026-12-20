@@ -2,6 +2,7 @@
 Captions are short phrases (up to 3 words, sized to fit the width) timed inside each spoken line; the hook title shows for the first seconds.
 Usage: python tools/ht3d_mux.py film.mp4 voice.wav timeline.json out.mp4"""
 import re, json, os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 
 # Owner rule (2026-12-11, again 2026-12-14): How It Ticks videos carry NO subtitles or title text. The motion itself must
@@ -56,6 +57,16 @@ def main(film, voice, timeline, out):
         else:              # fallback: sounds from the picture's motion (three regions)
             subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_foley.py')), film, voice, mixed], check=True)
         voice = mixed
+    # 2026-12-20 D3 SOUND IDENTITY: three-note signature at start and end, a whoosh on every cut, a quiet music bed per mood
+    # that ducks under the voice; all made with code (tools/ht3d_identity.py). Layer measured 9.7 LU under the track on the
+    # coaster test. HT3D_IDENTITY=off turns it off.
+    try:
+        import ht3d_identity
+        _sp = Path(__file__).resolve().parents[1] / 'scripts' / 'ht3d' / (os.environ.get('HT3D_TOPIC', '') + '.json')
+        _mood = json.loads(_sp.read_text()).get('mood', 'curious') if os.environ.get('HT3D_TOPIC') and _sp.is_file() else 'curious'
+        voice = ht3d_identity.add(voice, timeline, str(Path(tempfile.mkdtemp()) / 'id.wav'), _mood)
+    except Exception as _e:
+        print('identity skipped:', str(_e)[:100])
     voice = louder(voice)
     sp = Path(__file__).resolve().parents[1] / 'scripts' / 'ht3d' / (os.environ.get('HT3D_TOPIC', '') + '.json')
     if os.environ.get('HT3D_TOPIC') and sp.is_file() and json.loads(sp.read_text()).get('captions') == 'words':
