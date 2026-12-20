@@ -3,23 +3,13 @@
   "topic": "fridge_door",
   "old": {
    "type": "old",
-   "line": "A cold box with a door. So you close it.",
-   "why": "Too slow and boring, instant swipe.",
-   "scores": [
-    3
-   ],
-   "score": 3.0
+   "line": "A cold box with a door. So you close it."
   },
   "new": {
    "type": "new",
-   "line": "Why does a fridge door stay shut? A cold box. Close it.",
-   "why": "A bit too disjointed for a fast hook.",
-   "scores": [
-    4
-   ],
-   "score": 4.0
+   "line": "Why does a fridge door stay shut? A cold box. Close it."
   },
-  "judge_model": "gemini-flash-lite-latest"
+  "judge_model": null
  },
  {
   "topic": "garage_door",
@@ -37,33 +27,43 @@
   "topic": "mech_pencil",
   "old": {
    "type": "old",
-   "line": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube."
+   "line": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube.",
+   "why": "A bit too dry and statement-heavy, fails to hook me fast enough before I swipe.",
+   "scores": [
+    4
+   ],
+   "score": 4.0
   },
   "new": {
    "type": "new",
-   "line": "How does a skinny metal tube stop pencil lead from sliding up?"
+   "line": "How does a skinny metal tube stop pencil lead from sliding up?",
+   "why": "Instantly sparks curiosity with a compelling question about a mechanism I use daily.",
+   "scores": [
+    8
+   ],
+   "score": 8.0
   },
-  "judge_model": null
+  "judge_model": "gemini-flash-lite-latest"
  },
  {
   "topic": "roller_blind",
   "old": {
    "type": "old",
    "line": "A sheet of fabric rolled on a tube. So you pull it down over the window.",
-   "why": "States the obvious instantly, giving no reason to stay.",
-   "scores": [
-    2
-   ],
-   "score": 2.0
-  },
-  "new": {
-   "type": "new",
-   "line": "Why does a blind stop where you leave it? Fabric on a tube, pulled down.",
-   "why": "Too academic and boring for a quick swipe.",
+   "why": "Too obvious and boring, immediate swipe.",
    "scores": [
     3
    ],
    "score": 3.0
+  },
+  "new": {
+   "type": "new",
+   "line": "Why does a blind stop where you leave it? Fabric on a tube, pulled down.",
+   "why": "A bit too academic and slow for a quick swipe.",
+   "scores": [
+    4
+   ],
+   "score": 4.0
   },
   "judge_model": "gemini-flash-lite-latest"
  },
