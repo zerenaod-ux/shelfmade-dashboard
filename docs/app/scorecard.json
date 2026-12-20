@@ -1,16 +1,41 @@
 {
- "updated": "2026-12-20T05:59:29+00:00",
+ "updated": "2026-12-20T13:08:21+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
- "problems": [
-  "How It Ticks feed unavailable (HTTP Error 503: Service Unavailable)",
-  "ShelfMade feed unavailable (HTTP Error 503: Service Unavailable)",
-  "MindLore feed unavailable (HTTP Error 503: Service Unavailable)",
-  "AnimationDoodles feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town channel page unavailable (HTTP Error 503: Service Unavailable)"
- ],
+ "problems": [],
  "groups": {
+  "mindlore": {
+   "Creative": {
+    "videos": 5,
+    "views24": 2439,
+    "likes24": 31,
+    "avg_views24": 488,
+    "avg_likes24": 6.2
+   },
+   "Older style": {
+    "videos": 3,
+    "views24": 627,
+    "likes24": 6,
+    "avg_views24": 209,
+    "avg_likes24": 2.0
+   }
+  },
+  "shelfmade": {
+   "Older style": {
+    "videos": 7,
+    "views24": 73,
+    "likes24": 1,
+    "avg_views24": 10,
+    "avg_likes24": 0.1
+   },
+   "Creative": {
+    "videos": 3,
+    "views24": 28,
+    "likes24": 0,
+    "avg_views24": 9,
+    "avg_likes24": 0.0
+   }
+  },
   "howitticks": {
    "3D": {
     "videos": 7,
@@ -36,22 +61,6 @@
     "avg_likes24": 0.0
    }
   },
-  "shelfmade": {
-   "Creative": {
-    "videos": 3,
-    "views24": 28,
-    "likes24": 0,
-    "avg_views24": 9,
-    "avg_likes24": 0.0
-   },
-   "Older style": {
-    "videos": 6,
-    "views24": 41,
-    "likes24": 1,
-    "avg_views24": 7,
-    "avg_likes24": 0.2
-   }
-  },
   "gearytown": {
    "Older style": {
     "videos": 8,
@@ -60,25 +69,69 @@
     "avg_views24": 7,
     "avg_likes24": 2.1
    }
-  },
-  "mindlore": {
-   "Creative": {
-    "videos": 3,
-    "views24": 1981,
-    "likes24": 28,
-    "avg_views24": 660,
-    "avg_likes24": 9.3
-   },
-   "Older style": {
-    "videos": 3,
-    "views24": 627,
-    "likes24": 6,
-    "avg_views24": 209,
-    "avg_likes24": 2.0
-   }
   }
  },
  "videos": [
+  {
+   "id": "DpgWn6zVbZM",
+   "system": "doodles",
+   "title": "How Leo Made a Snowman \u2744\ufe0f | Leo & Mia",
+   "published": "2026-12-20T03:00:34+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 10.1
+  },
+  {
+   "id": "HbhR_5X_RLM",
+   "system": "mindlore",
+   "title": "Why You Stay Awake When Exhausted \ud83c\udf19",
+   "published": "2026-12-20T03:00:30+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 208,
+   "likes_now": 1,
+   "age_h": 10.1
+  },
+  {
+   "id": "tr5nvolqopI",
+   "system": "shelfmade",
+   "title": "Epictetus: Control What You Can \ud83c\udf3f",
+   "published": "2026-12-20T03:00:17+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 5,
+   "likes_now": 0,
+   "age_h": 10.1
+  },
+  {
+   "id": "P8P40XX9vbk",
+   "system": "mindlore",
+   "title": "Why do you jump to conclusions so quickly? | John Dewey",
+   "published": "2026-12-20T00:00:17+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 2,
+   "likes_now": 0,
+   "age_h": 13.1
+  },
+  {
+   "id": "H6H7IUu7M0U",
+   "system": "howitticks",
+   "title": "Why Your Toilet Flush Is Secretly a Siphon \u2699",
+   "published": "2026-12-19T22:30:08+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 854,
+   "likes_now": 5,
+   "age_h": 14.6
+  },
   {
    "id": "rEkF9ZaPBrQ",
    "system": "gearytown",
@@ -89,7 +142,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 8.3
+   "age_h": 15.5
   },
   {
    "id": "kExDERfGASI",
@@ -99,9 +152,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 71,
+   "views_now": 84,
    "likes_now": 0,
-   "age_h": 11.5
+   "age_h": 18.6
   },
   {
    "id": "UVr0bV009mg",
@@ -111,9 +164,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 9,
+   "views_now": 12,
    "likes_now": 0,
-   "age_h": 11.9
+   "age_h": 19.1
   },
   {
    "id": "XcsT1j9326Y",
@@ -123,9 +176,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
+   "views_now": 15,
    "likes_now": 0,
-   "age_h": 12.0
+   "age_h": 19.1
   },
   {
    "id": "7gCpD8aQyoQ",
@@ -137,7 +190,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 12.5
+   "age_h": 19.6
   },
   {
    "id": "h7fZrVbHJoU",
@@ -149,7 +202,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 16.5
+   "age_h": 23.6
   },
   {
    "id": "r5LKEo0UVXw",
@@ -157,11 +210,11 @@
    "title": "Why You Get A Second Wind \ud83c\udfc3",
    "published": "2026-12-19T03:02:19+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 408,
+   "views24": 413,
+   "likes24": 2,
+   "views_now": 422,
    "likes_now": 2,
-   "age_h": 27.0
+   "age_h": 34.1
   },
   {
    "id": "YhZ7KAe15kY",
@@ -169,11 +222,11 @@
    "title": "Allen: Thought Creates Your Reality \ud83c\udf31",
    "published": "2026-12-19T03:00:37+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 31,
+   "views24": 32,
+   "likes24": 0,
+   "views_now": 33,
    "likes_now": 0,
-   "age_h": 27.0
+   "age_h": 34.1
   },
   {
    "id": "mFEk4odtwLg",
@@ -181,11 +234,11 @@
    "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
    "published": "2026-12-19T03:00:02+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 40,
+   "views24": 45,
+   "likes24": 1,
+   "views_now": 55,
    "likes_now": 1,
-   "age_h": 27.0
+   "age_h": 34.1
   },
   {
    "id": "AfB1JURo83Q",
@@ -197,7 +250,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 30.0
+   "age_h": 37.1
   },
   {
    "id": "fDa1hXcortA",
@@ -207,9 +260,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 93,
+   "views_now": 108,
    "likes_now": 1,
-   "age_h": 31.0
+   "age_h": 38.1
   },
   {
    "id": "s2oBWSQcOPU",
@@ -219,9 +272,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 6,
+   "views_now": 7,
    "likes_now": 0,
-   "age_h": 31.5
+   "age_h": 38.6
   },
   {
    "id": "D-TdPTAznWk",
@@ -233,7 +286,7 @@
    "likes24": 0,
    "views_now": 44,
    "likes_now": 0,
-   "age_h": 35.5
+   "age_h": 42.6
   },
   {
    "id": "sGsmc-WIcDc",
@@ -243,9 +296,9 @@
    "style": "",
    "views24": 4,
    "likes24": 0,
-   "views_now": 3,
+   "views_now": 4,
    "likes_now": 0,
-   "age_h": 35.9
+   "age_h": 43.0
   },
   {
    "id": "3xcGleKKJes",
@@ -257,7 +310,7 @@
    "likes24": 0,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 36.0
+   "age_h": 43.1
   },
   {
    "id": "zYeCqodjI48",
@@ -269,7 +322,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 36.5
+   "age_h": 43.6
   },
   {
    "id": "ZxQmm8sB9lU",
@@ -281,7 +334,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 38.0
+   "age_h": 45.1
   },
   {
    "id": "I8UcwQSaxYM",
@@ -291,9 +344,9 @@
    "style": "Creative",
    "views24": 577,
    "likes24": 5,
-   "views_now": 716,
-   "likes_now": 7,
-   "age_h": 51.0
+   "views_now": 763,
+   "likes_now": 8,
+   "age_h": 58.1
   },
   {
    "id": "Y8nOe7WR1UI",
@@ -305,7 +358,7 @@
    "likes24": 0,
    "views_now": 7,
    "likes_now": 0,
-   "age_h": 51.0
+   "age_h": 58.1
   },
   {
    "id": "5zKRIKw6UQU",
@@ -315,9 +368,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 54.0
+   "age_h": 61.1
   },
   {
    "id": "Fr2eN7YNd_4",
@@ -329,7 +382,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 54.0
+   "age_h": 61.1
   },
   {
    "id": "9jMnQwqKhko",
@@ -339,9 +392,9 @@
    "style": "3D",
    "views24": 5,
    "likes24": 0,
-   "views_now": 8,
+   "views_now": 9,
    "likes_now": 0,
-   "age_h": 55.5
+   "age_h": 62.6
   },
   {
    "id": "_4VYNr-QWpA",
@@ -353,7 +406,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 56.3
+   "age_h": 63.5
   },
   {
    "id": "dNLJivBEJBA",
@@ -363,9 +416,9 @@
    "style": "3D",
    "views24": 136,
    "likes24": 3,
-   "views_now": 158,
+   "views_now": 159,
    "likes_now": 3,
-   "age_h": 59.5
+   "age_h": 66.6
   },
   {
    "id": "QD16YV99KmE",
@@ -375,9 +428,9 @@
    "style": "",
    "views24": 3,
    "likes24": 0,
-   "views_now": 7,
+   "views_now": 8,
    "likes_now": 0,
-   "age_h": 59.9
+   "age_h": 67.0
   },
   {
    "id": "DGJ9J5gX424",
@@ -389,7 +442,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 60.5
+   "age_h": 67.6
   },
   {
    "id": "jYubu6ugCcI",
@@ -401,7 +454,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 62.0
+   "age_h": 69.1
   },
   {
    "id": "Srr_LXvnVmw",
@@ -413,7 +466,7 @@
    "likes24": 1,
    "views_now": 7,
    "likes_now": 1,
-   "age_h": 64.5
+   "age_h": 71.6
   },
   {
    "id": "hN9cvYeSi48",
@@ -425,7 +478,7 @@
    "likes24": 6,
    "views_now": 494,
    "likes_now": 6,
-   "age_h": 75.0
+   "age_h": 82.1
   },
   {
    "id": "zO_QwwPWhAk",
@@ -435,9 +488,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 43,
+   "views_now": 45,
    "likes_now": 1,
-   "age_h": 78.0
+   "age_h": 85.1
   },
   {
    "id": "PAXSM0lkgEk",
@@ -449,7 +502,7 @@
    "likes24": null,
    "views_now": 11,
    "likes_now": 1,
-   "age_h": 78.0
+   "age_h": 85.1
   },
   {
    "id": "iAybas2ccIc",
@@ -461,7 +514,7 @@
    "likes24": 2,
    "views_now": 137,
    "likes_now": 2,
-   "age_h": 79.5
+   "age_h": 86.6
   },
   {
    "id": "22L1u21owS4",
@@ -473,7 +526,7 @@
    "likes24": 15,
    "views_now": 1086,
    "likes_now": 16,
-   "age_h": 83.5
+   "age_h": 90.6
   },
   {
    "id": "7p-tIgNnXas",
@@ -485,7 +538,7 @@
    "likes24": 0,
    "views_now": 14,
    "likes_now": 0,
-   "age_h": 83.9
+   "age_h": 91.1
   },
   {
    "id": "2bOuW9kV2uM",
@@ -497,7 +550,7 @@
    "likes24": 17,
    "views_now": 1162,
    "likes_now": 18,
-   "age_h": 99.0
+   "age_h": 106.1
   },
   {
    "id": "xU6ZQGN73rg",
@@ -509,7 +562,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 102.0
+   "age_h": 109.1
   },
   {
    "id": "axN4I2PmMiU",
@@ -521,7 +574,7 @@
    "likes24": 19,
    "views_now": 1003,
    "likes_now": 19,
-   "age_h": 103.5
+   "age_h": 110.6
   },
   {
    "id": "fyfThO9IPMA",
@@ -531,9 +584,9 @@
    "style": "",
    "views24": 5,
    "likes24": 0,
-   "views_now": 8,
+   "views_now": 9,
    "likes_now": 0,
-   "age_h": 106.7
+   "age_h": 113.8
   },
   {
    "id": "C2DyhzlqRS8",
@@ -545,7 +598,7 @@
    "likes24": 21,
    "views_now": 1099,
    "likes_now": 21,
-   "age_h": 107.6
+   "age_h": 114.8
   },
   {
    "id": "2ESloPb5Kpw",
@@ -557,7 +610,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 108.4
+   "age_h": 115.5
   },
   {
    "id": "hHc-MncaHFU",
@@ -569,7 +622,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 108.4
+   "age_h": 115.5
   },
   {
    "id": "2uPJEppZVAs",
@@ -581,7 +634,7 @@
    "likes24": 8,
    "views_now": 27,
    "likes_now": 8,
-   "age_h": 108.4
+   "age_h": 115.5
   },
   {
    "id": "2AfAbMj1b-Y",
@@ -593,7 +646,7 @@
    "likes24": 8,
    "views_now": 25,
    "likes_now": 8,
-   "age_h": 113.2
+   "age_h": 120.4
   },
   {
    "id": "-H37SKB1H5U",
@@ -605,7 +658,7 @@
    "likes24": 0,
    "views_now": 47,
    "likes_now": 0,
-   "age_h": 123.0
+   "age_h": 130.1
   },
   {
    "id": "Krm0ET9S-sI",
@@ -617,7 +670,7 @@
    "likes24": 1,
    "views_now": 1,
    "likes_now": 1,
-   "age_h": 126.0
+   "age_h": 133.1
   },
   {
    "id": "tuC3lDUYUH4",
@@ -629,7 +682,7 @@
    "likes24": 6,
    "views_now": 493,
    "likes_now": 6,
-   "age_h": 126.9
+   "age_h": 134.1
   },
   {
    "id": "IQWDAKYzfV8",
@@ -641,7 +694,7 @@
    "likes24": 37,
    "views_now": 1313,
    "likes_now": 41,
-   "age_h": 131.5
+   "age_h": 138.6
   },
   {
    "id": "JRQqIm2kxkM",
@@ -653,7 +706,7 @@
    "likes24": 0,
    "views_now": 108,
    "likes_now": 0,
-   "age_h": 131.9
+   "age_h": 139.0
   },
   {
    "id": "RvjEVFN-7Io",
@@ -665,7 +718,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 131.9
+   "age_h": 139.0
   },
   {
    "id": "GhT3Xc2QZZU",
@@ -675,9 +728,9 @@
    "style": "",
    "views24": 1,
    "likes24": 0,
-   "views_now": 1,
+   "views_now": 3,
    "likes_now": 0,
-   "age_h": 131.9
+   "age_h": 139.0
   },
   {
    "id": "GpOxuyZLIis",
@@ -689,7 +742,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 150.0
+   "age_h": 157.1
   },
   {
    "id": "UKeLPRRr2Gg",
@@ -701,7 +754,7 @@
    "likes24": 0,
    "views_now": 99,
    "likes_now": 0,
-   "age_h": 150.9
+   "age_h": 158.1
   },
   {
    "id": "Y37nf-Huc2g",
@@ -713,7 +766,7 @@
    "likes24": 8,
    "views_now": 998,
    "likes_now": 11,
-   "age_h": 151.5
+   "age_h": 158.6
   },
   {
    "id": "xTtfy1xmuMs",
@@ -725,7 +778,7 @@
    "likes24": 7,
    "views_now": 1235,
    "likes_now": 10,
-   "age_h": 155.5
+   "age_h": 162.6
   },
   {
    "id": "kUoGL2GChQM",
@@ -737,67 +790,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 155.9
-  },
-  {
-   "id": "AkDnL9fjADQ",
-   "system": "doodles",
-   "title": "Why Nothing Ever Feels Perfect \ud83d\ude05 | Leo & Mia",
-   "published": "2026-12-13T18:01:58+00:00",
-   "style": "",
-   "views24": 1,
-   "likes24": 0,
-   "views_now": 2,
-   "likes_now": 0,
-   "age_h": 156.0
-  },
-  {
-   "id": "Zy1mLQdwmwI",
-   "system": "shelfmade",
-   "title": "How Columbus Sparked A Global Swap \ud83c\udf0d",
-   "published": "2026-12-13T03:02:42+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 170.9
-  },
-  {
-   "id": "zm7AFEO6250",
-   "system": "mindlore",
-   "title": "Why Old Scents Unlock Deep Memories \ud83c\udf38",
-   "published": "2026-12-13T03:02:30+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 351,
-   "likes_now": 4,
-   "age_h": 170.9
-  },
-  {
-   "id": "Ylxy6FpM934",
-   "system": "mindlore",
-   "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
-   "published": "2026-12-13T00:00:35+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 28,
-   "likes_now": 0,
-   "age_h": 174.0
-  },
-  {
-   "id": "dXn9Os8mL9Q",
-   "system": "shelfmade",
-   "title": "How Cacao Becomes Chocolate Bar \ud83c\udf6b",
-   "published": "2026-12-13T00:00:31+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 12,
-   "likes_now": 0,
-   "age_h": 174.0
+   "age_h": 163.1
   }
  ]
 }
