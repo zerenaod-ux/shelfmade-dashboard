@@ -59,3 +59,13 @@ So, every time, in this order:
      target written in rules.yml. A full render is 3 h 14 min at 12 jobs (measured). Batch every fix into ONE render.
   4. THE DELIVERY JOB MEASURES, not the eye: content-engine publish/ht3d_cpu_deliver.py writes the film's brightness on
      the review card, refuses a film that is far too dark, and opens the card only once the file is live on the site.
+
+## Variety guard: covers and titles always different (owner, 2026-12-20 2:49 to 2:52 PM CT) — STRICT, every channel
+
+Owner: "the first picture it shows without clicking (the cover) and the title should always be different ... all the
+hundreds of videos look like one video ... not only long videos, everywhere, Shorts too ... followed strictly from now on."
+`systems/shared/variety_guard.py` enforces it in every YouTube upload step (tools/yt_direct.py, tools/yt_ht.py,
+yt_publish.py): each upload gets a cover picked to differ from the channel's last 20 covers (pHash distance, threshold in
+each `systems/<brand>/rules.yml`), and a title that opens like, or repeats the topic of, one of the last 10 is held.
+Any new upload path MUST call it, and its history (data/variety/<brand>.json) must be committed by the job.
+Never turn it off or lower its settings without the owner's word.

@@ -20,6 +20,9 @@ jobs:
         with: {repository: zerenaod-ux/content-engine, ref: main, path: ce}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - name: Variety guard tools (2026-12-20, covers must differ)
+        continue-on-error: true
+        run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -31,7 +34,8 @@ jobs:
       - if: always()
         run: |
           git config user.name 'ht-yt-bot'; git config user.email 'bot@users.noreply.github.com'
-          rm -rf ce; git add -f data/howitticks/yt-api-state.json 2>/dev/null; git diff --cached --quiet && exit 0
+          rm -rf ce; git add -f data/howitticks/yt-api-state.json 2>/dev/null;
+          git add -f data/variety 2>/dev/null || true; git diff --cached --quiet && exit 0
           git commit -qm "ht yt: state"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
           # 2026-12-19: a run that uploads but cannot save its state makes the NEXT run upload the same video again
