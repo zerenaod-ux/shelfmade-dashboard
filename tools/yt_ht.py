@@ -8,6 +8,7 @@ first checks the key belongs to How It Ticks (UCXjX-Qu_SeFJN-oV4C2JjSQ). State: 
 Videos come from content-engine data/scenes/videos.json (the same file the review app plays)."""
 import json, os, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 CHANNEL = 'UCXjX-Qu_SeFJN-oV4C2JjSQ'
 STATE = Path('data/howitticks/yt-api-state.json')
@@ -173,6 +174,17 @@ def schedule(access, state, now):
         if not P.title_ok(title) and P.title_ok(P.repair_title(title)): title = P.repair_title(title)
         if not P.title_ok(title): print('SKIPPED title rule:', title); continue
         if not free: break
+        # 2026-12-20 VARIETY GUARD (titles): hold a title that opens like, or repeats the topic of, one of the last 10;
+        # if the slot is within 24 h it books anyway, because posting never stops.
+        try:
+            from systems.shared import variety_guard as _vg
+            _recent = [v.get('title') or '' for v in sorted(state['done'].values(), key=lambda v: v.get('due') or '') if (v.get('due') or '') < free[0]]
+            _why = _vg.title_check('howitticks', title, _recent)
+            if _why and datetime.datetime.fromisoformat(free[0].replace('Z', '+00:00')) - now > datetime.timedelta(hours=24):
+                print('HOLD (variety) %s: %s' % (item['tag'], _why)); continue
+            if _why: print('VARIETY (title) %s: %s - booked anyway, the slot is within 24 h' % (item['tag'], _why))
+        except Exception as e:
+            print('variety title check skipped:', str(e)[:100])
         due = free.pop(0); url = P.video_url(item['tag']) or vids.get(item['tag'], {}).get('video')
         res = upload(access, url, title, due)
         state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
