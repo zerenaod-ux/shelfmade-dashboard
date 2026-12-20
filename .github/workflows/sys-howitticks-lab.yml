@@ -9,6 +9,7 @@ on:
       films: {description: 'First Viewer: "topic|tag" pairs, space separated (the film is read from content-engine videos.json)', default: ''}
       rank: {description: 'First Viewer RANK (pairwise): "topic|tag|stayed" triples, space separated; stayed = YouTube stayed-to-watch percent or -', default: ''}
       blind: {description: 'Opening Lab BLIND CHECK: topics whose script has an opening_lab note (old vs new first line, judged blind), or "all"', default: ''}
+      leave: {description: 'A2 leaving-point map: yes = read the retention curve of every posted 3D Short and name the sentence where viewers leave', default: ''}
       openings: {description: 'Opening Lab: topics, space separated (scripts/ht3d/<topic>.json), or "queue" for every script', default: ''}
 permissions:
   contents: write
@@ -81,6 +82,30 @@ jobs:
           PY
           echo '## First Viewer rank' >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
           python systems/howitticks/stations/check/first_viewer.py rank rk/films.json "labout/lab/first-viewer/rank-$(date -u +%Y%m%d-%H%M).json" | grep '^FIRST VIEWER RANK' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Leaving-point map (studio idea A2, report only)
+        if: inputs.leave == 'yes'
+        timeout-minutes: 10
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          d = json.load(open('data/howitticks/yt-api-state.json'))['done']; out = []
+          for tag, v in d.items():
+              if not isinstance(v, dict) or not v.get('video') or tag.startswith('ce-long-'): continue
+              topic = (v.get('topic') or '')
+              if not topic:
+                  m = re.match(r'ce-\d{8}-\d{4}-?(.*)', tag); t = (m.group(1) if m else '')
+                  topic = next((s[:-5] for s in os.listdir('scripts/ht3d') if s[:-5].replace('_', '') == t), '')
+              if topic and os.path.isfile('scripts/ht3d/%s.json' % topic):
+                  out.append({'tag': tag, 'video': v['video'], 'script': 'scripts/ht3d/%s.json' % topic})
+          json.dump(out, open('leave-films.json', 'w')); print(len(out), 'films with a script')
+          PY
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python systems/howitticks/stations/learn/leave_map.py leave-films.json labout/lab/leave | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Opening Lab
         if: inputs.openings != ''
