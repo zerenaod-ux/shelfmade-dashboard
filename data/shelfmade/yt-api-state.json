@@ -45,22 +45,28 @@
    "swapped_at": "2026-12-20T13:28:10Z"
   },
   "gh679-youtube": {
-   "video": "EHrTg3865_0",
+   "video": "hOSJsZDpHSo",
    "due": "2026-12-22T03:00:00.000Z",
-   "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
+   "title": "Augustine: Restless Hearts Find Peace \ud83c\udf1f",
    "by": "youtube-api",
-   "lufs_before": -16.7,
-   "lufs_after": -14.7,
-   "replaces": "IMCssJApfSI",
-   "swapped_at": "2026-12-20T13:28:10Z"
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674767816-short2",
+   "lufs_before": -14.4,
+   "lufs_after": -14.4,
+   "replaces": "EHrTg3865_0",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh687-youtube": {
-   "video": "09ADN3nqzw8",
+   "video": "m0tpWayRh7Q",
    "due": "2026-12-23T03:00:00.000Z",
-   "title": "Allen: You Become What You Think \ud83c\udf31",
+   "title": "Allen: Thoughts Shape Your Character \ud83c\udf1f",
    "by": "youtube-api",
-   "lufs_before": -16.1,
-   "lufs_after": -14.5
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674776223-short2",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "replaces": "09ADN3nqzw8",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh688-youtube": {
    "video": "Wu_Ftj4aQZQ",
@@ -71,28 +77,40 @@
    "lufs_after": -14.5
   },
   "gh691-youtube": {
-   "video": "tvKLCI6R9Sw",
+   "video": "xCDNeAbsccU",
    "due": "2026-12-24T03:00:00.000Z",
-   "title": "Franklin: Maximize Your Daily Hours \u23f0",
+   "title": "Franklin: Early to Rise \u2600",
    "by": "youtube-api",
-   "lufs_before": -15.5,
-   "lufs_after": -14.1
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674784446-short2",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "replaces": "tvKLCI6R9Sw",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh692-youtube": {
-   "video": "QexSmoHhupc",
+   "video": "ydfT5pbND20",
    "due": "2026-12-24T18:00:00.000Z",
-   "title": "Emerson: Trust Your Inner Voice \ud83c\udf1f",
+   "title": "Emerson: Your Inner Voice Is Law \ud83e\udded",
    "by": "youtube-api",
-   "lufs_before": -15.6,
-   "lufs_after": -14.2
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674792947-short1",
+   "lufs_before": -14.4,
+   "lufs_after": -14.4,
+   "replaces": "QexSmoHhupc",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh694-youtube": {
-   "video": "HatdH0MhWas",
+   "video": "ASYgj9xfXzo",
    "due": "2026-12-25T18:00:00.000Z",
-   "title": "James: Habit of Attention \ud83e\udde0",
+   "title": "James: Habit of Attention \u26a1",
    "by": "youtube-api",
-   "lufs_before": -14.2,
-   "lufs_after": -14.2
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674800314-short1",
+   "lufs_before": -14.1,
+   "lufs_after": -14.1,
+   "replaces": "HatdH0MhWas",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh695-youtube": {
    "video": "MW3GtYdGFgk",
@@ -112,20 +130,28 @@
    "lufs_after": -14.2
   },
   "gh699-youtube": {
-   "video": "klvOYpMxxPU",
+   "video": "CkLGZ7Okz18",
    "due": "2026-12-28T03:00:00.000Z",
-   "title": "Seneca: Generosity Is Its Own Reward \ud83c\udf31",
+   "title": "Seneca: Giving Cost You Nothing \ud83c\udf81",
    "by": "youtube-api",
-   "lufs_before": -14.2,
-   "lufs_after": -14.2
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674808204-short2",
+   "lufs_before": -14.5,
+   "lufs_after": -14.5,
+   "replaces": "klvOYpMxxPU",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh704-youtube": {
-   "video": "ExBvHW--ACM",
+   "video": "WyJYJILyyzQ",
    "due": "2026-12-27T03:00:00.000Z",
-   "title": "Cicero: Friendship Beats Wealth in Old Age \ud83c\udf1f",
+   "title": "Cicero: Virtue Outshines Wealth \ud83c\udf1f",
    "by": "youtube-api",
-   "lufs_before": -14.2,
-   "lufs_after": -14.2
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50674808204-short1",
+   "lufs_before": -14.3,
+   "lufs_after": -14.3,
+   "replaces": "ExBvHW--ACM",
+   "swapped_at": "2026-12-20T20:43:31Z"
   },
   "gh705-youtube": {
    "video": "GX5OvbqZMuw",
@@ -350,6 +376,92 @@
    "parked_at": "2026-12-20T20:17:31Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "repeat guard 2026-12-20: gh680 repeats gh557 (Allen, thoughts shape reality, 4 days apart); gh702 repeats gh623 (Emerson, great men, 10.6 days apart)"
+  },
+  "gh679-youtube@EHrTg3865_0": {
+   "video": "EHrTg3865_0",
+   "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
+   "by": "youtube-api",
+   "lufs_before": -16.7,
+   "lufs_after": -14.7,
+   "replaces": "IMCssJApfSI",
+   "swapped_at": "2026-12-20T13:28:10Z",
+   "was_due": "2026-12-22T03:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload hOSJsZDpHSo (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh687-youtube@09ADN3nqzw8": {
+   "video": "09ADN3nqzw8",
+   "title": "Allen: You Become What You Think \ud83c\udf31",
+   "by": "youtube-api",
+   "lufs_before": -16.1,
+   "lufs_after": -14.5,
+   "was_due": "2026-12-23T03:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload m0tpWayRh7Q (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh691-youtube@tvKLCI6R9Sw": {
+   "video": "tvKLCI6R9Sw",
+   "title": "Franklin: Maximize Your Daily Hours \u23f0",
+   "by": "youtube-api",
+   "lufs_before": -15.5,
+   "lufs_after": -14.1,
+   "was_due": "2026-12-24T03:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload xCDNeAbsccU (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh692-youtube@QexSmoHhupc": {
+   "video": "QexSmoHhupc",
+   "title": "Emerson: Trust Your Inner Voice \ud83c\udf1f",
+   "by": "youtube-api",
+   "lufs_before": -15.6,
+   "lufs_after": -14.2,
+   "was_due": "2026-12-24T18:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload ydfT5pbND20 (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh694-youtube@HatdH0MhWas": {
+   "video": "HatdH0MhWas",
+   "title": "James: Habit of Attention \ud83e\udde0",
+   "by": "youtube-api",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "was_due": "2026-12-25T18:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload ASYgj9xfXzo (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh704-youtube@ExBvHW--ACM": {
+   "video": "ExBvHW--ACM",
+   "title": "Cicero: Friendship Beats Wealth in Old Age \ud83c\udf1f",
+   "by": "youtube-api",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "was_due": "2026-12-27T03:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload WyJYJILyyzQ (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh699-youtube@klvOYpMxxPU": {
+   "video": "klvOYpMxxPU",
+   "title": "Seneca: Generosity Is Its Own Reward \ud83c\udf31",
+   "by": "youtube-api",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "was_due": "2026-12-28T03:00:00.000Z",
+   "parked_at": "2026-12-20T20:43:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload CkLGZ7Okz18 (owner: Bella not interesting, back to Andrew)"
   }
  }
 }
