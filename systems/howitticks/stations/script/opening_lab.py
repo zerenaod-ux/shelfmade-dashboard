@@ -98,7 +98,7 @@ def judge_blind(cands, title, key, ask_fn=None, seed=None):
     order = list(range(len(cands))); rnd.shuffle(order)
     model = None; got = {i: [] for i in range(len(cands))}
     for k, perm in enumerate((order, order[::-1])):
-        if k: time.sleep(20)   # 2026-12-20: the second pass hit the per-minute quota when sent at once
+        if k and ask_fn is ask: time.sleep(20)   # 2026-12-20: the second pass hit the per-minute quota when sent at once
         j, jm = ask_fn(JUDGE.format(title=title, cands=[cands[i]['line'] for i in perm]), key, 0)
         if not j: continue
         model = model or jm
