@@ -36,6 +36,12 @@ def pick_book(h, books=None):
         except Exception: books = []
     used = {x.get('book') for x in h[-30:]}
     pool = [b for b in books if b['title'] not in used] or books
+    # 2026-12-20 AUTHOR MIX: the 30-book rule let one author fill a week (James Allen: gh680, gh687 booked Dec 22, plus two
+    # more Allen books built Dec 20, three of them about 'thoughts'). Now an author used in the last 8 videos (4 days at two
+    # a day) is skipped while any other author is left.
+    recent = [str(x.get('author') or (x.get('topic', '').split('" by ', 1)[1].split(',', 1)[0] if '" by ' in x.get('topic', '') else '')).lower() for x in h[-8:]]
+    fresh = [b for b in pool if b.get('author', '').lower() not in recent]
+    pool = fresh or pool
     fav = [b for b in pool if any(k in b.get('author', '').lower() for k in BOOK_FAVORITES)]
     return random.choice(fav if fav and random.random() < 0.7 else pool)
 
@@ -46,7 +52,7 @@ def pick(llm=None):
         h = history(); b = pick_book(h)
         # test 2026-12-10: "boldest line" invited invented quotes (a bootstraps line put on Booker T. Washington). Ask for a real, well-known idea instead.
         t = 'The best-known, boldest idea that is truly in the classic book "%s" by %s, and what it means for your life today' % (b['title'], b['author'])
-        HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': b['title']}); HIST.write_text(json.dumps(h[-300:], indent=1))
+        HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': b['title'], 'author': b.get('author', '')}); HIST.write_text(json.dumps(h[-300:], indent=1))
         return t
     if llm is None:
         import llm as _l; llm = _l
