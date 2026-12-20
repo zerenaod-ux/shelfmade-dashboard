@@ -1,0 +1,20 @@
+{
+ "topic": "stage_kitchen",
+ "title": "Stage look check: kitchen",
+ "style": "build",
+ "not_for_posting": "2026-12-20 stage library (D1) look check only; never queue, never post",
+ "beats": [
+  {
+   "action": "wide",
+   "say": "This is the kitchen stage. A finished, lived-in place where every new machine film can start."
+  },
+  {
+   "action": "low",
+   "say": "The light is warm, the background has colour, and the work surface is clear for the machine."
+  },
+  {
+   "action": "close",
+   "say": "Up close, the steel shines and the brass glows."
+  }
+ ]
+}
