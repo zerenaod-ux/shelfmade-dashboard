@@ -25,7 +25,7 @@ bad, rep = sr.verify_strict(sp, loud); print('== TRUE spotlight script (must pas
 if bad: ok = False
 # REPORT ONLY: how the last 20 real MindLore scripts would fare (a high refusal rate would starve the daily build)
 import glob, os
-files = sorted(glob.glob(str(ROOT / 'story-shorts/mindlore/*.json')), key=os.path.getmtime)[-20:]
+files = sorted(glob.glob(str(ROOT / 'story-shorts/mindlore/*.json')), key=os.path.basename)[-20:]   # names carry the date (st-YYMMDD-...)
 passed = 0
 for f in files:
     d = json.load(open(f)); b, r = sr.verify_strict(d)
