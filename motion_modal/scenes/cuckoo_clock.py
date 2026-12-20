@@ -10,6 +10,13 @@ from ht3d_common import *  # noqa: F401,F403
 sc, TL = setup(); at = timeline_at(TL); FPS = TL.get('fps', 24); END = TL['seconds']
 studio(sc, floor=(.3, .24, .18), back=(.5, .42, .32), size=.9, power=1.)
 sc.view_settings.exposure = -.3
+# 2026-12-20: the delivered film (render 50627815321, card #174) read 110 of 255 average brightness (target 115) and its
+# FIRST frame 99. Cause: studio()'s three lights all aim at the floor origin, so the dark walnut house front, which fills
+# the hero/door shots of the first 3 s, is lit only at a grazing angle. A soft front light aimed at the house front fixes
+# the opening; it is low enough to leave the see-through shots (already ~113) near target. Checked on the real renderer.
+bpy.ops.object.empty_add(location=(0, -.03, .6)); _FT = bpy.context.object; _FT.name = 'front_target'
+bpy.ops.object.light_add(type='AREA', location=(.15, -1.05, .78)); _FL = bpy.context.object; _FL.name = 'front_soft'
+_FL.data.energy = 9.; _FL.data.size = .6; _FL.data.color = (1., .93, .84); _FL.constraints.new('TRACK_TO').target = _FT
 
 WOOD = mat('walnut', (.28, .14, .06), .5, bump=.35); WB = WOOD.node_tree.nodes['Principled BSDF']; WOOD.use_backface_culling = False
 try: WOOD.surface_render_method = 'BLENDED'
