@@ -1,0 +1,30 @@
+# ShelfMade: the owner's rules. The ONLY place they live for the new ShelfMade system (systems/shelfmade).
+# Read by status.py. Plain "key: value" lines so no extra library is needed. Each line names where the OLD system
+# enforces it today; every value was checked against that code on 2026-12-19.
+# Changing a rule = changing this file. Notes: studio-private shelfmade/HANDBOOK.md.
+posts_per_day: 2                # owner: two YouTube Shorts a day; yt_direct.py has two slots a day
+youtube_slots_chicago: 12:00, 21:00      # tools/yt_direct.py BRANDS['shelfmade']['slots']; posting-slots.json
+instagram_slots_chicago: 12:00, 20:00    # posting-slots.json (Buffer)
+tiktok_slots_chicago: 14:00, 21:30       # posting-slots.json (Buffer)
+new_style_only: true            # owner 2026-12-19 7:31 PM CT: old look parked, never booked; tools/yt_direct.py NEW_ONLY
+new_style_only_since: 2026-12-19
+new_style_mark: creative        # "style: creative" on the approval row (review_publish.py, from STYLE.txt in the zip)
+auto_approve_shorts: true       # owner 2026-12-19 7:33 PM CT: keep; review_publish.py auto_approve(), variable AUTO_APPROVE_SHORTS
+length_seconds_min: 40          # wb_build.py build(), hook open look; metric: ffprobe length of the built video
+length_seconds_max: 60
+length_seconds_at_review_min: 15         # review_publish.py qc()
+length_seconds_at_review_max: 75
+narrator_engine: kokoro         # shelfmade-whiteboard.yml WB_VOICE_ENGINE default kokoro
+narrator_voice: af_bella        # wb_voice.py K_MIX
+narrator_speed: 0.90            # wb_voice.py K_SPEED
+loudness_target_lufs: -14       # owner 2026-12-19: Bella too low; canvas_whiteboard.py loudnorm I=-14 (was -16)
+live_engine: whiteboard         # shelfmade-whiteboard.yml; wb_build.py, canvas_whiteboard.py
+live_look: hook_open, creative  # shelfmade-whiteboard.yml WB_HOOK_OPEN and WB_CREATIVE, Shorts only
+topic: classic_books            # shelfmade-whiteboard.yml WB_BOOKS=1; wb_auto.py pick_book()
+shorts_built_per_day: 2         # shelfmade-whiteboard.yml matrix short1, short2
+youtube_booking_paths: youtube-api, buffer   # both live: yt-shelfmade-shorts (API) and publisher (Buffer, 1 YouTube post a day)
+youtube_api_bookings_ahead_max: 14       # tools/yt_direct.py AHEAD
+youtube_category: 27            # tools/yt_direct.py upload()
+status_days_shown: 4            # status.py prints today and the next three days (Chicago time)
+booked_ahead_days_min: 1        # status breaks when today or tomorrow has fewer YouTube posts than posts_per_day
+never: pause_posting, delete_video_or_version
