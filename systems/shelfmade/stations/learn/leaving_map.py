@@ -6,7 +6,8 @@ retention curve (YouTube Analytics: audienceWatchRatio by elapsedVideoTimeRatio,
   kept_end  share still watching at 95 % of the video
   drops     the 3 biggest falls in the curve after 3 s, in seconds, with how many viewers left there
 and across all Shorts: the median kept_3s and kept_end, and where the falls cluster (opening / early / middle / end).
-Metric: YouTube audienceWatchRatio (1.0 = everyone who started). REPORT ONLY: it changes no rule.
+Metric: YouTube audienceWatchRatio, divided by its value at the start (1.0 = everyone who started; the raw ratio goes above
+1.0 on Shorts because the loop replays the start). REPORT ONLY: it changes no rule.
 Result: its OWN branch sys-shelfmade-leaving-map (leaving-map.json, leaving-map.txt). Not known yet (2026-12-20): whether
 the curve is filled for Shorts this young; YouTube needs some views before it returns rows, so young Shorts are skipped.
 Usage: python leaving_map.py OUT_JSON   (needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN_SHELFMADE)"""
@@ -26,6 +27,10 @@ def analyse(curve, duration):
     """curve: [(elapsed share 0..1, audience watch ratio)], duration in seconds. Pure, tested."""
     curve = sorted((float(a), float(b)) for a, b in curve)
     if len(curve) < 5 or not duration: return None
+    # 2026-12-20 first live run 50673040260: audienceWatchRatio goes above 1.0 on Shorts (the loop replays the start;
+    # one Short read 300 % at 3 s). So every point is divided by the ratio at the very start: 1.0 = all who started.
+    start = curve[0][1] or max(b for _, b in curve) or 1.0
+    curve = [(a, b / start) for a, b in curve]
     x3 = min(1.0, 3.0 / duration)
     falls = []
     for (a0, r0), (a1, r1) in zip(curve, curve[1:]):
