@@ -916,7 +916,32 @@ def render(spec, out_mp4, audio=None, fps=FPS, progress=None, vertical=False):
     finally:
         p.stdin.close(); p.wait()
     if p.returncode: raise RuntimeError('ffmpeg failed')
+    if audio and CREATIVE: level_to(out_mp4)
     return out_mp4
+
+
+def level_to(mp4, target=-14.0):
+    """2026-12-20: MEASURE the finished file and raise it to the target with one gain and a limiter; picture untouched.
+    Why: on 2026-12-19 the filter above was moved to loudnorm I=-14 and recorded as done, but nobody measured a build made
+    with it. The first two such builds (run 50631237678, 2026-12-20) came out at -15.4 and -15.6 LUFS (metric: integrated
+    loudness, ffmpeg ebur128): one-pass loudnorm holds back to protect peaks and lands about 1.5 below what it is asked.
+    Instagram and TikTok take this file as it is, so the level has to be right HERE (YouTube uploads are also checked
+    in tools/yt_direct.py louder()). Never fails a build: on any problem the file stays as rendered."""
+    import re as _re, os as _os
+    def _lufs(f):
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(f), '-vn', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+        m = _re.findall(r'I:\s+(-?\d+(?:\.\d+)?) LUFS', r.stderr); return float(m[-1]) if m else None
+    try:
+        was = _lufs(mp4)
+        if was is None or was >= target - 0.5: print('SOUND %s LUFS, target %.0f: kept' % (was, target), flush=True); return
+        tmp = str(mp4) + '.lvl.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-c:v', 'copy', '-af', 'volume=%.2fdB,alimiter=limit=0.84:level=false' % (target - was + 0.4),
+                        '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp], check=True)
+        now = _lufs(tmp)
+        if now is not None and now > was: _os.replace(tmp, str(mp4)); print('SOUND %.1f -> %.1f LUFS (target %.0f)' % (was, now, target), flush=True)
+        else: _os.remove(tmp); print('SOUND %.1f LUFS: raise failed, kept as rendered' % was, flush=True)
+    except Exception as e:
+        print('SOUND step skipped:', str(e)[:120], flush=True)
 
 
 if __name__ == '__main__':

@@ -10,5 +10,10 @@ with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f:
     f.write(d / 'WHITEBOARD.mp4', 'final.mp4' if kind == 'short' else '%s_LONGFORM.mp4' % name)
     f.write(d / 'POST_THIS.txt', 'POST_THIS.txt')
     if (d / 'cover.jpg').exists(): f.write(d / 'cover.jpg', 'cover.jpg')
+    try:   # 2026-12-20 Opening Lab record (which first sentences were tried, their scores, which one is spoken); the review job ignores it
+        import json as _j
+        _ol = _j.loads((d / 'script.json').read_text()).get('opening_lab')
+        if _ol: f.writestr('OPENING_LAB.json', _j.dumps(_ol, indent=1, ensure_ascii=False))
+    except Exception: pass
     if (d / 'STYLE.txt').exists(): f.write(d / 'STYLE.txt', 'STYLE.txt')   # creative style marker (2026-12-14): posts first
 print(z, z.stat().st_size // 1024, 'KB')

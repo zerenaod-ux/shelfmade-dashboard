@@ -187,6 +187,22 @@ def main(argv):
     else:
         topic, outdir = argv[0], argv[1]; minutes = float(argv[2]) if len(argv) > 2 else 9
         script = wb_writer.write(topic, 1 if kind == 'short' else minutes, short=(kind == 'short'), cache=os.environ.get('WB_CACHE'))
+    # OPENING LAB (studio idea A1, 2026-12-20): for a ShelfMade Short, write several first sentences, score them, speak
+    # the best. systems/shelfmade/stations/script/opening_lab.py. It can only keep or improve the writer's sentence and
+    # any failure leaves the script as written (owner: keep posting). Off: systems/shelfmade/rules.yml opening_lab: off.
+    if kind == 'short' and '--demo' not in sys.argv:
+        try:
+            _sys = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
+            sys.path[:0] = [str(_sys), str(_sys / 'stations' / 'script')]
+            import opening_lab, rules as _sr, llm as _llm
+            _rl = _sr.load()
+            if str(_rl.get('opening_lab', 'on')).lower() != 'off' and wb_writer.book_mode():
+                script = opening_lab.apply(script, lambda s, p: _llm.json_call(s, p, temperature=0.9, max_tokens=900), int(_rl.get('opening_lab_candidates', 5)))
+                _r = script.get('opening_lab', {})
+                print('OPENING LAB', json.dumps({'picked': _r.get('picked'), 'total': _r.get('picked_total'), 'writer': _r.get('writer_line'),
+                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'n': len(_r.get('candidates', []))}, ensure_ascii=False), flush=True)
+        except Exception as _e:
+            print('OPENING LAB skipped:', str(_e)[:160], flush=True)
     print('BUILT', build(script, outdir, kind=kind))
 
 

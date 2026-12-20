@@ -113,7 +113,7 @@ def louder(path):
             return path, before, before
         out = Path(path).with_name('louder.mp4')
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(path), '-c:v', 'copy',
-                        '-af', 'volume=%.2fdB,alimiter=limit=0.84:level=false' % (LUFS_TARGET - before),
+                        '-af', 'volume=%.2fdB,alimiter=limit=0.84:level=false' % (LUFS_TARGET - before + 0.4),   # +0.4: the limiter takes about 0.6 back (first six uploads 2026-12-20 landed at -14.5 to -14.7)
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
         after = lufs(out)
         if after is None or after < before:

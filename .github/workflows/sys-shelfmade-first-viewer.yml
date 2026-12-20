@@ -1,0 +1,52 @@
+name: sys-shelfmade-first-viewer
+# Studio idea A3 for ShelfMade (2026-12-20): the First Viewer looks at the first three seconds of a built Short, by
+# release tag (shorts-wb-...). REPORT ONLY: it stops nothing. The answer is attached to the same release as
+# first-viewer.json (the review job only reads *.zip, so an extra file there changes nothing) and kept on the
+# system's own branch sys-shelfmade-lab so scores can later be compared with real "stayed to watch" numbers.
+# Started by shelfmade-whiteboard after every build, or by hand with tags.
+on:
+  workflow_dispatch:
+    inputs:
+      tags: {description: 'release tags, space separated (shorts-wb-...)', required: true}
+permissions:
+  contents: write
+concurrency: {group: sys-shelfmade-first-viewer, cancel-in-progress: false}
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAGS: ${{ inputs.tags }}
+        run: |
+          mkdir -p lab
+          git fetch -q origin sys-shelfmade-lab 2>/dev/null && git show origin/sys-shelfmade-lab:first-viewer.jsonl > lab/first-viewer.jsonl 2>/dev/null || touch lab/first-viewer.jsonl
+          for TAG in $TAGS; do
+            rm -rf w && mkdir w && gh release download "$TAG" -D w --pattern '*.zip' || { echo "no zip on $TAG"; continue; }
+            (cd w && for z in *.zip; do unzip -qo "$z" -d x; done)
+            [ -f w/x/final.mp4 ] || { echo "$TAG: no final.mp4 (not a Short)"; continue; }
+            echo "## $TAG" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+            LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 w/x/final.mp4)
+            LU=$(ffmpeg -hide_banner -nostats -i w/x/final.mp4 -vn -af ebur128 -f null - 2>&1 | grep -E '^ +I:' | tail -1 | grep -oE '\-?[0-9.]+ LUFS' | cut -d' ' -f1)
+            echo "length $LEN s | sound $LU LUFS" | tee -a "$GITHUB_STEP_SUMMARY"
+            python systems/shelfmade/stations/check/first_viewer.py w/x/final.mp4 w/x/POST_THIS.txt w/first-viewer.json | grep '^FIRST VIEWER {' | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            python - "$TAG" "$LEN" "$LU" <<'PY'
+          import json, sys, datetime
+          r = json.load(open('w/first-viewer.json')); r.update(tag=sys.argv[1], length_s=round(float(sys.argv[2]), 1), lufs=float(sys.argv[3] or 0), judged_at=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'))
+          try:
+              ol = json.load(open('w/x/OPENING_LAB.json')); r['opening_lab'] = {k: ol.get(k) for k in ('picked', 'picked_total', 'writer_line', 'writer_total', 'by')}
+          except Exception: pass
+          json.dump(r, open('w/first-viewer.json', 'w'), indent=1, ensure_ascii=False)
+          open('lab/first-viewer.jsonl', 'a').write(json.dumps(r, ensure_ascii=False) + '\n')
+          PY
+            gh release upload "$TAG" w/first-viewer.json --clobber
+          done
+          cd lab && git init -q -b sys-shelfmade-lab && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "ShelfMade First Viewer $(date -u +%FT%RZ)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-shelfmade-lab

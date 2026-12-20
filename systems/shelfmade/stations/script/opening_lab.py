@@ -1,0 +1,123 @@
+"""OPENING LAB for ShelfMade (studio idea A1, built 2026-12-20).
+
+The opening of a ShelfMade Short is the FIRST spoken sentence: it names the author and states the claim of the title,
+while the first picture is drawn (hook-open look, voice at 0.0 s). Until now the writer wrote ONE such sentence and it
+was used unseen. The lab writes several, scores every one, and the best one is spoken.
+
+Score of an opening, 0 to 10:
+  local (always, no service needed): length, names the author, carries a key word of the title, speaks to the viewer
+        or opens a question or a contradiction, no stock phrase.
+  judge (when a free model answers): "would a stranger scrolling Shorts stop for this sentence?" 0 to 10.
+  total = judge * 0.6 + local * 0.4, or local alone when no judge answered.
+The writer's own sentence is always a candidate, so the lab can only keep or improve it. Any failure returns the
+writer's sentence: the lab never stops a build (owner: keep posting).
+A candidate that does not name the author is thrown away before scoring: the lab must not drift off the book.
+
+What is NOT known yet (2026-12-20): whether a higher lab score means more viewers stay. Metric to compare later:
+YouTube "stayed to watch" percent per Short against the lab total saved in script.json -> opening_lab.
+Self-contained on purpose: no import from another system's folder."""
+import re
+
+STOCK = ('did you know', 'wait for it', "you won't believe", 'watch till the end', 'watch until the end', 'in this video', 'what if i told you')
+STOP = set('the a an and or but of to in on at for with his her their he she they it was is were had has that this then than so very just not no as by from into out up down did does do said says your you is are be'.split())
+
+
+def words(t):
+    return re.findall(r"[a-z']+", str(t).lower())
+
+
+def author_of(title):
+    """'Plato: Love Is Divine Madness' -> 'plato'. Empty when the title has no 'Author:' head."""
+    head = str(title).split(':')[0] if ':' in str(title) else ''
+    w = words(head)
+    return w[-1] if 0 < len(w) <= 4 else ''
+
+
+def local_score(line, script):
+    h = str(line or '').strip(); w = words(h)
+    if not w: return 0.0
+    title = str(script.get('title', '')); au = author_of(title)
+    key = set(words(title.split(':', 1)[-1])) - STOP
+    s = 0.0
+    s += 2.5 if 5 <= len(w) <= 12 else 1.0 if len(w) <= 15 else 0.0          # sayable in about 3 seconds
+    s += 2.0 if au and au in w else 0.0                                       # the book's author, heard at once
+    s += 1.5 if key & set(w) else 0.0                                         # the same claim as the title
+    s += 1.5 if ({'you', 'your', "you're"} & set(w)) else 0.0                 # speaks to the viewer
+    s += 1.5 if h.endswith('?') or {'but', 'not', 'never', 'wrong', 'lie', 'backwards', 'until', 'unless'} & set(w) else 0.5   # tension
+    s += 1.0 if not any(p in h.lower() for p in STOCK) else -2.0
+    if re.search(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', h) or re.search(r'\bsays?:', h.lower()): s -= 2.0   # the title read aloud ('X says: Title ⏰'), seen in build 50631237678
+    return round(max(0.0, min(10.0, s)), 2)
+
+
+def body(script, n=6):
+    return [str(s.get('say', '')) for p in script.get('panels', []) for s in p.get('sentences', [])][:n]
+
+
+def ask_candidates(script, n, ask):
+    says = body(script); au = author_of(script.get('title', ''))
+    j = ask('You write the first sentence of 45-second YouTube Shorts about classic books.',
+            'Title: "%s"\nThe script so far: %s\nThe FIRST sentence now is: "%s"\nWrite %d DIFFERENT first sentences to replace it. '
+            'Each: at most 12 words, names %s, states the SAME idea as the title, only what is really in this book, never an invented quote, '
+            'plain words a 12-year-old knows, never "Did you know". The second sentence of the script must still follow naturally. '
+            'Use different angles: a contradiction, a question to the viewer, the cost of ignoring it, a dare, the surprising consequence first.\n'
+            'JSON: {"openings": ["", ""]}' % (script.get('title', ''), ' / '.join(says), says[0] if says else '', n, au.title() or 'the author'))
+    out = []
+    for o in (j or {}).get('openings', []):
+        o = re.sub(r'\s+', ' ', str(o)).strip().strip('"')
+        if not o or len(o.split()) > 14 or o.lower() in [x.lower() for x in out]: continue
+        if au and au not in words(o): continue                                # must stay on the book
+        out.append(o)
+    return out[:n]
+
+
+def ask_judge(cands, script, ask):
+    j = ask('You are a strict Shorts retention editor. You only care whether a stranger keeps watching after 3 seconds.',
+            'A Short about a classic book, title "%s". Possible FIRST sentences, spoken while the first picture is drawn:\n' % script.get('title', '') +
+            '\n'.join('%d. %s' % (k + 1, c) for k, c in enumerate(cands)) +
+            '\nScore EVERY sentence 0 to 10: 10 = impossible to scroll past, 5 = fine, 0 = dull, vague or sounds like a school lesson. '
+            'Use the whole range, do not give the same score twice.\nJSON: {"scores": [<one number per sentence, same order>]}')
+    sc = (j or {}).get('scores', [])
+    if len(sc) != len(cands): raise ValueError('judge gave %d scores for %d sentences' % (len(sc), len(cands)))
+    return [max(0.0, min(10.0, float(x))) for x in sc]
+
+
+def run(script, ask=None, n=5):
+    """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises."""
+    says = body(script, 1); own = says[0].strip() if says else ''
+    cands = [own] if own else []; notes = []
+    if ask:
+        try:
+            for c in ask_candidates(script, n, ask):
+                if c.lower() not in [x.lower() for x in cands]: cands.append(c)
+        except Exception as e: notes.append('no new openings: ' + str(e)[:80])
+    if not cands: return own, {'picked': own, 'by': 'none', 'candidates': [], 'notes': notes + ['nothing to choose from']}
+    loc = [local_score(c, script) for c in cands]; jud = None
+    if ask and len(cands) > 1:
+        try: jud = ask_judge(cands, script, ask)
+        except Exception as e: notes.append('no judge: ' + str(e)[:80])
+    tot = [round(jud[k] * 0.6 + loc[k] * 0.4, 2) if jud else loc[k] for k in range(len(cands))]
+    best = max(range(len(cands)), key=lambda k: (tot[k], -k))    # a tie keeps the earlier one (the writer's own is first)
+    rec = {'picked': cands[best], 'picked_total': tot[best], 'writer_line': own, 'writer_total': tot[0] if own else None,
+           'by': 'judge+local' if jud else 'local only', 'notes': notes,
+           'candidates': [{'line': cands[k], 'local': loc[k], 'judge': jud[k] if jud else None, 'total': tot[k],
+                           'from': 'writer' if own and k == 0 else 'lab'} for k in range(len(cands))]}
+    return cands[best], rec
+
+
+def apply(script, ask=None, n=5):
+    """Put the best opening into the script (first sentence of the first panel) and save the record on the script.
+    The picture of that sentence is kept; its anchor word is moved to a word the new sentence really has."""
+    best, rec = run(script, ask, n)
+    try:
+        s0 = script['panels'][0]['sentences'][0]
+        if best and best != s0.get('say'):
+            s0['say'] = best
+            it = s0.get('item')
+            if isinstance(it, dict) and it.get('anchor'):
+                w = re.findall(r"[A-Za-z0-9$%']+", best)
+                if str(it['anchor']).lower() not in [x.lower() for x in w]:
+                    it['anchor'] = next((x for x in w if len(x) > 3), w[0])
+    except Exception as e:
+        rec.setdefault('notes', []).append('not applied: ' + str(e)[:80])
+    script['opening_lab'] = rec
+    return script
