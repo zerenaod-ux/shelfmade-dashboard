@@ -62,11 +62,13 @@ def build(root, now=None):
             if max(when(b.get('due')) or now, when(a.get('due')) or now) > now:
                 c['problems'].append('%s is booked by BOTH Buffer and the YouTube API' % it['id'])
         rec, by = (a, 'youtube-api') if a else (b, 'buffer') if b else (None, None)
+        if rec and rec.get('skipped') and not rec.get('due'):   # 2026-12-20: a 'skipped' record keeps a video off Buffer (gh693, gh697, gh701); it is parked, not booked
+            p.update({'state': 'parked', 'by': by, 'why': rec.get('skipped')}); rec = None
         if rec:
             due = when(rec.get('due'))
             p.update({'by': by, 'slot': rec.get('due'), 'remote': rec.get('video') or rec.get('remote'),
                       'state': 'public' if due and due <= now else 'booked'})
-            if p['state'] == 'booked': future.append((plat, due, plain_title(it.get('title')), vid, it['id']))
+            if p['state'] == 'booked' and due: future.append((plat, due, plain_title(it.get('title')), vid, it['id']))
         elif it['id'] in parked:
             v = parked[it['id']]
             p.update({'state': 'parked', 'by': 'youtube-api', 'remote': v.get('video'), 'was_slot': v.get('was_due'),
