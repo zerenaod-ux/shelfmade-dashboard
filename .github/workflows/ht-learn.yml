@@ -24,9 +24,17 @@ jobs:
           YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
           HT_LEARN_FORCE: ${{ inputs.force || '0' }}
         run: python tools/ht_learn.py
+      - name: Experiment report (studio idea A4, report only; new first line vs plain, views at 3 and 7 days)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/data/scenes/ht3d-cpu-queue.json?ref=main" > /tmp/q.json
+          python systems/howitticks/stations/learn/experiment.py /tmp/q.json data/howitticks/experiment.json | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         run: |
           git config user.name 'ht-learn-bot'; git config user.email 'bot@users.noreply.github.com'
-          git add -f data/howitticks/views-history.json data/howitticks/ht-learning-log.json docs/app/ht-learning.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git add -f data/howitticks/views-history.json data/howitticks/ht-learning-log.json docs/app/ht-learning.json data/howitticks/experiment.json 2>/dev/null; git diff --cached --quiet && exit 0
           git commit -qm "ht learn: views snapshot"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
