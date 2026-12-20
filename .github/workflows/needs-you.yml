@@ -19,8 +19,17 @@ jobs:
         with: {python-version: '3.11'}
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: python tools/needs_you.py docs/app/status/needs-you.json
+      # The repeat watch (morning-check, once a day) kept showing repeats for hours after they were parked. Rerun it here,
+      # every 30 minutes, from the systems' own cards (refreshed by their status jobs).
+      - continue-on-error: true
+        run: |
+          mkdir -p /tmp/cards
+          for s in shelfmade mindlore doodles howitticks; do
+            git fetch -q --depth 1 origin "sys-$s" && mkdir -p "/tmp/cards/$s" && git archive FETCH_HEAD cards | tar x -C "/tmp/cards/$s" || echo "no cards for $s"
+          done
+          python tools/repeat_watch.py /tmp/cards docs/app/status/repeats.json
       - run: |
           git config user.name 'needs-you'; git config user.email 'bot@users.noreply.github.com'
-          git add -f docs/app/status/needs-you.json; git diff --cached --quiet && exit 0
+          git add -f docs/app/status/needs-you.json; [ -f docs/app/status/repeats.json ] && git add -f docs/app/status/repeats.json; git diff --cached --quiet && exit 0
           git commit -qm "needs you list"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
