@@ -1,0 +1,755 @@
+{
+ "read_at": "2026-12-20T21:18Z",
+ "metric": "cover: pHash Hamming distance 0-64 (lower = more alike); titles: shared topic words (Jaccard 0-1)",
+ "channels": {
+  "shelfmade": {
+   "channel": "ShelfMade",
+   "key": true,
+   "shorts": {
+    "n": 15,
+    "cover_hamming_median": 14,
+    "cover_hamming_min": 6,
+    "cover_pairs_under_10": 18,
+    "cover_pairs": 105,
+    "title_word_overlap_mean": 0.02,
+    "most_common_opening": "thought shapes",
+    "most_common_opening_count": 2,
+    "videos": [
+     {
+      "id": "ExBvHW--ACM",
+      "title": "Cicero: Friendship Beats Wealth in Old Age \ud83c\udf1f",
+      "seconds": 52,
+      "cover": "https://i9.ytimg.com/vi/ExBvHW--ACM/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLC_rlDGyIppQ_db4xByMPo5gl-xvg",
+      "published": "2026-12-20T14:44:43Z"
+     },
+     {
+      "id": "b22lrM3NT0Q",
+      "title": "Emerson: Great Men Shape History \ud83c\udf1f",
+      "seconds": 48,
+      "cover": "https://i9.ytimg.com/vi/b22lrM3NT0Q/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLASe9L2ExSn4GWVsykz3CZR6-9UVA",
+      "published": "2026-12-20T14:35:27Z"
+     },
+     {
+      "id": "qiMtngm9cLc",
+      "title": "Epictetus: Control What You Can \ud83d\udddd",
+      "seconds": 49,
+      "cover": "https://i9.ytimg.com/vi/qiMtngm9cLc/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCPmjyrUgmIG4N2h6PYoTu6EZpj6w",
+      "published": "2026-12-20T14:35:25Z"
+     },
+     {
+      "id": "klvOYpMxxPU",
+      "title": "Seneca: Generosity Is Its Own Reward \ud83c\udf31",
+      "seconds": 52,
+      "cover": "https://i9.ytimg.com/vi/klvOYpMxxPU/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBmRroVMUFKK4iBsRWgGvmZz70k0w",
+      "published": "2026-12-20T14:20:54Z"
+     },
+     {
+      "id": "bb7YU5BX-ZU",
+      "title": "Allen: Thought Shapes Destiny \ud83c\udf1f",
+      "seconds": 54,
+      "cover": "https://i9.ytimg.com/vi/bb7YU5BX-ZU/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLDXlJJvIHPRg195kcoT9wjcUf-_TQ",
+      "published": "2026-12-20T14:19:02Z"
+     },
+     {
+      "id": "pMFCrXBroas",
+      "title": "Marden: Power of Positive Attitude \ud83c\udf1f",
+      "seconds": 50,
+      "cover": "https://i9.ytimg.com/vi/pMFCrXBroas/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAH_qrUE9MsdQndXxO1yrEERSDK2Q",
+      "published": "2026-12-20T13:48:26Z"
+     },
+     {
+      "id": "MW3GtYdGFgk",
+      "title": "Bennett: Habit Shapes Character \ud83d\udcd3",
+      "seconds": 49,
+      "cover": "https://i9.ytimg.com/vi/MW3GtYdGFgk/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCaj-0y5g_7qJrMEEzvW8Jb7TSmbQ",
+      "published": "2026-12-20T13:48:23Z"
+     },
+     {
+      "id": "HatdH0MhWas",
+      "title": "James: Habit of Attention \ud83e\udde0",
+      "seconds": 47,
+      "cover": "https://i9.ytimg.com/vi/HatdH0MhWas/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLDVxVmRE9jXvzTgcQapLVOsqvnPYg",
+      "published": "2026-12-20T13:40:59Z"
+     },
+     {
+      "id": "mHWxTNN6x1E",
+      "title": "Epictetus: Control What You Can \ud83c\udf3f",
+      "seconds": 54,
+      "cover": "https://i9.ytimg.com/vi/mHWxTNN6x1E/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBZmdkr-WaGeMYoEw-DvBBqxBWfGw",
+      "published": "2026-12-20T13:40:53Z"
+     },
+     {
+      "id": "QexSmoHhupc",
+      "title": "Emerson: Trust Your Inner Voice \ud83c\udf1f",
+      "seconds": 41,
+      "cover": "https://i9.ytimg.com/vi/QexSmoHhupc/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAo_qbf3miSuDDmJOEqQGJv767fdg",
+      "published": "2026-12-20T13:39:49Z"
+     },
+     {
+      "id": "tvKLCI6R9Sw",
+      "title": "Franklin: Maximize Your Daily Hours \u23f0",
+      "seconds": 59,
+      "cover": "https://i9.ytimg.com/vi/tvKLCI6R9Sw/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAlz57rFCNqv6zK8nAOSEBLJ1Gl0A",
+      "published": "2026-12-20T13:39:46Z"
+     },
+     {
+      "id": "09ADN3nqzw8",
+      "title": "Allen: You Become What You Think \ud83c\udf31",
+      "seconds": 53,
+      "cover": "https://i9.ytimg.com/vi/09ADN3nqzw8/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLB9_0xxzgKG-l-EHHV4nttF5MFSpg",
+      "published": "2026-12-20T13:31:51Z"
+     },
+     {
+      "id": "SPGHXwiP5Y0",
+      "title": "Allen: Thought Shapes Reality \ud83c\udf31",
+      "seconds": 59,
+      "cover": "https://i9.ytimg.com/vi/SPGHXwiP5Y0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBp-lqhmKMBjLnwn7vvEKUYDkF2PQ",
+      "published": "2026-12-20T13:28:36Z"
+     },
+     {
+      "id": "EHrTg3865_0",
+      "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
+      "seconds": 43,
+      "cover": "https://i9.ytimg.com/vi/EHrTg3865_0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLDMvPJYiI6F9A_kgpUsSXYoU_PETw",
+      "published": "2026-12-20T13:28:28Z"
+     },
+     {
+      "id": "kCmhDokPi2A",
+      "title": "Cicero: Death Isn\u2019t Fearful \u2620",
+      "seconds": 54,
+      "cover": "https://i9.ytimg.com/vi/kCmhDokPi2A/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLA_3qTTwldgglccWszPLfK7e3edxQ",
+      "published": "2026-12-20T13:28:20Z"
+     }
+    ]
+   },
+   "long": {
+    "n": 1,
+    "cover_hamming_median": null,
+    "cover_hamming_min": null,
+    "cover_pairs_under_10": 0,
+    "cover_pairs": 0,
+    "title_word_overlap_mean": null,
+    "most_common_opening": "minds hunt",
+    "most_common_opening_count": 1,
+    "videos": [
+     {
+      "id": "AfB1JURo83Q",
+      "title": "Emerson: Minds Hunt Ideas Like Elusive Prey \ud83c\udff9",
+      "seconds": 452,
+      "cover": "https://i.ytimg.com/vi/AfB1JURo83Q/maxresdefault.jpg",
+      "published": "2026-12-19T00:00:31Z"
+     }
+    ]
+   }
+  },
+  "mindlore": {
+   "channel": "MindLore",
+   "key": true,
+   "shorts": {
+    "n": 15,
+    "cover_hamming_median": 30,
+    "cover_hamming_min": 8,
+    "cover_pairs_under_10": 1,
+    "cover_pairs": 105,
+    "title_word_overlap_mean": 0.003,
+    "most_common_opening": "why blushing",
+    "most_common_opening_count": 2,
+    "videos": [
+     {
+      "id": "T7HKc2Zdsn4",
+      "title": "Why Blushing Signals Social Anxiety \ud83d\ude33",
+      "seconds": 32,
+      "cover": "https://i9.ytimg.com/vi/T7HKc2Zdsn4/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBSmPDGLq_KJUU6vFVNhGXpJiUQiA",
+      "published": "2026-12-18T05:27:16Z"
+     },
+     {
+      "id": "CzbFGDQ9pYU",
+      "title": "Why Blushing Burns Your Ears \ud83d\ude33",
+      "seconds": 26,
+      "cover": "https://i9.ytimg.com/vi/CzbFGDQ9pYU/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLDLdwg1weuL1BIk0BwelEqkmaHy-Q",
+      "published": "2026-12-18T05:27:14Z"
+     },
+     {
+      "id": "_vmGqV2GqRY",
+      "title": "Why Groups Make You Braver \ud83e\udd81",
+      "seconds": 34,
+      "cover": "https://i9.ytimg.com/vi/_vmGqV2GqRY/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLD_-BRGL1qCubLHtCniPhfZLxo0sQ",
+      "published": "2026-12-18T05:27:11Z"
+     },
+     {
+      "id": "s6GBPEMFNSc",
+      "title": "Why Deadlines Make Your Stomach Knot \ud83e\udd22",
+      "seconds": 23,
+      "cover": "https://i9.ytimg.com/vi/s6GBPEMFNSc/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBDwII3ILgEIQATNc2QV2hBWBeGZw",
+      "published": "2026-12-18T05:27:08Z"
+     },
+     {
+      "id": "1U4UW0QIIe4",
+      "title": "Why Anger Makes Your Hands Hot \ud83d\udd25",
+      "seconds": 26,
+      "cover": "https://i9.ytimg.com/vi/1U4UW0QIIe4/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLATe8igrdG4qvhtcSPM6teH5NsbEQ",
+      "published": "2026-12-18T05:27:05Z"
+     },
+     {
+      "id": "2KSACcudqQ0",
+      "title": "Why Cold Water Tingles Your Skin \u2744\ufe0f",
+      "seconds": 22,
+      "cover": "https://i9.ytimg.com/vi/2KSACcudqQ0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLDeH5F-QN1FttdVOM9qhcFbpmm-JQ",
+      "published": "2026-12-18T05:27:02Z"
+     },
+     {
+      "id": "BpcLikoRWX0",
+      "title": "Why Scrolling Makes Your Head Hurt \ud83d\udcf1",
+      "seconds": 27,
+      "cover": "https://i9.ytimg.com/vi/BpcLikoRWX0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLClXADlZnJkSmiqUXc9pMtzNYwblw",
+      "published": "2026-12-18T05:26:59Z"
+     },
+     {
+      "id": "gDI7ms3fsm4",
+      "title": "Why We Dream While We Sleep \ud83d\udca4",
+      "seconds": 31,
+      "cover": "https://i9.ytimg.com/vi/gDI7ms3fsm4/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAtyq3qLUVRcbgyoP96D3NP4yp4bQ",
+      "published": "2026-12-18T05:26:55Z"
+     },
+     {
+      "id": "C0My8-InIos",
+      "title": "Why You Hear Your Name in Noise \ud83d\udc42",
+      "seconds": 28,
+      "cover": "https://i9.ytimg.com/vi/C0My8-InIos/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBV2HUxr4bF2trLy_5PXU_ok12vZw",
+      "published": "2026-12-18T05:26:52Z"
+     },
+     {
+      "id": "knmBINmuUdQ",
+      "title": "Why Music Gives You Goosebumps \ud83c\udfb5",
+      "seconds": 32,
+      "cover": "https://i9.ytimg.com/vi/knmBINmuUdQ/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLATLtyHv4Ft_w4QgaLgeW0pmtttzA",
+      "published": "2026-12-18T05:26:50Z"
+     },
+     {
+      "id": "ErzgjLFlQaY",
+      "title": "Why Entering A Room Makes You Hesitate \ud83d\udeaa",
+      "seconds": 37,
+      "cover": "https://i9.ytimg.com/vi/ErzgjLFlQaY/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBzlxUQrKqA6tzCSSkiwnU0TKvxiw",
+      "published": "2026-12-20T13:45:24Z"
+     },
+     {
+      "id": "IHmTAQdIfB0",
+      "title": "Why You Wake Up At 3am \ud83c\udf19",
+      "seconds": 36,
+      "cover": "https://i9.ytimg.com/vi/IHmTAQdIfB0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCOX70EuNpv9qnhI5tbg5uTpsxh5w",
+      "published": "2026-12-20T20:39:49Z"
+     },
+     {
+      "id": "3sMDdriUbEs",
+      "title": "Why Your Stomach Drops When an Alarm Sounds \ud83d\udea8",
+      "seconds": 34,
+      "cover": "https://i9.ytimg.com/vi/3sMDdriUbEs/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCwP4EkWv3dfNUPsrmY072uvsD6cQ",
+      "published": "2026-12-20T13:45:21Z"
+     },
+     {
+      "id": "nH_Wrwf0Eyo",
+      "title": "Why Eyes Widen When Scared \ud83d\udc41\ufe0f",
+      "seconds": 35,
+      "cover": "https://i9.ytimg.com/vi/nH_Wrwf0Eyo/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBTU7IPAjWnii2aymn7VmTFuTfMyw",
+      "published": "2026-12-19T15:32:53Z"
+     },
+     {
+      "id": "NsLNLmZhUbE",
+      "title": "Why the Last Bite Tastes Best \ud83c\udf7d\ufe0f",
+      "seconds": 35,
+      "cover": "https://i9.ytimg.com/vi/NsLNLmZhUbE/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCzipEMX0dLH3tXnQhBm4EEt_GvRA",
+      "published": "2026-12-19T15:32:49Z"
+     }
+    ]
+   },
+   "long": {
+    "n": 6,
+    "cover_hamming_median": 20,
+    "cover_hamming_min": 12,
+    "cover_pairs_under_10": 0,
+    "cover_pairs": 15,
+    "title_word_overlap_mean": 0.0,
+    "most_common_opening": "why do",
+    "most_common_opening_count": 2,
+    "videos": [
+     {
+      "id": "zdP50VIvZLo",
+      "title": "Why Your Job Feels Mismatched \ud83e\udd14",
+      "seconds": 540,
+      "cover": "https://i9.ytimg.com/vi/zdP50VIvZLo/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAvylYn9BV6s7wbLsi80tBhd7WyDQ",
+      "published": "2026-12-10T03:03:54Z"
+     },
+     {
+      "id": "E7C0S1zqKl0",
+      "title": "Why We Repeat Meaningless Habits \ud83e\udd14",
+      "seconds": 515,
+      "cover": "https://i9.ytimg.com/vi/E7C0S1zqKl0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAN69v5PZdZ0PVsXwGgbiJ9CxexXw",
+      "published": "2026-12-09T17:33:42Z"
+     },
+     {
+      "id": "P8P40XX9vbk",
+      "title": "Why do you jump to conclusions so quickly? | John Dewey",
+      "seconds": 515,
+      "cover": "https://i.ytimg.com/vi/P8P40XX9vbk/maxresdefault.jpg",
+      "published": "2026-12-20T00:00:17Z"
+     },
+     {
+      "id": "PAXSM0lkgEk",
+      "title": "Why do you suddenly overthink a minor mistake? | Freud",
+      "seconds": 515,
+      "cover": "https://i.ytimg.com/vi/PAXSM0lkgEk/maxresdefault.jpg",
+      "published": "2026-12-17T00:00:23Z"
+     },
+     {
+      "id": "Ylxy6FpM934",
+      "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
+      "seconds": 509,
+      "cover": "https://i.ytimg.com/vi/Ylxy6FpM934/maxresdefault.jpg",
+      "published": "2026-12-13T00:00:35Z"
+     },
+     {
+      "id": "pnp7OZO0fJA",
+      "title": "Why we notice so little of what is in front of us | William James",
+      "seconds": 493,
+      "cover": "https://i.ytimg.com/vi/pnp7OZO0fJA/maxresdefault.jpg",
+      "published": "2026-12-10T00:00:21Z"
+     }
+    ]
+   }
+  },
+  "howitticks": {
+   "channel": "How It Ticks",
+   "key": true,
+   "shorts": {
+    "n": 15,
+    "cover_hamming_median": 30,
+    "cover_hamming_min": 4,
+    "cover_pairs_under_10": 1,
+    "cover_pairs": 105,
+    "title_word_overlap_mean": 0.012,
+    "most_common_opening": "why a",
+    "most_common_opening_count": 6,
+    "videos": [
+     {
+      "id": "bh5u-Sazt5k",
+      "title": "Why a Water Tower Needs No Pump \u2699",
+      "seconds": 45,
+      "cover": "https://i9.ytimg.com/vi/bh5u-Sazt5k/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLC4EZvLR1TKO3mhUojTmybLezqs7g",
+      "published": "2026-12-20T13:33:38Z"
+     },
+     {
+      "id": "R5Zn2BK3r3E",
+      "title": "Why a Heavy Door Never Slams Shut \u2699",
+      "seconds": 46,
+      "cover": "https://i9.ytimg.com/vi/R5Zn2BK3r3E/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCptS2_CPOYdeIc1JF0b2gj4FGZhw",
+      "published": "2026-12-20T13:30:12Z"
+     },
+     {
+      "id": "pOLEIsX30bI",
+      "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
+      "seconds": 43,
+      "cover": "https://i9.ytimg.com/vi/pOLEIsX30bI/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBjK3mZ_-DrEbR1rYTPT8XQT94EcA",
+      "published": "2026-12-20T13:30:07Z"
+     },
+     {
+      "id": "d5E3KvkfKA0",
+      "title": "How a Wind-Up Car Stores Your Twists \u2699",
+      "seconds": 48,
+      "cover": "https://i9.ytimg.com/vi/d5E3KvkfKA0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAfiZgDXgB_ZXF_OeN49tz50n9XfA",
+      "published": "2026-12-20T13:30:03Z"
+     },
+     {
+      "id": "Q_zTYxdaB8Q",
+      "title": "Why an Elevator Can't Fall \u2699",
+      "seconds": 48,
+      "cover": "https://i9.ytimg.com/vi/Q_zTYxdaB8Q/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBimTneVHpDvRIOaoH8mXdYIKi3RA",
+      "published": "2026-12-20T13:29:56Z"
+     },
+     {
+      "id": "U7ol9OsYmIs",
+      "title": "Why Roller Coasters Clack Uphill \u2699",
+      "seconds": 46,
+      "cover": "https://i9.ytimg.com/vi/U7ol9OsYmIs/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAiRfnOH3HFmsJKlme6QnmGGAUoYQ",
+      "published": "2026-12-20T13:29:46Z"
+     },
+     {
+      "id": "gWbE0ZByZIk",
+      "title": "Why a Pressure Cooker Beats Boiling Water \u2699",
+      "seconds": 44,
+      "cover": "https://i9.ytimg.com/vi/gWbE0ZByZIk/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCtMbMkQ1XItQEyEq3QFUc68gBXuA",
+      "published": "2026-12-20T13:29:42Z"
+     },
+     {
+      "id": "n2wp6x9Hskg",
+      "title": "How a Watch Winds Itself \u2699",
+      "seconds": 51,
+      "cover": "https://i9.ytimg.com/vi/n2wp6x9Hskg/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLA8JbAswW7Pj4nL-46h77DZjLSxKg",
+      "published": "2026-12-19T20:21:19Z"
+     },
+     {
+      "id": "y-hHu8-jP98",
+      "title": "How a Sewing Machine Ties Every Stitch \u2699",
+      "seconds": 45,
+      "cover": "https://i9.ytimg.com/vi/y-hHu8-jP98/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCRq793f1T2smtIFgCfjkd9MdPeHA",
+      "published": "2026-12-19T20:21:16Z"
+     },
+     {
+      "id": "P5IObZVThxs",
+      "title": "How One Finger Stops a Speeding Bike \u2699",
+      "seconds": 45,
+      "cover": "https://i9.ytimg.com/vi/P5IObZVThxs/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLBsVnD7_MQvSLGbcn8x5wn1BsO3JA",
+      "published": "2026-12-20T20:16:25Z"
+     },
+     {
+      "id": "KIhdJ9v7uow",
+      "title": "How One Finger Stops a Speeding Bike \u2699",
+      "seconds": 48,
+      "cover": "https://i9.ytimg.com/vi/KIhdJ9v7uow/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLCY1aFX9rySZtgLTgpnolCV1cqApQ",
+      "published": "2026-12-19T20:21:13Z"
+     },
+     {
+      "id": "hsJZNANQFfU",
+      "title": "Why a Click Pen Remembers Up and Down \u2699",
+      "seconds": 46,
+      "cover": "https://i.ytimg.com/vi/hsJZNANQFfU/maxresdefault.jpg",
+      "published": "2026-12-20T18:30:11Z"
+     },
+     {
+      "id": "H6H7IUu7M0U",
+      "title": "Why Your Toilet Flush Is Secretly a Siphon \u2699",
+      "seconds": 47,
+      "cover": "https://i.ytimg.com/vi/H6H7IUu7M0U/maxresdefault.jpg",
+      "published": "2026-12-19T22:30:08Z"
+     },
+     {
+      "id": "kExDERfGASI",
+      "title": "Why a Kitchen Timer Needs No Battery \u2699",
+      "seconds": 51,
+      "cover": "https://i.ytimg.com/vi/kExDERfGASI/maxresdefault.jpg",
+      "published": "2026-12-19T18:30:13Z"
+     },
+     {
+      "id": "s2oBWSQcOPU",
+      "title": "How Velcro Grabs Without Glue \u2699",
+      "seconds": 42,
+      "cover": "https://i.ytimg.com/vi/s2oBWSQcOPU/maxresdefault.jpg",
+      "published": "2026-12-18T22:30:17Z"
+     }
+    ]
+   },
+   "long": {
+    "n": 3,
+    "cover_hamming_median": 28,
+    "cover_hamming_min": 20,
+    "cover_pairs_under_10": 0,
+    "cover_pairs": 3,
+    "title_word_overlap_mean": 1.0,
+    "most_common_opening": "how 5",
+    "most_common_opening_count": 2,
+    "videos": [
+     {
+      "id": "FZ1s1BOUTcc",
+      "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
+      "seconds": 261,
+      "cover": "https://i.ytimg.com/vi/FZ1s1BOUTcc/maxresdefault.jpg",
+      "published": "2026-12-20T16:00:29Z"
+     },
+     {
+      "id": "ZxQmm8sB9lU",
+      "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
+      "seconds": 251,
+      "cover": "https://i.ytimg.com/vi/ZxQmm8sB9lU/maxresdefault.jpg",
+      "published": "2026-12-18T16:00:11Z"
+     },
+     {
+      "id": "jYubu6ugCcI",
+      "title": "How 10 Everyday Machines Really Work \u2699\ufe0f",
+      "seconds": 516,
+      "cover": "https://i.ytimg.com/vi/jYubu6ugCcI/maxresdefault.jpg",
+      "published": "2026-12-17T16:00:17Z"
+     }
+    ]
+   }
+  },
+  "doodles": {
+   "channel": "Animation Doodles Studio",
+   "key": true,
+   "shorts": {
+    "n": 15,
+    "cover_hamming_median": 28,
+    "cover_hamming_min": 6,
+    "cover_pairs_under_10": 1,
+    "cover_pairs": 105,
+    "title_word_overlap_mean": 0.0,
+    "most_common_opening": "how to",
+    "most_common_opening_count": 3,
+    "videos": [
+     {
+      "id": "BdFZP2XlOH4",
+      "title": "How to Find Missing Puzzle Piece \ud83e\udde9 | Leo & Mia",
+      "seconds": 47,
+      "cover": "https://i9.ytimg.com/vi/BdFZP2XlOH4/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLARfuvJ4DrkFlqgXP7-De2Oyx83UA",
+      "published": "2026-12-20T20:00:46Z"
+     },
+     {
+      "id": "WYUNzWRmjfU",
+      "title": "How She Untangles Lights Instantly \ud83c\udf84 | Leo & Mia",
+      "seconds": 47,
+      "cover": "https://i9.ytimg.com/vi/WYUNzWRmjfU/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLAhCWuj7QvvvSvJKd4Ov8_ldmYMRA",
+      "published": "2026-12-20T19:59:54Z"
+     },
+     {
+      "id": "TKjyIRYiurM",
+      "title": "How He Handles One Drop of Spice \ud83c\udf76 | Leo & Mia",
+      "seconds": 48,
+      "cover": "https://i9.ytimg.com/vi/TKjyIRYiurM/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLD7M6vqITaHUI2-QkmicYBeVHLk5w",
+      "published": "2026-12-20T19:56:56Z"
+     },
+     {
+      "id": "-545I2w77Hw",
+      "title": "How He Overpacked One Thing \ud83e\udd23 | Leo & Mia",
+      "seconds": 51,
+      "cover": "https://i9.ytimg.com/vi/-545I2w77Hw/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLACOm4cYIvhBDNy6n22s8LBZeWYRA",
+      "published": "2026-12-20T19:32:38Z"
+     },
+     {
+      "id": "FFnPEcbtXG0",
+      "title": "How to Make Pancakes Without Recipe \ud83e\udd5e | Leo & Mia",
+      "seconds": 34,
+      "cover": "https://i9.ytimg.com/vi/FFnPEcbtXG0/maxresdefault.jpg?sqp=CNSKodkG&rs=AOn4CLC1HWxfJORwo4-C5jjW9pGmoX9gaA",
+      "published": "2026-12-19T19:32:35Z"
+     },
+     {
+      "id": "0S2PwgYedTE",
+      "title": "Why He Misses When Bowling \ud83c\udfb3 | Leo & Mia",
+      "seconds": 31,
+      "cover": "https://i.ytimg.com/vi/0S2PwgYedTE/maxresdefault.jpg",
+      "published": "2026-12-20T18:04:46Z"
+     },
+     {
+      "id": "DpgWn6zVbZM",
+      "title": "How Leo Made a Snowman \u2744\ufe0f | Leo & Mia",
+      "seconds": 34,
+      "cover": "https://i.ytimg.com/vi/DpgWn6zVbZM/maxresdefault.jpg",
+      "published": "2026-12-20T03:00:34Z"
+     },
+     {
+      "id": "sGsmc-WIcDc",
+      "title": "How He Proves He Lifts \ud83d\udcaa | Leo & Mia",
+      "seconds": 36,
+      "cover": "https://i.ytimg.com/vi/sGsmc-WIcDc/maxresdefault.jpg",
+      "published": "2026-12-18T18:05:34Z"
+     },
+     {
+      "id": "5zKRIKw6UQU",
+      "title": "How to Keep Gerald Alive \ud83c\udf31 | Leo & Mia",
+      "seconds": 168,
+      "cover": "https://i.ytimg.com/vi/5zKRIKw6UQU/maxresdefault.jpg",
+      "published": "2026-12-18T00:00:37Z"
+     },
+     {
+      "id": "QD16YV99KmE",
+      "title": "How The Biggest Box Gifts \ud83c\udf81 | Leo & Mia",
+      "seconds": 21,
+      "cover": "https://i.ytimg.com/vi/QD16YV99KmE/maxresdefault.jpg",
+      "published": "2026-12-17T18:05:31Z"
+     },
+     {
+      "id": "fyfThO9IPMA",
+      "title": "Leo Tried the Oldest Trick for the Last Cookie \ud83c\udf6a | Leo & Mia",
+      "seconds": 24,
+      "cover": "https://i.ytimg.com/vi/fyfThO9IPMA/maxresdefault.jpg",
+      "published": "2026-12-15T19:19:23Z"
+     },
+     {
+      "id": "GhT3Xc2QZZU",
+      "title": "How Four Words Ruin Your Day \ud83d\ude31 | Leo & Mia",
+      "seconds": 35,
+      "cover": "https://i.ytimg.com/vi/GhT3Xc2QZZU/maxresdefault.jpg",
+      "published": "2026-12-14T18:05:31Z"
+     },
+     {
+      "id": "AkDnL9fjADQ",
+      "title": "Why Nothing Ever Feels Perfect \ud83d\ude05 | Leo & Mia",
+      "seconds": 37,
+      "cover": "https://i.ytimg.com/vi/AkDnL9fjADQ/maxresdefault.jpg",
+      "published": "2026-12-13T18:01:58Z"
+     },
+     {
+      "id": "MFKXtx0pz0U",
+      "title": "How We Rate Friend's Cooking \ud83c\udf7d\ufe0f | Leo & Mia",
+      "seconds": 36,
+      "cover": "https://i.ytimg.com/vi/MFKXtx0pz0U/maxresdefault.jpg",
+      "published": "2026-12-12T03:00:56Z"
+     },
+     {
+      "id": "t-t3lalLYOI",
+      "title": "How Socks Turn Into Legal Trouble \ud83e\udd2f | Leo & Mia",
+      "seconds": 38,
+      "cover": "https://i.ytimg.com/vi/t-t3lalLYOI/maxresdefault.jpg",
+      "published": "2026-12-11T03:01:12Z"
+     }
+    ]
+   },
+   "long": {
+    "n": 4,
+    "cover_hamming_median": 32,
+    "cover_hamming_min": 16,
+    "cover_pairs_under_10": 0,
+    "cover_pairs": 6,
+    "title_word_overlap_mean": 0.0,
+    "most_common_opening": "how a",
+    "most_common_opening_count": 2,
+    "videos": [
+     {
+      "id": "m4YQc8e8_ak",
+      "title": "How A Dinner Disaster Makes Friends \ud83e\udd1d | Leo & Mia",
+      "seconds": 196,
+      "cover": "https://i.ytimg.com/vi/m4YQc8e8_ak/maxresdefault.jpg",
+      "published": "2026-12-03T00:00:10Z"
+     },
+     {
+      "id": "BKnWHz5IUFA",
+      "title": "How Leo Fails His First 5K \ud83d\ude05 | Leo & Mia",
+      "seconds": 181,
+      "cover": "https://i.ytimg.com/vi/BKnWHz5IUFA/maxresdefault.jpg",
+      "published": "2026-11-29T00:00:21Z"
+     },
+     {
+      "id": "9U6MGt1-tWk",
+      "title": "How A Shortcut Turned Muddy \ud83d\ude05 | Leo & Mia",
+      "seconds": 191,
+      "cover": "https://i.ytimg.com/vi/9U6MGt1-tWk/maxresdefault.jpg",
+      "published": "2026-11-22T00:00:14Z"
+     },
+     {
+      "id": "SHRB6zbL4YQ",
+      "title": "How to Delete Digital Clutter \ud83e\udd16 | Leo & Mia",
+      "seconds": 203,
+      "cover": "https://i.ytimg.com/vi/SHRB6zbL4YQ/maxresdefault.jpg",
+      "published": "2026-11-21T00:00:03Z"
+     }
+    ]
+   }
+  },
+  "geary": {
+   "channel": "Geary Town",
+   "key": false,
+   "shorts": {
+    "n": 11,
+    "cover_hamming_median": 30,
+    "cover_hamming_min": 14,
+    "cover_pairs_under_10": 0,
+    "cover_pairs": 55,
+    "title_word_overlap_mean": 0.153,
+    "most_common_opening": "bea s",
+    "most_common_opening_count": 3,
+    "videos": [
+     {
+      "id": "f4P_5ABEerI",
+      "title": "Which shape do you like best? | Bea's Shape Stops #Shorts",
+      "seconds": 55,
+      "cover": "https://i.ytimg.com/vi/f4P_5ABEerI/maxresdefault.jpg",
+      "published": "2026-12-20T17:30:05Z"
+     },
+     {
+      "id": "rEkF9ZaPBrQ",
+      "title": "Beep, beep! What shape is found? | Bea's Shape Stops #Shorts",
+      "seconds": 57,
+      "cover": "https://i.ytimg.com/vi/rEkF9ZaPBrQ/maxresdefault.jpg",
+      "published": "2026-12-19T21:40:36Z"
+     },
+     {
+      "id": "7gCpD8aQyoQ",
+      "title": "Can I ride on your roof rack? | Bea's Shape Stops #Shorts",
+      "seconds": 58,
+      "cover": "https://i.ytimg.com/vi/7gCpD8aQyoQ/maxresdefault.jpg",
+      "published": "2026-12-19T17:30:34Z"
+     },
+     {
+      "id": "h7fZrVbHJoU",
+      "title": "Shape Bus Stops! \ud83d\udd35 Learn Shapes for Toddlers | Geary Town",
+      "seconds": 169,
+      "cover": "https://i.ytimg.com/vi/h7fZrVbHJoU/maxresdefault.jpg",
+      "published": "2026-12-19T13:30:07Z"
+     },
+     {
+      "id": "zYeCqodjI48",
+      "title": "Bea's Muddy Day (Part 3 of 3) #Shorts",
+      "seconds": 58,
+      "cover": "https://i.ytimg.com/vi/zYeCqodjI48/maxresdefault.jpg",
+      "published": "2026-12-18T17:30:31Z"
+     },
+     {
+      "id": "_4VYNr-QWpA",
+      "title": "Bea's Muddy Day (Part 2 of 3) #Shorts",
+      "seconds": 60,
+      "cover": "https://i.ytimg.com/vi/_4VYNr-QWpA/maxresdefault.jpg",
+      "published": "2026-12-17T21:40:15Z"
+     },
+     {
+      "id": "DGJ9J5gX424",
+      "title": "Bea's Muddy Day (Part 1 of 3) #Shorts",
+      "seconds": 57,
+      "cover": "https://i.ytimg.com/vi/DGJ9J5gX424/maxresdefault.jpg",
+      "published": "2026-12-17T17:30:39Z"
+     },
+     {
+      "id": "Srr_LXvnVmw",
+      "title": "Muddy Bus! \ud83d\ude8c Learn Colors for Toddlers | Geary Town",
+      "seconds": 174,
+      "cover": "https://i.ytimg.com/vi/Srr_LXvnVmw/maxresdefault.jpg",
+      "published": "2026-12-17T13:30:31Z"
+     },
+     {
+      "id": "2ESloPb5Kpw",
+      "title": "Geary and the Five Balloons (Part 3 of 3) #Shorts",
+      "seconds": 64,
+      "cover": "https://i.ytimg.com/vi/2ESloPb5Kpw/maxresdefault.jpg",
+      "published": "2026-12-15T17:37:00Z"
+     },
+     {
+      "id": "hHc-MncaHFU",
+      "title": "Geary and the Five Balloons (Part 2 of 3) #Shorts",
+      "seconds": 60,
+      "cover": "https://i.ytimg.com/vi/hHc-MncaHFU/maxresdefault.jpg",
+      "published": "2026-12-15T17:36:48Z"
+     },
+     {
+      "id": "2uPJEppZVAs",
+      "title": "Geary and the Five Balloons (Part 1 of 3) #Shorts",
+      "seconds": 64,
+      "cover": "https://i.ytimg.com/vi/2uPJEppZVAs/maxresdefault.jpg",
+      "published": "2026-12-15T17:36:47Z"
+     }
+    ]
+   },
+   "long": {
+    "n": 2,
+    "cover_hamming_median": 36,
+    "cover_hamming_min": 36,
+    "cover_pairs_under_10": 0,
+    "cover_pairs": 1,
+    "title_word_overlap_mean": 0.3,
+    "most_common_opening": "five balloons",
+    "most_common_opening_count": 1,
+    "videos": [
+     {
+      "id": "4IHIBNa737I",
+      "title": "Learn Colors, Shapes and Counting! \ud83d\ude8c 4 Geary Town Cartoons for Toddlers",
+      "seconds": 697,
+      "cover": "https://i.ytimg.com/vi/4IHIBNa737I/maxresdefault.jpg",
+      "published": "2026-12-20T13:30:16Z"
+     },
+     {
+      "id": "2AfAbMj1b-Y",
+      "title": "Five Balloons! \ud83c\udf88 Learn Counting 1 to 5 for Toddlers | Geary Town",
+      "seconds": 186,
+      "cover": "https://i.ytimg.com/vi/2AfAbMj1b-Y/maxresdefault.jpg",
+      "published": "2026-12-15T12:45:35Z"
+     }
+    ]
+   }
+  }
+ }
+}
