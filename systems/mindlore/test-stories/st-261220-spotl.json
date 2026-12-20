@@ -1,0 +1,29 @@
+{
+ "book_id": "st-261220-spotl",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "act": true,
+ "icon": "lamp",
+ "lane": "experiment",
+ "public_title": "Why Nobody Noticed Your Awkward Moment 🔦",
+ "hook": "You think everyone noticed your awkward moment.",
+ "thumbnail_headline": "NOBODY NOTICED",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think everyone noticed your awkward moment. Almost nobody did. In 2000, students at Cornell walked into a room wearing a T-shirt of a singer they found embarrassing. They guessed about half the room would notice the shirt. Only about a quarter of the room could name it. Thomas Gilovich called this the spotlight effect. Your brain puts you at the center of every room. But everyone else is busy at the center of their own. So that awkward moment? It mostly happened in your head."
+  }
+ ],
+ "claims": [
+  {"claim": "Students wearing an embarrassing T-shirt overestimated how many peers in the room noticed it: they guessed about half, while only about a quarter could name the shirt; the authors called this the spotlight effect in social judgment", "who": "Thomas Gilovich", "year": "2000", "place": "Cornell University (Gilovich, Medvec and Savitsky, Journal of Personality and Social Psychology)"}
+ ],
+ "send_line": "Send this to a friend who is still thinking about that one awkward moment.",
+ "source_url": "https://doi.org/10.1037/0022-3514.78.2.211",
+ "theme": "experiment: the spotlight effect (Thomas Gilovich, 2000)",
+ "exp": "",
+ "opening": "myth",
+ "opening_lab": {"note": "hand-written test script for the v5 look (act scenes). Facts from Gilovich, Medvec and Savitsky 2000, JPSP 78(2) 211-222: wearers of an embarrassing T-shirt estimated about half of the observers would notice it, about a quarter actually could. Only words (half, quarter) are used, no exact percentages."}
+}

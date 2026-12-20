@@ -90,27 +90,52 @@ def plan(story):
     slots = {'l01': [ids[0]], 'l02': [ids[0]]}
     tags = {ids[0]: 'stage'}
     order = ['stage']
-    tl = ids[1:h] + (rest[:1] if len(rest) >= 2 else [])
+    acts0 = acts_on(story)
+    tl = ids[1:h] + (rest[:1] if (len(rest) >= 2 and not acts0) else [])   # act scenes: the twist line gets its own act scene
     if tl:
         slots['lt'] = tl; order.append('topic')
         for lid in tl: tags[lid] = 'topic'
-    rest = rest[1:] if len(rest) >= 2 else rest
+    rest = rest[1:] if (len(rest) >= 2 and not acts0) else rest
     last = rest[-1] if rest else (tl[-1] if tl else ids[0])
     slots['l10'] = slots['l11'] = [last]; tags[last] = 'finale'
     middle = rest[:-1]
     used, cur = set(), None
     text = {ln['id']: ln['text'] for ln in lines}
+    acts = acts_on(story)   # 2026-12-20 ACT SCENES: each middle sentence drawn from its OWN objects (see acts_on)
+    act_n = 0; cfg_acts = []
+    if acts:
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); from render import act_icons
+    prev = ()
     for lid in middle:
+        ic = act_icons(text[lid], avoid=prev) if acts else []
+        if acts and not ic and act_fraction_ok(text[lid]): ic = [(icon, '')]
+        if acts and not ic:   # no object in this sentence: it rides with the scene before (acts on never uses the generic set)
+            if cfg_acts: slots[cfg_acts[-1]['slot']].append(lid); tags[lid] = cfg_acts[-1]['scene']; continue
+            ic = [(icon, '')]   # first middle sentence with no object: the story's own topic object
+        if ic:
+            prev = tuple(x[0] for x in ic)
+            act_n += 1; key = 'act%d' % act_n; slot = 'a%d' % act_n
+            slots[slot] = [lid]; order.append(key); tags[lid] = key; cur = None
+            from render import act_fraction
+            fr = act_fraction(text[lid])
+            if fr: ic = [x for x in ic if x[0] != 'chart'] or [(icon, '')]   # the crowd already shows the share
+            cfg_acts.append(dict({'scene': key, 'slot': slot, 'icons': [list(x) for x in ic]}, **({'fraction': list(fr)} if fr else {})))
+            continue
+        if cur and cur.startswith('act'):   # a line with no object after an act scene gets its own generic scene
+            cur = None
         free = [k for k in MIDDLE if k not in used]
         if free:
             best = max(free, key=lambda k: (score(k, text[lid]), -PRIOR.index(k)))
             used.add(best); order.append(best); cur = best; tags[lid] = best
             for key in _slot_keys(best):
                 slots[key] = [lid]
-        else:   # more lines than scenes: the line rides with the scene before it
+        elif cur:   # more lines than scenes: the line rides with the scene before it
             k = _slot_keys(cur)[-1]; slots[k].append(lid); tags[lid] = cur
+        elif cfg_acts:   # rides with the last act scene
+            slots[cfg_acts[-1]['slot']].append(lid); tags[lid] = cfg_acts[-1]['scene']
     if last != ids[0] or len(ids) == 1: order.append('finale')
     cfg = _cfg(story, lines, slots, order, tags); cfg['icon'] = icon
+    if cfg_acts: cfg['acts'] = cfg_acts
     # look v4 (2026-12-20): hook words on screen, fact chips, depth. Test only until the owner approves it:
     # on with env ML_LOOK=v4 or "look": "v4" in the story file.
     if look_v4(story):
@@ -126,13 +151,33 @@ def look_v4(story):
     the style card (publish/style-approvals.json "mindlore_v4": approve) or publish/guard.json says {"mindlore_look": "v4"}.
     Back to the old look: publish/guard.json {"mindlore_look": "creative"} is NOT enough after an approval; remove the
     approval entry or set its decision to "skip" (see studio-private mindlore/HANDBOOK.md)."""
-    if os.environ.get('ML_LOOK', '') == 'v4' or story.get('look') == 'v4': return True
+    if os.environ.get('ML_LOOK', '') == 'v4' or story.get('look') == 'v4' or acts_on(story): return True   # v5 = v4 + act scenes
     pub = Path(__file__).resolve().parents[1] / 'publish'
     try:
         if json.loads((pub / 'guard.json').read_text()).get('mindlore_look') == 'v4': return True
     except Exception: pass
     try:   # the owner's Approve on the style card (review_decide.py writes it) switches the daily look by itself
         return json.loads((pub / 'style-approvals.json').read_text()).get('mindlore_v4', {}).get('decision') == 'approve'
+    except Exception: return False
+
+
+def act_fraction_ok(s):
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); from render import act_fraction
+    return act_fraction(s) is not None
+
+
+def acts_on(story):
+    """ACT SCENES (2026-12-20, MindLore helper): the middle scenes used to be the same six for every topic (eyes, gears, scanner,
+    alarm, storm cloud), which is why the v4 test scored 8 of 10. With acts on, every middle sentence that names an object gets
+    its own scene: those objects drawn with the light pen at the moment each is said, Mo reacting beside them. A sentence with
+    no object keeps a generic scene. On for a test (env ML_ACT=1 or "act": true in the story), or daily once the owner approves
+    the v5 style card (publish/style-approvals.json "mindlore_v5": approve) or publish/guard.json {"mindlore_act": "on"}."""
+    if os.environ.get('ML_ACT', '') == '1' or story.get('act') is True: return True
+    pub = Path(__file__).resolve().parents[1] / 'publish'
+    try:
+        if json.loads((pub / 'guard.json').read_text()).get('mindlore_act') == 'on': return True
+    except Exception: pass
+    try: return json.loads((pub / 'style-approvals.json').read_text()).get('mindlore_v5', {}).get('decision') == 'approve'
     except Exception: return False
 
 

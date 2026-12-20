@@ -7,7 +7,7 @@ _real = sr._get
 def loud(url):
     r = _real(url)
     items = r.get('results') or (r.get('query') or {}).get('search') or []
-    print('    search:', url.split('search=')[-1][:90], '->', len(items), 'results;', ' | '.join(str(x.get('title', ''))[:60] for x in items[:3]))
+    print('    search:', url.split('filter=')[-1][:110] if 'openalex' in url else url.split('srsearch=')[-1][:90], '->', len(items), 'results;', ' | '.join(str(x.get('title', ''))[:60] for x in items[:3]))
     return r
 INVENTED = {'sections': [{'narration': 'You pick what you know. 70 percent of decisions favor the familiar. Anthony Greenwald showed it in 1998.'}],
             'claims': [{'claim': '70% of decisions favor the familiar option', 'who': 'Anthony Greenwald', 'year': '1998', 'place': 'University of Washington'}]}

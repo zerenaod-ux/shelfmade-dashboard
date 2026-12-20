@@ -615,6 +615,7 @@ def meter(ctx, cx, cy, r, val, col, p=1.0, label_col=RED):
 # ---------------- the story ----------------
 # ---------------- topic icons (2026-12-14, daily stories: a drawable object for each story's topic) ----------------
 TOPIC = {'icon': None}
+ACTS = []   # 2026-12-20: act scenes from the plan (cfg['acts'])
 PROP = {'on': False}   # v3.2: Mo carries a small copy of the topic object through the middle scenes   # set from the plan ('icon'); None = the original test story (no topic object)
 
 
@@ -631,7 +632,7 @@ def icon_strokes(name):
     """Unit drawing (about -1..1) for each topic icon: list of (polyline, colour, width)."""
     C = {'cloud_face': CYAN, 'flower_jar': MAG, 'music': YEL, 'drop': CYAN, 'heart': MAG, 'phone': CYAN, 'clock': YEL,
          'moon': PURP, 'cup': ORNG, 'apple': RED, 'book': YEL, 'bulb': YEL, 'ear': ORNG, 'eye': CYAN, 'thermo': RED,
-         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG, 'lungs': CYAN, 'speech': MAG, 'photo': ORNG, 'mail': CYAN, 'leaf': GREEN, 'check': GREEN}.get(name, YEL)
+         'flame': ORNG, 'coin': YEL, 'people': GREEN, 'blush_face': MAG, 'lungs': CYAN, 'speech': MAG, 'photo': ORNG, 'mail': CYAN, 'leaf': GREEN, 'check': GREEN, 'hourglass': YEL, 'chart': CYAN, 'globe': CYAN, 'house': ORNG, 'medic': RED, 'brain_ic': MAG, 'scale': CYAN, 'star': YEL, 'lamp': YEL, 'shirt': MAG}.get(name, YEL)
     S = []
     if name == 'cloud_face':
         S += [(_arc(-.45, .1, .42, math.pi * .55, math.pi * 1.55) + _arc(-.05, -.25, .5, math.pi * 1.1, math.pi * 1.95) +
@@ -721,6 +722,39 @@ def icon_strokes(name):
         S += [([(0, -.82), (0, -.3)], WHITE, 8), ([(-.24, -.08), (0, -.3), (.24, -.08)], WHITE, 7),
               (lobe(-1), C, 10), (lobe(1), C, 10),
               ([(.22, -.72), (.48, -.82), (.7, -.74)] + _arc(.7, -.58, .16, -math.pi / 2, math.pi * .8, 12), WHITE, 6)]
+    elif name == 'hourglass':   # 2026-12-20 act scenes: time, seconds, length
+        S += [([(-.5, -.75), (.5, -.75), (.08, -.05), (.5, .75), (-.5, .75), (-.08, -.05), (-.5, -.75)], C, 10),
+              ([(-.6, -.82), (.6, -.82)], WHITE, 8), ([(-.6, .82), (.6, .82)], WHITE, 8), ([(-.25, .62), (0, .35), (.25, .62), (-.25, .62)], YEL, 7), ([(0, -.05), (0, .35)], YEL, 4)]
+    elif name == 'chart':       # numbers, half, most, percent
+        S += [([(-.8, .7), (.8, .7)], WHITE, 7), ([(-.8, .7), (-.8, -.8)], WHITE, 7)]
+        for i, (x, h, col) in enumerate(((-.5, .55, CYAN), (-.05, 1.0, MAG), (.4, 1.35, YEL))):
+            S += [([(x, .7), (x, .7 - h), (x + .3, .7 - h), (x + .3, .7)], col, 9)]
+    elif name == 'globe':       # countries, cultures, the world
+        S += [(_arc(0, 0, .75, 0, 2 * math.pi, 40), C, 10), (_arc(0, 0, .75, 0, 2 * math.pi, 30, .28), WHITE, 5),
+              (_arc(0, 0, .32, 0, 2 * math.pi, 30, .75), WHITE, 5), ([(-.75, 0), (.75, 0)], WHITE, 5)]
+    elif name == 'house':       # home, room, family
+        S += [([(-.7, -.05), (0, -.75), (.7, -.05)], C, 10), ([(-.55, -.15), (-.55, .7), (.55, .7), (.55, -.15)], C, 10),
+              ([(-.15, .7), (-.15, .25), (.15, .25), (.15, .7)], YEL, 7), ([(.25, .05), (.45, .05), (.45, .25), (.25, .25), (.25, .05)], WHITE, 5)]
+    elif name == 'medic':       # doctors, patients, hospital
+        S += [(_arc(0, 0, .75, 0, 2 * math.pi, 36), C, 9), ([(-.12, -.5), (.12, -.5), (.12, -.12), (.5, -.12), (.5, .12), (.12, .12), (.12, .5), (-.12, .5),
+              (-.12, .12), (-.5, .12), (-.5, -.12), (-.12, -.12), (-.12, -.5)], WHITE, 8)]
+    elif name == 'brain_ic':    # brain: two lobes with folds, a stem
+        S += [(_arc(-.28, -.05, .5, math.pi * .45, math.pi * 1.62, 22) + _arc(.0, -.48, .3, math.pi * 1.05, math.pi * 1.95, 10) +
+               _arc(.28, -.05, .5, math.pi * 1.38, math.pi * 2.55, 22) + [(-.28, .42)], C, 10),
+              ([(0, -.72), (0, .38)], C, 7), ([(-.55, -.2), (-.35, -.05), (-.5, .15)], WHITE, 6), ([(-.25, -.5), (-.15, -.25), (-.3, -.1)], WHITE, 6),
+              ([(.55, -.2), (.35, -.05), (.5, .15)], WHITE, 6), ([(.25, -.5), (.15, -.25), (.3, -.1)], WHITE, 6), ([(-.05, .42), (-.05, .78)], C, 9)]
+    elif name == 'scale':       # compare, judge, weigh, choose
+        S += [([(0, -.7), (0, .65)], WHITE, 8), ([(-.4, .7), (.4, .7)], WHITE, 8), ([(-.7, -.45), (.7, -.35)], C, 9),
+              (_arc(-.65, -.1, .25, 0, math.pi, 12), YEL, 8), (_arc(.65, 0, .25, 0, math.pi, 12), MAG, 8)]
+    elif name == 'star':        # famous, best, success
+        S += [([(math.cos(math.pi * (-.5 + .4 * k)) * (.8 if k % 2 == 0 else .35), math.sin(math.pi * (-.5 + .4 * k)) * (.8 if k % 2 == 0 else .35)) for k in range(11)], C, 10)]
+    elif name == 'lamp':        # spotlight: a lamp up left, a beam, a pool of light with a small figure in it
+        S += [(_arc(-.55, -.62, .2, 0, 2 * math.pi, 16), WHITE, 8), ([(-.42, -.5), (-.05, .55)], YEL, 6), ([(-.66, -.45), (-.62, .62)], YEL, 6),
+              (_arc(-.3, .6, .42, 0, 2 * math.pi, 26, .13), YEL, 7), (_arc(-.32, .18, .1, 0, 2 * math.pi, 12), C, 7), ([(-.32, .28), (-.32, .5)], C, 7),
+              ([(-.45, .36), (-.19, .36)], C, 6)] + [([(.1 + .12 * k, -.75 + .1 * k), (.3 + .12 * k, -.85 + .1 * k)], YEL, 5) for k in range(3)]
+    elif name == 'shirt':       # clothes, wearing
+        S += [([(-.3, -.7), (-.8, -.4), (-.6, -.05), (-.42, -.15), (-.42, .72), (.42, .72), (.42, -.15), (.6, -.05), (.8, -.4), (.3, -.7)], C, 10),
+              (_arc(0, -.7, .3, 0, math.pi, 12), WHITE, 7), (_arc(0, .15, .18, 0, 2 * math.pi, 14), YEL, 6)]
     elif name == 'speech':  # speech bubble with a heart inside (compliments, praise, kind words)
         S += [(_arc(0, -.1, .72, math.pi * .62, math.pi * 2.45, 36) + [(-.45, .75), (-.3, .52)], C, 10),
               ([(0, .22), (-.3, -.05)] + _arc(-.15, -.18, .16, math.pi * .85, math.pi * 1.95, 12) + _arc(.15, -.18, .16, math.pi * 1.05, math.pi * 2.15, 12) + [(.3, -.05), (0, .22)], WHITE, 8)]
@@ -761,6 +795,50 @@ ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then
     (r'fire|burn', 'flame'), (r'money|buy|price|cost|gift|sample|spend|rich|happiness', 'coin'),
     (r'friend|group|crowd|stranger|people|team|together|copy|belong|lonel|brave', 'people'),
     (r'idea|creativ|think|curio|decid|choice|brain|mind|focus', 'bulb')]
+
+
+# 2026-12-20 ACT SCENES: words that call an object in ONE sentence (extra objects first, then the topic words)
+ACT_WORDS = [(r'ice\b|icy|freez|frozen', 'thermo'), (r'second|hour|long(er)?\b|length|duration|years? later|lasted', 'hourglass'), (r'half|quarter|percent|majority|most\b|average|twice|double|third', 'chart'),
+             (r'countr|culture|world|nation|global|societ', 'globe'), (r'home|room|house|famil|parent|kitchen', 'house'),
+             (r'doctor|patient|hospital|medic|nurse|surgery|colonoscop|clinic|pain', 'medic'), (r'brain|memor|remember|mind|neuron|recall', 'brain_ic'),
+             (r'compar|judg|weigh|choos|chose|choice|repeat|prefer|pick', 'scale'), (r'famous|celebrit|star\b|singer|success|winner', 'star'),
+             (r'notic|spotted', 'eye'), (r'spotlight|center|centre|attention|onstage', 'lamp'), (r'everyone|everybody|others\b|else\b|strangers?|classmates?|peers?', 'people'), (r'shirt|clothes|dress|outfit|wear|jacket|uniform', 'shirt')] + ICON_WORDS
+
+
+FRAC_WORDS = [(r'nobody|none\b|no one', 0.0), (r'everyone|everybody|all\b', 1.0), (r'half', 0.5), (r'quarter', 0.25), (r'third', 1 / 3),
+              (r'majority|most\b', 0.75), (r'few\b|handful', 2 / 12), (r'twice|double', 1.0)]
+
+
+def act_fraction(text):
+    """A share of people one sentence states (words or N percent): (fraction, the word, label) or None. Only what is said."""
+    low = str(text).lower()
+    m = re.search(r'(\d+(?:\.\d+)?)\s*(?:%|percent)', low)
+    if m and float(m.group(1)) <= 100: return (float(m.group(1)) / 100, m.group(1), m.group(1) + '%')
+    for rx, f in FRAC_WORDS[2:6] + FRAC_WORDS[:2] + FRAC_WORDS[6:]:
+        m = re.search(r'\b((?:about|only|almost|nearly|just|over|under)\s+)?(?:a\s+|one\s+)?(' + rx + ')', low)
+        if m:
+            if f in (0.0, 1.0) and not re.search(r'room|people|students|peers|everyone|everybody|nobody|participants|class', low): continue
+            lab = ((m.group(1) or '') + ('A ' if 'quarter' in m.group(2) or 'third' in m.group(2) else '') + m.group(2)).upper().strip()
+            q = (m.group(1) or '').strip()
+            if q in ('almost', 'nearly') and f == 0.0: f = 1 / 12    # almost nobody: one person
+            if q in ('almost', 'nearly') and f == 1.0: f = 11 / 12   # almost everyone: all but one
+            return (f, m.group(2), lab)
+    return None
+
+
+def act_icons(text, limit=3, avoid=()):
+    """The objects one sentence names, in the order they are said: [(icon, the word that calls it)]. Each icon once."""
+    out, seen = [], set()
+    toks = [w.lower().strip('.,;:!?"\'()\u2019') for w in str(text).split()]
+    for i, w in enumerate(toks):
+        two = w + ' ' + (toks[i + 1] if i + 1 < len(toks) else '')
+        for rx, name in ACT_WORDS:
+            if name in seen: continue
+            if re.match(r'(?:' + rx + ')', w) or re.match(r'(?:' + rx + ')', two):
+                out.append((name, w)); seen.add(name); break
+        if len(out) >= 6: break
+    fresh = out[:1] + [x for x in out[1:] if x[0] not in avoid]   # keep the sentence's first object; do not repeat the others from the scene before
+    return fresh[:limit]
 
 
 def pick_icon(*texts):
@@ -1332,11 +1410,95 @@ def build_story(T, order=None):
         cam['punch'] = [(tc, 0.06), (tsp, 0.06), (tp, 0.14)]; cam['shake'] = [(tp, 1.0)]
 
     for fn, col in ((lab65, YEL), (watched, PURP), (gearup, MAG), (scanner, CYAN), (alarm, MAG), (storm, PURP)): fn.floor = col
+
+    # ACT SCENES (2026-12-20): one scene per middle sentence, drawn from the objects that sentence names (plan.py acts_on).
+    MOODS = (r'fear|sad|bad|worr|pain|shame|embarrass|guilt|lonel|hurt|cry|anger|dark|wrong|less|worse|never|nobody|stress', 'nervous', 'nervous'), \
+            (r'more|best|happ|love|calm|better|gentl|soft|kind|smile|yes|win', 'cheer', 'happy')
+    ACT_COLS = [YEL, CYAN, MAG, GREEN, ORNG, PURP]
+    def make_act(a, n):
+        slot = a['slot']; icons = a['icons'][:3]
+        fr = a.get('fraction')
+        if fr: icons = icons[:2]
+        if fr: lay = {1: [(700, 640, 1.25)], 2: [(420, 600, 1.0), (790, 690, 1.0)]}[len(icons)]
+        else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[len(icons)]
+        def act(ctx, t, cam):
+            t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
+            times = [max(t0 + 0.35 + 0.15 * i, T.w(slot, w) - 0.3) for i, (nm, w) in enumerate(icons)]
+            tip = None
+            for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay)):
+                p = prog(t, times[i], 0.85)
+                if p <= 0: continue
+                if i > 0:   # a light thread links each new object to the one before it
+                    x0, y0, s0 = lay[i - 1]; q = prog(t, times[i] - 0.2, 0.4)
+                    stroke(ctx, [(x0 + (x - x0) * 0.28, y0 + (y - y0) * 0.28), (x0 + (x - x0) * 0.72, y0 + (y - y0) * 0.72)], WHITE, 6, 0.55, q)
+                k = back(min(1.0, p * 1.6)); col = ACT_COLS[(n + i) % len(ACT_COLS)]
+                splat(ctx, x, y, 210 * s, col, min(1.0, p * 2), 31 + n * 7 + i, 0.2)
+                disc(ctx, x, y, 175 * s * k, (0.1, 0.08, 0.24), 0.95); stroke(ctx, circle_pts(x, y, 175 * s * k, 44), WHITE, 7, min(1.0, p * 2))
+                if nm == 'brain_ic':   # the full brain drawing reads better than the small icon
+                    tp, _ = brain(ctx, x, y + 10 * s, 0.62 * s * k, min(1.0, p * 1.15))
+                else: tp = draw_icon(ctx, nm, x, y, 0.95 * s * k, min(1.0, p * 1.15), t)
+                if tp is not None and p < 1: tip = tp
+                if prog(t, times[i] + 0.85, 0.2) > 0: waves(ctx, x, y - 175 * s, t + i, 1, col, 0.5)
+            pose, face = 'point', 'happy'
+            for rx, ps, fc in MOODS:
+                if re.search(rx, txt): pose, face = ps, fc; break
+            idea = re.search(r"\b((?:[a-z]+[ -]){0,2}(?:effect|bias|rule|law|paradox|illusion|fallacy|syndrome|principle))\b", txt)
+            if idea and not fr:   # a named idea is the picture's caption, in big words, as it is said
+                nm_ = idea.group(1).upper(); ti_ = T.w(slot, idea.group(1).split()[0]) - 0.1; pi_ = prog(t, ti_, 0.3)
+                if pi_ > 0:
+                    ctx.set_font_face(FONTFACE); fs_ = 92; ctx.set_font_size(fs_)
+                    while ctx.text_extents(nm_)[4] > 700 and fs_ > 50: fs_ -= 4; ctx.set_font_size(fs_)
+                    ctx.set_font_size(fs_ * back(pi_)); lw = ctx.text_extents(nm_)[4]; yl = lay[-1][1] + 175 * lay[-1][2] + 70
+                    _rrect(ctx, 640 - lw / 2 - 36, yl, lw + 72, 128, 40); rgba(ctx, (0.06, 0.045, 0.15), 0.94); ctx.fill_preserve()
+                    rgba(ctx, MAG, 1); ctx.set_line_width(7); ctx.stroke(); ctx.move_to(640 - lw / 2, yl + 64 + fs_ * 0.34); rgba(ctx, WHITE, 1); ctx.show_text(nm_)
+            elif not fr:   # otherwise each object carries the word that called it
+                for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay)):
+                    pw_ = prog(t, times[i] + 0.5, 0.3)
+                    if pw_ <= 0 or not w: continue
+                    ctx.set_font_face(FONTFACE); ctx.set_font_size(58 * back(pw_)); wl = w.upper(); lw = ctx.text_extents(wl)[4]
+                    yy = y + 175 * s + 30
+                    _rrect(ctx, x - lw / 2 - 24, yy, lw + 48, 84, 28); rgba(ctx, (0.06, 0.045, 0.15), 0.92); ctx.fill()
+                    ctx.move_to(x - lw / 2, yy + 62); rgba(ctx, ACT_COLS[(n + i) % len(ACT_COLS)], 1); ctx.show_text(wl)
+            if fr:   # a share of people: 12 people, the stated share lights up (arms up) as the word is said
+                f, word, lab = fr; tf = T.w(slot, word.split()[0]) - 0.15; k = int(round(12 * f)); pools = bool(re.search(r'spotlight|center|centre|own\b', txt))
+                ps_ = prog(t, max(t0, tf - 0.6), 0.5)
+                if ps_ > 0:
+                    pl = prog(t, tf + 0.1, 0.25)
+                    ctx.set_font_face(FONTFACE); fs_ = 96
+                    ctx.set_font_size(fs_)
+                    while ctx.text_extents(lab)[4] > 860 and fs_ > 50: fs_ -= 4; ctx.set_font_size(fs_)
+                    if pl > 0 and not lab.endswith('%'):   # a percent is already the big number chip
+                        ctx.set_font_size(fs_ * back(pl)); lw = ctx.text_extents(lab)[4]; cxl = 600
+                        _rrect(ctx, cxl - lw / 2 - 36, 925, lw + 72, 128, 40); rgba(ctx, (0.06, 0.045, 0.15), 0.94 * min(1, pl * 2)); ctx.fill_preserve()
+                        rgba(ctx, YEL, min(1, pl * 2)); ctx.set_line_width(7); ctx.stroke()
+                        ctx.move_to(cxl - lw / 2, 989 + fs_ * 0.34); rgba(ctx, YEL, min(1, pl * 2)); ctx.show_text(lab)
+                    for j in range(12):
+                        row, colm = divmod(j, 6); x = 395 + colm * 104 + (52 if row else 0); feet = 1250 + row * 205
+                        lit = j < k and t >= tf + 0.08 * j
+                        if lit and pools:   # the sentence names a spotlight: every lit person stands in a pool of light of their own
+                            stroke(ctx, _arc(x, feet + 4, 50, 0, 2 * math.pi, 20, 13), YEL, 6, 0.9); stroke(ctx, [(x - 30, feet - 230), (x - 48, feet)], YEL, 3, 0.4); stroke(ctx, [(x + 30, feet - 230), (x + 48, feet)], YEL, 3, 0.4)
+                        if lit: buddy(ctx, x, feet, 0.58, ACT_COLS[j % len(ACT_COLS)], t, j, 'happy', 'wave' if pools else 'up', 1.0)
+                        else:
+                            g = (0.32, 0.3, 0.42); q = min(1.0, ps_ * 1.5)
+                            stroke(ctx, circle_pts(x, feet - 150, 24, 18), g, 7, q); stroke(ctx, _arc(x, feet - 40, 48, math.pi, 2 * math.pi, 14), g, 8, q)
+                            stroke(ctx, [(x - 48, feet - 40), (x + 48, feet - 40)], g, 6, q)
+                    if k and tf <= t < tf + 0.9: cam.setdefault('punch', [])
+                pose = 'point'
+            if idea and not fr: pose = 'proud'   # arms in: the caption runs under the picture
+            mx = 150 if len(icons) != 1 else 170
+            if idea and not fr: mx = 125
+            mo(ctx, mx if not fr else 135, 1500, 0.95 if not fr else 0.8, POSES[pose], face, GREEN, t, look=0.6)
+            if tip is not None: pen_tip(ctx, tip, YEL)
+            cam['punch'] = [(tm, 0.05) for tm in times]
+        act.floor = ACT_COLS[n % len(ACT_COLS)]
+        return act
     l = {k: v + 0.5 for k, v in T.vis.items()}   # drawings start 0.5 s before the cut, so a new page is never empty
     topic.floor = MAG
     fns = {'stage': stage, 'topic': topic, 'lab65': lab65, 'watched': watched, 'gearup': gearup, 'scanner': scanner, 'alarm': alarm,
            'storm': storm, 'finale': finale}
-    order = [k for k in (order or DEFAULT_ORDER) if all(x in T.slots for x in SCENE_SLOTS[k])]
+    for n, a in enumerate(ACTS):
+        fns[a['scene']] = make_act(a, n); SCENE_SLOTS[a['scene']] = [a['slot']]
+    order = [k for k in (order or DEFAULT_ORDER) if k in SCENE_SLOTS and all(x in T.slots for x in SCENE_SLOTS[k])]
     trs = ['flip', 'whip', 'dive']
     for i, k in enumerate(order):
         t0 = 0.0 if i == 0 else l[SCENE_SLOTS[k][0]]
@@ -1379,7 +1541,7 @@ def floor(ctx, t, col=PURP):
 def render_scene(fn, t, cam):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
     if getattr(fn, 'floor', False): floor(ctx, t, fn.floor)
-    PROP['on'] = fn.__name__ not in ('stage', 'topic', 'finale', 'scanner')   # scanner: Mo lies down, the badge would cover his face
+    PROP['on'] = fn.__name__ not in ('stage', 'topic', 'finale', 'scanner', 'act')   # scanner: Mo lies down, the badge would cover his face
     fn(ctx, t, cam)
     if TOPIC['icon'] and fn.__name__ in ('gearup', 'alarm'):   # v3.2: scenes without Mo still show the story's object
         bx, by = 870, 1290; k = 1 + 0.06 * math.sin(t * 4)
@@ -1445,6 +1607,7 @@ def main(voice_dir, out_mp4, cfg_path=None):
     tail = 2.3
     total = T.end_voice + tail
     TOPIC['icon'] = cfg.get('icon')
+    ACTS[:] = cfg.get('acts') or []
     global BG0, BG1
     if os.environ.get('ML_OPEN_VARY', '1') == '1':   # owner 2026-12-14: a different first picture in every video
         OPEN.update(choose_opening(cfg.get('title', ''))); BG0, BG1 = OPEN_PALETTES[OPEN['pal']]

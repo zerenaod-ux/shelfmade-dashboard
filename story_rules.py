@@ -189,15 +189,23 @@ def match_claim(c, fetch=_get):
     if not sur or not yr: return False, 'no who or no year'
     if len(topic) < 2: return False, 'claim text too thin to check'
     need = 3 if len(topic) >= 4 else 2   # a real source shares at least 3 of the claim's topic words
-    base = 'https://api.openalex.org/works?per-page=25&select=title,publication_year,authorships,abstract_inverted_index&filter=publication_year:%d-%d' % (yr[0], yr[1])
-    queries = [sur[0] + ' ' + ' '.join(_qwords(c.get('claim', ''), 3)), sur[0] + ' ' + ' '.join(_qwords(c.get('claim', ''), 1)), sur[0]]
-    for q in queries:
-        for w in (fetch(base + '&search=' + urllib.parse.quote(q)).get('results') or []):
+    base = 'https://api.openalex.org/works?per-page=50&select=title,publication_year,authorships,abstract_inverted_index&filter=publication_year:%d-%d,raw_author_name.search:%s' % (yr[0], yr[1], urllib.parse.quote(sur[0]))
+    for extra in ['', ',title_and_abstract.search:' + urllib.parse.quote(' '.join(_qwords(c.get('claim', ''), 1)))]:
+        for w in (fetch(base + extra).get('results') or []):
             names = ' '.join((a.get('author') or {}).get('display_name', '') + ' ' + ' '.join(i.get('display_name', '') for i in (a.get('institutions') or []))
                              for a in (w.get('authorships') or [])).lower()
             if not any(s in names for s in sur): continue
             shared = topic & _words((w.get('title') or '') + ' ' + _abstract(w.get('abstract_inverted_index')))
             if len(shared) >= need: return True, 'paper: %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
+    # second paper index (Semantic Scholar, free): same test, author + year + topic words in title or abstract
+    try:
+        s2 = fetch('https://api.semanticscholar.org/graph/v1/paper/search?limit=20&fields=title,abstract,authors,year&year=%d-%d&query=%s'
+                   % (yr[0], yr[1], urllib.parse.quote(sur[0] + ' ' + ' '.join(_qwords(c.get('claim', ''), 3)))))
+        for w in (s2.get('data') or []):
+            names = ' '.join(a.get('name', '') for a in (w.get('authors') or [])).lower()
+            if any(s in names for s in sur) and len(topic & _words('%s %s' % (w.get('title') or '', w.get('abstract') or ''))) >= need:
+                return True, 'paper: %s (%s)' % ((w.get('title') or '')[:80], w.get('year'))
+    except Exception: pass   # a busy second index is not a verdict; OpenAlex and Wikipedia still decide
     # history facts and institutions: a Wikipedia article must carry the year, the who and 2 topic words in its snippet or title
     y0 = str(c.get('year', ''))[:4]
     wurl = 'https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=5&srsearch=' + urllib.parse.quote('%s %s %s' % (who, y0, ' '.join(sorted(topic)[:4])))
