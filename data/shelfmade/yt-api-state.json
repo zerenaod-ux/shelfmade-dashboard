@@ -121,14 +121,6 @@
    "lufs_before": -14.2,
    "lufs_after": -14.2
   },
-  "gh697-youtube": {
-   "video": "bb7YU5BX-ZU",
-   "due": "2026-12-27T03:00:00.000Z",
-   "title": "Allen: Thought Shapes Destiny \ud83c\udf1f",
-   "by": "youtube-api",
-   "lufs_before": -14.3,
-   "lufs_after": -14.3
-  },
   "gh699-youtube": {
    "video": "klvOYpMxxPU",
    "due": "2026-12-28T03:00:00.000Z",
@@ -306,6 +298,17 @@
    "parked_at": "2026-12-20T13:42:57Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "2026-12-20: same title and book as gh661 (public 2026-12-19); built because the topic history lost repeats (fixed the same day). Not old style. Kept private on YouTube, not deleted."
+  },
+  "gh697-youtube": {
+   "video": "bb7YU5BX-ZU",
+   "title": "Allen: Thought Shapes Destiny \ud83c\udf1f",
+   "by": "youtube-api",
+   "lufs_before": -14.3,
+   "lufs_after": -14.3,
+   "was_due": "2026-12-27T03:00:00.000Z",
+   "parked_at": "2026-12-20T14:25:16Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "near repeat: third James Allen thought-shapes-life Short in 5 days (gh680, gh687 on Dec 22); replaced by a new build"
   }
  }
 }
