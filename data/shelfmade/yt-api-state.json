@@ -129,14 +129,6 @@
    "lufs_before": -14.2,
    "lufs_after": -14.2
   },
-  "gh701-youtube": {
-   "video": "qiMtngm9cLc",
-   "due": "2026-12-27T03:00:00.000Z",
-   "title": "Epictetus: Control What You Can \ud83d\udddd",
-   "by": "youtube-api",
-   "lufs_before": -14.2,
-   "lufs_after": -14.2
-  },
   "gh702-youtube": {
    "video": "b22lrM3NT0Q",
    "due": "2026-12-28T18:00:00.000Z",
@@ -325,6 +317,17 @@
    "parked_at": "2026-12-20T14:25:16Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "near repeat: third James Allen thought-shapes-life Short in 5 days (gh680, gh687 on Dec 22); replaced by a new build"
+  },
+  "gh701-youtube": {
+   "video": "qiMtngm9cLc",
+   "title": "Epictetus: Control What You Can \ud83d\udddd",
+   "by": "youtube-api",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "was_due": "2026-12-27T03:00:00.000Z",
+   "parked_at": "2026-12-20T14:37:51Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "repeat: same claim as the posted Epictetus: Control What You Can (issue 661, Dec 17); title check missed it (emoji differed), fixed"
   }
  }
 }
