@@ -82,6 +82,10 @@ class HowItTicksSystem(unittest.TestCase):
         self.assertEqual((c['pk']['publish']['youtube']['parked'], c['pk']['problems']), (True, []))
         self.assertTrue(all('two films in one YouTube slot' in c[t]['problems'][0] for t in ('s1', 's2')))
 
+    def test_empty_to_park_list_does_not_crash(self):   # 2026-12-20: a hand edit wrote [] and the status job died (run 50670287723)
+        root, ce = make(queue=[{'topic': 'pen', 'tag': 'f1', 'delivered': True}], videos=[vid('f1')], api={'done': {}, 'to_park': []})
+        self.assertEqual(list(C.build(root, ce, NOW)), ['f1'])
+
     def test_status_red_only_for_today_or_tomorrow(self):
         now = datetime.datetime(2026, 12, 19, 23, 0, tzinfo=UTC)
         full = {t: card(t, d) for t, d in (('a', '2026-12-19T18:30:00.000Z'), ('b', '2026-12-19T22:30:00.000Z'), ('c', '2026-12-20T18:30:00.000Z'),

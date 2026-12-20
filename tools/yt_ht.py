@@ -198,7 +198,8 @@ def replace(access, state, pairs):
         res = upload(access, url, rec['title'], rec['due']); new_id = res.get('id')
         if not new_id: print('REPLACE FAILED, no id returned, old booking untouched:', tag); continue
         old = rec['video']
-        state.setdefault('to_park', {})[old] = {'tag': tag, 'title': rec['title'], 'was_due': rec['due'], 'why': 'replaced by ' + new_id + ' (Bella voice, louder file)'}
+        if not state.get('to_park'): state['to_park'] = {}   # 2026-12-20: a hand edit left an empty list here; list[old] = ... would crash AFTER the upload
+        state['to_park'][old] = {'tag': tag, 'title': rec['title'], 'was_due': rec['due'], 'why': 'replaced by ' + new_id + ' (Bella voice, louder file)'}
         state['done'][tag] = dict(rec, video=new_id, swapped_from=old, voice='bella', sound='loud')
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('REPLACED', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'must be parked in Studio')

@@ -44,7 +44,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
+      # 2026-12-20: without ref, a run that WAITED in the queue checks out master as it was when it was asked for. Run
+      # 50645706129 waited 92 minutes, so storybook-history.json was old, the push hit a merge conflict, the story file
+      # never reached the repo and Kaggle got a 404. ref: master reads the branch as it is when the run really starts.
       - uses: actions/checkout@v4
+        with: {ref: master}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: |

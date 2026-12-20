@@ -1,6 +1,11 @@
 """Act scenes (2026-12-20): each middle sentence is drawn from its own objects; off unless asked, so the old look is unchanged."""
 import sys, json, pathlib, os
 ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT / 'mindlore_creative'))
+import unittest
+try:
+    import numpy, cv2, cairocffi  # noqa: F401  (render.py draws with them)
+except ImportError as e:   # 2026-12-20: the status job has no drawing libraries; this import turned it red before it read one card
+    raise unittest.SkipTest('drawing libraries not installed here: %s' % e)
 import plan, render
 
 STORY = json.loads((ROOT / 'systems/mindlore/test-stories/st-261220-spotl.json').read_text())

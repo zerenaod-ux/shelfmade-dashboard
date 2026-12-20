@@ -113,7 +113,7 @@ def build(root, ce, now=None, rules=None):
     for c in cards.values():
         y = c['publish']['youtube']
         if c['kind'] == 'short' and y['booked'] and y['slot'] and not y['public']: slots.setdefault(y['slot'], []).append(c['id'])
-    for old, rec in api.get('to_park', {}).items():   # an old video that still holds its slot until it is set to Private
+    for old, rec in (api.get('to_park') or {}).items():   # an old video that still holds its slot until it is set to Private
         if (rec.get('was_due') or '')[:19] > now: slots.setdefault(rec['was_due'], []).append('old video %s' % old)
     for due, ids in slots.items():
         if len(ids) > 1:
