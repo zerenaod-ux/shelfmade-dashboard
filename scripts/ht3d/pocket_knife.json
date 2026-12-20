@@ -9,27 +9,27 @@
   },
   {
    "action": "fail_fold",
-   "say": "But push on the blade while cutting, and it folds right back toward your fingers."
+   "say": "But push on the blade while cutting, and it folds right back toward your fingers. The same pivot that lets it open lets it close."
   },
   {
    "action": "wedge",
-   "say": "So you jam a little wedge behind the blade."
+   "say": "So you jam a little wedge behind the blade. Now the blade has something solid to lean on."
   },
   {
    "action": "fail_lost",
-   "say": "But it falls out and gets lost the first day."
+   "say": "But it falls out and gets lost the first day. A lock has to be part of the knife."
   },
   {
    "action": "liner",
-   "say": "So you cut a strip into the steel liner inside the handle and bend it inward a little."
+   "say": "So you cut a strip into the steel liner inside the handle and bend it inward a little. It works like a flat spring, pressing on the folded blade."
   },
   {
    "action": "snap",
-   "say": "When the blade opens, the strip springs sideways and slides in right behind it."
+   "say": "When the blade opens, the strip springs sideways and slides in right behind it. Click."
   },
   {
    "action": "lock",
-   "say": "Now pushing the blade just pushes on the strip. It can't fold. That's a liner lock."
+   "say": "Now pushing the blade just pushes on the strip. It can't fold. The strip takes the push along its length. That's a liner lock."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A liner lock knife has a section of the steel handle liner cut and bent inward to act as a leaf spring. When the blade swings fully open, the spring arm moves sideways behind the blade's tang, so any closing force presses against the end of the liner instead of folding the blade. Pushing the liner aside releases it. Built from zero: blade, pivot, handle, bent liner spring.\n\nSources:\nWikipedia, Liner lock: https://en.wikipedia.org/wiki/Liner_lock\nWikipedia, Pocketknife (locking blades): https://en.wikipedia.org/wiki/Pocketknife\n\n#HowItTicks #pocketknife #engineering #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 113 -> 161 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 33 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

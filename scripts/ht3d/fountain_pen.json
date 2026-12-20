@@ -13,11 +13,11 @@
   },
   {
    "action": "slit",
-   "say": "So you cut a hair-thin slit in the tip. Ink loves to creep into tiny gaps."
+   "say": "So you cut a hair-thin slit in the tip. Ink loves to creep into tiny gaps. The same way water climbs up a paper towel."
   },
   {
    "action": "fail_dry",
-   "say": "But after one line it dries up. The ink in the tank won't come out."
+   "say": "But after one line it dries up. The ink in the tank won't come out. Like juice stuck in a straw with your finger over the top."
   },
   {
    "action": "air",
@@ -25,11 +25,11 @@
   },
   {
    "action": "feed",
-   "say": "Now the ink crawls down a thin channel, only when paper pulls it from the slit."
+   "say": "Now the ink crawls down a thin channel, only when paper pulls it from the slit. Lift the pen, and the ink stops and waits."
   },
   {
    "action": "write",
-   "say": "Smooth line, no blob. That's capillary action."
+   "say": "Smooth line, no blob. Tiny gaps pull the ink along with no pump at all. That's capillary action."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A fountain pen's feed sits under the nib and has thin channels that move ink to the nib slit by capillary action. As ink leaves, air enters the reservoir through an air channel to replace it, so ink only flows when the paper draws it from the slit; surface tension keeps it from simply pouring out. Built from zero: reservoir, nib, slit, air channel, feed.\n\nSources:\nExplain that Stuff, How fountain pens work: https://www.explainthatstuff.com/how-fountain-pens-work.html\nWikipedia, Fountain pen: https://en.wikipedia.org/wiki/Fountain_pen\n\n#HowItTicks #fountainpen #capillary #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

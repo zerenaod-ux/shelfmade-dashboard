@@ -13,23 +13,23 @@
   },
   {
    "action": "drum",
-   "say": "So you run the cables up to drums on a steel shaft above the door."
+   "say": "So you run the cables up to drums on a steel shaft above the door. The drums wind up the cable like a fishing reel, and the door rises."
   },
   {
    "action": "fail_slam",
-   "say": "But the moment you let go, the door slams back down."
+   "say": "But the moment you let go, the door slams back down. The drums spin freely, so nothing holds the weight."
   },
   {
    "action": "spring",
-   "say": "So you slide a big coil spring over the shaft and wind it up tight."
+   "say": "So you slide a big coil spring over the shaft and wind it up tight. Now the spring tries to turn the shaft."
   },
   {
    "action": "balance",
-   "say": "The twisted spring pulls the cables up, almost exactly as hard as the door pulls down."
+   "say": "The twisted spring pulls the cables up, almost exactly as hard as the door pulls down. Like two matched kids on a seesaw."
   },
   {
    "action": "lift",
-   "say": "Now one hand lifts it, and it stays put. That's a torsion spring."
+   "say": "Now one hand lifts it, and it stays put. As the door rises, the spring unwinds and helps. That's a torsion spring."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "Overhead garage doors are counterbalanced. Torsion springs on a shaft above the door are wound so they store energy; cables run from cable drums on the shaft to the bottom of the door. The spring's torque nearly balances the door's weight, so it can be lifted by hand or a small opener and stays put part-way. Wound springs store a lot of energy, so adjusting them is a job for a technician. Built from zero: door, cables, drums, spring.\n\nSources:\nEngineer Fix, How a garage door spring works: https://engineerfix.com/how-a-garage-door-spring-works/\nWikipedia, Garage door (counterbalance springs): https://en.wikipedia.org/wiki/Garage_door\n\n#HowItTicks #garagedoor #springs #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 111 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 32 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

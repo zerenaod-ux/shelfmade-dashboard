@@ -9,23 +9,23 @@
   },
   {
    "action": "fail_still",
-   "say": "But the motor spins smooth and perfectly balanced. Nothing shakes at all."
+   "say": "But the motor spins smooth and perfectly balanced. Nothing shakes at all. Every bit of the disc is cancelled by a bit on the other side."
   },
   {
    "action": "weight",
-   "say": "So you stick a weight on the shaft, all on one side."
+   "say": "So you stick a weight on the shaft, all on one side. Like a washing machine with wet towels all on one side."
   },
   {
    "action": "fail_wild",
-   "say": "But too heavy, and the whole phone hops across the table."
+   "say": "But too heavy, and the whole phone hops across the table. The big weight tugs so hard it drags the phone along."
   },
   {
    "action": "small",
-   "say": "So you make the weight tiny, and spin it really fast."
+   "say": "So you make the weight tiny, and spin it really fast. A small weight pulls gently, so the phone only trembles."
   },
   {
    "action": "buzz",
-   "say": "Every turn, the lopsided weight yanks the phone one way, then the other. Thousands of times a minute."
+   "say": "Every turn, the lopsided weight yanks the phone one way, then the other. Thousands of times a minute. The motor holds the weight, so it gets tugged too."
   },
   {
    "action": "feel",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "Many phones and game controllers vibrate using an eccentric rotating mass motor: a small DC motor with an off-centre weight on its shaft. As it spins, the unbalanced weight pulls the motor and the device back and forth on every turn, producing vibration. Many newer phones use a linear resonant actuator instead, which shakes a mass back and forth on a spring. Built from zero: motor, off-centre weight, spin.\n\nSources:\nSamMobile, How do phone vibration motors work: https://www.sammobile.com/news/how-do-phone-vibration-motors-work/\nWikipedia, Vibrating alert: https://en.wikipedia.org/wiki/Vibrating_alert\n\n#HowItTicks #phone #vibration #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 100 -> 156 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 29 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

@@ -9,7 +9,7 @@
   },
   {
    "action": "fail_pull",
-   "say": "But your grip slides right off. The teeth hold on way harder than you can pull."
+   "say": "But your grip slides right off. The teeth hold on way harder than you can pull. They are bent tight under a glass rim."
   },
   {
    "action": "bar",
@@ -25,7 +25,7 @@
   },
   {
    "action": "lever",
-   "say": "Now the cap top is the pivot. Your hand moves far, the lip moves a tiny bit, with way more force."
+   "say": "Now the cap top is the pivot. Your hand moves far, the lip moves a tiny bit, with way more force. Like prying a paint can open with a screwdriver."
   },
   {
    "action": "pop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A bottle opener is a lever. The lip hooks under the edge of the crimped crown cap while the opener rests on the cap top, which becomes the pivot. A long handle and a short distance to the lip multiply your force, enough to bend the cap's crimped teeth open. Built from zero: cap, bar, lip, pivot, handle.\n\nSources:\nWikipedia, Bottle opener: https://en.wikipedia.org/wiki/Bottle_opener\nWikipedia, Bottle cap (crown cork, 21 flutes): https://en.wikipedia.org/wiki/Bottle_cap\nWikipedia, Lever: https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #bottleopener #lever #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 133 -> 150 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 39 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

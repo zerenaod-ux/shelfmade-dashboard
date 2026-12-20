@@ -9,27 +9,27 @@
   },
   {
    "action": "fail_wind",
-   "say": "But let go and the wind blows everything away. Nothing squeezes."
+   "say": "But let go and the wind blows everything away. Nothing squeezes. The sticks only pinch while your fingers do."
   },
   {
    "action": "band",
-   "say": "So you wrap a rubber band around the tips."
+   "say": "So you wrap a rubber band around the tips. It squeezes the two sticks together all day."
   },
   {
    "action": "fail_band",
-   "say": "But now you can't open it. And the band snaps in the sun."
+   "say": "But now you can't open it. And the band snaps in the sun. Sunlight makes rubber dry and brittle."
   },
   {
    "action": "spring",
-   "say": "So you add a coil of steel wire in the middle with two arms, one pressing on each stick."
+   "say": "So you add a coil of steel wire in the middle with two arms, one pressing on each stick. The coil is also the pivot the sticks rock on."
   },
   {
    "action": "lever",
-   "say": "Squeeze the back ends, the coil winds tighter and the front opens."
+   "say": "Squeeze the back ends, the coil winds tighter and the front opens. Each stick rocks like a seesaw."
   },
   {
    "action": "grip",
-   "say": "Let go, the coil unwinds and clamps the jaws shut. That's a torsion spring."
+   "say": "Let go, the coil unwinds and clamps the jaws shut. It keeps pushing all day, so the shirt stays on in the wind. That's a torsion spring."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A spring clothespin is two levers sharing a pivot formed by a coiled steel torsion spring. Squeezing the handles twists the coil tighter and opens the jaws; releasing them lets the stored twist push the jaws closed, so the pin clamps on its own. Built from zero: sticks, line, coil spring, lever.\n\nSources:\nWikipedia, Clothes peg: https://en.wikipedia.org/wiki/Clothes_peg\nWikipedia, Torsion spring: https://en.wikipedia.org/wiki/Torsion_spring\n\n#HowItTicks #clothespin #spring #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 105 -> 156 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 30 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

@@ -9,15 +9,15 @@
   },
   {
    "action": "fail_tangle",
-   "say": "But now the rope is hanging loose, all tangled on the ground."
+   "say": "But now the rope is hanging loose, all tangled on the ground. You would have to wind it back by hand every time."
   },
   {
    "action": "spring",
-   "say": "So you put a flat coiled spring inside the pulley. Pulling winds it up."
+   "say": "So you put a flat coiled spring inside the pulley. Pulling winds it up. Like the spring inside a tape measure."
   },
   {
    "action": "rewind",
-   "say": "Let go and the spring unwinds, sucking the rope right back in."
+   "say": "Let go and the spring unwinds, sucking the rope right back in. It turns the pulley backward and wraps the rope around it."
   },
   {
    "action": "fail_drag",
@@ -25,11 +25,11 @@
   },
   {
    "action": "pawls",
-   "say": "So you add little hooks that swing out when you pull, and grab a cup on the engine."
+   "say": "So you add little hooks that swing out when you pull, and grab a cup on the engine. Now your pull turns the engine."
   },
   {
    "action": "free",
-   "say": "Engine runs, the hooks fall back, and the pulley sits still. That's a recoil starter."
+   "say": "Engine runs, the hooks fall back, and the pulley sits still. The engine spins on its own. That's a recoil starter."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A recoil (pull) starter has a rope wound on a pulley with a flat coiled recoil spring inside. Pulling the rope spins the pulley and winds the spring; pawls or dogs move out and engage a cup on the engine's flywheel to crank it. When you let go, the spring rewinds the rope, and once the engine runs faster than the pulley the pawls disengage so the starter stays still. Built from zero: pulley, rope, recoil spring, pawls.\n\nSources:\nEngineer Fix, What is a recoil start: https://engineerfix.com/what-is-a-recoil-start-and-how-does-it-work/\nWikipedia, Rope start: https://en.wikipedia.org/wiki/Rope_start\n\n#HowItTicks #lawnmower #engine #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }

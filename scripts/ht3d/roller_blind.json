@@ -9,15 +9,15 @@
   },
   {
    "action": "fail_drop",
-   "say": "But let go and it unrolls all the way to the floor."
+   "say": "But let go and it unrolls all the way to the floor. Nothing holds the tube, so the weight of the fabric keeps it turning."
   },
   {
    "action": "spring",
-   "say": "So you hide a long spring inside the tube. Pulling down winds it tighter."
+   "say": "So you hide a long spring inside the tube. Pulling down winds it tighter. Like winding up a toy car."
   },
   {
    "action": "fail_snap",
-   "say": "But now it shoots straight back up the moment you let go. Bang."
+   "say": "But now it shoots straight back up the moment you let go. Bang. The wound spring rolls the fabric up all at once."
   },
   {
    "action": "pawl",
@@ -25,7 +25,7 @@
   },
   {
    "action": "hold",
-   "say": "Now let go gently, the latch catches, and the blind stays put."
+   "say": "Now let go gently, the latch catches, and the blind stays put. The spring is still wound tight, but it can't turn the tube."
   },
   {
    "action": "tug",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "A spring roller blind has a coiled spring inside the roller that winds tighter as the blind is pulled down. A pawl on the end of the roller drops into ratchet notches when the roller turns slowly, holding the blind in place. A quick tug spins the roller fast enough that centrifugal effect keeps the pawl away from the notches, so the spring rolls the blind up. Built from zero: roller, spring, pawl, ratchet.\n\nSources:\nEngineer Fix, How pull-down window shades work: https://engineerfix.com/how-do-pull-down-window-shades-work/\nWikipedia, Window blind: https://en.wikipedia.org/wiki/Window_blind\n\n#HowItTicks #rollerblind #ratchet #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 118 -> 159 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
 }
