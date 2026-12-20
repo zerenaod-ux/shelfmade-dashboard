@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261220-562de",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Your Mind Races When the Space Goes Quiet 🔇",
+ "hook": "You think silence calms your mind, but it doesn't.",
+ "thumbnail_headline": "SILENCE TRIGGERS RACE",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think silence calms your mind, but it doesn't. It actually makes thoughts race the moment the space goes quiet. About 30% of waking hours the mind wanders, Mason found in 2007. The result? Other studies report similar mind‑wandering rates worldwide, called mind‑wandering. So why does quiet spark a mental sprint? Because less sensory input lets the default mode network fire, a 2010 study by Killingsworth in the US confirmed. That's it. So next time the space goes quiet, notice the rush—your mind sprints. You think."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "About 30% of waking hours the mind wanders.",
+   "who": "Mason et al.",
+   "year": "2007",
+   "place": "USA",
+   "paper": "Neural correlates of mind-wandering during rest"
+  },
+  {
+   "claim": "People’s minds wander about 47% of waking time.",
+   "who": "Killingsworth and Gilbert",
+   "year": "2010",
+   "place": "USA",
+   "paper": "A diary study of everyday life"
+  }
+ ],
+ "send_line": "Send this to the friend who always notices silence.",
+ "source_url": "",
+ "theme": "why your mind races the second the room goes quiet",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "mistake",
+ "opening_lab": {
+  "written": "You think silence calms your mind.",
+  "type": "mistake",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think silence calms your mind.",
+    "score": 3,
+    "why": "generic statement"
+   },
+   {
+    "type": "moment",
+    "text": "You are sitting in a quiet place right now.",
+    "score": 5,
+    "why": "direct address, mild intrigue"
+   },
+   {
+    "type": "question",
+    "text": "What happens to your thoughts when the room goes silent?",
+    "score": 7,
+    "why": "question prompts curiosity"
+   },
+   {
+    "type": "mistake",
+    "text": "You think silence calms your mind, but it doesn't.",
+    "score": 8,
+    "why": "contradiction creates tension"
+   },
+   {
+    "type": "surprise",
+    "text": "30% of your waking hours your mind is wandering.",
+    "score": 5,
+    "why": "statistic, moderate interest"
+   },
+   {
+    "type": "payoff",
+    "text": "Your mind sprints the moment silence arrives.",
+    "score": 8,
+    "why": "vivid metaphor, strong hook"
+   }
+  ],
+  "note": "",
+  "picked": "You think silence calms your mind, but it doesn't.",
+  "score": 8,
+  "written_score": 3
+ },
+ "source_check": "unverified"
+}

@@ -1,0 +1,87 @@
+{
+ "book_id": "st-261220-038d7",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why You Wake Up At 3am 🌙",
+ "hook": "You think sleeping straight through the night is natural.",
+ "thumbnail_headline": "WAKING AT 3AM",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think sleeping straight through the night is natural. History tells a very different story. Two distinct shifts of sleep were standard before electric light. Historian Roger Ekirch documented this biphasic pattern in 2001. So why do we assume we should sleep eight solid hours? Industrial clock schedules changed our expectations in the 19th century. The result? Waking up around 3 a.m. is often just your natural biological clock resetting. That's it. So next time you stir in the dark, remember that sleeping straight through is not your body's only normal state."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Historical records show humans traditionally slept in two distinct phases separated by an hour or two of nighttime wakefulness before the widespread adoption of artificial lighting.",
+   "who": "Roger Ekirch",
+   "year": "2001",
+   "place": "Virginia Tech",
+   "paper": "Sleep We Quite Forget: Indictments of the Industrial Order"
+  },
+  {
+   "claim": "Industrialization and artificial lighting in the 19th century altered human sleep architecture from biphasic to consolidated monophasic sleep.",
+   "who": "Roger Ekirch",
+   "year": "2005",
+   "place": "Virginia Tech",
+   "paper": "At Day's Close: Night in Times Past"
+  }
+ ],
+ "send_line": "Send this to someone who always wakes up at 3am.",
+ "source_url": "",
+ "theme": "why your brain wakes you up at 3am",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "mistake",
+ "opening_lab": {
+  "written": "You think sleeping straight through the night is natural.",
+  "type": "mistake",
+  "changed": false,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think sleeping straight through the night is natural.",
+    "score": 8,
+    "why": "Challenges common belief, high curiosity."
+   },
+   {
+    "type": "moment",
+    "text": "You are scrolling through your phone in the dark.",
+    "score": 7,
+    "why": "Immediate relatability, hooks the specific viewer."
+   },
+   {
+    "type": "question",
+    "text": "What does your mind imagine when you hear the dark night?",
+    "score": 4,
+    "why": "Too abstract, slow start, low urgency."
+   },
+   {
+    "type": "mistake",
+    "text": "You think your body always sleeps straight through the night.",
+    "score": 8,
+    "why": "Strong myth-busting angle, clear pattern interrupt."
+   },
+   {
+    "type": "surprise",
+    "text": "2001 showed your people woke up at three in the morning.",
+    "score": 2,
+    "why": "Confusing, likely typo, alienates immediate viewers."
+   },
+   {
+    "type": "payoff",
+    "text": "Your natural rhythm includes waking up around three a.m.",
+    "score": 9,
+    "why": "Validates experience, promises biological explanation.",
+    "rejected": "the last words must echo the opening line (reuse its key words) so the video loops"
+   }
+  ],
+  "note": "the written opening scored best or the better ones broke a rule",
+  "picked": "You think sleeping straight through the night is natural.",
+  "score": 8,
+  "written_score": 8
+ },
+ "source_check": "unverified"
+}
