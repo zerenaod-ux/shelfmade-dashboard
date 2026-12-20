@@ -28,6 +28,14 @@ import os
 # the same treatment: speed 0.90, pitch up 3%, presence lift, light compression, steady flow.
 # Parked: the Adam + Fenrir mix (HT3D_VOICE='am_adam:0.65+am_fenrir:0.35'), Adam alone, and af_heart.
 VOICE = os.environ.get('HT3D_VOICE', 'af_bella')
+# 2026-12-20 1:52 PM CT owner REVERSED Bella: ShelfMade back to the Microsoft Andrew voice ("Bella is very not interesting,
+# Andrew is more interesting"), then "Yeah, even in How It Ticks". So the default engine is edge-tts Andrew with Bella's
+# treatment (faster rate, the same brightness chain below, steady flow; the film is raised to -14 LUFS by ht3d_mux).
+# Bella is PARKED, not deleted: HT3D_ENGINE=kokoro brings her back, and she is the automatic fallback when the
+# Microsoft service fails, so a render is never lost to a voice problem.
+ENGINE = os.environ.get('HT3D_ENGINE', 'edge')
+EDGE_VOICES = ('en-US-AndrewMultilingualNeural', 'en-US-AndrewNeural')
+EDGE_RATE = int(os.environ.get('HT3D_EDGE_RATE', '20'))   # percent faster than normal, same as ShelfMade
 SPEED = float(os.environ.get('HT3D_SPEED', '0.90'))   # measured on click_pen with Adam alone: 0.86 = 3.25 words a second, 0.78 = 2.74
 FX = os.environ.get('HT3D_FX', '1') != '0'
 FX_CHAIN = ('asetrate=24000*1.03,aresample=24000,atempo=1/1.03,equalizer=f=3200:t=q:w=1.0:g=3.5,'
@@ -75,16 +83,47 @@ def flow(a, sr):
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
 
 
+def edge_say(text, sr=24000):
+    """Andrew (free edge-tts) -> float32 at sr. Retries; raises if Microsoft gives no audio."""
+    import asyncio, subprocess, time, edge_tts
+    async def one(v):
+        c = edge_tts.Communicate(text, v, rate='%+d%%' % EDGE_RATE, pitch='+2Hz'); b = bytearray()
+        async for ch in c.stream():
+            if ch['type'] == 'audio': b += ch['data']
+        if not b: raise RuntimeError('no audio')
+        return bytes(b)
+    last = None
+    for a in range(5):
+        for v in EDGE_VOICES:
+            try:
+                mp3 = asyncio.run(one(v))
+                r = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-ar', str(sr), '-ac', '1', '-f', 'f32le', 'pipe:1'], input=mp3, capture_output=True, check=True)
+                return np.frombuffer(r.stdout, np.float32).copy()
+            except Exception as e: last = e
+        time.sleep(3 + 6 * a)
+    raise RuntimeError('edge voice failed: ' + str(last)[:200])
+
+
 def main(script, out, assets=None):
     sc = json.loads(Path(script).read_text()); BEATS = [(b['action'], b['say']) for b in sc['beats']]; TITLE = sc.get('title', '')
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     assets = Path(assets or out); assets.mkdir(parents=True, exist_ok=True)
-    for name in ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin"):
-        if not (assets / name).is_file():
-            urllib.request.urlretrieve(BASE + name, assets / name)
-    from kokoro_onnx import Kokoro
-    k = Kokoro(str(assets / "kokoro-v1.0.int8.onnx"), str(assets / "voices-v1.0.bin"))
-    VOICE = voice_of(k, globals()['VOICE'])
+    engine = ENGINE
+    if engine == 'edge':
+        try: edge_say('Okay.')
+        except Exception as e:
+            print('ANDREW VOICE FAILED, using the parked Bella voice for this film:', str(e)[:200], flush=True); engine = 'kokoro'
+    K = {}
+    def speak(text):
+        if engine == 'edge': return edge_say(text), 24000
+        if not K:
+            for name in ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin"):
+                if not (assets / name).is_file():
+                    urllib.request.urlretrieve(BASE + name, assets / name)
+            from kokoro_onnx import Kokoro
+            K['k'] = Kokoro(str(assets / "kokoro-v1.0.int8.onnx"), str(assets / "voices-v1.0.bin")); K['v'] = voice_of(K['k'], globals()['VOICE'])
+        return K['k'].create(text, voice=K['v'], speed=SPEED, lang="en-us")
+    print('VOICE ENGINE', engine, ('Andrew +%d%%' % EDGE_RATE) if engine == 'edge' else globals()['VOICE'], flush=True)
     t, beats, parts, sr = LEAD, [], [], 24000
     parts.append(np.zeros(int(LEAD * sr), np.float32))
     build = sc.get('style') == 'build'   # 2026-12-15 build-from-zero style: each sentence voiced alone, so captions know its exact time
@@ -94,12 +133,12 @@ def main(script, out, assets=None):
             import re
             chunks = [c for c in re.split(r'(?<=[.!?])\s+', say.strip()) if c]; pieces = []; tt = t
             for j, c in enumerate(chunks):
-                a, sr = k.create(c, voice=VOICE, speed=SPEED, lang="en-us"); a = flow(a, sr)
+                a, sr = speak(c); a = flow(a, sr)
                 sents.append({"say": c, "start": round(tt, 3), "end": round(tt + len(a) / sr, 3)}); pieces.append(a); tt += len(a) / sr
                 if j < len(chunks) - 1: pieces.append(np.zeros(int(SENT_GAP * sr), np.float32)); tt += SENT_GAP
             audio = np.concatenate(pieces)
         else:
-            audio, sr = k.create(say, voice=VOICE, speed=SPEED, lang="en-us")
+            audio, sr = speak(say)
             audio = flow(audio, sr)
         audio = np.asarray(audio, np.float32); dur = len(audio) / sr
         end = t + dur + (TAIL if i == len(BEATS) - 1 else GAP)

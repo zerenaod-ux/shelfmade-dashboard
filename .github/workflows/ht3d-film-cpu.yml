@@ -36,7 +36,7 @@ jobs:
       # 2026-12-19: the permanent voice (Bella, brightened) runs its sound through ffmpeg. This job had none, so the first
       # render after the voice change failed here (run 50521455982). Caught on a look check before any real film was lost.
       - run: command -v ffmpeg >/dev/null || { for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg && break; sleep 10; done; }; ffmpeg -version | head -1
-      - run: pip install --quiet kokoro-onnx==0.6.1 soundfile numpy
+      - run: pip install --quiet kokoro-onnx==0.6.1 edge-tts==7.4.2 soundfile numpy
       - run: python tools/ht3d_voice.py "scripts/ht3d/${{ inputs.topic }}.json" work work
       - id: plan
         run: |

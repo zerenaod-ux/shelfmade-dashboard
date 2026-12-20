@@ -1,5 +1,5 @@
 name: ht3d-revoice
-# How It Ticks 3D: put the permanent voice (Bella, owner 2026-12-19) on films that are ALREADY rendered, without
+# How It Ticks 3D: put the channel voice (Andrew with Bella's energy since owner 2026-12-20; Bella parked) on films that are ALREADY rendered, without
 # rendering them again. tools/ht3d_revoice.py plays each beat of the old picture a little faster or slower so it lasts
 # as long as the new line; sounds are made again from the retimed picture and part motion. About 5 minutes a film on
 # one free CPU runner, against an hour of 18 runners for a render. Makes a release only. Posts nothing, replaces nothing.
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null && break; test $t = 3 && exit 1; sleep 15; done && pip install --quiet kokoro-onnx==0.6.1 soundfile pillow numpy
+      - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null && break; test $t = 3 && exit 1; sleep 15; done && pip install --quiet kokoro-onnx==0.6.1 edge-tts==7.4.2 soundfile pillow numpy
       - env: {GH_TOKEN: '${{ github.token }}', FILM: '${{ matrix.film }}'}
         run: |
           set -e
@@ -39,5 +39,5 @@ jobs:
           if not 40 <= d <= 60: sys.exit('film is %.1f s, outside the 40 to 60 s rule: lengthen or trim the script first' % d)
           PY
           gh release create "ht3d-$TOPIC-rv-${{ github.run_id }}" "$TOPIC-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) \
-            --title "How It Ticks 3D (revoiced, Bella) - $TOPIC ${{ github.run_id }}" \
-            --notes "Same picture as $SRC, retimed to the permanent voice (owner 2026-12-19). $D s. Not posted by this job."
+            --title "How It Ticks 3D (revoiced, ${HT3D_ENGINE:-edge}) - $TOPIC ${{ github.run_id }}" \
+            --notes "Same picture as $SRC, retimed to the channel voice (Andrew since owner 2026-12-20 1:52 PM CT; Bella parked). $D s. Not posted by this job."
