@@ -214,6 +214,23 @@ def write(out):
     if shots[-1]['cam'] in ('push', 'still'): shots[-1]['cam'] = 'faces'
     # 2026-12-16 punch pace: open with a flash-forward (the payoff picture + a tease line); the Short ends on that same
     # picture, so it loops. See make.py "PUNCH PACE".
+    # OPENING LAB (studio idea A1, 2026-12-20): several opening lines are written and scored, the best one is used.
+    # systems/doodles/stations/script/opening_lab.py. It can only keep or improve the writer's line, and any failure
+    # leaves the writer's line in place, so it never stops a build.
+    lab = None
+    try:
+        sys.path.insert(0, str(ROOT / 'systems' / 'doodles')); sys.path.insert(0, str(ROOT / 'systems' / 'doodles' / 'stations' / 'script'))
+        import opening_lab, rules as sysrules
+
+        def _ask(system, prompt):
+            try: return gemini_json(system, prompt)
+            except Exception: return llm.json_call(system, prompt, temperature=0.8)
+        best, lab = opening_lab.run(story, _ask, int(sysrules.load().get('opening_lab_candidates', 5)))
+        if best: story['hook'] = best
+        print('OPENING LAB', lab['by'], '| picked:', lab['picked'], '| total', lab.get('picked_total'), '| writer line:', lab.get('writer_line'), '| total', lab.get('writer_total'), flush=True)
+        for c in lab['candidates']: print('  OPENING', c['total'], 'local', c['local'], 'judge', c['judge'], c['from'], '|', c['line'], flush=True)
+    except Exception as e:
+        print('OPENING LAB skipped:', str(e)[:120], flush=True)
     hook = str(story.get('hook') or '').strip() or 'Wait for the ending.'
     shots[-1]['frame'] = 'both'
     shots.insert(0, {'still': shots[-1]['still'], 'say': hook, 'cam': 'faces', 'frame': 'both', 'hold': 0.15})
@@ -229,7 +246,7 @@ def write(out):
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     (JOBS_DIR / ('%s.json' % sid)).write_text(json.dumps({'prefix': prefix, 'jobs': jobs}, indent=1))
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 1.0, 'pace': 'punch',
-            'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story}
+            'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story, 'opening_lab': lab}
     (out / 'story.json').write_text(json.dumps(full, indent=1))
     hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {})})
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(hist, indent=1))

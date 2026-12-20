@@ -7,8 +7,14 @@ on:
   schedule:
     - cron: '9 */3 * * *'
   workflow_dispatch:
+  # 2026-12-20: also right after every Doodles build ends, so the stock keeper below can start the next build at once
+  # instead of up to 3 hours later.
+  workflow_run:
+    workflows: ['doodles-storybook']
+    types: [completed]
 permissions:
   contents: write
+  actions: write   # the stock keeper starts doodles-storybook
 concurrency:
   group: sys-doodles-status
   cancel-in-progress: false
@@ -29,6 +35,27 @@ jobs:
           python systems/doodles/cards.py . out/cards
           set +e; python systems/doodles/status.py . out/status.json | tee out/status.txt; echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"; set -e
           cp systems/doodles/rules.yml out/rules.yml
+      - name: Stock keeper (build ahead until 3 days are booked)
+        # 2026-12-20. The builder made 2 a day and the channel posts 2 a day, so stock never grew past about one day and
+        # one late build left Dec 21 with 1 of 2 posts. Now: while fewer than stock_days_target days are booked (rules.yml),
+        # one more build is started. The builder runs one at a time (its concurrency group), so this starts ONE and the
+        # end of that build calls this job again. Limits are in rules.yml (builds a day, builder hours in 7 days).
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set +e
+          runs=$(gh api "repos/$R/actions/workflows/doodles-storybook.yml/runs?per_page=60")
+          export ACTIVE_BUILDS=$(echo "$runs" | jq '[.workflow_runs[]|select(.status!="completed")]|length')
+          export BUILDS_TODAY=$(echo "$runs" | jq --arg d "$(date -u +%F)" '[.workflow_runs[]|select(.created_at[0:10]==$d and (.conclusion=="success" or .status!="completed"))]|length')
+          export RECENT_DONE=$(echo "$runs" | jq --arg t "$(date -u -d '90 minutes ago' +%FT%TZ)" '[.workflow_runs[]|select(.conclusion=="success" and .updated_at>$t)]|length')
+          export HOURS_7D=$(echo "$runs" | jq --arg t "$(date -u -d '7 days ago' +%FT%TZ)" '[.workflow_runs[]|select(.status=="completed" and .created_at>$t)|((.updated_at|fromdate)-(.created_at|fromdate))]|add/3600')
+          export OPEN_CARDS=$(gh api "repos/$R/issues?state=open&labels=review&per_page=100" | jq '[.[]|select(.title|test("DOODLES"))]|length')
+          python systems/doodles/stations/build/stock.py . | tee out/stock.txt
+          if grep -q '^BUILD=1' out/stock.txt; then
+            gh api -X POST "repos/$R/actions/workflows/doodles-storybook.yml/dispatches" -f ref=master && echo "started one more Doodles build" | tee -a out/stock.txt
+          fi
+          exit 0
       - name: Save to the system's own branch
         run: |
           cd out && git init -q -b sys-doodles && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

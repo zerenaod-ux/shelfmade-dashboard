@@ -11,6 +11,10 @@ narrator_speed: 0.95
 title_words_min: 4              # storybook writer rule
 title_words_max: 8
 booked_ahead_days_min: 1        # status warns when tomorrow has fewer YouTube posts than posts_per_day
+stock_days_target: 3            # 2026-12-20: stations/build/stock.py starts one more build while fewer than 3 days are booked
+builds_per_day_max: 5           # stock builds stop here (UTC day), so a fault cannot run the builder all day
+gpu_hours_7d_max: 24            # builder run time in 7 days (hours); the free Kaggle GPU allows about 30 a week
 review: owner_approves_in_app_before_booking
 never: pause_posting, delete_video_or_version
 first_viewer_min_score: 7       # idea A3. REPORT ONLY until the scores are compared with real stayed-to-watch numbers
+opening_lab_candidates: 5       # idea A1, 2026-12-20: openings written per video; the best one is used (stations/script/opening_lab.py)

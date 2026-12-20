@@ -54,3 +54,63 @@ class FirstViewer(unittest.TestCase):
         self.assertTrue(F.verdict({'score': 8}, r)['passed']); self.assertFalse(F.verdict({'score': 4}, r)['passed'])
         self.assertIsNone(F.verdict({'skipped': 'no key'}, r)['passed'])      # never blocks when the model is away
         self.assertEqual(F.first_words({'hook': 'Leo said', 'shots': [{'say': 'he could cook.'}]}), 'Leo said he could cook.')
+
+
+sys.path.insert(0, str(S / 'stations' / 'build')); sys.path.insert(0, str(S / 'stations' / 'script'))
+import stock as SK, opening_lab as OL
+
+
+class Stock(unittest.TestCase):
+    now = datetime.datetime(2026, 12, 20, 13, 30, tzinfo=datetime.timezone.utc)   # 7:30 AM Chicago
+
+    def cards(self, dues):
+        return {str(k): {'publish': {'youtube': {'state': 'booked', 'slot': d}}} for k, d in enumerate(dues)}
+
+    def test_builds_when_days_ahead_are_empty(self):
+        # the real state of 2026-12-20 7:30 AM CT: today 2 booked, Dec 21 noon booked, nothing after
+        c = self.cards(['2026-12-20T18:00:00Z', '2026-12-21T03:00:00Z', '2026-12-21T18:00:00Z'])
+        b, lines, why = SK.decide(c, R.load(), self.now)
+        self.assertTrue(b); self.assertIn('empty slots through day +3: 5', why)
+
+    def test_counts_what_is_on_the_way(self):
+        c = self.cards(['2026-12-20T18:00:00Z', '2026-12-21T03:00:00Z', '2026-12-21T18:00:00Z'])
+        self.assertFalse(SK.decide(c, R.load(), self.now, open_cards=3, active=2)[0])
+        self.assertTrue(SK.decide(c, R.load(), self.now, open_cards=3, active=1)[0])
+
+    def test_day_limit_and_gpu_limit_stop_it(self):
+        c = self.cards([])
+        self.assertFalse(SK.decide(c, R.load(), self.now, builds_today=5)[0])
+        self.assertFalse(SK.decide(c, R.load(), self.now, hours_7d=25)[0])
+
+    def test_full_stock_builds_nothing(self):
+        d = ['2026-12-%02dT%s:00:00Z' % (x, h) for x in (20, 21, 22, 23, 24) for h in ('03', '18')]
+        self.assertFalse(SK.decide(self.cards(d), R.load(), self.now)[0])
+
+
+class OpeningLab(unittest.TestCase):
+    story = {'hook': 'Wait for the ending.', 'shots': [{'say': 'Leo wanted the last cookie.'}, {'say': 'Mia guarded the plate.'},
+                                                       {'say': 'She shared. Just not equally.', 'act': 'Mia holds a big half, Leo a crumb'}]}
+
+    def test_local_score_prefers_a_real_tease(self):
+        self.assertGreater(OL.local_score('Why is Leo holding a crumb?', self.story), OL.local_score('Wait for the ending.', self.story))
+        self.assertEqual(OL.local_score('', self.story), 0.0)
+
+    def test_picks_the_best_scored_line(self):
+        def ask(system, prompt):
+            if 'openings' in prompt: return {'openings': ['Why is Leo holding a crumb?', 'Mia guarded one cookie. Badly.']}
+            return {'scores': [2, 9, 6]}
+        best, rec = OL.run(self.story, ask, 5)
+        self.assertEqual(best, 'Why is Leo holding a crumb?'); self.assertEqual(rec['by'], 'judge+local'); self.assertEqual(len(rec['candidates']), 3)
+        self.assertEqual(rec['candidates'][0]['from'], 'writer')
+
+    def test_no_service_keeps_the_writers_line(self):
+        def ask(system, prompt): raise RuntimeError('down')
+        best, rec = OL.run(self.story, ask, 5)
+        self.assertEqual(best, 'Wait for the ending.'); self.assertEqual(rec['by'], 'local only')
+
+    def test_judge_failure_falls_back_to_local(self):
+        def ask(system, prompt):
+            if 'openings' in prompt: return {'openings': ['Why is Leo holding a crumb?']}
+            return {'scores': [1]}
+        best, rec = OL.run(self.story, ask, 5)
+        self.assertEqual(best, 'Why is Leo holding a crumb?'); self.assertEqual(rec['by'], 'local only')
