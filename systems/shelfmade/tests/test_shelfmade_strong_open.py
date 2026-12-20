@@ -45,6 +45,24 @@ class StrongOpen(unittest.TestCase):
         for i in range(int(3.6 * 30)): f = r.frame(i / 30)
         self.assertEqual(int(((f[:, :, 0] < 40) & (f[:, :, 1] > 190) & (f[:, :, 2] > 230)).sum()), 0)
 
+    def test_label_waits_until_the_words_leave(self):
+        # 2026-12-20: gh704 showed the first picture's label faintly behind the big words. Label pixels in the label's
+        # band must be blank on frame 1 and written once the words have gone.
+        import canvas_whiteboard as cw
+        import numpy as np
+        cw.configure(True, 6, hook=True, creative=True); cw.configure(True, 2)
+        r = cw.Renderer(spec(True))
+        lab = next(b for b in r.items if b['kind'] == 'label')
+        first = next(b for b in r.items if b['it'].get('_pre'))
+        self.assertFalse(any(p[0] == 't' for p in first['parts']))
+        self.assertGreater(lab['start'], r._head['end'])
+        _, _, lay, x, y = lab['parts'][0]
+        x, y = int(x), int(y); h, w = lay.shape
+        before = r.world[y:y + h, x:x + w].copy(); r.frame(0.0)
+        self.assertLess(np.abs(r.world[y:y + h, x:x + w].astype(int) - before.astype(int)).sum(), 1)   # nothing written yet
+        for i in range(int((lab['start'] + 1.0) * 30)): r.frame(i / 30)
+        self.assertGreater(np.abs(r.world[y:y + h, x:x + w].astype(int) - before.astype(int)).sum(), 1000)   # written now
+
     def test_switch(self):
         import wb_build
         os.environ['WB_HOOK_OPEN'] = '1'

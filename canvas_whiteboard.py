@@ -433,6 +433,7 @@ class Renderer:
         self.punches = sorted(float(x) for x in spec.get('punches', []))
         self._head = self._build_head(spec.get('headline')) if (HOOK and spec.get('strong_open')) else None
         self._prerolled = not (HOOK and spec.get('strong_open'))
+        if self._head: self._defer_pre_label(self._head['end'])
         self._caps = self._build_caps(spec.get('captions', [])) if VERT and not CREATIVE else []   # creative: no subtitles (owner rule)
         lg = text_layer(BRAND, 2.0, 3); lw = int(W * (0.30 if VERT else 0.17)); lg = cv2.resize(lg, (lw, max(8, int(lg.shape[0] * lw / lg.shape[1]))), interpolation=cv2.INTER_AREA)
         self.logo = (255 - lg).astype(np.float32) / 255.0 * 0.62
@@ -758,6 +759,22 @@ class Renderer:
             a = np.array(im); variants.append((a[:, :, :3][:, :, ::-1].astype(np.float32), a[:, :, 3:4].astype(np.float32) / 255.0))
         end = float(hd.get('end', times[-1] + 0.8))
         return {'var': variants, 'times': times, 'end': end, 'h': hh}
+
+    def _defer_pre_label(self, hend):
+        """STRONG OPEN label fix (2026-12-20, seen on gh704): the first picture is finished before frame 1, so its label
+        ('Time', 'Home'...) was already written on the wall and showed faintly through the big words. The label is now
+        taken out of that picture and written as its own small step just after the big words leave (owner rule
+        2026-12-14 kept: every picture still gets its label, only later)."""
+        for b in list(self.items):
+            if not b['it'].get('_pre'): continue
+            lab = [p for p in b['parts'] if p[0] == 't']
+            if not lab: continue
+            b['parts'] = [p for p in b['parts'] if p[0] != 't']
+            b['total'] = max(1.0, sum(seg_len(p[2]) for p in b['parts'] if p[0] == 's'))
+            st = hend + 0.45
+            self.items.append({'kind': 'label', 'parts': lab, 'fills': [], 'total': max(1.0, sum(p[2].shape[1] * 1.6 for p in lab)),
+                               'panel': b['panel'], 't': st, 'it': {'_slot': b['it'].get('_slot', 0)},
+                               'start': st, 'dur': 0.7, 'drawn': 0.0, 'done': False})
 
     def _headline(self, out, t):
         hd = self._head
