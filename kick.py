@@ -23,6 +23,7 @@ JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=dai
 # timer run the day it was made. If the newest run (any result) is older than the gap, start one.
 EVERY = [('ht-yt.yml', 240), ('sys-doodles-status.yml', 240), ('sys-shelfmade-status.yml', 240), ('sys-mindlore-status.yml', 240), ('sys-howitticks-status.yml', 240), ('ht3d-after.yml', 60), ('yt-shelfmade-shorts.yml', 420)]   # workflow file, longest allowed gap in minutes
 # 2026-12-20: ht3d-after.yml starts a How It Ticks film waiting its turn (data/howitticks/render-next.json); its timer is every 30 min.
+JOBS += [('sys-shelfmade-experiment.yml', 15, 47, (0, 3))]   # 2026-12-20 ShelfMade A4 experiment readout, Mon and Thu
 JOBS += [('ht3d-daily.yml', 8, 23, None), ('ht3d-daily.yml', 20, 23, None), ('ht-learn.yml', 1, 10, None)]
 
 
