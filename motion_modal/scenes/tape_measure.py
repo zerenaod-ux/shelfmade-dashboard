@@ -31,7 +31,6 @@ YEL = plastic('case_yellow', (.95, .62, .02), .3); BLK = mat('rubber', (.03, .03
 SHELL = xray('case_xray', (1., .8, .3), .2)
 STEEL = brushed('steel', (.72, .73, .75), .22); DARK = mat('dark', (.02, .02, .02), .5)
 SPRING = mat('spring', (.02, .12, .8), .35, .2, coat=.3, emit=.5)
-SKIN = mat('skin', (.86, .6, .45), .55); SLEEVE = mat('sleeve', (.1, .25, .6), .8, bump=.3)
 PENCIL = plastic('pencil', (.9, .7, .05), .4); REDP = plastic('red', (.75, .08, .05), .35)
 GREEN = mat('green_glow', (.1, 1., .25), .3, emit=1.6); REDG = mat('red_glow', (1., .08, .03), .3, emit=2.2)
 
@@ -175,15 +174,6 @@ def spiral(turns, phase):
         p.co = (r * math.cos(a), r * math.sin(a), 0, 1)
 
 
-# ---------------- a simple hand holding the case (opening and ending only) ----------------
-HAND = empty('hand'); HAND.rotation_mode = 'XYZ'
-adopt(box('palm', (0, 0, 0), (5.2, 3.2, 6.2), SKIN, 1.2, 2), HAND, (-4.2, 0, .4))
-for k in range(4):                                             # four fingers wrapped over the top of the case
-    adopt(cyl('finger%d' % k, (0, 0, 0), .78, 6.0, SKIN, rot=(0, math.radians(90 - 12 * k), 0), verts=24, bevel=.7), HAND, (-.8, -1.35 + .9 * k, 3.6 - .25 * k))
-    adopt(cyl('fingertip%d' % k, (0, 0, 0), .74, 2.6, SKIN, rot=(0, math.radians(25), 0), verts=24, bevel=.7), HAND, (2.6, -1.35 + .9 * k, 2.9 - .25 * k))
-adopt(cyl('thumb', (0, 0, 0), .95, 5.2, SKIN, rot=(0, math.radians(70), 0), verts=24, bevel=.9), HAND, (-.6, -2.3, -1.2))
-adopt(cyl('forearm', (0, 0, 0), 2.7, 30, SLEEVE, rot=(0, math.radians(72), 0), verts=40, bevel=1.0), HAND, (-19.5, 0, 5.2))
-adopt(cyl('wrist', (0, 0, 0), 2.3, 4.5, SKIN, rot=(0, math.radians(72), 0), verts=40, bevel=.9), HAND, (-7.4, 0, 1.3))
 
 # ---------------- light: a sunny window plus soft fill, so nothing sits in the dark ----------------
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(52), 0, math.radians(-35))); sun = bpy.context.object; sun.data.energy = float(os.environ.get('SUN', '2.0')); sun.data.angle = math.radians(4)
@@ -332,8 +322,6 @@ def update(t):
     wr = 2.05 + .75 * wound / 128.; show(WOUND, 1. if inner else 0., (wr, wr, 1))      # local z is the reel's axle
     REEL.rotation_euler = (0, L / 2.2, 0)
     spiral(3.2 + 2.6 * min(L, 128.) / 128. + (2.2 * max(0., L - 8) / 16. if t > at('spring', .45) else 0.), L / 2.2)
-    # --- the hand ---
-    show(HAND, 0.); HAND.location = CASE.location + Vector((0, 0, 0)); HAND.rotation_euler = (0, .02, 0)
     key.location = tip + Vector((4, -9, 8)); key.data.energy = 40 if h else 70
     move_cam(cam, tgt, PLAN, SHOTS, t)
     if os.environ.get('DEBUGCAM'):                                  # look checks only: 'x,y,z,lx,ly,lz,lens'

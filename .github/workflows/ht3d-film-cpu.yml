@@ -10,6 +10,7 @@ on:
       chunks: {description: 'parallel CPU jobs. Capped at 12 since 2026-12-19: GitHub free allows 20 jobs at once for the WHOLE account, all repos together; 18 here left 2 for every other system for 2 hours', default: '12'}
       frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
       cuts: {description: 'camera cuts per beat (1 = the old one-dolly-per-beat pacing, 3 = current)', default: ''}
+      again: {description: 'yes = render this topic again although it was fully rendered in the last 12 hours (rule: put every fix into ONE render)', default: ''}
       next: {description: 'optional: topics to render after this one, comma list (a chain keeps at most one film per chain running)', default: ''}
 jobs:
   voice:
@@ -23,6 +24,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: test -f "scripts/ht3d/${{ inputs.topic }}.json" && test -f "motion_modal/scenes/${{ inputs.topic }}.py"
+      # RENDER GATE, 2026-12-19 (owner: "strong rules that this would not happen again ... why is it just written, not
+      # deployed?"). tools/ht3d_gate.py. 1) the scene must not build a person or a hand (owner 2026-12-15); 2) a topic is
+      # fully rendered once per 12 hours unless started with again=yes. Both stop the job here, before any machine time.
+      - name: Gate, no people and no hands in the scene
+        run: python tools/ht3d_gate.py scan "motion_modal/scenes/${{ inputs.topic }}.py"
+      - name: Gate, one render for all fixes
+        if: inputs.frames == ''
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python tools/ht3d_gate.py repeat "${{ inputs.topic }}" "${{ inputs.again }}"
       # 2026-12-19: the permanent voice (Bella, brightened) runs its sound through ffmpeg. This job had none, so the first
       # render after the voice change failed here (run 50521455982). Caught on a look check before any real film was lost.
       - run: command -v ffmpeg >/dev/null || { for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg && break; sleep 10; done; }; ffmpeg -version | head -1
@@ -39,8 +49,45 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: voice, path: work/}
 
-  render:
+  # RENDER GATE 3) LOOK CHECK ON THE REAL RENDERER before the 3 hour render (2026-12-19). Eight frames spread over the film
+  # are rendered here with the same Blender as the film; tools/ht3d_gate.py look measures their brightness and asks a
+  # vision model whether a person or a hand is visible. The full render starts only if this job passes. Before this
+  # the look check was a thing to remember, and the tape measure showcase was fully rendered four times.
+  look:
     needs: voice
+    if: inputs.frames == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - id: cache
+        uses: actions/cache@v4
+        with: {path: ~/bl, key: blender-4.2.3-linux-x64}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
+      - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null && break; test $t = 3 && exit 1; sleep 10; done
+      - name: Render eight test frames
+        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '24', DEVICE: CPU}
+        run: |
+          N=${{ needs.voice.outputs.n }}
+          export FRAMES=$(python3 -c "n=$N; print(','.join(str(max(1, int(n * k / 8.0)) if k else 3) for k in range(8)))")
+          if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; fi
+          echo "look frames $FRAMES of $N"
+          ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
+          grep -E 'RENDER_SECONDS|Error|Traceback' blender-look.log || true
+          ls fr/*.png | wc -l
+      - name: Gate, brightness and no people on the real frames
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: python tools/ht3d_gate.py look fr "scripts/ht3d/${{ inputs.topic }}.json" | tee -a "$GITHUB_STEP_SUMMARY"; test "${PIPESTATUS[0]}" = "0"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: look-frames, path: fr/, retention-days: 3, if-no-files-found: warn}
+
+  render:
+    needs: [voice, look]
+    if: always() && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
