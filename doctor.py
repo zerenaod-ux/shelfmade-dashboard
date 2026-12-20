@@ -44,12 +44,17 @@ def save(s):
 def note(s, msg):
     print('DOCTOR:', msg, flush=True); s['log'].append({'t': datetime.now(timezone.utc).strftime('%m-%d %H:%MZ'), 'msg': msg})
 
-def issue(title, body, close=False):
+def issue(title, body, close=False, count=None):
+    """ONE open card per workflow. 2026-12-20: a failure that repeats adds a comment and the title carries the count
+    ("Doctor: x (failed 3 times)") instead of the owner having to read several cards for one problem."""
     n = sh('gh', 'issue', 'list', '--state', 'open', '--search', title + ' in:title', '--json', 'number', '-q', '.[0].number')
+    full = title + (' (failed %d times)' % count if count and count > 1 else '')
     if close:
         if n: sh('gh', 'issue', 'close', n, '--comment', body)
-    elif n: sh('gh', 'issue', 'comment', n, '--body', body)
-    else: sh('gh', 'issue', 'create', '--title', title, '--body', body)
+    elif n:
+        sh('gh', 'issue', 'comment', n, '--body', body)
+        if count and count > 1: sh('gh', 'issue', 'edit', n, '--title', full)
+    else: sh('gh', 'issue', 'create', '--title', full, '--body', body)
 
 def latest_runs():
     runs = api('actions/runs?per_page=100&branch=master').get('workflow_runs', [])
@@ -139,12 +144,21 @@ def main():
     for name, runs in by.items():
         last = runs[0]
         if last['conclusion'] == 'success':
-            if name in s['attempts']: s['attempts'].pop(name); issue('Doctor: ' + name, 'Healthy again.', close=True); changed = True
+            if name in s['attempts']: s['attempts'].pop(name); s.get('fails', {}).pop(name, None); issue('Doctor: ' + name, 'Healthy again.', close=True); changed = True
             continue
         if last['conclusion'] not in ('failure', 'timed_out') or any(p['wf'] == name for p in s['pending']): continue
         if now - datetime.fromisoformat(last['updated_at'].replace('Z', '+00:00')).timestamp() > 86400: continue
+        if s.setdefault('seen', {}).get(name) != last['id']:   # count each failed run once
+            s['seen'][name] = last['id']; s.setdefault('fails', {})[name] = s.get('fails', {}).get(name, 0) + 1
         if s['attempts'].get(name, 0) >= MAX_ATTEMPTS: continue
         log = failed_log(last['id'])
+        # 2026-12-20: a hand-started run (workflow_dispatch) is usually a helper's TEST with its own inputs (doctor #713 was a
+        # voice re-do in progress, #714 a test-script input). Rolling back or AI-patching code because of it would fight
+        # the person or helper running it. Report only: one card, with the count, no code change.
+        if last.get('event') == 'workflow_dispatch':
+            s['attempts'][name] = s['attempts'].get(name, 0) + 1
+            note(s, '%s: hand-started run failed; reported, no code change' % name)
+            issue('Doctor: ' + name, 'Hand-started run failed: %s. Not changed automatically (it may be a test). Log tail:\n```\n%s\n```' % (last['html_url'], log[-1500:]), count=s['fails'][name]); changed = True; continue
         why = next((w for rx, w in PLAYBOOK if re.search(rx, log, re.I)), None)
         if why: note(s, '%s: %s (no change needed)' % (name, why)); changed = True; continue
         s['attempts'][name] = s['attempts'].get(name, 0) + 1
@@ -172,7 +186,7 @@ def main():
                 s['pending'].append({'wf': name, 'commit': sha, 'what': what, 'at': t0, 'ts': now, 'log': log[-1500:]})
                 note(s, '%s: %s -> re-run started' % (name, what)); issue('Doctor: ' + name, 'Failure found. I did: %s. Re-run started; I will verify it.' % what); changed = True; continue
         note(s, '%s: no safe automatic fix found' % name)
-        issue('Doctor: ' + name, 'Failed run %s. No safe automatic fix found (attempt %d/%d). Log tail:\n```\n%s\n```' % (last['html_url'], s['attempts'][name], MAX_ATTEMPTS, log[-2000:])); changed = True
+        issue('Doctor: ' + name, 'Failed run %s. No safe automatic fix found (attempt %d/%d). Log tail:\n```\n%s\n```' % (last['html_url'], s['attempts'][name], MAX_ATTEMPTS, log[-2000:]), count=s.get('fails', {}).get(name)); changed = True
     save(s)
     sh('git', 'add', 'publish/doctor.json'); push('doctor: state') if sh('git', 'status', '--porcelain') else None
 
