@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-20T21:19Z",
+ "drills": {
+  "missing_booking": {
+   "ran": true,
+   "broke": "removed booking gh682-dd-youtube at 2026-12-21T03:00:00.000Z from a copy",
+   "noticed": true,
+   "status_said": [
+    "2026-12-20 has 1 YouTube posts, the rule is 2 a day"
+   ],
+   "repair_offers_that_slot": true,
+   "gap_fill_first_slots": [
+    "2026-12-21T03:00:00.000Z",
+    "2026-12-24T03:00:00.000Z",
+    "2026-12-24T18:00:00.000Z"
+   ]
+  },
+  "late_timer": {
+   "ran": true,
+   "broke": "every timed job made to look 6 h late (ht-yt limit 4 h)",
+   "noticed": true,
+   "repair": "kicked: no run for 360 min, limit 240",
+   "would_start": [
+    "autopilot.yml",
+    "ht-yt.yml",
+    "ht3d-after.yml",
+    "needs-you.yml",
+    "review-publish.yml",
+    "sys-doodles-status.yml",
+    "sys-howitticks-status.yml",
+    "sys-mindlore-status.yml",
+    "sys-shelfmade-status.yml"
+   ]
+  },
+  "short_video": {
+   "ran": true,
+   "broke": "a 20 s video (rule 40 to 60 s)",
+   "noticed": true,
+   "check_said": "length 40 to 60 s: 20.0 s"
+  }
+ },
+ "all_noticed": true
+}
