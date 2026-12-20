@@ -1,0 +1,98 @@
+{
+ "read_at": "2026-12-20T21:32Z",
+ "metric": "averageViewPercentage",
+ "films": [
+  {
+   "tag": "ce-20261214-1802-dogleash",
+   "video": "axN4I2PmMiU",
+   "rewritten": false,
+   "ripe": true,
+   "pct": 42.71,
+   "views": 1003
+  },
+  {
+   "tag": "ce-20261214-1806-gatearm",
+   "video": "22L1u21owS4",
+   "rewritten": false,
+   "ripe": true,
+   "pct": 54.81,
+   "views": 1089
+  },
+  {
+   "tag": "ce-20261214-1805-deadbolt",
+   "video": "iAybas2ccIc",
+   "rewritten": false,
+   "ripe": true,
+   "pct": 38.04,
+   "views": 135
+  },
+  {
+   "tag": "ce-20261214-1804-powerwindow",
+   "video": "dNLJivBEJBA",
+   "rewritten": false,
+   "ripe": true,
+   "pct": 33.52,
+   "views": 157
+  },
+  {
+   "tag": "ce-20261214-1641-chairlift",
+   "video": "9jMnQwqKhko",
+   "rewritten": false,
+   "ripe": true,
+   "pct": 60.83,
+   "views": 7
+  },
+  {
+   "tag": "ce-20261214-1637-toaster",
+   "video": "D-TdPTAznWk",
+   "rewritten": false,
+   "ripe": true,
+   "pct": 10.07,
+   "views": 42
+  },
+  {
+   "tag": "ce-20261214-1800-eggtimer",
+   "video": "kExDERfGASI",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 43.71,
+   "views": 2
+  },
+  {
+   "tag": "ce-20261216-1000-clickpen",
+   "video": "hsJZNANQFfU",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261214-1803-discbrake",
+   "video": "P5IObZVThxs",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1005-spraycan",
+   "video": "pOLEIsX30bI",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1020-pressurecooker",
+   "video": "gWbE0ZByZIk",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  }
+ ],
+ "ripe_rewritten": 0,
+ "ripe_old": 6,
+ "needed": 3,
+ "verdict": "not yet: 0 of 3 rewritten-hook Shorts are 48 h old"
+}
