@@ -11,6 +11,18 @@ def hook_open(kind): return kind == 'short' and os.environ.get('WB_HOOK_OPEN', '
 # CREATIVE (owner 2026-12-14 test): WB_CREATIVE=1 on top of the hook open adds living pictures, ink splats, a moving camera,
 # page-flip / path / dive scene changes, Pip the doodle buddy and a -16 LUFS voice (see wb_creative.py). Test runs only.
 def creative_on(kind): return hook_open(kind) and os.environ.get('WB_CREATIVE', '0') == '1'
+# STRONG OPEN (2026-12-20): a hook-open Short starts with its first picture FINISHED and the first sentence in big words.
+# Reason and measurements: canvas_whiteboard.py STRONG OPEN. Off: WB_STRONG_OPEN=0 or systems/shelfmade/rules.yml strong_open: off.
+def strong_open(kind):
+    if not hook_open(kind) or os.environ.get('WB_STRONG_OPEN', '') == '0': return False
+    if os.environ.get('WB_STRONG_OPEN', '') == '1': return True          # a test run can switch it on before the rule does
+    try:
+        _s = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
+        if str(_s) not in sys.path: sys.path.insert(0, str(_s))
+        import rules as _sr
+        return str(_sr.load().get('strong_open', 'on')).lower() != 'off'
+    except Exception:
+        return True
 GAP = 1.4   # seconds of quiet between panels: the camera pulls back while the pen rests
 RATE = '+8%'
 
@@ -92,7 +104,16 @@ def make_spec(script, timings):
             items.append(d)
         panels.append({'title': p['title'], 'tag': p.get('tag') or 'Level %d' % (len(panels) + 1), 'items': items, 'start': t0})
         t0 += tm['duration'] + GAP
-    return {'duration': t0 + 1.5, 'gap': GAP, 'panels': panels, 'moods': moods, 'punches': sorted(punches), 'captions': caps}
+    spec = {'duration': t0 + 1.5, 'gap': GAP, 'panels': panels, 'moods': moods, 'punches': sorted(punches), 'captions': caps}
+    try:   # STRONG OPEN headline: the first sentence, with the time each word is spoken (canvas_whiteboard._build_head)
+        s0 = script['panels'][0]['sentences'][0]['say'].strip(); wt = locate(timings[0]['tokens'], script['panels'][0]['sentences'])[0]
+        ws = s0.split(); tt = [VOICE0 + wt[q] for q in range(len(ws))]
+        s1 = locate(timings[0]['tokens'], script['panels'][0]['sentences'])
+        end = (VOICE0 + s1[1][0] - 0.1) if len(s1) > 1 and s1[1] else tt[-1] + 0.8
+        spec['headline'] = {'words': ws, 'times': tt, 'end': max(min(end, tt[-1] + 1.0), 2.8)}   # on screen at least the first 2.8 s
+    except Exception as e:
+        print('headline skipped:', str(e)[:120], flush=True)
+    return spec
 
 
 RULES = {'short': {'min': 18.0, 'max': 38.0, 'vertical': True},   # vidIQ 2026-12-09: winners 19-26 s kept 60-70% watched; was 40-59 s
@@ -147,6 +168,7 @@ def build(script, outdir, fps=30, kind='long'):
         for l in (script['panels'], timings, wavs): del l[k]
     (out / 'script.json').write_text(json.dumps(script, indent=1))
     spec = make_spec(script, timings)
+    spec['strong_open'] = strong_open(kind)
     import wb_cover, re as _re
     _t = fix_title(script['title']); _e = _re.findall(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', _t)
     spec['cover'] = {'title': _re.sub(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]', '', _t).strip(), 'emoji': _e[0] if _e else '\U0001F4A1'}

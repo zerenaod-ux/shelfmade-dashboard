@@ -1,0 +1,50 @@
+"""STRONG OPEN (2026-12-20): frame 1 of a hook-open Short shows the first picture finished and the first sentence in big words."""
+import os, sys, unittest
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+
+def spec(strong):
+    return {'duration': 9.0, 'gap': 0.8, 'strong_open': strong, 'accent': [60, 160, 220],
+            'headline': {'words': 'Seneca says we waste most of life'.split(), 'times': [0, .3, .6, .9, 1.2, 1.5, 1.8], 'end': 2.8},
+            'panels': [{'title': 'Time', 'tag': 'Level 1', 'start': 0.0, 'items': [
+                {'kind': 'icon', 'name': 'clock', 'label': 'time', 't': 0.0}, {'kind': 'icon', 'name': 'house', 'label': 'home', 't': 3.2}]}],
+            'moods': [], 'punches': [], 'captions': []}
+
+
+class StrongOpen(unittest.TestCase):
+    def frame0(self, strong):
+        import canvas_whiteboard as cw
+        cw.configure(True, 6, hook=True, creative=True); cw.configure(True, 2)
+        r = cw.Renderer(spec(strong)); f = r.frame(0.0)
+        first = next(b for b in r.items if b['kind'] == 'icon')
+        yellow = int(((f[:, :, 0] < 40) & (f[:, :, 1] > 190) & (f[:, :, 2] > 230)).sum())   # BGR of the lit word (255, 214, 0)
+        return first['done'], yellow, r
+
+    def test_on_first_picture_is_finished_and_words_are_on_screen(self):
+        done, yellow, r = self.frame0(True)
+        self.assertTrue(done); self.assertGreater(yellow, 500)
+        self.assertEqual(len(r._head['var']), 8)                 # one picture of the words per number of spoken words
+
+    def test_off_is_the_old_open(self):
+        done, yellow, r = self.frame0(False)
+        self.assertFalse(done); self.assertEqual(yellow, 0); self.assertIsNone(r._head)
+
+    def test_words_leave_after_the_first_sentence(self):
+        import canvas_whiteboard as cw
+        cw.configure(True, 6, hook=True, creative=True); cw.configure(True, 2)
+        r = cw.Renderer(spec(True)); f = None
+        for i in range(int(3.6 * 30)): f = r.frame(i / 30)
+        self.assertEqual(int(((f[:, :, 0] < 40) & (f[:, :, 1] > 190) & (f[:, :, 2] > 230)).sum()), 0)
+
+    def test_switch(self):
+        import wb_build
+        os.environ['WB_HOOK_OPEN'] = '1'
+        os.environ['WB_STRONG_OPEN'] = '1'; self.assertTrue(wb_build.strong_open('short')); self.assertFalse(wb_build.strong_open('long'))
+        os.environ['WB_STRONG_OPEN'] = '0'; self.assertFalse(wb_build.strong_open('short'))
+        os.environ.pop('WB_STRONG_OPEN'); os.environ.pop('WB_HOOK_OPEN')
+
+
+if __name__ == '__main__':
+    unittest.main()

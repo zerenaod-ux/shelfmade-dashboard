@@ -31,6 +31,7 @@ status_days_shown: 4            # status.py prints today and the next three days
 booked_ahead_days_min: 1        # status breaks when today or tomorrow has fewer YouTube posts than posts_per_day
 opening_lab: on                 # idea A1, 2026-12-20: wb_build.py main() -> stations/script/opening_lab.py; writes 5 first sentences, speaks the best; off = writer's sentence
 opening_lab_candidates: 5
+strong_open: off                # 2026-12-20: wb_build.py strong_open() -> canvas_whiteboard.py STRONG OPEN. Frame 1 = first picture finished + the first sentence in big words. OFF until a test build scores 7 or more with the First Viewer (metric: First Viewer score 0-10 for the first 3 seconds; six Shorts scored 2 to 4 on 2026-12-20 without it)
 first_viewer: report_only       # idea A3, 2026-12-20: stations/check/first_viewer.py scores the first 3 seconds 1 to 10; stops nothing yet
 first_viewer_min_score: 7       # the line a video will have to reach once scores are compared with real stayed-to-watch percent
 never: pause_posting, delete_video_or_version

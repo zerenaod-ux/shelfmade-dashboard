@@ -33,6 +33,12 @@ VERT = False
 HOOK = False
 HOOK_INTRO, HOOK_END, HOOK_ZOOM = 0.0, 1.2, 0.9
 HOOK_OPEN_ZOOM = 0.6   # frame 1: close on the first picture (it fills about half the screen width)
+# STRONG OPEN (2026-12-20, ShelfMade road plan row 13; switch spec['strong_open'], set by wb_build for hook-open Shorts):
+# frame 1 shows the first picture FINISHED and coloured, and the first sentence (the claim) in big words that light up as
+# they are spoken. Why: the First Viewer (first 3 seconds, score 0-10) gave 2 to 4 of 10 to six Shorts on 2026-12-20, all
+# for one reason: a nearly empty canvas with a pencil slowly drawing an outline and no words on screen.
+# The words are a headline for the first sentence only, not running subtitles (creative Shorts still have none).
+STRONG_PRE = 3.2   # seconds of drawing done before frame 1
 ROOM_ACC = []   # per panel accent colour (BGR): every room has its own colour
 DOORS = True    # panels are rooms; a door at the end of each room opens into the next one
 # CREATIVE (owner 2026-12-14 test, switch WB_CREATIVE=1, only together with HOOK): pictures come alive, ink splats, a moving
@@ -384,6 +390,7 @@ class Renderer:
                 its.append(dict(it, _slot=i))
             if HOOK and pi == 0 and len(its) > 1:
                 its[1]['t'] = -0.9                                   # frame 1: the first picture is already being drawn
+                if spec.get('strong_open'): its[1]['t'] = -STRONG_PRE; its[1]['_pre'] = True   # strong open: it is FINISHED before frame 1
                 its[0]['t'] = (its[2]['t'] if len(its) > 2 else its[1]['t'] + 2.0) - 0.05   # the room title comes after it
             if CREATIVE and pi > 0 and len(its) > 1 and p.get('start') is not None:   # the next room's first picture is already being drawn as the scene change lands
                 its[1]['t'] = p['start'] - 0.7
@@ -398,7 +405,7 @@ class Renderer:
             self.items.append((pi, {'t': last + 2.2 if not DOORS else last + 0.2, 'kind': 'frame', '_last': True}))
         self.sched = []
         self.items.sort(key=lambda x: x[1]['t'])
-        prev_end = -1
+        prev_end = -1 if not (HOOK and spec.get('strong_open')) else -STRONG_PRE - 1   # strong open: the first picture may start 3.2 s before frame 1
         built = []
         for pi, it in self.items:
             b = build_item(pi, it.get('_slot', 0), it); b['panel'] = pi; b['t'] = it['t']; b['it'] = it
@@ -416,12 +423,15 @@ class Renderer:
                     nat = min(max(nat, min(avail, 1.2)), avail)
                 else:
                     nat = min(nat, avail)
+            if b['it'].get('_pre'): nat = min(nat, 1.8)                # strong open: drawn in 1.8 s, colour spreads, all before frame 1
             b['start'], b['dur'] = start, nat; prev_end = start + nat
             b['drawn'] = 0.0; b['done'] = False
         self.items = built
         self.hands = {m: make_hand(m) for m in ('idle', 'wow', 'happy', 'think')}; self.hand, self.hand_a = self.hands['idle']; self.vis = 1.0 if HOOK else 0.0; self.tip = (W / 2, H / 2)
         self.moods = sorted((float(a), b) for a, b in spec.get('moods', []))
         self.punches = sorted(float(x) for x in spec.get('punches', []))
+        self._head = self._build_head(spec.get('headline')) if (HOOK and spec.get('strong_open')) else None
+        self._prerolled = not (HOOK and spec.get('strong_open'))
         self._caps = self._build_caps(spec.get('captions', [])) if VERT and not CREATIVE else []   # creative: no subtitles (owner rule)
         lg = text_layer(BRAND, 2.0, 3); lw = int(W * (0.30 if VERT else 0.17)); lg = cv2.resize(lg, (lw, max(8, int(lg.shape[0] * lw / lg.shape[1]))), interpolation=cv2.INTER_AREA)
         self.logo = (255 - lg).astype(np.float32) / 255.0 * 0.62
@@ -509,9 +519,13 @@ class Renderer:
         f0 = self.follow[0]
         if t >= D - HOOK_END * 0.2:                                  # the loop: back to the opening framing
             u = smooth(min(1.0, (t - (D - HOOK_END * 0.2)) / (HOOK_END * 0.8)))
-            a = self._hook_view(t, base); b = (f0[1][0], f0[1][1], W * HOOK_OPEN_ZOOM)
+            a = self._hook_view(t, base); b = (f0[1][0], f0[1][1] + self._open_dy(), W * HOOK_OPEN_ZOOM)
             return tuple(a[i] + (b[i] - a[i]) * u for i in range(3))
         return self._hook_view(t, base)
+
+    def _open_dy(self):
+        """STRONG OPEN: the opening close-up looks a little lower, so the finished picture sits in the top third and the big words have the middle."""
+        return W * HOOK_OPEN_ZOOM * H / W * 0.22 if getattr(self, '_head', None) else 0.0
 
     def _hook_target(self, t, pi, pts):
         """Where the hook camera wants to be: close on the first picture at the start, then the whole room, leaning toward the newest picture."""
@@ -519,7 +533,7 @@ class Renderer:
         for f in pts:
             if f[0] - 0.3 <= t: cur = f
         rx, ry = (pi % COLS) * W + W / 2, (pi // COLS) * H + H / 2
-        if pi == 0 and cur is pts[0]: return cur[1][0], cur[1][1], W * HOOK_OPEN_ZOOM
+        if pi == 0 and cur is pts[0]: return cur[1][0], cur[1][1] + self._open_dy(), W * HOOK_OPEN_ZOOM
         if CREATIVE: return rx, ry, float(W)                     # creative: the whole room (pictures fill it top to bottom)
         return rx + (cur[1][0] - rx) * 0.5, (pi // COLS) * H + H * HOOK_ZOOM / 2, W * HOOK_ZOOM   # top pinned: the room title always shows
 
@@ -712,6 +726,56 @@ class Renderer:
             out.append((cp['t0'], cp['t1'], cp['times'], variants))
         return out
 
+    def _build_head(self, hd):
+        """STRONG OPEN headline: {'words': [...], 'times': [...], 'end': t}. All words are on screen from frame 1 (white, thick dark
+        outline); words already spoken turn yellow. Pre-drawn once per number of spoken words. Returns None when there is nothing to show."""
+        if not hd or not hd.get('words'): return None
+        from PIL import ImageFont
+        import wb_cover
+        path = next((f for f in wb_cover.FONTS if __import__('os').path.exists(f)), None)
+        if not path: return None
+        words = [w for w in hd['words'] if w.strip()][:14]; times = list(hd.get('times', []))[:len(words)]
+        while len(times) < len(words): times.append((times[-1] if times else 0.0) + 0.3)
+        box_w = W - 70
+        for size in (96, 88, 80, 72, 64, 56):
+            font = ImageFont.truetype(path, size); probe = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+            lines, cur = [], []
+            for i, w in enumerate(words):
+                if cur and probe.textlength(' '.join(words[j] for j in cur + [i]), font=font) > box_w: lines.append(cur); cur = []
+                cur.append(i)
+            if cur: lines.append(cur)
+            if len(lines) <= 4 and all(probe.textlength(' '.join(words[j] for j in ln), font=font) <= box_w for ln in lines): break
+        lh = int(size * 1.16); hh = lh * len(lines) + 40; sw = max(6, size // 10)
+        variants = []
+        for said in range(len(words) + 1):
+            im = Image.new('RGBA', (W, hh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            for li, ln in enumerate(lines):
+                total = d.textlength(' '.join(words[j] for j in ln), font=font); x = (W - total) / 2
+                for j in ln:
+                    d.text((x, 14 + li * lh), words[j], font=font, fill=(255, 214, 0, 255) if j < said else (255, 255, 255, 255), stroke_width=sw, stroke_fill=(28, 28, 34, 255))
+                    x += d.textlength(words[j] + ' ', font=font)
+            a = np.array(im); variants.append((a[:, :, :3][:, :, ::-1].astype(np.float32), a[:, :, 3:4].astype(np.float32) / 255.0))
+        end = float(hd.get('end', times[-1] + 0.8))
+        return {'var': variants, 'times': times, 'end': end, 'h': hh}
+
+    def _headline(self, out, t):
+        hd = self._head
+        if hd is None or t > hd['end'] + 0.35: return
+        said = sum(1 for tt in hd['times'] if tt <= t + 1e-6)
+        bgr, al = hd['var'][said]
+        fade = 1.0 if t <= hd['end'] else max(0.0, 1 - (t - hd['end']) / 0.35)
+        y = int(H * 0.61 - hd['h'] / 2); y = max(0, min(H - hd['h'], y))
+        a = al * fade
+        reg = out[y:y + hd['h']].astype(np.float32); out[y:y + hd['h']] = (reg * (1 - a) + bgr * a).astype(np.uint8)
+
+    def _preroll(self):
+        """STRONG OPEN: do the drawing that belongs before frame 1 (first picture, its colour, its paint splat)."""
+        self._prerolled = True
+        n = int(STRONG_PRE * FPS)
+        for i in range(n):
+            tt = -STRONG_PRE + i / FPS; self._t = tt; self.advance(tt)
+            if CREATIVE: self._grow_splats(tt)
+
     def _caption(self, out, t):
         for t0, t1, times, var in self._caps:
             if t0 <= t < t1:
@@ -829,6 +893,7 @@ class Renderer:
         return out
 
     def frame(self, t):
+        if not self._prerolled: self._preroll()
         self._t = t
         self.advance(t)
         if CREATIVE: self._grow_splats(t)
@@ -847,7 +912,7 @@ class Renderer:
         crop = self.world[y0:y0 + h, x0:x0 + w]
         if CREATIVE: crop = self._alive_crop(crop.copy(), x0, y0, t)
         out = cv2.resize(crop, (W, H), interpolation=cv2.INTER_AREA if w > W else cv2.INTER_LINEAR)
-        if self.vis > 0.03:
+        if self.vis > 0.03 and not (self._head and t <= self._head['end']):   # strong open: no pencil scribbling under the big words
             sc = W / vw; tx, ty = (self.tip[0] - x0) * sc, (self.tip[1] - y0) * sc
             off = (1 - smooth(self.vis)) * 320
             self._pencil(out, tx + off, ty + off, HS)
@@ -873,7 +938,8 @@ class Renderer:
             for td in self.dives:
                 if abs(t - td) < 0.12:
                     a = 1 - abs(t - td) / 0.12; out = (out.astype(np.float32) * (1 - 0.8 * a) + 255 * 0.8 * a).astype(np.uint8)
-        if self._caps: self._caption(out, t)
+        if self._caps and not (self._head and t <= self._head['end'] + 0.35): self._caption(out, t)
+        if self._head: self._headline(out, t)
         lx, ly = self.logo_xy; lh, lw = self.logo.shape
         reg = out[ly:ly + lh, lx:lx + lw].astype(np.float32); a = self.logo[:, :, None]
         out[ly:ly + lh, lx:lx + lw] = (reg * (1 - a) + np.array(INK['k'], np.float32) * a).astype(np.uint8)
