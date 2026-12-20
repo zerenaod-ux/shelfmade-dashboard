@@ -20,3 +20,6 @@ brightness_stop_below: 50           # content-engine publish/ht3d_cpu_deliver.py
 brightness_target_new_films: 115    # ht3d_cpu_deliver.py BRIGHT_TARGET, reported on the review card, not a stop
 review: owner_approves_in_app_before_booking
 never: pause_posting, delete_video_or_version
+first_viewer_min_score: 7           # idea A3, 2026-12-20. stations/check/first_viewer.py. REPORT ONLY until its scores are compared with real "stayed to watch" percent
+opening_lab: report_only            # idea A1, 2026-12-20. stations/script/opening_lab.py writes 5 openings and scores them; it changes no script yet
+opening_words_drift_max: 3          # an opening may differ from the old first line by at most 3 words, so the film length holds

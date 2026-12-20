@@ -1,0 +1,67 @@
+name: sys-howitticks-lab
+# Studio ideas A3 (First Viewer) and A1 (Opening Lab) for How It Ticks, 2026-12-20. REPORT ONLY: it reads films and
+# scripts, changes none, books nothing, posts nothing. Results go to this system's own branch sys-howitticks-lab
+# (lab/first-viewer/<tag>.json, lab/openings/<topic>.json) and to the job summary.
+# The status job force-writes branch sys-howitticks every 3 hours, so lab results live on their own branch.
+on:
+  workflow_dispatch:
+    inputs:
+      films: {description: 'First Viewer: "topic|tag" pairs, space separated (the film is read from content-engine videos.json)', default: ''}
+      openings: {description: 'Opening Lab: topics, space separated (scripts/ht3d/<topic>.json), or "queue" for every script', default: ''}
+permissions:
+  contents: write
+concurrency:
+  group: sys-howitticks-lab
+  cancel-in-progress: false
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m unittest discover -s systems/howitticks/tests -p 'test_*.py'
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - name: Lab branch
+        run: |
+          git clone -q --depth 1 -b sys-howitticks-lab "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" labout 2>/dev/null \
+            || { mkdir labout && cd labout && git init -q -b sys-howitticks-lab; }
+          mkdir -p labout/lab/first-viewer labout/lab/openings
+      - name: First Viewer
+        if: inputs.films != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FILMS: ${{ inputs.films }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/data/scenes/videos.json?ref=main" > videos.json
+          for F in $FILMS; do
+            TOPIC="${F%%|*}"; TAG="${F##*|}"
+            URL=$(python -c "import json,sys; print(next((v['video'] for v in json.load(open('videos.json')) if v['tag']==sys.argv[1]), ''))" "$TAG")
+            test -n "$URL" && test -f "scripts/ht3d/$TOPIC.json" || { echo "$F: no film or no script, skipped" | tee -a "$GITHUB_STEP_SUMMARY"; continue; }
+            curl -sL --retry 3 -o film.mp4 "$URL"
+            echo "## $TOPIC ($TAG)" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+            python systems/howitticks/stations/check/first_viewer.py film.mp4 "scripts/ht3d/$TOPIC.json" "labout/lab/first-viewer/$TAG.json" | grep '^FIRST VIEWER {' | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Opening Lab
+        if: inputs.openings != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPICS: ${{ inputs.openings }}
+        run: |
+          test "$TOPICS" = "queue" && TOPICS=$(ls scripts/ht3d | sed 's/\.json$//' | tr '\n' ' ')
+          for T in $TOPICS; do
+            test -f "scripts/ht3d/$T.json" || continue
+            echo "## openings: $T" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+            python systems/howitticks/stations/script/opening_lab.py "scripts/ht3d/$T.json" "labout/lab/openings/$T.json" | grep '^OPENING LAB {' | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            sleep 5
+          done
+      - name: Save to the lab branch
+        run: |
+          cd labout && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git diff --cached --quiet && exit 0
+          git commit -qm "How It Ticks lab $(date -u +%FT%RZ)"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-howitticks-lab
