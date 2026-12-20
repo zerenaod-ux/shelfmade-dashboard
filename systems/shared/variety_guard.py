@@ -66,7 +66,9 @@ def record(brand, vid, title=None, cover_hash=None):
 
 def recent_hashes(brand, cfg=None):
     cfg = cfg or settings(brand)
-    return [int(c['hash'], 16) for c in load(brand).get('covers', [])[-cfg['cover_last_n']:]]
+    # seeds taken before 2026-12-20 9:30 PM UTC were hashed with YouTube's black bars: ignored (v2 = bars trimmed)
+    cs = [c for c in load(brand).get('covers', []) if not c.get('seed') or c.get('v') == 2]
+    return [int(c['hash'], 16) for c in cs[-cfg['cover_last_n']:]]
 
 
 # ---------- titles ----------
@@ -97,10 +99,19 @@ def title_check(brand, title, recent, cfg=None):
 
 
 # ---------- covers ----------
+def trim(im):
+    """Cut the black bars YouTube adds round a vertical Short in its 16:9 cover, so a Short's frame and its YouTube cover
+    hash alike (found 2026-12-20: without this every read-back differed by 18 to 34)."""
+    g = im.convert('L'); box = g.point(lambda v: 255 if v > 18 else 0).getbbox()
+    if box and (box[2] - box[0]) * (box[3] - box[1]) > 0.2 * im.width * im.height: return im.crop(box)
+    return im
+
+
 def phash_img(im):
-    """64-bit DCT pHash of a PIL image."""
+    """64-bit DCT pHash of a PIL image, black bars trimmed first."""
     import numpy as np
     from PIL import Image
+    im = trim(im)
     a = np.asarray(im.convert('L').resize((32, 32), Image.LANCZOS), dtype=float)
     k = np.arange(32); C = np.cos(np.pi * (2 * k[None, :] + 1) * k[:, None] / 64)
     low = (C @ a @ C.T)[:8, :8].flatten(); med = np.median(low[1:])
@@ -172,7 +183,7 @@ def seed_from_youtube(brand, access, http, cfg=None):
     """First run on a channel: the history starts with the covers YouTube already shows for its last uploads, so the very
     first new cover is compared with what viewers see today, not with nothing."""
     cfg = cfg or settings(brand); h = load(brand)
-    if h.get('covers'): return 0
+    if any(c.get('seed') and c.get('v') == 2 for c in h.get('covers', [])) or len([c for c in h.get('covers', []) if not c.get('seed')]) >= cfg['cover_last_n']: return 0
     with http('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true', None, {'Authorization': 'Bearer ' + access}) as r:
         up = json.load(r)['items'][0]['contentDetails']['relatedPlaylists']['uploads']
     with http('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=%d&playlistId=%s' % (cfg['cover_last_n'], up), None,
@@ -184,7 +195,7 @@ def seed_from_youtube(brand, access, http, cfg=None):
         try:
             with http(u) as r: hh = phash(r.read())
         except Exception: continue
-        h.setdefault('covers', []).append({'id': it['snippet']['resourceId']['videoId'], 'hash': '%016x' % hh, 'at': it['snippet'].get('publishedAt'), 'seed': True})
+        h.setdefault('covers', []).append({'id': it['snippet']['resourceId']['videoId'], 'hash': '%016x' % hh, 'at': it['snippet'].get('publishedAt'), 'seed': True, 'v': 2})
         h.setdefault('titles', []).append({'id': it['snippet']['resourceId']['videoId'], 'title': it['snippet'].get('title'), 'at': it['snippet'].get('publishedAt'), 'seed': True})
         n += 1
     save(brand, h); print('   variety history seeded from YouTube: %d covers' % n); return n

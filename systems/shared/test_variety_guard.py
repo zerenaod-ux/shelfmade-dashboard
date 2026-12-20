@@ -36,6 +36,12 @@ class Covers(unittest.TestCase):
         self.assertEqual(vg.ham(vg.phash_img(a), vg.phash_img(b)), 0)
         self.assertGreater(vg.ham(vg.phash_img(a), vg.phash_img(c)), 10)
 
+    def test_black_bars_do_not_change_the_hash(self):
+        from PIL import Image, ImageDraw
+        v = Image.new('RGB', (180, 320), (200, 60, 60)); ImageDraw.Draw(v).ellipse((20, 40, 160, 200), fill=(40, 200, 220))
+        bars = Image.new('RGB', (640, 360), (0, 0, 0)); bars.paste(v.resize((202, 360)), (219, 0))
+        self.assertLessEqual(vg.ham(vg.phash_img(v), vg.phash_img(bars)), 8)
+
     def test_pick_cover_prefers_the_most_different_frame(self):
         if subprocess.run(['which', 'ffmpeg'], capture_output=True).returncode: self.skipTest('no ffmpeg')
         with tempfile.TemporaryDirectory() as tmp:
