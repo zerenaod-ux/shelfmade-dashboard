@@ -1,0 +1,30 @@
+name: sys-doodles-leaving-map
+# Studio idea A2 for Doodles (2026-12-20 4:40 PM CT, same reader as ShelfMade with LM_BRAND=doodles): LEAVING-POINT MAP. Where viewers leave each Doodles Short (YouTube retention curve).
+# REPORT ONLY: it changes no rule. Result goes to its OWN branch sys-doodles-leaving-map. See
+# systems/shelfmade/stations/learn/leaving_map.py.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 16 * * 1,4'   # Monday and Thursday, after the experiment reader
+permissions:
+  contents: write
+concurrency: {group: sys-doodles-leaving-map, cancel-in-progress: false}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+          LM_BRAND: doodles
+        run: |
+          mkdir -p out
+          python systems/shelfmade/stations/learn/leaving_map.py out/leaving-map.json | tee out/leaving-map.txt
+          { echo '```'; cat out/leaving-map.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cd out && git init -q -b sys-doodles-leaving-map && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "Doodles leaving map $(date -u +%FT%RZ)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-doodles-leaving-map
