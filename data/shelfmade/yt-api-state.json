@@ -25,28 +25,44 @@
    "by": "youtube-api"
   },
   "gh671-youtube": {
-   "video": "AMMpOpyr4ck",
+   "video": "twW0rOBugcI",
    "due": "2026-12-20T18:00:00.000Z",
    "title": "Plato: Love Is Divine Madness \ud83d\udc96",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "lufs_before": -16.6,
+   "lufs_after": -14.7,
+   "replaces": "AMMpOpyr4ck",
+   "swapped_at": "2026-12-20T13:28:10Z"
   },
   "gh672-youtube": {
-   "video": "GumZDYWS_k8",
+   "video": "kCmhDokPi2A",
    "due": "2026-12-21T03:00:00.000Z",
    "title": "Cicero: Death Isn\u2019t Fearful \u2620",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "lufs_before": -16.4,
+   "lufs_after": -14.6,
+   "replaces": "GumZDYWS_k8",
+   "swapped_at": "2026-12-20T13:28:10Z"
   },
   "gh679-youtube": {
-   "video": "IMCssJApfSI",
+   "video": "EHrTg3865_0",
    "due": "2026-12-22T03:00:00.000Z",
    "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "lufs_before": -16.7,
+   "lufs_after": -14.7,
+   "replaces": "IMCssJApfSI",
+   "swapped_at": "2026-12-20T13:28:10Z"
   },
   "gh680-youtube": {
-   "video": "9MkomE3RwAo",
+   "video": "SPGHXwiP5Y0",
    "due": "2026-12-22T18:00:00.000Z",
    "title": "Allen: Thought Shapes Reality \ud83c\udf31",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "lufs_before": -16.6,
+   "lufs_after": -14.6,
+   "replaces": "9MkomE3RwAo",
+   "swapped_at": "2026-12-20T13:28:10Z"
   }
  },
  "parked": {
@@ -166,6 +182,46 @@
    "parked_at": "2026-12-20T01:33:10Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "owner 2026-12-19: old style, off the schedule"
+  },
+  "gh671-youtube@AMMpOpyr4ck": {
+   "video": "AMMpOpyr4ck",
+   "title": "Plato: Love Is Divine Madness \ud83d\udc96",
+   "by": "youtube-api",
+   "was_due": "2026-12-20T18:00:00.000Z",
+   "parked_at": "2026-12-20T13:28:10Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "2026-12-20: replaced by the louder upload twW0rOBugcI (owner: Bella too low)",
+   "hold_confirmed": true
+  },
+  "gh672-youtube@GumZDYWS_k8": {
+   "video": "GumZDYWS_k8",
+   "title": "Cicero: Death Isn\u2019t Fearful \u2620",
+   "by": "youtube-api",
+   "was_due": "2026-12-21T03:00:00.000Z",
+   "parked_at": "2026-12-20T13:28:10Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "2026-12-20: replaced by the louder upload kCmhDokPi2A (owner: Bella too low)",
+   "hold_confirmed": true
+  },
+  "gh679-youtube@IMCssJApfSI": {
+   "video": "IMCssJApfSI",
+   "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
+   "by": "youtube-api",
+   "was_due": "2026-12-22T03:00:00.000Z",
+   "parked_at": "2026-12-20T13:28:10Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "2026-12-20: replaced by the louder upload EHrTg3865_0 (owner: Bella too low)",
+   "hold_confirmed": true
+  },
+  "gh680-youtube@9MkomE3RwAo": {
+   "video": "9MkomE3RwAo",
+   "title": "Allen: Thought Shapes Reality \ud83c\udf31",
+   "by": "youtube-api",
+   "was_due": "2026-12-22T18:00:00.000Z",
+   "parked_at": "2026-12-20T13:28:10Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "2026-12-20: replaced by the louder upload SPGHXwiP5Y0 (owner: Bella too low)",
+   "hold_confirmed": true
   }
  }
 }
