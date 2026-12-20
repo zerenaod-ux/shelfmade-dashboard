@@ -100,3 +100,19 @@ jobs:
           cd stills && zip -q ../stills.zip *.png && cd ..
           if [ "${{ inputs.test }}" = "1" ]; then gh release create "doodles-sbtest-$SB_ID" work/final.mp4 work/story.json stills.zip work/pics.json --prerelease --title "Doodles storybook TEST $SB_ID" --notes "Test only, never posts."; exit 0; fi
           gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip work/rule-check.txt --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"
+  # 2026-12-20 8:20 AM CT: the stock keeper (in sys-doodles-status) is meant to run right after every build, so it can
+  # start the next one. That was wired as a workflow_run trigger, and it did NOT fire: build 50627655015 ended 14:15 UTC
+  # and no status run followed. Cause: these builds are started by kick.py or the stock keeper with the workflow token,
+  # and GitHub does not raise workflow_run for runs started that way. So the build now starts the status job itself
+  # (a workflow_dispatch from the workflow token is allowed). The workflow_run trigger stays for builds started by hand.
+  next:
+    needs: make
+    if: always() && inputs.test != '1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the Doodles status job (stock keeper decides whether to build again)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/sys-doodles-status.yml/dispatches" -f ref=master
