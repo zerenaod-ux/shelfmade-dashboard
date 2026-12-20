@@ -377,17 +377,26 @@
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"Talks to Teachers\" by William James, and what it means for your life today",
   "cat": "classic books",
-  "book": "Talks to Teachers"
+  "book": "Talks to Teachers",
+  "opening_pattern": "dare",
+  "opening": "James dares you to train your attention for just five minutes.",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  },
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"Mental Efficiency, and Other Hints to Men and Women\" by Arnold Bennett, and what it means for your life today",
   "cat": "classic books",
-  "book": "Mental Efficiency, and Other Hints to Men and Women"
+  "book": "Mental Efficiency, and Other Hints to Men and Women",
+  "opening_pattern": "author-says",
+  "opening": "Arnold Bennett says habit shapes character",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  },
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"The Victorious Attitude\" by Orison Swett Marden, and what it means for your life today",
   "cat": "classic books",
-  "book": "The Victorious Attitude"
+  "book": "The Victorious Attitude",
+  "opening_pattern": "dare",
+  "opening": "Marden dares you to plant a positive attitude today.",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  },
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"Autobiography of Ben Franklin\" by Benjamin Franklin, and what it means for your life today",
@@ -413,24 +422,36 @@
   "topic": "The best-known, boldest idea that is truly in the classic book \"Discourses of Epictetus\" by Epictetus, and what it means for your life today",
   "cat": "classic books",
   "book": "Discourses of Epictetus",
-  "author": "Epictetus"
+  "author": "Epictetus",
+  "opening_pattern": "dare",
+  "opening": "Epictetus dares you: control only your mind.",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  },
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"Representative Men: Seven Lectures\" by Ralph Waldo Emerson, and what it means for your life today",
   "cat": "classic books",
   "book": "Representative Men: Seven Lectures",
-  "author": "Ralph Waldo Emerson"
+  "author": "Ralph Waldo Emerson",
+  "opening_pattern": "dare",
+  "opening": "I dare you to see Emerson’s claim: great men shape history",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  },
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"On Friendship and Old Age\" by Cicero, and what it means for your life today",
   "cat": "classic books",
   "book": "On Friendship and Old Age",
-  "author": "Cicero"
+  "author": "Cicero",
+  "opening_pattern": "author-says",
+  "opening": "Cicero says friendship beats wealth in old age",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  },
  {
   "topic": "The best-known, boldest idea that is truly in the classic book \"Studies in Pessimism\" by Arthur Schopenhauer, and what it means for your life today",
   "cat": "classic books",
   "book": "Studies in Pessimism",
-  "author": "Arthur Schopenhauer"
+  "author": "Arthur Schopenhauer",
+  "opening_pattern": "dare",
+  "opening": "I dare you to live without wanting, like Schopenhauer suggested.",
+  "opening_seeded": "2026-12-20 from release OPENING_LAB.json"
  }
 ]

@@ -91,7 +91,7 @@ def pattern(line, script=None):
     if h.endswith('?'): return 'question'
     if w[0] in IMPERATIVE: return 'command'
     if w[:2] in (['you', 'think'], ['you', 'believe'], ['you', 'were'], ['you', 'thought']): return 'you-think'
-    if au and w[0] == au and len(w) > 1 and w[1] in SAY: return 'author-says'
+    if au and au in w[:3] and any(x in SAY for x in w[w.index(au) + 1:w.index(au) + 2]): return 'author-says'   # 'Cicero says', 'Arnold Bennett says'
     if w[0] in ('most', 'everyone', 'everybody', 'people'): return 'most-people'
     return ' '.join(w[:2])
 
