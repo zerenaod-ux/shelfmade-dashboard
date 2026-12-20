@@ -190,13 +190,16 @@ def replace(access, state, pairs):
         rec = state['done'].get(tag)
         if not rec or not rec.get('video') or (rec.get('due') or '') <= now:
             print('REPLACE skipped, not a future booking:', tag); continue
-        if rec.get('voice') == 'bella':
-            print('REPLACE skipped, already replaced:', tag); continue
+        # 2026-12-20 (owner 2026-12-19: "make Bella a little louder", also on the scheduled ones): the first Bella
+        # files measured -18.7 to -19.2 LUFS, the louder ones -14.5. A booking already on the louder file is skipped;
+        # one on the quiet Bella file may be replaced once more.
+        if rec.get('sound') == 'loud':
+            print('REPLACE skipped, already on the louder file:', tag); continue
         res = upload(access, url, rec['title'], rec['due']); new_id = res.get('id')
         if not new_id: print('REPLACE FAILED, no id returned, old booking untouched:', tag); continue
         old = rec['video']
-        state.setdefault('to_park', {})[old] = {'tag': tag, 'title': rec['title'], 'was_due': rec['due'], 'why': 'replaced by ' + new_id + ' (Bella voice)'}
-        state['done'][tag] = dict(rec, video=new_id, swapped_from=old, voice='bella')
+        state.setdefault('to_park', {})[old] = {'tag': tag, 'title': rec['title'], 'was_due': rec['due'], 'why': 'replaced by ' + new_id + ' (Bella voice, louder file)'}
+        state['done'][tag] = dict(rec, video=new_id, swapped_from=old, voice='bella', sound='loud')
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('REPLACED', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'must be parked in Studio')
 
