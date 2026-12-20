@@ -243,12 +243,21 @@ def main():
         # made it worse in a quiet way: this check would read 0 h, auto-raise the cap, and report fine for ever
         # while the live builder's GPU use went completely unwatched - and I had just doubled that builder to two
         # runs a day. Now it measures every Doodles builder, live or parked, so unparking one cannot hide it.
+        # 2026-12-20: this added up the WHOLE run time of each Doodles build (story writing, voice, render, all on GitHub's
+        # CPU) and called it Kaggle GPU, so #523 read 37.9 h on Dec 20 while every build still got its stills. Now only
+        # the Kaggle steps of each run count (their time includes Kaggle's queue, so it still reads a little high).
         mins = 0.0
         for _wf in ('doodles-storybook.yml', 'doodles.yml'):
-            r = sh('gh', 'run', 'list', '--repo', REPO, '--workflow', _wf, '--limit', '40', '--json', 'createdAt,updatedAt,status')
+            r = sh('gh', 'run', 'list', '--repo', REPO, '--workflow', _wf, '--limit', '40', '--json', 'databaseId,createdAt,status')
             for x in json.loads(r.stdout or '[]'):
-                c = datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')); u = datetime.datetime.fromisoformat(x['updatedAt'].replace('Z', '+00:00'))
-                if (NOW - c).total_seconds() <= 7 * 86400 and x.get('status') == 'completed': mins += (u - c).total_seconds() / 60
+                c = datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00'))
+                if (NOW - c).total_seconds() > 7 * 86400 or x.get('status') != 'completed': continue
+                j = sh('gh', 'api', 'repos/%s/actions/runs/%s/jobs' % (REPO, x['databaseId']))
+                for job in json.loads(j.stdout or '{}').get('jobs', []):
+                    for st in job.get('steps') or []:
+                        if 'kaggle' in (st.get('name') or '').lower() and 'save' not in st['name'].lower() and st.get('started_at') and st.get('completed_at'):
+                            a = datetime.datetime.fromisoformat(st['started_at'].replace('Z', '+00:00')); b = datetime.datetime.fromisoformat(st['completed_at'].replace('Z', '+00:00'))
+                            mins += max(0.0, (b - a).total_seconds() / 60)
         # NOTE 2026-12-18: this cap writes guard.json['doodles_count'], which is the COUNT INPUT OF THE PARKED
         # doodles.yml. The live storybook builder has no count input; its rate is its two cron lines and its
         # STORIES_PER_DAY guard. So the number below throttles nothing today. Left in place rather than removed,
