@@ -1,10 +1,112 @@
 {
- "read_at": "2026-12-20T20:00Z",
- "analytics_scope": false,
+ "read_at": "2026-12-20T20:43Z",
+ "analytics_scope": true,
  "scopes": [
+  "https://www.googleapis.com/auth/youtube.force-ssl",
   "https://www.googleapis.com/auth/youtube.readonly",
-  "https://www.googleapis.com/auth/youtube.upload"
+  "https://www.googleapis.com/auth/youtube.upload",
+  "https://www.googleapis.com/auth/yt-analytics.readonly"
  ],
- "films": [],
- "result": "The How It Ticks key has no YouTube Analytics scope, so a job cannot read the leaving curve. Only the owner can add it: sign in again for How It Ticks with the analytics scope. Until then the curve is readable only in YouTube Studio."
+ "films": [
+  {
+   "tag": "ce-20261214-1802-dogleash",
+   "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+   "tag": "ce-20261214-1806-gatearm",
+   "video": "22L1u21owS4",
+   "points": 100,
+   "steepest_drop": {
+    "at_ratio": 0.12,
+    "fall": 0.057,
+    "sentence": "How does it know?",
+    "beat": "hook"
+   },
+   "steepest_drop_after_first_15pct": {
+    "at_ratio": 0.17,
+    "fall": 0.05,
+    "sentence": "Hidden in the road is a loop of wire, sending out a weak magnetic field.",
+    "beat": "loop_wire"
+   },
+   "kept_at_10pct": 1.223
+  },
+  {
+   "tag": "ce-20261214-1805-deadbolt",
+   "video": "iAybas2ccIc",
+   "points": 100,
+   "steepest_drop": {
+    "at_ratio": 0.25,
+    "fall": 0.093,
+    "sentence": "When the right key turns the cylinder, a flat metal tail behind it starts to turn too.",
+    "beat": "key"
+   },
+   "steepest_drop_after_first_15pct": {
+    "at_ratio": 0.25,
+    "fall": 0.093,
+    "sentence": "When the right key turns the cylinder, a flat metal tail behind it starts to turn too.",
+    "beat": "key"
+   },
+   "kept_at_10pct": 1.023
+  },
+  {
+   "tag": "ce-20261214-1804-powerwindow",
+   "video": "dNLJivBEJBA",
+   "points": 100,
+   "steepest_drop": {
+    "at_ratio": 0.1,
+    "fall": 0.117,
+    "sentence": "Press one button and a heavy sheet of glass glides up out of the door.",
+    "beat": "hook"
+   },
+   "steepest_drop_after_first_15pct": {
+    "at_ratio": 0.15,
+    "fall": 0.033,
+    "sentence": "Let us look through the door panel.",
+    "beat": "door"
+   },
+   "kept_at_10pct": 0.933
+  },
+  {
+   "tag": "ce-20261214-1641-chairlift",
+   "video": "9jMnQwqKhko",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  },
+  {
+   "tag": "ce-20261214-1637-toaster",
+   "video": "D-TdPTAznWk",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  },
+  {
+   "tag": "ce-20261214-1800-eggtimer",
+   "video": "kExDERfGASI",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  },
+  {
+   "tag": "ce-20261216-1000-clickpen",
+   "video": "hsJZNANQFfU",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  },
+  {
+   "tag": "ce-20261214-1803-discbrake",
+   "video": "P5IObZVThxs",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  },
+  {
+   "tag": "ce-20261216-1005-spraycan",
+   "video": "pOLEIsX30bI",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  },
+  {
+   "tag": "ce-20261216-1020-pressurecooker",
+   "video": "gWbE0ZByZIk",
+   "points": 0,
+   "result": "too few points (YouTube shows a curve only after enough views)"
+  }
+ ]
 }
