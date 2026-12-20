@@ -24,6 +24,21 @@ STATE = B / 'publish' / ('state%s.json' % SUF)
 MAX_CREATES = int(os.environ.get('PUBLISH_MAX', '12'))   # keeps the Buffer allowance safe per run
 
 
+
+# 2026-12-20: variety guard for Buffer posts: the cover frame differs from this brand's recent social covers (was 1000 ms always)
+_OFFSETS = {}
+def _offset(url):
+    if url not in _OFFSETS:
+        try:
+            import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent))
+            from systems.shared import variety_guard as _vg
+            ms, d, note = _vg.social_offset(BRAND, url)
+            print('   cover frame:', ms, 'ms,', note, 'distance', d, flush=True)
+        except Exception as e:
+            ms = 1000; print('   cover frame: kept 1000 ms:', str(e)[:120], flush=True)
+        _OFFSETS[url] = ms
+    return _OFFSETS[url]
+
 def api(doc, variables=None):
     req = urllib.request.Request('https://api.buffer.com', json.dumps({'query': doc, 'variables': variables or {}}).encode(),
                                  {'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
@@ -310,7 +325,7 @@ def main():
         meta = {'youtube': {'title': item['title'], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': YT_CATEGORY},
                 'instagram': {'type': 'reel', 'shouldShareToFeed': True}, 'tiktok': {'title': item['title']}}[plat]
         inp = {'channelId': CHANNELS[plat], 'text': item['text'], 'schedulingType': 'automatic', 'mode': 'customScheduled', 'needsApproval': False,
-               'saveToDraft': False, 'assets': [{'video': {'url': item['url'], 'metadata': {'thumbnailOffset': 1000}}}], 'metadata': {plat: meta}, 'dueAt': due}
+               'saveToDraft': False, 'assets': [{'video': {'url': item['url'], 'metadata': {'thumbnailOffset': _offset(item['url'])}}}], 'metadata': {plat: meta}, 'dueAt': due}
         r = api('mutation($input:CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}', {'input': inp})
         cp = ((r.get('data') or {}).get('createPost') or {})
         creates += 1

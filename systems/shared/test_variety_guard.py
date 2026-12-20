@@ -60,3 +60,15 @@ class Covers(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_social_offset_picks_a_different_frame_each_time(tmp_path, monkeypatch):
+    """Buffer posts: the second post of the same video gets a frame far from the first one's cover (was 1000 ms always)."""
+    import shutil, subprocess
+    if not shutil.which('ffmpeg'): return
+    from systems.shared import variety_guard as v
+    monkeypatch.setattr(v, 'hist_path', lambda brand: tmp_path / ('%s.json' % brand))
+    vid = tmp_path / 'v.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=320x568:d=6', '-pix_fmt', 'yuv420p', str(vid)], check=True)
+    a = v.social_offset('testbrand', vid, n=6); b = v.social_offset('testbrand', vid, n=6)
+    assert a[0] != b[0] and a[1] == 64

@@ -225,3 +225,37 @@ if __name__ == '__main__':
     import sys
     if sys.argv[1:2] == ['title']:
         print(title_check(sys.argv[2], sys.argv[3], [l.strip() for l in open(sys.argv[4])]) or 'OK')
+
+
+# ---------- Buffer posts (Instagram, TikTok, and YouTube posts booked through Buffer) ----------
+# 2026-12-20 4:10 PM CT: Buffer posts used a fixed thumbnailOffset of 1000 ms, so every Reel/TikTok/Buffer Short showed the
+# frame at 1 s, which in one look is the same title card every time. Buffer takes no uploaded cover, only a frame time, so
+# the guard picks the frame time whose picture is furthest from the brand's recent social covers (own history
+# data/variety/<brand>-social.json, kept apart from the YouTube one). Any failure returns 1000 and posting goes on.
+def social_offset(brand, video, cfg=None, n=12):
+    """video: a local path or an https URL. Returns (offset in ms, distance, note)."""
+    cfg = cfg or settings(brand)
+    if not on(cfg): return 1000, None, 'guard off'
+    tmpdir = None
+    try:
+        src = str(video)
+        if src.startswith('http'):
+            import urllib.request
+            tmpdir = tempfile.mkdtemp(); local = Path(tmpdir) / 'v.mp4'
+            with urllib.request.urlopen(urllib.request.Request(src, headers={'User-Agent': 'variety-guard'}), timeout=120) as r:
+                local.write_bytes(r.read())
+            src = str(local)
+        key = brand + '-social'; rec = recent_hashes(key, cfg)
+        best = None
+        for t, im in _frames(src, n):
+            h = phash_img(im); d = distance(h, rec)
+            if best is None or d > best[2]: best = (t, h, d)
+        if best is None: return 1000, None, 'no frame read'
+        record(key, Path(src).name if not str(video).startswith('http') else str(video).rsplit('/', 1)[-1], cover_hash=best[1])
+        return max(0, int(best[0] * 1000)), best[2], 'frame at %.1f s' % best[0]
+    except Exception as e:
+        print('variety guard (social): kept 1000 ms:', str(e)[:160], flush=True)
+        return 1000, None, 'error'
+    finally:
+        if tmpdir:
+            import shutil; shutil.rmtree(tmpdir, ignore_errors=True)
