@@ -948,13 +948,16 @@ def _kit_memory(ctx, t, t0, cx, cy):
 
 
 def _kit_habit(ctx, t, t0, cx, cy):
-    R = 250; pts = [(cx + R * math.cos(-math.pi / 2 + k * 2 * math.pi / 3), cy + R * math.sin(-math.pi / 2 + k * 2 * math.pi / 3)) for k in range(3)]
+    R = 300; cy = cy - 40; pts = [(cx + R * math.cos(-math.pi / 2 + k * 2 * math.pi / 3), cy + R * math.sin(-math.pi / 2 + k * 2 * math.pi / 3)) for k in range(3)]
     p = prog(t, t0 + 0.2, 0.9)
     stroke(ctx, circle_pts(cx, cy, R, 90), PURP, 8, 0.8, p)
     for k, (x, y) in enumerate(pts):
         q = prog(t, t0 + 0.3 + k * 0.35, 0.6)
         if q <= 0: continue
         disc(ctx, x, y, 105 * back(q), (0.1, 0.08, 0.24), 0.95); stroke(ctx, circle_pts(x, y, 105 * back(q), 40), WHITE, 6, q)
+        e_ = t - t0 - 1.1; a_ = (-math.pi / 2 + 2 * math.pi * (0.45 * e_ + 0.06 * e_ * e_)) % (2 * math.pi)
+        a_k = (-math.pi / 2 + k * 2 * math.pi / 3) % (2 * math.pi); near = max(0.0, 1 - abs((a_ - a_k + math.pi) % (2 * math.pi) - math.pi) / 0.5) if e_ > 0 else 0.0
+        if near > 0: disc(ctx, x, y, (125 + 30 * near) * back(q), (YEL, CYAN, YEL)[k], 0.28 * near)   # the stop glows as the dot passes it
         if k == 1: gear(ctx, x, y, 62 * back(q), t * 2.5, CYAN, q)
         else: draw_icon(ctx, ('bulb', None, 'star')[k], x, y, 0.62 * back(q), q, t)
     if p >= 1:   # the dot runs the loop, a little faster each round
