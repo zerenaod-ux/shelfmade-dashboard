@@ -123,10 +123,18 @@ def louder(path):
         print('   loudness step skipped:', str(e)[:120]); return path, None, None
 
 
+def _cap():
+    """systems/shared/upload_cap.py: the channel's uploads today (YouTube allows about 10 a day)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from systems.shared import upload_cap
+    return upload_cap
+
+
 LAST_COVER = [None]
 
 
 def upload(access, url, title, description, publish_at):
+    _cap().check(BRAND)   # 2026-12-20: raises CapReached at the daily cap; main() then ends green, the rest waits for tomorrow
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {'privacyStatus': 'private', 'publishAt': publish_at,
                        'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
@@ -138,14 +146,20 @@ def upload(access, url, title, description, publish_at):
         p, _b, _a = louder(p); LAST_LUFS = (_b, _a)
         if _b is not None: print('   sound: %.1f LUFS as built, %.1f LUFS uploaded (target %.0f)' % (_b, _a, LUFS_TARGET))
         size = p.stat().st_size
-        with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
-                  json.dumps(meta).encode(),
-                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json',
-                   'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)}) as r:
-            session = r.headers['Location']
+        try:
+            with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+                      json.dumps(meta).encode(),
+                      {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json',
+                       'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)}) as r:
+                session = r.headers['Location']
+        except RuntimeError as e:
+            uc = _cap()
+            if uc.is_cap_error(e): uc.full(BRAND); raise uc.CapReached('%s: YouTube says the daily upload limit is reached' % BRAND)
+            raise
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4',
                                                   'Content-Length': str(size)}, 'PUT', 1800) as r:
             res = json.load(r)
+        if res.get('id'): _cap().count(BRAND)
         # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py, owner: covers must never look alike): set a cover
         # picked to differ from this channel's last covers. Never stops posting.
         if res.get('id'):
@@ -608,4 +622,10 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as e:
+        if type(e).__name__ != 'CapReached': raise
+        # 2026-12-20: the daily upload cap is not a fault. Everything uploaded so far is saved in the state file after each upload;
+        # the next run continues with the nearest slots first.
+        print('CAP REACHED:', e)

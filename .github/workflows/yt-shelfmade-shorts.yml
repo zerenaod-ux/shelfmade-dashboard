@@ -70,6 +70,6 @@ jobs:
         run: |
           git config user.name github-actions; git config user.email actions@github.com
           git add -f data/shelfmade/yt-api-state.json 2>/dev/null || true
-          git add -f data/variety 2>/dev/null || true
+          git add -f data/variety 2>/dev/null || true; git add -f data/uploads 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "shelfmade: booked Shorts on YouTube"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done

@@ -29,7 +29,15 @@ def token():
     return a
 
 
+def _cap():
+    """systems/shared/upload_cap.py: How It Ticks uploads today (YouTube allows about 10 a day; hit at 20:08 UTC Dec 20)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from systems.shared import upload_cap
+    return upload_cap
+
+
 def upload(access, url, title, publish_at=None, description=None):
+    _cap().check('howitticks')   # 2026-12-20: CapReached at the daily cap; main() ends green, the rest waits for tomorrow
     status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}
     meta = {'snippet': {'title': title[:100], 'description': description or (title + DESC), 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {**status, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
@@ -52,11 +60,17 @@ def upload(access, url, title, publish_at=None, description=None):
                 if k == len(tries) - 1: raise
                 print('VIDEO fetch failed, trying the next address:', str(e)[:120], flush=True)
         size = p.stat().st_size
-        with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', json.dumps(meta).encode(),
-                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4',
-                   'X-Upload-Content-Length': str(size)}) as r: session = r.headers['Location']
+        try:
+            with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', json.dumps(meta).encode(),
+                      {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4',
+                       'X-Upload-Content-Length': str(size)}) as r: session = r.headers['Location']
+        except RuntimeError as e:
+            uc = _cap()
+            if uc.is_cap_error(e): uc.full('howitticks'); raise uc.CapReached('howitticks: YouTube says the daily upload limit is reached')
+            raise
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT', 1800) as r:
             res = json.load(r)
+        if res.get('id'): _cap().count('howitticks')
         # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py): a cover picked to differ from this channel's last covers.
         if res.get('id'):
             try:
@@ -268,4 +282,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as e:
+        if type(e).__name__ != 'CapReached': raise
+        print('CAP REACHED:', e)   # 2026-12-20: not a fault; saved state keeps what was uploaded, the next run continues

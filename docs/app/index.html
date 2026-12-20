@@ -847,15 +847,22 @@ function loadToday(){
   var box=$('h-today');if(!box)return;
   var rows=[].concat(reviewCoreRows||[],reviewCeRows||[]),by={};
   rows.forEach(function(r){var c=todayChan(r.title);by[c]=(by[c]||0)+1});
-  jget(RAW+'docs/app/status/morning.json?'+Date.now()).catch(function(){return null}).then(function(m){
+  // 2026-12-20 3:10 PM CT: ONE source of truth for "is anything waiting for me". Today used to count every open review card, so it
+  // said "Nothing waiting for you" while Needs you listed Eri's recording (and counted cards autopilot decides by itself). Now the
+  // first line reads the same needs-you.json as the Needs you card.
+  Promise.all([jget(RAW+'docs/app/status/morning.json?'+Date.now()).catch(function(){return null}),jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).catch(function(){return null})]).then(function(mm){var m=mm[0],ny=mm[1];
     box.textContent='';var c=el('div','card');c.style.cssText='border-left:4px solid var(--acc,#6c63ff)';
     c.appendChild(el('p','lab','Today'));
     function line(ok,txt,go){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
       r.appendChild(el('b','',ok?'✔':'●'));var t=el('span','',txt);r.appendChild(t);
       if(go){var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab(go)};r.appendChild(b)}c.appendChild(r)}
     var n=rows.length,parts=Object.keys(by).map(function(k){return by[k]+' '+k});
-    if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
-    else line(!n,n?n+' video'+(n>1?'s':'')+' waiting for you: '+parts.join(', ')+'.':'Nothing waiting for you.',n?'review':null);
+    if(ny){var it=ny.items||[],au=0;Object.keys(ny.auto_waiting||{}).forEach(function(k){au+=ny.auto_waiting[k]});
+      var tx=it.length?it.length+' thing'+(it.length>1?'s need':' needs')+' you: '+it.map(function(x){return x.system+' ('+(x.title||x.what)+')'}).join(', ')+'. See Needs you above.':'Nothing needs you.';
+      if(au)tx+=' '+au+' video'+(au>1?'s':'')+' in the 3-hour hold; autopilot approves them.';
+      line(!it.length,tx,null)}
+    else if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
+    else line(!n,n?n+' open review card'+(n>1?'s':'')+': '+parts.join(', ')+' (the Needs you list could not be read).':'Nothing waiting for you.',n?'review':null);
     if(m){var bad=[],fixed=0;(m.systems||[]).forEach(function(x){fixed+=(x.restarted||[]).length;(x.failed||[]).forEach(function(f){if(!/^restarted/.test(f.note||''))bad.push(f.workflow)})});
       line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted automatically. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (morning check '+m.at+')');
       // 2026-12-17 one daily view: the old separate "Morning check" banner now lives here as a tap-to-open list per system
