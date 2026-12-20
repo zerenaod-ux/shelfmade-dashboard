@@ -233,8 +233,13 @@ def main(n):
     sys.path.insert(0, str(B))
     import ml_autoscripts as M
     made = 0
+    # 2026-12-20 TIME BUDGET: run 50675291801 wrote one MindLore story, then spent the rest of its 90 minutes retrying a Gemini
+    # writer that had hit its daily quota (429) and was cancelled at the job timeout, so the finished story was never built.
+    # Stop starting new stories after STORY_BUDGET_MIN minutes (default 40) so what is written still gets built and published.
+    import time as _t; _t0 = _t.time(); _budget = float(os.environ.get('STORY_BUDGET_MIN', '40')) * 60
     for _ in range(n * 2):
         if made >= n: break
+        if _t.time() - _t0 > _budget: print('story_short: time budget used (%d min), keeping %d written' % (_budget // 60, made), flush=True); break
         if one(M._call): made += 1
     print('story_short: made', made); return made
 if __name__ == '__main__':
