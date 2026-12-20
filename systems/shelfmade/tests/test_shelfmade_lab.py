@@ -79,9 +79,25 @@ class Lab(unittest.TestCase):
         self.assertEqual(s['opening_lab']['pattern'], 'question')
 
     def test_variety_never_stops_a_build(self):
-        s = OL.apply(script(), None, recent=['author-says'])                 # only the writer's line, and it repeats: still used
+        every = ['author-says', 'question', 'most-people', 'command', 'you-think', 'here is']
+        s = OL.apply(script(), None, recent=every)                           # writer's line and every fallback repeat: writer's line used
         self.assertEqual(s['panels'][0]['sentences'][0]['say'], 'Plato said love is a kind of divine madness.')
         self.assertTrue(any('repeats a recent' in n for n in s['opening_lab']['notes']))
+
+    def test_fallback_gives_variety_without_any_model(self):
+        # 2026-12-20: build 50671311594, no model answered, the writer's repeat was kept. Now a fixed rewrite is used.
+        s = OL.apply(script(), None, recent=['author-says'])
+        rec = s['opening_lab']; said = s['panels'][0]['sentences'][0]['say']
+        self.assertNotEqual(rec['pattern'], 'author-says')
+        self.assertIn('Plato', said)
+        self.assertEqual(OL.invented(said, script()), '')
+        self.assertTrue(any(c['from'] == 'fallback' for c in rec['candidates']))
+        self.assertTrue(any('fallback' in n for n in rec['notes']))
+
+    def test_fallback_when_the_models_fail(self):
+        def ask(system, prompt): raise RuntimeError('quota')
+        s = OL.apply(script(), ask, recent=['author-says', 'question'])
+        self.assertNotIn(s['opening_lab']['pattern'], ('author-says', 'question'))
 
     def test_history_round_trip(self):
         hist = [{'topic': 'a', 'opening_pattern': 'dare'}, {'topic': 'b'}, {'topic': 'x'}]

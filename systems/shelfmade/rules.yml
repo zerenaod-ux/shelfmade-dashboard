@@ -31,6 +31,7 @@ status_days_shown: 4            # status.py prints today and the next three days
 booked_ahead_days_min: 1        # status breaks when today or tomorrow has fewer YouTube posts than posts_per_day
 opening_lab: on                 # idea A1, 2026-12-20: wb_build.py main() -> stations/script/opening_lab.py; writes 5 first sentences, speaks the best; off = writer's sentence
 opening_lab_candidates: 5
+opening_lab_fallback: on      # always on in code. 2026-12-20 2:00 PM CT: when no candidate has a fresh pattern (e.g. no model answered, test build 50671311594 kept a repeat), opening_lab.fallbacks() adds fixed rewrites from the title, one per pattern family, local score only, no quotes
 opening_no_repeat_last: 8     # 2026-12-20: opening variety. The lab's picks kept starting 'I dare you' (Dec 20 builds). An opening pattern (dare, question, command, you-think, author-says, most-people, else first two words) used by one of the last 8 Shorts is not picked while another candidate is left. Saved per build in data/wb-history.json opening_pattern. 0 = off
 opening_lab_no_invented_quote: on   # always on in code (no switch reads this line). 2026-12-20: opening_lab.py invented() + ask_fact(). A lab sentence with quotation marks, or the author 'saying' a modern thing (traffic light, phone), or flagged by the fact judge, is thrown away before scoring. Cause: build 50631237678
 experiment: strong_open_short1_vs_short2   # idea A4, 2026-12-20: sys-shelfmade-experiment reads avgPercent per arm Mon and Thu; verdict needs 5 posted Shorts per arm with 48 h of data; report only

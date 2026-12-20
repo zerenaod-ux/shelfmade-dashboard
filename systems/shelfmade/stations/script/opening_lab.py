@@ -99,6 +99,30 @@ def pattern(line, script=None):
     return ' '.join(w[:2])
 
 
+# FALLBACK OPENINGS (2026-12-20 2:00 PM CT). Weak spot seen in test build 50671311594: in one of three Shorts no model
+# answered ("n": 1), so the writer's own line was the only candidate and it was kept although its pattern was one of the
+# last 8. Variety must not depend on a model answering. When no fresh candidate is left, these fixed rewrites from the
+# title are added, one per pattern family, scored by the local score only. They name the author, restate the title's
+# claim in plain words and quote nothing, so they pass the no-invented-quote check.
+def claim_of(title):
+    c = str(title).split(':', 1)[-1] if ':' in str(title) else str(title)
+    c = re.sub(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]', '', c).strip().rstrip('.!?')
+    keep = {'I', 'God'}                                            # titles are Title Case; spoken and shown in plain case
+    return ' '.join(x if x in keep else x.lower() for x in c.split()) if c else ''
+
+
+def fallbacks(script):
+    t = str(script.get('title', '')); au = author_of(t).title(); cl = claim_of(t)
+    if not au or not cl: return []
+    return [
+        'Why did %s believe %s?' % (au, cl),                       # question
+        'Most people miss what %s saw: %s.' % (au, cl),             # most-people
+        'Stop for ten seconds and hear %s: %s.' % (au, cl),        # command
+        'You were never told this about %s: %s.' % (au, cl),        # you-think
+        'Here is the hard truth from %s: %s.' % (au, cl),           # 'here is'
+    ]
+
+
 def ask_fact(cands, script, ask):
     """Fact judge. Returns a list of True/False (True = invented), same order. Raises when the answer cannot be used."""
     j = ask('You check first sentences of Shorts about classic books. You are strict and you know the books.',
@@ -173,13 +197,22 @@ def run(script, ask=None, n=5, recent=()):
     tot = [round(jud[k] * 0.6 + loc[k] * 0.4, 2) if jud else loc[k] for k in range(len(cands))]
     pat = [pattern(c, script) for c in cands]
     fresh = [k for k in range(len(cands)) if pat[k] not in recent]
+    nfb = 0
+    if recent and not fresh:                                      # FALLBACK OPENINGS: variety without any model
+        for f in fallbacks(script):
+            if f.lower() in [x.lower() for x in cands] or invented(f, script) or pattern(f, script) in recent: continue
+            cands.append(f); loc.append(local_score(f, script)); pat.append(pattern(f, script)); nfb += 1
+            if jud: jud.append(None)
+            tot.append(loc[-1])
+        fresh = [k for k in range(len(cands)) if pat[k] not in recent]
+        if nfb: notes.append('no fresh candidate from the models; %d fixed rewrites added (fallback)' % nfb)
     pool = fresh or list(range(len(cands)))
     if recent and not fresh: notes.append('every candidate repeats a recent opening pattern; best used anyway (keep posting)')
     best = max(pool, key=lambda k: (tot[k], -k))    # a tie keeps the earlier one (the writer's own is first)
     rec = {'picked': cands[best], 'picked_total': tot[best], 'writer_line': own, 'writer_total': tot[0] if own else None,
            'by': 'judge+local' if jud else 'local only', 'notes': notes, 'blocked': blocked, 'pattern': pat[best], 'recent_patterns': list(recent),
            'candidates': [{'line': cands[k], 'local': loc[k], 'judge': jud[k] if jud else None, 'total': tot[k],
-                           'from': 'writer' if own and k == 0 else 'lab', 'pattern': pat[k]} for k in range(len(cands))]}
+                           'from': 'writer' if own and k == 0 else 'fallback' if k >= len(cands) - nfb else 'lab', 'pattern': pat[k]} for k in range(len(cands))]}
     return cands[best], rec
 
 

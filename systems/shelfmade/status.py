@@ -23,6 +23,10 @@ def report(cards, rules, now=None):
     for c in cards.values():
         for p in c['problems']:
             if p not in seen: seen.add(p); broken.append(p)
+        for plat, q in c['publish'].items():       # 2026-12-20: Buffer platforms too (Instagram, TikTok), not only YouTube
+            if plat != 'youtube' and q.get('slot') and q.get('state') == 'booked' and c.get('style') != 'creative' \
+                    and C.when(q['slot']) > now:
+                old_future.append('%s booked on %s for %s UTC by %s' % (c['id'], plat, q['slot'], q.get('by', '?')))
         y = c['publish'].get('youtube')
         if not y: continue
         if y['state'] == 'waiting': (wait_new if c.get('style') == 'creative' else wait_old).append(c['id'])
@@ -53,8 +57,23 @@ def report(cards, rules, now=None):
             'ok': not broken}
 
 
+def live_checks(root='.'):
+    """2026-12-20: proof that the opening variety and the demand radar act in LIVE daily builds (tests write no history).
+    Reads data/wb-history.json: the newest entries that a real build wrote (not seeded from a release)."""
+    try: h = json.loads((Path(root) / 'data' / 'wb-history.json').read_text())
+    except Exception as e: return ['live checks: history not readable (%s)' % str(e)[:60]]
+    live = [e for e in h if isinstance(e, dict) and e.get('built_at')][-6:]
+    if not live: return ['live checks: no daily build has written picked_by yet (first one expected Dec 21)']
+    pats = [e.get('opening_pattern') or '?' for e in live]; by = [e.get('picked_by') or '?' for e in live]
+    out = ['live checks (last %d daily builds): picked by %s | opening patterns %s' % (len(live), ', '.join(by), ', '.join(pats))]
+    rep = [p for k, p in enumerate(pats) if p != '?' and p in pats[:k]]
+    if rep: out.append('WARNING: opening pattern repeated in the last %d daily builds: %s' % (len(live), ', '.join(sorted(set(rep)))))
+    return out
+
+
 def main(root='.', out_json=None):
     cards = C.build(root); rep = report(cards, R.load())
+    rep['live_checks'] = live_checks(root)
     print('SHELFMADE', 'OK' if rep['ok'] else 'RULE BROKEN', '| read', rep['read_at_chicago'], 'Chicago time')
     [print(' ', l) for l in rep['days']]
     print('  full days booked ahead (from tomorrow):', rep['full_days_ahead'], '| last booked day:', rep['booked_through'])
@@ -62,6 +81,7 @@ def main(root='.', out_json=None):
           ' '.join(rep['approved_new_style_waiting']))
     print('  approved old-style videos not booked (kept, parked by rule):', len(rep['approved_old_style_not_booked']))
     print('  old-style videos booked in the future:', len(rep['old_style_booked_in_future']))
+    for l in rep.get('live_checks', []): print(' ', l)
     for w in rep['warnings']: print('  WARNING:', w)
     for b in rep['rule_breaks']: print('  BREAK:', b)
     if out_json: Path(out_json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')

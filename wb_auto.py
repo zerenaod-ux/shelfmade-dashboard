@@ -28,6 +28,9 @@ def pick_cat(h):
 BOOK_FAVORITES = ('schopenhauer', 'sun tzu', 'seneca', 'marcus aurelius', 'epictetus', 'machiavelli', 'nietzsche', 'aurelius', 'bennett', 'allen', 'franklin', 'thoreau', 'emerson')
 
 
+PICKED_BY = ''   # 2026-12-20: how the last book was picked (radar / random / favorites), saved on the history entry so status can prove the radar acts in live builds
+
+
 def pick_book(h, books=None):
     """Book mode (WB_BOOKS=1, vidIQ 2026-12-09): a classic public-domain book not used in the last 30 videos.
     Philosophy, stoicism and strategy authors come first because those were the channel's winners (Schopenhauer 415 views, Sun Tzu 138)."""
@@ -55,11 +58,14 @@ def pick_book(h, books=None):
             w = [max(0.5, sc.get(b.get('author', ''), {}).get('score') or _base) ** 0.5 for b in pool]
             b = random.choices(pool, weights=w)[0]
             print('DEMAND RADAR pick: %s (score %s, metric YouTube views)' % (b.get('author'), sc.get(b.get('author', ''), {}).get('score')), flush=True)
+            global PICKED_BY; PICKED_BY = 'radar'
             return b
         except Exception as e:
             print('DEMAND RADAR skipped:', str(e)[:120], flush=True)
             fav = [b for b in pool if any(k in b.get('author', '').lower() for k in BOOK_FAVORITES)]
-            if fav: return random.choice(fav)
+            if fav:
+                globals()['PICKED_BY'] = 'favorites'; return random.choice(fav)
+    globals()['PICKED_BY'] = 'random'
     return random.choice(pool)
 
 
@@ -69,7 +75,8 @@ def pick(llm=None):
         h = history(); b = pick_book(h)
         # test 2026-12-10: "boldest line" invited invented quotes (a bootstraps line put on Booker T. Washington). Ask for a real, well-known idea instead.
         t = 'The best-known, boldest idea that is truly in the classic book "%s" by %s, and what it means for your life today' % (b['title'], b['author'])
-        HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': b['title'], 'author': b.get('author', '')}); HIST.write_text(json.dumps(h[-300:], indent=1))
+        HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': b['title'], 'author': b.get('author', ''), 'picked_by': PICKED_BY,
+                  'built_at': __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%MZ')}); HIST.write_text(json.dumps(h[-300:], indent=1))
         return t
     if llm is None:
         import llm as _l; llm = _l
