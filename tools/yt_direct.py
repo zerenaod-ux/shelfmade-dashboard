@@ -224,6 +224,8 @@ def verify(access, state):
             when = (datetime.datetime.fromisoformat(pub.replace('Z', '+00:00')).astimezone(TZ).strftime('%a %d %b %H:%M')
                     if pub else '-')
             good = st.get('privacyStatus') == 'private' and pub
+            if st.get('privacyStatus') == 'public' and not pub:   # 2026-12-20: an already posted Short was printed as BAD
+                print('  POSTED  %-13s  %-9s  %s' % ('-', 'public', it['snippet']['title'][:48])); continue
             ok, bad = ok + bool(good), bad + (not good)
             print('  %s  %-18s  %-9s  %s' % ('OK ' if good else 'BAD', when, st.get('privacyStatus'),
                                              it['snippet']['title'][:48]))

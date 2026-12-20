@@ -55,6 +55,14 @@ def cloud_upload(video, brand='shelfmade'):
     return url
 
 
+def title_key(title):
+    """2026-12-20: titles are compared without emoji, punctuation or case. "Epictetus: Control What You Can \U0001f5dd" (gh701,
+    booked Dec 26) passed "title is new" next to the posted "Epictetus: Control What You Can \U0001f33f" because only the
+    emoji differed, so it was auto-approved and booked."""
+    import re as _re
+    return ' '.join(_re.sub(r"[^a-z0-9' ]+", ' ', str(title).lower()).split())
+
+
 def known_titles(seen):
     """Every title already reviewed OR already approved. 2026-12-20: the seen list alone missed one. "Epictetus: Control
     What You Can" was approved on 2026-12-17 (issue 661) but was not on the seen list three days later, so a second
@@ -93,7 +101,7 @@ def qc(video, title, text, full=False, seen_titles=(), mouth=()):
         r.append(chk(len(text) <= 2200, 'caption %d characters (Instagram limit 2200)' % len(text), 'caption too long for Instagram (%d)' % len(text)))
     r.append(chk(0 < len(title) <= 100, 'title %d characters' % len(title), 'title empty or over 100 characters'))
     r.append(chk('_' not in re.sub(r'(?:https?://|youtube\.com/|www\.)\S+', '', text) and 'Source-supported draft' not in text, 'no leftover markup', 'caption has leftover markup (_ or draft note)'))
-    r.append(chk(title not in seen_titles, 'title is new', 'same title already reviewed before'))
+    r.append(chk(title_key(title) not in {title_key(x) for x in seen_titles}, 'title is new', 'same title already reviewed before'))
     if mouth: r.append(chk(False, '', 'mouth check, look closely at: %s' % ', '.join(mouth)))
     return all(r), out
 
