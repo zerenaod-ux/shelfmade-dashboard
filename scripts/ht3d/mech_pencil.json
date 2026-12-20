@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "tube",
-   "say": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube."
+   "say": "How does a skinny metal tube stop pencil lead from sliding up?"
   },
   {
    "action": "fail_slide",
@@ -44,5 +44,15 @@
  ],
  "description": "A mechanical pencil grips its lead with a clutch: three small jaws held shut by a ring. Writing pushes the lead up, but the ring keeps the jaws clamped. Each click pushes the jaws forward out of the ring so they open; a rubber lead retainer at the tip holds the lead while a spring pulls the jaws back to grip higher up, so the lead moves down a little with every click. Built from zero: tube, jaws, ring, button, rubber retainer, spring.\n\nSources:\nWikipedia, Mechanical pencil: https://en.wikipedia.org/wiki/Mechanical_pencil\nUS Patent 2528328, Clutch mechanism for mechanical pencils: https://patents.google.com/patent/US2528328\n\n#HowItTicks #pencil #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending. Pencil shown about 3x real size so the lead and jaws read on a phone.",
- "note_2026_12_19": "Lines lengthened 136 -> 152 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 39 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 136 -> 152 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 39 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "opening_lab": {
+  "date": "2026-12-20",
+  "old_first_line": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube.",
+  "old_judge_score": 3,
+  "new_first_line": "How does a skinny metal tube stop pencil lead from sliding up?",
+  "source": "lab best, question type",
+  "new_judge_score": 8,
+  "judge": "sys-howitticks-lab run 50631219215 (Gemini flash, 1 to 10, report only)",
+  "compare_later": "read this film's YouTube stayed-to-watch percent after 3 days and compare with films whose first line was not changed (pen 52.9, leash 50.6, gate 41.4, window 37.1, deadbolt 31.8, egg timer 30.8, toaster 6.8; read 2026-12-19)"
+ }
 }

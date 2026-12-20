@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "top",
-   "say": "A wooden cone on a sharp point. So you stand it up on the table."
+   "say": "You might think this wooden cone stays upright because it is perfectly balanced."
   },
   {
    "action": "fail_fall",
@@ -44,5 +44,15 @@
  ],
  "description": "A spinning top has angular momentum along its axis. When gravity tries to tip it over, the resulting torque changes the direction of that angular momentum sideways instead, so the top precesses (its axis slowly circles) rather than falling. Friction at the tip and air drag gradually slow the spin; as it slows the wobble grows until the top falls. Built from zero: cone, point, spin.\n\nSources:\nWikipedia, Top: https://en.wikipedia.org/wiki/Top\nWikipedia, Precession: https://en.wikipedia.org/wiki/Precession\nWikipedia, Angular momentum: https://en.wikipedia.org/wiki/Angular_momentum\n\n#HowItTicks #spinningtop #physics #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 102 -> 145 words for the permanent Bella voice (owner 2026-12-19). The 102-word film was built and measured 39.5 s (film length), under the 40 to 60 s rule, so it was refused. That is 0.39 s a word for this script, slower than the 3.45 words a second first assumed, because short sentences add pauses; at that rate 145 words should run about 56 s. One plain fact added inside existing parts. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 102 -> 145 words for the permanent Bella voice (owner 2026-12-19). The 102-word film was built and measured 39.5 s (film length), under the 40 to 60 s rule, so it was refused. That is 0.39 s a word for this script, slower than the 3.45 words a second first assumed, because short sentences add pauses; at that rate 145 words should run about 56 s. One plain fact added inside existing parts. Same beats, same order, no new actions.",
+ "opening_lab": {
+  "date": "2026-12-20",
+  "old_first_line": "A wooden cone on a sharp point. So you stand it up on the table.",
+  "old_judge_score": 2,
+  "new_first_line": "You might think this wooden cone stays upright because it is perfectly balanced.",
+  "source": "lab best, mistake type",
+  "new_judge_score": 8,
+  "judge": "sys-howitticks-lab run 50631219215 (Gemini flash, 1 to 10, report only)",
+  "compare_later": "read this film's YouTube stayed-to-watch percent after 3 days and compare with films whose first line was not changed (pen 52.9, leash 50.6, gate 41.4, window 37.1, deadbolt 31.8, egg timer 30.8, toaster 6.8; read 2026-12-19)"
+ }
 }

@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "door",
-   "say": "A garage door weighs more than a couple of people. So you hook a cable to it and pull."
+   "say": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people."
   },
   {
    "action": "fail_heavy",
@@ -44,5 +44,15 @@
  ],
  "description": "Overhead garage doors are counterbalanced. Torsion springs on a shaft above the door are wound so they store energy; cables run from cable drums on the shaft to the bottom of the door. The spring's torque nearly balances the door's weight, so it can be lifted by hand or a small opener and stays put part-way. Wound springs store a lot of energy, so adjusting them is a job for a technician. Built from zero: door, cables, drums, spring.\n\nSources:\nEngineer Fix, How a garage door spring works: https://engineerfix.com/how-a-garage-door-spring-works/\nWikipedia, Garage door (counterbalance springs): https://en.wikipedia.org/wiki/Garage_door\n\n#HowItTicks #garagedoor #springs #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 111 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 32 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 111 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 32 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "opening_lab": {
+  "date": "2026-12-20",
+  "old_first_line": "A garage door weighs more than a couple of people. So you hook a cable to it and pull.",
+  "old_judge_score": 3,
+  "new_first_line": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people.",
+  "source": "question (Claude's rewrite; the lab's best line contradicted line 2)",
+  "new_judge_score": null,
+  "judge": "sys-howitticks-lab run 50631219215 (Gemini flash, 1 to 10, report only)",
+  "compare_later": "read this film's YouTube stayed-to-watch percent after 3 days and compare with films whose first line was not changed (pen 52.9, leash 50.6, gate 41.4, window 37.1, deadbolt 31.8, egg timer 30.8, toaster 6.8; read 2026-12-19)"
+ }
 }

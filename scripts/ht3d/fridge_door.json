@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "box",
-   "say": "A cold box with a door. So you close it."
+   "say": "Why does a fridge door stay shut? A cold box. Close it."
   },
   {
    "action": "fail_gap",
@@ -44,5 +44,15 @@
  ],
  "description": "Refrigerator door gaskets contain a flexible magnetic strip inside the rubber seal. When the door is close to the steel cabinet, the magnet attracts it and pulls the door shut, compressing the soft gasket all the way around to seal in the cold. Because magnetic pull falls off quickly with distance, the door is easy to open with a pull on the handle. Built from zero: box, door, latch, magnetic strip, gasket.\n\nSources:\nK&J Magnetics, Remagnetizing fridge seals: https://www.kjmagnetics.com/blog/remagnetizing-fridge-seals\nWikipedia, Refrigerator magnet: https://en.wikipedia.org/wiki/Refrigerator_magnet\n\n#HowItTicks #fridge #magnet #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 103 -> 148 words for the permanent Bella voice (owner 2026-12-19). The 103-word film was built and measured 38.2 s (film length), under the 40 to 60 s rule, so it was refused. That is 0.37 s a word for this script, slower than the 3.45 words a second first assumed, because short sentences add pauses; at that rate 148 words should run about 55 s. One plain fact added inside existing parts. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 103 -> 148 words for the permanent Bella voice (owner 2026-12-19). The 103-word film was built and measured 38.2 s (film length), under the 40 to 60 s rule, so it was refused. That is 0.37 s a word for this script, slower than the 3.45 words a second first assumed, because short sentences add pauses; at that rate 148 words should run about 55 s. One plain fact added inside existing parts. Same beats, same order, no new actions.",
+ "opening_lab": {
+  "date": "2026-12-20",
+  "old_first_line": "A cold box with a door. So you close it.",
+  "old_judge_score": 2,
+  "new_first_line": "Why does a fridge door stay shut? A cold box. Close it.",
+  "source": "question (Claude's rewrite in the lab's question type; the lab's own best line repeated line 2)",
+  "new_judge_score": null,
+  "judge": "sys-howitticks-lab run 50631219215 (Gemini flash, 1 to 10, report only)",
+  "compare_later": "read this film's YouTube stayed-to-watch percent after 3 days and compare with films whose first line was not changed (pen 52.9, leash 50.6, gate 41.4, window 37.1, deadbolt 31.8, egg timer 30.8, toaster 6.8; read 2026-12-19)"
+ }
 }
