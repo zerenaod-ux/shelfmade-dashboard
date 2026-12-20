@@ -1,0 +1,82 @@
+[
+ {
+  "topic": "fridge_door",
+  "old": {
+   "type": "old",
+   "line": "A cold box with a door. So you close it.",
+   "why": "Too slow and boring, instant swipe.",
+   "scores": [
+    3
+   ],
+   "score": 3.0
+  },
+  "new": {
+   "type": "new",
+   "line": "Why does a fridge door stay shut? A cold box. Close it.",
+   "why": "A bit too disjointed for a fast hook.",
+   "scores": [
+    4
+   ],
+   "score": 4.0
+  },
+  "judge_model": "gemini-flash-lite-latest"
+ },
+ {
+  "topic": "garage_door",
+  "old": {
+   "type": "old",
+   "line": "A garage door weighs more than a couple of people. So you hook a cable to it and pull."
+  },
+  "new": {
+   "type": "new",
+   "line": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people."
+  },
+  "judge_model": null
+ },
+ {
+  "topic": "mech_pencil",
+  "old": {
+   "type": "old",
+   "line": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube."
+  },
+  "new": {
+   "type": "new",
+   "line": "How does a skinny metal tube stop pencil lead from sliding up?"
+  },
+  "judge_model": null
+ },
+ {
+  "topic": "roller_blind",
+  "old": {
+   "type": "old",
+   "line": "A sheet of fabric rolled on a tube. So you pull it down over the window.",
+   "why": "States the obvious instantly, giving no reason to stay.",
+   "scores": [
+    2
+   ],
+   "score": 2.0
+  },
+  "new": {
+   "type": "new",
+   "line": "Why does a blind stop where you leave it? Fabric on a tube, pulled down.",
+   "why": "Too academic and boring for a quick swipe.",
+   "scores": [
+    3
+   ],
+   "score": 3.0
+  },
+  "judge_model": "gemini-flash-lite-latest"
+ },
+ {
+  "topic": "spinning_top",
+  "old": {
+   "type": "old",
+   "line": "A wooden cone on a sharp point. So you stand it up on the table."
+  },
+  "new": {
+   "type": "new",
+   "line": "You might think this wooden cone stays upright because it is perfectly balanced."
+  },
+  "judge_model": null
+ }
+]
