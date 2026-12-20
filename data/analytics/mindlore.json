@@ -1,8 +1,8 @@
 {
  "brand": "mindlore",
  "channel": "MindLore",
- "subscribers": "16",
- "collected": "2026-12-19",
+ "subscribers": "17",
+ "collected": "2026-12-20",
  "note": "",
  "videos": [
   {
@@ -15,9 +15,9 @@
    "likes": 18,
    "comments": 1,
    "avgSeconds": 13,
-   "avgPercent": 35.18,
+   "avgPercent": 34.94,
    "subsGained": 0,
-   "engagedPct": 62.9
+   "engagedPct": 62.8
   },
   {
    "id": "6tz6Hvcipk0",
@@ -40,12 +40,12 @@
    "duration": "PT31S",
    "privacy": "public",
    "views": 771,
-   "likes": 3,
+   "likes": 4,
    "comments": 1,
    "avgSeconds": 11,
-   "avgPercent": 36.84,
+   "avgPercent": 36.92,
    "subsGained": 0,
-   "engagedPct": 30.3
+   "engagedPct": 30.4
   },
   {
    "id": "I8UcwQSaxYM",
@@ -53,9 +53,13 @@
    "published": "2026-12-18T03:02:23Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 671,
-   "likes": 7,
-   "comments": 1
+   "views": 763,
+   "likes": 8,
+   "comments": 1,
+   "avgSeconds": 13,
+   "avgPercent": 38.93,
+   "subsGained": 0,
+   "engagedPct": 63.7
   },
   {
    "id": "hN9cvYeSi48",
@@ -63,13 +67,13 @@
    "published": "2026-12-17T03:01:52Z",
    "duration": "PT33S",
    "privacy": "public",
-   "views": 493,
+   "views": 494,
    "likes": 6,
    "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 38.74,
+   "avgSeconds": 13,
+   "avgPercent": 42.1,
    "subsGained": 1,
-   "engagedPct": 51.1
+   "engagedPct": 51.4
   },
   {
    "id": "tuC3lDUYUH4",
@@ -81,9 +85,9 @@
    "likes": 6,
    "comments": 1,
    "avgSeconds": 11,
-   "avgPercent": 73.34,
+   "avgPercent": 73.38,
    "subsGained": 1,
-   "engagedPct": 24.4
+   "engagedPct": 24.6
   },
   {
    "id": "r5LKEo0UVXw",
@@ -91,9 +95,9 @@
    "published": "2026-12-19T03:02:19Z",
    "duration": "PT32S",
    "privacy": "public",
-   "views": 401,
+   "views": 424,
    "likes": 2,
-   "comments": 0
+   "comments": 1
   },
   {
    "id": "uOqGecmhSTs",
@@ -150,6 +154,16 @@
    "avgPercent": 28.84,
    "subsGained": 0,
    "engagedPct": 38.0
+  },
+  {
+   "id": "HbhR_5X_RLM",
+   "title": "Why You Stay Awake When Exhausted \ud83c\udf19",
+   "published": "2026-12-20T03:00:30Z",
+   "duration": "PT33S",
+   "privacy": "public",
+   "views": 259,
+   "likes": 1,
+   "comments": 0
   },
   {
    "id": "YXhEij7lpgo",
@@ -233,7 +247,7 @@
    "avgSeconds": 30,
    "avgPercent": 46.86,
    "subsGained": 1,
-   "engagedPct": 42.9
+   "engagedPct": 42.6
   },
   {
    "id": "9WzReCi_1lc",
@@ -276,6 +290,16 @@
    "avgPercent": 0,
    "subsGained": 0,
    "engagedPct": 0.0
+  },
+  {
+   "id": "fDa1hXcortA",
+   "title": "Why You Avoid What You Love \ud83c\udfa8",
+   "published": "2026-12-18T23:00:24Z",
+   "duration": "PT34S",
+   "privacy": "public",
+   "views": 109,
+   "likes": 1,
+   "comments": 1
   },
   {
    "id": "TqwxpVRk41w",
@@ -376,20 +400,6 @@
    "engagedPct": 28.1
   },
   {
-   "id": "zC6Ji_p63kI",
-   "title": "Why You Forget Room Purpose \ud83d\udeaa",
-   "published": "2026-12-08T03:01:46Z",
-   "duration": "PT51S",
-   "privacy": "public",
-   "views": 95,
-   "likes": 2,
-   "comments": 1,
-   "avgSeconds": 24,
-   "avgPercent": 48.49,
-   "subsGained": 0,
-   "engagedPct": 42.1
-  },
-  {
    "id": "E1K-cmyQVMA",
    "title": "Why Stress Makes You Hungry \ud83c\udf54",
    "published": "2026-12-03T23:02:50Z",
@@ -416,20 +426,6 @@
    "avgPercent": 33.82,
    "subsGained": 0,
    "engagedPct": 16.1
-  },
-  {
-   "id": "Ht7ufLUmyo8",
-   "title": "Why Multitasking Slows Your Brain \ud83e\udde0",
-   "published": "2026-12-08T18:06:31Z",
-   "duration": "PT55S",
-   "privacy": "public",
-   "views": 85,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 29,
-   "avgPercent": 54.13,
-   "subsGained": 0,
-   "engagedPct": 34.1
   },
   {
    "id": "ThvouohPNSU",
@@ -512,16 +508,6 @@
    "comments": 0
   },
   {
-   "id": "fDa1hXcortA",
-   "title": "Why You Avoid What You Love \ud83c\udfa8",
-   "published": "2026-12-18T23:00:24Z",
-   "duration": "PT34S",
-   "privacy": "public",
-   "views": 76,
-   "likes": 1,
-   "comments": 0
-  },
-  {
    "id": "1-RCXZAFSjM",
    "title": "Why Yawning Is Contagious \ud83e\udd14",
    "published": "2026-12-11T23:03:33Z",
@@ -578,6 +564,20 @@
    "engagedPct": 45.8
   },
   {
+   "id": "OrtltBFglF8",
+   "title": "Why Your Face Freezes on Bad News",
+   "published": "2026-11-16T23:02:34Z",
+   "duration": "PT58S",
+   "privacy": "public",
+   "views": 70,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 15,
+   "avgPercent": 27.54,
+   "subsGained": 0,
+   "engagedPct": 24.3
+  },
+  {
    "id": "md9q--G7er8",
    "title": "Why Wolves Chase Each Other \ud83e\udd14",
    "published": "2026-11-21T23:01:52Z",
@@ -600,10 +600,10 @@
    "views": 63,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 26,
-   "avgPercent": 40.74,
+   "avgSeconds": 27,
+   "avgPercent": 41.91,
    "subsGained": 0,
-   "engagedPct": 50.9
+   "engagedPct": 51.7
   },
   {
    "id": "70hQFkZl71o",
@@ -712,10 +712,20 @@
    "views": 56,
    "likes": 2,
    "comments": 0,
-   "avgSeconds": 55,
-   "avgPercent": 33.69,
+   "avgSeconds": 54,
+   "avgPercent": 32.74,
    "subsGained": 0,
-   "engagedPct": 61.4
+   "engagedPct": 59.1
+  },
+  {
+   "id": "mFEk4odtwLg",
+   "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
+   "published": "2026-12-19T03:00:02Z",
+   "duration": "PT33S",
+   "privacy": "public",
+   "views": 55,
+   "likes": 1,
+   "comments": 1
   },
   {
    "id": "_l6TVDbYKnE",
@@ -924,20 +934,6 @@
    "engagedPct": 25.0
   },
   {
-   "id": "acDC59ifHBA",
-   "title": "Why Your Goals Drive You Forward \ud83d\ude80",
-   "published": "2026-12-07T23:03:02Z",
-   "duration": "PT59S",
-   "privacy": "public",
-   "views": 42,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 23,
-   "avgPercent": 40.06,
-   "subsGained": 0,
-   "engagedPct": 35.7
-  },
-  {
    "id": "8vdysFYnp1g",
    "title": "Why Language Learning Is Rapid \ud83d\udd25",
    "published": "2026-12-02T23:03:58Z",
@@ -978,6 +974,20 @@
    "avgPercent": 14.39,
    "subsGained": 0,
    "engagedPct": 25.0
+  },
+  {
+   "id": "tYBOS4KWpIg",
+   "title": "Why Hugs Heal Your Brain \ud83e\udd17",
+   "published": "2026-12-06T18:04:19Z",
+   "duration": "PT55S",
+   "privacy": "public",
+   "views": 36,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 13,
+   "avgPercent": 25.4,
+   "subsGained": 0,
+   "engagedPct": 33.3
   },
   {
    "id": "S0Ee2i5ao7o",
@@ -1116,6 +1126,20 @@
    "engagedPct": 30.0
   },
   {
+   "id": "GEKuGI-b_2Y",
+   "title": "Why Your Trust Shapes Success \ud83e\udd1d",
+   "published": "2026-12-06T23:02:32Z",
+   "duration": "PT1M",
+   "privacy": "public",
+   "views": 30,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 20,
+   "avgPercent": 34.17,
+   "subsGained": 0,
+   "engagedPct": 50.0
+  },
+  {
    "id": "SyRDyfv-noQ",
    "title": "The Art Of Logical Thinking",
    "published": "2026-11-03T03:01:45Z",
@@ -1156,16 +1180,6 @@
    "avgPercent": 32.44,
    "subsGained": 0,
    "engagedPct": 50.0
-  },
-  {
-   "id": "mFEk4odtwLg",
-   "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
-   "published": "2026-12-19T03:00:02Z",
-   "duration": "PT33S",
-   "privacy": "public",
-   "views": 29,
-   "likes": 0,
-   "comments": 0
   },
   {
    "id": "vTk9JMEjaSQ",
@@ -1236,20 +1250,6 @@
    "avgPercent": 41.23,
    "subsGained": 1,
    "engagedPct": 33.3
-  },
-  {
-   "id": "xBaiLW-oBrs",
-   "title": "What psychology fuels revolutions?",
-   "published": "2026-11-04T18:04:07Z",
-   "duration": "PT1M4S",
-   "privacy": "public",
-   "views": 26,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 9,
-   "avgPercent": 15.54,
-   "subsGained": 0,
-   "engagedPct": 26.9
   },
   {
    "id": "EzKs0ef9QYY",
@@ -1566,6 +1566,20 @@
    "comments": 0
   },
   {
+   "id": "ldlmq9sPVl0",
+   "title": "Why Kids React To Twists",
+   "published": "2026-11-16T18:05:47Z",
+   "duration": "PT1M2S",
+   "privacy": "public",
+   "views": 21,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 11,
+   "avgPercent": 18.55,
+   "subsGained": 0,
+   "engagedPct": 23.8
+  },
+  {
    "id": "BzovLB6Cwok",
    "title": "Your desk job steals ancient movement",
    "published": "2026-11-12T18:04:41Z",
@@ -1744,20 +1758,6 @@
    "comments": 1,
    "avgSeconds": 19,
    "avgPercent": 31.53,
-   "subsGained": 0,
-   "engagedPct": 58.8
-  },
-  {
-   "id": "3R9qrEuApWU",
-   "title": "Why Your Face Pauses On Shock \ud83d\ude32",
-   "published": "2026-11-20T03:02:14Z",
-   "duration": "PT1M2S",
-   "privacy": "public",
-   "views": 17,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 21,
-   "avgPercent": 35.25,
    "subsGained": 0,
    "engagedPct": 58.8
   },
@@ -2018,10 +2018,10 @@
    "views": 11,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 29,
-   "avgPercent": 5.65,
+   "avgSeconds": 102,
+   "avgPercent": 19.85,
    "subsGained": 0,
-   "engagedPct": 100.0
+   "engagedPct": 70.0
   },
   {
    "id": "D2NH7kCZ1ac",
@@ -2102,10 +2102,10 @@
    "views": 10,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 45,
-   "avgPercent": 61.68,
+   "avgSeconds": 37,
+   "avgPercent": 51.4,
    "subsGained": 0,
-   "engagedPct": 62.5
+   "engagedPct": 60.0
   },
   {
    "id": "3wxpN733RQ8",
@@ -2258,20 +2258,6 @@
    "engagedPct": 14.3
   },
   {
-   "id": "16na_INxwnI",
-   "title": "How Mammal Play Signals Pure Joy",
-   "published": "2026-11-19T03:02:00Z",
-   "duration": "PT56S",
-   "privacy": "public",
-   "views": 6,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 9,
-   "avgPercent": 16.78,
-   "subsGained": 0,
-   "engagedPct": 33.3
-  },
-  {
    "id": "o3yiUpFfU8c",
    "title": "Why does your mind amplify group opinions? | Gustave Le Bon",
    "published": "2026-11-11T00:00:30Z",
@@ -2410,20 +2396,6 @@
    "avgPercent": 2.99,
    "subsGained": 0,
    "engagedPct": 50.0
-  },
-  {
-   "id": "45VYT07OEHo",
-   "title": "Why Kids Laugh at Story Twists \ud83d\ude04",
-   "published": "2026-11-20T18:05:31Z",
-   "duration": "PT55S",
-   "privacy": "public",
-   "views": 4,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 5,
-   "avgPercent": 9.39,
-   "subsGained": 0,
-   "engagedPct": 75.0
   },
   {
    "id": "4lZoI4B4VbE",
@@ -2586,6 +2558,16 @@
    "comments": 0
   },
   {
+   "id": "P8P40XX9vbk",
+   "title": "Why do you jump to conclusions so quickly? | John Dewey",
+   "published": "2026-12-20T00:00:17Z",
+   "duration": "PT8M35S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "QNTiEqKvMFM",
    "title": "Do you choose your face, or does it choose you? | Charles Darwin",
    "published": "2026-12-06T00:00:08Z",
@@ -2722,6 +2704,26 @@
    "comments": 0
   },
   {
+   "id": "ErzgjLFlQaY",
+   "title": "Why Entering A Room Makes You Hesitate \ud83d\udeaa",
+   "published": "2026-12-20T13:45:24Z",
+   "duration": "PT37S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "3sMDdriUbEs",
+   "title": "Why Your Stomach Drops When an Alarm Sounds \ud83d\udea8",
+   "published": "2026-12-20T13:45:21Z",
+   "duration": "PT34S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "nH_Wrwf0Eyo",
    "title": "Why Eyes Widen When Scared \ud83d\udc41\ufe0f",
    "published": "2026-12-19T15:32:53Z",
@@ -2796,16 +2798,6 @@
    "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
    "published": "2026-12-19T15:32:28Z",
    "duration": "PT35S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "HbhR_5X_RLM",
-   "title": "Why You Stay Awake When Exhausted \ud83c\udf19",
-   "published": "2026-12-19T15:32:24Z",
-   "duration": "PT33S",
    "privacy": "private",
    "views": 0,
    "likes": 0,
@@ -2969,11 +2961,7 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 2,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": null
+   "comments": 2
   },
   {
    "id": "E7C0S1zqKl0",
@@ -3094,16 +3082,6 @@
    "title": "Why do you make bad split second decisions under pressure? | M\u00fcnsterberg",
    "published": "2026-11-21T19:16:36Z",
    "duration": "PT7M13S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "P8P40XX9vbk",
-   "title": "Why do you jump to conclusions so quickly? | John Dewey",
-   "published": "2026-11-07T21:51:56Z",
-   "duration": "PT8M35S",
    "privacy": "private",
    "views": 0,
    "likes": 0,
