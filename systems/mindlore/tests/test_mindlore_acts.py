@@ -17,9 +17,16 @@ def test_acts_give_each_sentence_its_own_scene():
     assert not set(cfg['order']) & {'lab65', 'watched', 'gearup', 'scanner', 'alarm', 'storm'}   # no generic scene left
     assert [a['icons'][0][0] for a in acts] != [acts[0]['icons'][0][0]] * len(acts)               # not the same object every time
 
-def test_off_without_the_switch():
-    s = dict(STORY); s.pop('act'); os.environ.pop('ML_ACT', None)
-    assert 'acts' not in plan.plan(s)
+def test_daily_on_after_owner_approval():
+    # 2026-12-20: was test_off_without_the_switch. The owner approved the v5 style card (issue 706, publish/style-approvals.json
+    # mindlore_v5 approve), so a daily story with no switch now gets act scenes and look v4. If that approval is ever set to
+    # skip, this test must change back.
+    s = dict(STORY); s.pop('act'); s.pop('look', None); os.environ.pop('ML_ACT', None); os.environ.pop('ML_LOOK', None)
+    appr = json.loads((ROOT / 'publish/style-approvals.json').read_text())
+    on = appr.get('mindlore_v5', {}).get('decision') == 'approve'
+    cfg = plan.plan(s)
+    assert ('acts' in cfg) == on
+    if on: assert cfg.get('look') == 'v4'
 
 def test_fraction_words_and_percent():
     assert render.act_fraction('They guessed about half the room would notice.')[0] == 0.5
