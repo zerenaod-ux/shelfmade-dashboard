@@ -1,0 +1,56 @@
+{
+ "at": "2026-12-20T21:23:39Z",
+ "rule": "Goal now: 1,000 subscribers and either 4,000 long-video watch hours in 12 months or 10 million Shorts views in 90 days. From Feb 1 2027 new channels need 8,000 hours or 20 million Shorts views. Studio's qualified counts are a little lower.",
+ "channels": [
+  {
+   "name": "ShelfMade",
+   "subscribers": 11,
+   "ok": true,
+   "long_hours_365d": 0.0,
+   "shorts_views_90d": 0,
+   "line": "11 of 1,000 subscribers (1%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 0 of 10 million Shorts views, 90 days (0%).",
+   "lever": "subscribers first (989 more), then long videos (watch hours), the path furthest along"
+  },
+  {
+   "name": "MindLore",
+   "subscribers": 17,
+   "ok": true,
+   "long_hours_365d": 0.0,
+   "shorts_views_90d": 0,
+   "line": "17 of 1,000 subscribers (1%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 0 of 10 million Shorts views, 90 days (0%).",
+   "lever": "subscribers first (983 more), then long videos (watch hours), the path furthest along"
+  },
+  {
+   "name": "Doodles",
+   "subscribers": 3,
+   "ok": true,
+   "long_hours_365d": 0.0,
+   "shorts_views_90d": 0,
+   "line": "3 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 0 of 10 million Shorts views, 90 days (0%).",
+   "lever": "subscribers first (997 more), then long videos (watch hours), the path furthest along"
+  },
+  {
+   "name": "How It Ticks",
+   "subscribers": 16,
+   "ok": true,
+   "long_hours_365d": 0.0,
+   "shorts_views_90d": 0,
+   "line": "16 of 1,000 subscribers (1%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 0 of 10 million Shorts views, 90 days (0%).",
+   "lever": "subscribers first (984 more), then long videos (watch hours), the path furthest along"
+  },
+  {
+   "name": "Geary Town",
+   "subscribers": 8,
+   "ok": true,
+   "long_hours_365d": 0.0,
+   "shorts_views_90d": 0,
+   "line": "8 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 0 of 10 million Shorts views, 90 days (0%).",
+   "lever": "subscribers first (992 more), then long videos (watch hours), the path furthest along"
+  },
+  {
+   "name": "Eri-Doodles",
+   "line": "no channel yet",
+   "ok": false
+  }
+ ]
+}
