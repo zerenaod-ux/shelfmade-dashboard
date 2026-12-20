@@ -20,10 +20,12 @@ JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=dai
 ]
 # 2026-12-19: jobs that run every few hours, not at one time of day. How It Ticks had no entry at all: its booking job
 # ht-yt ran 3 to 4 times a day against 8 written (Dec 17 to 19), and the new Doodles status job missed its second
-# timer run the day it was made. If the newest run (any result) is older than the gap, start one.
+# timer run the day it was made.
+# 2026-12-20: autopilot.yml ('23 */3') ran at 05:23, 12:41 and 19:25 UTC only (08:23 and 15:23 dropped), so approved-after-hold
+# cards waited up to 7 hours and empty slots stayed empty. It is restarted when its newest run is over 200 minutes old. If the newest run (any result) is older than the gap, start one.
 # 2026-12-20: review-publish added (it opens every review card; cron every 30 min). Its timer ran 18:49 UTC and then
 # not for 50+ minutes, so Doodles build f447 (released 18:59 UTC) had no card and could not be approved or booked.
-EVERY = [('needs-you.yml', 70), ('ht-yt.yml', 240), ('sys-doodles-status.yml', 240), ('sys-shelfmade-status.yml', 240), ('sys-mindlore-status.yml', 240), ('sys-howitticks-status.yml', 240), ('ht3d-after.yml', 60), ('review-publish.yml', 75), ('yt-shelfmade-shorts.yml', 420)]   # workflow file, longest allowed gap in minutes
+EVERY = [('needs-you.yml', 70), ('autopilot.yml', 200), ('ht-yt.yml', 240), ('sys-doodles-status.yml', 240), ('sys-shelfmade-status.yml', 240), ('sys-mindlore-status.yml', 240), ('sys-howitticks-status.yml', 240), ('ht3d-after.yml', 60), ('review-publish.yml', 75), ('yt-shelfmade-shorts.yml', 420)]   # workflow file, longest allowed gap in minutes
 # 2026-12-20: ht3d-after.yml starts a How It Ticks film waiting its turn (data/howitticks/render-next.json); its timer is every 30 min.
 JOBS += [('sys-shelfmade-experiment.yml', 15, 47, (0, 3))]   # 2026-12-20 ShelfMade A4 experiment readout, Mon and Thu
 JOBS += [('ht3d-daily.yml', 8, 23, None), ('ht3d-daily.yml', 20, 23, None), ('ht-learn.yml', 1, 10, None)]
