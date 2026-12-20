@@ -47,7 +47,9 @@ jobs:
           set +e
           runs=$(gh api "repos/$R/actions/workflows/doodles-storybook.yml/runs?per_page=60")
           export ACTIVE_BUILDS=$(echo "$runs" | jq '[.workflow_runs[]|select(.status!="completed")]|length')
-          export BUILDS_TODAY=$(echo "$runs" | jq --arg d "$(date -u +%F)" '[.workflow_runs[]|select(.created_at[0:10]==$d and (.conclusion=="success" or .status!="completed"))]|length')
+          # 2026-12-20: a FAILED build now counts toward the day limit too. The check station stops a bad build (no card),
+          # and the stock keeper then builds again; without counting failures a fault could rebuild all day.
+          export BUILDS_TODAY=$(echo "$runs" | jq --arg d "$(date -u +%F)" '[.workflow_runs[]|select(.created_at[0:10]==$d and .conclusion!="cancelled")]|length')
           export RECENT_DONE=$(echo "$runs" | jq --arg t "$(date -u -d '90 minutes ago' +%FT%TZ)" '[.workflow_runs[]|select(.conclusion=="success" and .updated_at>$t)]|length')
           export HOURS_7D=$(echo "$runs" | jq --arg t "$(date -u -d '7 days ago' +%FT%TZ)" '[.workflow_runs[]|select(.status=="completed" and .created_at>$t)|((.updated_at|fromdate)-(.created_at|fromdate))]|add/3600')
           export OPEN_CARDS=$(gh api "repos/$R/issues?state=open&labels=review&per_page=100" | jq '[.[]|select(.title|test("DOODLES"))]|length')
@@ -56,10 +58,28 @@ jobs:
             gh api -X POST "repos/$R/actions/workflows/doodles-storybook.yml/dispatches" -f ref=master && echo "started one more Doodles build" | tee -a out/stock.txt
           fi
           exit 0
+      - name: Carry the last phone alert over (read before the branch is rewritten)
+        run: git fetch -q origin sys-doodles 2>/dev/null && git show FETCH_HEAD:alerted.txt > out/alerted.txt 2>/dev/null || true
       - name: Save to the system's own branch
         run: |
           cd out && git init -q -b sys-doodles && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A && git commit -qm "Doodles cards and status $(date -u +%FT%RZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-doodles
+      - name: Phone alert when a rule is broken (once per break per day)
+        # 2026-12-20, road plan 1b "a day short of posts raises a phone alert through ntfy". Sent once per Chicago day for
+        # the same BREAK lines, so a red status every 3 hours does not ring the phone every 3 hours.
+        if: steps.st.outputs.rc != '0'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set +e
+          key="$(TZ=America/Chicago date +%F) $(grep '^  BREAK' out/status.txt | md5sum | cut -c1-8)"
+          prev=$(cat out/alerted.txt 2>/dev/null)
+          echo "$key" > out/alerted.txt
+          if [ "$prev" = "$key" ]; then echo "already alerted today for this break"; exit 0; fi
+          [ -z "$NTFY_TOPIC" ] && { echo "no NTFY_TOPIC"; exit 0; }
+          curl -s -H "Title: Doodles rule broken" -H "Tags: warning" -d "$(grep '^  BREAK' out/status.txt | head -3)" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null && echo "phone alert sent"
+          cd out && git add alerted.txt && git commit -qm "alerted $key" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-doodles
+          exit 0
       - name: Red when a rule is broken
         run: test "${{ steps.st.outputs.rc }}" = "0"

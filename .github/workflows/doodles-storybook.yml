@@ -100,6 +100,11 @@ jobs:
           # 2026-12-20: the TITLE rule is a hard stop now (owner rule 4 to 8 words; build 8593 reached review with 9).
           # daily.py fit_title() fixes the title before render, so this should never fire; if it does, no card opens.
           if grep -q '^FAIL | title' work/rule-check.txt; then echo "::error::title breaks the 4 to 8 word rule, no review card"; exit 1; fi
+          # 2026-12-20: LENGTH is a hard stop too. The road plan said "hard stop once three builds in a row pass": the four
+          # builds of Dec 20 measured 50.9, 46.2, 46.9, 48.0 s (ffprobe, inside 40 to 60). A failed build opens no card; the
+          # stock keeper (sys-doodles-status, run after every build) starts a new one, inside the day limit.
+          if grep -q '^FAIL | length' work/rule-check.txt; then echo "::error::length outside 40 to 60 s, no review card"; exit 1; fi
+          if grep -q '^FAIL | has sound' work/rule-check.txt; then echo "::error::no sound, no review card"; exit 1; fi
           exit 0
       - name: Release (opens the Doodles review card)
         env:
