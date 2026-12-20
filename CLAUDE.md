@@ -42,3 +42,20 @@ productionresultssa*.blob.core.windows.net, which this workspace is not allowed 
 reachable. This was already known and written down, and the first version of the Blender-log fix used an artifact
 anyway, costing a build to find out. The artifact upload is kept as well, because the runner-side download is what
 collects the files for the release.
+
+## How It Ticks 3D: before a scene is written or rendered (2026-12-19, owner: "strong rules that this would not happen again")
+
+What happened: the tape measure showcase took four full renders (about 11 hours of machine time). Render 1 to 3 had a
+hand in them, against the owner's rule of 2026-12-15 ("don't put a person"); nobody re-read the rule. Renders 1, 2 and
+4 were judged for brightness on a local preview that reads brighter than the real renderer; render 4 came out dim.
+
+So, every time, in this order:
+  1. READ THE RULES FIRST. The owner's How It Ticks rules live in the private docs repo: howitticks/rules.yml and
+     shelfmade-dashboard/docs/HT3D.md. No people, no hands, no faces. Realistic and shiny. Build from zero.
+  2. LOOK CHECK BEFORE A FULL RENDER. Run `ht3d-film-cpu` with the `frames` input (8 frames across the film, a few
+     minutes) and read the frames from its release. Never judge brightness on a local preview: Blender 5 here reads
+     about 50 of 255 brighter than Blender 4.2 on the runners (measured 2026-12-19).
+  3. NO FULL RENDER until the look check passes: nothing that breaks a rule in any frame, average brightness at the
+     target written in rules.yml. A full render is 3 h 14 min at 12 jobs (measured). Batch every fix into ONE render.
+  4. THE DELIVERY JOB MEASURES, not the eye: content-engine publish/ht3d_cpu_deliver.py writes the film's brightness on
+     the review card, refuses a film that is far too dark, and opens the card only once the file is live on the site.
