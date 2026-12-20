@@ -101,6 +101,23 @@ def is_creative(i, ct):
     return i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct
 
 
+def style_filter(waiting, cfg, ct, brand='', plat=''):
+    """Which approved videos may go to Buffer. Old style only when no new-style video waits (backup, owner 2026-12-15).
+    2026-12-20 NEW STYLE ONLY, the Buffer side. Owner 2026-12-19 7:31 PM CT about ShelfMade: "Park them somewhere that they
+    cannot be scheduled and posted automatically ... we'll just focus on the new style". That day only the direct YouTube
+    path (tools/yt_direct.py NEW_ONLY) was closed; this path still fell back to the old look the moment no new-style video
+    was waiting, on YouTube, Instagram and TikTok alike. With "new_style_only": true in the brand's posting config an
+    old-style video is never handed to Buffer on any platform. Nothing is deleted: the videos stay approved in the record.
+    Bring the old look back: set "new_style_only" to false. Tested in systems/shelfmade/tests/test_publisher_style_filter.py."""
+    new = [i for i in waiting if is_creative(i, ct)]
+    if new and cfg.get('old_style_backup', True): waiting = new
+    if cfg.get('new_style_only', False):
+        oldn = len(waiting) - len(new)
+        if oldn: print('NEW STYLE ONLY (%s %s): %d old-style approved videos stay parked, not booked' % (brand, plat, oldn))
+        waiting = new
+    return waiting
+
+
 def backup_old(state, q, now, ct):
     """Owner 2026-12-15 11:51 AM: old-style videos are a BACKUP. Booked old-style posts that are not due in the next
     90 minutes come back out of Buffer (deletePost) and return to the waiting line; they post only when no new-style
@@ -214,19 +231,7 @@ def main():
         # Videos Buffer already holds stay with Buffer. Switch back with "youtube_direct_only": false in the config.
         if plat == 'youtube' and CFG.get('youtube_direct_only', BRAND == 'doodles'):
             print('YouTube for %s is booked by tools/yt_direct.py, not Buffer: %d left for it' % (BRAND, len(waiting))); waiting = []
-        _new = [i for i in waiting if is_creative(i, _ct)]
-        if _new and CFG.get('old_style_backup', True): waiting = _new   # old style only when no new-style video waits (backup)
-        # 2026-12-20 NEW STYLE ONLY, the Buffer side. Owner 2026-12-19 7:31 PM CT about ShelfMade: "Park them somewhere
-        # that they cannot be scheduled and posted automatically ... we'll just focus on the new style". That day only the
-        # direct YouTube path (tools/yt_direct.py NEW_ONLY) was closed. THIS path still fell back to the old look the
-        # moment no new-style video was waiting (the line above), on YouTube, Instagram and TikTok alike. With
-        # "new_style_only": true in the brand's posting config, an old-style video is never handed to Buffer on any
-        # platform. Nothing is deleted: the videos stay approved in the record and are counted in every run.
-        # Bring the old look back: set "new_style_only" to false.
-        if CFG.get('new_style_only', False):
-            _oldn = len(waiting) - len([i for i in waiting if is_creative(i, _ct)])
-            if _oldn: print('NEW STYLE ONLY (%s %s): %d old-style approved videos stay parked, not booked' % (BRAND, plat, _oldn))
-            waiting = [i for i in waiting if is_creative(i, _ct)]
+        waiting = style_filter(waiting, CFG, _ct, BRAND, plat)   # new style first; old style only as backup, never with new_style_only
         taken = taken_all[plat] = set(held[plat]) | (set(_direct_due) if plat == 'youtube' else set())   # a day booked directly is full
         room = max(0, cap - len(held[plat]))
         for item in waiting[:room]:
