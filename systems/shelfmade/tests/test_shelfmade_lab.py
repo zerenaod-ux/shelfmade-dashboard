@@ -63,6 +63,8 @@ class Lab(unittest.TestCase):
         self.assertEqual(OL.pattern('Why did Plato call love madness?', sc), 'question')
         self.assertEqual(OL.pattern('Stop calling love a choice, Plato says.', sc), 'command')
         self.assertEqual(OL.pattern('Plato said love is a kind of divine madness.', sc), 'author-says')
+        self.assertEqual(OL.pattern('Plato shows love is a kind of divine madness.', sc), 'author-says')   # 2026-12-20: 'Bennett shows' slipped through
+        self.assertEqual(OL.pattern('Plato argues that love is madness.', sc), 'author-says')
 
     def test_variety_skips_a_recent_pattern(self):
         # 2026-12-20: the picks kept starting "I dare you". A dare that scores best is NOT picked when a dare was used lately.

@@ -57,7 +57,10 @@ def local_score(line, script):
 # present as the author's own words or own example something that is not in the book?". A blocked lab sentence is thrown
 # away before scoring. The writer's own sentence is never thrown away (the lab must not stop a build); if it is flagged
 # the record says so.
-SAY = ('says', 'said', 'say', 'wrote', 'writes', 'warns', 'warned', 'tells', 'told', 'called', 'calls', 'taught', 'teaches', 'begs', 'orders', 'ordered')
+# 2026-12-20 2:05 PM CT: 'shows', 'argues', 'claims', 'believes', 'insists', 'thinks' added. Test build 50670211629 picked
+# "Bennett shows ..." as a NEW pattern while 'author-says' was in the last 8 (HANDBOOK gap note): it is the same opening.
+SAY = ('says', 'said', 'say', 'wrote', 'writes', 'warns', 'warned', 'tells', 'told', 'called', 'calls', 'taught', 'teaches', 'begs', 'orders', 'ordered',
+       'shows', 'showed', 'argues', 'argued', 'claims', 'claimed', 'believes', 'believed', 'insists', 'insisted', 'thinks', 'thought', 'reveals', 'revealed')
 MODERN = ('traffic light', 'traffic', 'phone', 'smartphone', 'iphone', 'internet', 'online', 'email', 'inbox', 'app', 'apps', 'netflix', 'scroll', 'scrolling',
           'tiktok', 'instagram', 'youtube', 'feed', 'notification', 'notifications', 'wifi', 'wi-fi', 'laptop', 'computer', 'social media', 'text message',
           'texting', 'uber', 'tv', 'television', 'screen', 'screens', 'video game', 'selfie', 'google', 'podcast', 'airplane', 'plane', 'subway',
