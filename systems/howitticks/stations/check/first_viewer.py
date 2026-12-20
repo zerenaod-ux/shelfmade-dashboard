@@ -92,5 +92,90 @@ def main(video, story_json, out=None):
     return res
 
 
+# ---------------- 2026-12-20: RANK mode (pairwise), because the single score did not predict ----------------
+# First lab run (job 50631219215): every film scored 3 or 4 alone, the best film (ballpoint pen, 52.9% stayed to watch)
+# and the worst (toaster, 6.8%) both 4. A judge that rates one film at a time has nothing to compare against and lands
+# in the middle. RANK shows TWO films' first three seconds side by side and asks which one more strangers keep
+# watching; each film's rank is its number of wins. It is checked against the real "stayed to watch" percent (YouTube
+# Studio) with a rank correlation (Spearman, -1 to 1). REPORT ONLY, like the single score.
+PAIR = ("You are a stranger scrolling YouTube Shorts on a phone. Below are the first three seconds of TWO Shorts from the "
+        "same channel, four pictures each (0.1, 1, 2, 3 s). Video A: title {ta!r}, first words {wa!r}. Video B: title {tb!r}, "
+        "first words {wb!r}. The first four pictures are A, the last four are B. Which one would MORE strangers keep "
+        "watching past three seconds? Judge the pictures and the words, not the topic's importance. Answer JSON only: "
+        "{{\"winner\": \"A\" or \"B\", \"why\": \"one line\"}}")
+
+
+def _call(key, parts, model):
+    body = json.dumps({'contents': [{'role': 'user', 'parts': parts}],
+                       'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
+    req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                 {'Content-Type': 'application/json', 'x-goog-api-key': key})
+    d = json.load(urllib.request.urlopen(req, timeout=120))
+    return json.loads(re.search(r'\{.*\}', ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts']), re.S).group(0))
+
+
+def pair(key, ms, a, b):
+    parts = [{'inline_data': {'mime_type': 'image/jpeg', 'data': x}} for x in a['imgs'] + b['imgs']]
+    parts.append({'text': PAIR.format(ta=a['title'], wa=a['words'], tb=b['title'], wb=b['words'])})
+    for model in list(ms):
+        for attempt in range(2):
+            try:
+                j = _call(key, parts, model); w = str(j.get('winner', '')).strip().upper()[:1]
+                if w in 'AB' and w: return w, str(j.get('why', ''))[:160], model
+            except urllib.error.HTTPError as e:
+                if e.code in (400, 403, 404, 429): ms.remove(model) if e.code != 429 or attempt else None; break
+                time.sleep(5 * (attempt + 1))
+            except Exception:
+                time.sleep(3)
+    return None, 'no answer', None
+
+
+def spearman(xs, ys):
+    def rk(v):
+        o = sorted(range(len(v)), key=lambda i: v[i]); r = [0.] * len(v); i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]: j += 1
+            for k in range(i, j + 1): r[o[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    a, b = rk(xs), rk(ys); n = len(a)
+    if n < 3: return None
+    ma, mb = sum(a) / n, sum(b) / n
+    cov = sum((x - ma) * (y - mb) for x, y in zip(a, b)); va = sum((x - ma) ** 2 for x in a); vb = sum((y - mb) ** 2 for y in b)
+    return round(cov / (va * vb) ** .5, 3) if va and vb else None
+
+
+def rank(films, key=None):
+    """films: list of dicts {label, video, story_json, stayed (percent or None)}. Returns the report dict."""
+    key = key or os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: return {'skipped': 'no GEMINI_API_KEY'}
+    F = []
+    for f in films:
+        s = json.loads(Path(f['story_json']).read_text())
+        imgs = frames(f['video'])
+        if len(imgs) >= 3: F.append(dict(f, imgs=imgs, title=s.get('title', ''), words=first_words(s), wins=0, games=0))
+    ms = models(key); log = []
+    for i in range(len(F)):
+        for j in range(i + 1, len(F)):
+            a, b = (F[i], F[j]) if (i + j) % 2 == 0 else (F[j], F[i])      # alternate sides: the judge leans to one side
+            w, why, model = pair(key, ms, a, b)
+            if not w: continue
+            win = a if w == 'A' else b
+            win['wins'] += 1; a['games'] += 1; b['games'] += 1
+            log.append({'a': a['label'], 'b': b['label'], 'winner': win['label'], 'why': why, 'model': model})
+            time.sleep(4)
+    rows = sorted(({'label': f['label'], 'wins': f['wins'], 'games': f['games'], 'stayed': f.get('stayed')} for f in F), key=lambda r: -r['wins'])
+    known = [r for r in rows if r['stayed'] is not None and r['games']]
+    rho = spearman([r['wins'] / r['games'] for r in known], [r['stayed'] for r in known])
+    rep = {'rows': rows, 'spearman_vs_stayed': rho, 'films_with_numbers': len(known), 'pairs_answered': len(log), 'pairs': log}
+    print('FIRST VIEWER RANK', json.dumps({k: rep[k] for k in ('rows', 'spearman_vs_stayed', 'films_with_numbers', 'pairs_answered')}, ensure_ascii=False))
+    return rep
+
+
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    if sys.argv[1:2] == ['rank']:   # rank films.json out.json ; films.json = [{label, video, story_json, stayed}]
+        r = rank(json.loads(Path(sys.argv[2]).read_text()))
+        if len(sys.argv) > 3: Path(sys.argv[3]).write_text(json.dumps(r, indent=1, ensure_ascii=False) + '\n')
+    else:
+        main(*sys.argv[1:4])

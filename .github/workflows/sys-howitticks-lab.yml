@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       films: {description: 'First Viewer: "topic|tag" pairs, space separated (the film is read from content-engine videos.json)', default: ''}
+      rank: {description: 'First Viewer RANK (pairwise): "topic|tag|stayed" triples, space separated; stayed = YouTube stayed-to-watch percent or -', default: ''}
       openings: {description: 'Opening Lab: topics, space separated (scripts/ht3d/<topic>.json), or "queue" for every script', default: ''}
 permissions:
   contents: write
@@ -45,6 +46,33 @@ jobs:
             python systems/howitticks/stations/check/first_viewer.py film.mp4 "scripts/ht3d/$TOPIC.json" "labout/lab/first-viewer/$TAG.json" | grep '^FIRST VIEWER {' | tee -a "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           done
+      - name: First Viewer rank (pairwise, checked against stayed to watch)
+        if: inputs.rank != ''
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RANKF: ${{ inputs.rank }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/data/scenes/videos.json?ref=main" > videos.json
+          mkdir -p rk
+          python - <<'PY'
+          import json, os, subprocess
+          v = {x['tag']: x for x in json.load(open('videos.json')) if isinstance(x, dict) and x.get('tag')}
+          out = []
+          for f in os.environ['RANKF'].split():
+              topic, tag, stayed = (f.split('|') + ['-', '-'])[:3]
+              url = (v.get(tag) or {}).get('video'); sj = 'scripts/ht3d/%s.json' % topic
+              if not url or not os.path.isfile(sj): print('skip', f); continue
+              p = 'rk/%s.mp4' % tag
+              subprocess.run(['curl', '-sL', '--retry', '3', '-o', p, url], check=False)
+              out.append({'label': topic, 'video': p, 'story_json': sj, 'stayed': None if stayed in ('', '-') else float(stayed)})
+          json.dump(out, open('rk/films.json', 'w'))
+          print(len(out), 'films')
+          PY
+          echo '## First Viewer rank' >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python systems/howitticks/stations/check/first_viewer.py rank rk/films.json "labout/lab/first-viewer/rank-$(date -u +%Y%m%d-%H%M).json" | grep '^FIRST VIEWER RANK' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Opening Lab
         if: inputs.openings != ''
         timeout-minutes: 15
@@ -66,4 +94,4 @@ jobs:
           cd labout && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A && git diff --cached --quiet && exit 0
           git commit -qm "How It Ticks lab $(date -u +%FT%RZ)"
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-howitticks-lab
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-howitticks-lab
