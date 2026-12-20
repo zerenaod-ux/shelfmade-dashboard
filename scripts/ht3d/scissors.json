@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "blades",
-   "say": "Two flat steel blades, crossed, like two butter knives in one hand. So you push them together to cut cardboard."
+   "say": "Two flat blades cut paper only because of one small screw. Picture two butter knives crossed in one hand, pushed together to cut cardboard."
   },
   {
    "action": "fail_slide",
@@ -44,5 +44,14 @@
  ],
  "description": "Scissors are a pair of levers joined at a pivot. The force at the cut equals your hand force times the handle length divided by the distance from the pivot to the cut. Cutting near the hinge makes that distance short, so the force on the material is much larger than at the tips. Built from zero: blades, pivot, handles.\n\nSources:\nWikipedia, Scissors: https://en.wikipedia.org/wiki/Scissors\nWikipedia, Lever (mechanical advantage): https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #scissors #lever #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 107 -> 152 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 31 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions."
+ "note_2026_12_19": "Lines lengthened 107 -> 152 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 31 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions.",
+ "hook_rewrite": {
+  "date": "2026-12-20",
+  "old_first_beat": "Two flat steel blades, crossed, like two butter knives in one hand. So you push them together to cut cardboard.",
+  "new_first_beat": "Two flat blades cut paper only because of one small screw. Picture two butter knives crossed in one hand, pushed together to cut cardboard.",
+  "why": "Leaving-point map (YouTube audienceWatchRatio, read 2026-12-20 20:43 UTC with the new Analytics key): on gate arm viewers left most at 12% (the hook question), power window at 10% (hook), deadbolt at 25%. So the first line now states the surprising thing the machine does, no question.",
+  "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
+  "words_before": 152,
+  "words_after": 156
+ }
 }

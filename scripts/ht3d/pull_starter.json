@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "engine",
-   "say": "An engine needs a fast spin to start. So you wrap a rope around a pulley and yank."
+   "say": "Yank this rope and it rewinds itself, every single time. An engine needs a fast spin to start, so you wrap a rope around a pulley and yank."
   },
   {
    "action": "fail_tangle",
@@ -44,5 +44,14 @@
  ],
  "description": "A recoil (pull) starter has a rope wound on a pulley with a flat coiled recoil spring inside. Pulling the rope spins the pulley and winds the spring; pawls or dogs move out and engage a cup on the engine's flywheel to crank it. When you let go, the spring rewinds the rope, and once the engine runs faster than the pulley the pawls disengage so the starter stays still. Built from zero: pulley, rope, recoil spring, pawls.\n\nSources:\nEngineer Fix, What is a recoil start: https://engineerfix.com/what-is-a-recoil-start-and-how-does-it-work/\nWikipedia, Rope start: https://en.wikipedia.org/wiki/Rope_start\n\n#HowItTicks #lawnmower #engine #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "hook_rewrite": {
+  "date": "2026-12-20",
+  "old_first_beat": "An engine needs a fast spin to start. So you wrap a rope around a pulley and yank.",
+  "new_first_beat": "Yank this rope and it rewinds itself, every single time. An engine needs a fast spin to start, so you wrap a rope around a pulley and yank.",
+  "why": "Leaving-point map (YouTube audienceWatchRatio, read 2026-12-20 20:43 UTC with the new Analytics key): on gate arm viewers left most at 12% (the hook question), power window at 10% (hook), deadbolt at 25%. So the first line now states the surprising thing the machine does, no question.",
+  "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
+  "words_before": 158,
+  "words_after": 168
+ }
 }

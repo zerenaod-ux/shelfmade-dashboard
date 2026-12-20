@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "door",
-   "say": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people."
+   "say": "This door weighs more than two people, yet one hand lifts it. First, try a plain cable."
   },
   {
    "action": "fail_heavy",
@@ -54,5 +54,14 @@
   "new_judge_score": null,
   "judge": "sys-howitticks-lab run 50631219215 (Gemini flash, 1 to 10, report only)",
   "compare_later": "read this film's YouTube stayed-to-watch percent after 3 days and compare with films whose first line was not changed (pen 52.9, leash 50.6, gate 41.4, window 37.1, deadbolt 31.8, egg timer 30.8, toaster 6.8; read 2026-12-19)"
+ },
+ "hook_rewrite": {
+  "date": "2026-12-20",
+  "old_first_beat": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people.",
+  "new_first_beat": "This door weighs more than two people, yet one hand lifts it. First, try a plain cable.",
+  "why": "Leaving-point map (YouTube audienceWatchRatio, read 2026-12-20 20:43 UTC with the new Analytics key): on gate arm viewers left most at 12% (the hook question), power window at 10% (hook), deadbolt at 25%. So the first line now states the surprising thing the machine does, no question.",
+  "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
+  "words_before": 156,
+  "words_after": 156
  }
 }

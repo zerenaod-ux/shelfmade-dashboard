@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "cup",
-   "say": "Pour hot coffee into a plain steel cup. Then go do something else for an hour."
+   "say": "Coffee in here stays hot for hours, with no heater at all. Pour hot coffee into a plain steel cup, then go do something else for an hour."
   },
   {
    "action": "fail_cold",
@@ -44,5 +44,14 @@
  ],
  "description": "A vacuum flask has two walls with the air removed from the gap between them. With almost no gas in the gap, heat cannot pass by conduction or convection; the facing surfaces are made shiny to reflect infrared radiation, and a stopper prevents heat loss from steam and air at the top. The remaining loss is mostly through the neck and stopper, which is why it cools over many hours. Built from zero: cup, second wall, vacuum, mirror walls, stopper.\n\nSources:\nWikipedia, Vacuum flask: https://en.wikipedia.org/wiki/Vacuum_flask\nWikipedia, Thermal radiation: https://en.wikipedia.org/wiki/Thermal_radiation\n\n#HowItTicks #thermos #heat #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 108 -> 166 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 31 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions."
+ "note_2026_12_19": "Lines lengthened 108 -> 166 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 31 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions.",
+ "hook_rewrite": {
+  "date": "2026-12-20",
+  "old_first_beat": "Pour hot coffee into a plain steel cup. Then go do something else for an hour.",
+  "new_first_beat": "Coffee in here stays hot for hours, with no heater at all. Pour hot coffee into a plain steel cup, then go do something else for an hour.",
+  "why": "Leaving-point map (YouTube audienceWatchRatio, read 2026-12-20 20:43 UTC with the new Analytics key): on gate arm viewers left most at 12% (the hook question), power window at 10% (hook), deadbolt at 25%. So the first line now states the surprising thing the machine does, no question.",
+  "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
+  "words_before": 166,
+  "words_after": 178
+ }
 }

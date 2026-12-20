@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "axle",
-   "say": "Two wheels on one solid axle. So the engine spins them both. Locked together, they always turn at the same speed."
+   "say": "In every turn, your car's two drive wheels spin at different speeds. Start with two wheels on one solid axle. Locked together, they always turn at the same speed."
   },
   {
    "action": "turn",
@@ -44,5 +44,14 @@
  ],
  "description": "When a car turns, the outer wheel travels a longer path than the inner wheel. A differential lets the two driven wheels turn at different speeds while both still receive drive: the ring gear driven by the engine carries small spider gears that mesh with a side gear on each half-shaft. Driving straight, the spider gears do not rotate on their own axis and both wheels turn together; in a turn they rotate, letting one wheel speed up as the other slows. Built from zero: axle, split shafts, side gears, ring gear, spider gears.\n\nSources:\nWikipedia, Differential (mechanical device): https://en.wikipedia.org/wiki/Differential_(mechanical_device)\nHowStuffWorks, How differentials work: https://auto.howstuffworks.com/differential.htm\n\n#HowItTicks #differential #cars #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 113 -> 159 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 33 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 113 -> 159 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 33 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "hook_rewrite": {
+  "date": "2026-12-20",
+  "old_first_beat": "Two wheels on one solid axle. So the engine spins them both. Locked together, they always turn at the same speed.",
+  "new_first_beat": "In every turn, your car's two drive wheels spin at different speeds. Start with two wheels on one solid axle. Locked together, they always turn at the same speed.",
+  "why": "Leaving-point map (YouTube audienceWatchRatio, read 2026-12-20 20:43 UTC with the new Analytics key): on gate arm viewers left most at 12% (the hook question), power window at 10% (hook), deadbolt at 25%. So the first line now states the surprising thing the machine does, no question.",
+  "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
+  "words_before": 159,
+  "words_after": 167
+ }
 }
