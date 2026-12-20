@@ -13,6 +13,13 @@ def spec(strong):
             'moods': [], 'punches': [], 'captions': []}
 
 
+import importlib.util
+HAVE_DRAW = all(importlib.util.find_spec(m) for m in ('numpy', 'cv2', 'PIL'))
+
+
+# 2026-12-20: the status job (sys-shelfmade-status) runs these tests without the drawing libraries and went RED
+# ("No module named 'numpy'", run of 8:50 AM CT). The build job has them and still runs these tests.
+@unittest.skipUnless(HAVE_DRAW, 'drawing libraries (numpy, cv2, Pillow) not installed here')
 class StrongOpen(unittest.TestCase):
     def frame0(self, strong):
         import canvas_whiteboard as cw
