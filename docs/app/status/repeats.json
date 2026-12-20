@@ -1,31 +1,12 @@
 {
- "at": "2026-12-20T19:53Z",
+ "at": "2026-12-20T20:47Z",
  "note": "Report only. Title comparison; a pair is something to look at.",
  "systems": [
   {
    "system": "shelfmade",
    "name": "ShelfMade",
    "checked": 92,
-   "repeats": [
-    {
-     "id": "gh680",
-     "title": "Allen: Thought Shapes Reality 🌱",
-     "goes_out": "2026-12-22T18:00Z",
-     "like": 0.5,
-     "earlier_id": "gh557",
-     "earlier_title": "Allen: Your Thoughts Shape Destiny 🌟",
-     "earlier_at": "2026-12-18T18:00Z"
-    },
-    {
-     "id": "gh702",
-     "title": "Emerson: Great Men Shape History 🌟",
-     "goes_out": "2026-12-28T18:00Z",
-     "like": 0.33,
-     "earlier_id": "gh623",
-     "earlier_title": "Emerson: Great Men Embody Ideas 🌟",
-     "earlier_at": "2026-12-18T03:00Z"
-    }
-   ],
+   "repeats": [],
    "crowds": [
     {
      "author": "Emerson",
@@ -41,13 +22,12 @@
     },
     {
      "author": "Allen",
-     "count": 4,
+     "count": 3,
      "from": "2026-12-18",
      "to": "2026-12-23",
      "titles": [
       "Allen: Your Thoughts Shape Destiny 🌟",
       "Allen: Thought Creates Your Reality 🌱",
-      "Allen: Thought Shapes Reality 🌱",
       "Allen: You Become What You Think 🌱"
      ]
     }
@@ -56,27 +36,8 @@
   {
    "system": "mindlore",
    "name": "MindLore",
-   "checked": 147,
-   "repeats": [
-    {
-     "id": "gh629",
-     "title": "Why Old Smells Bring Back Childhood 🕯️",
-     "goes_out": "2026-12-22T03:00Z",
-     "like": 0.43,
-     "earlier_id": "gh528",
-     "earlier_title": "Why Old Scents Unlock Deep Memories 🌸",
-     "earlier_at": "2026-12-13T03:00Z"
-    },
-    {
-     "id": "gh683",
-     "title": "Why Lunch Triggers Sudden Fatigue 😴",
-     "goes_out": "2026-12-30T23:00Z",
-     "like": 0.6,
-     "earlier_id": "gh636",
-     "earlier_title": "Why Your Afternoon Slump Triggers Naps 😴",
-     "earlier_at": "2026-12-23T03:00Z"
-    }
-   ],
+   "checked": 149,
+   "repeats": [],
    "crowds": []
   },
   {
