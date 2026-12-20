@@ -8,6 +8,9 @@ got 3 to 157 (metric: "stayed to watch" percent and views, YouTube Studio, read 
 Usage: python systems/howitticks/stations/script/opening_lab.py scripts/ht3d/<topic>.json [out.json]
 Needs GEMINI_API_KEY (the free key already in the repo secrets). Without it, or when no model answers, it reports
 "skipped" and blocks nothing.
+2026-12-20 BLIND JUDGE: the judge is never told which line is today's, sees the lines in random order, and judges twice
+(second pass reversed); the score is the average (see judge_blind). `opening_lab.py blind out.json scripts...` compares
+the old and new first line of scripts that carry an opening_lab note.
 REPORT ONLY: it changes no script. Rules it must keep (rules.yml): the opening stays true to the script, shows no
 person or hand (the picture has none), and stays within 3 words of the old first line so the film length holds."""
 import json, os, re, sys, time, urllib.request, urllib.error
@@ -74,6 +77,31 @@ def keep(line, n):
     return abs(w - n) <= 3 and not PEOPLE.search(line)
 
 
+def judge_blind(cands, title, key, ask_fn=None, seed=None):
+    """BLIND JUDGE (2026-12-20). The first version always showed today's line as line 1 and the lab's own lines after it.
+    Measured 2026-12-20 (judge score 1 to 10, Gemini flash): the same line scored 8 when shown among the lab's lines and
+    3 when shown as line 1 'current'. So: the judge never learns which line is today's, sees the lines in a random
+    order, and judges twice, the second time in reverse order; a line's score is the average of the two passes.
+    Writes c['score'] (average), c['scores'] (both passes) and c['why']. Returns the judge model, or None."""
+    import random
+    ask_fn = ask_fn or ask
+    rnd = random.Random(seed)
+    order = list(range(len(cands))); rnd.shuffle(order)
+    model = None; got = {i: [] for i in range(len(cands))}
+    for perm in (order, order[::-1]):
+        j, jm = ask_fn(JUDGE.format(title=title, cands=[cands[i]['line'] for i in perm]), key, 0)
+        if not j: continue
+        model = model or jm
+        for s in j.get('scores') or []:
+            try:
+                i = perm[int(s['n']) - 1]; got[i].append(int(s['score']))
+                cands[i].setdefault('why', str(s.get('why', ''))[:160])
+            except Exception: pass
+    for i, c in enumerate(cands):
+        if got[i]: c['scores'] = got[i]; c['score'] = round(sum(got[i]) / len(got[i]), 1)
+    return model if any(got.values()) else None
+
+
 def lab(script, key):
     beats = script.get('beats') or []
     if not beats: return {'skipped': 'script has no beats'}
@@ -87,11 +115,8 @@ def lab(script, key):
     for o in (w.get('openings') or [])[:5]:
         line = ' '.join(str(o.get('line', '')).split())
         (cands if keep(line, n) else dropped).append({'type': str(o.get('type', ''))[:20], 'line': line})
-    j, jm = ask(JUDGE.format(title=title, cands=[c['line'] for c in cands]), key, 0)
-    if not j: return {'skipped': 'no model answered (judge)', 'current': first, 'openings': cands}
-    for s in j.get('scores') or []:
-        try: c = cands[int(s['n']) - 1]; c['score'] = int(s['score']); c['why'] = str(s.get('why', ''))[:160]
-        except Exception: pass
+    jm = judge_blind(cands, title, key)
+    if not jm: return {'skipped': 'no model answered (judge)', 'current': first, 'openings': cands}
     ranked = sorted(cands, key=lambda c: -c.get('score', 0))
     return {'topic': script.get('topic'), 'title': title, 'current': first, 'current_score': cands[0].get('score'),
             'best': ranked[0], 'openings': cands, 'dropped_by_rules': dropped, 'writer_model': model, 'judge_model': jm,
@@ -105,5 +130,21 @@ def main(path, out=None):
     return res
 
 
+def blind_check(paths, out=None):
+    """Old first line against the new one, judged blind (the judge does not know which is which), for every script that
+    carries an 'opening_lab' note (old_first_line, new_first_line). Report only."""
+    key = os.environ.get('GEMINI_API_KEY', '').strip(); rows = []
+    for path in paths:
+        s = json.loads(Path(path).read_text()); n = s.get('opening_lab') or {}
+        if not (n.get('old_first_line') and n.get('new_first_line')): continue
+        cands = [{'type': 'old', 'line': n['old_first_line']}, {'type': 'new', 'line': n['new_first_line']}]
+        jm = judge_blind(cands, s.get('title', ''), key) if key else None
+        rows.append({'topic': s.get('topic'), 'old': cands[0], 'new': cands[1], 'judge_model': jm})
+        print('BLIND CHECK', json.dumps(rows[-1], ensure_ascii=False), flush=True); time.sleep(4)
+    if out: Path(out).write_text(json.dumps(rows, indent=1, ensure_ascii=False) + '\n')
+    return rows
+
+
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    if sys.argv[1:2] == ['blind']: blind_check(sys.argv[3:], sys.argv[2])
+    else: main(*sys.argv[1:3])

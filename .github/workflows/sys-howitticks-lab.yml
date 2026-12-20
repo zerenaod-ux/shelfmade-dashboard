@@ -8,6 +8,7 @@ on:
     inputs:
       films: {description: 'First Viewer: "topic|tag" pairs, space separated (the film is read from content-engine videos.json)', default: ''}
       rank: {description: 'First Viewer RANK (pairwise): "topic|tag|stayed" triples, space separated; stayed = YouTube stayed-to-watch percent or -', default: ''}
+      blind: {description: 'Opening Lab BLIND CHECK: topics whose script has an opening_lab note (old vs new first line, judged blind), or "all"', default: ''}
       openings: {description: 'Opening Lab: topics, space separated (scripts/ht3d/<topic>.json), or "queue" for every script', default: ''}
 permissions:
   contents: write
@@ -88,6 +89,17 @@ jobs:
             echo '```' >> "$GITHUB_STEP_SUMMARY"
             sleep 5
           done
+      - name: Opening Lab blind check (old line against new, judge not told which)
+        if: inputs.blind != ''
+        timeout-minutes: 15
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPICS: ${{ inputs.blind }}
+        run: |
+          if [ "$TOPICS" = "all" ]; then FILES=$(grep -l '"opening_lab"' scripts/ht3d/*.json); else FILES=$(for T in $TOPICS; do echo scripts/ht3d/$T.json; done); fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python systems/howitticks/stations/script/opening_lab.py blind labout/lab/openings/blind-check.json $FILES | grep '^BLIND CHECK' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Save to the lab branch
         if: always()          # 2026-12-20: the first run lost its First Viewer results when the Opening Lab step ran long
         run: |
