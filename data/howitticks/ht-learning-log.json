@@ -65,5 +65,74 @@
   },
   "changes": [],
   "hint": "Titles that start with \"Why\" got 1.57x the 7-day views of titles that start with \"How\" (11 vs 6 videos, medium confidence)"
+ },
+ {
+  "at": "2026-12-20T06:13+00:00",
+  "videos": 36,
+  "metric": {
+   "pattern": "views now (videos 2+ days old; exact 48 h / 7 day views build up from daily snapshots)",
+   "opener": "views at 7 days",
+   "look": "views now (videos 2+ days old; exact 48 h / 7 day views build up from daily snapshots)",
+   "length": "views at 7 days"
+  },
+  "changes": [
+   {
+    "at": "2026-12-20T06:13+00:00",
+    "rule": "opener",
+    "now": {
+     "prefer": "How",
+     "demote": "Why",
+     "ratio": 2.06,
+     "n": {
+      "How": 10,
+      "Why": 13
+     },
+     "median": {
+      "How": 670,
+      "Why": 325
+     },
+     "confidence": "medium",
+     "metric": "7-day views"
+    },
+    "was": {
+     "prefer": "Why",
+     "demote": "How",
+     "ratio": 1.57,
+     "n": {
+      "Why": 11,
+      "How": 6
+     },
+     "median": {
+      "Why": 299,
+      "How": 191
+     },
+     "confidence": "medium",
+     "metric": "7-day views"
+    },
+    "why": "How median 670 views (n=10) vs Why 325 (n=13), 2.06x"
+   },
+   {
+    "at": "2026-12-20T06:13+00:00",
+    "rule": "length",
+    "now": {
+     "prefer": "under 45 s",
+     "demote": "45 to 60 s",
+     "ratio": 4.09,
+     "n": {
+      "under 45 s": 8,
+      "45 to 60 s": 15
+     },
+     "median": {
+      "under 45 s": 1218,
+      "45 to 60 s": 298
+     },
+     "confidence": "medium",
+     "metric": "7-day views"
+    },
+    "was": null,
+    "why": "under 45 s median 1218 views (n=8) vs 45 to 60 s 298 (n=15), 4.09x"
+   }
+  ],
+  "hint": "Titles that start with \"How\" got 2.06x the 7-day views of titles that start with \"Why\" (10 vs 13 videos, medium confidence). length under 45 s got 4.09x the 7-day views of length 45 to 60 s (8 vs 15 videos, medium confidence)"
  }
 ]
