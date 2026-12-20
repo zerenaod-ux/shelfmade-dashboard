@@ -1,0 +1,22 @@
+# How It Ticks: the owner's rules. The ONLY place they live for the new How It Ticks system (systems/howitticks).
+# Read by cards.py and status.py. Plain "key: value" lines so no extra library is needed.
+# Each line names where the OLD path enforces it today (checked against the code on 2026-12-19).
+# Changing a rule = changing this file. Notes: studio-private howitticks/HANDBOOK.md.
+youtube_posts_per_day: 2            # tools/yt_ht.py SLOTS has two times. status.py goes red when today or tomorrow has fewer
+youtube_slots_chicago: 12:30, 16:30 # tools/yt_ht.py SLOTS = ((12, 30), (16, 30)), zone America/Chicago
+red_days: 2                         # status.py: today and tomorrow must be full, or the job ends red
+status_days: 4                      # status.py prints today and the next three days
+length_seconds_min: 40              # metric: ffprobe length of the final film. ht3d-revoice.yml allows 40 to 60
+length_seconds_max: 60              # content-engine publish/ht3d_cpu_deliver.py still allows up to 62 (known gap, handbook defect 2)
+voice: af_bella                     # tools/ht3d_voice.py VOICE, owner 2026-12-19: permanent
+voice_bella_from_run: 50521455982   # first render run after the voice change (2026-12-19 18:07 UTC). A film from this run or later, or marked bella, is Bella; all else is "old"
+loudness_target_lufs: -14           # tools/ht3d_mux.py LOUD, owner 2026-12-19
+no_people_no_hands: true            # tools/ht3d_gate.py scan and look, inside ht3d-film-cpu.yml
+render_parallel_jobs_max: 12        # ht3d-film-cpu.yml step plan; tools/ht3d_daily.py sends 12
+script_words_min: 140               # NOT enforced by the old path. cards.py marks a queued script under this as a problem
+script_words_max: 170               # NOT enforced by the old path. status.py warns only. Measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s
+brightness_metric: average luma 0 to 255
+brightness_stop_below: 50           # content-engine publish/ht3d_cpu_deliver.py DARK_STOP; tools/ht3d_gate.py DARK_STOP
+brightness_target_new_films: 115    # ht3d_cpu_deliver.py BRIGHT_TARGET, reported on the review card, not a stop
+review: owner_approves_in_app_before_booking
+never: pause_posting, delete_video_or_version

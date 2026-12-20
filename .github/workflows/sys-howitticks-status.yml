@@ -1,0 +1,54 @@
+name: sys-howitticks-status
+# Studio road plan 2026-12-19, steps 0.6 and 0.7: the new How It Ticks system (systems/howitticks) builds ONE CARD PER
+# FILM from the old records and checks the owner's rules (systems/howitticks/rules.yml). A mirror: read-only on the old
+# records in BOTH repos. It renders nothing, books nothing and posts nothing.
+# How It Ticks keeps half its records in content-engine (public). They are fetched at run time with this job's own
+# token, read only. Its own records go to its OWN branch (sys-howitticks), so it never collides with the jobs that
+# push to master. The job ends RED when today or tomorrow has fewer than two YouTube Shorts, so it is seen.
+on:
+  schedule:
+    - cron: '39 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sys-howitticks-status
+  cancel-in-progress: false
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Tests of the How It Ticks system
+        run: python -m unittest discover -s systems/howitticks/tests -p 'test_*.py'
+      - name: Fetch the five content-engine records (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in data/scenes/ht3d-cpu-queue.json data/scenes/videos.json data/scenes/review/index.json publish/state.json posting-slots.json; do
+            mkdir -p "$RUNNER_TEMP/ce/$(dirname "$f")"
+            ok=0
+            for try in 1 2 3; do
+              if gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/$f?ref=main" > "$RUNNER_TEMP/ce/$f"; then ok=1; break; fi
+              sleep 10
+            done
+            test "$ok" = "1" || { echo "could not fetch $f from content-engine"; exit 1; }
+            python -c "import json,sys; json.load(open(sys.argv[1]))" "$RUNNER_TEMP/ce/$f"
+          done
+      - name: Cards and status
+        id: st
+        run: |
+          mkdir -p out
+          python systems/howitticks/cards.py . "$RUNNER_TEMP/ce" out/cards
+          set +e; python systems/howitticks/status.py . "$RUNNER_TEMP/ce" out/status.json | tee out/status.txt; echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"; set -e
+          cp systems/howitticks/rules.yml out/rules.yml
+      - name: Save to the system's own branch
+        run: |
+          cd out && git init -q -b sys-howitticks && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "How It Ticks cards and status $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-howitticks
+      - name: Red when a rule is broken
+        run: test "${{ steps.st.outputs.rc }}" = "0"
