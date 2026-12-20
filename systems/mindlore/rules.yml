@@ -1,0 +1,28 @@
+# MindLore: the owner's rules. The ONLY place they live for the new MindLore system (systems/mindlore).
+# Read by status.py. Plain "key: value" lines so no extra library is needed. Each line names where the old path enforces it.
+# Values copied from studio-private mindlore/rules.yml and checked against the code on 2026-12-19 (10:05 PM CT).
+# Changing a rule = changing this file. Notes: studio-private mindlore/HANDBOOK.md.
+posts_per_day: 2                         # owner 2026-12-17: two YouTube posts a day; two slots in tools/yt_direct.py BRANDS['mindlore']['slots']
+youtube_slots_chicago: 17:00, 21:00      # tools/yt_direct.py BRANDS['mindlore']['slots']; posting-slots-mindlore.json slots.youtube
+instagram_slots_chicago: 12:00, 16:00, 20:00   # posting-slots-mindlore.json (Buffer)
+tiktok_slots_chicago: 14:00, 18:00, 21:30      # posting-slots-mindlore.json (Buffer)
+new_style_only: true                     # owner 2026-12-19: tools/yt_direct.py NEW_ONLY; publisher.py creative_first() and backup_old()
+live_look: creative                      # gh_story_short.py _creative_on(); job env MINDLORE_CREATIVE default 1
+creative_marker: style_creative, title_in_creative_titles   # tools/yt_direct.py waiting(); publisher.py is_creative(); data/mindlore/creative-titles.json
+auto_approve_shorts: true                # owner 2026-12-19 7:33 PM CT: keep; review_publish.py auto_approve(); repo variable AUTO_APPROVE_SHORTS
+review: auto_approved_when_all_checks_pass
+stock_target: 12                         # story_gate.py, called as "story_gate.py mindlore 3 12" in mindlore-story-short.yml. Metric: creative YouTube items booked ahead plus approved and unbooked
+builds_per_run_max: 3                    # story_gate.py, second argument
+youtube_booking: youtube_api, buffer     # both live today: job yt-mindlore-shorts (tools/yt_direct.py) and job publisher-mindlore (publisher.py)
+youtube_api_bookings_ahead_max: 14       # tools/yt_direct.py AHEAD
+buffer_youtube_posts_per_day_max: 1      # publisher.py DAILY_MAX
+buffer_queue_limit_per_platform: 10      # posting-slots-mindlore.json buffer_queue_limit
+booked_ahead_days_min: 1                 # status.py: today and tomorrow must each hold posts_per_day YouTube posts
+script_words_min: 60                     # story_short.py one(): _lo, _hi. Metric: words in the narration
+script_words_max: 100
+length_seconds_min: 15                   # review_publish.py qc(): 15 to 75 s. Metric: length of the video at review. No length rule in the build
+length_seconds_max: 75
+narrator_voice: en-US-JennyNeural        # mindlore_creative/plan.py VOICE (free edge-tts), rate +12%, pitch +3Hz
+picture: 1080, 1920, 30                  # mindlore_creative/render.py W, H, FPS
+loudness_lufs: -16                       # mindlore_creative/render.py loudnorm I=-16
+never: pause_posting, delete_video_or_version   # owner rule; not in code
