@@ -64,7 +64,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
         run: |
-          python doodles_engine/storybook/daily.py write work | tee write.log
+          python systems/doodles/stations/build/build.py write work | tee write.log
           echo "SB_ID=$(grep '^SB_ID=' write.log | cut -d= -f2)" >> $GITHUB_ENV
       - name: Save the stills jobs (Kaggle reads them from the repo)
         run: |
@@ -77,7 +77,7 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           QMIN: ${{ inputs.queue_min || '90' }}
-        run: bash doodles_engine/storybook/kaggle_stills.sh "sb/$SB_ID.json" stills minddoodles/doodles-storybook "$QMIN"
+        run: python systems/doodles/stations/build/build.py stills "sb/$SB_ID.json" stills minddoodles/doodles-storybook "$QMIN"
       - name: Picture check (2026-12-16; remake only stills that do not show their line)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -85,11 +85,13 @@ jobs:
           GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           QMIN: ${{ inputs.queue_min || '90' }}
-        run: bash doodles_engine/storybook/picture_fix.sh work stills "$SB_ID" "$QMIN"
+        run: python systems/doodles/stations/build/build.py fix work stills "$SB_ID" "$QMIN"
       - name: Render
         run: |
-          python doodles_engine/storybook/make.py work/story.json stills work/final.mp4
-          python doodles_engine/storybook/daily.py pack work work/final.mp4
+          # 2026-12-20 4:50 PM CT: own lane, Phase 1 step A. Every engine step goes through the Doodles build station
+          # (systems/doodles/stations/build/build.py); same commands, same exit codes (tests in systems/doodles/tests).
+          python systems/doodles/stations/build/build.py render work/story.json stills work/final.mp4
+          python systems/doodles/stations/build/build.py pack work work/final.mp4
       - name: Check station (owner's rules, systems/doodles/rules.yml)
         # 2026-12-19, studio road plan: every built video is measured against the rules file. REPORT ONLY for now: a
         # failed rule is written to the job summary and to rule-check.txt in the release, and does not stop the video

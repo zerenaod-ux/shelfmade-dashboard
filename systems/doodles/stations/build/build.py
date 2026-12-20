@@ -1,0 +1,47 @@
+"""BUILD STATION for Doodles (studio road plan Phase 1 step A, own lane; 2026-12-20 4:50 PM CT).
+
+The Doodles build job calls THIS station, never the engine's files directly. Today the engine still lives in
+doodles_engine/storybook (story writer, stills on Kaggle, picture check, render, pack); the station hands each step to it
+unchanged. The next move (see doodles/HANDBOOK.md "Own lane: move plan") copies the engine into
+systems/doodles/stations/build/storybook and only ENGINE below changes; the job does not change again.
+
+  python build.py write <work>                       story + stills jobs (daily.py write)
+  python build.py stills <jobs> <out> <kernel> <qmin> stills on Kaggle (kaggle_stills.sh)
+  python build.py fix <work> <stills> <id> <qmin>    remake stills that do not show their line (picture_fix.sh)
+  python build.py render <story.json> <stills> <out.mp4>
+  python build.py pack <work> <video>
+  python build.py where                              print the engine folder (for tests and the handbook)
+Exit code is the engine step's own exit code."""
+import subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]                 # repo root (systems/doodles/stations/build/build.py)
+ENGINE = 'doodles_engine/storybook'                        # path from ROOT; the only line that changes when the engine moves
+
+STEPS = {   # name: (how to run, engine file, number of arguments)
+    'write':  ('python', 'daily.py', 1),
+    'stills': ('bash', 'kaggle_stills.sh', 4),
+    'fix':    ('bash', 'picture_fix.sh', 4),
+    'render': ('python', 'make.py', 3),
+    'pack':   ('python', 'daily.py', 2),
+}
+
+
+def command(step, args):
+    """The exact engine command for one step. Pure, tested."""
+    how, f, n = STEPS[step]
+    if len(args) != n: raise SystemExit('build.py %s needs %d arguments, got %d' % (step, n, len(args)))
+    exe = sys.executable if how == 'python' else 'bash'
+    head = [exe, '%s/%s' % (ENGINE, f)]
+    if f == 'daily.py': head.append(step)                  # daily.py takes the sub-step name first
+    return head + list(args)
+
+
+def main(argv):
+    if not argv or argv[0] not in list(STEPS) + ['where']: raise SystemExit(__doc__)
+    if argv[0] == 'where': print(ROOT / ENGINE); return 0
+    return subprocess.run(command(argv[0], argv[1:]), cwd=ROOT).returncode
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
