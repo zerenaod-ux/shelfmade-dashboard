@@ -527,6 +527,20 @@ def covers(access, state, which):
     Reads each cover back from YouTube and says whether YouTube shows the picture that was set (pHash distance)."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from systems.shared import variety_guard as vg
+    if which.strip() == 'check':   # read back only: does YouTube now show the cover that was set?
+        for tag, rec in sorted(state.get('done', {}).items(), key=lambda kv: kv[1].get('due', '')):
+            c = rec.get('cover')
+            if not c or not rec.get('video'): continue
+            try:
+                with http('https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + rec['video'], headers={'Authorization': 'Bearer ' + access}) as r:
+                    th = json.load(r)['items'][0]['snippet']['thumbnails']
+                shown = (th.get('maxres') or th.get('high') or th.get('medium'))['url']
+                with http(shown, timeout=60) as r: d = vg.ham(vg.phash(r.read()), int(c['hash'], 16))
+                c['youtube_shows_distance'] = d
+                print('  CHECK %s %s %s  YouTube shows the set cover: %s (distance %d) %s' % (tag, rec['video'], rec.get('due', '')[:16], 'YES' if d <= 8 else 'NO', d, shown))
+            except Exception as e:
+                print('  CHECK %s failed: %s' % (tag, str(e)[:100]))
+        STATE.write_text(json.dumps(state, indent=1) + '\n'); return
     urls = {(i.get('id') or i.get('tag')): i.get('url') for i in json.loads(APPROVED.read_text())['items']}
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M')
     done = state.get('done', {}); want = [x.strip() for x in which.split(',')] if which.strip() != 'all' else None
