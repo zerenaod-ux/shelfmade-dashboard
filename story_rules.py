@@ -151,6 +151,11 @@ NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])')
 def _words(s):
     return {w[:5] for w in re.findall(r"[a-z]{4,}", str(s).lower()) if w not in STOPW}
 
+def _qwords(s, n=3):
+    """Full topic words for the search query, longest first (stems would not match anything in a search)."""
+    ws = [w for w in dict.fromkeys(re.findall(r"[a-z]{5,}", str(s).lower())) if w not in STOPW]
+    return sorted(ws, key=len, reverse=True)[:n]
+
 def _years(y):
     y = str(y); m = re.search(r'(1[5-9]\d|20[0-2])(\d)(s?)', y)
     if not m: return None
@@ -183,21 +188,22 @@ def match_claim(c, fetch=_get):
     sur = _surnames(who)
     if not sur or not yr: return False, 'no who or no year'
     if len(topic) < 2: return False, 'claim text too thin to check'
-    q = ' '.join(sorted(topic)[:6] + sur[:1])
-    url = ('https://api.openalex.org/works?per-page=10&select=title,publication_year,authorships,abstract_inverted_index&search=%s&filter=publication_year:%d-%d'
-           % (urllib.parse.quote(q), yr[0], yr[1]))
-    for w in (fetch(url).get('results') or []):
-        names = ' '.join((a.get('author') or {}).get('display_name', '') + ' ' + ' '.join(i.get('display_name', '') for i in (a.get('institutions') or []))
-                         for a in (w.get('authorships') or [])).lower()
-        if not any(s in names for s in sur): continue
-        shared = topic & _words((w.get('title') or '') + ' ' + _abstract(w.get('abstract_inverted_index')))
-        if len(shared) >= 2: return True, 'paper: %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
+    need = 3 if len(topic) >= 4 else 2   # a real source shares at least 3 of the claim's topic words
+    base = 'https://api.openalex.org/works?per-page=25&select=title,publication_year,authorships,abstract_inverted_index&filter=publication_year:%d-%d' % (yr[0], yr[1])
+    queries = [sur[0] + ' ' + ' '.join(_qwords(c.get('claim', ''), 3)), sur[0] + ' ' + ' '.join(_qwords(c.get('claim', ''), 1)), sur[0]]
+    for q in queries:
+        for w in (fetch(base + '&search=' + urllib.parse.quote(q)).get('results') or []):
+            names = ' '.join((a.get('author') or {}).get('display_name', '') + ' ' + ' '.join(i.get('display_name', '') for i in (a.get('institutions') or []))
+                             for a in (w.get('authorships') or [])).lower()
+            if not any(s in names for s in sur): continue
+            shared = topic & _words((w.get('title') or '') + ' ' + _abstract(w.get('abstract_inverted_index')))
+            if len(shared) >= need: return True, 'paper: %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
     # history facts and institutions: a Wikipedia article must carry the year, the who and 2 topic words in its snippet or title
     y0 = str(c.get('year', ''))[:4]
     wurl = 'https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=5&srsearch=' + urllib.parse.quote('%s %s %s' % (who, y0, ' '.join(sorted(topic)[:4])))
     for r in ((fetch(wurl).get('query') or {}).get('search') or []):
         txt = (r.get('title', '') + ' ' + re.sub('<[^>]+>', '', r.get('snippet', ''))).lower()
-        if y0 in txt and any(s in txt for s in sur) and len(topic & _words(txt)) >= 2:
+        if y0 in txt and any(s in txt for s in sur) and len(topic & _words(txt)) >= need:
             return True, 'wikipedia: ' + r.get('title', '')
     return False, 'no real source carries this who, year and finding'
 
