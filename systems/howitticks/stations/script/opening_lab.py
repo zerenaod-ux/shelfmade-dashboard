@@ -101,6 +101,7 @@ def judge_blind(cands, title, key, ask_fn=None, seed=None):
         if k and ask_fn is ask: time.sleep(20)   # 2026-12-20: the second pass hit the per-minute quota when sent at once
         j, jm = ask_fn(JUDGE.format(title=title, cands=[cands[i]['line'] for i in perm]), key, 0)
         if not j: continue
+        if isinstance(j, list): j = {'scores': j}   # 2026-12-20: a fallback model answered a bare JSON list (run 50685850177)
         model = model or jm
         for s in j.get('scores') or []:
             try:

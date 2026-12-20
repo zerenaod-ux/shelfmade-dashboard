@@ -4,7 +4,7 @@ name: ai-quota
 on:
   workflow_dispatch:
     inputs:
-      prove: {description: 'yes = also run a real lab call with every Gemini key treated as used up, to prove the fallback answers', default: ''}
+      prove: {description: 'yes = also run a real lab call with GEMINI_API_KEY treated as used up (the Dec 20 fault), to prove the chain answers', default: ''}
   schedule:
     - cron: '41 */2 * * *'
 permissions:
@@ -31,10 +31,10 @@ jobs:
         run: |
           python tools/ai_quota.py | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "${{ inputs.prove }}" = "yes" ]; then
-            AI_SKIP=GEMINI_API_KEY,GEMINI_API_KEY2,GEMINI_API_KEY3 python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+            AI_SKIP=GEMINI_API_KEY python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import sys; sys.path.insert(0, '.'); sys.path.insert(0, 'systems/shared')
           import lab_ask, llm
-          d = lab_ask.make('proof: opening lab with Gemini used up', max_tokens=300, gemini=lambda *a: (None, None))(
+          d = lab_ask.make('proof: opening lab with Gemini key 1 used up', max_tokens=300, gemini=lambda *a: (None, None))(
               'You write the first line of a 45 s Short. Return JSON {"line": "..."} only.',
               'Machine: a garage door opener. Write one surprising first line under 14 words.')
           print('PROOF ANSWER', d)

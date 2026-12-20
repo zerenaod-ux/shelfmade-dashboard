@@ -74,8 +74,9 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
             req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
                                          {'Content-Type': 'application/json', 'x-goog-api-key': key})
             d = json.load(urllib.request.urlopen(req, timeout=90))
-            t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+            t = ''.join(p.get('text', '') for p in (((d.get('candidates') or [{}])[0].get('content') or {}).get('parts') or []))
             if t.strip(): return t, model
+            continue                                            # empty answer (safety or thinking only): try the next model
         except urllib.error.HTTPError as e:
             if e.code == 429: hit429 = True; continue          # this model's quota is gone; a lighter flash model may still have some
             if e.code in (500, 502, 503, 504):
@@ -131,7 +132,8 @@ def providers():
 def ask_text(system, prompt, label='ai', json_mode=False, temperature=0.8, max_tokens=4000):
     _space(); tried = []
     for env, f in providers():
-        if STATE.get(env) == 'exhausted': continue
+        if STATE.get(env) == 'exhausted':
+            tried.append(env.replace('_API_KEY', '') + ':used up'); continue
         t, model = f(env, system, prompt, json_mode, temperature, max_tokens)
         tried.append(env.replace('_API_KEY', '') + ':' + STATE.get(env, 'no answer'))
         if t:
