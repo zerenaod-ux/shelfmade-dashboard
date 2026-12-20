@@ -41,6 +41,24 @@ def kick_every(now):
             print('kick skipped', wf, str(e)[:100], flush=True)
 
 
+def kick_on_approval(now):
+    """2026-12-20 How It Ticks: a free YouTube slot (Dec 23 16:30 CT) stayed empty as a warning, because an approved film is
+    only booked when ht-yt next runs (timer every 3 h, kick every 4 h). Now: when content-engine's review index (where an
+    approval lands) changed after ht-yt last started, start ht-yt. ht-yt books the nearest free slot and does nothing if
+    nothing waits, so an extra start is harmless."""
+    try:
+        c = json.loads(sh('gh', 'api', 'repos/zerenaod-ux/content-engine/commits?path=data/scenes/review/index.json&per_page=1').stdout or '[]')
+        if not c: return
+        changed = datetime.datetime.fromisoformat(c[0]['commit']['committer']['date'].replace('Z', '+00:00'))
+        runs = json.loads(sh('gh', 'run', 'list', '--workflow', 'ht-yt.yml', '--limit', '3', '--json', 'createdAt,status').stdout or '[]')
+        last = max((datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')) for x in runs), default=None)
+        busy = any(x['status'] in ('queued', 'in_progress', 'waiting', 'pending') for x in runs)
+        if busy or (last and last >= changed): return
+        start('ht-yt.yml', changed, 'kicked: approvals changed at %s, after the last booking run' % changed.strftime('%H:%M'))
+    except Exception as e:
+        print('kick skipped ht-yt on approval', str(e)[:100], flush=True)
+
+
 def sh(*a):
     return subprocess.run(a, capture_output=True, text=True, timeout=60)
 def start(wf, since, why):
@@ -57,6 +75,7 @@ def start(wf, since, why):
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     kick_every(now)
+    kick_on_approval(now)
     for wf, h, m, days in JOBS:
         try:
             if days is not None and now.weekday() not in days: continue
