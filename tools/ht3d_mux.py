@@ -1,7 +1,7 @@
 """How It Ticks 3D (owner 2026-12-14): join the Blender film, the narration and big readable captions.
 Captions are short phrases (up to 3 words, sized to fit the width) timed inside each spoken line; the hook title shows for the first seconds.
 Usage: python tools/ht3d_mux.py film.mp4 voice.wav timeline.json out.mp4"""
-import json, os, subprocess, sys, tempfile
+import re, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 # Owner rule (2026-12-11, again 2026-12-14): How It Ticks videos carry NO subtitles or title text. The motion itself must
@@ -20,6 +20,27 @@ def phrases(text, n=3):
     return out
 
 
+LOUD = float(os.environ.get('HT3D_LUFS', '-14'))   # owner 2026-12-19 9:37 PM CT, about Bella on the showcase film: "make her sound a
+# little louder ... it's too low". Films measured -18.7 to -19.2 LUFS (ffmpeg ebur128) that day; ShelfMade was -16.6.
+# -14 is the level YouTube plays at, so the film is neither turned down nor quieter than the videos around it.
+
+
+def louder(wav):
+    """Bring the finished sound track (voice + part sounds) to LOUD by one fixed gain, with a limiter so peaks do not clip.
+    One gain for the whole film keeps the balance of voice and sounds as mixed. Returns the new file, or the old one if
+    the level cannot be measured (never blocks a film)."""
+    try:
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+        cur = float(re.findall(r'I:\s*(-?[\d.]+) LUFS', r.stderr)[-1])
+        gain = max(-6.0, min(12.0, LOUD - cur))
+        out = str(Path(tempfile.mkdtemp()) / 'loud.wav')
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', wav, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.79:attack=5:release=60:level=false', out], check=True)
+        print(f'LOUDNESS {cur:.1f} LUFS -> target {LOUD:.0f} (gain {gain:+.1f} dB)')
+        return out
+    except Exception as e:
+        print('loudness not changed:', str(e)[:100]); return wav
+
+
 def main(film, voice, timeline, out):
     tl = json.loads(Path(timeline).read_text()); d = Path(tempfile.mkdtemp()); filters, k = [], 0
     def text(t, a, b, y, size, box=True):
@@ -35,6 +56,7 @@ def main(film, voice, timeline, out):
         else:              # fallback: sounds from the picture's motion (three regions)
             subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_foley.py')), film, voice, mixed], check=True)
         voice = mixed
+    voice = louder(voice)
     sp = Path(__file__).resolve().parents[1] / 'scripts' / 'ht3d' / (os.environ.get('HT3D_TOPIC', '') + '.json')
     if os.environ.get('HT3D_TOPIC') and sp.is_file() and json.loads(sp.read_text()).get('captions') == 'words':
         # owner yes 2026-12-15: build-style test, one big word at a time timed per spoken sentence, part names in yellow
