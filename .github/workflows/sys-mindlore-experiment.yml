@@ -1,0 +1,26 @@
+name: sys-mindlore-experiment
+# Studio idea A4 for MindLore (2026-12-20): the HOLD BEAT on odd-run daily builds vs plain on even ones.
+# Reads real YouTube numbers (data/analytics/mindlore.json, average percentage viewed) and prints a verdict.
+# REPORT ONLY: it changes no rule. Result goes to its own branch sys-mindlore-experiment (experiment.json).
+# See systems/mindlore/stations/learn/experiment.py.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '53 15 * * 1,4'   # Monday and Thursday, after analytics.yml (13:30 UTC)
+permissions:
+  contents: write
+concurrency: {group: sys-mindlore-experiment, cancel-in-progress: false}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          mkdir -p out
+          python systems/mindlore/stations/learn/experiment.py out/experiment.json | tee out/experiment.txt
+          { echo '```'; cat out/experiment.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cd out && git init -q -b sys-mindlore-experiment && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "MindLore experiment $(date -u +%FT%RZ)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-mindlore-experiment
