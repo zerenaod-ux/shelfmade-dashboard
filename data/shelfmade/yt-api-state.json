@@ -54,16 +54,6 @@
    "replaces": "IMCssJApfSI",
    "swapped_at": "2026-12-20T13:28:10Z"
   },
-  "gh680-youtube": {
-   "video": "SPGHXwiP5Y0",
-   "due": "2026-12-22T18:00:00.000Z",
-   "title": "Allen: Thought Shapes Reality \ud83c\udf31",
-   "by": "youtube-api",
-   "lufs_before": -16.6,
-   "lufs_after": -14.6,
-   "replaces": "9MkomE3RwAo",
-   "swapped_at": "2026-12-20T13:28:10Z"
-  },
   "gh687-youtube": {
    "video": "09ADN3nqzw8",
    "due": "2026-12-23T03:00:00.000Z",
@@ -128,14 +118,6 @@
    "by": "youtube-api",
    "lufs_before": -14.2,
    "lufs_after": -14.2
-  },
-  "gh702-youtube": {
-   "video": "b22lrM3NT0Q",
-   "due": "2026-12-28T18:00:00.000Z",
-   "title": "Emerson: Great Men Shape History \ud83c\udf1f",
-   "by": "youtube-api",
-   "lufs_before": -14.3,
-   "lufs_after": -14.3
   },
   "gh704-youtube": {
    "video": "ExBvHW--ACM",
@@ -344,6 +326,30 @@
    "parked_at": "2026-12-20T14:37:51Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "repeat: same claim as the posted Epictetus: Control What You Can (issue 661, Dec 17); title check missed it (emoji differed), fixed"
+  },
+  "gh680-youtube": {
+   "video": "SPGHXwiP5Y0",
+   "title": "Allen: Thought Shapes Reality \ud83c\udf31",
+   "by": "youtube-api",
+   "lufs_before": -16.6,
+   "lufs_after": -14.6,
+   "replaces": "9MkomE3RwAo",
+   "swapped_at": "2026-12-20T13:28:10Z",
+   "was_due": "2026-12-22T18:00:00.000Z",
+   "parked_at": "2026-12-20T20:17:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "repeat guard 2026-12-20: gh680 repeats gh557 (Allen, thoughts shape reality, 4 days apart); gh702 repeats gh623 (Emerson, great men, 10.6 days apart)"
+  },
+  "gh702-youtube": {
+   "video": "b22lrM3NT0Q",
+   "title": "Emerson: Great Men Shape History \ud83c\udf1f",
+   "by": "youtube-api",
+   "lufs_before": -14.3,
+   "lufs_after": -14.3,
+   "was_due": "2026-12-28T18:00:00.000Z",
+   "parked_at": "2026-12-20T20:17:31Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "repeat guard 2026-12-20: gh680 repeats gh557 (Allen, thoughts shape reality, 4 days apart); gh702 repeats gh623 (Emerson, great men, 10.6 days apart)"
   }
  }
 }
