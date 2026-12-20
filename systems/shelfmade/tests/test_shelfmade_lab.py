@@ -30,6 +30,27 @@ class Lab(unittest.TestCase):
         self.assertEqual(s['panels'][0]['sentences'][0]['say'], 'Plato said love is a kind of divine madness.')
         self.assertEqual(s['opening_lab']['by'], 'local only')
 
+    def test_invented_quote_is_blocked(self):
+        sc = {'title': 'Franklin: Stop Wasting Your Hour', 'panels': [{'sentences': [{'say': 'Franklin said lost time is never found again.'}]}]}
+        self.assertTrue(OL.invented('Franklin says stop blaming the traffic light.', sc))
+        self.assertTrue(OL.invented('Franklin said "guard your phone like gold".', sc))
+        self.assertFalse(OL.invented('Franklin dares you to guard one hour today.', sc))
+        self.assertFalse(OL.invented('Why did Franklin call lost time the only real debt?', sc))
+        def ask(s, p):
+            if 'openings' in p: return {'openings': ['Franklin says stop blaming the traffic light.', 'Franklin dares you to guard one hour today.', 'Franklin begged his son to burn the clock.']}
+            if 'invented' in p: return {'invented': [False, False, False, True]}   # writer's own + 3 lab sentences; the fact judge sees the last one (the local check took the traffic light)
+            return {'scores': [3, 9]}
+        s = OL.apply(sc, ask); r = s['opening_lab']
+        self.assertEqual(s['panels'][0]['sentences'][0]['say'], 'Franklin dares you to guard one hour today.')
+        self.assertEqual([b['line'] for b in r['blocked']], ['Franklin says stop blaming the traffic light.', 'Franklin begged his son to burn the clock.'])
+        self.assertEqual(len(r['candidates']), 2)
+
+    def test_writers_own_sentence_is_never_thrown_away(self):
+        sc = {'title': 'Franklin: Stop Wasting Your Hour', 'panels': [{'sentences': [{'say': 'Franklin says your phone eats your hour.'}]}]}
+        s = OL.apply(sc, None)
+        self.assertEqual(s['panels'][0]['sentences'][0]['say'], 'Franklin says your phone eats your hour.')
+        self.assertTrue(any('flagged and kept' in n for n in s['opening_lab']['notes']))
+
     def test_title_read_aloud_scores_low(self):
         sc = script()
         self.assertLess(OL.local_score('Plato says: Love Is Divine Madness \U0001F496', sc), OL.local_score('Why did Plato call your love a madness?', sc))

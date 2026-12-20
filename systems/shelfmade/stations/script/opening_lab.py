@@ -12,6 +12,7 @@ Score of an opening, 0 to 10:
 The writer's own sentence is always a candidate, so the lab can only keep or improve it. Any failure returns the
 writer's sentence: the lab never stops a build (owner: keep posting).
 A candidate that does not name the author is thrown away before scoring: the lab must not drift off the book.
+A candidate that puts invented words or a modern example in the author's mouth is thrown away too (NO INVENTED QUOTE below).
 
 What is NOT known yet (2026-12-20): whether a higher lab score means more viewers stay. Metric to compare later:
 YouTube "stayed to watch" percent per Short against the lab total saved in script.json -> opening_lab.
@@ -47,6 +48,43 @@ def local_score(line, script):
     s += 1.0 if not any(p in h.lower() for p in STOCK) else -2.0
     if re.search(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', h) or re.search(r'\bsays?:', h.lower()): s -= 2.0   # the title read aloud ('X says: Title ⏰'), seen in build 50631237678
     return round(max(0.0, min(10.0, s)), 2)
+
+
+# NO INVENTED QUOTE (2026-12-20). Owner rule in the writer (wb_writer.BOOK_TITLE): "never invent a quote". The lab broke it
+# once on its first day: build 50631237678 put an everyday picture in the author's mouth ("stop blaming the traffic light").
+# Two checks. LOCAL, always: words in quotation marks, or the author "says/said/wrote/warns" something that names a thing
+# from long after the book (traffic light, phone, app ...). FACT JUDGE, when a free model answers: "does this sentence
+# present as the author's own words or own example something that is not in the book?". A blocked lab sentence is thrown
+# away before scoring. The writer's own sentence is never thrown away (the lab must not stop a build); if it is flagged
+# the record says so.
+SAY = ('says', 'said', 'say', 'wrote', 'writes', 'warns', 'warned', 'tells', 'told', 'called', 'calls', 'taught', 'teaches', 'begs', 'orders', 'ordered')
+MODERN = ('traffic light', 'traffic', 'phone', 'smartphone', 'iphone', 'internet', 'online', 'email', 'inbox', 'app', 'apps', 'netflix', 'scroll', 'scrolling',
+          'tiktok', 'instagram', 'youtube', 'feed', 'notification', 'notifications', 'wifi', 'wi-fi', 'laptop', 'computer', 'social media', 'text message',
+          'texting', 'uber', 'tv', 'television', 'screen', 'screens', 'video game', 'selfie', 'google', 'podcast', 'airplane', 'plane', 'subway',
+          'credit card', 'snooze', 'alarm clock', 'gym membership', 'zoom', 'wi fi', 'car', 'cars', 'highway', 'commute')
+
+
+def invented(line, script):
+    """Local check. Returns the reason the sentence puts invented words in the author's mouth, or ''."""
+    h = str(line or ''); low = h.lower(); w = words(h); au = author_of(script.get('title', ''))
+    if re.search(r'["\u201c\u201d]', h) or re.search(r"(^|\s)'[^']{6,}'", h): return 'words in quotation marks (a quote the lab cannot check)'
+    if au and au in w and any(v in w[w.index(au):w.index(au) + 4] for v in SAY):
+        for m in MODERN:
+            if re.search(r'\b' + re.escape(m) + r'\b', low): return "the author 'says' something about '%s', which is not from the book's time" % m
+    return ''
+
+
+def ask_fact(cands, script, ask):
+    """Fact judge. Returns a list of True/False (True = invented), same order. Raises when the answer cannot be used."""
+    j = ask('You check first sentences of Shorts about classic books. You are strict and you know the books.',
+            'Title: "%s". The body of the script: %s\nCandidate first sentences:\n' % (script.get('title', ''), ' / '.join(body(script))) +
+            '\n'.join('%d. %s' % (k + 1, c) for k, c in enumerate(cands)) +
+            '\nFor EVERY sentence answer true or false: does it present, as the author\'s OWN words or OWN example, something that is not in the book '
+            '(an invented quote, or a modern everyday example such as a traffic light or a phone put in the author\'s mouth)? '
+            'A plain restatement of the book\'s idea in today\'s words, or a question to the viewer, is false.\nJSON: {"invented": [true, false, ...]}')
+    fl = (j or {}).get('invented')
+    if not isinstance(fl, list) or len(fl) != len(cands): raise ValueError('fact judge gave no usable answer')
+    return [bool(x) if not isinstance(x, str) else x.strip().lower() == 'true' for x in fl]
 
 
 def body(script, n=6):
@@ -91,6 +129,16 @@ def run(script, ask=None, n=5):
                 if c.lower() not in [x.lower() for x in cands]: cands.append(c)
         except Exception as e: notes.append('no new openings: ' + str(e)[:80])
     if not cands: return own, {'picked': own, 'by': 'none', 'candidates': [], 'notes': notes + ['nothing to choose from']}
+    blocked = []; first = 1 if own else 0                         # the writer's own sentence (index 0) is never thrown away
+    why = [invented(c, script) for c in cands]
+    if ask and len(cands) > first:
+        try:
+            for k, bad in enumerate(ask_fact(cands, script, ask)):
+                if bad and not why[k]: why[k] = 'fact judge: not in the book, presented as the author\'s own words or example'
+        except Exception as e: notes.append('no fact judge: ' + str(e)[:60])
+    if own and why[0]: notes.append('the writer\'s own sentence is flagged and kept: ' + why[0])
+    blocked = [{'line': cands[k], 'why': why[k]} for k in range(first, len(cands)) if why[k]]
+    cands = [c for k, c in enumerate(cands) if k < first or not why[k]]
     loc = [local_score(c, script) for c in cands]; jud = None
     if ask and len(cands) > 1:
         try: jud = ask_judge(cands, script, ask)
@@ -98,7 +146,7 @@ def run(script, ask=None, n=5):
     tot = [round(jud[k] * 0.6 + loc[k] * 0.4, 2) if jud else loc[k] for k in range(len(cands))]
     best = max(range(len(cands)), key=lambda k: (tot[k], -k))    # a tie keeps the earlier one (the writer's own is first)
     rec = {'picked': cands[best], 'picked_total': tot[best], 'writer_line': own, 'writer_total': tot[0] if own else None,
-           'by': 'judge+local' if jud else 'local only', 'notes': notes,
+           'by': 'judge+local' if jud else 'local only', 'notes': notes, 'blocked': blocked,
            'candidates': [{'line': cands[k], 'local': loc[k], 'judge': jud[k] if jud else None, 'total': tot[k],
                            'from': 'writer' if own and k == 0 else 'lab'} for k in range(len(cands))]}
     return cands[best], rec
