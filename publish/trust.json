@@ -1,6 +1,23 @@
 {
- "levels": {"shelfmade": 3, "mindlore": 3, "doodles": 3, "howitticks": 1, "geary": 1, "eri": 1},
- "meaning": {"1": "you approve every video", "2": "Shorts that pass every check go out by themselves; long videos and new looks wait for you", "3": "every video that passes every check goes out by itself; you see only failures and new looks"},
+ "levels": {
+  "shelfmade": 3,
+  "mindlore": 3,
+  "doodles": 3,
+  "howitticks": 1,
+  "geary": 1,
+  "eri": 1
+ },
+ "meaning": {
+  "1": "you approve every video",
+  "2": "Shorts that pass every check go out by themselves; long videos and new looks wait for you",
+  "3": "every video that passes every check goes out by itself; you see only failures and new looks"
+ },
  "note": "Starting levels keep the behaviour of 2026-12-20. Change ShelfMade, MindLore or Doodles with the workflow trust-level.yml. How It Ticks, Geary Town and Eri-Doodles stay at 1 for now.",
- "log": []
+ "log": [
+  {
+   "at": "2026-12-20T21:27+00:00",
+   "brand": "doodles",
+   "level": 3
+  }
+ ]
 }
