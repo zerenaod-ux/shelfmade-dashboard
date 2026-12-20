@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-20T21:59Z",
+ "providers": {
+  "GEMINI_API_KEY": "ok gemini-flash-lite-latest (0.9 s)",
+  "GEMINI_API_KEY2": "ok gemini-flash-lite-latest (5.9 s)",
+  "GEMINI_API_KEY3": "ok gemini-flash-latest (26.1 s)",
+  "GROQ_API_KEY": "exhausted",
+  "CEREBRAS_API_KEY": "no key",
+  "OPENROUTER_API_KEY": "exhausted",
+  "MISTRAL_API_KEY": "no key",
+  "KEYLESS_LLM7": "error no answer",
+  "KEYLESS_OVH": "ok Meta-Llama-3_3-70B-Instruct (2.3 s)"
+ }
+}
