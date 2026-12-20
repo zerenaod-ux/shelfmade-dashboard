@@ -6,14 +6,10 @@
   "scene-factory": 1,
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "ht-yt": 1
+  "ht3d-film-cpu": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-06 07:24Z",
-   "msg": "bio-page: no safe automatic fix found"
-  },
   {
    "t": "12-06 17:14Z",
    "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
@@ -249,9 +245,13 @@
   {
    "t": "12-19 23:59Z",
    "msg": "ht-yt: no safe automatic fix found"
+  },
+  {
+   "t": "12-20 05:36Z",
+   "msg": "ht3d-film-cpu: no safe automatic fix found"
   }
  ],
- "at": "2026-12-19T23:59:12Z",
+ "at": "2026-12-20T05:36:44Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
