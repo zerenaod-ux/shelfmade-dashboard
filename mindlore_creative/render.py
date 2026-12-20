@@ -1419,11 +1419,14 @@ def build_story(T, order=None):
         slot = a['slot']; icons = a['icons'][:3]
         fr = a.get('fraction')
         if fr: icons = icons[:2]
-        if fr: lay = {1: [(700, 640, 1.25)], 2: [(420, 600, 1.0), (790, 690, 1.0)]}[len(icons)]
+        if fr: lay = {1: [(640, 690, 1.2)], 2: [(400, 680, 1.0), (800, 740, 1.0)]}[len(icons)]
         else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[len(icons)]
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
-            times = [max(t0 + 0.35 + 0.15 * i, T.w(slot, w) - 0.3) for i, (nm, w) in enumerate(icons)]
+            times = []   # the first object is on screen from the first moment of the scene; the others arrive with their words
+            for i, (nm, w) in enumerate(icons):
+                tw_ = T.w(slot, w) - 0.3 if w else t0 + 0.35
+                times.append(t0 + 0.35 if i == 0 else max(times[-1] + 0.5, tw_))
             tip = None
             for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay)):
                 p = prog(t, times[i], 0.85)
@@ -1461,7 +1464,7 @@ def build_story(T, order=None):
                     ctx.move_to(x - lw / 2, yy + 62); rgba(ctx, ACT_COLS[(n + i) % len(ACT_COLS)], 1); ctx.show_text(wl)
             if fr:   # a share of people: 12 people, the stated share lights up (arms up) as the word is said
                 f, word, lab = fr; tf = T.w(slot, word.split()[0]) - 0.15; k = int(round(12 * f)); pools = bool(re.search(r'spotlight|center|centre|own\b', txt))
-                ps_ = prog(t, max(t0, tf - 0.6), 0.5)
+                ps_ = prog(t, t0 + 0.2, 0.5)   # the crowd is there from the start; the share lights up on its word
                 if ps_ > 0:
                     pl = prog(t, tf + 0.1, 0.25)
                     ctx.set_font_face(FONTFACE); fs_ = 96
