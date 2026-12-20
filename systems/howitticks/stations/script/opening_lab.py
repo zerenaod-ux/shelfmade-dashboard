@@ -37,7 +37,7 @@ def models(key):
               if 'generateContent' in m.get('supportedGenerationMethods', [])]
         fl = [m for m in ms if 'flash' in m and not any(x in m for x in ('image', 'tts', 'audio', 'live', 'embedding', 'thinking'))]
         fl.sort(key=lambda m: ('latest' not in m, 'lite' in m, 'preview' in m or 'exp' in m, [-int(x) for x in re.findall(r'\d+', m)[:2]] or [0]))
-        if fl: return fl[:6]
+        if fl: return fl[:3]
     except Exception as e:
         print('OPENING LAB could not list models:', str(e)[:100])
     return ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite']
@@ -52,12 +52,12 @@ def ask(prompt, key, temperature):
             try:
                 req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
                                              {'Content-Type': 'application/json', 'x-goog-api-key': key})
-                d = json.load(urllib.request.urlopen(req, timeout=90))
+                d = json.load(urllib.request.urlopen(req, timeout=45))
                 t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
                 return json.loads(re.search(r'\{.*\}', t, re.S).group(0)), model
             except urllib.error.HTTPError as e:
                 errs.append('%s HTTP %s' % (model, e.code))
-                if e.code in (400, 403, 404): break
+                if e.code in (400, 403, 404, 429): break                 # 429 = this model's free quota is used up; go to the next model
                 time.sleep(6 * (attempt + 1))
             except Exception as e:
                 errs.append('%s %s' % (model, str(e)[:80])); time.sleep(4)
