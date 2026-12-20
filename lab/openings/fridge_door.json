@@ -1,0 +1,30 @@
+{
+ "skipped": "no model answered (judge)",
+ "current": "Why does a fridge door stay shut? A cold box. Close it.",
+ "openings": [
+  {
+   "type": "current",
+   "line": "Why does a fridge door stay shut? A cold box. Close it."
+  },
+  {
+   "type": "living moment",
+   "line": "Warm air sneaks into the cold box all night long."
+  },
+  {
+   "type": "question",
+   "line": "Why does a fridge door pull itself shut the last inch?"
+  },
+  {
+   "type": "mistake",
+   "line": "Most people think a metal hook holds a fridge door shut."
+  },
+  {
+   "type": "surprise",
+   "line": "A hidden magnet strip inside the rubber seal does all the work."
+  },
+  {
+   "type": "payoff first",
+   "line": "The door seals tight with no gaps so the cold air stays."
+  }
+ ]
+}

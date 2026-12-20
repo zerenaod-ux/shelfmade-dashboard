@@ -1,0 +1,53 @@
+{
+ "topic": "garage_door",
+ "title": "Why a Heavy Garage Door Feels Light",
+ "current": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people.",
+ "current_score": 4,
+ "best": {
+  "type": "payoff first",
+  "line": "You can lift a heavy garage door with one touch because a twisted spring does the work.",
+  "score": 8,
+  "why": "Relatable, intriguing, and promises an immediate payoff."
+ },
+ "openings": [
+  {
+   "type": "current",
+   "line": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people.",
+   "score": 4,
+   "why": "A bit clunky and doesn't immediately hook the viewer."
+  },
+  {
+   "type": "living moment",
+   "line": "The heavy steel garage door hangs in the air, pulling down hard against the steel cable.",
+   "score": 3,
+   "why": "Too descriptive and boring for the first two seconds."
+  },
+  {
+   "type": "question",
+   "line": "Why does a massive garage door weigh more than people yet stay up in the air?",
+   "score": 6,
+   "why": "Asks a decent curiosity question, but a bit wordy."
+  },
+  {
+   "type": "surprise",
+   "line": "A twisted coil spring pulls the steel cables up just as hard as the door pulls down.",
+   "score": 5,
+   "why": "Dives straight into mechanics, lacking a strong hook."
+  },
+  {
+   "type": "payoff first",
+   "line": "You can lift a heavy garage door with one touch because a twisted spring does the work.",
+   "score": 8,
+   "why": "Relatable, intriguing, and promises an immediate payoff."
+  }
+ ],
+ "dropped_by_rules": [
+  {
+   "type": "mistake",
+   "line": "Most people think a heavy garage door is far too massive to lift up by hand."
+  }
+ ],
+ "writer_model": "gemini-flash-lite-latest",
+ "judge_model": "gemini-flash-lite-latest",
+ "report_only": true
+}

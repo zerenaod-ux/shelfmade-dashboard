@@ -1,0 +1,54 @@
+{
+ "topic": "spinning_top",
+ "title": "Why a Spinning Top Refuses to Fall",
+ "current": "You might think this wooden cone stays upright because it is perfectly balanced.",
+ "current_score": 3,
+ "best": {
+  "type": "question",
+  "line": "Why does a spinning toy stay upright when it has no balance?",
+  "score": 8,
+  "why": "Direct question that sparks immediate curiosity."
+ },
+ "openings": [
+  {
+   "type": "current",
+   "line": "You might think this wooden cone stays upright because it is perfectly balanced.",
+   "score": 3,
+   "why": "Too predictable and sounds like a boring lecture."
+  },
+  {
+   "type": "living moment",
+   "line": "A little wooden top sits spinning on the table, refusing to fall over.",
+   "score": 2,
+   "why": "Purely descriptive, zero hook or tension."
+  },
+  {
+   "type": "question",
+   "line": "Why does a spinning toy stay upright when it has no balance?",
+   "score": 8,
+   "why": "Direct question that sparks immediate curiosity."
+  },
+  {
+   "type": "mistake",
+   "line": "You might think this wooden cone stays upright because it is balanced.",
+   "score": 4,
+   "why": "A bit too similar to line 1, lacks punch."
+  },
+  {
+   "type": "surprise",
+   "line": "Gravity pulls on the top, but the pull gets turned sideways instead.",
+   "score": 7,
+   "why": "Weird physics claim makes you want to see if it's true."
+  },
+  {
+   "type": "payoff first",
+   "line": "The faster you spin the wooden cone, the harder it is to tip.",
+   "score": 5,
+   "why": "Okay, but feels like common knowledge rather than a mystery."
+  }
+ ],
+ "dropped_by_rules": [],
+ "writer_model": "gemini-flash-lite-latest",
+ "judge_model": "gemini-flash-lite-latest",
+ "report_only": true
+}
