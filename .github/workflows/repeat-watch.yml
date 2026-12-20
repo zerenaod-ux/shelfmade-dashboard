@@ -1,0 +1,32 @@
+name: repeat-watch
+# 2026-12-20 3:00 PM CT: the repeat list ran only inside morning-check (once a day), so at 2:45 PM CT the status page still
+# flagged 4 repeats that had been parked at 2:24 PM CT. A stale flag sends the check-in on deep work for nothing.
+# This runs the same report every 2 hours from the live cards (sys-* branches), report only. kick.py restarts it if late.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */2 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: repeat-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          mkdir -p /tmp/cards
+          for s in shelfmade mindlore doodles howitticks; do
+            git fetch -q --depth 1 origin "sys-$s" && mkdir -p "/tmp/cards/$s" && git archive FETCH_HEAD cards | tar x -C "/tmp/cards/$s" || echo "no cards for $s"
+          done
+          python tools/repeat_watch.py /tmp/cards docs/app/status/repeats.json
+      - run: |
+          git config user.name 'repeat-watch'; git config user.email 'bot@users.noreply.github.com'
+          git add -f docs/app/status/repeats.json; git diff --cached --quiet && exit 0
+          git commit -qm "repeat watch"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
