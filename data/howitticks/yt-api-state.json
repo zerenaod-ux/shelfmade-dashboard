@@ -109,34 +109,49 @@
    "voice": "bella"
   },
   "ce-20261214-2005": {
-   "video": "Op6rkKeGaWU",
+   "video": "U7ol9OsYmIs",
    "due": "2026-12-22T22:30:00.000Z",
    "title": "Why Roller Coasters Clack Uphill \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "Op6rkKeGaWU",
+   "voice": "bella",
+   "sound": "loud"
   },
   "ce-20261214-1936": {
-   "video": "y37JQY4eVcw",
+   "video": "Q_zTYxdaB8Q",
    "due": "2026-12-23T18:30:00.000Z",
    "title": "Why an Elevator Can't Fall \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "y37JQY4eVcw",
+   "voice": "bella",
+   "sound": "loud"
   },
   "ce-20261214-1825": {
-   "video": "k0GuwKXzQCU",
+   "video": "d5E3KvkfKA0",
    "due": "2026-12-24T18:30:00.000Z",
    "title": "How a Wind-Up Car Stores Your Twists \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "k0GuwKXzQCU",
+   "voice": "bella",
+   "sound": "loud"
   },
   "ce-20261216-1005-spraycan": {
-   "video": "LeuoftQj8X8",
+   "video": "pOLEIsX30bI",
    "due": "2026-12-24T22:30:00.000Z",
    "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "LeuoftQj8X8",
+   "voice": "bella",
+   "sound": "loud"
   },
   "ce-20261214-1826": {
-   "video": "IshrGwc__ZM",
+   "video": "R5Zn2BK3r3E",
    "due": "2026-12-25T18:30:00.000Z",
    "title": "Why a Heavy Door Never Slams Shut \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "IshrGwc__ZM",
+   "voice": "bella",
+   "sound": "loud"
   },
   "ce-20261214-1840": {
    "video": "U5B2_M4CMTs",
@@ -145,10 +160,13 @@
    "by": "youtube-api"
   },
   "ce-20261216-1020-pressurecooker": {
-   "video": "qyGPXzmg5V0",
+   "video": "gWbE0ZByZIk",
    "due": "2026-12-22T18:30:00.000Z",
    "title": "Why a Pressure Cooker Beats Boiling Water \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "swapped_from": "qyGPXzmg5V0",
+   "voice": "bella",
+   "sound": "loud"
   },
   "ce-long-20261219-1534": {
    "video": "FZ1s1BOUTcc",
@@ -241,5 +259,42 @@
    "why": "owner 2026-12-19 9:46 PM CT: the scene builds a person part (rule of 2026-12-15: no people in How It Ticks)"
   }
  },
- "to_park": {}
+ "to_park": {
+  "qyGPXzmg5V0": {
+   "tag": "ce-20261216-1020-pressurecooker",
+   "title": "Why a Pressure Cooker Beats Boiling Water \u2699",
+   "was_due": "2026-12-22T18:30:00.000Z",
+   "why": "replaced by gWbE0ZByZIk (Bella voice, louder file)"
+  },
+  "Op6rkKeGaWU": {
+   "tag": "ce-20261214-2005",
+   "title": "Why Roller Coasters Clack Uphill \u2699",
+   "was_due": "2026-12-22T22:30:00.000Z",
+   "why": "replaced by U7ol9OsYmIs (Bella voice, louder file)"
+  },
+  "y37JQY4eVcw": {
+   "tag": "ce-20261214-1936",
+   "title": "Why an Elevator Can't Fall \u2699",
+   "was_due": "2026-12-23T18:30:00.000Z",
+   "why": "replaced by Q_zTYxdaB8Q (Bella voice, louder file)"
+  },
+  "k0GuwKXzQCU": {
+   "tag": "ce-20261214-1825",
+   "title": "How a Wind-Up Car Stores Your Twists \u2699",
+   "was_due": "2026-12-24T18:30:00.000Z",
+   "why": "replaced by d5E3KvkfKA0 (Bella voice, louder file)"
+  },
+  "LeuoftQj8X8": {
+   "tag": "ce-20261216-1005-spraycan",
+   "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
+   "was_due": "2026-12-24T22:30:00.000Z",
+   "why": "replaced by pOLEIsX30bI (Bella voice, louder file)"
+  },
+  "IshrGwc__ZM": {
+   "tag": "ce-20261214-1826",
+   "title": "Why a Heavy Door Never Slams Shut \u2699",
+   "was_due": "2026-12-25T18:30:00.000Z",
+   "why": "replaced by R5Zn2BK3r3E (Bella voice, louder file)"
+  }
+ }
 }
