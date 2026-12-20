@@ -6,20 +6,12 @@
   "scene-factory": 1,
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "ht3d-film-cpu": 2,
-  "ht3d-revoice": 1,
-  "mindlore-story-short": 1
+  "mindlore-story-short": 1,
+  "shelfmade-whiteboard": 1,
+  "ht-yt": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-06 20:13Z",
-   "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-06 20:25Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-06 20:25Z",
    "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
@@ -251,9 +243,17 @@
   {
    "t": "12-20 20:08Z",
    "msg": "mindlore-story-short: no safe automatic fix found"
+  },
+  {
+   "t": "12-20 20:23Z",
+   "msg": "shelfmade-whiteboard: hand-started run failed; reported, no code change"
+  },
+  {
+   "t": "12-20 20:23Z",
+   "msg": "ht-yt: hand-started run failed; reported, no code change"
   }
  ],
- "at": "2026-12-20T20:08:49Z",
+ "at": "2026-12-20T20:23:30Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -261,5 +261,13 @@
   {
    "sha": "bc23e0eb39bce8950aca1f52ba574dcda44153d9"
   }
- ]
+ ],
+ "seen": {
+  "shelfmade-whiteboard": 50674792947,
+  "ht-yt": 50674675533
+ },
+ "fails": {
+  "shelfmade-whiteboard": 1,
+  "ht-yt": 1
+ }
 }
