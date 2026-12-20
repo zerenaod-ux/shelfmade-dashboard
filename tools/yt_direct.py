@@ -285,7 +285,7 @@ def park(access, state, tags):
                 break
         if back.get('privacyStatus') != 'private' or (back.get('publishAt') or '')[:10] != HOLD[:10]:
             print('  FAILED %s: YouTube still shows %s / %s' % (tag, back.get('privacyStatus'), back.get('publishAt'))); continue
-        parked[tag] = dict(rec, was_due=rec.get('due'), parked_at=now, holding_publishAt=HOLD, why='owner 2026-12-19: old style, off the schedule')
+        parked[tag] = dict(rec, was_due=rec.get('due'), parked_at=now, holding_publishAt=HOLD, why=os.environ.get('PARK_WHY', '').strip() or 'owner 2026-12-19: old style, off the schedule')   # 2026-12-20: PARK_WHY (workflow input why) for any other reason; gh693 was parked as a duplicate and got this old-style text
         parked[tag].pop('due', None); done.pop(tag, None)
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('  PARKED %s  %s  (was %s)  %s' % (tag, vid, rec.get('due', '')[:16], (rec.get('title') or '')[:44]))

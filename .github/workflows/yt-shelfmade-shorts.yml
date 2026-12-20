@@ -26,6 +26,7 @@ on:
       live: {description: '1 = upload and schedule, 0 = dry run', default: '1'}
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
       park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
+      why: {description: 'with park: the reason written on the record (default: old style)', default: ''}
       swap: {description: 'all, or comma-separated post ids: replace scheduled Shorts with the same video at -14 LUFS (old one parked)', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-shelfmade-shorts, cancel-in-progress: false}
@@ -50,6 +51,7 @@ jobs:
           LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '0' }}
           PARK: ${{ inputs.park || '' }}
           SWAP: ${{ inputs.swap || '' }}
+          PARK_WHY: ${{ inputs.why || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: shelfmade
         run: python3 tools/yt_direct.py
