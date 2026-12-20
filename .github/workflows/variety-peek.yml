@@ -32,10 +32,10 @@ jobs:
           r = urllib.request.Request('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + ids, headers={'Authorization': 'Bearer ' + tok})
           for it in json.load(urllib.request.urlopen(r))['items']:
               for size, th in it['snippet']['thumbnails'].items():
-                  try: open('peek/%s-%s.jpg' % (it['id'], size), 'wb').write(urllib.request.urlopen(th['url']).read()); print(it['id'], size, th.get('width'), th.get('height'))
+                  try: b = urllib.request.urlopen(th['url']).read(); open('peek/%s-%s.jpg' % (it['id'], size), 'wb').write(b); print(it['id'], size, th.get('width'), th.get('height'))
                   except Exception as e: print(it['id'], size, 'failed', e)
               for name in ('oar2', 'oardefault'):
-                  try: open('peek/%s-%s.jpg' % (it['id'], name), 'wb').write(urllib.request.urlopen('https://i.ytimg.com/vi/%s/%s.jpg' % (it['id'], name)).read()); print(it['id'], name, 'ok')
+                  try: b = urllib.request.urlopen('https://i.ytimg.com/vi/%s/%s.jpg' % (it['id'], name)).read(); open('peek/%s-%s.jpg' % (it['id'], name), 'wb').write(b); print(it['id'], name, 'ok')
                   except Exception as e: print(it['id'], name, 'failed', e)
           PY
           gh release delete variety-peek -y --cleanup-tag 2>/dev/null || true

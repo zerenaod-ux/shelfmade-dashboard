@@ -191,7 +191,7 @@ def seed_from_youtube(brand, access, http, cfg=None):
         items = json.load(r).get('items', [])
     n = 0
     for it in reversed(items):
-        th = it['snippet'].get('thumbnails', {}); u = (th.get('high') or th.get('medium') or th.get('default') or {}).get('url')
+        th = it['snippet'].get('thumbnails', {}); u = (th.get('shortsAspectRatio') or th.get('high') or th.get('medium') or th.get('default') or {}).get('url')
         try:
             with http(u) as r: hh = phash(r.read())
         except Exception: continue

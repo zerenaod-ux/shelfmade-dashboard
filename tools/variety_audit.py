@@ -89,7 +89,7 @@ def main(out):
             vids = []
             for k in range(0, len(ids), 50):
                 for v in api('videos?part=snippet,contentDetails,status&id=' + ','.join(ids[k:k + 50]), tok)['items']:
-                    th = v['snippet'].get('thumbnails', {}); best = (th.get('maxres') or th.get('high') or th.get('medium') or {}).get('url')
+                    th = v['snippet'].get('thumbnails', {}); best = (th.get('shortsAspectRatio') or th.get('maxres') or th.get('high') or th.get('medium') or {}).get('url')
                     vids.append({'id': v['id'], 'title': v['snippet']['title'], 'seconds': seconds(v['contentDetails'].get('duration')),
                                  'cover': best, 'published': v['snippet'].get('publishedAt'), 'privacy': v['status'].get('privacyStatus'),
                                  'publishAt': v['status'].get('publishAt')})

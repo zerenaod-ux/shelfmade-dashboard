@@ -535,7 +535,7 @@ def covers(access, state, which):
             try:
                 with http('https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + rec['video'], headers={'Authorization': 'Bearer ' + access}) as r:
                     th = json.load(r)['items'][0]['snippet']['thumbnails']
-                shown = (th.get('maxres') or th.get('high') or th.get('medium'))['url']
+                shown = (th.get('shortsAspectRatio') or th.get('maxres') or th.get('high') or th.get('medium'))['url']
                 with http(shown, timeout=60) as r: d = vg.ham(vg.phash(r.read()), int(c['hash'], 16))
                 c['youtube_shows_distance'] = d
                 print('  CHECK %s %s %s  YouTube shows the set cover: %s (distance %d) %s' % (tag, rec['video'], rec.get('due', '')[:16], 'YES' if d <= 8 else 'NO', d, shown))
@@ -569,7 +569,7 @@ def covers(access, state, which):
         try:
             with http('https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + rec['video'], headers={'Authorization': 'Bearer ' + access}) as r:
                 th = json.load(r)['items'][0]['snippet']['thumbnails']
-            shown = (th.get('maxres') or th.get('high') or th.get('medium'))['url']
+            shown = (th.get('shortsAspectRatio') or th.get('maxres') or th.get('high') or th.get('medium'))['url']
             with http(shown, timeout=60) as r: d = vg.ham(vg.phash(r.read()), int(got['hash'], 16))
             rec['cover']['youtube_shows_distance'] = d
             print('  COVER %s %s %s  YouTube now shows it: %s (distance %d)' % (tag, rec['video'], due[:16], 'YES' if d <= 8 else 'NO', d))
