@@ -206,7 +206,7 @@ L_HOOK = XE - TH - MX                                              # blade lengt
 
 
 def length(t):
-    if held(t): return 15.
+    if held(t): return 26.                                          # tip 2 cm past the end of the mat, so the lip hangs free
     if t < B['fail_flop'][0]: return 22.
     if t < B['curve'][0]: return 22 + 22 * span(t, at('fail_flop', .05), at('fail_flop', .55))
     if t < B['fail_long'][0]: return 44.
@@ -239,9 +239,9 @@ def on_wall(t):
 
 
 def mouth(t):
-    if held(t):
-        e = t if t < 10 else t - B['end'][0]
-        return Vector((-2 + .25 * math.sin(e * 1.3), -3 + .15 * math.sin(e * 1.7), 13 + .2 * math.sin(e * 2.1)))
+    # 2026-12-19: no hand. Owner rule of 2026-12-15 for How It Ticks: "don't put a person" (HT3D.md: no people, no hands).
+    # The first two renders opened on a tape held in a cartoon hand; that broke the rule and was caught before delivery.
+    # The tape now lies on the cutting mat in the workshop, its hook past the mat's end, sliding on its rivets.
     return Vector((MX, 0, ZB))
 
 
@@ -256,12 +256,12 @@ def two(b, split, A, Bs):
     return f
 
 
-HT = (13.2, -3, 12.8)                       # where the hook is while the tape is held in the hand
+HT = (MX + 26., 0, ZB)                      # where the hook is in the opening and the ending (tape lying on the mat)
 HK = (XE, 0, ZB - .5)                 # where the hook is while we measure
 SHOTS = {
     # frame 1: the hook, big, already sliding in and out, the camera already travelling; then the hand and the workshop
-    'wiggle': two('wiggle', .42, ((16.6, -8.2, 16.4), (15.6, -7.0, 15.6), HT, HT, 70, 82),
-                  ((30, -24, 20), (24, -19, 17.5), (1.5, -3, 14), (3, -3, 13.6), 32, 36)),
+    'wiggle': two('wiggle', .42, ((11.4, -5.2, 5.6), (10.4, -4.0, 4.8), HT, HT, 70, 82),
+                  ((24.8, -21, 9.4), (18.8, -16, 6.9), (-3.7, 0, 3.4), (-2.2, 0, 3.0), 32, 36)),
     'strip': shot(at, 'strip', (-10, -11, 16), (-6, -8, 11.5), (-7, 0, ZB), 48, 56),   # closer since 2026-12-19: the strip was a thin line in a wide empty frame
     'fail_flop': shot(at, 'fail_flop', (17, -27, 8.5), (13, -20, 6), (9, 0, 1.4), 36, 42),
     'curve': two('curve', .5, ((30, -9, 6), (24, -15, 8), (15, 0, ZB), (14, 0, ZB), 40, 44),
@@ -276,8 +276,8 @@ SHOTS = {
                      ((24.6, -11, 2.7), (24.2, -9.5, 2.4), HK, HK, 110, 125)),
     'slide': two('slide', .5, ((24.3, -9.5, 2.5), (24.1, -8.8, 2.3), HK, HK, 120, 135),
                  ((24.8, -11, 3.4), (24.4, -9.6, 2.9), HK, HK, 110, 125)),
-    'end': two('end', .4, ((16.2, -7.8, 16.0), (15.6, -7.0, 15.6), HT, HT, 80, 72),
-               ((22, -17, 17), (34, -30, 23), (5, -3, 13.6), (2, -3, 14), 40, 30)),
+    'end': two('end', .4, ((11.0, -4.8, 5.4), (10.4, -4.0, 4.8), HT, HT, 80, 72),
+               ((16.8, -14, 6.4), (28.8, -27, 12.4), (-.2, 0, 3.0), (-3.2, 0, 3.4), 40, 30)),
 }
 PLAN = beat_plan(at, ORDER, END)
 
@@ -292,7 +292,7 @@ def update(t):
         k = .11 * flop * (1 + .25 * math.sin(t * 9) * (1 - span(t, at('fail_flop', .6), at('fail_flop', 1.))))
         k += .02 * wobble(t, at('curve', .42), 1.0, 1., 4.)
     far = max(0., L - 24.)                                           # a long blade sags a little, a real one does too
-    tilt = (-.02 if h else 0.) - (.00014 * far if (not h and L > 24 and t >= B['curve'][0]) else 0.)
+    tilt = 0. - (.00014 * far if (not h and L > 24 and t >= B['curve'][0]) else 0.)
     pts = blade_points(L, cup, k, MX * 0 + 24., M, tilt)
     me.vertices.foreach_set('co', pts.ravel()); me.update()
     PRINT.outputs[0].default_value = -1. if (h or t >= B['fail_flop'][0]) else 1. - (22. / LMAX) * 1.03 * span(t, at('strip', .25), at('strip', .85))
@@ -318,10 +318,10 @@ def update(t):
     # --- what we measure against ---
     wp = (pop(t, at('hook', .42)) if t < B['fail_hook'][0] else 1.) if t >= at('hook', .42) and not h else 0.
     show(WORKP, wp * (1 - w)); show(WALLB, w if not h else 0.)
-    show(SUPPORT, 0. if h else 1.)
+    show(SUPPORT, 1.)
     # --- the case, the reel, the spring ---
     has_case = h or t >= at('spring', .04)
-    CASE.location = M + Vector((-3.25, 0, 2.95)); CASE.rotation_mode = 'XYZ'; CASE.rotation_euler = (0, .02 if h else 0., 0)
+    CASE.location = M + Vector((-3.25, 0, 2.95)); CASE.rotation_mode = 'XYZ'; CASE.rotation_euler = (0, 0., 0)
     see = 0. if h else span(t, at('spring', .1), at('spring', .16)) * (1 - span(t, at('hook', .0), at('hook', .12)))
     show(CASE, 1. if h else pop(t, at('spring', .04)))
     CSOLID.hide_render = False; show(CSOLID, 1. if (has_case and see < .5) else 0.)
@@ -333,7 +333,7 @@ def update(t):
     REEL.rotation_euler = (0, L / 2.2, 0)
     spiral(3.2 + 2.6 * min(L, 128.) / 128. + (2.2 * max(0., L - 8) / 16. if t > at('spring', .45) else 0.), L / 2.2)
     # --- the hand ---
-    show(HAND, 1. if h else 0.); HAND.location = CASE.location + Vector((0, 0, 0)); HAND.rotation_euler = (0, .02, 0)
+    show(HAND, 0.); HAND.location = CASE.location + Vector((0, 0, 0)); HAND.rotation_euler = (0, .02, 0)
     key.location = tip + Vector((4, -9, 8)); key.data.energy = 40 if h else 70
     move_cam(cam, tgt, PLAN, SHOTS, t)
     if os.environ.get('DEBUGCAM'):                                  # look checks only: 'x,y,z,lx,ly,lz,lens'
