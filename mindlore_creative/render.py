@@ -865,12 +865,12 @@ def v4_hook(ctx, t):
     for i, (w, tw) in enumerate(V4['hook']):
         # 2026-12-20 second test: the WHOLE belief is on screen in frame 1 (the first test showed only "You think" for
         # 0.5 s; First Viewer, report only: "the text builds too slowly"). Each word still lights up yellow and pops
-        # as the voice says it, so the eye follows the voice.
+        # as the voice says it, so the eye follows the voice. Pop is 7% (22% made neighbour words touch, test 1419).
         x, y, ew = L['pos'][i]
         said = prog(t, tw - 0.07, 0.17)
         col = YEL if (i in L['key'] and said > 0) else WHITE
         if V4['form'] == 'myth' and ks > 0: col = tuple(c * (1 - 0.45 * ks) + 0.45 * ks * 0.55 for c in col)
-        pop = 1 + 0.22 * math.sin(math.pi * said) if 0 < said < 1 else 1.0
+        pop = 1 + 0.07 * math.sin(math.pi * said) if 0 < said < 1 else 1.0
         _big_word(ctx, w, x, y, fs, col, a * (0.82 + 0.18 * min(1, said * 3)), pop, ew)
     if V4['form'] == 'myth':
         for li, (x0, x1, ym) in enumerate(L['lines']):
