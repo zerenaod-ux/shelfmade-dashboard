@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'all, long, or short (default all)'
+        description: 'all, long, short, or second (default all)'
         default: 'all'
       clip:
         description: 'true = also cut an extra Short from the long video (off by default: you asked for 2 Shorts a day)'
@@ -22,6 +22,9 @@ on:
       creative:
         description: 'true = CREATIVE test on top of hook (living pictures, ink splats, page flips, Pip the buddy, -16 LUFS voice). Works only with test=true and hook=true'
         default: 'false'
+      second_life:
+        description: '1 = also build the SECOND LIFE Short (job second: a book whose author does well here but whose own Short got few views, new angle and title). Empty = rules.yml second_life_every_days on scheduled runs, 0 = no'
+        default: ''
       hold:
         description: '1 = hold beat on (sticky note 4.5-10.5 s, pay-off at the last room), 0 = off, empty = systems/shelfmade/rules.yml hold_beat'
         default: ''
@@ -44,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [long, short1, short2]
+        job: [long, short1, short2, second]   # 2026-12-20: second = SECOND LIFE extra Short (idea B6), tag shorts-wb-<run>-second, outside both A/B tests
     steps:
       - name: Skip jobs not asked for
         id: gate
@@ -60,6 +63,16 @@ jobs:
           fi
           # vidIQ 2026-12-09 (docs/vidiq/shelfmade-2026-12-09.md): 9-minute videos got 0-4 views each. Long video paused (schedule and self-kick runs); a manual run with only=long still builds one.
           if [ "$J" = "long" ] && [ "$O" != "long" ]; then echo "long video paused (0-4 views each)"; echo "go=0" >> $GITHUB_OUTPUT; fi
+          # 2026-12-20 SECOND LIFE (studio idea B6): job "second" runs when asked (second_life=1 or only=second), and on scheduled
+          # runs every N days (systems/shelfmade/rules.yml second_life_every_days, day of year). Never on a plain manual run.
+          if [ "$J" = "second" ] && [ "$O" != "second" ]; then
+            SL="${{ github.event.inputs.second_life }}"; EV=$(grep -E '^second_life_every_days:' systems/shelfmade/rules.yml 2>/dev/null | awk '{print $2}')
+            [ -n "$EV" ] || EV=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/master/systems/shelfmade/rules.yml" | grep -E '^second_life_every_days:' | awk '{print $2}')
+            DOY=$((10#$(date -u +%j)))
+            if [ "$SL" = "1" ]; then echo "second life asked for"
+            elif [ "$SL" = "" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -n "$EV" ] && [ "$EV" -gt 0 ] && [ $((DOY % EV)) -eq 0 ]; then echo "second life day (every $EV days)"
+            else echo "no second life today"; echo "go=0" >> $GITHUB_OUTPUT; fi
+          fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == '1'
       - uses: actions/setup-python@v5
@@ -92,6 +105,7 @@ jobs:
           WB_STRONG_OPEN: ${{ inputs.strong }}   # 2026-12-20 strong open; empty = the rule in systems/shelfmade/rules.yml
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
+          WB_SECOND_LIFE: ${{ matrix.job == 'second' && '1' || '0' }}   # 2026-12-20 idea B6
           WB_HOOK_OPEN: ${{ vars.SHELFMADE_CREATIVE || '1' }}   # owner approved the creative style 2026-12-14 (issue 618): ON for the daily Shorts. Off: repo variable SHELFMADE_CREATIVE=0
           WB_CREATIVE: ${{ vars.SHELFMADE_CREATIVE || '1' }}    # same switch; long videos are not affected (wb_build limits both to Shorts)
         run: |
@@ -110,6 +124,7 @@ jobs:
           done
           [ "$OK" = "1" ] || exit 1
           rm -rf out/wb/work
+          if [ "$JOB" = "second" ]; then V=$(ls out/wb/*.mp4 2>/dev/null | head -1); python systems/shelfmade/stations/ideas/second_life.py --record out/wb/script.json "$V" || echo "second life record skipped"; cp -f data/variety/shelfmade.json /tmp/variety-second.json 2>/dev/null || true; fi
           cp out/wb/script.json out/long-script.json 2>/dev/null; python wb_pack.py out/wb $KIND "$(date -u +%Y%m%d)-$JOB"
       - name: Extra Short cut from the long video (only if clip=true)
         if: steps.gate.outputs.go == '1' && matrix.job == 'long' && github.event.inputs.clip == 'true'
@@ -138,6 +153,8 @@ jobs:
             git fetch -q origin master && git reset -q --hard origin/master
             python3 .github/scripts/wb_history_merge.py /tmp/wb-base.json /tmp/wb-mine.json data/wb-history.json
             git add data/wb-history.json
+            # SECOND LIFE: add the old thumbnail to the committed cover history (re-recorded on top of the latest master)
+            if [ "$JOB" = "second" ] && [ -f out/wb/script.json ]; then python systems/shelfmade/stations/ideas/second_life.py --record out/wb/script.json >/dev/null 2>&1 && git add data/variety/shelfmade.json; fi
             git diff --cached --quiet && { echo "topic history already up to date"; break; }
             git commit -qm "whiteboard topic history ($JOB)" && git push -q origin master && break
             sleep $((5 + i * 3))

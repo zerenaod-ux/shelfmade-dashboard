@@ -59,3 +59,20 @@ cover_last_n: 20
 title_last_n: 10
 title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
 title_like: 0.5            # nor share half or more of its topic words with one
+
+# SECOND LIFE (studio idea B6, 2026-12-20): systems/shelfmade/stations/ideas/second_life.py. An EXTRA Short (job "second",
+# tag shorts-wb-<run>-second, outside both A/B tests): a book whose author's radar score is at or above the channel median
+# (metric YouTube views) but whose own Short got fewer views than that median, posted at least second_life_after_days ago,
+# no Short by that author in that window, never reborn twice. New angle, title checked against the old one (variety guard),
+# old thumbnail put in the cover history. First candidate measured 2026-12-20: Tao Te Ching (old Short 5vbJoMcLLmo, 5 views,
+# 192 days old; Lao Tzu score 15.6 vs channel median 10).
+second_life: on
+second_life_after_days: 30
+second_life_every_days: 2       # scheduled runs on days of the year divisible by this; 0 = only when asked (second_life=1)
+
+# TITLE LAB (studio idea D4, 2026-12-20): systems/shelfmade/stations/script/title_lab.py, every daily Short. 6 titles with
+# the SAME claim and author, variety-guard filter, scored blind against the channel's 8 most and 8 least viewed Shorts
+# (YouTube views). Writer's title kept unless one scores higher. Saved on data/wb-history.json -> title_lab. Not yet known
+# whether it brings views: compare 7-day views, lab-picked vs writer-kept.
+title_lab: on
+title_lab_candidates: 6

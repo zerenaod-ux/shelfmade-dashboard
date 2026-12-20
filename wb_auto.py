@@ -71,6 +71,22 @@ def pick_book(h, books=None):
 
 def pick(llm=None):
     import os
+    if os.environ.get('WB_BOOKS', '0') == '1' and os.environ.get('WB_SECOND_LIFE', '0') == '1':
+        # 2026-12-20 SECOND LIFE (studio idea B6): job "second" rebuilds a book whose author does well here but whose own
+        # Short got few views (systems/shelfmade/stations/ideas/second_life.py, metric YouTube views). None left: a normal pick.
+        try:
+            import sys as _s; _s.path.insert(0, str(Path(__file__).parent / 'systems' / 'shelfmade' / 'stations' / 'ideas'))
+            import second_life
+            c = second_life.pick()
+            if c:
+                h = history(); t = second_life.topic(c)
+                print('SECOND LIFE pick:', json.dumps(c, ensure_ascii=False), flush=True)
+                HIST.parent.mkdir(exist_ok=True); h.append({'topic': t, 'cat': 'classic books', 'book': c['book'], 'author': c['author'], 'picked_by': 'second_life',
+                          'second_life': c, 'built_at': __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%MZ')})
+                HIST.write_text(json.dumps(h[-300:], indent=1)); return t
+            print('SECOND LIFE: no candidate left, normal pick', flush=True)
+        except Exception as e:
+            print('SECOND LIFE skipped:', str(e)[:160], flush=True)
     if os.environ.get('WB_BOOKS', '0') == '1':
         h = history(); b = pick_book(h)
         # test 2026-12-10: "boldest line" invited invented quotes (a bootstraps line put on Booker T. Washington). Ask for a real, well-known idea instead.
