@@ -13,7 +13,7 @@ the lab never stops a build (owner: keep posting).
 
 What is NOT known yet (2026-12-20): whether a higher lab score means more viewers stay. Metric to compare later:
 YouTube "stayed to watch" percent per Short against the lab total saved in story.json -> opening_lab."""
-import re
+import hashlib, random, re
 
 STOCK = ('wait for the ending', 'wait for it', 'you won\'t believe', 'watch till the end', 'watch until the end', 'what happens next')
 STOP = set('the a an and or but of to in on at for with his her their he she they it was is were had has that this then than so very just not no as by from into out up down did does do said leo mia'.split())
@@ -57,7 +57,19 @@ def ask_candidates(story, n, ask):
     return out[:n]
 
 
-def ask_judge(cands, story, ask):
+def ask_judge(cands, story, ask, seed='0'):
+    """BLIND (2026-12-20): the lines are shown in a shuffled order and never say which one the writer wrote. On How It
+    Ticks the same line scored 8 when the lab wrote it and 3 when it was shown as the current line, and the writer's line
+    was always number 1 here, so a judge could learn the slot. Scores are mapped back to the original order."""
+    order = list(range(len(cands))); random.Random(str(seed)).shuffle(order)
+    shown = [cands[k] for k in order]
+    sc = _judge_shown(shown, story, ask)
+    back = [0.0] * len(cands)
+    for pos, k in enumerate(order): back[k] = sc[pos]
+    return back
+
+
+def _judge_shown(cands, story, ask):
     says = [str(x.get('say', '')) for x in story.get('shots', [])]
     j = ask('You are a strict Shorts retention editor. You only care whether a stranger keeps watching after 2 seconds.',
             'Story: ' + ' / '.join(says) + '\nOpening lines, each spoken over the story\'s LAST picture:\n' +
@@ -81,7 +93,7 @@ def run(story, ask=None, n=5):
     if not cands: return own, {'picked': own, 'by': 'none', 'candidates': [], 'notes': notes + ['nothing to choose from']}
     loc = [local_score(c, story) for c in cands]; jud = None
     if ask and len(cands) > 1:
-        try: jud = ask_judge(cands, story, ask)
+        try: jud = ask_judge(cands, story, ask, seed=story.get('id') or story.get('title') or '0')
         except Exception as e: notes.append('no judge: ' + str(e)[:80])
     tot = [round(jud[k] * 0.6 + loc[k] * 0.4, 2) if jud else loc[k] for k in range(len(cands))]
     best = max(range(len(cands)), key=lambda k: (tot[k], -k))    # a tie keeps the earlier line (the writer's own is first)
@@ -89,4 +101,11 @@ def run(story, ask=None, n=5):
            'by': 'judge+local' if jud else 'local only', 'notes': notes,
            'candidates': [{'line': cands[k], 'local': loc[k], 'judge': jud[k] if jud else None, 'total': tot[k],
                            'from': 'writer' if own and k == 0 else 'lab'} for k in range(len(cands))]}
-    return cands[best], rec
+    # FAIR TEST (2026-12-20): a judge's score is not evidence (see ask_judge). Half the videos, chosen by a hash of the
+    # story, keep the WRITER's line even when the lab picked another; the other half use the lab's pick. Real YouTube
+    # "average percentage viewed" per video then decides (systems/doodles/stations/learn/opening_ab.py). When the pick IS
+    # the writer's line there is nothing to compare and the arm is 'same'.
+    arm = 'same' if best == 0 and own else ('lab' if int(hashlib.sha1(str(story.get('id') or story.get('title') or '').encode()).hexdigest(), 16) % 2 else 'writer')
+    if not own: arm = 'lab'
+    rec['arm'] = arm; rec['used'] = own if arm == 'writer' else cands[best]
+    return rec['used'], rec

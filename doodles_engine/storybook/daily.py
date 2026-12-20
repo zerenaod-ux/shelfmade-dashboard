@@ -92,6 +92,44 @@ def pick(pool, used, rnd):
     return rnd.choice(left)
 
 
+def title_words(t):
+    """Same count as systems/doodles/stations/check/check.py: words before the ' | Leo & Mia' tag, emoji not counted."""
+    return len(re.findall(r"[A-Za-z0-9']+", str(t or '').split('|')[0]))
+
+
+def title_limits():
+    try:
+        sys.path.insert(0, str(ROOT / 'systems' / 'doodles')); import rules as _r
+        r = _r.load(); return int(r.get('title_words_min', 4)), int(r.get('title_words_max', 8))
+    except Exception: return 4, 8
+
+
+def fit_title(title, story, ask=None):
+    """TITLE RULE AT BUILD TIME (2026-12-20). Owner rule 4 to 8 words (systems/doodles/rules.yml). Build 8593 went to
+    review with a 9-word title because bank stories skip valid() and the check station only reported. Now every title is
+    fitted BEFORE render: a model shortens it (twice at most); if none answers, the first 8 words are kept with the emoji.
+    The check station then STOPS any title still outside the rule (doodles-storybook.yml)."""
+    lo, hi = title_limits(); t = re.sub(r'\s+', ' ', str(title or '')).strip()
+    if lo <= title_words(t) <= hi: return t
+    head = t.split('|')[0].strip(); tag = ' | ' + t.split('|', 1)[1].strip() if '|' in t else ''
+    for _ in range(2 if ask else 0):
+        try:
+            j = ask('You write YouTube Shorts titles.', 'Rewrite this title in %d to %d words, same meaning, same tease, keep its emoji, '
+                    'no ending spoiled: "%s"\nStory: %s\nJSON: {"title": ""}' % (lo, hi, head, ' / '.join(str(x.get('say', '')) for x in story.get('shots', []))[:1200]))
+            n = re.sub(r'\s+', ' ', str((j or {}).get('title', ''))).strip().strip('"').split('|')[0].strip()
+            if lo <= title_words(n) <= hi: print('TITLE FIXED', repr(head), '->', repr(n), flush=True); return n + tag
+        except Exception as e: print('title fix:', str(e)[:80], flush=True)
+    emo = ''.join(ch for ch in head if ord(ch) > 0x2600)
+    toks = head.split(); keep, n = [], 0
+    for w in toks:
+        c = len(re.findall(r"[A-Za-z0-9']+", w))
+        if n + c > hi: break
+        keep.append(w); n += c
+    n2 = ' '.join(keep).rstrip(' .,;:-') + ((' ' + emo) if emo and emo not in ' '.join(keep) else '')
+    print('TITLE CUT', repr(head), '->', repr(n2), flush=True)
+    return n2 + tag
+
+
 def valid(s):
     why = []
     sh = s.get('shots') or []
@@ -118,6 +156,9 @@ def valid(s):
         if any(o in t for o in others): why.append('shot %d mentions someone else' % (i + 1))
     if len(str(s.get('master', ''))) < 60: why.append('no master picture')
     if not str(s.get('title', '')).strip(): why.append('no title')
+    else:
+        lo, hi = title_limits()
+        if not lo <= title_words(s['title']) <= hi: why.append('title %d words' % title_words(s['title']))
     for w in ('laughter filled', 'echoed with', 'holiday spirit', 'everyone cheered'):
         if any(w in str(x.get('say', '')).lower() for x in sh): why.append('vague line: ' + w)
     return why
@@ -225,9 +266,9 @@ def write(out):
         def _ask(system, prompt):
             try: return gemini_json(system, prompt)
             except Exception: return llm.json_call(system, prompt, temperature=0.8)
-        best, lab = opening_lab.run(story, _ask, int(sysrules.load().get('opening_lab_candidates', 5)))
+        best, lab = opening_lab.run({**story, 'id': sid}, _ask, int(sysrules.load().get('opening_lab_candidates', 5)))
         if best: story['hook'] = best
-        print('OPENING LAB', lab['by'], '| picked:', lab['picked'], '| total', lab.get('picked_total'), '| writer line:', lab.get('writer_line'), '| total', lab.get('writer_total'), flush=True)
+        print('OPENING LAB', lab['by'], '| picked:', lab['picked'], '| total', lab.get('picked_total'), '| writer line:', lab.get('writer_line'), '| total', lab.get('writer_total'), '| ARM', lab.get('arm'), '| used:', lab.get('used'), flush=True)
         for c in lab['candidates']: print('  OPENING', c['total'], 'local', c['local'], 'judge', c['judge'], c['from'], '|', c['line'], flush=True)
     except Exception as e:
         print('OPENING LAB skipped:', str(e)[:120], flush=True)
@@ -245,6 +286,10 @@ def write(out):
                          "No logos, no brand marks, no readable text. Change ONLY this, nothing else: ")
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     (JOBS_DIR / ('%s.json' % sid)).write_text(json.dumps({'prefix': prefix, 'jobs': jobs}, indent=1))
+    def _ask_t(system, prompt):
+        try: return gemini_json(system, prompt)
+        except Exception: return llm.json_call(system, prompt, temperature=0.4)
+    story['title'] = fit_title(story['title'], story, _ask_t)
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 1.0, 'pace': 'punch',
             'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story, 'opening_lab': lab}
     (out / 'story.json').write_text(json.dumps(full, indent=1))

@@ -88,7 +88,8 @@ jobs:
           python doodles_engine/storybook/daily.py pack work work/final.mp4
       - name: Check station (owner's rules, systems/doodles/rules.yml)
         # 2026-12-19, studio road plan: every built video is measured against the rules file. REPORT ONLY for now: a
-        # failed rule is written to the job summary and to rule-check.txt in the release, and does not stop the video,
+        # failed rule is written to the job summary and to rule-check.txt in the release, and does not stop the video
+        # (EXCEPT the title rule, a hard stop since 2026-12-20, see below),
         # because the first builds at the new 40 to 60 s length are not measured yet. It becomes a hard stop (rebuild
         # instead of review) once three builds in a row pass.
         run: |
@@ -96,6 +97,9 @@ jobs:
           python systems/doodles/stations/check/check.py work/final.mp4 "$(python -c "import json;print(json.load(open('work/story.json'))['title'])")" | tee work/rule-check.txt
           echo "RULES_RC=${PIPESTATUS[0]}" >> "$GITHUB_ENV"
           { echo '### Doodles rule check'; echo '```'; cat work/rule-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # 2026-12-20: the TITLE rule is a hard stop now (owner rule 4 to 8 words; build 8593 reached review with 9).
+          # daily.py fit_title() fixes the title before render, so this should never fire; if it does, no card opens.
+          if grep -q '^FAIL | title' work/rule-check.txt; then echo "::error::title breaks the 4 to 8 word rule, no review card"; exit 1; fi
           exit 0
       - name: Release (opens the Doodles review card)
         env:
