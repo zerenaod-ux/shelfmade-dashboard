@@ -17,6 +17,25 @@ JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=dai
     ('shelfmade-whiteboard.yml', 12, 10, None),   # mindlore-2d removed 2026-12-09: long MindLore videos paused (0-1 views each, docs/vidiq/mindlore-2026-12-09.md)
     ('analytics.yml', 13, 30, None), ('ml-scripts.yml', 7, 30, None), ('ml-scripts.yml', 13, 30, None), ('ml-scripts.yml', 19, 30, None), ('first-comment.yml', 16, 17, None), ('daily-summary.yml', 14, 25, None), ('mindlore-story-short.yml', 13, 40, None), ('learn.yml', 14, 12, (0, 3)),
 ]
+# 2026-12-19: jobs that run every few hours, not at one time of day. How It Ticks had no entry at all: its booking job
+# ht-yt ran 3 to 4 times a day against 8 written (Dec 17 to 19), and the new Doodles status job missed its second
+# timer run the day it was made. If the newest run (any result) is older than the gap, start one.
+EVERY = [('ht-yt.yml', 240), ('sys-doodles-status.yml', 240)]   # workflow file, longest allowed gap in minutes
+JOBS += [('ht3d-daily.yml', 8, 23, None), ('ht3d-daily.yml', 20, 23, None), ('ht-learn.yml', 1, 10, None)]
+
+
+def kick_every(now):
+    for wf, gap in EVERY:
+        try:
+            runs = json.loads(sh('gh', 'run', 'list', '--workflow', wf, '--limit', '3', '--json', 'createdAt,status').stdout or '[]')
+            if not runs: continue                                   # never ran: a new file GitHub does not know yet; leave it
+            newest = max(datetime.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')) for x in runs)
+            late = (now - newest).total_seconds() / 60
+            if late > gap: start(wf, now - datetime.timedelta(minutes=10), 'kicked: no run for %d min, limit %d' % (late, gap))
+        except Exception as e:
+            print('kick skipped', wf, str(e)[:100], flush=True)
+
+
 def sh(*a):
     return subprocess.run(a, capture_output=True, text=True, timeout=60)
 def start(wf, since, why):
@@ -32,6 +51,7 @@ def start(wf, since, why):
 
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
+    kick_every(now)
     for wf, h, m, days in JOBS:
         try:
             if days is not None and now.weekday() not in days: continue
