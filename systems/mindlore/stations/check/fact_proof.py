@@ -20,4 +20,15 @@ for name, d in (('INVENTED (must be refused)', INVENTED), ('TRUE ice water scrip
     print('==', name); [print('  ', r) for r in rep]; [print('   REFUSED:', b) for b in bad]
     if name.startswith('INVENTED') and not bad: ok = False
     if name.startswith('TRUE') and bad: ok = False
+sp = json.load(open(ROOT / 'systems/mindlore/test-stories/st-261220-spotl.json'))
+bad, rep = sr.verify_strict(sp, loud); print('== TRUE spotlight script (must pass)'); [print('  ', r) for r in rep]; [print('   REFUSED:', b) for b in bad]
+if bad: ok = False
+# REPORT ONLY: how the last 20 real MindLore scripts would fare (a high refusal rate would starve the daily build)
+import glob, os
+files = sorted(glob.glob(str(ROOT / 'story-shorts/mindlore/*.json')), key=os.path.getmtime)[-20:]
+passed = 0
+for f in files:
+    d = json.load(open(f)); b, r = sr.verify_strict(d)
+    passed += not b; print('RECENT', os.path.basename(f), 'PASS' if not b else 'REFUSED: ' + '; '.join(x[:70] for x in b[:2]))
+print('RECENT SCRIPTS PASSING: %d of %d' % (passed, len(files)))
 print('PROOF', 'PASSED' if ok else 'FAILED'); sys.exit(0 if ok else 1)
