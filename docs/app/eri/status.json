@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 18:28 CT",
+ "updated": "2026-12-20 (corrected from the records; was 2026-12-15 18:28 CT and never updated)",
  "cast": [
   {
    "name": "Andom",
@@ -21,15 +21,19 @@
    "title_en": "The Bottle Deal",
    "title_ti": "ውዕል ጥርሙዝ",
    "lesson": "Keep places clean: pick up bottles and litter. Bonus: counting one to five.",
-   "stage": "review",
-   "stage_label": "Video ready for your review",
+   "stage": "approved_earlier_cut",
+   "stage_label": "You approved the first cut on Dec 16. A newer cut (fixed back arm) came after and is not approved yet. Posting is off: no channel.",
    "delivered": {
     "tag": "ce-20261215-1823-eriep001",
     "issue": 156,
-    "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001.mp4",
-    "delivered_at": "20261215-1823",
-    "seconds": 83.3,
-    "cut": "v4 (animal bodies, counting fix), Eri-Doodles commit 5e3fb5f"
+    "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001-v2256.mp4",
+    "delivered_at": "20261216-2256",
+    "seconds": 81.8,
+    "approved": {
+     "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001.mp4",
+     "at": "2026-12-16T03:53:13Z"
+    },
+    "record": "one record per episode: Eri-Doodles systems/eri/cards.py, branch sys-eri"
    },
    "lines": [
     {
