@@ -9,11 +9,11 @@
   },
   {
    "action": "fail_gap",
-   "say": "But it bounces off and stays open a crack. Warm air sneaks in all night."
+   "say": "But it bounces off and stays open a crack. Warm air sneaks in all night. The fridge has to work harder to stay cold."
   },
   {
    "action": "latch",
-   "say": "So you add a metal latch that clicks shut."
+   "say": "So you add a metal latch that clicks shut. A hook on the door grabs a catch on the box."
   },
   {
    "action": "fail_trap",
@@ -21,15 +21,15 @@
   },
   {
    "action": "magnet",
-   "say": "So you hide a long, flexible magnet strip inside the rubber seal."
+   "say": "So you hide a long, flexible magnet strip inside the rubber seal. It runs all the way around the door."
   },
   {
    "action": "pull",
-   "say": "The fridge body is steel. Get close, and the magnet grabs it and pulls the door the last bit."
+   "say": "The fridge body is steel. From far away, the magnet barely pulls. Get close, and the magnet grabs it and pulls the door the last bit."
   },
   {
    "action": "seal",
-   "say": "The soft rubber squishes flat all the way around. That's a magnetic gasket."
+   "say": "The soft rubber squishes flat all the way around. No gap is left, so the cold air stays in. That's a magnetic gasket."
   },
   {
    "action": "loop",
@@ -43,5 +43,6 @@
   }
  ],
  "description": "Refrigerator door gaskets contain a flexible magnetic strip inside the rubber seal. When the door is close to the steel cabinet, the magnet attracts it and pulls the door shut, compressing the soft gasket all the way around to seal in the cold. Because magnetic pull falls off quickly with distance, the door is easy to open with a pull on the handle. Built from zero: box, door, latch, magnetic strip, gasket.\n\nSources:\nK&J Magnetics, Remagnetizing fridge seals: https://www.kjmagnetics.com/blog/remagnetizing-fridge-seals\nWikipedia, Refrigerator magnet: https://en.wikipedia.org/wiki/Refrigerator_magnet\n\n#HowItTicks #fridge #magnet #howthingswork #engineering #science",
- "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending."
+ "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
+ "note_2026_12_19": "Lines lengthened 103 -> 148 words for the permanent Bella voice (owner 2026-12-19). The 103-word film was built and measured 38.2 s (film length), under the 40 to 60 s rule, so it was refused. That is 0.37 s a word for this script, slower than the 3.45 words a second first assumed, because short sentences add pauses; at that rate 148 words should run about 55 s. One plain fact added inside existing parts. Same beats, same order, no new actions."
 }
