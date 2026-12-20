@@ -65,8 +65,8 @@ def main():
         cur[d0.get('style', 'unknown')] = {'decision': label, 'issue': num, 'brand': d0.get('brand'), 'date': __import__('datetime').date.today().isoformat()}
         f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(cur, indent=1))
         msg = ('Style approved and recorded in publish/style-approvals.json. This test video is NOT posted anywhere. '
-               'Next: the daily ShelfMade Shorts are switched to this style (see docs/SHELFMADE-WHITEBOARD-TESTS.md).' if label == 'approve' else
-               'Style test skipped. Nothing is posted and the daily ShelfMade Shorts keep their current style.')
+               + ('From the next build on, the daily MindLore Shorts are made in this look (mindlore_creative/plan.py reads this approval).' if d0.get('brand') == 'mindlore' else 'Next: the daily ShelfMade Shorts are switched to this style (see docs/SHELFMADE-WHITEBOARD-TESTS.md).') if label == 'approve' else
+               'Style test skipped. Nothing is posted and the daily Shorts keep their current style.')
         sh('gh', 'issue', 'comment', str(num), '--repo', REPO, '--body', msg)
         sh('gh', 'issue', 'close', str(num), '--repo', REPO); print('style decision', label, num); return
     if label == 'skip':

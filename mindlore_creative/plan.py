@@ -15,7 +15,7 @@ Scenes (render.py SCENE_SLOTS):
   finale  (l10 = l11 = the last line) threads of light into Mo's heart; loops back to frame 1
 Usage: python mindlore_creative/plan.py <story.json> <out_lines.json>
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 VOICE = {"name": "en-US-JennyNeural", "rate": "+12%", "pitch": "+3Hz"}   # the same voice as the test and ml2d.py
@@ -111,9 +111,70 @@ def plan(story):
             k = _slot_keys(cur)[-1]; slots[k].append(lid); tags[lid] = cur
     if last != ids[0] or len(ids) == 1: order.append('finale')
     cfg = _cfg(story, lines, slots, order, tags); cfg['icon'] = icon
+    # look v4 (2026-12-20): hook words on screen, fact chips, depth. Test only until the owner approves it:
+    # on with env ML_LOOK=v4 or "look": "v4" in the story file.
+    if look_v4(story):
+        cfg['look'] = 'v4'; cfg['hook'] = {'ids': ids[:h], 'form': hook_form(sents[0])}
+        cfg['chips'] = fact_chips(story, lines, set(ids[:h]) | {last})
     # the hook's two shots are one sentence: keep the pause between them very short
     if h == 2: cfg['gaps'][0] = 0.08
     return cfg
+
+
+def look_v4(story):
+    """v4 is on for a test build (env ML_LOOK=v4), for one story ("look": "v4") or daily once the owner approves
+    the style card (publish/style-approvals.json "mindlore_v4": approve) or publish/guard.json says {"mindlore_look": "v4"}.
+    Back to the old look: publish/guard.json {"mindlore_look": "creative"} is NOT enough after an approval; remove the
+    approval entry or set its decision to "skip" (see studio-private mindlore/HANDBOOK.md)."""
+    if os.environ.get('ML_LOOK', '') == 'v4' or story.get('look') == 'v4': return True
+    pub = Path(__file__).resolve().parents[1] / 'publish'
+    try:
+        if json.loads((pub / 'guard.json').read_text()).get('mindlore_look') == 'v4': return True
+    except Exception: pass
+    try:   # the owner's Approve on the style card (review_decide.py writes it) switches the daily look by itself
+        return json.loads((pub / 'style-approvals.json').read_text()).get('mindlore_v4', {}).get('decision') == 'approve'
+    except Exception: return False
+
+
+def hook_form(hook):
+    """How the first sentence opens (look v4 picks the stamp from it; the Learn station compares the forms later)."""
+    h = str(hook).strip(); low = h.lower()
+    if re.match(r'you (think|believe|assume|were told)', low): return 'myth'
+    if h.endswith('?'): return 'question'
+    if re.search(r'\d', ' '.join(h.split()[:4])): return 'number'
+    return 'scene'
+
+
+_TRAIL = set('a an the of to in on at for and or but is are was were be it its this that with from by as than who which when after before during about per while if so because'.split())
+
+
+def fact_chips(story, lines, skip):
+    """Look v4: every percent, number and year the narration says, with where it is said (line, word number). A year
+    carries who found it, taken from the script's own claims. Nothing is added that the script does not state."""
+    who = {str(c.get('year', '')).strip(): str(c.get('who', '')).strip() for c in story.get('claims') or [] if c.get('who')}
+    out = []
+    for ln in lines:
+        if ln['id'] in skip: continue
+        toks = ln['text'].split(); n = len(toks)
+        for i, tok in enumerate(toks):
+            core = tok.strip('()[]"“”\'’.,;:!?')
+            nxt = toks[i + 1].strip('.,;:!?').lower() if i + 1 < n else ''
+            m = re.fullmatch(r'(\d+(?:\.\d+)?)%', core)
+            if m or (re.fullmatch(r'\d+(?:\.\d+)?', core) and nxt == 'percent'):
+                v = float(m.group(1) if m else core); kind, text_, j = 'pct', ('%g%%' % v), i + (1 if m else 2)
+            elif re.fullmatch(r'1[5-9]\d\d|20[0-4]\d', core):
+                out.append({'line': ln['id'], 'tok': i, 'n': n, 'kind': 'year', 'text': core, 'value': None, 'label': who.get(core, '')}); continue
+            elif re.fullmatch(r'\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?', core) and float(core.replace(',', '')) >= 2:
+                v = float(core.replace(',', '')); kind, text_, j = 'num', core, i + 1
+            else:
+                continue
+            lab = []
+            for t in toks[j:j + 3]:
+                lab.append(t.strip('()"“”.,;:!?'))
+                if t[-1:] in '.,;:!?': break
+            while lab and lab[-1].lower() in _TRAIL: lab.pop()
+            out.append({'line': ln['id'], 'tok': i, 'n': n, 'kind': kind, 'text': text_, 'value': (int(v) if v == int(v) else v), 'label': ' '.join(lab)})
+    return out
 
 
 def icon_for(story):

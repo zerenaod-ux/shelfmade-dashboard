@@ -26,3 +26,7 @@ narrator_voice: en-US-JennyNeural        # mindlore_creative/plan.py VOICE (free
 picture: 1080, 1920, 30                  # mindlore_creative/render.py W, H, FPS
 loudness_lufs: -16                       # mindlore_creative/render.py loudnorm I=-16
 never: pause_posting, delete_video_or_version   # owner rule; not in code
+first_viewer_min_score: 7                # stations/check/first_viewer.py. REPORT ONLY since 2026-12-20: not a stop until scores are compared with real stayed-to-watch numbers
+opening_lab: on                          # stations/script/opening_lab.py, called by story_short.py one(); off switch publish/guard.json mindlore_opening_lab
+topic_mix_lanes: experiment, you_body, other_people, you_body, money_choice, history   # story_short.py LANE_ORDER; off switch publish/guard.json mindlore_topic_mix
+look_test: v4                            # mindlore_creative (env ML_LOOK=v4): hook words, fact chips, depth. TEST ONLY until the owner approves the style card

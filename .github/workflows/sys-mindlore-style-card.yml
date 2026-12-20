@@ -1,0 +1,43 @@
+name: sys-mindlore-style-card
+# MindLore system (2026-12-20): open a STYLE TEST card in the review app for a test build of a new look.
+# The video comes from a test release (mltest-creative-*) made by mindlore-story-short with test=true.
+# A style card is never posted: Approve only records the style (publish/style-approvals.json), Skip changes nothing.
+# The autopilot never decides a style-test card. For look v4: after Approve, mindlore_creative/plan.py reads the
+# approval and the daily Shorts are built in v4 from the next build on.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: 'test release tag (mltest-creative-...)', required: true}
+      id: {description: 'story id inside that release (st-...)', required: true}
+      style: {description: 'style key recorded on Approve', default: 'mindlore_v4'}
+      notes: {description: 'notes shown on the card', default: ''}
+permissions:
+  contents: read
+  issues: write
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDINARY_JSON: ${{ secrets.CLOUDINARY_JSON }}
+          TAG: ${{ inputs.tag }}
+          ID: ${{ inputs.id }}
+          STYLE: ${{ inputs.style }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          mkdir w && gh release download "$TAG" -p "$ID.mp4" -p "story-$ID.json" -D w
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, '.')
+          import review_publish, style_review
+          i = os.environ['ID']; s = json.load(open('w/story-%s.json' % i))
+          url = review_publish.cloud_upload('w/%s.mp4' % i, 'mindlore')
+          print('video', url)
+          style_review.main(url, os.environ['STYLE'], s.get('public_title', i), os.environ.get('NOTES', ''), 'mindlore')
+          PY

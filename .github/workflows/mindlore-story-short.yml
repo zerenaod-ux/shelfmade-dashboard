@@ -14,6 +14,12 @@ on:
       test:
         description: 'true = creative-look test: build only, upload to a mltest-creative-* release, never reviewed, posted or recorded'
         default: 'false'
+      look:
+        description: 'TEST ONLY: v4 = the next look (hook words, fact chips, depth). Ignored unless test is true'
+        default: ''
+      lane:
+        description: 'TEST ONLY: force a topic lane (experiment, other_people, money_choice, history, you_body)'
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -41,8 +47,14 @@ jobs:
           COUNT: ${{ github.event.inputs.count || '3' }}
           TEST: ${{ github.event.inputs.test || 'false' }}
           MINDLORE_CREATIVE: ${{ vars.MINDLORE_CREATIVE || '1' }}   # owner yes 2026-12-14: the creative look (0 = old live-demo look)
+          LOOK_IN: ${{ github.event.inputs.look || '' }}
+          LANE_IN: ${{ github.event.inputs.lane || '' }}
         run: |
           if [ "$TEST" = "true" ]; then export MINDLORE_CREATIVE=1; fi
+          # 2026-12-20 look v4 and a forced lane are for TEST builds only: a daily build can never pick them up from an input.
+          # The daily switch, once the owner approves the style card, is publish/guard.json {"mindlore_look": "v4"}.
+          if [ "$TEST" = "true" ] && [ -n "$LOOK_IN" ]; then export ML_LOOK="$LOOK_IN"; echo "ML_LOOK=$LOOK_IN" >> "$GITHUB_ENV"; fi
+          if [ "$TEST" = "true" ] && [ -n "$LANE_IN" ]; then export ML_MIX_LANE="$LANE_IN"; fi
           echo "MINDLORE_CREATIVE (effective) = $MINDLORE_CREATIVE  (1 = creative look, 0 = old look; test=$TEST)"
           echo "::notice title=MindLore look::MINDLORE_CREATIVE=$MINDLORE_CREATIVE"
           mkdir -p out gh-state
@@ -56,6 +68,19 @@ jobs:
           python story_short.py "$COUNT" || true
           python gh_story_short.py "$COUNT"
           ls -lh out/*.zip || true
+      - name: First Viewer (systems/mindlore Check station, report only)
+        # Studio idea A3, MindLore 2026-12-20: a vision model judges the first three seconds of every built video like a
+        # stranger scrolling Shorts. REPORT ONLY: the score goes to the job summary and into the release. It stops nothing.
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e; shopt -s nullglob; mkdir -p out/fv
+          for z in out/ml-story-*.zip; do
+            id=$(basename "$z" .zip); id=${id#ml-story-}; rm -rf fvtmp; mkdir fvtmp; unzip -qo "$z" -d fvtmp
+            cp fvtmp/final.mp4 "out/fv/$id.mp4"; cp "story-shorts/mindlore/$id.json" "out/fv/story-$id.json" 2>/dev/null
+            { echo "### First Viewer $id"; echo '```'; python systems/mindlore/stations/check/first_viewer.py fvtmp/final.mp4 "story-shorts/mindlore/$id.json" "out/fv/first-viewer-$id.json"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          exit 0
       - name: Creative test release (test mode only; never reviewed, posted or recorded)
         if: github.event.inputs.test == 'true'
         env:
@@ -64,7 +89,7 @@ jobs:
           shopt -s nullglob; F=(out/ml-story-*.zip)
           [ ${#F[@]} -eq 0 ] && { echo "Nothing built"; exit 1; }
           TAG=mltest-creative-$(date -u +%Y%m%d-%H%M)
-          gh release create "$TAG" "${F[@]}" --title "MindLore creative TEST $TAG" --notes "Test build only. Not reviewed, not posted."
+          gh release create "$TAG" "${F[@]}" out/fv/*.mp4 out/fv/*.json --title "MindLore creative TEST $TAG" --notes "Test build only. Not reviewed, not posted. Look: ${ML_LOOK:-creative}."
       - name: Publish to GitHub Release and save state
         if: github.event.inputs.test != 'true'
         env:
@@ -75,6 +100,7 @@ jobs:
           [ ${#F[@]} -eq 0 ] && { echo "Nothing built"; exit 1; }
           TAG=mindlore-story-$(date -u +%Y%m%d-%H%M)
           gh release create "$TAG" "${F[@]}" --title "MindLore story Shorts $TAG" --notes "Built automatically. Review before posting. Nothing is posted automatically."
+          FV=(out/fv/first-viewer-*.json); [ ${#FV[@]} -gt 0 ] && gh release upload "$TAG" "${FV[@]}" --clobber || true   # First Viewer scores (report only)
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -f gh-state/built-story-shorts.json story-shorts data/story-learn-log-mindlore.json data/story-learn-mindlore.json data/mindlore/story-shorts.json data/winner-ideas-mindlore.json; git add -f data/breakouts-mindlore.json data/breakout-ideas-mindlore.json 2>/dev/null || true; git add -f data/look-log-*.json data/style-log-*.json 2>/dev/null || true; git add -f data/mindlore/creative-titles.json 2>/dev/null || true; git commit -m "Record story Shorts"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep 8; done

@@ -77,12 +77,62 @@ def pick_theme(h):
         best = sorted(cand, key=lambda t: -float(w.get(t, 0)))
         if w.get(best[0]): return best[0]
     return random.choice(cand)
+# TOPIC MIX (owner 2026-12-19: "topic mix ... more creativity"). Measured 2026-12-19 on the last 30 titles in
+# data/mindlore/story-shorts.json: 29 start with "Why", 16 with "Why You" or "Why Your". Every video was "a feeling of
+# yours". Now the lanes rotate: 2 of every 6 stay "you" (our best Shorts are that kind), the other 4 are a famous
+# experiment, other people, a money or choice trap, and a moment in the history of the mind. Each lane theme names a
+# real study with its year, so the fact check has something to find. The lane is saved with the script and in the
+# history, so the Learn station can compare lanes on real views. Off switch: publish/guard.json {"mindlore_topic_mix": false}.
+LANE_ORDER = ['experiment', 'you_body', 'other_people', 'you_body', 'money_choice', 'history']
+LANES = {
+ 'experiment': ('ONE famous real experiment told as a tiny story: what they did, what happened, the number', [
+    'the invisible gorilla (Simons and Chabris, 1999)', 'the line test where people agreed with a wrong answer (Solomon Asch, 1951)', 'the rubber hand illusion (Botvinick and Cohen, 1998)',
+    'the Stroop colour word test (John Ridley Stroop, 1935)', 'the doorway effect on memory (Gabriel Radvansky, 2006)', 'the cocktail party effect (Colin Cherry, 1953)',
+    'London taxi drivers and their bigger memory area (Eleanor Maguire, 2000)', 'the Bobo doll and copied behaviour (Albert Bandura, 1961)', 'the peak-end rule (Daniel Kahneman, 1993)',
+    'unfinished tasks stay in memory (Bluma Zeigarnik, 1927)', 'the Robbers Cave camp (Muzafer Sherif, 1954)', 'cloth mother and wire mother (Harry Harlow, 1958)']),
+ 'other_people': ('why OTHER people do something odd (strangers, crowds, teachers, friends), not the viewer', [
+    'why nobody helps in a crowd (Darley and Latane, 1968)', 'the spotlight effect: almost nobody noticed the shirt (Thomas Gilovich, 2000)', 'the pratfall effect: a small mistake makes a person more liked (Elliot Aronson, 1966)',
+    'a teacher\'s belief changes a child\'s result (Rosenthal and Jacobson, 1968)', 'the liking gap: people like you more than you guess (Erica Boothby, 2018)', 'the still face experiment with babies (Edward Tronick, 1975)',
+    'a small yes leads to a big yes (Freedman and Fraser, 1966)', 'asking a favour makes people like you (Jecker and Landy, 1969)', 'seeing a face often makes people like it (Robert Zajonc, 1968)',
+    'how many friends a brain can hold (Robin Dunbar, 1992)']),
+ 'money_choice': ('an everyday money or choice trap', [
+    'too many jams, fewer buyers (Iyengar and Lepper, 2000)', 'the first number you hear bends your guess (Tversky and Kahneman, 1974)', 'the mug you own feels worth more (Kahneman, Knetsch and Thaler, 1990)',
+    'a third option nobody wants changes what you pick (Joel Huber, 1982)', 'things you build yourself feel worth more (Michael Norton, 2011)', 'losing hurts about twice as much as winning feels good (Kahneman and Tversky, 1979)',
+    'money already spent keeps you going (Arkes and Blumer, 1985)', 'the box already ticked decides for you (Johnson and Goldstein, 2003)', 'lottery winners were not happier (Philip Brickman, 1978)']),
+ 'history': ('a moment in the HISTORY of the mind: what people did or found long ago, and what it says about your day', [
+    'people slept in two parts before electric light (Roger Ekirch, 2001)', 'the forgetting curve (Hermann Ebbinghaus, 1885)', 'Pavlov\'s dogs (Ivan Pavlov, 1897)',
+    'the iron rod and Phineas Gage (1848)', 'the first intelligence test (Alfred Binet, 1905)', 'factory lights and watched workers (Hawthorne Works, 1924)',
+    'the man who could not make new memories (Scoville and Milner, 1957)', 'the study that followed men for 80 years (Harvard Study of Adult Development, 1938)']),
+}
+def _guard(key):
+    try: return bool(load(B / 'publish/guard.json', {}).get(key, True))
+    except Exception: return True
+def mix_lane(h):
+    """The next lane in the rotation and its theme (a seed not used in the last 60 videos), or ('you_body', '')."""
+    forced = os.environ.get('ML_MIX_LANE', '')
+    lane = forced if forced in LANES or forced == 'you_body' else LANE_ORDER[sum(1 for i in h['items'] if i.get('lane')) % len(LANE_ORDER)]
+    if lane == 'you_body': return lane, ''
+    used = set(i.get('theme') for i in h['items'][-60:])
+    what, seeds = LANES[lane]; free = [x for x in seeds if (lane + ': ' + x) not in used and not _blocked(x, h)] or [x for x in seeds if (lane + ': ' + x) not in used] or seeds
+    return lane, lane + ': ' + random.choice(free)
+def _ending_bad(d):
+    """The loop ending must answer the opening in new words. Seen 2026-12-19: '... remember you think a post-lunch slump means laziness.'"""
+    nar = str(d.get('narration', '')); hook = re.sub(r'[^a-z0-9 ]', '', str(d.get('hook', '')).lower()).strip()
+    tail = re.sub(r'[^a-z0-9 ]', '', nar[len(str(d.get('hook', ''))):].lower())
+    if len(hook.split()) >= 4 and hook in tail: return ['the ending repeats the opening sentence word for word; end with the answer in NEW words and reuse only one or two key words of the opening']
+    return []
 # vidIQ 2026-12-09: the one MindLore hit (1,023 views, "Your Kids Expect Shock") opened by breaking a belief the viewer holds.
 HOOK_FLIP = ('\nHOOK (STRICT): the first sentence states a common belief the viewer holds, starting with "You think" or "You believe" '
              '(for example "You think kids love happy endings."). The second sentence breaks it with what research actually found. The surprise must arrive by second 3.\n')
 def one(llm_call):
     import story_rules
-    h = hist(); theme = pick_theme(h)
+    h = hist(); lane = ''
+    if not SM and _guard('mindlore_topic_mix'):
+        _brk_waiting = bool(load(B / ('data/breakout-ideas-%s.json' % BRAND), []))
+        lane, _lt = ('breakout', '') if _brk_waiting else mix_lane(h)
+        if _lt: theme = _lt; print('topic mix lane:', lane, '|', theme, flush=True)
+    if not (lane and lane not in ('you_body', 'breakout')): theme = pick_theme(h)
+    if _BRK['src']: lane = 'breakout'
     part = (h['items'][-1].get('part', 1) + 1) if (SM and h['items'] and h['items'][-1].get('theme') == theme) else 1
     recent = [i['title'] for i in h['items'][-15:]]
     _recent_words = set(w for t in recent[-10:] for w in re.findall(r'[a-z]{4,}', t.lower()))   # DIVERSITY (owner 2026-11-15: topics and openings repeated)
@@ -90,7 +140,7 @@ def one(llm_call):
     # vidIQ 2026-12-09 (docs/vidiq/mindlore-2026-12-09.md): viewers left after about 23 s of 50-70 s Shorts. MindLore is now about 30 s by default (70-90 words).
     # S12 TEST (docs/vidiq/VIRAL-STUDY-LOOP.md): small psychology channels got 300k-1.5M views with 8-12 s single-claim Shorts. 3 of every 14 days are 30-45 word micro Shorts, measured later.
     _lo, _hi, exp, _words = 60, 100, '', '70-90'
-    if not SM and not _BRK['src']:
+    if not SM and not _BRK['src'] and lane in ('', 'you_body'):
         try:
             _cut = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
             if sum(1 for i in h['items'] if i.get('exp') == 's12' and i.get('date', '') >= _cut) < 3: exp = 's12'; _lo, _hi, _words = 25, 50, '30-45'
@@ -117,6 +167,11 @@ def one(llm_call):
                  'a "Why ..." public_title with one emoji, about 30 to 40 seconds (70-95 words), named real studies with year and place. A fresh subject: THEME above.\n' % (_BRK['src'], _BRK['views']))
     if SM: base += '\nSERIES: this is Part %d of 3 about the same book. %s Put "Part %d" at the end of public_title. Use a different famous line or idea than the earlier parts (titles so far: %s).\n' % (part, 'Start with the most famous idea of the book.' if part == 1 else 'End with a hook that makes the viewer want Part %d.' % min(part + 1, 3) if part < 3 else 'Close the series with the takeaway.', part, recent[-3:])
     base += '\nONE OPTIONAL STYLE (use it ONLY if none of the last 5 titles used a body feeling; our best MindLore Short, 2026-11-09, "Why a deadline makes your stomach knot"): start from an everyday BODY FEELING the viewer has had (knot in the stomach, racing heart, sweaty hands, chills), speak straight to them ("You feel..."), give a surprising reason from real research with TWO real numbers, and keep it about 30 seconds. When the theme allows, a title like "Why a deadline makes your stomach knot" (Why + everyday thing + makes your + body feeling) is welcome; it is a statement about the viewer, not a yes/no question.\n'
+    if lane in LANES:
+        base += ('\nTOPIC LANE (STRICT): this Short is %s. The THEME above names the real study and its year: tell THAT study, with its real numbers. '
+                 'The first sentence still speaks to the viewer ("You think you would notice a gorilla."). The public_title still starts with Why or How, '
+                 'but it must NOT contain the words You or Your: it names the thing (for example "Why Half Missed the Gorilla \U0001f98d", "How Three Lines Fooled a Room \U0001f4cf").\n' % LANES[lane][0])
+    if not SM: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
     prompt = base; bad = ['no usable answer']; d = None
     for attempt in range(4):
         try: d = llm_call(prompt)
@@ -132,6 +187,8 @@ def one(llm_call):
         _hit = sorted(_tw & _recent_words)
         if not SM and not _BRK['src'] and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
         if not bad: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
+        if not bad and not SM and exp != 's12': bad = _ending_bad(d)
+        if not bad and lane in LANES and re.search(r'\byou(r)?\b', str(d.get('public_title', '')), re.I): bad = ['the public_title of this lane must not contain You or Your; name the experiment, the people or the thing']
         if not bad:
             v, rep = story_rules.verify_claims(d); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
         if not bad: break
@@ -143,12 +200,19 @@ def one(llm_call):
             bq.insert(0, {'theme': theme, 'source_title': _BRK['src'], 'source_views': _BRK['views']}); bf.write_text(json.dumps(bq, indent=1, ensure_ascii=False))
             _BRK.update(src='', views=0)
         return None
+    lab = {}
+    if BRAND == 'mindlore' and exp != 's12' and _guard('mindlore_opening_lab'):   # OPENING LAB (studio idea A1, 2026-12-20)
+        try:
+            sys.path.insert(0, str(B / 'systems/mindlore/stations/script')); import opening_lab
+            lab = opening_lab.run(d, llm_call, lambda x: story_rules.check(x, 'mindlore', short=True) + _ending_bad(x))
+            print('OPENING LAB', json.dumps(lab, ensure_ascii=False), flush=True)
+        except Exception as e: print('opening lab skipped:', str(e)[:160], flush=True)
     sid = 'st-%s-%s' % (datetime.date.today().strftime('%y%m%d'), hashlib.md5(d['hook'].encode()).hexdigest()[:5])
     bk = theme.split(' by ') if SM else ['', '']
     out = {'book_id': sid, 'title': bk[0], 'author': bk[-1] if SM else '', 'brand': BRAND, 'story_short': True, 'public_title': str(d.get('public_title') or d['hook'])[:95], 'hook': d['hook'], 'thumbnail_headline': str(d.get('thumb', ''))[:40].upper(),
-           'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp}
+           'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp, 'lane': lane, 'opening': lab.get('type', ''), 'opening_lab': lab}
     OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'breakout': _BRK['src'], 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
+    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'breakout': _BRK['src'], 'lane': lane, 'opening': lab.get('type', ''), 'opening_changed': bool(lab.get('changed')), 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))
     print('story_short: wrote', sid, '-', out['public_title'], flush=True)
     _BRK.update(src='', views=0)

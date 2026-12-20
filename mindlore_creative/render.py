@@ -62,6 +62,7 @@ class Timeline:
             self.wavs.append((Path(voice_dir) / f'{lid}.wav', cur, ws[-1]['e'] + 0.12))
             cur += ws[-1]['e'] + gaps[i]
         self.end_voice = cur
+        self.lwords = words
         self.slots = slots or {ln['id']: [ln['id']] for ln in lines}
         self._words = {k: [w for lid in v for w in words[lid]] for k, v in self.slots.items()}
         self.start = {k: start[v[0]] for k, v in self.slots.items()}
@@ -84,6 +85,7 @@ class Timeline:
 
     def year(self, *keys):
         """A year said in these slots (for the year stamp), or None (no stamp)."""
+        if V4['on']: return None   # look v4: the fact chip shows the year together with who found it
         for k in keys:
             for lid in self.slots.get(k, []):
                 m = re.search(r'\b(1[5-9]\d\d|20[0-4]\d)\b', self.text.get(lid, ''))
@@ -751,7 +753,7 @@ ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then
     (r'breath|breathe|lung|inhale|exhale|oxygen|sigh', 'lungs'), (r'compliment|praise|flatter|apolog|thank|gossip|talk', 'speech'),
     (r'photo|picture|selfie|camera|album|nostalg|old memor', 'photo'), (r'nature|forest|tree|park\b|plant|garden|outdoor|green space|hik', 'leaf'), (r'saying yes|yes\b|agree|people.pleas|obey|pressure|say no|saying no', 'check'), (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky\b|rain|weather|storm', 'cloud_face'),
     (r'song|music|melod|tune|hum\b|humm|sing|chill|goosebump|playlist', 'music'), (r'sweat|water|cry\b|cries|crying|tears?\b|drink|shower|swim', 'drop'),
-    (r'deadline|clock|late\b|wait|queue|minute|procrastin|time', 'clock'), (r'news|letter|e-?mail|mail\b|message|inbox|text back', 'mail'), (r'food|eat|hungry|sugar|bite|meal|snack|fridge|taste|chocolate', 'apple'), (r'sleep|dream|nap\b|naps|night|tired|yawn|bed\b|insomnia', 'moon'),
+    (r'deadline|clock|late\b|wait|queue|minute|procrastin|time', 'clock'), (r'news|letter|e-?mail|mail\b|message|inbox|text back', 'mail'), (r'food|eat|hungry|sugar|bite|meal|snack|fridge|taste|chocolate|lunch|dinner|breakfast|carb|diet|appetite', 'apple'), (r'sleep|dream|nap\b|naps|night|tired|yawn|bed\b|insomnia|fatigue|drows|exhaust', 'moon'),
     (r'coffee|tea\b|caffeine|morning', 'cup'),
     (r'love|kind|heart|hug\b|hugs|grati|touch|altruis|car(e|ing)\b', 'heart'), (r'phone|scroll|notification|social media|screen|text|online', 'phone'),
     (r'expression|facial|faces?\b', 'eye'), (r'book|read|learn|language|story|write|handwrit|memor', 'book'), (r'sound|noise|voice|names?\b|hear|silence|ears?\b|laugh', 'ear'),
@@ -767,6 +769,198 @@ def pick_icon(*texts):
         for rx, name in ICON_WORDS:
             if re.search(r'\b(?:' + rx + ')', low): return name
     return 'bulb'
+
+
+
+# ---------------- look v4 (2026-12-20): hook words on screen, fact chips, depth ----------------
+# Owner 2026-12-19: "topic mix and more intro and creativity ... more advanced ... more attractive". Measured reason
+# (frame strip of the build of 2026-12-19, 'Why Lunch Triggers Sudden Fatigue'): the first 2.5 s were one still pose
+# with a small icon, and all middle scenes were the same for every topic. v4 adds, on top of the existing scenes:
+#   1. HOOK WORDS: the hook sentence lands word by word, big, in time with the voice. Two words and a big topic
+#      object are already on screen in frame 1. A 'You think ...' hook is struck through and stamped WRONG as the
+#      twist starts; a question gets HERE'S WHY. This is the opening only (about 3 s), not subtitles.
+#   2. FACT CHIPS: every percent, number and year the narrator says pops up as a card at that word (numbers count
+#      up; a year carries who found it, from the script's own claims). Words and numbers come from the narration
+#      and the claims only: nothing new is stated.
+#   3. DEPTH: drifting light dots behind everything and a slow breathing camera.
+# On only when the plan says look = v4 (plan.py: env ML_LOOK=v4 or the story's own "look"). Off = the look of 2026-12-14.
+V4 = {'on': False, 'hook': [], 'form': 'scene', 'strike': 9e9, 'out': 9e9, 'chips': [], 'lay': None}
+SMALL = set('a an the of to in on at for and or but is are was were be it its this that with from by as your you'.split())
+
+
+def tok_time(T, lid, i, n):
+    ws = T.lwords[lid]
+    return ws[int(round(i / max(1, n - 1) * (len(ws) - 1)))][1]
+
+
+def v4_setup(cfg, T, scenes):
+    V4.update(on=cfg.get('look') == 'v4', hook=[], chips=[], lay=None)
+    if not V4['on']: return
+    hk = cfg.get('hook') or {}
+    ids = hk.get('ids') or [cfg['lines'][0]['id']]
+    V4['form'] = hk.get('form', 'scene')
+    for lid in ids:
+        toks = T.text[lid].split()
+        for i, w in enumerate(toks): V4['hook'].append((re.sub('[\u2010\u2011\u2012\u2013]', '-', w), tok_time(T, lid, i, len(toks))))
+    V4['strike'] = T.lwords[ids[-1]][-1][2] - 0.05
+    V4['out'] = (scenes[1][0] + 0.35) if len(scenes) > 1 else V4['strike'] + 1.2
+    last = V4['out'] + 0.3
+    for c in cfg.get('chips') or []:
+        if c['line'] not in T.lwords: continue
+        tc = tok_time(T, c['line'], c['tok'], c['n'])
+        if tc < last or tc > T.end_voice - 1.2: continue
+        V4['chips'].append(dict(c, t=tc)); last = tc + (2.1 if c['kind'] != 'year' else 1.4)
+    V4['chips'] = V4['chips'][:7]
+    for i, c in enumerate(V4['chips']):
+        c['end'] = min(c['t'] + 3.4, V4['chips'][i + 1]['t'] - 0.3) if i + 1 < len(V4['chips']) else c['t'] + 3.4
+    print('V4 hook form', V4['form'], '| hook words', len(V4['hook']), '| chips', [(c['text'], round(c['t'], 1)) for c in V4['chips']], flush=True)
+
+
+def _hook_layout(ctx):
+    """Wrap the hook into at most 3 lines (4 for a long one) at the biggest size that fits; cached."""
+    if V4['lay']: return V4['lay']
+    words = [w for w, _ in V4['hook']]
+    for fs in range(172, 80, -6):
+        ctx.set_font_face(FONTFACE); ctx.set_font_size(fs)
+        sp = fs * 0.26; lines, cur, cw = [], [], 0.0
+        for i, w in enumerate(words):
+            ew = ctx.text_extents(w)[4]
+            if cur and cw + sp + ew > 960: lines.append((cur, cw)); cur, cw = [], 0.0
+            cw = cw + (sp if cur else 0) + ew; cur.append((i, w, ew))
+        lines.append((cur, cw))
+        if len(lines) <= 3 or (fs <= 100 and len(lines) <= 4): break
+    lh = fs * 1.1; top = 560 - lh * len(lines) / 2
+    pos = {}
+    for li, (cur, cw) in enumerate(lines):
+        x = (W - cw) / 2; y = top + lh * (li + 0.78)
+        for (i, w, ew) in cur: pos[i] = (x, y, ew); x += ew + sp
+    strong = [i for i, w in enumerate(words) if w.lower().strip('.,!?') not in SMALL and i >= 2]
+    key = set(sorted(strong, key=lambda i: -len(words[i]))[:2]) | ({len(words) - 1} if words else set())
+    V4['lay'] = dict(fs=fs, pos=pos, key=key, top=top, bot=top + lh * len(lines), lines=[(min(pos[i][0] for i, _, _ in c), max(pos[i][0] + pos[i][2] for i, _, _ in c), top + lh * (li + 0.5)) for li, (c, _) in enumerate(lines)])
+    return V4['lay']
+
+
+def _rrect(ctx, x, y, w, h, r):
+    ctx.new_path(); ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi); ctx.arc(x + w - r, y + r, r, -0.5 * math.pi, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, 0.5 * math.pi); ctx.arc(x + r, y + h - r, r, 0.5 * math.pi, math.pi); ctx.close_path()
+
+
+def _big_word(ctx, s, x, y, fs, col, a, scale=1.0, ew=0.0):
+    ctx.save(); ctx.translate(x + ew / 2, y - fs * 0.33); ctx.scale(scale, scale); ctx.translate(-ew / 2, fs * 0.33)
+    ctx.set_font_face(FONTFACE); ctx.set_font_size(fs); ctx.move_to(0, 0); ctx.text_path(s)
+    rgba(ctx, INK, a); ctx.set_line_width(fs * 0.16); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve()
+    rgba(ctx, col, a); ctx.fill(); ctx.restore()
+
+
+def v4_hook(ctx, t):
+    if not V4['hook'] or t > V4['out'] + 0.35: return
+    L = _hook_layout(ctx); fs = L['fs']
+    ko = ease_out(prog(t, V4['out'], 0.32))   # exit: the hook flies up into the title pill
+    ctx.save(); ctx.translate(W / 2, 190 + (560 - 190) * (1 - ko)); s = 1 - 0.72 * ko; ctx.scale(s, s); ctx.translate(-W / 2, -560)
+    a = 1 - ko
+    ks = prog(t, V4['strike'], 0.5)
+    if ks > 0 and V4['form'] == 'myth':   # a tiny shake as the belief is struck
+        ctx.translate(math.sin(t * 90) * 10 * (1 - ks), math.cos(t * 77) * 6 * (1 - ks))
+    _rrect(ctx, 40, L['top'] - 34, W - 80, L['bot'] - L['top'] + 68, 46); rgba(ctx, (0.03, 0.02, 0.08), 0.62 * a * prog(t, -0.3, 0.3)); ctx.fill()
+    for i, (w, tw) in enumerate(V4['hook']):
+        ta = -1.0 if i < 2 else tw - 0.07   # two words are already there in frame 1
+        k = prog(t, ta, 0.17)
+        if k <= 0: continue
+        x, y, ew = L['pos'][i]
+        col = YEL if i in L['key'] else WHITE
+        if V4['form'] == 'myth' and ks > 0: col = tuple(c * (1 - 0.45 * ks) + 0.45 * ks * 0.55 for c in col)
+        _big_word(ctx, w, x, y, fs, col, a * min(1, k * 3), 1 + 0.55 * (1 - ease_out(k)), ew)
+    if V4['form'] == 'myth':
+        for li, (x0, x1, ym) in enumerate(L['lines']):
+            p = ease_out(prog(t, V4['strike'] + 0.07 * li, 0.2))
+            if p > 0:
+                stroke(ctx, [(x0 - 24, ym + 6), (x0 - 24 + (x1 - x0 + 48) * p, ym - 8)], INK, 26, a)
+                stroke(ctx, [(x0 - 24, ym + 6), (x0 - 24 + (x1 - x0 + 48) * p, ym - 8)], RED, 14, a)
+    stamp = {'myth': ('WRONG', RED), 'question': ("HERE'S WHY", CYAN)}.get(V4['form'])
+    if stamp:
+        k = prog(t, V4['strike'] + 0.16, 0.2)
+        if k > 0:
+            ctx.save(); ctx.translate(W - 300, L['bot'] + 40); ctx.rotate(-0.2); sc = 1 + 1.5 * (1 - ease_out(k)); ctx.scale(sc, sc)
+            ctx.set_font_face(FONTFACE); ctx.set_font_size(104); ew = ctx.text_extents(stamp[0])[4]
+            _rrect(ctx, -ew / 2 - 34, -92, ew + 68, 130, 22); rgba(ctx, (0.05, 0.02, 0.08), 0.92 * a); ctx.fill_preserve()
+            rgba(ctx, stamp[1], a); ctx.set_line_width(10); ctx.stroke()
+            ctx.move_to(-ew / 2, 0); rgba(ctx, stamp[1], a * min(1, k * 3)); ctx.show_text(stamp[0]); ctx.restore()
+    ctx.restore()
+
+
+def _fmt_count(c, k):
+    v = c.get('value')
+    if c['kind'] == 'year' or v is None: return c['text']
+    cur = v * ease_out(k)
+    num = ('%.1f' % cur) if (isinstance(v, float) and v != int(v)) else '{:,}'.format(int(round(cur)))
+    return num + ('%' if c['kind'] == 'pct' else '')
+
+
+def v4_chips(ctx, t):
+    for n, c in enumerate(V4['chips']):
+        if not (c['t'] - 0.3 <= t <= c['end'] + 0.3): continue
+        col = (YEL, CYAN, GREEN, MAG)[n % 4]
+        big = c['kind'] in ('pct', 'num'); hold = 1.35 if big else 0.0
+        if big and t < c['t'] + hold + 0.25:   # BIG STAT: the number is the picture for a moment (ring fills, number counts up), then it docks as a chip
+            kb = back(prog(t, c['t'] - 0.28, 0.3)); ko = prog(t, c['t'] + hold, 0.25); ab = min(1, prog(t, c['t'] - 0.28, 0.3) * 2.5) * (1 - ko)
+            ctx.rectangle(0, 0, W, H); rgba(ctx, (0.01, 0.0, 0.04), 0.45 * ab); ctx.fill()
+            cx, cy, R = W / 2, 690 - 300 * ease_out(ko), 215 * (0.5 + 0.5 * kb) * (1 - 0.6 * ko)
+            disc(ctx, cx, cy, R + 26, (0.06, 0.045, 0.15), 0.96 * ab)
+            kc = prog(t, c['t'] - 0.12, 0.6)
+            stroke(ctx, circle_pts(cx, cy, R, 72), (0.25, 0.2, 0.45), 22, ab)
+            frac = (min(100.0, float(c['value'])) / 100.0 if c['kind'] == 'pct' else 1.0) * ease_out(kc)
+            if frac > 0.004: stroke(ctx, [(cx + R * math.sin(u * math.tau), cy - R * math.cos(u * math.tau)) for u in np.linspace(0, frac, max(3, int(90 * frac)))], col, 22, ab)
+            val = _fmt_count(c, kc); fsz = 150 if len(val) <= 4 else 112
+            ctx.set_font_face(FONTFACE); ctx.set_font_size(fsz * (1 - 0.6 * ko) * (0.5 + 0.5 * kb)); ew = ctx.text_extents(val)[4]
+            ctx.move_to(cx - ew / 2, cy + fsz * 0.34 * (1 - 0.6 * ko)); rgba(ctx, col, ab); ctx.show_text(val)
+            lab = c.get('label', '')
+            if lab and ko < 0.5:
+                ctx.set_font_size(64); lw = ctx.text_extents(lab)[4]
+                _rrect(ctx, cx - lw / 2 - 34, cy + R + 56, lw + 68, 96, 30); rgba(ctx, (0.06, 0.045, 0.15), 0.94 * ab); ctx.fill()
+                ctx.move_to(cx - lw / 2, cy + R + 124); rgba(ctx, WHITE, ab); ctx.show_text(lab)
+        kin = prog(t, c['t'] + hold - 0.05 if big else c['t'] - 0.28, 0.3); kout = prog(t, c['end'], 0.25); a = min(1, kin * 2.5) * (1 - kout)
+        if kin <= 0: continue
+        val = _fmt_count(c, 1.0 if big else prog(t, c['t'] - 0.12, 0.55)); full = _fmt_count(c, 1.0); lab = c.get('label', '')
+        vf = 118; ctx.set_font_face(FONTFACE); ctx.set_font_size(vf); vw = ctx.text_extents(full)[4]
+        lf = 54
+        while lab and lf > 34:
+            ctx.set_font_size(lf)
+            if vw + 36 + ctx.text_extents(lab)[4] <= 900: break
+            lf -= 2
+        ctx.set_font_size(lf); lw = ctx.text_extents(lab)[4] if lab else 0
+        while lab and vw + 36 + lw > 900: lab = lab.rsplit(' ', 1)[0] if ' ' in lab else ''; lw = ctx.text_extents(lab)[4] if lab else 0
+        cw = vw + (36 + lw if lab else 0) + 96; ch = 168
+        ctx.save(); ctx.translate(W / 2, 338 - 70 * (1 - back(kin)) - 40 * kout); sc = 0.6 + 0.4 * back(kin); ctx.scale(sc, sc)
+        ctx.rotate(0.012 * math.sin(t * 2.2 + n))
+        _rrect(ctx, -cw / 2, -ch / 2, cw, ch, 40); rgba(ctx, (0.06, 0.045, 0.15), 0.94 * a); ctx.fill_preserve()
+        rgba(ctx, col, a); ctx.set_line_width(8); ctx.stroke()
+        ctx.set_font_size(vf); ctx.move_to(-cw / 2 + 48 + (vw - ctx.text_extents(val)[4]), 42); rgba(ctx, col, a); ctx.show_text(val)
+        if lab:
+            ctx.set_font_size(lf); ctx.move_to(-cw / 2 + 48 + vw + 36, 24); rgba(ctx, WHITE, a); ctx.show_text(lab)
+        ctx.restore()
+
+
+def v4_layer(t):
+    """The v4 overlay for time t (premultiplied BGRA), or None when nothing is on screen."""
+    if not V4['on']: return None
+    live = (t <= V4['out'] + 0.35 and V4['hook']) or any(c['t'] - 0.3 <= t <= c['end'] + 0.3 for c in V4['chips'])
+    if not live: return None
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
+    v4_hook(ctx, t); v4_chips(ctx, t)
+    return np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
+
+
+_DOTS = [((i * 197 + 61) % 1080, (i * 331) % 1920, 3 + (i * 7) % 7, 14 + (i * 13) % 30, i) for i in range(34)]
+
+
+def v4_bg(bg, t):
+    """Depth: soft light dots drift up behind everything (cheap: 34 small circles on a copy of the background)."""
+    img = bg.copy(); pal = (GREEN, MAG, CYAN, YEL, PURP)
+    for (x, y, r, sp, i) in _DOTS:
+        yy = int((y - t * sp) % (H + 40)) - 20; xx = int(x + 22 * math.sin(t * 0.5 + i))
+        c = pal[i % 5]; k = 0.16 + 0.1 * math.sin(t * 1.3 + i * 1.7)
+        cv2.circle(img, (xx, yy), r, (int(c[2] * 255 * k), int(c[1] * 255 * k), int(c[0] * 255 * k)), -1, cv2.LINE_AA)
+    return img
 
 
 def build_story(T, order=None):
@@ -803,7 +997,15 @@ def build_story(T, order=None):
         shrink = 1.0 - 0.22 * smooth(prog(t, T.w('l01', 'shrinks'), 0.7)) * (1 - smooth(prog(t, ts, 0.5)))
         mo(ctx, O['x'], 1460, 1.25 * shrink + 0.18 * smooth(prog(t, ts, 0.5)), POSES[pose] if True else None, face, GREEN, t,
            talk=0.0, look=0.4 if nervous else 0.0, shake=0.6 if nervous else 0.0)
-        if TOPIC['icon']:   # daily stories: a thought bubble with the story's topic object pops up beside Mo
+        if TOPIC['icon'] and V4['on'] and solo:   # look v4: the topic object is big and alive in frame 1, rays bursting behind it
+            bxc = 770 if O['x'] <= 520 else 310; kb = back(prog(t, -0.12, 0.4)); byc = 1130
+            for j in range(14):
+                an = j * math.tau / 14 + t * 0.5; r0 = 262 + 16 * math.sin(t * 5 + j); r1 = r0 + 130 * ease_out(prog(t, -0.05, 0.5)) * (0.6 + 0.4 * math.sin(t * 3 + j * 2))
+                stroke(ctx, [(bxc + math.cos(an) * r0, byc + math.sin(an) * r0), (bxc + math.cos(an) * r1, byc + math.sin(an) * r1)], O['light'], 8, 0.55)
+            splat(ctx, bxc, byc, 300, MAG, 1.0, 77, 0.22)
+            disc(ctx, bxc, byc, 235 * kb, (0.1, 0.08, 0.24), 0.96); stroke(ctx, circle_pts(bxc, byc, 235 * kb, 48), WHITE, 9, 0.95)
+            draw_icon(ctx, TOPIC['icon'], bxc, byc, 1.0 * kb * (1 + 0.05 * math.sin(t * 6)), 1.0, t)
+        elif TOPIC['icon']:   # daily stories: a thought bubble with the story's topic object pops up beside Mo
             pb = prog(t, T.start['l01'] + 0.15, 0.35)
             if pb > 0:
                 k = back(pb)   # dark thought bubble with a white rim, so the neon icon reads clearly
@@ -823,6 +1025,7 @@ def build_story(T, order=None):
             waves(ctx, 520, 760, t + 0.7, 3, MAG, 1.1)
         if t < 0.9 and tip is not None: pen_tip(ctx, tip, YEL)
         cam['punch'] = [(tc, 0.06), (tr, 0.12)] if not solo else [(T.start['l01'] + 0.5, 0.06)]
+        if V4['on'] and solo: cam['punch'] = [(-0.05, 0.2), (V4['strike'], 0.1)]; cam['shake'] = [(V4['strike'] + 0.16, 0.7)]
         if solo and O['zoom']: cam['punch'] = [(0.0, O['zoom'])] + cam['punch']   # some openings start close and settle back; cam['shake'] = [(tr, 0.9)] if not solo else []
 
     # Topic scene (daily stories): the story's object drawn big by the light pen, alive; Mo reaches for it, then the
@@ -1244,7 +1447,10 @@ def main(voice_dir, out_mp4, cfg_path=None):
     if os.environ.get('ML_OPEN_VARY', '1') == '1':   # owner 2026-12-14: a different first picture in every video
         OPEN.update(choose_opening(cfg.get('title', ''))); BG0, BG1 = OPEN_PALETTES[OPEN['pal']]
         print('OPENING', json.dumps({k: OPEN[k] for k in ('set', 'x', 'pose', 'face', 'pal', 'zoom')}), flush=True)
+    V4['on'] = cfg.get('look') == 'v4'
     scenes = build_story(T, cfg.get('order'))
+    v4_setup(cfg, T, scenes)
+    if V4['on'] and OPEN['x'] == 520: OPEN['x'] = 300   # v4: Mo stands to one side, the topic object fills the other
     LIPS['env'] = lip_env(voice_track(T, total), total)
     bg = background(); top = chrome(cfg['title'])
     n = int(total * FPS)
@@ -1261,15 +1467,22 @@ def main(voice_dir, out_mp4, cfg_path=None):
         idx = max(i for i, s in enumerate(scenes) if s[0] <= t)
         t0, t1, fn, tr = scenes[idx]
         cam = {}; lay = render_scene(fn, t, cam)
-        frame = over(bg, cam_transform(lay, cam, t, {}))
+        bgt = v4_bg(bg, t) if V4['on'] else bg
+        glob = {'z': 1.014 + 0.012 * math.sin(t * 0.9), 'dx': 5 * math.sin(t * 0.6)} if V4['on'] else {}
+        frame = over(bgt, cam_transform(lay, cam, t, glob))
         k = (t - t0) / TR
         if tr and k < 1 and idx > 0:
             pfn = scenes[idx - 1][2]; pcam = {}; play = render_scene(pfn, t, pcam)
-            prev = over(bg, cam_transform(play, pcam, t, {}))
-            frame = transition(prev, frame, tr, smooth(k), bg)
+            prev = over(bgt, cam_transform(play, pcam, t, glob))
+            frame = transition(prev, frame, tr, smooth(k), bgt)
         # loop: the last 0.5 s blends toward frame 1
         if t > total - 0.5:
-            cam0 = {}; f0 = over(bg, cam_transform(render_scene(scenes[0][2], 0.0, cam0), cam0, 0.0, {}))
+            cam0 = {}; f0 = over(v4_bg(bg, total) if V4['on'] else bg, cam_transform(render_scene(scenes[0][2], 0.0, cam0), cam0, 0.0, {'z': 1.014} if V4['on'] else {}))
+            ov0 = v4_layer(0.0)
+            if ov0 is not None: f0 = over(f0, ov0)
+        ov = v4_layer(t)
+        if ov is not None: frame = over(frame, ov)
+        if t > total - 0.5:
             frame = cv2.addWeighted(frame, 1 - smooth((t - (total - 0.5)) / 0.5), f0, smooth((t - (total - 0.5)) / 0.5), 0)
         frame = over(frame, top, glow=False)
         if stills:
@@ -1404,6 +1617,15 @@ def mix_audio(T, total, scenes, out_mp4):
     if has('l10', 'l11'):
         put(ding, w('l10', 'courage'), 0.7)
         put(boom, w('l11', 'people')); put(noise(1.4, 0.13, 0.002, decay=2), w('l11', 'people'))
+    if V4['on']:   # look v4: an impact on frame 1, a hit on the stamp, a rising tick as each number counts up
+        put(boom, 0.0, 0.7); put(whoosh, 0.0, 0.9)
+        if V4['form'] in ('myth', 'question'): put(zap if V4['form'] == 'myth' else ding, V4['strike'] + 0.16, 0.9); put(boom, V4['strike'] + 0.16, 0.6)
+        put(whoosh, V4['out'], 0.7)
+        for c in V4['chips']:
+            put(pop, c['t'] - 0.25, 0.9)
+            if c['kind'] != 'year':
+                for k in range(6): put(tone(900 + 160 * k, 900 + 160 * k, 0.035, 0.16, decay=80), c['t'] - 0.1 + k * 0.08)
+            put(ding, c['t'] + 0.4, 0.45)
     # a soft pulsing synth bed (very low), ducked under the voice
     tt = np.arange(n) / SR
     bed = (0.035 * np.sin(2 * np.pi * 55 * tt) * (0.6 + 0.4 * np.sin(2 * np.pi * 2.0 * tt)) +
