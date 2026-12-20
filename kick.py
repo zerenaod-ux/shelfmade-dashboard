@@ -1,5 +1,6 @@
 """SELF-KICK: GitHub often delays or drops scheduled runs (seen: 2h25m late, whole hours skipped). review-publish runs every 30 min and does fire, so it calls this.
 For each daily job: if its scheduled time + GRACE has passed today and NO run of that workflow exists since then (any event, any result), start it with workflow_dispatch.
+2026-12-20: it now also has its OWN clock, kick-clock.yml (runs this every 20 minutes and restarts itself), because the carrier jobs' own timers were dropped for 6 hours (06:44 to 12:57 UTC) and the 08:23 UTC render started 4.5 hours late.
 Never retries failures (a failed run still counts as 'ran'). Fails soft. Needs GH_TOKEN and permissions: actions: write."""
 import json, subprocess, datetime, sys, time, random
 GRACE = 100   # minutes: GitHub delays of ~2.5 h were observed; after that we start it ourselves

@@ -1,0 +1,36 @@
+name: kick-clock
+# 2026-12-20: the restart of late timers (kick.py) used to run only INSIDE other jobs (review-publish and the publishers).
+# Measured 2026-12-20: review-publish's own timer ran at 06:44 UTC and then not until 12:57 UTC, so the 08:23 UTC
+# How It Ticks render started at 12:54 UTC, 4.5 hours late, and the first Doodles build of the day likewise.
+# This job is its own clock: it runs kick.py, waits 20 minutes, runs it again, then starts ITSELF again.
+# It does not depend on GitHub's timer once it is going. The timer below only restarts the chain if it ever breaks.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: kick-clock
+  cancel-in-progress: false
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start overdue jobs
+        continue-on-error: true
+        run: python kick.py
+      - name: Wait 20 minutes
+        run: sleep 1200
+      - name: Start overdue jobs again
+        continue-on-error: true
+        run: python kick.py
+      - name: Start the next turn of this clock
+        if: always()
+        run: gh workflow run kick-clock.yml || (sleep 30; gh workflow run kick-clock.yml)
