@@ -120,3 +120,8 @@ class Viewer(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_fallback_keeps_two_word_author():
+    import opening_lab as _o
+    assert _o.fallbacks({'title': 'Lao Tzu: Quiet Power Wins 🌊'})[0].startswith('Why did Lao Tzu believe')

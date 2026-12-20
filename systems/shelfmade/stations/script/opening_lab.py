@@ -112,7 +112,10 @@ def claim_of(title):
 
 
 def fallbacks(script):
-    t = str(script.get('title', '')); au = author_of(t).title(); cl = claim_of(t)
+    t = str(script.get('title', '')); cl = claim_of(t)
+    # 2026-12-20: the title's own head ("Lao Tzu: ..."), not its last word: build 50680838653 spoke "Why did Tzu believe".
+    head = t.split(':', 1)[0].strip() if ':' in t else ''
+    au = head if author_of(t) and 0 < len(head.split()) <= 4 else author_of(t).title()
     if not au or not cl: return []
     return [
         'Why did %s believe %s?' % (au, cl),                       # question
