@@ -55,6 +55,19 @@ def cloud_upload(video, brand='shelfmade'):
     return url
 
 
+def known_titles(seen):
+    """Every title already reviewed OR already approved. 2026-12-20: the seen list alone missed one. "Epictetus: Control
+    What You Can" was approved on 2026-12-17 (issue 661) but was not on the seen list three days later, so a second
+    video with the same title passed "title is new" (issue 693). The approved lists are the record that posts are
+    made from, so they are read too."""
+    t = set(seen.get('titles', []))
+    for f in (B / 'publish').glob('approved*.json'):
+        if 'full' in f.name: continue   # Shorts lists only: a long video may share its title with its own Short
+        try: t |= {str(i.get('title', '')) for i in json.loads(f.read_text()).get('items', [])}
+        except Exception: pass
+    return t
+
+
 def qc(video, title, text, full=False, seen_titles=(), mouth=()):
     """Automatic quality checks shown in the Issue (advice only: a human still approves). Returns (ok, [lines])."""
     out = []
@@ -227,7 +240,7 @@ def main():
                     try:
                         import affiliate; desc = affiliate.add(desc, z.stem.split('-', 1)[1] if '-' in z.stem else z.stem, 'mindlore' if ml_full else 'shelfmade')
                     except Exception as _e: print('affiliate skipped:', str(_e)[:80])
-                    okq, ql = qc(longs[0], title, desc, True, set(seen['titles']))
+                    okq, ql = qc(longs[0], title, desc, True, known_titles(seen))
                     data = {'kind': 'mlfull' if ml_full else 'shfull', 'brand': 'mindlore' if ml_full else 'shelfmade', 'tag': tag, 'zip': z.name, 'title': title, 'description': desc}
                     rel = 'https://github.com/%s/releases/tag/%s' % (REPO, tag)
                     body = ('## Review this FULL video (%s, YouTube)\n\n**To post it: add the label `approve`. To drop it: add the label `skip`.**\n\n**Watch:** download `%s` from %s\n\n**Title:** %s\n\n**Description:**\n\n%s\n\n---\n'
@@ -256,7 +269,7 @@ def main():
                 except Exception as _e: print('engage skipped:', str(_e)[:80])
                 try: _mf = json.loads(open('data/doodles/mouth_flags.json').read()).get(z.stem, [])
                 except Exception: _mf = []
-                okq, ql = qc(video, title, text, False, set(seen['titles']), _mf)
+                okq, ql = qc(video, title, text, False, known_titles(seen), _mf)
                 url = cloud_upload(video, brand)
                 data = {'book': z.stem, 'tag': tag, 'title': title, 'text': text, 'url': url, 'brand': brand}
                 if (d / 'STYLE.txt').is_file(): data['style'] = (d / 'STYLE.txt').read_text().strip()[:20]   # CREATIVE_FIRST (2026-12-14)
