@@ -26,7 +26,7 @@ REPO = 'zerenaod-ux/shelfmade-dashboard'
 FIRST_RUN = 50637041715   # first whiteboard build with the A/B code (2026-12-20 8:23 AM CT)
 MIN_EACH = 5
 NAME = 'strong_open_short1_vs_short2'
-HOLD_FIRST_RUN = 50680000000   # set at deploy 2026-12-20: no daily build before this carried the hold-beat switch
+HOLD_FIRST_RUN = 50674006425   # 2026-12-20 2:10 PM CT: the first run after test build 50674006424; no earlier daily build carried the hold-beat switch
 
 
 def issue_tag(num):
