@@ -1,0 +1,65 @@
+{
+ "read_at": "2026-12-20T22:18Z",
+ "metric": "YouTube views per Short",
+ "shorts": 52,
+ "channel_median_views": 53.0,
+ "families": {
+  "memory and senses": {
+   "n": 2,
+   "median": 183.0,
+   "score": 118.0
+  },
+  "food and eating": {
+   "n": 2,
+   "median": 173.5,
+   "score": 113.25
+  },
+  "body reactions": {
+   "n": 8,
+   "median": 89.0,
+   "score": 81.8
+  },
+  "feelings": {
+   "n": 5,
+   "median": 77,
+   "score": 70.14285714285714
+  },
+  "self and choice": {
+   "n": 2,
+   "median": 85.5,
+   "score": 69.25
+  },
+  "music and sound": {
+   "n": 9,
+   "median": 51,
+   "score": 51.36363636363637
+  },
+  "other": {
+   "n": 14,
+   "median": 46.0,
+   "score": 46.875
+  },
+  "sleep and energy": {
+   "n": 6,
+   "median": 40.0,
+   "score": 43.25
+  },
+  "other people": {
+   "n": 4,
+   "median": 31.5,
+   "score": 38.666666666666664
+  }
+ },
+ "weights": {
+  "music and sound": 0.43528505392912176,
+  "body reactions": 0.6932203389830508,
+  "memory and senses": 1.0,
+  "food and eating": 0.9597457627118644,
+  "feelings": 0.5944309927360775,
+  "self and choice": 0.586864406779661,
+  "sleep and energy": 0.3665254237288136,
+  "other": 0.3972457627118644,
+  "other people": 0.35,
+  "_unknown": 0.4491525423728814
+ }
+}

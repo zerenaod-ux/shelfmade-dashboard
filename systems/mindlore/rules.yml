@@ -53,3 +53,7 @@ title_like: 0.5            # nor share half or more of its topic words with one
 # shows from about 4 s to 9.5 s; THE ANSWER pops when the last line starts. mindlore_creative/plan.py hold_on().
 # off | on | run_parity (odd GitHub run id = on: the weekly experiment's two arms). Judged on averageViewPercentage.
 hold_beat: run_parity        # turned on 2026-12-20 ~4:20 PM CT after test builds mltest-creative-20261220-2203 and -2209 (frames checked: nothing covered, dots move, THE ANSWER on time)
+# 2026-12-20 demand radar (Ideas station): story_short.pick_theme picks a weighted random theme by topic family,
+# weights from MindLore's own views per family (data/analytics/mindlore.json; 52 Shorts, channel median 53 views on
+# 2026-12-20). Never deterministic; every family keeps at least 35% of the top weight. See stations/ideas/demand_radar.py.
+demand_radar: weighted_random

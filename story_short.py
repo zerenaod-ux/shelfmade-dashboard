@@ -76,6 +76,20 @@ def pick_theme(h):
     if w and random.random() > .75:
         best = sorted(cand, key=lambda t: -float(w.get(t, 0)))
         if w.get(best[0]): return best[0]
+    return _radar_pick(cand)
+def _radar_pick(cand):
+    """DEMAND RADAR (2026-12-20, systems/mindlore/stations/ideas/demand_radar.py): a weighted random pick, themes in a topic
+    family our own viewers watched more come up more often; never deterministic, every family keeps a floor weight."""
+    try:
+        sys.path.insert(0, str(B / 'systems/mindlore/stations/ideas')); import demand_radar as _dr
+        sc, med, n = _dr.scores(load(B / 'data/analytics/mindlore.json', {}).get('videos', []))
+        w = _dr.weights(sc, med) or _dr.load_weights(B)
+        if w:
+            ws = [_dr.weight_of(t, w) for t in cand]; pick = random.choices(cand, weights=ws, k=1)[0]
+            print('demand radar pick:', pick, '| family:', _dr.family(pick), '| weight %.2f' % _dr.weight_of(pick, w), flush=True)
+            return pick
+    except Exception as e:
+        print('demand radar skipped:', str(e)[:100], flush=True)
     return random.choice(cand)
 # TOPIC MIX (owner 2026-12-19: "topic mix ... more creativity"). Measured 2026-12-19 on the last 30 titles in
 # data/mindlore/story-shorts.json: 29 start with "Why", 16 with "Why You" or "Why Your". Every video was "a feeling of
