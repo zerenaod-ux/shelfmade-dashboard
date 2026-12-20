@@ -773,14 +773,14 @@ class Renderer:
         path = next((f for f in wb_cover.FONTS if __import__('os').path.exists(f)), None)
         if not path: return None
         def note(text):
-            font = ImageFont.truetype(path, 44 if VERT else 36); probe = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+            font = ImageFont.truetype(path, 40 if VERT else 34); probe = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
             words, lines, cur = text.split(), [], ''
             for w in words:
                 nxt = (cur + ' ' + w).strip()
-                if cur and probe.textlength(nxt, font=font) > W * 0.82: lines.append(cur); cur = w
+                if cur and probe.textlength(nxt, font=font) > W * (0.56 if VERT else 0.40): lines.append(cur); cur = w
                 else: cur = nxt
             if cur: lines.append(cur)
-            lines = lines[:2]; lh = int(font.size * 1.2)
+            lines = lines[:3]; lh = int(font.size * 1.2)
             nw = int(max(probe.textlength(l, font=font) for l in lines)) + 56; nh = lh * len(lines) + 40
             im = Image.new('RGBA', (nw + 24, nh + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
             d.rounded_rectangle((16, 18, nw + 16, nh + 18), 14, fill=(0, 0, 0, 70))                  # soft shadow
@@ -798,7 +798,7 @@ class Renderer:
             if t0 is None or not (t0 <= t < t1): continue
             bgr, al = tz[key]; h, w = al.shape[:2]
             u_in = smooth(min(1.0, (t - t0) / 0.35)); u_out = smooth(min(1.0, max(0.0, (t1 - t) / 0.3)))
-            x = int(W - w - 18 + (1 - u_in) * (w + 40)); y = int(H * (0.655 if VERT else 0.62)) - h // 2 + int(math.sin(t * 2.4) * 4)
+            x = int(14 - (1 - u_in) * (w + 40)); y = int(H * (0.865 if VERT else 0.80)) - h // 2 + int(math.sin(t * 2.4) * 4)   # bottom LEFT: Pip stands bottom right; test 50674006424 showed the note at mid-height covering the third picture
             x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h)
             if x1 <= x0 or y1 <= y0: continue
             a = al[y0 - y:y1 - y, x0 - x:x1 - x] * u_out
