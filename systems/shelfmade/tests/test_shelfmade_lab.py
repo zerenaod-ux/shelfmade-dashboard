@@ -56,6 +56,39 @@ class Lab(unittest.TestCase):
         self.assertLess(OL.local_score('Plato says: Love Is Divine Madness \U0001F496', sc), OL.local_score('Why did Plato call your love a madness?', sc))
 
 
+    def test_patterns(self):
+        sc = script()
+        self.assertEqual(OL.pattern('I dare you to love like Plato did.', sc), 'dare')
+        self.assertEqual(OL.pattern('Plato dares you to fall in love.', sc), 'dare')
+        self.assertEqual(OL.pattern('Why did Plato call love madness?', sc), 'question')
+        self.assertEqual(OL.pattern('Stop calling love a choice, Plato says.', sc), 'command')
+        self.assertEqual(OL.pattern('Plato said love is a kind of divine madness.', sc), 'author-says')
+
+    def test_variety_skips_a_recent_pattern(self):
+        # 2026-12-20: the picks kept starting "I dare you". A dare that scores best is NOT picked when a dare was used lately.
+        def ask(s, p):
+            if 'openings' in p:
+                self.assertIn('dare', p)                                       # the writer is told what to avoid
+                return {'openings': ['I dare you to love like Plato did.', 'Why did Plato call your crush madness?']}
+            if 'invented' in p: return {'invented': [False, False, False]}
+            return {'scores': [3, 10, 7]}
+        s = OL.apply(script(), ask, recent=['dare', 'author-says'])
+        self.assertEqual(s['panels'][0]['sentences'][0]['say'], 'Why did Plato call your crush madness?')
+        self.assertEqual(s['opening_lab']['pattern'], 'question')
+
+    def test_variety_never_stops_a_build(self):
+        s = OL.apply(script(), None, recent=['author-says'])                 # only the writer's line, and it repeats: still used
+        self.assertEqual(s['panels'][0]['sentences'][0]['say'], 'Plato said love is a kind of divine madness.')
+        self.assertTrue(any('repeats a recent' in n for n in s['opening_lab']['notes']))
+
+    def test_history_round_trip(self):
+        hist = [{'topic': 'a', 'opening_pattern': 'dare'}, {'topic': 'b'}, {'topic': 'x'}]
+        sc = dict(script(), topic='x'); rec = OL.run(sc, None)[1]
+        self.assertTrue(OL.remember(hist, sc, rec))
+        self.assertEqual(OL.recent_patterns(hist), ['dare', 'author-says'])
+        self.assertEqual(OL.recent_patterns(hist * 10, 8), (['dare', 'author-says'] * 10)[-8:])
+
+
 class Viewer(unittest.TestCase):
     def test_read_post(self):
         with tempfile.TemporaryDirectory() as d:

@@ -74,6 +74,28 @@ def invented(line, script):
     return ''
 
 
+# OPENING VARIETY (2026-12-20). The lab's picks kept starting "I dare you ..." (builds of Dec 20, e.g. gh703, gh704). Owner
+# direction for the system: more variety and creativity. Rule (systems/shelfmade/rules.yml opening_no_repeat_last: 8): an
+# opening PATTERN used by any of the last 8 Shorts is not picked again while another candidate is left. Pattern families
+# below; anything else is its first two words. The patterns of the picked openings are saved in data/wb-history.json
+# ('opening_pattern' on the build's entry) so the next build sees them. If EVERY candidate repeats, the best one is
+# still used (keep posting) and the record says so.
+IMPERATIVE = ('stop', 'never', "don't", 'dont', 'quit', 'forget', 'imagine', 'try', 'picture', 'look')
+
+
+def pattern(line, script=None):
+    h = str(line or '').strip(); w = words(h)
+    if not w: return ''
+    au = author_of((script or {}).get('title', ''))
+    if any(x.startswith('dare') for x in w[:5]): return 'dare'
+    if h.endswith('?'): return 'question'
+    if w[0] in IMPERATIVE: return 'command'
+    if w[:2] in (['you', 'think'], ['you', 'believe'], ['you', 'were'], ['you', 'thought']): return 'you-think'
+    if au and w[0] == au and len(w) > 1 and w[1] in SAY: return 'author-says'
+    if w[0] in ('most', 'everyone', 'everybody', 'people'): return 'most-people'
+    return ' '.join(w[:2])
+
+
 def ask_fact(cands, script, ask):
     """Fact judge. Returns a list of True/False (True = invented), same order. Raises when the answer cannot be used."""
     j = ask('You check first sentences of Shorts about classic books. You are strict and you know the books.',
@@ -91,10 +113,11 @@ def body(script, n=6):
     return [str(s.get('say', '')) for p in script.get('panels', []) for s in p.get('sentences', [])][:n]
 
 
-def ask_candidates(script, n, ask):
+def ask_candidates(script, n, ask, avoid=()):
     says = body(script); au = author_of(script.get('title', ''))
+    av = ('Do NOT start like these recent openings (pattern names): %s. ' % ', '.join(sorted(set(avoid)))) if avoid else ''
     j = ask('You write the first sentence of 45-second YouTube Shorts about classic books.',
-            'Title: "%s"\nThe script so far: %s\nThe FIRST sentence now is: "%s"\nWrite %d DIFFERENT first sentences to replace it. '
+            av + 'Title: "%s"\nThe script so far: %s\nThe FIRST sentence now is: "%s"\nWrite %d DIFFERENT first sentences to replace it. '
             'Each: at most 12 words, names %s, states the SAME idea as the title, only what is really in this book, never an invented quote, '
             'plain words a 12-year-old knows, never "Did you know". The second sentence of the script must still follow naturally. '
             'Use different angles: a contradiction, a question to the viewer, the cost of ignoring it, a dare, the surprising consequence first.\n'
@@ -119,13 +142,14 @@ def ask_judge(cands, script, ask):
     return [max(0.0, min(10.0, float(x))) for x in sc]
 
 
-def run(script, ask=None, n=5):
-    """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises."""
+def run(script, ask=None, n=5, recent=()):
+    """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises. recent = opening patterns of the last Shorts."""
+    recent = [r for r in recent if r]
     says = body(script, 1); own = says[0].strip() if says else ''
     cands = [own] if own else []; notes = []
     if ask:
         try:
-            for c in ask_candidates(script, n, ask):
+            for c in ask_candidates(script, n, ask, recent):
                 if c.lower() not in [x.lower() for x in cands]: cands.append(c)
         except Exception as e: notes.append('no new openings: ' + str(e)[:80])
     if not cands: return own, {'picked': own, 'by': 'none', 'candidates': [], 'notes': notes + ['nothing to choose from']}
@@ -144,18 +168,22 @@ def run(script, ask=None, n=5):
         try: jud = ask_judge(cands, script, ask)
         except Exception as e: notes.append('no judge: ' + str(e)[:80])
     tot = [round(jud[k] * 0.6 + loc[k] * 0.4, 2) if jud else loc[k] for k in range(len(cands))]
-    best = max(range(len(cands)), key=lambda k: (tot[k], -k))    # a tie keeps the earlier one (the writer's own is first)
+    pat = [pattern(c, script) for c in cands]
+    fresh = [k for k in range(len(cands)) if pat[k] not in recent]
+    pool = fresh or list(range(len(cands)))
+    if recent and not fresh: notes.append('every candidate repeats a recent opening pattern; best used anyway (keep posting)')
+    best = max(pool, key=lambda k: (tot[k], -k))    # a tie keeps the earlier one (the writer's own is first)
     rec = {'picked': cands[best], 'picked_total': tot[best], 'writer_line': own, 'writer_total': tot[0] if own else None,
-           'by': 'judge+local' if jud else 'local only', 'notes': notes, 'blocked': blocked,
+           'by': 'judge+local' if jud else 'local only', 'notes': notes, 'blocked': blocked, 'pattern': pat[best], 'recent_patterns': list(recent),
            'candidates': [{'line': cands[k], 'local': loc[k], 'judge': jud[k] if jud else None, 'total': tot[k],
-                           'from': 'writer' if own and k == 0 else 'lab'} for k in range(len(cands))]}
+                           'from': 'writer' if own and k == 0 else 'lab', 'pattern': pat[k]} for k in range(len(cands))]}
     return cands[best], rec
 
 
-def apply(script, ask=None, n=5):
+def apply(script, ask=None, n=5, recent=()):
     """Put the best opening into the script (first sentence of the first panel) and save the record on the script.
     The picture of that sentence is kept; its anchor word is moved to a word the new sentence really has."""
-    best, rec = run(script, ask, n)
+    best, rec = run(script, ask, n, recent)
     try:
         s0 = script['panels'][0]['sentences'][0]
         if best and best != s0.get('say'):
@@ -169,3 +197,16 @@ def apply(script, ask=None, n=5):
         rec.setdefault('notes', []).append('not applied: ' + str(e)[:80])
     script['opening_lab'] = rec
     return script
+
+
+def recent_patterns(hist, last=8):
+    """Opening patterns of the last `last` Shorts that went through the lab (data/wb-history.json entries)."""
+    return [str(e.get('opening_pattern')) for e in (hist or []) if isinstance(e, dict) and e.get('opening_pattern')][-last:]
+
+
+def remember(hist, script, rec):
+    """Write the picked pattern onto this build's history entry (the newest one for this topic). Returns True when written."""
+    for e in reversed(hist or []):
+        if isinstance(e, dict) and e.get('topic') == script.get('topic') and not e.get('opening_pattern'):
+            e['opening_pattern'] = rec.get('pattern', ''); e['opening'] = rec.get('picked', '')[:160]; return True
+    return False

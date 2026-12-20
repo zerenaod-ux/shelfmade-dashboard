@@ -221,10 +221,17 @@ def main(argv):
             import opening_lab, rules as _sr, llm as _llm
             _rl = _sr.load()
             if str(_rl.get('opening_lab', 'on')).lower() != 'off' and wb_writer.book_mode():
-                script = opening_lab.apply(script, lambda s, p: _llm.json_call(s, p, temperature=0.9, max_tokens=900), int(_rl.get('opening_lab_candidates', 5)))
+                _hp = Path(__file__).resolve().parent / 'data' / 'wb-history.json'
+                try: _hist = json.loads(_hp.read_text())
+                except Exception: _hist = []
+                _last = int(_rl.get('opening_no_repeat_last', 8))
+                script = opening_lab.apply(script, lambda s, p: _llm.json_call(s, p, temperature=0.9, max_tokens=900), int(_rl.get('opening_lab_candidates', 5)),
+                                           opening_lab.recent_patterns(_hist, _last) if _last > 0 else [])
                 _r = script.get('opening_lab', {})
+                if opening_lab.remember(_hist, script, _r):   # OPENING VARIETY: the next build sees this pattern (a test build never saves the history file)
+                    _hp.write_text(json.dumps(_hist, indent=1, ensure_ascii=False))
                 print('OPENING LAB', json.dumps({'picked': _r.get('picked'), 'total': _r.get('picked_total'), 'writer': _r.get('writer_line'),
-                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'n': len(_r.get('candidates', []))}, ensure_ascii=False), flush=True)
+                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'n': len(_r.get('candidates', [])), 'pattern': _r.get('pattern'), 'recent': _r.get('recent_patterns')}, ensure_ascii=False), flush=True)
         except Exception as _e:
             print('OPENING LAB skipped:', str(_e)[:160], flush=True)
     print('BUILT', build(script, outdir, kind=kind))
