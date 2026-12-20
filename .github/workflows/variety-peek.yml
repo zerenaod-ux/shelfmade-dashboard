@@ -1,0 +1,42 @@
+name: variety-peek
+# 2026-12-20: puts the covers YouTube shows for some videos (and the cover the variety guard set) on a release, so they can
+# be LOOKED at from the agent workspace (artifacts are unreachable there). Report only.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'brand:videoId,videoId', default: ''}
+permissions:
+  contents: write
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
+      YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
+      YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+      YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+      IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p peek && python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          brand, ids = os.environ['IDS'].split(':', 1)
+          body = urllib.parse.urlencode({'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
+                                         'refresh_token': os.environ['YT_REFRESH_TOKEN_' + brand.upper()], 'grant_type': 'refresh_token'}).encode()
+          tok = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', body))['access_token']
+          r = urllib.request.Request('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + ids, headers={'Authorization': 'Bearer ' + tok})
+          for it in json.load(urllib.request.urlopen(r))['items']:
+              for size, th in it['snippet']['thumbnails'].items():
+                  try: open('peek/%s-%s.jpg' % (it['id'], size), 'wb').write(urllib.request.urlopen(th['url']).read()); print(it['id'], size, th.get('width'), th.get('height'))
+                  except Exception as e: print(it['id'], size, 'failed', e)
+              for name in ('oar2', 'oardefault'):
+                  try: open('peek/%s-%s.jpg' % (it['id'], name), 'wb').write(urllib.request.urlopen('https://i.ytimg.com/vi/%s/%s.jpg' % (it['id'], name)).read()); print(it['id'], name, 'ok')
+                  except Exception as e: print(it['id'], name, 'failed', e)
+          PY
+          gh release delete variety-peek -y --cleanup-tag 2>/dev/null || true
+          gh release create variety-peek peek/*.jpg --title 'variety peek (report only)' --notes 'covers YouTube shows' --prerelease
