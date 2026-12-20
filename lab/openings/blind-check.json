@@ -4,22 +4,22 @@
   "old": {
    "type": "old",
    "line": "A cold box with a door. So you close it.",
-   "why": "too generic",
+   "why": "Too slow and vague for a 2-second hook.",
    "scores": [
-    3,
-    4
+    2,
+    3
    ],
-   "score": 3.5
+   "score": 2.5
   },
   "new": {
    "type": "new",
    "line": "Why does a fridge door stay shut? A cold box. Close it.",
-   "why": "some curiosity but weak hook",
+   "why": "Better pacing but still lacks immediate curiosity gap.",
    "scores": [
-    5,
-    6
+    4,
+    2
    ],
-   "score": 5.5
+   "score": 3.0
   },
   "judge_model": "fallback"
  },
@@ -28,22 +28,22 @@
   "old": {
    "type": "old",
    "line": "A garage door weighs more than a couple of people. So you hook a cable to it and pull.",
-   "why": "straightforward but less hook",
+   "why": "Too slow; 'So you hook' feels like a tutorial, not a hook.",
    "scores": [
-    6,
-    5
+    4,
+    4
    ],
-   "score": 5.5
+   "score": 4.0
   },
   "new": {
    "type": "new",
    "line": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people.",
-   "why": "curiosity hook",
+   "why": "Direct question + shocking weight comparison grabs attention immediately.",
    "scores": [
-    8,
-    6
+    7,
+    8
    ],
-   "score": 7.0
+   "score": 7.5
   },
   "judge_model": "fallback"
  },
@@ -52,22 +52,22 @@
   "old": {
    "type": "old",
    "line": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube.",
-   "why": "Descriptive and passive; states obvious facts without a hook or tension to retain attention.",
+   "why": "Too descriptive and slow; feels like a textbook intro, not a hook.",
    "scores": [
-    4,
-    3
+    3,
+    4
    ],
    "score": 3.5
   },
   "new": {
    "type": "new",
    "line": "How does a skinny metal tube stop pencil lead from sliding up?",
-   "why": "Strong curiosity gap; asks a specific mechanical question that promises an immediate answer.",
+   "why": "Poses a direct, counter-intuitive question that creates an immediate curiosity gap.",
    "scores": [
     8,
-    7
+    8
    ],
-   "score": 7.5
+   "score": 8.0
   },
   "judge_model": "fallback"
  },
@@ -76,7 +76,7 @@
   "old": {
    "type": "old",
    "line": "A sheet of fabric rolled on a tube. So you pull it down over the window.",
-   "why": "Boring description, lacks a hook.",
+   "why": "Pure description with no hook or tension; feels like a textbook definition, instant swipe.",
    "scores": [
     2,
     2
@@ -86,14 +86,14 @@
   "new": {
    "type": "new",
    "line": "Why does a blind stop where you leave it? Fabric on a tube, pulled down.",
-   "why": "Too academic and dry for a fast scroll.",
+   "why": "Direct question hook is decent, but 'fabric on a tube' sounds dry and technical for a casual scroller.",
    "scores": [
-    3,
+    4,
     6
    ],
-   "score": 4.5
+   "score": 5.0
   },
-  "judge_model": "gemini-flash-lite-latest"
+  "judge_model": "fallback"
  },
  {
   "topic": "spinning_top",
@@ -113,9 +113,9 @@
    "why": "Challenges a common assumption immediately, creating curiosity.",
    "scores": [
     7,
-    6
+    4
    ],
-   "score": 6.5
+   "score": 5.5
   },
   "judge_model": "fallback"
  }
