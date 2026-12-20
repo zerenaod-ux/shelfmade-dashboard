@@ -30,7 +30,7 @@ def main(dry=False):
     pending = []
     for f in q['films']:
         t = f['topic']
-        if f.get('delivered') or f.get('skip') or f.get('problem'):
+        if f.get('delivered') or f.get('skip') or (f.get('problem') and not f.get('rerender')):   # 2026-12-19: a problem no longer blocks an entry that asks for a new render; the release test below stops a second render
             continue
         # 2026-12-19: "rerender": "<ISO time>" in the queue entry asks for a NEW render of a film whose earlier render was
         # refused (too short, a missing part). Before this, a refused film kept its `problem` forever and any old
