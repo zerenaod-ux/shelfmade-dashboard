@@ -1,62 +1,60 @@
 {
- "at": "2026-12-20 06:52 CT",
+ "at": "2026-12-20 09:53 CT",
  "day": "2026-12-20",
  "ok": false,
  "restarted": 1,
- "posts_today": 21,
+ "posts_today": 19,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-20T12:52:21Z",
-   "runs": 271,
-   "workflows": 51,
+   "at": "2026-12-20T15:53:32Z",
+   "runs": 445,
+   "workflows": 58,
    "failed": [
     {
-     "workflow": "ht3d-film-cpu",
-     "when": "2026-12-20 03:43 UTC",
-     "note": "not restarted (posts, tests or paid renders are never re-run)"
-    },
-    {
      "workflow": "sys-doodles-status",
-     "when": "2026-12-20 11:57 UTC",
-     "note": "restarted"
+     "when": "2026-12-20 15:44 UTC",
+     "note": "not restarted (it was a manual run)"
     }
    ],
    "stuck": [],
-   "restarted": [
-    "sys-doodles-status"
-   ],
+   "restarted": [],
    "posts_today": 14,
    "ok": false
   },
   {
    "repo": "content-engine",
    "label": "How It Ticks, review app",
-   "at": "2026-12-19T15:35:00Z",
-   "runs": 70,
-   "workflows": 13,
-   "failed": [],
+   "at": "2026-12-20T15:47:58Z",
+   "runs": 87,
+   "workflows": 16,
+   "failed": [
+    {
+     "workflow": "content-engine-review-folders",
+     "when": "2026-12-20 13:35 UTC",
+     "note": "restarted"
+    }
+   ],
    "stuck": [],
-   "restarted": [],
+   "restarted": [
+    "content-engine-review-folders"
+   ],
    "posts_today": 4,
-   "ok": false,
-   "stale": true
+   "ok": false
   },
   {
    "repo": "geary-town",
    "label": "Geary Town",
-   "at": "2026-12-19T15:36:01Z",
-   "runs": 13,
-   "workflows": 4,
+   "at": "2026-12-20T15:50:38Z",
+   "runs": 19,
+   "workflows": 6,
    "failed": [],
    "stuck": [],
    "restarted": [],
-   "posts_today": 3,
-   "ok": false,
+   "posts_today": 1,
+   "ok": true,
    "booked": [
-    "2026-12-19T17:30:00.000Z",
-    "2026-12-19T21:40:00.000Z",
     "2026-12-20T17:30:00.000Z",
     "2026-12-21T13:30:00.000Z",
     "2026-12-21T17:30:00.000Z",
@@ -66,22 +64,20 @@
     "2026-12-23T17:30:00.000Z",
     "2026-12-23T21:40:00.000Z",
     "2026-12-24T17:30:00.000Z"
-   ],
-   "stale": true
+   ]
   },
   {
    "repo": "Eri-Doodles",
    "label": "Eri-Doodles",
-   "at": "2026-12-19T15:35:10Z",
-   "runs": 2,
-   "workflows": 1,
+   "at": "2026-12-20T15:48:13Z",
+   "runs": 3,
+   "workflows": 2,
    "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 0,
-   "ok": false,
-   "booked": [],
-   "stale": true
+   "ok": true,
+   "booked": []
   }
  ]
 }
