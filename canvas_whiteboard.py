@@ -905,7 +905,7 @@ def render(spec, out_mp4, audio=None, fps=FPS, progress=None, vertical=False):
     if audio: cmd += ['-i', str(audio)]
     if OUT != (W, H): cmd += ['-vf', 'scale=%d:%d:flags=lanczos' % OUT]
     cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p']
-    if audio: cmd += ['-af', ('loudnorm=I=-16:TP=-1.5:LRA=11,' if CREATIVE else '') + 'apad'] + (['-ar', '48000'] if CREATIVE else []) + ['-c:a', 'aac', '-b:a', '160k', '-shortest']   # CREATIVE: voice clearly loud (-16 LUFS)
+    if audio: cmd += ['-af', ('loudnorm=I=-14:TP=-1.5:LRA=11,' if CREATIVE else '') + 'apad'] + (['-ar', '48000'] if CREATIVE else []) + ['-c:a', 'aac', '-b:a', '160k', '-shortest']   # CREATIVE: voice clearly loud (-16 LUFS)   # -14 since 2026-12-19 (owner: Bella too low; was -16, builds measured -16.4 to -16.6 LUFS). -14 is the level YouTube plays at
     cmd += [str(out_mp4)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(dur * fps)
