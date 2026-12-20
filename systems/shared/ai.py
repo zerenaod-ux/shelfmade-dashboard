@@ -1,0 +1,160 @@
+"""SHARED AI CALLER (2026-12-20, 4:30 PM CT): one free-model chain for every system, with a record of what answered.
+
+Why: on 2026-12-20 the free Gemini quota of GEMINI_API_KEY ran out (HTTP 429 on every flash model). A MindLore build wrote one
+story and then timed out retrying (run 50675291801), ShelfMade's labs ran on local rules, How It Ticks lab steps waited 25 min.
+GEMINI_API_KEY2 and GEMINI_API_KEY3 existed as secrets but only two script jobs passed them; every other caller saw one key.
+
+Chain, FREE ONLY, in this order, each tried only if its key is in the environment:
+  GEMINI_API_KEY, GEMINI_API_KEY2, GEMINI_API_KEY3   (Google AI Studio free tier, flash models the key itself lists)
+  then llm.py's list: GROQ, CEREBRAS, OPENROUTER (':free' models only), MISTRAL, then the keyless LLM7 and OVH services.
+A provider that answers 429 is marked EXHAUSTED for the rest of this run and skipped (no 25-minute waits on a dead quota).
+Every call prints one line: "AI ANSWERED BY <provider> <model> (<label>)" or "AI FELL BACK: <label> ..." or
+"AI RAN ON LOCAL RULES ONLY: <label> ...", and is added to the JSON file named by $AI_USAGE_FILE (if set), so a job can keep it.
+
+  ask_text(system, prompt, label='...') -> str      ask_json(system, prompt, label='...') -> dict
+  both raise AIUnanswered when nothing answered; callers keep their local rules then.
+  status() -> {provider: 'ok' | 'exhausted' | 'error ...' | 'no key'} for this run."""
+import json, os, re, sys, time, urllib.error, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+GEMINI_KEYS = ('GEMINI_API_KEY', 'GEMINI_API_KEY2', 'GEMINI_API_KEY3')
+GAP = float(os.environ.get('AI_GAP_S', '2'))
+STATE = {}          # provider -> 'ok' | 'exhausted' | 'error ...'
+_models = {}
+_last = [0.0]
+
+
+class AIUnanswered(Exception):
+    pass
+
+
+def _log(rec):
+    print(rec['line'], flush=True)
+    f = os.environ.get('AI_USAGE_FILE')
+    if not f: return
+    try:
+        p = Path(f); d = json.loads(p.read_text()) if p.exists() else {'calls': []}
+        d['calls'].append({k: v for k, v in rec.items() if k != 'line'}); d['state'] = dict(STATE)
+        p.write_text(json.dumps(d, indent=1))
+    except Exception:
+        pass
+
+
+def _space():
+    d = time.time() - _last[0]
+    if _last[0] and d < GAP: time.sleep(GAP - d)
+    _last[0] = time.time()
+
+
+def _gemini_models(env, key):
+    if env in _models: return _models[env]
+    out = []
+    try:
+        req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': key})
+        ms = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(req, timeout=45)).get('models', [])
+              if 'generateContent' in m.get('supportedGenerationMethods', [])]
+        out = [m for m in ms if 'flash' in m and not any(x in m for x in ('image', 'tts', 'audio', 'live', 'embedding', 'thinking'))]
+        out.sort(key=lambda m: ('latest' not in m, 'lite' in m, 'preview' in m or 'exp' in m, [-int(x) for x in re.findall(r'\d+', m)[:2]] or [0]))
+    except Exception as e:
+        STATE[env] = 'error model list: %s' % str(e)[:60]
+    _models[env] = out[:3] or ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite']
+    return _models[env]
+
+
+def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
+    key = os.environ.get(env, '').strip()
+    cfg = {'temperature': temperature, 'maxOutputTokens': max_tokens}
+    if json_mode: cfg['responseMimeType'] = 'application/json'
+    body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': (system + '\n\n' if system else '') + prompt}]}],
+                       'generationConfig': cfg}).encode()
+    hit429 = False
+    for model in _gemini_models(env, key):
+        try:
+            req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                         {'Content-Type': 'application/json', 'x-goog-api-key': key})
+            d = json.load(urllib.request.urlopen(req, timeout=90))
+            t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+            if t.strip(): return t, model
+        except urllib.error.HTTPError as e:
+            if e.code == 429: hit429 = True; continue          # this model's quota is gone; a lighter flash model may still have some
+            if e.code in (500, 502, 503, 504):
+                time.sleep(3); continue
+            STATE[env] = 'error HTTP %s' % e.code; return None, None
+        except Exception as e:
+            STATE[env] = 'error %s' % str(e)[:60]; return None, None
+    if hit429: STATE[env] = 'exhausted'
+    return None, None
+
+
+def _openai(env, system, prompt, json_mode, temperature, max_tokens):
+    sys.path.insert(0, str(ROOT))
+    import llm
+    base, prefs = next(((b, p) for e, b, p in llm.PROVIDERS if e == env), (None, None))
+    key = os.environ.get(env, '').strip() or llm.KEYLESS_KEYS.get(env, '')
+    try:
+        models = llm._models(env, base, prefs, key)
+    except Exception as e:
+        STATE[env] = 'error model list: %s' % str(e)[:60]; return None, None
+    hit429 = False
+    for model in models:
+        msgs = ([{'role': 'system', 'content': system}] if system else []) + [{'role': 'user', 'content': prompt}]
+        body = {'model': model, 'messages': msgs, 'temperature': temperature, 'max_tokens': max_tokens}
+        if json_mode: body['response_format'] = {'type': 'json_object'}
+        for attempt in (0, 1):
+            try:
+                t = llm._req(base + '/chat/completions', key, body)['choices'][0]['message']['content']
+                if t and t.strip(): return t, model
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 400 and json_mode and attempt == 0: body.pop('response_format', None); continue
+                if e.code == 429: hit429 = True
+                break
+            except Exception:
+                break
+    STATE[env] = 'exhausted' if hit429 else STATE.get(env, 'error no answer')
+    return None, None
+
+
+def providers():
+    """The chain for this run: (env name, caller), keys present only."""
+    sys.path.insert(0, str(ROOT))
+    import llm
+    out = [(e, _gemini) for e in GEMINI_KEYS if os.environ.get(e, '').strip()]
+    out += [(e, _openai) for e, _, _ in llm.PROVIDERS if os.environ.get(e, '').strip() or e in llm.KEYLESS_KEYS]
+    return out
+
+
+def ask_text(system, prompt, label='ai', json_mode=False, temperature=0.8, max_tokens=4000):
+    _space(); tried = []
+    for env, f in providers():
+        if STATE.get(env) == 'exhausted': continue
+        t, model = f(env, system, prompt, json_mode, temperature, max_tokens)
+        tried.append(env.replace('_API_KEY', '') + ':' + STATE.get(env, 'no answer'))
+        if t:
+            STATE[env] = 'ok'
+            name = env.replace('_API_KEY', '').replace('KEYLESS_', '')
+            fell = len(tried) > 1
+            _log({'label': label, 'by': name, 'model': model, 'fell_back': fell, 't': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
+                  'line': ('AI FELL BACK: %s answered by %s %s after %s' % (label, name, model, ', '.join(tried[:-1]))) if fell
+                          else 'AI ANSWERED BY %s %s (%s)' % (name, model, label)})
+            return t
+    _log({'label': label, 'by': None, 'fell_back': True, 't': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
+          'line': 'AI RAN ON LOCAL RULES ONLY: %s | %s' % (label, ', '.join(tried) or 'no key in this job')})
+    raise AIUnanswered('%s: no free model answered (%s)' % (label, ', '.join(tried) or 'no key'))
+
+
+def parse(t):
+    t = re.sub(r'^```(?:json)?|```$', '', t.strip(), flags=re.M).strip()
+    try: return json.loads(t)
+    except ValueError: return json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+
+
+def ask_json(system, prompt, label='ai', **kw):
+    return parse(ask_text(system, prompt, label=label, json_mode=True, **kw))
+
+
+def status():
+    out = {}
+    for env, _ in providers(): out[env] = STATE.get(env, 'not tried')
+    return out
