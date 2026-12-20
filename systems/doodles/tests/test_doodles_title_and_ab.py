@@ -69,3 +69,14 @@ def test_reader_counts_only_old_enough_and_decides():
     assert len(rows) == 12
     v = opening_ab.verdict(rows)
     assert v['lab']['n'] == 6 and v['decision'] == 'lab line wins'
+
+
+def test_cards_carry_youtube_results(tmp_path):
+    import json
+    sys.path.insert(0, str(R / 'systems/doodles')); import cards
+    (tmp_path / 'publish').mkdir(); (tmp_path / 'data/doodles').mkdir(parents=True); (tmp_path / 'data/analytics').mkdir()
+    (tmp_path / 'publish/approved-doodles.json').write_text(json.dumps({'items': [{'id': 'gh1-dd-youtube', 'title': 't'}]}))
+    (tmp_path / 'data/doodles/yt-api-state.json').write_text(json.dumps({'done': {'gh1-dd-youtube': {'video': 'abc', 'due': '2026-12-01T00:00:00Z'}}}))
+    (tmp_path / 'data/analytics/doodles.json').write_text(json.dumps({'videos': [{'id': 'abc', 'views': 9, 'avgPercent': 41.5}]}))
+    c = cards.build(tmp_path)
+    assert c['gh1']['results']['avgPercent'] == 41.5

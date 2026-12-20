@@ -40,6 +40,16 @@ def build(root, now=None):
         for k, v in api.get('parked', {}).items():
             if k.split('@')[0] == it['id']: p['state'] = 'parked'; p['why'] = v.get('why')
         c['publish'][plat] = p
+    # LEARN (road plan 1b point 3, 2026-12-20): the YouTube numbers go ON the card, so Ideas and Script can read results
+    # from one place. Metric, named: avgPercent = YouTube "average percentage viewed", views, engagedPct; read from
+    # data/analytics/doodles.json (analytics.yml, YouTube Analytics API). Read-only; nothing changes because of them yet.
+    stats = {v.get('id'): v for v in jl(root / 'data/analytics/doodles.json', {}).get('videos', [])}
+    by_title = {}
+    for v in stats.values(): by_title.setdefault(' '.join(str(v.get('title', '')).split()).lower(), v)
+    for c in cards.values():
+        y = c['publish'].get('youtube') or {}
+        v = stats.get(y.get('remote')) or by_title.get(' '.join(str(c.get('title', '')).split()).lower())   # Buffer posts: no YouTube id on record
+        if v: c['results'] = {k: v.get(k) for k in ('views', 'avgPercent', 'avgSeconds', 'engagedPct', 'likes', 'comments')}
     return cards
 
 
