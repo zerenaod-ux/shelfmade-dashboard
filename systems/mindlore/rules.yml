@@ -37,3 +37,13 @@ look_test_card: 700            # 2026-12-20 STYLE TEST from release mltest-creat
 repeat_guard: on
 repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
 repeat_like: 0.3
+
+# VARIETY GUARD (owner 2026-12-20 2:49-2:52 PM CT, strict, every channel, Shorts and long videos alike):
+# "the first picture it shows without clicking and the title should always be different ... followed strictly from now on".
+# Enforced by systems/shared/variety_guard.py in every upload step. Never turn off without the owner's word.
+variety_guard: on
+cover_min_distance: 14     # pHash Hamming distance (0 = same picture, ~32 = unrelated) to each of the last covers
+cover_last_n: 20
+title_last_n: 10
+title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
+title_like: 0.5            # nor share half or more of its topic words with one

@@ -139,6 +139,23 @@ def main():
         STATE.write_text(json.dumps(state, indent=1))     # remember at once: never upload twice
         print('uploaded', res.get('id'), 'scheduled', when)
         thumb = next(iter(sorted(Path(tmp).glob('*.jpg')) + sorted(Path(tmp).glob('thumbnail.png'))), None)
+        # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py, owner: long videos all looked like one video): the
+        # designed thumbnail is used only if it differs enough from this channel's last covers; otherwise (or when there is
+        # none) a frame of the video picked to differ most is set as the cover.
+        _brand = {'mlfull': 'mindlore', 'shfull': 'shelfmade', 'ddfull': 'doodles'}.get(KIND, KIND)
+        try:
+            import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent))
+            from systems.shared import variety_guard as _vg
+            _cfg = _vg.settings(_brand)
+            if _vg.on(_cfg):
+                _d = _vg.distance(_vg.phash(thumb.read_bytes()), _vg.recent_hashes(_brand, _cfg)) if thumb else -1
+                if _d < _cfg['cover_min_distance']:
+                    print('designed thumbnail %s (distance %d, needs %d): using a picked frame' % ('missing' if _d < 0 else 'too close', _d, _cfg['cover_min_distance']))
+                    _vg.set_cover(_brand, access, res['id'], vid, http); thumb = None
+                else:
+                    _vg.record(_brand, res['id'], cover_hash=_vg.phash(thumb.read_bytes()))
+        except Exception as _e:
+            print('variety guard skipped:', str(_e)[:120])
         if thumb and thumb.stat().st_size <= 2 * 1024 * 1024:
             try:
                 http('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=%s&uploadType=media' % res['id'], thumb.read_bytes(),

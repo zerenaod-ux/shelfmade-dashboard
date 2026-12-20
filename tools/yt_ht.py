@@ -56,13 +56,36 @@ def upload(access, url, title, publish_at=None, description=None):
                   {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4',
                    'X-Upload-Content-Length': str(size)}) as r: session = r.headers['Location']
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT', 1800) as r:
-            return json.load(r)
+            res = json.load(r)
+        # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py): a cover picked to differ from this channel's last covers.
+        if res.get('id'):
+            try:
+                import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parents[1]))
+                from systems.shared import variety_guard
+                variety_guard.set_cover('howitticks', access, res['id'], p, http)
+            except Exception as e:
+                print('variety guard skipped:', str(e)[:120])
+        return res
 
 
 def set_thumbnail(access, video_id, url):
-    """Custom thumbnail (needs a verified channel); failure is only printed, the video stays up."""
+    """Custom thumbnail (needs a verified channel); failure is only printed, the video stays up.
+    2026-12-20 VARIETY GUARD: the designed thumbnail is used only if it differs enough from the channel's last covers;
+    otherwise the frame the guard already picked at upload stays."""
     try:
         with http(url, headers={'User-Agent': 'ht-yt'}, timeout=120) as r: img = r.read()
+        try:
+            import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from systems.shared import variety_guard as vg
+            cfg = vg.settings('howitticks'); h = vg.phash(img)
+            rec = [x for x in vg.recent_hashes('howitticks', cfg)[:-1]]   # the last one is this video's own picked frame
+            d = vg.distance(h, rec)
+            if vg.on(cfg) and d < cfg['cover_min_distance']:
+                print('designed thumbnail too close to a recent cover (distance %d, needs %d): keeping the picked frame' % (d, cfg['cover_min_distance']))
+                return
+            vg.record('howitticks', video_id, cover_hash=h)
+        except Exception as e:
+            print('variety check of the designed thumbnail skipped:', str(e)[:120])
         with http('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + video_id, img,
                   {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/jpeg'}, 'POST') as r: json.load(r)
         print('thumbnail set', video_id)

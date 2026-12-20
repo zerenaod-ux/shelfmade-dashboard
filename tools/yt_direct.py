@@ -123,6 +123,9 @@ def louder(path):
         print('   loudness step skipped:', str(e)[:120]); return path, None, None
 
 
+LAST_COVER = [None]
+
+
 def upload(access, url, title, description, publish_at):
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {'privacyStatus': 'private', 'publishAt': publish_at,
@@ -142,7 +145,17 @@ def upload(access, url, title, description, publish_at):
             session = r.headers['Location']
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4',
                                                   'Content-Length': str(size)}, 'PUT', 1800) as r:
-            return json.load(r)
+            res = json.load(r)
+        # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py, owner: covers must never look alike): set a cover
+        # picked to differ from this channel's last covers. Never stops posting.
+        if res.get('id'):
+            try:
+                sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+                from systems.shared import variety_guard
+                LAST_COVER[0] = variety_guard.set_cover(BRAND, access, res['id'], p, http)
+            except Exception as e:
+                print('   variety guard skipped:', str(e)[:120])
+        return res
 
 
 def waiting():
@@ -208,6 +221,24 @@ def repeat_check(brand, title, slot, hist):
         return check(brand, title, slot, hist)
     except Exception as e:   # the guard must never stop posting
         print('repeat guard skipped:', str(e)[:120]); return None
+
+
+def variety_title(title, slot, hist, now):
+    """2026-12-20 VARIETY GUARD, titles: hold a title that opens like, or repeats the topic of, one of the channel's last
+    titles before this slot. If the slot is within 24 h, book it anyway (posting never stops) and say so."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from systems.shared import variety_guard
+        before = [t for at, t, _ in sorted(hist, key=lambda x: str(x[0])) if str(at) < slot]
+        why = variety_guard.title_check(BRAND, title, before)
+        if not why: return None
+        due = datetime.datetime.fromisoformat(slot.replace('Z', '+00:00'))
+        if due - now < datetime.timedelta(hours=24):
+            print('  VARIETY (title) %s: %s - booked anyway, the slot is within 24 h and posting never stops' % (title[:50], why))
+            return None
+        return 'variety: ' + why
+    except Exception as e:
+        print('variety guard skipped:', str(e)[:120]); return None
 
 
 def free_slots(state, now, want):
@@ -514,6 +545,8 @@ def main():
     for item in todo:
         if len(picked) >= min(room, len(slots)): break
         why = repeat_check(BRAND, item.get('title') or '', slots[len(picked)], hist)
+        if not why:
+            why = variety_title(item.get('title') or '', slots[len(picked)], hist, now)
         if why:
             state.setdefault('held_repeat', {})[item['id']] = {'title': item.get('title'), 'why': why, 'checked': now.strftime('%Y-%m-%dT%H:%MZ')}
             print('  HOLD (repeat) %s %s: %s' % (item['id'], (item.get('title') or '')[:50], why)); continue
@@ -531,6 +564,7 @@ def main():
             continue
         res = upload(access, item['url'], title, desc, due)
         state.setdefault('done', {})[tag] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
+        if LAST_COVER[0]: state['done'][tag]['cover'] = LAST_COVER[0]; LAST_COVER[0] = None
         if LAST_LUFS[0] is not None: state['done'][tag].update(lufs_before=LAST_LUFS[0], lufs_after=LAST_LUFS[1])
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, indent=1) + '\n')
