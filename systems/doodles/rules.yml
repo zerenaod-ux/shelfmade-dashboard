@@ -18,3 +18,9 @@ review: owner_approves_in_app_before_booking
 never: pause_posting, delete_video_or_version
 first_viewer_min_score: 7       # idea A3. REPORT ONLY until the scores are compared with real stayed-to-watch numbers
 opening_lab_candidates: 5       # idea A1, 2026-12-20: openings written per video; the best one is used (stations/script/opening_lab.py)
+
+# 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking (tools/yt_direct.py, publisher.py).
+# A video repeating one posted or booked on this channel is not booked; the slot goes to the next video. Nothing deleted.
+repeat_guard: on
+repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
+repeat_like: 0.3

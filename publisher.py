@@ -140,6 +140,45 @@ def backup_old(state, q, now, ct):
     return n
 
 
+def take_back_repeats(state, prefixes, why):
+    """2026-12-20 REPEAT GUARD: posts Buffer holds for these videos (all platforms, not due in the next 90 minutes) come
+    back out of Buffer (deletePost, the same call backup_old uses) and are kept in state['parked_repeat'] with the reason.
+    Nothing is deleted from the archive. They are never booked again while listed there; remove the record to bring one back."""
+    if not (LIVE and TOKEN) or not prefixes: return 0
+    soon = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=90)).strftime('%Y-%m-%dT%H:%M:%S'); n = 0
+    for k in [k for k in list(state['done']) if k.split('-')[0] in prefixes]:
+        v = state['done'][k]
+        if not (isinstance(v, dict) and v.get('remote') and v.get('due', '')[:19] > soon):
+            print('  repeat take-back skipped (posted, due within 90 min, or not in Buffer):', k, v.get('due') if isinstance(v, dict) else v); continue
+        r = api('mutation($i:DeletePostInput!){deletePost(input:$i){__typename ... on MutationError{message}}}', {'i': {'id': v['remote']}})
+        tn = ((r.get('data') or {}).get('deletePost') or {}).get('__typename')
+        if tn and tn != 'MutationError' or 'not found' in json.dumps(r).lower():
+            state.setdefault('parked_repeat', {})[k] = dict(state['done'].pop(k), was_due=v.get('due'), why=why,
+                                                           parked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
+            n += 1; print('  REPEAT taken out of Buffer:', k, v.get('due'), '-', why)
+        else: print('  could not take back', k, json.dumps(r)[:200])
+    if n: STATE.write_text(json.dumps(state, indent=1))
+    return n
+
+
+def repeat_history(state, q):
+    """(when, title, id) of YouTube posts this channel has had or holds: Buffer records plus direct bookings."""
+    by_id = {i['id']: i for i in q['items']}
+    out = [(v['due'], by_id[k].get('title') or '', k) for k, v in state['done'].items()
+           if isinstance(v, dict) and v.get('due') and k in by_id and by_id[k].get('platform') == 'youtube']
+    _st = load(B / 'data' / BRAND / 'yt-api-state.json', {})
+    out += [(v['due'], v.get('title') or '', k) for k, v in (_st.get('done') or {}).items() if isinstance(v, dict) and v.get('due') and v.get('title')]
+    return out
+
+
+def repeat_check(title, slot, hist):
+    try:
+        from systems.shared.repeat_guard import check
+        return check(BRAND, title, slot, hist)
+    except Exception as e:   # the guard must never stop posting
+        print('repeat guard skipped:', str(e)[:120]); return None
+
+
 def direct_youtube():
     """Shorts tools/yt_direct.py already booked straight on YouTube: ({post id}, [due times]). 2026-12-18: both posters read
     the same approved list, so without this Buffer would post the same Short to YouTube a second time."""
@@ -220,6 +259,13 @@ def main():
             print('IG_FIRST: YouTube bar %s Instagram views; %d waiting for Instagram, %d kept off YouTube' % (_bar, _held, _skip))
         except Exception as _e:
             print('IG_FIRST skipped:', str(_e)[:150])
+    # 2026-12-20 REPEAT GUARD: TAKE_BACK=gh629,gh683 (workflow input) takes those videos back out of Buffer as repeats.
+    if os.environ.get('TAKE_BACK', '').strip():
+        take_back_repeats(state, {x.strip().split('-')[0] for x in os.environ['TAKE_BACK'].split(',') if x.strip()},
+                          os.environ.get('TAKE_BACK_WHY', '').strip() or 'repeat of an earlier video (repeat guard)')
+    _parked_rep = {k.split('-')[0] for k in state.get('parked_repeat') or {}}
+    if _parked_rep: q['items'] = [i for i in q['items'] if i['id'].split('-')[0] not in _parked_rep]
+    _hist = repeat_history(state, q)
     cap = int(CFG.get('buffer_queue_limit', 9))
     plan, creates = [], 0
     taken_all, full_days = {}, {}
@@ -242,6 +288,10 @@ def main():
             # 2026-12-15: a re-post of a failed post may name its own time ('due_at', UTC, at least 10 min ahead)
             _d = item.get('due_at')
             if _d and _d not in taken and _d > (now + datetime.timedelta(minutes=10)).strftime('%Y-%m-%dT%H:%M:%S.000Z'): due = _d
+            if plat == 'youtube':
+                _why = repeat_check(item.get('title') or '', due, _hist)
+                if _why: print('  HOLD (repeat) %s %s: %s' % (item['id'], (item.get('title') or '')[:50], _why)); continue
+                _hist.append((due, item.get('title') or '', item['id']))
             taken.add(due)
             plan.append((plat, item, due))
     if len(plan) > _room:

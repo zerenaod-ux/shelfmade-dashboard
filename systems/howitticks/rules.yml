@@ -23,3 +23,9 @@ never: pause_posting, delete_video_or_version
 first_viewer_min_score: 7           # idea A3, 2026-12-20. stations/check/first_viewer.py. REPORT ONLY until its scores are compared with real "stayed to watch" percent
 opening_lab: report_only            # idea A1, 2026-12-20. stations/script/opening_lab.py writes 5 openings and scores them; it changes no script yet
 opening_words_drift_max: 3          # an opening may differ from the old first line by at most 3 words, so the film length holds
+
+# 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking (tools/yt_direct.py, publisher.py).
+# A video repeating one posted or booked on this channel is not booked; the slot goes to the next video. Nothing deleted.
+repeat_guard: on
+repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
+repeat_like: 0.3

@@ -186,6 +186,30 @@ def waiting():
     return out
 
 
+def repeat_history(state):
+    """(when, title, id) of everything this channel posted or booked: direct bookings and Buffer-held YouTube posts."""
+    out = [(v['due'], v.get('title') or '', k) for k, v in (state.get('done') or {}).items() if v.get('due') and v.get('title')]
+    try:
+        titles = {str(i.get('id')): i.get('title') for i in json.loads(APPROVED.read_text())['items']}
+        held = (json.loads(BUFFER_STATE.read_text()).get('done') or {}) if BUFFER_STATE.is_file() else {}
+        for k, v in held.items():
+            ti = titles.get(k) or titles.get(k.split('-')[0] + '-youtube')
+            if 'youtube' in k and isinstance(v, dict) and v.get('due') and ti:
+                out.append((v['due'], ti, k))
+    except Exception as e:
+        print('repeat history: Buffer part skipped:', str(e)[:120])
+    return out
+
+
+def repeat_check(brand, title, slot, hist):
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from systems.shared.repeat_guard import check
+        return check(brand, title, slot, hist)
+    except Exception as e:   # the guard must never stop posting
+        print('repeat guard skipped:', str(e)[:120]); return None
+
+
 def free_slots(state, now, want):
     taken = {v.get('due') for v in state.get('done', {}).values() if v.get('due')}
     # 2026-12-18: times Buffer already holds for this channel's YouTube are taken too (two Shorts were booked for the same minute)
@@ -475,7 +499,21 @@ def main():
         print('nothing to do'); return
     slots = free_slots(state, now, room)
     access = token() if LIVE else None
-    for item, due in zip(todo[:room], slots):
+    # 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py): a video that repeats one already posted or booked on this
+    # channel (same topic within repeat_days, or too many by one author in a week) is not booked now; the slot goes to
+    # the next waiting video. Nothing is deleted; the held video is checked again on every run. Reasons in state['held_repeat'].
+    hist = repeat_history(state)
+    picked = []
+    for item in todo:
+        if len(picked) >= min(room, len(slots)): break
+        why = repeat_check(BRAND, item.get('title') or '', slots[len(picked)], hist)
+        if why:
+            state.setdefault('held_repeat', {})[item['id']] = {'title': item.get('title'), 'why': why, 'checked': now.strftime('%Y-%m-%dT%H:%MZ')}
+            print('  HOLD (repeat) %s %s: %s' % (item['id'], (item.get('title') or '')[:50], why)); continue
+        state.get('held_repeat', {}).pop(item['id'], None)
+        picked.append(item); hist.append((slots[len(picked) - 1], item.get('title') or '', item['id']))
+    if LIVE and state.get('held_repeat') is not None: STATE.write_text(json.dumps(state, indent=1) + '\n')
+    for item, due in zip(picked, slots):
         tag = item['id']; title = item['title']
         desc = (item.get('text') or title)
         if DESC_TAIL.split()[0].lower() not in desc.lower():
@@ -490,7 +528,7 @@ def main():
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('   SCHEDULED https://youtu.be/%s' % res.get('id'))
-    print('LIVE: booked %d' % min(room, len(todo), len(slots)) if LIVE else 'DRY RUN - nothing uploaded')
+    print('LIVE: booked %d' % len(picked) if LIVE else 'DRY RUN - nothing uploaded')
 
 
 if __name__ == '__main__':

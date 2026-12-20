@@ -31,3 +31,9 @@ opening_lab: on                          # stations/script/opening_lab.py, calle
 topic_mix_lanes: experiment, you_body, other_people, you_body, money_choice, history   # story_short.py LANE_ORDER; off switch publish/guard.json mindlore_topic_mix
 look_test: v4                            # mindlore_creative (env ML_LOOK=v4): hook words, fact chips, depth. TEST ONLY until the owner approves the style card
 look_test_card: 700            # 2026-12-20 STYLE TEST from release mltest-creative-20261220-1424; own score 8/10; sound -14.7 LUFS (v4 target -14)
+
+# 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking (tools/yt_direct.py, publisher.py).
+# A video repeating one posted or booked on this channel is not booked; the slot goes to the next video. Nothing deleted.
+repeat_guard: on
+repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
+repeat_like: 0.3

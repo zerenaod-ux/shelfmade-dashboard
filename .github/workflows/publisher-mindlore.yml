@@ -5,6 +5,13 @@ on:
   schedule:
     - cron: '50 */3 * * *'
   workflow_dispatch:
+    inputs:
+      take_back:
+        description: 'comma-separated post ids (gh629,gh683) to take back out of Buffer as repeats (kept, never deleted; repeat guard 2026-12-20)'
+        default: ''
+      why:
+        description: 'reason written on the record for take_back'
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -25,6 +32,8 @@ jobs:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN_MINDLORE }}
           PUBLISH_LIVE: ${{ vars.PUBLISH_LIVE_MINDLORE }}
           PUBLISH_BRAND: mindlore
+          TAKE_BACK: ${{ inputs.take_back || '' }}
+          TAKE_BACK_WHY: ${{ inputs.why || '' }}
         run: python publisher.py
       - name: Start overdue scheduled jobs (GitHub delays or skips crons)
         if: always()

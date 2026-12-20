@@ -42,3 +42,10 @@ first_viewer_min_score: 7       # the line a video will have to reach once score
 never: pause_posting, delete_video_or_version
 
 leaving_map: on                # idea A2, 2026-12-20: stations/learn/leaving_map.py, Mon+Thu 16:17 UTC, branch sys-shelfmade-leaving-map. YouTube audienceWatchRatio per Short (>=30 views): still watching at 3 s and at the end, 3 biggest falls. REPORT ONLY
+
+# 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking (tools/yt_direct.py, publisher.py).
+# A video repeating one posted or booked on this channel is not booked; the slot goes to the next video. Nothing deleted.
+repeat_guard: on
+repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
+repeat_like: 0.3
+repeat_author_max: 3          # 2026-12-20: with 2, the guard would have parked 5 booked Shorts at once (no stock to refill). 3 still stops the 4-in-a-week Allen and Emerson crowds; the builder also skips authors used in the last 8 videos
