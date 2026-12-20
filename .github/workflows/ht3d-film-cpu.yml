@@ -60,7 +60,7 @@ jobs:
       - name: Render this job's frames on CPU
         env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU}
         run: |
-          N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; I=${{ matrix.i }}
+          N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; [ "$C" -gt 12 ] && C=12; [ "$C" -lt 1 ] && C=1; I=${{ matrix.i }}   # same cap as the plan step: with the raw input a run asked for more than 12 would have skipped frames (found 2026-12-19, never hit: every run since the cap sent 12)
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; echo "pacing override: $CUTS_PER_BEAT cuts per beat"; fi
           if [ -n "${{ inputs.frames }}" ]; then export FRAMES="${{ inputs.frames }}"; F0=1;
           else STEP=$(( (N + C - 1) / C )); F0=$(( I * STEP + 1 )); F1=$(( F0 + STEP - 1 )); [ $F1 -gt $N ] && F1=$N; export F0 F1; fi
