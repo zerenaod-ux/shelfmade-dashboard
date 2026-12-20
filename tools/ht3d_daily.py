@@ -46,8 +46,13 @@ def main(dry=False):
     # start what is left of today's 3.
     import datetime
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%S')
+    # 2026-12-19: only films of the posting queue count toward the 3 a day. That evening four hand-started renders of the
+    # tape measure showcase (a review-only style test) had used up the day's count, so the nightly run would have
+    # started nothing ("already 3 3D films in the last 24 h"), although no film for posting had been rendered.
+    counted = {f['topic'] for f in q['films'] if not f.get('style_test')}
     made = sum(1 for r in rels if r['tag_name'].startswith('ht3d-') and not r['tag_name'].startswith('ht3d-cpucheck')
-               and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since)
+               and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since
+               and (r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '') in counted)
     left = max(0, DAILY - made)
     if not left:
         print('already %d 3D films in the last 24 h (limit %d a day)' % (made, DAILY)); return 0
