@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p out
           python systems/shelfmade/stations/learn/experiment.py out/experiment.json | tee out/experiment.txt
+          python systems/shelfmade/stations/learn/posting_hours.py out/posting-hours.json | tee -a out/experiment.txt || echo 'posting hours skipped'   # idea C3, report only (2026-12-20)
           { echo '```'; cat out/experiment.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cd out && git init -q -b sys-shelfmade-experiment && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A && git commit -qm "ShelfMade experiment $(date -u +%FT%RZ)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-shelfmade-experiment
