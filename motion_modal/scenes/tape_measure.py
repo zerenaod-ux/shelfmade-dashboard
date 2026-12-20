@@ -18,7 +18,7 @@ import numpy as np
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 # an open, sky-lit room: sky .22 washed the whole frame out (mean pixel 220 of 255 on Blender 4.2, look check 50521734824)
 sky(sc, float(os.environ.get('SKY', '.026')), 38, 150)
-sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.6'))   # -1.6 measured locally: mean pixel 130 to 158 of 255; at 0 it was 190 to 209 and pale
+sc.view_settings.exposure = float(os.environ.get('EXPO', '-1.0'))   # -1.0 since 2026-12-19: at -1.6 the REAL render (Blender 4.2, run 50556903871) measured mean pixel 68 to 120 of 255, dim; the local preview (Blender 5) reads about 50 brighter and cannot be trusted for brightness. Check brightness on a look check run, not locally
 
 # ---------------- materials ----------------
 BENCH = mat('bench', (.27, .15, .08), .45, coat=.3, bump=.15)   # dark walnut since 2026-12-19: on the first full render (50525405722) bench, support and workpiece were all tan and whole frames read as one beige block
