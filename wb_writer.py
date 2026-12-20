@@ -127,6 +127,30 @@ def check_book_title(topic, title, llm):
     return title
 
 
+def fix_author_spelling(topic, title):
+    """2026-12-20: gh695 went out for review as "Bennet: Habit Shapes Character" (the author is Arnold Bennett; gh575 had the
+    same slip). The topic always carries the author's real name ('... by Arnold Bennett, and what ...'). If the surname at the
+    head of the title is one letter away from the real surname, write the real one. No model involved."""
+    import re
+    try:
+        m = re.search(r'"\s+by\s+([^,]+),', str(topic)); head, sep, rest = str(title).partition(':')
+        if not m or not sep: return title
+        real = m.group(1).strip().split()[-1]; got = head.strip().split()[-1] if head.strip() else ''
+        if not got or got.lower() == real.lower(): return title
+        a, b = got.lower(), real.lower()
+        def near(a, b):   # one letter added, dropped or changed
+            if abs(len(a) - len(b)) > 1: return False
+            if len(a) == len(b): return sum(x != y for x, y in zip(a, b)) == 1
+            if len(a) > len(b): a, b = b, a
+            return any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+        if near(a, b):
+            fixed = head[:len(head) - len(head.lstrip())] + head.strip()[:len(head.strip()) - len(got)] + real + sep + rest
+            print('author spelling corrected:', title, '->', fixed, flush=True); return fixed
+    except Exception:
+        pass
+    return title
+
+
 def outline(topic, minutes, llm):
     n = max(1, round(minutes * 60 / 80))
     p = (STYLE + 'Topic: %s\nPlan a %d-minute explainer in %d chapters (each about 90-100 seconds). '
@@ -135,7 +159,7 @@ def outline(topic, minutes, llm):
          'Chapter 1 opens with a short true story with numbers and ends by opening a question the viewer wants answered; the answer comes in the last chapters (curiosity loop). A chapter near the middle states the thesis in one line. Every chapter ends with a one-line teaser of the next. The last chapter gives one direct action the viewer does today.' % (topic, minutes, n, BOOK_TITLE if book_mode() else PLAIN_TITLE))
     d = llm.json_call(SYSTEM, p, temperature=0.7, max_tokens=2500)
     if book_mode() and d.get('title'):
-        d['title'] = check_book_title(topic, d['title'], llm)
+        d['title'] = fix_author_spelling(topic, check_book_title(topic, d['title'], llm))
     ch = d.get('chapters')
     if not isinstance(ch, list) or len(ch) < 1:
         raise ValueError('outline too short')

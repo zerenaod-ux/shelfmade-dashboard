@@ -372,8 +372,41 @@ def swap_louder(access, state, tags):
     print('SWAP DONE: %d replaced' % n)
 
 
+def retitle(access, state, pairs):
+    """RETITLE (2026-12-20): correct the title of a booked video on YouTube. RETITLE='gh695=Bennett: Habit Shapes Character'.
+    First use: gh695 was booked as "Bennet: ..." (the author is Arnold Bennett). Reads the video, writes the new title and
+    the same description with the old title replaced, keeps category and schedule, then reads it back from YouTube."""
+    for pair in pairs:
+        tag, _, new = pair.partition('='); tag, new = tag.strip(), new.strip()
+        key = tag if tag in state.get('done', {}) else tag + '-youtube'
+        rec = state.get('done', {}).get(key)
+        if not rec or not new: print('RETITLE skipped, not booked here:', tag); continue
+        vid = rec['video']
+        with http('https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + vid, headers={'Authorization': 'Bearer ' + access}) as r:
+            items = json.load(r).get('items', [])
+        if not items: print('RETITLE skipped, YouTube does not show', vid); continue
+        sn = items[0]['snippet']; old = sn['title']
+        body = {'id': vid, 'snippet': {'title': new[:100], 'description': sn.get('description', '').replace(old, new), 'categoryId': sn.get('categoryId', '27'),
+                                       'defaultLanguage': sn.get('defaultLanguage', 'en')}}
+        if sn.get('tags'): body['snippet']['tags'] = sn['tags']
+        with http('https://www.googleapis.com/youtube/v3/videos?part=snippet', json.dumps(body).encode(),
+                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json'}, 'PUT') as r:
+            json.load(r)
+        with http('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + vid, headers={'Authorization': 'Bearer ' + access}) as r:
+            it = json.load(r)['items'][0]
+        ok = it['snippet']['title'] == new[:100]
+        print('RETITLE %s %s  was %r  YouTube now shows %r  %s %s' % (tag, vid, old, it['snippet']['title'], it['status'].get('privacyStatus'), it['status'].get('publishAt')))
+        if ok:
+            rec['title_before'] = old; rec['title'] = it['snippet']['title']
+            STATE.write_text(json.dumps(state, indent=1) + '\n')
+        else:
+            raise SystemExit('RETITLE not confirmed for ' + tag)
+
+
 def main():
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
+    if os.environ.get('RETITLE', '').strip():
+        retitle(token(), state, [x for x in os.environ['RETITLE'].split('|') if x.strip()]); return
     if os.environ.get('SWAP', '').strip():
         if LUFS_TARGET is None: raise SystemExit('no sound target for brand %s' % BRAND)
         swap_louder(token(), state, [t.strip() for t in os.environ['SWAP'].split(',') if t.strip()]); return
