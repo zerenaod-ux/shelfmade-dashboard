@@ -3,67 +3,95 @@
   "topic": "fridge_door",
   "old": {
    "type": "old",
-   "line": "A cold box with a door. So you close it."
+   "line": "A cold box with a door. So you close it.",
+   "why": "too generic",
+   "scores": [
+    3,
+    4
+   ],
+   "score": 3.5
   },
   "new": {
    "type": "new",
-   "line": "Why does a fridge door stay shut? A cold box. Close it."
+   "line": "Why does a fridge door stay shut? A cold box. Close it.",
+   "why": "some curiosity but weak hook",
+   "scores": [
+    5,
+    6
+   ],
+   "score": 5.5
   },
-  "judge_model": null
+  "judge_model": "fallback"
  },
  {
   "topic": "garage_door",
   "old": {
    "type": "old",
-   "line": "A garage door weighs more than a couple of people. So you hook a cable to it and pull."
+   "line": "A garage door weighs more than a couple of people. So you hook a cable to it and pull.",
+   "why": "straightforward but less hook",
+   "scores": [
+    6,
+    5
+   ],
+   "score": 5.5
   },
   "new": {
    "type": "new",
-   "line": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people."
+   "line": "Ever tried lifting a garage door by its cable? It weighs more than a couple of people.",
+   "why": "curiosity hook",
+   "scores": [
+    8,
+    6
+   ],
+   "score": 7.0
   },
-  "judge_model": null
+  "judge_model": "fallback"
  },
  {
   "topic": "mech_pencil",
   "old": {
    "type": "old",
    "line": "Pencil lead is thin and slippery. So you drop it into a skinny metal tube.",
-   "why": "A bit too dry and statement-heavy, fails to hook me fast enough before I swipe.",
+   "why": "Descriptive and passive; states obvious facts without a hook or tension to retain attention.",
    "scores": [
-    4
+    4,
+    3
    ],
-   "score": 4.0
+   "score": 3.5
   },
   "new": {
    "type": "new",
    "line": "How does a skinny metal tube stop pencil lead from sliding up?",
-   "why": "Instantly sparks curiosity with a compelling question about a mechanism I use daily.",
+   "why": "Strong curiosity gap; asks a specific mechanical question that promises an immediate answer.",
    "scores": [
-    8
+    8,
+    7
    ],
-   "score": 8.0
+   "score": 7.5
   },
-  "judge_model": "gemini-flash-lite-latest"
+  "judge_model": "fallback"
  },
  {
   "topic": "roller_blind",
   "old": {
    "type": "old",
    "line": "A sheet of fabric rolled on a tube. So you pull it down over the window.",
-   "why": "Too obvious and boring, immediate swipe.",
+   "why": "Boring description, lacks a hook.",
    "scores": [
-    3
+    2,
+    2
    ],
-   "score": 3.0
+   "score": 2.0
   },
   "new": {
    "type": "new",
    "line": "Why does a blind stop where you leave it? Fabric on a tube, pulled down.",
-   "why": "A bit too academic and slow for a quick swipe.",
+   "why": "Too academic and dry for a fast scroll.",
    "scores": [
-    4
+    3,
+    6
    ],
-   "score": 4.0
+   "score": 4.5
   },
   "judge_model": "gemini-flash-lite-latest"
  },
@@ -71,12 +99,24 @@
   "topic": "spinning_top",
   "old": {
    "type": "old",
-   "line": "A wooden cone on a sharp point. So you stand it up on the table."
+   "line": "A wooden cone on a sharp point. So you stand it up on the table.",
+   "why": "Too slow and descriptive; no hook or tension in the first second.",
+   "scores": [
+    3,
+    7
+   ],
+   "score": 5.0
   },
   "new": {
    "type": "new",
-   "line": "You might think this wooden cone stays upright because it is perfectly balanced."
+   "line": "You might think this wooden cone stays upright because it is perfectly balanced.",
+   "why": "Challenges a common assumption immediately, creating curiosity.",
+   "scores": [
+    7,
+    6
+   ],
+   "score": 6.5
   },
-  "judge_model": null
+  "judge_model": "fallback"
  }
 ]
