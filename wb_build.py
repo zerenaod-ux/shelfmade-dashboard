@@ -20,7 +20,9 @@ def strong_open(kind):
         _s = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
         if str(_s) not in sys.path: sys.path.insert(0, str(_s))
         import rules as _sr
-        return str(_sr.load().get('strong_open', 'on')).lower() != 'off'
+        v = str(_sr.load().get('strong_open', 'on')).lower()
+        if v.startswith('short'): return os.environ.get('JOB', '') == v   # A/B: on for one of the two daily Shorts only
+        return v != 'off'
     except Exception:
         return True
 GAP = 1.4   # seconds of quiet between panels: the camera pulls back while the pen rests
