@@ -1,0 +1,26 @@
+name: needs-you
+# 2026-12-20 owner: one central place; the control room's "Needs you" list (idea E2). tools/needs_you.py reads the open
+# review cards (shelfmade-dashboard, content-engine), both autopilot switches, each system's own status and Eri-Doodles'
+# public owner file, and writes docs/app/status/needs-you.json, shown at the top of the Studio app's Home.
+# Every 30 minutes; kick.py restarts it if GitHub drops its timer. Never hand-written.
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+permissions: {contents: write, issues: read}
+concurrency: {group: needs-you, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: python tools/needs_you.py docs/app/status/needs-you.json
+      - run: |
+          git config user.name 'needs-you'; git config user.email 'bot@users.noreply.github.com'
+          git add -f docs/app/status/needs-you.json; git diff --cached --quiet && exit 0
+          git commit -qm "needs you list"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done

@@ -345,6 +345,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 
   <!-- HOME -->
   <section class="tab on" id="t-home">
+    <div id="h-needs" class="card" aria-live="polite"><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
     <div id="h-today"></div>
     <div class="tiles">
       <div class="tile"><b id="k-wait">–</b><span>Waiting for you</span></div>
@@ -793,6 +794,31 @@ function reviewRows(base,label){
 }
 function updateReviewCounts(){return Promise.all([reviewRows(API,'review'),reviewRows(CE_API,'scene-review')]).then(function(data){reviewCoreRows=data[0];reviewCeRows=data[1];applyReviewCounts()})}
 
+/* 2026-12-20 owner: one central place. "Needs you" = only what nothing else will do: cards autopilot will not decide
+   (style tests, Geary Town, Eri-Doodles, flagged checks) and what a system says waits for the owner (a recording, a channel).
+   Built every 30 min by needs-you.yml (tools/needs_you.py) into docs/app/status/needs-you.json. Read-only. */
+function loadNeeds(){
+  var box=$('h-needs');if(!box)return;
+  function md(s){var d=new Date(s.length===10?s+'T18:00:00Z':s);return d.toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})+(s.length===10?'':' '+d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}))}
+  jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).then(function(n){
+    box.textContent='';box.appendChild(el('p','lab','Needs you'));
+    if(!n){box.appendChild(el('p','muted','The list could not be read right now.'));return}
+    var items=n.items||[],now=Date.now();
+    if(!items.length)box.appendChild(el('p','','✔ Nothing needs you right now.'));
+    items.forEach(function(x){
+      var r=el('button','btnline');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;white-space:normal;line-height:1.4';
+      r.appendChild(el('b','',x.system+': '));r.appendChild(el('span','',x.what));
+      if(x.title){r.appendChild(document.createElement('br'));r.appendChild(el('span','muted','“'+x.title+'”'))}
+      if(x.by){r.appendChild(document.createElement('br'));r.appendChild(el('span','','Decide by '+md(x.by)+(x.by_why?' ('+x.by_why+')':'')))}
+      else if(x.fills){r.appendChild(document.createElement('br'));r.appendChild(el('span','','Approving it fills the open slot on '+md(x.fills)))}
+      if(x.card)r.onclick=function(){setTab('review')};
+      box.appendChild(r)});
+    var auto=0;Object.keys(n.auto_waiting||{}).forEach(function(k){auto+=n.auto_waiting[k]});
+    if(auto)box.appendChild(el('p','muted',auto+' more video'+(auto>1?'s are':' is')+' in the 3-hour hold. Autopilot approves '+(auto>1?'them':'it')+' by itself; nothing for you.'));
+    var age=now-Date.parse(n.at);
+    box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')))
+  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'))});
+}
 function loadHome(){
   var box=$('h-chans');box.textContent='';box.appendChild(el('div','skel'));
   var an={};
@@ -805,6 +831,7 @@ function loadHome(){
      box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys();cache.home=1})
    .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
   // loadMorning(); 2026-12-17: merged into the Today card (one card, not two)
+  loadNeeds();
   apBanner($('h-ap'));
   loadScore();
   updateReviewCounts().then(loadToday,loadToday);
