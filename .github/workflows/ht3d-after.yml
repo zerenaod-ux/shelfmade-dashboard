@@ -1,0 +1,45 @@
+name: ht3d-after
+# 2026-12-20: a How It Ticks film that must wait its turn. The free plan gives the whole account 20 jobs at once and a
+# film uses 12 for about 3 h 14 min (measured), so two films at once starve every other system (rule since 2026-12-19:
+# at most 12 for How It Ticks). A film written to data/howitticks/render-next.json starts only when NO ht3d-film-cpu
+# run is queued or running, checked twice 2 minutes apart (a chain starts its next film seconds after the last one ends).
+# First use: the tape measure showcase final (look check passed on the real renderer, run 50635730051), after the
+# cuckoo clock, fridge door and spinning top chain. Uses no runner while it waits: it is a timer, not a waiting job.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ht3d-after
+  cancel-in-progress: false
+jobs:
+  after:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the next waiting film if How It Ticks is idle
+        run: |
+          F=data/howitticks/render-next.json
+          test -f $F && python -c "import json,sys; sys.exit(0 if json.load(open('$F')) else 1)" || { echo "nothing waiting"; exit 0; }
+          busy() { gh run list --workflow ht3d-film-cpu.yml --limit 10 --json status --jq '[.[]|select(.status!="completed")]|length'; }
+          B1=$(busy); sleep 120; B2=$(busy)
+          echo "film runs not finished: $B1 then $B2"
+          if [ "$B1" != "0" ] || [ "$B2" != "0" ]; then echo "How It Ticks is rendering; the waiting film stays waiting"; exit 0; fi
+          python - <<'PY'
+          import json, subprocess
+          F = 'data/howitticks/render-next.json'; q = json.load(open(F)); e = q.pop(0)
+          args = ['gh', 'api', '-X', 'POST', 'repos/zerenaod-ux/shelfmade-dashboard/actions/workflows/ht3d-film-cpu.yml/dispatches', '-f', 'ref=master']
+          for k in ('topic', 'samples', 'chunks', 'again', 'next'):
+              if e.get(k): args += ['-f', 'inputs[%s]=%s' % (k, e[k])]
+          subprocess.run(args, check=True); print('STARTED', json.dumps(e))
+          json.dump(q, open(F, 'w'), indent=1); open(F, 'a').write('\n')
+          PY
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $F && git commit -qm "ht3d-after: started a waiting film" && { git pull -q --rebase && git push -q || { sleep 5; git pull -q --rebase && git push -q; }; }
