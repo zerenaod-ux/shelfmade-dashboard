@@ -32,7 +32,12 @@ def main(dry=False):
         t = f['topic']
         if f.get('delivered') or f.get('skip') or f.get('problem'):
             continue
-        if any(r['tag_name'].startswith(f'ht3d-{t}-') and '(CPU)' in (r.get('name') or '') for r in rels):
+        # 2026-12-19: "rerender": "<ISO time>" in the queue entry asks for a NEW render of a film whose earlier render was
+        # refused (too short, a missing part). Before this, a refused film kept its `problem` forever and any old
+        # release of the topic blocked a new render, so cuckoo clock, fridge door and spinning top were stuck.
+        # Only releases made AFTER that time count as "already rendered".
+        since = f.get('rerender') or ''
+        if any(r['tag_name'].startswith(f'ht3d-{t}-') and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') > since for r in rels):
             continue
         if not (ROOT / 'scripts' / 'ht3d' / f'{t}.json').is_file() or not (ROOT / 'motion_modal' / 'scenes' / f'{t}.py').is_file():
             print('skip, script or scene missing:', t); continue
