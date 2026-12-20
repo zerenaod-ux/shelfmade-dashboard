@@ -26,7 +26,7 @@ on:
         description: '1 = strong open on, 0 = off, empty = systems/shelfmade/rules.yml strong_open (first picture finished and the claim in big words at frame 1)'
         default: ''
       voice:
-        description: 'edge = Microsoft Andrew (parked 2026-12-19), kokoro = the How It Ticks voice. Empty = the daily default'
+        description: 'edge = Microsoft Andrew (the daily default again since 2026-12-20), kokoro = Bella (parked for ShelfMade). Empty = the daily default'
         default: ''
 permissions:
   contents: write
@@ -75,7 +75,12 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           CE_VOICE_ENGINE: edge
-          WB_VOICE_ENGINE: ${{ inputs.voice || 'kokoro' }}   # owner 2026-12-19 11:39 AM CT: Bella (the How It Ticks voice) is PERMANENT for ShelfMade, 'make sure it doesn't change every time'. Test build 50518616208 checked first: 45.3 s, -16.6 LUFS, Bella. 'edge' = the parked Microsoft Andrew voice, also the automatic fallback
+          # 2026-12-20 1:51 PM CT owner: back to Andrew ("Bella is very not interesting, Andrew is more interesting"), keep
+          # Bella's energy rules. This REVERSES the Dec 19 11:39 AM CT 'Bella permanent' decision. Bella = WB_VOICE_ENGINE kokoro,
+          # parked, also the automatic fallback. Rate +20% (was +14%) and Bella's brightness chain on Andrew; loudness -14 LUFS.
+          WB_VOICE_ENGINE: ${{ inputs.voice || 'edge' }}
+          WB_EDGE_RATE: '20'
+          WB_EDGE_FX: '1'
           WB_STRONG_OPEN: ${{ inputs.strong }}   # 2026-12-20 strong open; empty = the rule in systems/shelfmade/rules.yml
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}

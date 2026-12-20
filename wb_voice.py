@@ -7,7 +7,12 @@ import numpy as np
 
 SR = 24000
 VOICES = ['en-US-AndrewMultilingualNeural', 'en-US-AndrewNeural', 'en-US-GuyNeural', 'en-US-JennyNeural']
-BASE_RATE = 14   # percent faster than normal: energetic, fast, still clear
+import os as _os
+BASE_RATE = int(_os.environ.get('WB_EDGE_RATE', '14'))   # percent faster than normal. Was 14 until 2026-12-20; raised with the
+# return to Andrew (owner 1:51 PM CT Dec 20: Bella "is very not interesting, Andrew is more interesting", keep the energy
+# rules we gave Bella). Target pace = Bella's measured 0.29-0.32 s a word. Measured value is written in shelfmade/rules.yml.
+E_FX = _os.environ.get('WB_EDGE_FX', '0') == '1'   # 2026-12-20: Bella's brightness chain (K_FX below) on Andrew. ShelfMade's workflow turns it on;
+# defaults stay as before so whiteboard-video.yml (the other user of this file) does not change
 ORDER = re.compile(r"^(start|stop|do|don't|pick|try|move|open|set|write|put|make|keep|save|take|use|check|look|ask|tell|give|go|build|plan|cut|skip|never|always|remember|imagine|picture|think)\b", re.I)
 
 
@@ -52,9 +57,11 @@ def _say(text, voice, pr):
 
 # ---- 2026-12-19: the How It Ticks voice for ShelfMade (owner: "can you make shelfmade to use the same as well the voice").
 # Same recipe as tools/ht3d_voice.py: Kokoro af_bella (first pick that morning was am_adam 65% + am_fenrir 35%), speed 0.90, pitch up 3%, presence lift, light
-# compression. Free, runs on the job's own CPU. Switch: WB_VOICE_ENGINE=kokoro. The Microsoft Andrew voice above is
-# PARKED, not deleted: WB_VOICE_ENGINE=edge brings it back, and it is also the automatic fallback if Kokoro fails, so
-# the daily video is never lost to a voice problem.
+# compression. Free, runs on the job's own CPU. Switch: WB_VOICE_ENGINE=kokoro.
+# 2026-12-20 REVERSED for ShelfMade: owner 1:51 PM CT, Bella "is very not interesting, Andrew is more interesting".
+# ShelfMade is back on the Microsoft Andrew voice above, with Bella's energy (faster rate, the same brightness chain,
+# -14 LUFS). Bella is now PARKED for ShelfMade, not deleted: WB_VOICE_ENGINE=kokoro brings it back, and it is the
+# automatic fallback when the Microsoft service fails.
 # One real difference: Microsoft's voice reports when each word is spoken; Kokoro does not. Word times here are
 # ESTIMATED inside each sentence from word length (sentence start and end are exact). The drawing follows these times.
 K_BASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/'
@@ -126,6 +133,17 @@ def run_kokoro(panels, work):
     return timings, wavs
 
 
+def _energy(pcm):
+    """Bella's treatment on Andrew: pitch up 3% with the length kept (so word times stay true), presence lift, light
+    compression. Same chain as K_FX / tools/ht3d_voice.py FX_CHAIN."""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-af', K_FX,
+                        '-ar', str(SR), '-ac', '1', '-f', 's16le', 'pipe:1'], input=pcm.astype('<i2').tobytes(), capture_output=True)
+    if r.returncode or not r.stdout: return pcm
+    out = np.frombuffer(r.stdout, np.int16)
+    peak = max(1, int(np.abs(out).max()))
+    return np.clip(out.astype(np.float32) * min(1.0, 0.89 * 32767.0 / peak), -32767, 32767).astype(np.int16) if peak > 29000 else out
+
+
 def pick_voice():
     import os, time
     if os.environ.get('WB_VOICE'): return os.environ['WB_VOICE']
@@ -143,13 +161,20 @@ def run(panels, work, voice=None):
     if os.environ.get('WB_VOICE_ENGINE', 'edge') == 'kokoro' and not voice:
         try: return run_kokoro(panels, work)
         except Exception as e: print('KOKORO VOICE FAILED, using the parked Microsoft voice for this video:', str(e)[:200], flush=True)
-    work = Path(work); voice = voice or pick_voice(); print('voice:', voice, flush=True)
+    work = Path(work)
+    if not voice:
+        try: voice = pick_voice()
+        except Exception as e:   # 2026-12-20: Bella (Kokoro) is now the PARKED fallback for ShelfMade, so a dead Microsoft service never loses the day's video
+            print('MICROSOFT VOICE FAILED, using the parked Bella voice for this video:', str(e)[:200], flush=True)
+            return run_kokoro(panels, work)
+    print('voice:', voice, '| rate +%d%% | energy fx %s' % (BASE_RATE, 'on' if E_FX else 'off'), flush=True)
     timings, wavs = [], []
     for pi, p in enumerate(panels):
         sents = [s['say'] for s in p['sentences']]; chunks, tokens, t = [], [], 0.0
         for i, s in enumerate(sents):
             rate, pitch, vol, pause = prosody(s, i, len(sents), pi == 0)
             mp3, words = _say(s, voice, (rate, pitch, vol)); pcm = _pcm(mp3)
+            if E_FX: pcm = _energy(pcm)
             for w, a, b in words: tokens.append({'text': w, 'start': t + a, 'end': t + b})
             gap = np.zeros(int(pause * SR), np.int16); chunks += [pcm, gap]; t += len(pcm) / SR + pause
         data = np.concatenate(chunks) if chunks else np.zeros(SR, np.int16)
