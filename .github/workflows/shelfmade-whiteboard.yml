@@ -111,6 +111,9 @@ jobs:
           [ "${{ github.event.inputs.test }}" = "true" ] && TAG="wbtest-$TAG"
           if ls out/clipzip/*.zip >/dev/null 2>&1; then CT="${TAG/full-wb-/shorts-wb-}-clip"; gh release create "$CT" out/clipzip/*.zip --title "ShelfMade whiteboard clip ${{ github.run_id }}" --notes "Extra Short cut from the long video."; fi
           gh release create "$TAG" out/sm-wb-*.zip --title "ShelfMade whiteboard $JOB ${{ github.run_id }}" --notes "Built automatically in the whiteboard style. Review before posting."
+          # 2026-12-20: a TEST build is never posted, so it must not mark its book as used (test 50634274949 wrote two
+          # history entries at 14:00 UTC for Shorts that were never posted, so those topics would be skipped later).
+          [ "${{ github.event.inputs.test }}" = "true" ] && { echo "test build: topic history not saved"; exit 0; }
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
           # 2026-12-10: short1, short2 and long run side by side and all edit this list, so a rebase
           # conflicted and history entries were lost (topics could repeat). Now: keep this job's new
