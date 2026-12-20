@@ -49,6 +49,7 @@ BRANDS = {
                   'state': 'data/doodles/yt-api-state.json', 'slots': ((12, 0), (21, 0)),
                   'tail': '\n\n#animationdoodles #comedy #cartoon #Shorts'},
 }
+NEW_ONLY = ('mindlore', 'shelfmade')   # owner 2026-12-19: only the new creative look is posted on these two channels
 BRAND = os.environ.get('BRAND', 'mindlore')
 if BRAND not in BRANDS:
     raise SystemExit('unknown BRAND %r, expected one of %s' % (BRAND, sorted(BRANDS)))
@@ -129,7 +130,18 @@ def waiting():
             ct = set(json.loads(Path('data/mindlore/creative-titles.json').read_text()))
         except Exception:
             ct = set()
-    out.sort(key=lambda i: not (i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct))
+    new = lambda i: i.get('style') == 'creative' or str(i.get('title', '')).strip() in ct
+    out.sort(key=lambda i: not new(i))
+    # 2026-12-19 7:31 PM CT, owner by voice, about ShelfMade (he had said the same for MindLore that morning): "Park them
+    # somewhere that they cannot be scheduled and posted automatically ... we'll just focus on the new style since the
+    # new style is only working." Until now old-style videos were only sorted BEHIND the new ones, so they were booked
+    # as soon as the new ones ran out (ShelfMade had 13 old-style bookings to Dec 25 and 5 new-style waiting). Now a
+    # brand in NEW_ONLY never books an old-style video here. Nothing is deleted: they stay approved in the record and
+    # are listed in every run. To bring old-style back for a brand, take it out of NEW_ONLY.
+    if BRAND in NEW_ONLY:
+        old = [i for i in out if not new(i)]
+        if old: print('NEW STYLE ONLY (%s): %d old-style approved videos are kept off the schedule: %s' % (BRAND, len(old), ', '.join(str(i.get('id')) for i in old)[:400]))
+        out = [i for i in out if new(i)]
     return out
 
 
