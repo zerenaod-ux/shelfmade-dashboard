@@ -147,7 +147,9 @@ def plan(story):
     # answer, with a bar that fills toward the moment the last line (the answer) starts, and pops THE ANSWER there.
     # Words are fixed (nothing new is claimed). Switch: hold_on() below.
     if cfg.get('look') == 'v4' and hold_on():
-        cfg['hold'] = {'ask': 'Stay for the answer', 'pay': 'THE ANSWER', 't0': 4.2, 't1': 9.6, 'pay_line': last}
+        form = cfg.get('hook', {}).get('form') or hook_form(sents[0])   # the words match the hook: a struck belief, a question, or a plain scene
+        ask = {'myth': "See why that's wrong", 'question': 'Stay for the answer'}.get(form, 'Stay for the twist')
+        cfg['hold'] = {'ask': ask, 'pay': {'myth': 'HERE IS WHY'}.get(form, 'THE ANSWER'), 't0': 4.2, 't1': 9.6, 'pay_line': last}
     # the hook's two shots are one sentence: keep the pause between them very short
     if h == 2: cfg['gaps'][0] = 0.08
     return cfg
