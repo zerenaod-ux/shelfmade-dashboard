@@ -104,6 +104,20 @@ def render(sc, tl, update):
     print('RENDER_SECONDS', round(time.time() - t0, 1), 'FRAMES', len(frames), flush=True)
 
 
+# 2026-12-20: sound EVENTS a scene can place by time, for sounds no part's own motion can make (the tape measure's hook
+# clicking on its rivets, the blade snapping when it flops). tools/ht3d_parts_foley.py plays them. QUIET names part
+# groups that must make no sound of their own (the tape's hook matched 'hook' -> a velcro rip, wrong for a tape).
+SFX = []; QUIET = []
+
+
+def sfx(t, kind, level=1., dur=0.):
+    SFX.append({'t': round(float(t), 3), 'kind': kind, 'level': float(level), 'dur': float(dur)})
+
+
+def quiet(*names):
+    QUIET.extend(names)
+
+
 def record_motion(sc, tl, update, fps, end, out):
     """Write OUT/motion.json: for every part that moves on its own (not the camera, lights or people; a child that only rides
     on its parent stays still in its own local transform), its local position and rotation each frame, plus its name, so the
@@ -122,8 +136,8 @@ def record_motion(sc, tl, update, fps, end, out):
     moving = {k for k, v in rec.items() if v and moves(v)}
     own = {k: v for k, v in rec.items() if k in moving}
     path = os.path.join(out, 'motion.json')
-    json.dump({'fps': fps, 'seconds': end, 'parts': own}, open(path, 'w'))
-    print('MOTION parts', len(own), 'of', len(objs), '->', path, flush=True)
+    json.dump({'fps': fps, 'seconds': end, 'parts': own, 'events': SFX, 'quiet': QUIET}, open(path, 'w'))
+    print('MOTION parts', len(own), 'of', len(objs), 'events', len(SFX), 'quiet', QUIET, '->', path, flush=True)
 
 
 # ---------- 2026-12-14 second batch: softer studio, see-through parts, slow motion, moving cameras ----------

@@ -64,9 +64,33 @@ def add(out, i, s):
 def lowpass(x, k): return np.convolve(x, np.ones(k) / k, 'same')
 
 
+def event(kd, rng, dur):
+    """2026-12-20: one placed sound (motion.json 'events', put there by the scene with sfx()). Free, numpy only.
+    click: a small steel part landing on its stop (the tape measure's hook on its rivets); snap: a steel blade buckling
+    (a sharp crack and a short ring); tap: a hard part touching a wall; zip: steel sliding out or in for dur seconds."""
+    if kd == 'click':
+        a = burst(int(.03 * SR), 3400, .003, rng, .55); b = burst(int(.04 * SR), 1700, .006, rng, .3)
+        s = np.zeros(int(.05 * SR)); s[:len(a)] += a; s[int(.008 * SR):int(.008 * SR) + len(b)] += .6 * b[:len(s) - int(.008 * SR)]; return s
+    if kd == 'snap':
+        crack = burst(int(.05 * SR), 2400, .006, rng, .8); ring = burst(int(.5 * SR), 620, .12, rng, .04) * .55
+        thud = burst(int(.15 * SR), 110, .04, rng, .2) * .7; s = ring.copy(); s[:len(crack)] += crack; s[:len(thud)] += thud; return s
+    if kd == 'tap': return burst(int(.12 * SR), 900, .015, rng, .5)
+    if kd == 'zip':
+        m = int(max(.1, dur) * SR); x = rng.standard_normal(m) - lowpass(rng.standard_normal(m), 8)
+        return x * .35 * np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (.05 * SR))
+    return burst(int(.05 * SR), 1200, .008, rng, .5)
+
+
 def render(motion, n):
     fps = motion['fps']; out = np.zeros(n); rng = np.random.default_rng(7); report = []
+    quiet = set(motion.get('quiet') or [])
+    evs = motion.get('events') or []
+    if evs:
+        ev = np.zeros(n)
+        for e in evs: add(ev, int(e['t'] * SR), event(e['kind'], rng, e.get('dur', 0)) * e.get('level', 1))
+        out += ev / (float(np.abs(ev).max()) or 1) * .95; report.append(f'events={len(evs)}')
     for gi, (gname, arrs) in enumerate(sorted(groups(motion['parts']).items())):
+        if gname in quiet: report.append(f'{gname}=quiet'); continue
         sp = speed(arrs, fps); vmax = float(sp.max())
         if vmax < 1e-4: continue
         kd = kind(gname)

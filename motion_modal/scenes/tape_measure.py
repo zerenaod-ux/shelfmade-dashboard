@@ -50,6 +50,35 @@ cone('pencil_tip', (33.6, -9.6, .45), .42, .04, 1.6, WORK, rot=(0, math.radians(
 box('square_a', (-48, 20, .25), (22, 3.2, .5), STEEL, .05, 0, rot=(0, 0, math.radians(-18)))
 box('square_b', (-56, 27, .25), (3.2, 16, .5), STEEL, .05, 0, rot=(0, 0, math.radians(-18)))
 
+# 2026-12-20: a RICHER workshop (owner gave render 4 8/10; one of the last points: "the place: more colour and things in
+# the background, less plain brown"). A light pegboard with colourful tools, a second shelf of paint cans, a plant, a warm
+# lamp, a cool window, a clamp and a rag. All static scenery, kept away from the path of the blade and the cameras.
+PEG = mat('pegboard', (.88, .86, .8), .8, bump=.2)
+box('pegboard', (-22, 59, 72), (96, 1.2, 56), PEG, .1, 1)
+for k, (x, c) in enumerate(((-62, (.8, .1, .06)), (-56, (.06, .25, .8)), (-50, (.95, .7, .05)), (-44, (.1, .55, .2)))):
+    cyl('driver_grip%d' % k, (x, 57.6, 80), 1.3, 8, plastic('drv%d' % k, c), verts=24, bevel=.2)
+    cyl('driver_shaft%d' % k, (x, 57.6, 72), .35, 9, STEEL, verts=12)
+cyl('hammer_shaft', (-30, 57.6, 72), 1.1, 26, PLANK, verts=24, bevel=.2); box('hammer_top', (-30, 57.4, 86), (11, 2.6, 3.2), DARK, .3, 1)
+for k, (x, h) in enumerate(((-18, 18), (-13, 22), (-8, 26))):
+    box('wrench%d' % k, (x, 57.8, 78 - h / 2 + 8), (2.2, .8, h), STEEL, .3, 1)
+box('saw_blade', (10, 57.8, 74), (26, .4, 11), STEEL, .05, 0, rot=(0, math.radians(-8), 0)); box('saw_grip', (26, 57.6, 75), (7, 2.4, 9), REDP, .6, 2)
+box('shelf_b', (78, 56, 62), (60, 8, 1.6), PLANK, .2, 1)
+for k, (x, c) in enumerate(((58, (.08, .3, .85)), (68, (.95, .45, .05)), (78, (.92, .92, .9)), (88, (.15, .6, .35)))):
+    cyl('paint_can%d' % k, (x, 56, 67.6), 4, 9.6, brushed('can%d' % k, (.75, .76, .78), .3), verts=48)
+    cyl('paint_label%d' % k, (x, 56, 67), 4.06, 5, plastic('lab%d' % k, c), verts=48)
+cyl('plant_pot', (100, 56, 39), 3.4, 7, mat('terracotta', (.7, .3, .15), .7), verts=32, bevel=.3)
+LEAF = mat('leaf', (.12, .5, .12), .5, coat=.3)
+for k, (dx, dz, r) in enumerate(((0, 6, 4), (-2.6, 8.5, 3), (2.8, 8, 3.2), (0, 10.5, 2.6))):
+    o = ball('plant_leaf%d' % k, LEAF, 24, r); o.location = (100 + dx, 56, 39 + dz)
+cyl('lamp_base', (-78, 34, 1), 6, 2, DARK, verts=48, bevel=.3); cyl('lamp_stem', (-78, 34, 15), .8, 28, DARK, verts=16)
+cone('lamp_shade', (-72, 30, 29), 6, 2.5, 8, mat('lamp_metal', (.05, .35, .3), .35, coat=.5), rot=(math.radians(-35), math.radians(30), 0))
+o = ball('lamp_bulb', mat('lamp_glow', (1., .75, .4), .3, emit=6.), 24, 2.2); o.location = (-71, 29, 26.5)
+bpy.ops.object.light_add(type='POINT', location=(-70, 27, 24)); bpy.context.object.data.energy = 9000; bpy.context.object.data.color = (1., .7, .4); bpy.context.object.name = 'lamp_light'
+prim('plane', 'window_glow', (-119, 10, 78), (28, 22, 1), mat('window', (.75, .88, 1.), .5, emit=2.5), rot=(math.radians(90), 0, math.radians(90)))
+box('clamp_bar', (60, 30, 6), (2, 2, 12), STEEL, .1, 0); box('clamp_jaw_a', (63, 30, 11), (6, 3, 2), mat('clamp_orange', (1., .4, .03), .4, coat=.3), .3, 1)
+box('clamp_jaw_b', (63, 30, 1.2), (6, 3, 2), mat('clamp_orange2', (1., .4, .03), .4, coat=.3), .3, 1)
+box('rag', (-66, -12, .4), (16, 11, .8), mat('rag', (.75, .1, .12), .95, bump=.4), .3, 2, rot=(0, 0, math.radians(20)))
+
 ZB = 2.2                    # height of the blade above the bench
 MX = -18.                   # the mouth of the case: where the blade comes out
 XE = 24.                    # the edge we measure to (end of the workpiece, and later the face of the wall)
@@ -252,12 +281,14 @@ SHOTS = {
     # frame 1: the hook, big, already sliding in and out, the camera already travelling; then the hand and the workshop
     'wiggle': two('wiggle', .42, ((11.4, -5.2, 5.6), (10.4, -4.0, 4.8), HT, HT, 70, 82),
                   ((24.8, -21, 9.4), (18.8, -16, 6.9), (-3.7, 0, 3.4), (-2.2, 0, 3.0), 32, 36)),
-    'strip': shot(at, 'strip', (-10, -11, 16), (-6, -8, 11.5), (-7, 0, ZB), 48, 56),   # closer since 2026-12-19: the strip was a thin line in a wide empty frame
+    # 2026-12-20: low along the strip toward the workshop (render 4: seen from above, the strip read as a flat grey band)
+    'strip': shot(at, 'strip', (11, -3.6, 4.2), (8, -3.0, 3.6), (-6, 0, ZB), 38, 44),
     'fail_flop': shot(at, 'fail_flop', (17, -27, 8.5), (13, -20, 6), (9, 0, 1.4), 36, 42),
     'curve': two('curve', .5, ((30, -9, 6), (24, -15, 8), (15, 0, ZB), (14, 0, ZB), 40, 44),
                  ((37, -3.2, 5.2), (33.5, -2.2, 4.4), (16, 0, ZB + .1), (16, 0, ZB + .1), 50, 56)),   # then straight down the gutter
-    'fail_long': two('fail_long', .55, ((22, -10, 4.5), (50, -13, 6), (24, 0, ZB), (52, 0, ZB - .5), 34, 32),
-                     ((120, -60, 34), (132, -74, 42), (44, 0, 1), (44, 0, 1), 26, 24)),
+    # 2026-12-20: the tip runs AT the lens, then a lower wide shot with the workshop behind (render 4: a thin line on empty bench)
+    'fail_long': two('fail_long', .55, ((58, -6, 8), (104, -8, 11), (30, 0, ZB), (74, 0, ZB), 40, 36),
+                     ((100, -42, 20), (110, -50, 25), (45, 8, 6), (45, 8, 6), 28, 26)),
     'spring': two('spring', .46, ((-21.2, -30, 8), (-21.2, -22, 6.2), (-21.2, 0, ZB + 2.9), (-21.2, 0, ZB + 2.9), 55, 60),
                   ((4, -21, 8.5), (-3, -16, 6.5), (-15, 0, ZB + 1.8), (-15, 0, ZB + 1.6), 36, 42)),   # closer since 2026-12-19: case and blade were small in an empty bench
     'hook': two('hook', .45, ((17.5, -8, 4.6), (16.5, -7, 4.2), (11.6, 0, ZB - .2), (11.6, 0, ZB - .2), 60, 72),
@@ -326,6 +357,29 @@ def update(t):
     move_cam(cam, tgt, PLAN, SHOTS, t)
     if os.environ.get('DEBUGCAM'):                                  # look checks only: 'x,y,z,lx,ly,lz,lens'
         v = [float(x) for x in os.environ['DEBUGCAM'].split(',')]; cam.location = v[0:3]; tgt.location = v[3:6]; cam.data.lens = v[6]
+
+
+# ---- 2026-12-20: the sounds the motion makes (owner gave render 4 8/10; the last points included "the motion is not
+# heard"). Placed by time with sfx(): a click each time the hook lands on its rivets, a snap when the blade flops, a tap
+# when steel meets the wall, a steel zip when the blade runs out or reels in. The hook's own group sound was a velcro
+# rip (its name matched 'hook'), so it is made quiet; the clicks replace it.
+quiet('hook', 'rivet', 'zero_line')   # rivets ride the hook (they ticked all through), the zero line is a marker
+for t0, t1 in ((0., B['strip'][0]), (B['end'][0], END)):
+    k = 0
+    while True:
+        tc = t0 + (.75 + k) / 2.6; k += 1          # one click a cycle: when the hook is pushed home
+        if tc >= t1 - .05: break
+        sfx(tc, 'click', .55)
+sfx(at('fail_flop', .4), 'snap', 1.)
+sfx(at('fail_long', .05), 'zip', .5, at('fail_long', .8) - at('fail_long', .05))
+sfx(at('spring', .2), 'zip', .6, at('spring', .42) - at('spring', .2))
+sfx(at('spring', .5), 'zip', .4, at('spring', .64) - at('spring', .5))
+sfx(at('spring', .81), 'click', .7)
+sfx(at('spring', .9), 'zip', .4, at('spring', .99) - at('spring', .9))
+sfx(at('hook', .12), 'click', .8)
+sfx(at('fail_hook', .52), 'tap', .8)
+for u in (.36, .74): sfx(at('slide', u), 'tap', .7)
+for u in (.44, .64, .80): sfx(at('slide', u), 'click', 1.)
 
 
 render(sc, TL, update)
