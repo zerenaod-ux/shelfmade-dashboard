@@ -80,9 +80,9 @@ jobs:
           CE_VOICE_ENGINE: edge
           # 2026-12-20 1:51 PM CT owner: back to Andrew ("Bella is very not interesting, Andrew is more interesting"), keep
           # Bella's energy rules. This REVERSES the Dec 19 11:39 AM CT 'Bella permanent' decision. Bella = WB_VOICE_ENGINE kokoro,
-          # parked, also the automatic fallback. Rate +20% (was +14%) and Bella's brightness chain on Andrew; loudness -14 LUFS.
+          # parked, also the automatic fallback. Rate +0% base (Bella's pace; per-sentence energy on top) and Bella's brightness chain on Andrew; loudness -14 LUFS.
           WB_VOICE_ENGINE: ${{ inputs.voice || 'edge' }}
-          WB_EDGE_RATE: '20'
+          WB_EDGE_RATE: '0'   # MEASURED 2026-12-20: +20% gave Andrew 0.24 s a word on How It Ticks (too fast for 40-60 s); +0% is about 0.29, Bella's pace. Per-sentence energy (hook +8, exclaim +8) comes on top
           WB_EDGE_FX: '1'
           FORCED: ${{ github.event.inputs.topics }}
           WB_STRONG_OPEN: ${{ inputs.strong }}   # 2026-12-20 strong open; empty = the rule in systems/shelfmade/rules.yml

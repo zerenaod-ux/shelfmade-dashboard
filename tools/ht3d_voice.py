@@ -35,7 +35,7 @@ VOICE = os.environ.get('HT3D_VOICE', 'af_bella')
 # Microsoft service fails, so a render is never lost to a voice problem.
 ENGINE = os.environ.get('HT3D_ENGINE', 'edge')
 EDGE_VOICES = ('en-US-AndrewMultilingualNeural', 'en-US-AndrewNeural')
-EDGE_RATE = int(os.environ.get('HT3D_EDGE_RATE', '20'))   # percent faster than normal, same as ShelfMade
+EDGE_RATE = int(os.environ.get('HT3D_EDGE_RATE', '0'))   # MEASURED 2026-12-20 run 50672377126: at +20% Andrew spoke 0.24 s a word and 9 of 10 films came out 34-39 s (rule 40-60). +0% = about 0.29 s a word, Bella's measured pace
 SPEED = float(os.environ.get('HT3D_SPEED', '0.90'))   # measured on click_pen with Adam alone: 0.86 = 3.25 words a second, 0.78 = 2.74
 FX = os.environ.get('HT3D_FX', '1') != '0'
 FX_CHAIN = ('asetrate=24000*1.03,aresample=24000,atempo=1/1.03,equalizer=f=3200:t=q:w=1.0:g=3.5,'
