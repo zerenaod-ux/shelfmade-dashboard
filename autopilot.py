@@ -1,7 +1,8 @@
 """AUTOPILOT: owner-away mode. publish/autopilot.json is the single switch (phone page, Health page and laptop Studio all read it).
 python autopilot.py on|off  -> flip the switch;  python autopilot.py run  -> (every 3h) decide open review Issues when ON.
 Rules when ON: checks-ok -> approve (after hold_hours, max cap per channel per day); duplicate title -> skip now; checks-warn -> waits for the owner;
-anything unreviewed > skip_after_hours -> skip. Decisions go through review_decide.py (same path as a manual label)."""
+anything unreviewed > skip_after_hours -> skip.
+2026-12-20: each channel's TRUST LEVEL (publish/trust.json, systems/shared/trust.py) decides first which checks-ok cards it may approve. Decisions go through review_decide.py (same path as a manual label)."""
 import json, os, subprocess, sys, tempfile, datetime, re
 from pathlib import Path
 
@@ -63,6 +64,14 @@ def alert(title, body):
         pass
 
 
+def _trust_ok(brand, kind):
+    try:
+        sys.path.insert(0, str(B)); from systems.shared import trust
+        return trust.auto_ok(brand, kind)
+    except Exception as e:
+        print('trust level not read, today\'s behaviour kept:', str(e)[:100]); return True
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'run'
     c = load()
@@ -106,6 +115,8 @@ def main():
             c['log'] = ([{'t': c['last_run'], 'issue': i['number'], 'act': 'hold', 'why': 'channel paused: publisher failing', 'ok': True}] + c['log'])[:40]
             alert('ALERT: %s paused by autopilot' % brand, 'The %s publisher failed 3 of its last 5 runs, so autopilot stopped approving new videos for it. Check the Health page and the failing workflow.' % brand)   # ALERT_ISSUE
             continue
+        elif 'checks-ok' in names and not _trust_ok(brand, d.get('kind', '')):
+            continue   # TRUST LEVEL (systems/shared/trust.py, publish/trust.json): this channel's level says the owner decides this one
         elif 'checks-ok' in names:
             if c['counts'].get(brand, 0) < c['cap']:
                 act, why = 'approve', 'checks ok'

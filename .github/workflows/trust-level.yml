@@ -1,0 +1,35 @@
+name: trust-level
+# 2026-12-20 E1 TRUST LEVELS (systems/shared/trust.py): the owner sets how much he wants to see per channel.
+# 1 = you approve every video. 2 = Shorts that pass every check go out by themselves; long videos wait for you.
+# 3 = every video that passes every check goes out by itself; you see only failures. New looks always wait for you.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Channel'
+        type: choice
+        options: ['shelfmade', 'mindlore', 'doodles']
+      level:
+        description: '1 = I approve every video, 2 = Shorts by themselves, 3 = only show me failures'
+        type: choice
+        options: ['1', '2', '3']
+permissions:
+  contents: write
+concurrency:
+  group: review-decide
+  cancel-in-progress: false
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {CH: '${{ inputs.channel }}', LV: '${{ inputs.level }}'}
+        run: |
+          python -c "import os,datetime;from systems.shared import trust;d=trust.set_level(os.environ['CH'],os.environ['LV'],datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='minutes'));print('LEVEL SET',os.environ['CH'],os.environ['LV'],d['levels'])"
+          git config user.name 'trust-level'; git config user.email 'bot@users.noreply.github.com'
+          git add publish/trust.json; git diff --cached --quiet && exit 0
+          git commit -qm "trust level: ${CH} ${LV}"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done

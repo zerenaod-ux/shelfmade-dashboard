@@ -29,6 +29,7 @@ EVERY = [('needs-you.yml', 70), ('autopilot.yml', 200), ('ht-yt.yml', 240), ('sy
 # 2026-12-20: ht3d-after.yml starts a How It Ticks film waiting its turn (data/howitticks/render-next.json); its timer is every 30 min.
 JOBS += [('sys-shelfmade-experiment.yml', 15, 47, (0, 3))]   # 2026-12-20 ShelfMade A4 experiment readout, Mon and Thu
 JOBS += [('fire-drill.yml', 15, 7, (6,))]   # 2026-12-20 E3 weekly fire drill, Sundays
+JOBS += [('goal-tracker.yml', 11, 17, None)]   # 2026-12-20 E6
 JOBS += [('ht3d-daily.yml', 8, 23, None), ('ht3d-daily.yml', 20, 23, None), ('ht-learn.yml', 1, 10, None)]
 
 

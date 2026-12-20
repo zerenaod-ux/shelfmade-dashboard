@@ -71,6 +71,15 @@ def first_gap(key, status_cache):
     return min(days) if days else None
 
 
+def _trust_auto(key, title):
+    """2026-12-20 TRUST LEVEL: would autopilot approve this channel's checks-ok card? Long videos are titled 'Review .. FULL'."""
+    try:
+        sys.path.insert(0, str(ROOT)); from systems.shared import trust
+        return trust.auto_ok(key, 'mlfull' if re.search(r'\bFULL\b', title) else '')
+    except Exception:
+        return True
+
+
 def main(out):
     now = datetime.datetime.now(UTC)
     sm_ap = json.loads((ROOT / 'publish/autopilot.json').read_text()) if (ROOT / 'publish/autopilot.json').exists() else {}
@@ -87,6 +96,7 @@ def main(out):
             created = datetime.datetime.fromisoformat(i['createdAt'].replace('Z', '+00:00'))
             style = 'style-test' in names or i['title'].upper().startswith('STYLE TEST')
             owner_only = style or 'kids' in names or 'eri' in names or not ap.get('on')
+            if repo.endswith('shelfmade-dashboard') and key and not _trust_auto(key, i['title']): owner_only = True   # trust level
             flagged = 'checks-ok' not in names
             if not owner_only and not flagged:
                 auto[name] = auto.get(name, 0) + 1   # autopilot approves it after its hold: nothing for the owner

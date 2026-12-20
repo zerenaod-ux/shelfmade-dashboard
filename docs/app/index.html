@@ -346,6 +346,8 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
   <!-- HOME -->
   <section class="tab on" id="t-home">
     <div id="h-needs" class="card" aria-live="polite"><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
+    <div id="h-trust" class="card"><p class="lab">Who decides each channel</p><p class="muted">Loading…</p></div>
+    <div id="h-goals" class="card"><p class="lab">How far to earning on YouTube</p><p class="muted">Loading…</p></div>
     <div id="h-today"></div>
     <div class="tiles">
       <div class="tile"><b id="k-wait">–</b><span>Waiting for you</span></div>
@@ -819,6 +821,32 @@ function loadNeeds(){
     box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')))
   }).catch(function(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'))});
 }
+/* 2026-12-20 E1 TRUST LEVELS: per channel, how much the owner sees (publish/trust.json, systems/shared/trust.py). Read-only here;
+   the change button opens the trust-level workflow (Run workflow: pick channel and level). */
+var TRUST_NAMES={shelfmade:'ShelfMade',mindlore:'MindLore',doodles:'Doodles',howitticks:'How It Ticks',geary:'Geary Town',eri:'Eri-Doodles'};
+function loadTrust(){
+  var box=$('h-trust');if(!box)return;
+  jget(RAW+'publish/trust.json?'+Date.now()).then(function(t){
+    box.textContent='';box.appendChild(el('p','lab','Who decides each channel'));
+    if(!t){box.appendChild(el('p','muted','Could not be read right now.'));return}
+    var mean=t.meaning||{};
+    Object.keys(TRUST_NAMES).forEach(function(k){var lv=String((t.levels||{})[k]||1);
+      var r=el('p','');r.appendChild(el('b','',TRUST_NAMES[k]+': level '+lv+'. '));r.appendChild(el('span','',mean[lv]||''));box.appendChild(r)});
+    box.appendChild(el('p','muted','New looks and videos with a flagged check always wait for you. How It Ticks, Geary Town and Eri-Doodles stay at level 1 for now.'));
+    var a=el('a','btnline','Change a level ↗');a.href='https://github.com/zerenaod-ux/shelfmade-dashboard/actions/workflows/trust-level.yml';a.target='_blank';a.rel='noopener';box.appendChild(a)
+  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','Who decides each channel'));box.appendChild(el('p','muted','Could not be read right now.'))});
+}
+/* 2026-12-20 E6 GOAL TRACKER: per channel, how far from YouTube's earning thresholds (docs/app/status/goals.json, tools/goal_tracker.py, real API numbers). */
+function loadGoals(){
+  var box=$('h-goals');if(!box)return;
+  jget(RAW+'docs/app/status/goals.json?'+Date.now()).then(function(g){
+    box.textContent='';box.appendChild(el('p','lab','How far to earning on YouTube'));
+    if(!g||!g.channels){box.appendChild(el('p','muted','Not measured yet.'));return}
+    g.channels.forEach(function(c){var r=el('p','');r.appendChild(el('b','',c.name+': '));
+      r.appendChild(el('span','',c.line||''));if(c.lever){r.appendChild(document.createElement('br'));r.appendChild(el('span','muted','Fastest lever: '+c.lever))}box.appendChild(r)});
+    box.appendChild(el('p','muted',(g.rule||'')+' Measured '+ago(Date.now()-Date.parse(g.at))+' ago.'))
+  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','How far to earning on YouTube'));box.appendChild(el('p','muted','Not measured yet.'))});
+}
 function loadHome(){
   var box=$('h-chans');box.textContent='';box.appendChild(el('div','skel'));
   var an={};
@@ -832,6 +860,7 @@ function loadHome(){
    .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
   // loadMorning(); 2026-12-17: merged into the Today card (one card, not two)
   loadNeeds();
+  loadTrust();loadGoals();
   apBanner($('h-ap'));
   loadScore();
   updateReviewCounts().then(loadToday,loadToday);

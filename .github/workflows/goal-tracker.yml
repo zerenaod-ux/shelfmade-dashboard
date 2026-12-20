@@ -1,0 +1,31 @@
+name: goal-tracker
+# 2026-12-20 E6: how far each channel is from YouTube's earning thresholds (tools/goal_tracker.py), shown in the app Home.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *'
+permissions:
+  contents: write
+concurrency: {group: goal-tracker, cancel-in-progress: false}
+jobs:
+  goals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
+          YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
+          YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+          YT_REFRESH_TOKEN_GEARY: ${{ secrets.YT_REFRESH_TOKEN_GEARY }}
+        run: python tools/goal_tracker.py docs/app/status/goals.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git config user.name 'goal-tracker'; git config user.email 'bot@users.noreply.github.com'
+          git add -f docs/app/status/goals.json; git diff --cached --quiet && exit 0
+          git commit -qm "goal tracker"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done

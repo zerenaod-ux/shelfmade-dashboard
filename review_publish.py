@@ -258,7 +258,11 @@ def main():
                     seen['issues'].append(out.strip())
                     seen['titles'].append(title)
                     made += 1
-                    if okq and os.environ.get('AUTO_APPROVE_FULL', '1') != '0':
+                    try:   # 2026-12-20 TRUST LEVEL (systems/shared/trust.py): a channel at level 1 or 2 decides its long videos itself
+                        sys.path.insert(0, str(Path(__file__).resolve().parent)); from systems.shared import trust as _trust
+                        _full_ok = _trust.auto_ok(data['brand'], data['kind'])
+                    except Exception: _full_ok = True
+                    if okq and _full_ok and os.environ.get('AUTO_APPROVE_FULL', '1') != '0':
                         try: auto_approve_full(out.strip(), data, d, ml_full)
                         except Exception as e: print('auto-approve full skipped:', str(e)[:120])
                     continue
