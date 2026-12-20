@@ -20,7 +20,7 @@ A Short needs no special endpoint: to YouTube it is a vertical video under three
   LIVE=1      actually upload and schedule
 State: data/mindlore/yt-api-state.json
 """
-import datetime, json, os, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import datetime, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,7 +34,7 @@ BRANDS = {
     'shelfmade': {'channel': 'UCI4dLh_Uz4HrNq7NOetzbxQ', 'token': 'YT_REFRESH_TOKEN_SHELFMADE',
                   'approved': 'publish/approved.json', 'buffer_state': 'publish/state.json',
                   'state': 'data/shelfmade/yt-api-state.json', 'slots': ((12, 0), (21, 0)),
-                  'tail': '\n\n#shelfmade #books #reading #Shorts'},
+                  'tail': '\n\n#shelfmade #books #reading #Shorts', 'lufs': -14.0},
     # 2026-12-18 owner: "yes" to two Doodles videos a day. Doodles was still on Buffer for YouTube and therefore
     # still stuck on ONE post a day by the global DAILY_MAX cap added 2026-12-16 - the cap that came from Buffer
     # refusing a second post on a DIFFERENT channel. MindLore and How It Ticks were moved off Buffer for exactly
@@ -85,6 +85,44 @@ def token():
     return access
 
 
+# LOUDNESS AT THE DOOR (2026-12-20). Owner 2026-12-19: "can you make the speaker Bella for her sound to be a little
+# louder ... it's too low", and then: why only the new ones, why not those already scheduled. The build was moved to
+# -14 LUFS on 2026-12-19 (canvas_whiteboard.py), but a video BUILT before that keeps its old sound for ever, and the
+# approved list holds such videos. So the level is now checked where every Short enters YouTube: a brand with 'lufs'
+# in BRANDS gets each file measured (metric: integrated loudness in LUFS, ffmpeg ebur128) and, when it is more than
+# 0.7 below the target, raised by ONE gain with a limiter. The picture is copied untouched. LAST_LUFS holds
+# (before, after) of the newest upload for the record.
+LUFS_TARGET = C.get('lufs')
+LAST_LUFS = (None, None)
+
+
+def lufs(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-vn', '-af', 'ebur128', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    m = re.findall(r'I:\s+(-?\d+(?:\.\d+)?) LUFS', r.stderr)
+    return float(m[-1]) if m else None
+
+
+def louder(path):
+    """Returns (path to upload, LUFS before, LUFS after). Never blocks an upload: on any problem the file goes up as it is."""
+    if LUFS_TARGET is None or not shutil.which('ffmpeg'):
+        return path, None, None
+    try:
+        before = lufs(path)
+        if before is None or before >= LUFS_TARGET - 0.7:
+            return path, before, before
+        out = Path(path).with_name('louder.mp4')
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(path), '-c:v', 'copy',
+                        '-af', 'volume=%.2fdB,alimiter=limit=0.84:level=false' % (LUFS_TARGET - before),
+                        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)], check=True)
+        after = lufs(out)
+        if after is None or after < before:
+            return path, before, before
+        return out, before, after
+    except Exception as e:
+        print('   loudness step skipped:', str(e)[:120]); return path, None, None
+
+
 def upload(access, url, title, description, publish_at):
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {'privacyStatus': 'private', 'publishAt': publish_at,
@@ -93,6 +131,9 @@ def upload(access, url, title, description, publish_at):
         p = Path(tmp) / 'v.mp4'
         with http(url, headers={'User-Agent': 'ml-yt'}, timeout=600) as r, p.open('wb') as f:
             f.write(r.read())
+        global LAST_LUFS
+        p, _b, _a = louder(p); LAST_LUFS = (_b, _a)
+        if _b is not None: print('   sound: %.1f LUFS as built, %.1f LUFS uploaded (target %.0f)' % (_b, _a, LUFS_TARGET))
         size = p.stat().st_size
         with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
                   json.dumps(meta).encode(),
@@ -251,8 +292,91 @@ def park(access, state, tags):
     print('PARK DONE: %d parked in total, %d still booked' % (len(parked), len(done)))
 
 
+def _hold(access, vid):
+    """Move one video to the holding date (private, off every near slot) and read it back. True when YouTube shows it."""
+    import time as _t
+    hdr = {'Authorization': 'Bearer ' + access}
+    with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
+        items = json.load(r).get('items', [])
+    if not items: return False
+    old = items[0]['status']; new = {'privacyStatus': 'private', 'publishAt': HOLD}
+    for k in ('license', 'embeddable', 'publicStatsViewable', 'selfDeclaredMadeForKids'):
+        if k in old: new[k] = old[k]
+    with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': vid, 'status': new}).encode(),
+              dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r:
+        json.load(r)
+    for _try in range(6):
+        _t.sleep(4)
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
+            back = json.load(r)['items'][0]['status']
+        if back.get('privacyStatus') == 'private' and (back.get('publishAt') or '')[:10] == HOLD[:10]:
+            return True
+    return False
+
+
+def swap_louder(access, state, tags):
+    """SWAP (2026-12-20): replace Shorts that are already SCHEDULED with the same video at the right sound level.
+    YouTube cannot change the sound of an uploaded video, so for each booking still in the future: the same file is
+    raised to the target (louder()), uploaded with the SAME title, text and publish time, and only when YouTube
+    returns the new video is the old one moved to the holding date (parked, private, NOT deleted). The record keeps
+    both: done[tag] is the new video with its measured levels, parked['tag@oldVideo'] is the old one.
+    A booking whose file is already loud enough is left alone. A booking due within 20 minutes is left alone.
+    tags = ['all'] or post ids. Safe to run twice: a swapped booking carries 'lufs_after' and is skipped."""
+    done = state.setdefault('done', {}); parked = state.setdefault('parked', {})
+    ap = {i.get('id'): i for i in json.loads(APPROVED.read_text())['items'] if i.get('platform') == 'youtube'}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    edge = (now + datetime.timedelta(minutes=20)).strftime('%Y-%m-%dT%H:%M:%S')
+    stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    pick = [t for t, v in sorted(done.items(), key=lambda x: x[1].get('due') or '')
+            if (v.get('due') or '') > edge and v.get('video') and (tags == ['all'] or t in tags)]
+    n = 0
+    for tag in pick:
+        rec = done[tag]; item = ap.get(tag)
+        if rec.get('lufs_after') is not None:
+            print('  KEEP %s: already at %.1f LUFS' % (tag, rec['lufs_after'])); continue
+        if not item or not item.get('url'):
+            print('  SKIP %s: no file on the approved list' % tag); continue
+        with tempfile.TemporaryDirectory() as tmp:               # measure first: do not spend an upload on a loud file
+            f = Path(tmp) / 'm.mp4'
+            with http(item['url'], headers={'User-Agent': 'ml-yt'}, timeout=600) as r, f.open('wb') as o: o.write(r.read())
+            was = lufs(f)
+        if was is None:
+            print('  SKIP %s: could not measure the sound' % tag); continue
+        if was >= LUFS_TARGET - 0.7:
+            rec['lufs_before'] = rec['lufs_after'] = was; STATE.write_text(json.dumps(state, indent=1) + '\n')
+            print('  KEEP %s: %.1f LUFS, loud enough' % (tag, was)); continue
+        desc = item.get('text') or item['title']
+        if DESC_TAIL.split()[0].lower() not in desc.lower(): desc += DESC_TAIL
+        res = upload(access, item['url'], item['title'], desc, rec['due'])
+        if not res.get('id'):
+            print('  FAILED %s: no new video returned, the old one stays' % tag); continue
+        oldvid = rec['video']
+        done[tag] = {'video': res['id'], 'due': rec['due'], 'title': rec.get('title') or item['title'], 'by': 'youtube-api',
+                     'lufs_before': LAST_LUFS[0], 'lufs_after': LAST_LUFS[1], 'replaces': oldvid, 'swapped_at': stamp}
+        parked['%s@%s' % (tag, oldvid)] = dict(rec, was_due=rec.get('due'), parked_at=stamp, holding_publishAt=HOLD,
+                                               why='2026-12-20: replaced by the louder upload %s (owner: Bella too low)' % res['id'],
+                                               hold_confirmed=False)
+        parked['%s@%s' % (tag, oldvid)].pop('due', None)
+        STATE.write_text(json.dumps(state, indent=1) + '\n')    # remember at once: two videos now hold one slot
+        ok = _hold(access, oldvid)
+        parked['%s@%s' % (tag, oldvid)]['hold_confirmed'] = ok
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
+        n += 1
+        print('  %s %s  new %s (%.1f -> %.1f LUFS)  old %s %s' % ('SWAPPED' if ok else 'SWAPPED BUT OLD ONE STILL ON ITS SLOT', tag, res['id'],
+              LAST_LUFS[0] or 0, LAST_LUFS[1] or 0, oldvid, 'parked' if ok else 'NOT parked'))
+    # an old video whose move to the holding date was not confirmed is tried again on every run
+    for k, v in parked.items():
+        if v.get('hold_confirmed') is False and v.get('video'):
+            v['hold_confirmed'] = _hold(access, v['video']); STATE.write_text(json.dumps(state, indent=1) + '\n')
+            print('  retry park %s: %s' % (k, 'parked' if v['hold_confirmed'] else 'STILL NOT parked'))
+    print('SWAP DONE: %d replaced' % n)
+
+
 def main():
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
+    if os.environ.get('SWAP', '').strip():
+        if LUFS_TARGET is None: raise SystemExit('no sound target for brand %s' % BRAND)
+        swap_louder(token(), state, [t.strip() for t in os.environ['SWAP'].split(',') if t.strip()]); return
     if os.environ.get('PARK', '').strip():
         park(token(), state, [t.strip() for t in os.environ['PARK'].split(',') if t.strip()]); return
     if os.environ.get('VERIFY') == '1':
@@ -278,6 +402,7 @@ def main():
             continue
         res = upload(access, item['url'], title, desc, due)
         state.setdefault('done', {})[tag] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
+        if LAST_LUFS[0] is not None: state['done'][tag].update(lufs_before=LAST_LUFS[0], lufs_after=LAST_LUFS[1])
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('   SCHEDULED https://youtu.be/%s' % res.get('id'))

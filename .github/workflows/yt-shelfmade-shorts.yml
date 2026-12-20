@@ -11,11 +11,16 @@ on:
     paths: ['publish/approved.json']
   schedule:
     - cron: '45 13 * * *'   # once a day, safety net only
+    - cron: '50 1,7,19 * * *'   # 2026-12-20: three more passes. Approvals are pushed by a bot, and a bot push does not start this job, so a video approved after 13:45 UTC used to wait a day. Each pass is idempotent.
   workflow_dispatch:
     inputs:
-      live: {description: '1 = upload and schedule (default is a dry run)', default: '0'}
+      # 2026-12-20: default was '0' (dry run). kick.py restarts a dropped timer with a plain dispatch, which carries the
+      # DEFAULT, so every restart of this job was a dry run that booked nothing. Since this day this job is also the
+      # ONLY path that books ShelfMade Shorts on YouTube, so a restart must book. 0 = dry run, by hand.
+      live: {description: '1 = upload and schedule, 0 = dry run', default: '1'}
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
       park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
+      swap: {description: 'all, or comma-separated post ids: replace scheduled Shorts with the same video at -14 LUFS (old one parked)', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-shelfmade-shorts, cancel-in-progress: false}
 jobs:
@@ -26,6 +31,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - name: ffmpeg for the sound level check
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -36,6 +43,7 @@ jobs:
           # dispatch still defaults to a dry run.
           LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '0' }}
           PARK: ${{ inputs.park || '' }}
+          SWAP: ${{ inputs.swap || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: shelfmade
         run: python3 tools/yt_direct.py

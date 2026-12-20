@@ -22,7 +22,9 @@ live_engine: whiteboard         # shelfmade-whiteboard.yml; wb_build.py, canvas_
 live_look: hook_open, creative  # shelfmade-whiteboard.yml WB_HOOK_OPEN and WB_CREATIVE, Shorts only
 topic: classic_books            # shelfmade-whiteboard.yml WB_BOOKS=1; wb_auto.py pick_book()
 shorts_built_per_day: 2         # shelfmade-whiteboard.yml matrix short1, short2
-youtube_booking_paths: youtube-api, buffer   # both live: yt-shelfmade-shorts (API) and publisher (Buffer, 1 YouTube post a day)
+youtube_booking_paths: youtube-api       # since 2026-12-20 only yt-shelfmade-shorts (API); Buffer keeps Instagram and TikTok (posting-slots.json youtube_direct_only)
+loudness_checked_at_upload: true         # 2026-12-20: tools/yt_direct.py louder(); metric integrated LUFS (ffmpeg ebur128); raised when more than 0.7 below target
+new_style_only_buffer: true              # 2026-12-20: publisher.py reads posting-slots.json new_style_only; old look never handed to Buffer
 youtube_api_bookings_ahead_max: 14       # tools/yt_direct.py AHEAD
 youtube_category: 27            # tools/yt_direct.py upload()
 status_days_shown: 4            # status.py prints today and the next three days (Chicago time)

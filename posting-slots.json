@@ -20,5 +20,9 @@
    "18:00"
   ]
  },
- "buffer_queue_limit": 10
+ "buffer_queue_limit": 10,
+ "new_style_only": true,
+ "new_style_only_note": "2026-12-20: owner 2026-12-19 7:31 PM CT, old look parked. publisher.py never hands an old-style ShelfMade video to Buffer (YouTube, Instagram, TikTok). false brings the old look back.",
+ "youtube_direct_only": true,
+ "youtube_direct_only_note": "2026-12-20: ShelfMade YouTube Shorts are booked only by tools/yt_direct.py (two slots a day, sound raised to -14 LUFS at upload). Buffer allows one YouTube post a day and had taken gh633, gh651, gh662 for itself, with the quiet sound; those three stay with Buffer. Buffer keeps Instagram and TikTok."
 }

@@ -20,7 +20,7 @@ JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=dai
 # 2026-12-19: jobs that run every few hours, not at one time of day. How It Ticks had no entry at all: its booking job
 # ht-yt ran 3 to 4 times a day against 8 written (Dec 17 to 19), and the new Doodles status job missed its second
 # timer run the day it was made. If the newest run (any result) is older than the gap, start one.
-EVERY = [('ht-yt.yml', 240), ('sys-doodles-status.yml', 240), ('sys-shelfmade-status.yml', 240), ('sys-mindlore-status.yml', 240), ('sys-howitticks-status.yml', 240)]   # workflow file, longest allowed gap in minutes
+EVERY = [('ht-yt.yml', 240), ('sys-doodles-status.yml', 240), ('sys-shelfmade-status.yml', 240), ('sys-mindlore-status.yml', 240), ('sys-howitticks-status.yml', 240), ('yt-shelfmade-shorts.yml', 420)]   # workflow file, longest allowed gap in minutes
 JOBS += [('ht3d-daily.yml', 8, 23, None), ('ht3d-daily.yml', 20, 23, None), ('ht-learn.yml', 1, 10, None)]
 
 
