@@ -10,7 +10,8 @@ Metric: YouTube audienceWatchRatio, divided by its value at the start (1.0 = eve
 1.0 on Shorts because the loop replays the start). REPORT ONLY: it changes no rule.
 Result: its OWN branch sys-shelfmade-leaving-map (leaving-map.json, leaving-map.txt). Not known yet (2026-12-20): whether
 the curve is filled for Shorts this young; YouTube needs some views before it returns rows, so young Shorts are skipped.
-Usage: python leaving_map.py OUT_JSON   (needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN_SHELFMADE)"""
+Usage: python leaving_map.py OUT_JSON   (needs YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN_<BRAND>; LM_BRAND picks the brand, default shelfmade.
+2026-12-20: shared with MindLore, see .github/workflows/sys-mindlore-leaving-map.yml)"""
 import json, os, re, sys, statistics, datetime, urllib.request, urllib.parse
 
 MIN_VIEWS = 30            # below this the curve is noise (one viewer moves it by several percent)
@@ -63,7 +64,7 @@ def iso_seconds(d):
 
 def main(out):
     d = urllib.parse.urlencode({'client_id': os.environ['YT_CLIENT_ID'], 'client_secret': os.environ['YT_CLIENT_SECRET'],
-                                'refresh_token': os.environ['YT_REFRESH_TOKEN_SHELFMADE'], 'grant_type': 'refresh_token'}).encode()
+                                'refresh_token': os.environ['YT_REFRESH_TOKEN_' + os.environ.get('LM_BRAND', 'shelfmade').upper()], 'grant_type': 'refresh_token'}).encode()
     tok = json.load(urllib.request.urlopen(urllib.request.Request('https://oauth2.googleapis.com/token', d), timeout=60))['access_token']
     H = {'Authorization': 'Bearer ' + tok}; today = datetime.date.today()
     def get(url, p): return json.load(urllib.request.urlopen(urllib.request.Request(url + '?' + urllib.parse.urlencode(p), headers=H), timeout=60))
@@ -89,7 +90,7 @@ def main(out):
            'min_views': MIN_VIEWS, 'summary': summary(rows), 'shorts': rows}
     open(out, 'w').write(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')
     s = rep['summary']
-    print('SHELFMADE LEAVING MAP | read', rep['read_at'], '| Shorts with a curve:', s.get('shorts', 0))
+    print(os.environ.get('LM_BRAND', 'shelfmade').upper() + ' LEAVING MAP | read', rep['read_at'], '| Shorts with a curve:', s.get('shorts', 0))
     if s.get('shorts'):
         print('  median still watching at 3 s: %d%% | at 95%% of the video: %d%%' % (s['median_kept_3s'] * 100, s['median_kept_end'] * 100))
         print('  where the biggest falls are:', ', '.join('%s %d' % kv for kv in sorted(s['drops_by_zone'].items(), key=lambda kv: -kv[1])))

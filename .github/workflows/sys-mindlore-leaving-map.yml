@@ -1,0 +1,30 @@
+name: sys-mindlore-leaving-map
+# Studio idea A2 for MindLore (2026-12-20, same reader as ShelfMade with LM_BRAND=mindlore): LEAVING-POINT MAP. Where viewers leave each MindLore Short (YouTube retention curve).
+# REPORT ONLY: it changes no rule. Result goes to its OWN branch sys-mindlore-leaving-map. See
+# systems/shelfmade/stations/learn/leaving_map.py.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 16 * * 1,4'   # Monday and Thursday, after the experiment reader
+permissions:
+  contents: write
+concurrency: {group: sys-mindlore-leaving-map, cancel-in-progress: false}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
+          LM_BRAND: mindlore
+        run: |
+          mkdir -p out
+          python systems/shelfmade/stations/learn/leaving_map.py out/leaving-map.json | tee out/leaving-map.txt
+          { echo '```'; cat out/leaving-map.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cd out && git init -q -b sys-mindlore-leaving-map && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "MindLore leaving map $(date -u +%FT%RZ)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-mindlore-leaving-map

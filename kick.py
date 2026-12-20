@@ -16,7 +16,7 @@ JOBS = [  # workflow file, hour UTC, minute, weekdays (Mon=0..Sun=6) or None=dai
     ('radar.yml', 7, 7, None), ('doodles-storybook.yml', 8, 17, None),   # 2026-12-17: was doodles.yml (retired, disabled); the storybook timer was skipped Dec 16 and 7 h late Dec 17
     
     ('shelfmade-whiteboard.yml', 12, 10, None),   # mindlore-2d removed 2026-12-09: long MindLore videos paused (0-1 views each, docs/vidiq/mindlore-2026-12-09.md)
-    ('analytics.yml', 13, 30, None), ('ml-scripts.yml', 7, 30, None), ('ml-scripts.yml', 13, 30, None), ('ml-scripts.yml', 19, 30, None), ('first-comment.yml', 16, 17, None), ('daily-summary.yml', 14, 25, None), ('mindlore-story-short.yml', 13, 40, None), ('learn.yml', 14, 12, (0, 3)), ('sys-shelfmade-leaving-map.yml', 16, 17, (0, 3)),
+    ('analytics.yml', 13, 30, None), ('ml-scripts.yml', 7, 30, None), ('ml-scripts.yml', 13, 30, None), ('ml-scripts.yml', 19, 30, None), ('first-comment.yml', 16, 17, None), ('daily-summary.yml', 14, 25, None), ('mindlore-story-short.yml', 13, 40, None), ('learn.yml', 14, 12, (0, 3)), ('sys-shelfmade-leaving-map.yml', 16, 17, (0, 3)), ('sys-mindlore-leaving-map.yml', 16, 27, (0, 3)),
 ]
 # 2026-12-19: jobs that run every few hours, not at one time of day. How It Ticks had no entry at all: its booking job
 # ht-yt ran 3 to 4 times a day against 8 written (Dec 17 to 19), and the new Doodles status job missed its second
