@@ -108,14 +108,6 @@
    "swapped_from": "Db7C6fYOtfk",
    "voice": "bella"
   },
-  "ce-20261214-1955": {
-   "video": "hf2flTS1zGM",
-   "due": "2026-12-22T18:30:00.000Z",
-   "title": "Why a Bike Clicks When You Coast ⚙",
-   "by": "youtube-api",
-   "swapped_from": "mCrUnWsT6Xg",
-   "voice": "bella"
-  },
   "ce-20261214-2005": {
    "video": "Op6rkKeGaWU",
    "due": "2026-12-22T22:30:00.000Z",
@@ -126,12 +118,6 @@
    "video": "y37JQY4eVcw",
    "due": "2026-12-23T18:30:00.000Z",
    "title": "Why an Elevator Can't Fall ⚙",
-   "by": "youtube-api"
-  },
-  "ce-20261214-1935": {
-   "video": "_T0Hevcir78",
-   "due": "2026-12-23T22:30:00.000Z",
-   "title": "Why Escalator Steps Fold Flat ⚙",
    "by": "youtube-api"
   },
   "ce-20261214-1825": {
@@ -224,6 +210,22 @@
    "parked_at": "2026-12-19",
    "how": "YouTube Studio, set to Private with no publish time, by real clicks; read back from the Studio video list 2026-12-19 20:35 UTC",
    "why": "replaced by hf2flTS1zGM (Bella voice)"
+  },
+  "ce-20261214-1955@hf2flTS1zGM": {
+   "video": "hf2flTS1zGM",
+   "title": "Why a Bike Clicks When You Coast ⚙",
+   "was_due": "2026-12-22T18:30:00.000Z",
+   "parked_at": "2026-12-19",
+   "how": "YouTube Studio, Private with no publish time, real clicks; read back from the Studio list 9:57 PM CT",
+   "why": "owner 2026-12-19 9:46 PM CT: the scene builds a person part (rule of 2026-12-15: no people in How It Ticks)"
+  },
+  "ce-20261214-1935@_T0Hevcir78": {
+   "video": "_T0Hevcir78",
+   "title": "Why Escalator Steps Fold Flat ⚙",
+   "was_due": "2026-12-23T22:30:00.000Z",
+   "parked_at": "2026-12-19",
+   "how": "YouTube Studio, Private with no publish time, real clicks; read back from the Studio list 9:57 PM CT",
+   "why": "owner 2026-12-19 9:46 PM CT: the scene builds a person part (rule of 2026-12-15: no people in How It Ticks)"
   }
  },
  "to_park": {}
