@@ -27,7 +27,7 @@ jobs:
       - name: Lab branch
         run: |
           git clone -q --depth 1 -b sys-howitticks-lab "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" labout 2>/dev/null \
-            || { mkdir labout && cd labout && git init -q -b sys-howitticks-lab; }
+            || ( mkdir labout && cd labout && git init -q -b sys-howitticks-lab )   # 2026-12-20: was { ... cd labout }, which moved the WHOLE step into labout, so the folders below were made in labout/labout and no result was ever saved (runs 50631219215, 50635979231)
           mkdir -p labout/lab/first-viewer labout/lab/openings
       - name: First Viewer
         if: inputs.films != ''
