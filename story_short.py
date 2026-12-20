@@ -190,7 +190,7 @@ def one(llm_call):
         if not bad and not SM and exp != 's12': bad = _ending_bad(d)
         if not bad and lane in LANES and re.search(r'\byou(r)?\b', str(d.get('public_title', '')), re.I): bad = ['the public_title of this lane must not contain You or Your; name the experiment, the people or the thing']
         if not bad:
-            v, rep = story_rules.verify_claims(d); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
+            v, rep = story_rules.verify_claims(d, strict=(BRAND == 'mindlore')); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
         if not bad: break
         print('story_short: attempt %d rejected: %s' % (attempt + 1, bad[:3]), flush=True)
         prompt = base + '\nYour last attempt failed these checks, fix them: ' + '; '.join(bad[:6])

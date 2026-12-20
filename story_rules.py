@@ -1,6 +1,10 @@
 """STRICT STORYTELLING RULES (MindLore + ShelfMade). Every new script, full video or Short, must be told this way.
 The model that writes the script gets RULES text in its prompt; check() then rejects any draft that breaks the rules and the writer retries with the exact complaints.
 verify_claims() asks Wikipedia whether the researchers/groups the script names exist, so an invented study is caught before anything is built.
+verify_claims(d, strict=True) (MindLore, 2026-12-20) goes further: every claim must match a REAL source (a paper in OpenAlex by that author, year +-1,
+sharing the claim's topic words; or for a history fact a Wikipedia article naming the year, the who and the topic), and every number and year said in
+the narration must belong to a matched claim. Reason: a test script said "70% of decisions favor the familiar, Greenwald 1998"; Greenwald is a real
+psychologist, so the name-only check passed it, but no such finding exists.
 
 Reference style (owner-approved):
   "You work 40 hours a week. Ancient humans worked way less than you think. In the 1960s, anthropologist Richard Lee studied the Kalahari !Kung people ... and tracked exactly how
@@ -20,7 +24,7 @@ CORE = (
     '7. NEVER write: welcome, in this video, let\'s dive, delve, in conclusion, subscribe, thanks for watching, stay tuned, without further ado.\n'
     '9. EXPLICIT3 - the FIRST THREE SENTENCES must be shaped like this (copy the shape, not the words): sentence 1 = a plain claim about the viewer with you/your; sentence 2 = the surprise from your chosen angle (a study, a history fact or an everyday habit), using a word like actually, really, years ago, century, then, used to, history or research; sentence 3 = THE FINDING FIRST, then who found it. Lead with the number or the surprising fact and put the researcher and the year AFTER it ("Your focus lasts 8 seconds. Microsoft measured that in 2015." NOT "In 2015, Microsoft researchers measured about 8 seconds of focus."). RETENTION EVIDENCE 2026-12-16: on the most-watched MindLore Short, viewers hold 100 percent or more through the first 4.5 seconds, so the hook works, and then collapse from 55 percent to 23 percent between second 7 and second 12, exactly where the old "In <year>, <researcher>" opening of sentence 3 lands. The best-holding Short on the channel loses only 7 points across that same window. The attribution arriving before the payoff is what loses them, not the hook. Three examples of DIFFERENT angles (never copy their subjects): (A study) "You check your phone 90 times a day. Your attention is not what you think it is. In 2015, Microsoft researchers measured about 8 seconds of focus." (B history) "You drink coffee to wake up. Coffee was once banned in a city. In 1511, officials in Mecca closed the coffeehouses." (C habit) "You hum when you are nervous. That habit is actually calming your body. In 2018, researchers measured about 15 percent lower stress after humming." NEVER use the word "ancient" more than once in a script, and never as the opening angle two videos in a row.\n'
     '10. QUESTIONS - a full video needs at least 3 question sentences (for example "So why do we believe that?", "What did the researchers find?", "Does it still hold today?"), each answered with a fact right after it. A Short needs at least 1. Never use an underscore character anywhere.\n'
-    '8. Return an extra JSON field "claims": [{"claim":"what the study found","who":"researcher or group, e.g. Richard Lee","year":"1966 or 1960s","place":"where"}] with at least 2 real, checkable claims that you actually use in the narration.\n')
+    '8. Return an extra JSON field "claims": [{"claim":"what the study found","who":"researcher or group, e.g. Richard Lee","year":"1966 or 1960s","place":"where"}] with at least 2 real, checkable claims that you actually use in the narration. EVERY number and year you say in the narration must also appear in one of these claims, and each claim must be a real published finding by that researcher in that year: it is checked against a database of published papers.\n')
 SHELF = ('\nSHELFMADE ANGLE: the video is "a book vs today". Open with a claim about the viewer\'s life, then show what the old book said about it and what later research found (named researcher, year, number). '
          'Be fair to the book: say what it got right and where research differs.\n')
 MIND = ('\nMINDLORE ANGLE: a surprising truth about the viewer\'s own life, backed by a named real study, a real history fact (with a year) or an everyday habit explained by research. Pick the angle that fits the topic; the word "ancient" is allowed at most once and is not required.\n')
@@ -109,8 +113,9 @@ def _wiki(query):
     req = urllib.request.Request(url, headers={'User-Agent': 'MindLoreFactCheck/1.0 (public educational channel)'})
     with urllib.request.urlopen(req, timeout=15) as r: return json.loads(r.read().decode('utf-8', 'ignore'))['query']['search']
 
-def verify_claims(d):
+def verify_claims(d, strict=False):
     """Soft fact check: every named researcher/group should turn up on Wikipedia. Returns (problems, report). Network trouble = no verdict (never blocks a build)."""
+    if strict: return verify_strict(d)
     cl = [c for c in (d.get('claims') or []) if isinstance(c, dict)]
     report = []; missing = []; checked = 0
     for c in cl[:5]:
@@ -132,3 +137,85 @@ def evidence_lines(d):
     for c in (d.get('claims') or []):
         if isinstance(c, dict) and c.get('who'): out.append('%s (%s%s): %s' % (c.get('who'), c.get('year', ''), ', ' + c['place'] if c.get('place') else '', str(c.get('claim', ''))[:160]))
     return out
+
+
+# ---- STRICT SOURCE CHECK (MindLore, 2026-12-20) -------------------------------------------------------------------------
+STOPW = set("""about after again also among and another any are around because been before being between both but by came can
+could did does doing down during each even every from further had has have having her here him his how into its itself just
+like made make many more most much must not now off once only other our out over own people participants subjects same she
+should since some such than that the their them then there these they this those through too under until very was were what
+when where which while who whom why will with would you your study studies researchers research found finding findings showed
+show shows percent per cent group groups year years time times asked chose people's than""".split())
+NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])')
+
+def _words(s):
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", str(s).lower()) if w not in STOPW}
+
+def _years(y):
+    y = str(y); m = re.search(r'(1[5-9]\d|20[0-2])(\d)(s?)', y)
+    if not m: return None
+    base = int(m.group(1) + m.group(2))
+    return (base - 1, base + 10) if m.group(3) or re.search(r"\d0s", y) else (base - 1, base + 1)
+
+def _get(url):
+    last = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'MindLoreFactCheck/2.0 (public educational channel)'})
+            with urllib.request.urlopen(req, timeout=20) as r: return json.loads(r.read().decode('utf-8', 'ignore'))
+        except Exception as e: last = e
+    raise last
+
+def _abstract(inv):
+    return ' '.join(inv.keys()) if isinstance(inv, dict) else ''
+
+def _surnames(who):
+    parts = [p for p in re.split(r"\band\b|,|&", str(who)) if p.strip()]
+    out = []
+    for p in parts:
+        w = re.findall(r"[A-Za-z'À-ɏ-]{3,}", p)
+        if w: out.append(w[-1].lower())
+    return out
+
+def match_claim(c, fetch=_get):
+    """Returns (ok, why). A claim matches when a real source carries its who, its year and at least 2 of its topic words."""
+    who = str(c.get('who', '')); yr = _years(c.get('year', '')); topic = _words(c.get('claim', ''))
+    sur = _surnames(who)
+    if not sur or not yr: return False, 'no who or no year'
+    if len(topic) < 2: return False, 'claim text too thin to check'
+    q = ' '.join(sorted(topic)[:6] + sur[:1])
+    url = ('https://api.openalex.org/works?per-page=10&select=title,publication_year,authorships,abstract_inverted_index&search=%s&filter=publication_year:%d-%d'
+           % (urllib.parse.quote(q), yr[0], yr[1]))
+    for w in (fetch(url).get('results') or []):
+        names = ' '.join((a.get('author') or {}).get('display_name', '') + ' ' + ' '.join(i.get('display_name', '') for i in (a.get('institutions') or []))
+                         for a in (w.get('authorships') or [])).lower()
+        if not any(s in names for s in sur): continue
+        shared = topic & _words((w.get('title') or '') + ' ' + _abstract(w.get('abstract_inverted_index')))
+        if len(shared) >= 2: return True, 'paper: %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
+    # history facts and institutions: a Wikipedia article must carry the year, the who and 2 topic words in its snippet or title
+    y0 = str(c.get('year', ''))[:4]
+    wurl = 'https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=5&srsearch=' + urllib.parse.quote('%s %s %s' % (who, y0, ' '.join(sorted(topic)[:4])))
+    for r in ((fetch(wurl).get('query') or {}).get('search') or []):
+        txt = (r.get('title', '') + ' ' + re.sub('<[^>]+>', '', r.get('snippet', ''))).lower()
+        if y0 in txt and any(s in txt for s in sur) and len(topic & _words(txt)) >= 2:
+            return True, 'wikipedia: ' + r.get('title', '')
+    return False, 'no real source carries this who, year and finding'
+
+def verify_strict(d, fetch=_get):
+    cl = [c for c in (d.get('claims') or []) if isinstance(c, dict)]
+    narr = ' '.join(s.get('narration', '') for s in (d.get('sections') or [])) or str(d.get('narration', ''))
+    bad, report, ok_claims = [], [], []
+    if not cl: return ['give the "claims" field with the real source of every finding'], ['no claims']
+    for c in cl[:6]:
+        try: ok, why = match_claim(c, fetch)
+        except Exception as e:
+            return ['the source search could not be reached; no script passes without its sources checked'], ['source search unreachable: %s' % str(e)[:80]]
+        report.append('%s %s: %s' % (c.get('who', ''), c.get('year', ''), ('OK ' if ok else 'NOT MATCHED ') + why))
+        if ok: ok_claims.append(c)
+        else: bad.append('no real source found for "%s" (%s %s); use only findings you are certain of, with the real author and year' % (str(c.get('claim', ''))[:70], c.get('who', ''), c.get('year', '')))
+    good_txt = ' '.join('%s %s' % (c.get('claim', ''), c.get('year', '')) for c in ok_claims)
+    good_nums = set(NUM.findall(good_txt))
+    for n in NUM.findall(narr):
+        if n not in good_nums:
+            bad.append('the number %s in the narration is not in any checked claim; put it in a claim with its real source or remove it' % n); report.append('number %s: no checked source' % n)
+    return bad, report

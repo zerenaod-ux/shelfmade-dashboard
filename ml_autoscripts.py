@@ -339,7 +339,7 @@ def _story_gate(d):
     import story_rules
     bad = story_rules.check(d, 'shelfmade' if SH else 'mindlore')
     if not bad:
-        v, rep = story_rules.verify_claims(d); bad = v
+        v, rep = story_rules.verify_claims(d, strict=not SH); bad = v   # strict source check for MindLore only (2026-12-20)
         print('ml_autoscripts: fact check:', '; '.join(rep) or 'n/a', flush=True)
     return bad
 

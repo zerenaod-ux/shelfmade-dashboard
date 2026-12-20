@@ -1,0 +1,13 @@
+name: sys-mindlore-factcheck
+# 2026-12-20: live proof of the MindLore strict source check (story_rules.verify_strict). The agent workspace cannot reach
+# OpenAlex, so the proof runs here. Goes red if the invented line passes or the true script fails.
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install -q pytest && python -m pytest -q systems/mindlore/tests/test_mindlore_factcheck.py
+      - run: python systems/mindlore/stations/check/fact_proof.py

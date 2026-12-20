@@ -1,0 +1,17 @@
+"""LIVE proof of the strict source check (2026-12-20): runs the real OpenAlex and Wikipedia search on an invented and a true script.
+Exit 1 if the invented one passes or the true one fails."""
+import sys, pathlib, json
+ROOT = pathlib.Path(__file__).resolve().parents[4]; sys.path.insert(0, str(ROOT))
+import story_rules as sr
+INVENTED = {'sections': [{'narration': 'You pick what you know. 70 percent of decisions favor the familiar. Anthony Greenwald showed it in 1998.'}],
+            'claims': [{'claim': '70% of decisions favor the familiar option', 'who': 'Anthony Greenwald', 'year': '1998', 'place': 'University of Washington'}]}
+t = json.load(open(ROOT / 'systems/mindlore/test-stories/st-261220-icewt.json'))
+# the card #700 script, with its first claim also naming the 60 second trial the narration says (in memory only; the card is not touched)
+t['claims'][0]['claim'] = 'Participants held a hand in cold water for 60 seconds, then for 90 seconds whose last 30 seconds were about one degree warmer; about 69 percent chose to repeat the longer trial'
+ok = True
+for name, d in (('INVENTED (must be refused)', INVENTED), ('TRUE ice water script (must pass)', t)):
+    bad, rep = sr.verify_strict(d)
+    print('==', name); [print('  ', r) for r in rep]; [print('   REFUSED:', b) for b in bad]
+    if name.startswith('INVENTED') and not bad: ok = False
+    if name.startswith('TRUE') and bad: ok = False
+print('PROOF', 'PASSED' if ok else 'FAILED'); sys.exit(0 if ok else 1)
