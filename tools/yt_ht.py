@@ -35,7 +35,22 @@ def upload(access, url, title, publish_at=None, description=None):
             'status': {**status, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'v.mp4'
-        with http(url, headers={'User-Agent': 'ht-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
+        # 2026-12-20: the cuckoo clock (approved, run 50673877246) failed here: its jsDelivr URL pins a gh-pages commit that
+        # jsDelivr answered "HTTP 404 Failed to fetch the requested commit", although the file is on gh-pages. So a jsDelivr
+        # URL that fails falls back to the same file on GitHub Pages, then on raw gh-pages.
+        tries = [url]
+        if 'cdn.jsdelivr.net/gh/zerenaod-ux/content-engine' in (url or '') and '/videos/' in url:
+            name = url.split('/videos/', 1)[1]
+            tries += ['https://zerenaod-ux.github.io/content-engine/videos/' + name,
+                      'https://raw.githubusercontent.com/zerenaod-ux/content-engine/gh-pages/videos/' + name]
+        for k, u in enumerate(tries):
+            try:
+                with http(u, headers={'User-Agent': 'ht-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
+                if k: print('VIDEO from fallback', u, flush=True)
+                break
+            except RuntimeError as e:
+                if k == len(tries) - 1: raise
+                print('VIDEO fetch failed, trying the next address:', str(e)[:120], flush=True)
         size = p.stat().st_size
         with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', json.dumps(meta).encode(),
                   {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4',
