@@ -26,6 +26,7 @@ on:
       live: {description: '1 = upload and schedule, 0 = dry run', default: '1'}
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
       park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
+      covers: {description: 'variety guard: all = give every future booking without one a cover that differs from the last covers; or post ids. Read back from YouTube', default: ''}
       why: {description: 'with park: the reason written on the record (default: old style)', default: ''}
       retitle: {description: 'correct a booked title on YouTube: gh695=New Title (several: split with |). Read back from YouTube', default: ''}
       revoice: {description: 'gh672-youtube=<release tag>,... : replace booked Shorts with a new Andrew-voice build of the same idea, same slot (old one parked)', default: ''}
@@ -55,6 +56,7 @@ jobs:
           # dispatch still defaults to a dry run.
           LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '0' }}
           PARK: ${{ inputs.park || '' }}
+          COVERS: ${{ inputs.covers || '' }}
           SWAP: ${{ inputs.swap || '' }}
           REVOICE: ${{ inputs.revoice || '' }}
           GH_TOKEN: ${{ github.token }}

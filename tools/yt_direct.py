@@ -507,8 +507,43 @@ def retitle(access, state, pairs):
             raise SystemExit('RETITLE not confirmed for ' + tag)
 
 
+def covers(access, state, which):
+    """COVERS (2026-12-20, owner: covers must never look alike, Shorts too): give videos already booked here a cover picked
+    by the variety guard, oldest slot first. which = 'all' (every future booking without one) or comma-separated post ids.
+    Reads each cover back from YouTube and says whether YouTube shows the picture that was set (pHash distance)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from systems.shared import variety_guard as vg
+    urls = {(i.get('id') or i.get('tag')): i.get('url') for i in json.loads(APPROVED.read_text())['items']}
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+    done = state.get('done', {}); want = [x.strip() for x in which.split(',')] if which.strip() != 'all' else None
+    todo = sorted([(r.get('due', ''), k) for k, r in done.items() if r.get('video') and (want is None and not r.get('cover') and r.get('due', '') > now or want and k in want)])
+    n = 0
+    for due, tag in todo:
+        rec = done[tag]; url = urls.get(tag) or urls.get(tag.rsplit('-', 1)[0])
+        if not url: print('  COVER skipped %s: no source file in the approved list' % tag); continue
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'v.mp4'
+            with http(url, headers={'User-Agent': 'ml-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
+            got = vg.set_cover(BRAND, access, rec['video'], p, http)
+        if not got: continue
+        rec['cover'] = got; n += 1
+        try:
+            with http('https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + rec['video'], headers={'Authorization': 'Bearer ' + access}) as r:
+                th = json.load(r)['items'][0]['snippet']['thumbnails']
+            shown = (th.get('maxres') or th.get('high') or th.get('medium'))['url']
+            with http(shown, timeout=60) as r: d = vg.ham(vg.phash(r.read()), int(got['hash'], 16))
+            rec['cover']['youtube_shows_distance'] = d
+            print('  COVER %s %s %s  YouTube now shows it: %s (distance %d)' % (tag, rec['video'], due[:16], 'YES' if d <= 8 else 'NO', d))
+        except Exception as e:
+            print('  COVER %s set; read-back failed: %s' % (tag, str(e)[:100]))
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
+    print('COVERS DONE: %d set' % n)
+
+
 def main():
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
+    if os.environ.get('COVERS', '').strip():
+        covers(token(), state, os.environ['COVERS']); return
     if os.environ.get('RETITLE', '').strip():
         retitle(token(), state, [x for x in os.environ['RETITLE'].split('|') if x.strip()]); return
     if os.environ.get('REVOICE', '').strip():
