@@ -39,3 +39,5 @@ strong_open: short1             # 2026-12-20 A/B TEST, real numbers decide. ON f
 first_viewer: report_only       # idea A3, 2026-12-20: stations/check/first_viewer.py scores the first 3 seconds 1 to 10; stops nothing yet
 first_viewer_min_score: 7       # the line a video will have to reach once scores are compared with real stayed-to-watch percent
 never: pause_posting, delete_video_or_version
+
+leaving_map: on                # idea A2, 2026-12-20: stations/learn/leaving_map.py, Mon+Thu 16:17 UTC, branch sys-shelfmade-leaving-map. YouTube audienceWatchRatio per Short (>=30 views): still watching at 3 s and at the end, 3 biggest falls. REPORT ONLY
