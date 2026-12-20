@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20 09:53 CT",
+ "at": "2026-12-20 13:53 CT",
  "day": "2026-12-20",
  "ok": false,
  "restarted": 1,
@@ -8,20 +8,14 @@
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-20T15:53:32Z",
-   "runs": 445,
-   "workflows": 58,
-   "failed": [
-    {
-     "workflow": "sys-doodles-status",
-     "when": "2026-12-20 15:44 UTC",
-     "note": "not restarted (it was a manual run)"
-    }
-   ],
+   "at": "2026-12-20T19:52:54Z",
+   "runs": 472,
+   "workflows": 55,
+   "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 14,
-   "ok": false
+   "ok": true
   },
   {
    "repo": "content-engine",
