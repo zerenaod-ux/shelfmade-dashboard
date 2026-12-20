@@ -20,6 +20,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           TAGS: ${{ inputs.tags }}
         run: |
           for TAG in $TAGS; do

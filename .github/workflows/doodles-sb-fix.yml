@@ -25,6 +25,8 @@ jobs:
           mkdir -p work stills && cd work && gh release download "doodles-sb-$ID" -p story.json -p stills.zip && unzip -oq stills.zip -d ../stills && ls ../stills
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           ID: ${{ inputs.sb_id }}
           QMIN: ${{ inputs.queue_min }}

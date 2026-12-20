@@ -44,6 +44,30 @@ def available():
 
 
 def text(system, prompt, json_mode=True, temperature=0.8, max_tokens=6000):
+    """2026-12-20 4:40 PM CT: goes through systems/shared/ai.py first (Gemini keys 1 to 3, then the providers below, skipping any
+    that answered 429 this run, one log line per call). If ai.py cannot be loaded, the old loop below runs unchanged."""
+    if os.environ.get('AI_SHARED', '1') != '0':
+        try:
+            import inspect, sys as _s
+            _root = os.path.dirname(os.path.abspath(__file__))
+            if os.path.join(_root, 'systems', 'shared') not in _s.path: _s.path.insert(0, os.path.join(_root, 'systems', 'shared'))
+            import ai as _ai
+        except Exception:
+            _ai = None
+        if _ai is not None:
+            try:
+                fr = inspect.stack()[1]; label = '%s:%s' % (os.path.basename(fr.filename), fr.function)
+                if label.startswith('llm.py'): label = '%s:%s' % (os.path.basename(inspect.stack()[2].filename), inspect.stack()[2].function)
+            except Exception:
+                label = 'llm.text'
+            try:
+                return _ai.ask_text(system, prompt, label=label, json_mode=json_mode, temperature=temperature, max_tokens=max_tokens)
+            except _ai.AIUnanswered as e:
+                raise ValueError('llm.py: ' + str(e))
+    return _text_old(system, prompt, json_mode, temperature, max_tokens)
+
+
+def _text_old(system, prompt, json_mode=True, temperature=0.8, max_tokens=6000):
     last = 'no free LLM key configured'
     for env, base, prefs in PROVIDERS:
         key = os.environ.get(env, '').strip() or KEYLESS_KEYS.get(env, '')

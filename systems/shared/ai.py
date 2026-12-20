@@ -117,9 +117,12 @@ def _openai(env, system, prompt, json_mode, temperature, max_tokens):
 
 
 def providers():
-    """The chain for this run: (env name, caller), keys present only."""
+    """The chain for this run: (env name, caller), keys present only. AI_SKIP (comma list of env names) treats those as used up:
+    for drills and for proving the fallback works."""
     sys.path.insert(0, str(ROOT))
     import llm
+    skip = {s.strip() for s in os.environ.get('AI_SKIP', '').split(',') if s.strip()}
+    for s in skip: STATE[s] = 'exhausted'
     out = [(e, _gemini) for e in GEMINI_KEYS if os.environ.get(e, '').strip()]
     out += [(e, _openai) for e, _, _ in llm.PROVIDERS if os.environ.get(e, '').strip() or e in llm.KEYLESS_KEYS]
     return out
