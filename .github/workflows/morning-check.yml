@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '52 10 * * *'
   workflow_dispatch:
-permissions: {contents: write, actions: write}
+permissions: {contents: write, actions: write, issues: write}   # issues: tidy_alerts closes the robot's own old cards
 concurrency: {group: morning-check, cancel-in-progress: false}
 jobs:
   check:
@@ -20,8 +20,21 @@ jobs:
         run: |
           python tools/morning_check.py own /tmp/morning-own.json 'publish/state*.json'
           python tools/morning_check.py join docs/app/status/morning.json
+      # 2026-12-20: possible repeats among the booked videos of all channels (report only), shown in the app's Today card
+      - continue-on-error: true
+        run: |
+          mkdir -p /tmp/cards
+          for s in shelfmade mindlore doodles howitticks; do
+            git fetch -q --depth 1 origin "sys-$s" && mkdir -p "/tmp/cards/$s" && git archive FETCH_HEAD cards | tar x -C "/tmp/cards/$s" || echo "no cards for $s"
+          done
+          python tools/repeat_watch.py /tmp/cards docs/app/status/repeats.json
       - run: |
           git config user.name 'morning-check'; git config user.email 'bot@users.noreply.github.com'
-          git add -f docs/app/status/morning.json; git diff --cached --quiet && exit 0
+          git add -f docs/app/status/morning.json; [ -f docs/app/status/repeats.json ] && git add -f docs/app/status/repeats.json; git diff --cached --quiet && exit 0
           git commit -qm "morning check"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
+      # 2026-12-20: close the robot's own alert cards whose job is healthy again, and reports a newer one replaced
+      - if: always()
+        continue-on-error: true
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python tools/tidy_alerts.py

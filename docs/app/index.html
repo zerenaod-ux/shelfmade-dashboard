@@ -845,6 +845,7 @@ function loadToday(){
     }
     else line(false,'Morning check not run yet today.');
     var plan=el('div','');c.appendChild(plan);loadPlan(m,plan);   // 2026-12-18 posting plan, all channels
+    var rules=el('div','');c.appendChild(rules);loadRules(rules);   // 2026-12-20 are the channels keeping their rules
     // 2026-12-16: key reminders (dates only) and the Sunday digest
     var extra=el('div','');c.appendChild(extra);
     Promise.all([jget(RAW+'docs/app/status/keys.json?'+Date.now()).catch(function(){return null}),jget(RAW+'docs/app/status/digest.json?'+Date.now()).catch(function(){return null})]).then(function(a){
@@ -910,6 +911,27 @@ function loadPlan(m,box){
     row(!bad.length,todays+' post'+(todays===1?'':'s')+' today across all channels, '+left+' still to come.'+(next?' Next: '+next.n+' on '+pn[next.p]+', '+(day(next.t)===today?'':md(next.t)+' ')+hm(next.t)+' CT.':'')+(bad.length?' Could not read: '+bad.join(', ')+'.':''));
     if(low.length)row(false,'Running low, under a day booked: '+low.join(', ')+'.');
     box.appendChild(det)}).catch(function(){box.textContent='';box.appendChild(el('p','muted','Posting plan unavailable right now.'))});
+}
+/* 2026-12-20 whole-operation view: every system writes its own status (branch sys-<system>, status.json: rules kept, days booked).
+   This puts all four in one line, so nobody opens four status files. A system that cannot be read, or whose status is over 12 hours
+   old, is named and never counted as fine. Below it: possible repeats in what is booked (tools/repeat_watch.py). Read-only. */
+function loadRules(box){
+  var base=RAW.replace(/master\/$/,''),S=[['shelfmade','ShelfMade'],['mindlore','MindLore'],['doodles','Doodles'],['howitticks','How It Ticks']],now=Date.now();
+  function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));box.appendChild(r)}
+  function md(t){return new Date(t).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})}
+  Promise.all(S.map(function(s){return jget(base+'sys-'+s[0]+'/status.json?'+now).catch(function(){return null})}).concat([jget(RAW+'docs/app/status/repeats.json?'+now).catch(function(){return null})])).then(function(a){
+    var rep=a.pop(),broke=[],dark=[],fine=0,det=el('details','');det.style.margin='0 0 8px 26px';det.appendChild(el('summary','muted','Rules and bookings by channel'));
+    a.forEach(function(d,i){var n=S[i][1],t='',h=d&&d.read_at?(now-Date.parse(d.read_at))/36e5:null;
+      if(!d||h==null||isNaN(h)){dark.push(n);t='could not be read'}
+      else if(h>12){dark.push(n);t='last read '+Math.round(h)+' hours ago'}
+      else{var rb=d.rule_breaks||[];if(d.ok&&!rb.length)fine++;else broke.push(n);
+        t=(d.ok&&!rb.length?'rules kept':rb.join('; ')||'a rule is broken')+(d.booked_through?', booked through '+md(d.booked_through+'T18:00:00Z'):'')+((d.warnings||[]).length?'. Note: '+d.warnings.join('; '):'')}
+      var r=el('div','');r.style.margin='6px 0';r.appendChild(el('b','',n+': '));r.appendChild(el('span','',t+'.'));det.appendChild(r)});
+    row(!broke.length&&!dark.length,(fine===S.length?'All four channels keep their rules.':fine+' of '+S.length+' channels keep their rules.')+(broke.length?' Rule broken: '+broke.join(', ')+'.':'')+(dark.length?' No fresh status: '+dark.join(', ')+'.':''));
+    if(rep&&now-Date.parse(rep.at)<36*36e5){var n=0;(rep.systems||[]).forEach(function(s){(s.repeats||[]).forEach(function(x){if(Date.parse(x.goes_out)<now)return;n++;
+        det.appendChild(el('div','muted','• Looks like a repeat, '+s.name+' '+md(x.goes_out)+': “'+x.title+'” is close to “'+x.earlier_title+'” ('+md(x.earlier_at)+')'))})});
+      if(n)row(false,n+' booked video'+(n>1?'s look':' looks')+' close to an earlier one. Tap the list below to see. Nothing was changed.')}
+    box.appendChild(det)}).catch(function(){});
 }
 /* 2026-12-17: failures since the morning check, read live from GitHub's public Actions list (no key, 2 calls per Home load).
    A workflow counts only if its LATEST run since the check failed, so one that failed and then passed is not shown. */
