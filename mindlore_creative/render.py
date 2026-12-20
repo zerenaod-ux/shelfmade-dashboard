@@ -892,6 +892,94 @@ def pick_icon(*texts):
 
 
 
+# ---------------- D6 MOTION KITS (2026-12-20, idea D6 for MindLore) ----------------
+# Owner 2026-12-19: "more advanced, more creative" visuals. A small kit of ANIMATED explanations reused across stories:
+# brain (signals travel between lit points), memory (cards fly into a head, most fade, one stays lit), habit loop
+# (cue, routine, reward on a circle with a dot running round it) and social mirror (two figures, the right one copies the
+# left a beat later). Pictures only, no words: nothing new is claimed. A kit replaces the object row of ONE act scene
+# whose sentence names the idea (kit_for). Switch: cfg['kits'] from systems/mindlore/rules.yml motion_kits (plan.py).
+KITS = {'on': False, 'used': set()}
+KIT_WORDS = [('habit', r'\bhabit|\broutine|every time|again and again|\bloop\b|\bcue\b|\breward'),
+             ('mirror', r'\bcop(y|ies|ied)\b|\bmimic|\bmirror|\bimitat|\bcontagious|\bcatch(es)? (a |the )?(yawn|smile|mood)|people around'),
+             ('memory', r'\bmemor|\bremember|\bforget|\bforgot|\brecall|\bstored?\b'),
+             ('brain', r'\bbrain|\bneuron|\bsignal|\bwired|\bnerve')]
+
+
+def kit_for(txt):
+    for name, rx in KIT_WORDS:
+        if name not in KITS['used'] and re.search(rx, str(txt).lower()): return name
+    return None
+
+
+def _kit_brain(ctx, t, t0, cx, cy):
+    p = prog(t, t0 + 0.2, 0.8)
+    brain(ctx, cx, cy, 1.05, p, MAG)
+    if p < 1: return
+    nodes = [(-150, -40), (-60, -110), (70, -95), (160, -20), (90, 70), (-40, 80), (-130, 50)]
+    nodes = [(cx + x, cy + y) for x, y in nodes]
+    for i, (x, y) in enumerate(nodes):
+        lit = 0.5 + 0.5 * math.sin(t * 5 - i * 0.9)
+        disc(ctx, x, y, 16 + 8 * lit, YEL, 0.35 + 0.6 * lit)
+    for k in range(3):   # three signals, each runs node to node
+        ph = (t - t0) * 1.6 + k * 2.3
+        i = int(ph) % len(nodes); f = smooth(ph % 1)
+        (x0, y0), (x1, y1) = nodes[i], nodes[(i + 3) % len(nodes)]
+        mx_, my_ = (x0 + x1) / 2, (y0 + y1) / 2 - 60
+        pts = [((1 - u) ** 2 * x0 + 2 * (1 - u) * u * mx_ + u * u * x1, (1 - u) ** 2 * y0 + 2 * (1 - u) * u * my_ + u * u * y1) for u in [j / 16 for j in range(17)]]
+        stroke(ctx, pts, CYAN, 5, 0.55, f)
+        q = pts[int(f * 16)]; disc(ctx, q[0], q[1], 14, WHITE, 0.95)
+
+
+def _kit_memory(ctx, t, t0, cx, cy):
+    hx, hy = cx - 120, cy
+    p = prog(t, t0 + 0.2, 0.7)
+    stroke(ctx, circle_pts(hx, hy, 190, 64), CYAN, 9, 1, p); fill_poly(ctx, circle_pts(hx, hy, 190, 64), CYAN, 0.1 * p)
+    for k in range(5):   # cards fly in one by one; four fade inside, the third stays lit
+        tk = t0 + 0.6 + k * 0.55; q = prog(t, tk, 0.6)
+        if q <= 0: continue
+        x = cx + 330 - (cx + 330 - hx) * smooth(q); y = cy - 260 + k * 110 - (cy - 260 + k * 110 - hy) * smooth(q)
+        keep = k == 2; fade = 1.0 if keep else 1 - prog(t, tk + 0.9, 0.9)
+        if fade <= 0: continue
+        w_, h_ = 120, 80; col = YEL if keep else WHITE
+        _rrect(ctx, x - w_ / 2, y - h_ / 2, w_, h_, 14); rgba(ctx, (0.1, 0.08, 0.24), 0.9 * fade); ctx.fill_preserve()
+        rgba(ctx, col, fade); ctx.set_line_width(6); ctx.stroke()
+        for j in range(2): stroke(ctx, [(x - 40, y - 12 + j * 24), (x + 40, y - 12 + j * 24)], col, 4, 0.8 * fade)
+        if keep and q >= 1: disc(ctx, x, y, 70 + 10 * math.sin(t * 6), YEL, 0.18)
+
+
+def _kit_habit(ctx, t, t0, cx, cy):
+    R = 250; pts = [(cx + R * math.cos(-math.pi / 2 + k * 2 * math.pi / 3), cy + R * math.sin(-math.pi / 2 + k * 2 * math.pi / 3)) for k in range(3)]
+    p = prog(t, t0 + 0.2, 0.9)
+    stroke(ctx, circle_pts(cx, cy, R, 90), PURP, 8, 0.8, p)
+    for k, (x, y) in enumerate(pts):
+        q = prog(t, t0 + 0.3 + k * 0.35, 0.6)
+        if q <= 0: continue
+        disc(ctx, x, y, 105 * back(q), (0.1, 0.08, 0.24), 0.95); stroke(ctx, circle_pts(x, y, 105 * back(q), 40), WHITE, 6, q)
+        if k == 1: gear(ctx, x, y, 62 * back(q), t * 2.5, CYAN, q)
+        else: draw_icon(ctx, ('bulb', None, 'star')[k], x, y, 0.62 * back(q), q, t)
+    if p >= 1:   # the dot runs the loop, a little faster each round
+        e = t - t0 - 1.1; ang = -math.pi / 2 + 2 * math.pi * (0.45 * e + 0.06 * e * e)
+        x, y = cx + R * math.cos(ang), cy + R * math.sin(ang)
+        for j in range(6): disc(ctx, cx + R * math.cos(ang - j * 0.07), cy + R * math.sin(ang - j * 0.07), 18 - j * 2.5, YEL, 0.9 - j * 0.14)
+
+
+def _kit_mirror(ctx, t, t0, cx, cy):
+    seq = ['idle', 'cheer', 'point', 'proud', 'reach', 'idle']
+    def pose_at_(tt):
+        e = max(0.0, tt - t0 - 0.3) * 1.3; i = int(e) % (len(seq) - 1); return pose_mix(seq[i], seq[i + 1], smooth(e % 1))
+    feet = cy + 300; p = prog(t, t0 + 0.1, 0.5)
+    if p <= 0: return
+    stroke(ctx, [(cx, cy - 300), (cx, feet + 20)], CYAN, 5, 0.5 * p)   # the mirror line between them
+    mo(ctx, cx - 210, feet, 0.78, pose_at_(t), 'happy', GREEN, t)
+    ctx.save(); ctx.translate(2 * (cx + 210), 0); ctx.scale(-1, 1)
+    mo(ctx, cx + 210, feet, 0.78, pose_at_(t - 0.45), 'happy', MAG, t, phase=1.0)   # the copy is a beat late
+    ctx.restore()
+
+
+def draw_kit(ctx, name, t, t0, cx=600, cy=820):
+    {'brain': _kit_brain, 'memory': _kit_memory, 'habit': _kit_habit, 'mirror': _kit_mirror}[name](ctx, t, t0, cx, cy)
+
+
 # ---------------- look v4 (2026-12-20): hook words on screen, fact chips, depth ----------------
 # Owner 2026-12-19: "topic mix and more intro and creativity ... more advanced ... more attractive". Measured reason
 # (frame strip of the build of 2026-12-19, 'Why Lunch Triggers Sudden Fatigue'): the first 2.5 s were one still pose
@@ -1506,6 +1594,9 @@ def build_story(T, order=None):
     ACT_COLS = [YEL, CYAN, MAG, GREEN, ORNG, PURP]
     def make_act(a, n):
         slot = a['slot']; icons = a['icons'][:3]
+        if KITS['on'] and not a.get('fraction'):
+            k_ = kit_for(' '.join(T.text[l] for l in T.slots[slot]))
+            if k_: a['kit'] = k_; KITS['used'].add(k_); print('MOTION KIT', k_, 'in scene', a['scene'], flush=True)
         place = a.get('place') or act_setting(' '.join(T.text[l] for l in T.slots[slot]))
         if place == 'room' and len(icons) > 1: icons = [ic for ic in icons if ic[0] != 'house'] or icons   # the room itself is drawn now
         fr = a.get('fraction')
@@ -1514,6 +1605,7 @@ def build_story(T, order=None):
         else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[len(icons)]
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
+            kit = a.get('kit') if KITS['on'] and not fr else None
             if place:   # the place the sentence happens in, drawn faintly behind its objects
                 ctx.push_group(); {'room': set_room, 'window': set_window, 'city': set_city, 'sunrise': set_sunrise,
                                    'doorway': set_doorway, 'stage': set_stage}[place](ctx, t, 150, ACT_COLS[n % len(ACT_COLS)])
@@ -1523,7 +1615,8 @@ def build_story(T, order=None):
                 tw_ = T.w(slot, w) - 0.3 if w else t0 + 0.35
                 times.append(t0 + 0.35 if i == 0 else max(times[-1] + 0.5, tw_))
             tip = None
-            for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay)):
+            if kit: draw_kit(ctx, kit, t, t0)
+            for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay) if not kit else []):
                 p = prog(t, times[i], 0.85)
                 if p <= 0: continue
                 if i > 0:   # a light thread links each new object to the one before it
@@ -1549,7 +1642,7 @@ def build_story(T, order=None):
                     ctx.set_font_size(fs_ * back(pi_)); lw = ctx.text_extents(nm_)[4]; yl = lay[-1][1] + 175 * lay[-1][2] + 70
                     _rrect(ctx, 640 - lw / 2 - 36, yl, lw + 72, 128, 40); rgba(ctx, (0.06, 0.045, 0.15), 0.94); ctx.fill_preserve()
                     rgba(ctx, MAG, 1); ctx.set_line_width(7); ctx.stroke(); ctx.move_to(640 - lw / 2, yl + 64 + fs_ * 0.34); rgba(ctx, WHITE, 1); ctx.show_text(nm_)
-            elif not fr:   # otherwise each object carries the word that called it
+            elif not fr and not kit:   # otherwise each object carries the word that called it
                 for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay)):
                     pw_ = prog(t, times[i] + 0.5, 0.3)
                     if pw_ <= 0 or not w: continue
@@ -1709,6 +1802,7 @@ def main(voice_dir, out_mp4, cfg_path=None):
     total = T.end_voice + tail
     TOPIC['icon'] = cfg.get('icon')
     ACTS[:] = cfg.get('acts') or []
+    KITS.update(on=bool(cfg.get('kits')), used=set())   # D6 motion kits switch (plan.py)
     global BG0, BG1
     if os.environ.get('ML_OPEN_VARY', '1') == '1':   # owner 2026-12-14: a different first picture in every video
         OPEN.update(choose_opening(cfg.get('title', ''))); BG0, BG1 = OPEN_PALETTES[OPEN['pal']]

@@ -150,9 +150,25 @@ def plan(story):
         form = cfg.get('hook', {}).get('form') or hook_form(sents[0])   # the words match the hook: a struck belief, a question, or a plain scene
         ask = {'myth': "See why that's wrong", 'question': 'Stay for the answer'}.get(form, 'Stay for the twist')
         cfg['hold'] = {'ask': ask, 'pay': {'myth': 'HERE IS WHY'}.get(form, 'THE ANSWER'), 't0': 4.2, 't1': 9.6, 'pay_line': last}
+    # D6 MOTION KITS (2026-12-20): an animated explanation (brain, memory, habit loop, social mirror) replaces the object
+    # row of one act scene whose sentence names the idea. Switch: kits_on() below.
+    if cfg.get('look') == 'v4' and kits_on(): cfg['kits'] = True
     # the hook's two shots are one sentence: keep the pause between them very short
     if h == 2: cfg['gaps'][0] = 0.08
     return cfg
+
+
+def kits_on():
+    """MOTION KITS switch. systems/mindlore/rules.yml motion_kits: on or off. ML_KITS=1/0 forces it for a test run."""
+    if os.environ.get('ML_KITS', '') == '0': return False
+    if os.environ.get('ML_KITS', '') == '1': return True
+    try:
+        sp = Path(__file__).resolve().parents[1] / 'systems' / 'mindlore'
+        if str(sp) not in sys.path: sys.path.insert(0, str(sp))
+        import rules as _mr
+        return str(_mr.load().get('motion_kits', 'off')).lower() == 'on'
+    except Exception:
+        return False
 
 
 def hold_on():
