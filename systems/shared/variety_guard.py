@@ -213,12 +213,30 @@ def set_cover(brand, access, video_id, video_path, http, cfg=None):
                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/jpeg'}, 'POST')
         try: r.close()
         except Exception: pass
-        record(brand, video_id, cover_hash=h)
+        record(brand, video_id, cover_hash=h); _owner_action(brand, None)
         print('   cover: %s, distance %d to the last %d covers (needs %d)%s' % (note, d, cfg['cover_last_n'], cfg['cover_min_distance'],
                                                                               '' if d >= cfg['cover_min_distance'] else ' - BEST FOUND, STILL CLOSE'))
         return {'hash': '%016x' % h, 'distance': d, 'note': note}
     except Exception as e:
-        print('   cover not set:', str(e)[:200]); return None
+        print('   cover not set:', str(e)[:200])
+        if 'thumbnail' in str(e).lower() or 'HTTP Error 403' in str(e) or ' 403' in str(e):
+            _owner_action(brand, 'YouTube refused a custom cover for this channel: open youtube.com/verify signed in as this '
+                                 'channel and verify it once (phone), so every video can get its own cover')
+        return None
+
+
+def _owner_action(brand, what):
+    """data/variety/owner-actions.json: what only the owner can do for covers (read by tools/needs_you.py). None clears it."""
+    p = ROOT / 'data' / 'variety' / 'owner-actions.json'
+    try: d = json.loads(p.read_text())
+    except (OSError, ValueError): d = {}
+    if what is None:
+        if brand not in d: return
+        d.pop(brand)
+    else:
+        if brand in d: return
+        d[brand] = {'what': what, 'since': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}
+    p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(d, indent=1) + '\n')
 
 
 if __name__ == '__main__':

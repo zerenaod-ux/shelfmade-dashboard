@@ -122,6 +122,11 @@ def main(out):
                 items.append({'system': 'Eri-Doodles', 'what': 'Create the Eri-Doodles YouTube channel and sign in once', 'title': 'Channel', 'since': eri.get('at')})
     else:
         errors.append('Eri-Doodles status')
+    try:   # 2026-12-20 variety guard: covers YouTube refused for a channel (systems/shared/variety_guard._owner_action)
+        names = {'doodles': 'Doodles', 'shelfmade': 'ShelfMade', 'mindlore': 'MindLore', 'howitticks': 'How It Ticks', 'geary': 'Geary Town'}
+        for b, a in json.loads((ROOT / 'data/variety/owner-actions.json').read_text()).items():
+            items.append({'system': names.get(b, b), 'what': a['what'], 'title': 'Video covers', 'since': a.get('since')})
+    except (OSError, ValueError): pass
     items.sort(key=lambda x: (x.get('by') or x.get('fills') or '9999', x.get('since') or ''))
     res = {'at': ts(now), 'items': items, 'auto_waiting': auto, 'could_not_read': errors}
     try:   # keep the file (and git) quiet when nothing changed: 'at' moves only on a change or every 6 hours, so the app can tell a dead job
