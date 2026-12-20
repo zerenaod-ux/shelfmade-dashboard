@@ -49,7 +49,7 @@
     "hash": "db2d9696ca483d13",
     "distance": 20,
     "note": "frame at 32.8 s",
-    "youtube_shows_distance": 22
+    "youtube_shows_distance": 0
    }
   },
   "gh679-youtube": {
@@ -85,7 +85,7 @@
     "hash": "807fe0fed909df00",
     "distance": 28,
     "note": "frame at 24.1 s",
-    "youtube_shows_distance": 28
+    "youtube_shows_distance": 0
    }
   },
   "gh688-youtube": {
@@ -103,7 +103,7 @@
     "hash": "ad166de3c269922d",
     "distance": 18,
     "note": "frame at 11.9 s",
-    "youtube_shows_distance": 30
+    "youtube_shows_distance": 0
    }
   },
   "gh691-youtube": {
@@ -157,7 +157,7 @@
     "hash": "fa3dca89991ea4c2",
     "distance": 22,
     "note": "frame at 3.7 s",
-    "youtube_shows_distance": 28
+    "youtube_shows_distance": 0
    }
   },
   "gh695-youtube": {
@@ -175,7 +175,7 @@
     "hash": "b94dcc79e394098b",
     "distance": 24,
     "note": "frame at 11.2 s",
-    "youtube_shows_distance": 30
+    "youtube_shows_distance": 0
    }
   },
   "gh696-youtube": {
@@ -193,7 +193,7 @@
     "hash": "8d7ef80193de1e0a",
     "distance": 26,
     "note": "frame at 22.9 s",
-    "youtube_shows_distance": 26
+    "youtube_shows_distance": 0
    }
   },
   "gh699-youtube": {
@@ -211,7 +211,7 @@
     "hash": "f548d5b292b2ea45",
     "distance": 26,
     "note": "frame at 12.0 s",
-    "youtube_shows_distance": 28
+    "youtube_shows_distance": 0
    }
   },
   "gh704-youtube": {
@@ -229,7 +229,7 @@
     "hash": "83788fcfcc05fc03",
     "distance": 22,
     "note": "frame at 23.6 s",
-    "youtube_shows_distance": 24
+    "youtube_shows_distance": 0
    }
   },
   "gh705-youtube": {
@@ -243,7 +243,7 @@
     "hash": "ad0ed033ce71ea0e",
     "distance": 20,
     "note": "frame at 21.9 s",
-    "youtube_shows_distance": 30
+    "youtube_shows_distance": 0
    }
   },
   "gh717-youtube": {
@@ -254,7 +254,8 @@
    "cover": {
     "hash": "9e3d52e1e052ad5a",
     "distance": 32,
-    "note": "frame at 34.7 s"
+    "note": "frame at 34.7 s",
+    "youtube_shows_distance": 36
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
@@ -267,7 +268,8 @@
    "cover": {
     "hash": "a88d561ac7e21f1b",
     "distance": 24,
-    "note": "frame at 35.5 s"
+    "note": "frame at 35.5 s",
+    "youtube_shows_distance": 28
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
