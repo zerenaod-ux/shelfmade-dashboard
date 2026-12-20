@@ -71,6 +71,17 @@ def pick_book(h, books=None):
 
 def pick(llm=None):
     import os
+    if os.environ.get('WB_BOOKS', '0') == '1' and os.environ.get('WB_SERIES_JOB', '0') == '1':
+        # 2026-12-20 SERIES (idea B2): job "series" builds the next part of a three-part run on one book
+        # (systems/shelfmade/stations/ideas/series.py). Nothing due today: a sentinel line, the job skips its release.
+        import sys as _s; _s.path.insert(0, str(Path(__file__).parent / 'systems' / 'shelfmade' / 'stations' / 'ideas'))
+        import series
+        h = history(); e = series.next_entry(h, pick_book)
+        if not e:
+            print('NO_SERIES_PART_DUE'); return 'NO_SERIES_PART_DUE'
+        print('SERIES pick:', json.dumps(e['series'], ensure_ascii=False), e['book'], 'by', e['author'], flush=True)
+        HIST.parent.mkdir(exist_ok=True); h.append(e); HIST.write_text(json.dumps(h[-300:], indent=1))
+        return e['topic']
     if os.environ.get('WB_BOOKS', '0') == '1' and os.environ.get('WB_SECOND_LIFE', '0') == '1':
         # 2026-12-20 SECOND LIFE (studio idea B6): job "second" rebuilds a book whose author does well here but whose own
         # Short got few views (systems/shelfmade/stations/ideas/second_life.py, metric YouTube views). None left: a normal pick.

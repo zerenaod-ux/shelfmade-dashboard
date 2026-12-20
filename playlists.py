@@ -52,6 +52,15 @@ def run(b, budget):
             if n is None:
                 continue   # no length yet: it is sorted on a later day
             vids[v['id']] = 'Shorts' if n <= 180 else 'Full videos'
+    # 2026-12-20 SERIES (studio idea B2): Shorts titled "<Author>: ... (Part k/n)" get one playlist per author series,
+    # "<Author> in <n> parts | <Channel>", in part order. Titles are read with snippet (scheduled ones included).
+    series = {}
+    for i in range(0, len(ids), 50):
+        for v in call(tok, 'videos?part=snippet&id=' + ','.join(ids[i:i + 50]))['items']:
+            m = re.search(r'\(Part (\d+)/(\d+)\)', v['snippet'].get('title', ''))
+            if m:
+                who = v['snippet']['title'].split(':', 1)[0].strip()
+                series.setdefault((who, int(m.group(2))), []).append((int(m.group(1)), v['id']))
     have = {p['snippet']['title']: p['id'] for p in pages(tok, 'playlists?part=snippet&mine=true&maxResults=50')}
     added = 0
     for kind in ('Full videos', 'Shorts'):
@@ -73,6 +82,21 @@ def run(b, budget):
                 added += 1; budget -= 1
             except Exception as e:
                 print(b, 'skip', v, str(e)[:100])
+    for (who, n), parts in series.items():
+        title = '%s in %d parts | %s' % (who, n, name)
+        try:
+            fresh = title not in have
+            if fresh:
+                have[title] = call(tok, 'playlists?part=snippet,status', {'snippet': {'title': title, 'description': '%s: %d ideas from one book, in order.' % (who, n)}, 'status': {'privacyStatus': 'public'}})['id']
+                print(b, 'created series playlist', title)
+            pid = have[title]
+            inpl = set() if fresh else {i['contentDetails']['videoId'] for i in pages(tok, 'playlistItems?part=contentDetails&maxResults=50&playlistId=' + pid)}
+            for k, v in sorted(parts):
+                if v in inpl or budget <= 0: continue
+                call(tok, 'playlistItems?part=snippet', {'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': v}}})
+                added += 1; budget -= 1
+        except Exception as e:
+            print(b, 'series playlist skip', title, str(e)[:100])
     print(b, 'added', added, 'videos')
     return budget
 

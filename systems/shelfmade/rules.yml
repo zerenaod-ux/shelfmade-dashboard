@@ -75,4 +75,5 @@ second_life_every_days: 2       # scheduled runs on days of the year divisible b
 # (YouTube views). Writer's title kept unless one scores higher. Saved on data/wb-history.json -> title_lab. Not yet known
 # whether it brings views: compare 7-day views, lab-picked vs writer-kept.
 title_lab: on
+series: off                     # 2026-12-20 studio idea B2: three Shorts on one book (job series, one part a build day, outside both A/B tests), spoken end line 'Part N is next on ShelfMade', title '(Part k/3)', playlist '<Author> in 3 parts' (playlists.py). Off until one test series is self-reviewed 10/10. Values: on, off
 title_lab_candidates: 6

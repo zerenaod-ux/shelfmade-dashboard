@@ -34,3 +34,15 @@ def test_off_switch():
     cfg = dict(DEFAULTS, repeat_guard='off')
     assert check('shelfmade', 'Allen: Thought Shapes Reality', Z('2026-12-22'),
                  [(Z('2026-12-18'), 'Allen: Your Thoughts Shape Destiny', 'gh557')], cfg) is None
+
+
+def test_series_parts_are_not_repeats():
+    """2026-12-20 idea B2: parts of one series may sit together; a third Short by the author outside the series still counts."""
+    import datetime
+    from systems.shared.repeat_guard import check
+    cfg = {'repeat_guard': 'on', 'repeat_days': 30, 'repeat_like': 0.3, 'repeat_author_days': 7, 'repeat_author_max': 2}
+    d = datetime.datetime(2026, 12, 22, 18, tzinfo=datetime.timezone.utc)
+    hist = [(d - datetime.timedelta(days=1), 'Lao Tzu: Water Beats Stone (Part 1/3) 🌊', 'a'),
+            (d - datetime.timedelta(hours=6), 'Lao Tzu: Water Wins By Yielding (Part 2/3) 🌊', 'b')]
+    assert check('shelfmade', 'Lao Tzu: Water Teaches Patience (Part 3/3) 🌊', d, hist, cfg) is None
+    assert check('shelfmade', 'Lao Tzu: Water Wins Again 🌊', d, hist, cfg) is not None

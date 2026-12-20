@@ -41,6 +41,16 @@ def when(x):
     return datetime.datetime.fromisoformat(str(x).replace('Z', '+00:00'))
 
 
+_PART = __import__('re').compile(r'\(Part \d+/\d+\)')
+
+
+def same_series(t1, t2):
+    """2026-12-20 SERIES (idea B2): two marked parts of one series (same author prefix, both '(Part k/n)') are meant to sit
+    together: they are not a repeat of each other and do not count as an author crowd."""
+    a1, a2 = str(t1 or '').split(':', 1)[0].strip().lower(), str(t2 or '').split(':', 1)[0].strip().lower()
+    return bool(_PART.search(t1 or '') and _PART.search(t2 or '') and a1 and a1 == a2)
+
+
 def check(brand, title, slot, history, cfg=None):
     """history: list of (when, title, id) already posted or booked on this channel (any order).
     Returns None when the video may book at `slot`, else a one-line reason."""
@@ -52,6 +62,7 @@ def check(brand, title, slot, history, cfg=None):
         try: at = when(at)
         except (ValueError, TypeError): continue
         gap = abs((t - at).total_seconds()) / 86400
+        if same_series(title, t0): continue
         if gap <= cfg['repeat_days']:
             s = like(w, words(t0))
             if s >= cfg['repeat_like']:

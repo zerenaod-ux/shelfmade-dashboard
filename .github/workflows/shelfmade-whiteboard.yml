@@ -25,6 +25,9 @@ on:
       second_life:
         description: '1 = also build the SECOND LIFE Short (job second: a book whose author does well here but whose own Short got few views, new angle and title). Empty = rules.yml second_life_every_days on scheduled runs, 0 = no'
         default: ''
+      series:
+        description: '1 = also build the next SERIES part (job series: three Shorts on one book, idea B2, ends with "Part N is next"), 0 = no, empty = systems/shelfmade/rules.yml series on scheduled runs'
+        default: ''
       hold:
         description: '1 = hold beat on (sticky note 4.5-10.5 s, pay-off at the last room), 0 = off, empty = systems/shelfmade/rules.yml hold_beat'
         default: ''
@@ -47,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [long, short1, short2, second]   # 2026-12-20: second = SECOND LIFE extra Short (idea B6), tag shorts-wb-<run>-second, outside both A/B tests
+        job: [long, short1, short2, second, series]   # 2026-12-20: series = idea B2, one part a day, outside the A/B tests. 2026-12-20: second = SECOND LIFE extra Short (idea B6), tag shorts-wb-<run>-second, outside both A/B tests
     steps:
       - name: Skip jobs not asked for
         id: gate
@@ -73,6 +76,14 @@ jobs:
             elif [ "$SL" = "" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -n "$EV" ] && [ "$EV" -gt 0 ] && [ $((DOY % EV)) -eq 0 ]; then echo "second life day (every $EV days)"
             else echo "no second life today"; echo "go=0" >> $GITHUB_OUTPUT; fi
           fi
+          # 2026-12-20 SERIES (studio idea B2): job "series" runs when asked (series=1 or only=series), and on scheduled runs
+          # when systems/shelfmade/rules.yml says series: on. wb_auto then decides if a part is due (one part a build day).
+          if [ "$J" = "series" ] && [ "$O" != "series" ]; then
+            SE="${{ github.event.inputs.series }}"; RU=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/master/systems/shelfmade/rules.yml" | grep -E '^series:' | awk '{print $2}')
+            if [ "$SE" = "1" ]; then echo "series asked for"
+            elif [ "$SE" = "" ] && [ "${{ github.event_name }}" = "schedule" ] && [ "$RU" = "on" ]; then echo "series on by rules.yml"
+            else echo "no series today"; echo "go=0" >> $GITHUB_OUTPUT; fi
+          fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == '1'
       - uses: actions/setup-python@v5
@@ -86,6 +97,7 @@ jobs:
         if: steps.gate.outputs.go == '1'
         run: pip install --quiet numpy opencv-python-headless pillow edge-tts requests kokoro-onnx soundfile
       - name: Build (up to 4 tries, same topic)
+        id: build
         if: steps.gate.outputs.go == '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -108,6 +120,7 @@ jobs:
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
           WB_SECOND_LIFE: ${{ matrix.job == 'second' && '1' || '0' }}   # 2026-12-20 idea B6
+          WB_SERIES_JOB: ${{ matrix.job == 'series' && '1' || '0' }}   # 2026-12-20 idea B2
           WB_HOOK_OPEN: ${{ vars.SHELFMADE_CREATIVE || '1' }}   # owner approved the creative style 2026-12-14 (issue 618): ON for the daily Shorts. Off: repo variable SHELFMADE_CREATIVE=0
           WB_CREATIVE: ${{ vars.SHELFMADE_CREATIVE || '1' }}    # same switch; long videos are not affected (wb_build limits both to Shorts)
         run: |
@@ -115,6 +128,7 @@ jobs:
           KIND=short; MIN=1; [ "$JOB" = "long" ] && { KIND=long; MIN=13; }
           if [ -n "$FORCED" ]; then if [ "$JOB" = "short2" ] && [[ "$FORCED" == *"||"* ]]; then TOPIC="${FORCED#*||}"; else TOPIC="${FORCED%%||*}"; fi; fi
           [ -n "$TOPIC" ] || for i in 1 2 3 4 5 6; do TOPIC="$(python wb_auto.py | tail -1)" && break; sleep 120; done
+          if [ "$TOPIC" = "NO_SERIES_PART_DUE" ]; then echo "no series part due today"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
           [ -n "$TOPIC" ] || { echo "no topic"; exit 1; }
           echo "TOPIC: $TOPIC"
           export WB_CACHE="$PWD/out/cache-$JOB.json"
@@ -133,7 +147,7 @@ jobs:
         run: |
           python wb_clip.py out/wb out/clip && python wb_pack.py out/clip short "$(date -u +%Y%m%d)-clip" && mkdir -p out/clipzip && mv out/sm-wb-*-clip.zip out/clipzip/ || echo "clip skipped"
       - name: Release for review and save topic history
-        if: steps.gate.outputs.go == '1'
+        if: steps.gate.outputs.go == '1' && steps.build.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ github.token }}
           JOB: ${{ matrix.job }}

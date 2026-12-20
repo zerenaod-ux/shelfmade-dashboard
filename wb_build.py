@@ -311,6 +311,22 @@ def main(argv):
                 print('SECOND LIFE', json.dumps({'of': _c['of'], 'old': _c['old_title'], 'new': script.get('title'), 'note': _note}, ensure_ascii=False), flush=True)
         except Exception as _e:
             print('SECOND LIFE check skipped:', str(_e)[:160], flush=True)
+    # 2026-12-20 SERIES (idea B2): "(Part k/3)" in the title and a spoken end line pointing to the next part; the final
+    # title is saved on this build's history entry so the next part avoids the same idea. systems/shelfmade/stations/ideas/series.py
+    if kind == 'short' and str(script.get('topic', '')).startswith('SERIES PART'):
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / 'systems' / 'shelfmade' / 'stations' / 'ideas'))
+            import series
+            script = series.finish(script)
+            _hp = Path(__file__).resolve().parent / 'data' / 'wb-history.json'
+            _h = json.loads(_hp.read_text())
+            for _e in reversed(_h):
+                if isinstance(_e, dict) and _e.get('topic') == script.get('topic'):
+                    _e['series_claim'] = script.get('title'); break
+            _hp.write_text(json.dumps(_h[-300:], indent=1))   # a test build never saves the history file (workflow), so this is safe
+            print('SERIES', json.dumps(script.get('series'), ensure_ascii=False), script.get('title'), flush=True)
+        except Exception as _e:
+            print('SERIES finish skipped:', str(_e)[:160], flush=True)
     print('BUILT', build(script, outdir, kind=kind))
 
 
