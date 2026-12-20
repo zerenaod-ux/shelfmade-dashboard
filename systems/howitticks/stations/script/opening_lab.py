@@ -65,6 +65,15 @@ def ask(prompt, key, temperature):
             except Exception as e:
                 errs.append('%s %s' % (model, str(e)[:80])); time.sleep(4)
     print('OPENING LAB model errors:', ' || '.join(errs)[:800])
+    # 2026-12-20: Gemini's free quota answered only ONE of the two blind passes, and 3 of 5 scripts got no score at all
+    # (lab runs 50638976633 and 50670626029: HTTP 429). So when every Gemini model fails, ask the free fallback models
+    # in llm.py (Groq, Cerebras, OpenRouter, Mistral, then keyless) before giving up.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+        import llm
+        return llm.json_call('', prompt, temperature=temperature, max_tokens=2000), 'fallback'
+    except Exception as e:
+        print('OPENING LAB fallback failed:', str(e)[:200])
     return None, None
 
 
@@ -88,7 +97,8 @@ def judge_blind(cands, title, key, ask_fn=None, seed=None):
     rnd = random.Random(seed)
     order = list(range(len(cands))); rnd.shuffle(order)
     model = None; got = {i: [] for i in range(len(cands))}
-    for perm in (order, order[::-1]):
+    for k, perm in enumerate((order, order[::-1])):
+        if k: time.sleep(20)   # 2026-12-20: the second pass hit the per-minute quota when sent at once
         j, jm = ask_fn(JUDGE.format(title=title, cands=[cands[i]['line'] for i in perm]), key, 0)
         if not j: continue
         model = model or jm

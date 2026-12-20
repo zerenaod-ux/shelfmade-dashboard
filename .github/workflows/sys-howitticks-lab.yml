@@ -35,6 +35,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           FILMS: ${{ inputs.films }}
         run: |
           gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/data/scenes/videos.json?ref=main" > videos.json
@@ -53,6 +57,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           RANKF: ${{ inputs.rank }}
         run: |
           gh api -H "Accept: application/vnd.github.raw" "repos/zerenaod-ux/content-engine/contents/data/scenes/videos.json?ref=main" > videos.json
@@ -79,6 +87,10 @@ jobs:
         timeout-minutes: 15
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           TOPICS: ${{ inputs.openings }}
         run: |
           test "$TOPICS" = "queue" && TOPICS=$(ls scripts/ht3d | sed 's/\.json$//' | tr '\n' ' ')
@@ -94,6 +106,10 @@ jobs:
         timeout-minutes: 15
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           TOPICS: ${{ inputs.blind }}
         run: |
           if [ "$TOPICS" = "all" ]; then FILES=$(grep -l '"opening_lab"' scripts/ht3d/*.json); else FILES=$(for T in $TOPICS; do echo scripts/ht3d/$T.json; done); fi
