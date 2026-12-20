@@ -863,13 +863,15 @@ def v4_hook(ctx, t):
         ctx.translate(math.sin(t * 90) * 10 * (1 - ks), math.cos(t * 77) * 6 * (1 - ks))
     _rrect(ctx, 40, L['top'] - 34, W - 80, L['bot'] - L['top'] + 68, 46); rgba(ctx, (0.03, 0.02, 0.08), 0.62 * a * prog(t, -0.3, 0.3)); ctx.fill()
     for i, (w, tw) in enumerate(V4['hook']):
-        ta = -1.0 if i < 2 else tw - 0.07   # two words are already there in frame 1
-        k = prog(t, ta, 0.17)
-        if k <= 0: continue
+        # 2026-12-20 second test: the WHOLE belief is on screen in frame 1 (the first test showed only "You think" for
+        # 0.5 s; First Viewer, report only: "the text builds too slowly"). Each word still lights up yellow and pops
+        # as the voice says it, so the eye follows the voice.
         x, y, ew = L['pos'][i]
-        col = YEL if i in L['key'] else WHITE
+        said = prog(t, tw - 0.07, 0.17)
+        col = YEL if (i in L['key'] and said > 0) else WHITE
         if V4['form'] == 'myth' and ks > 0: col = tuple(c * (1 - 0.45 * ks) + 0.45 * ks * 0.55 for c in col)
-        _big_word(ctx, w, x, y, fs, col, a * min(1, k * 3), 1 + 0.55 * (1 - ease_out(k)), ew)
+        pop = 1 + 0.22 * math.sin(math.pi * said) if 0 < said < 1 else 1.0
+        _big_word(ctx, w, x, y, fs, col, a * (0.82 + 0.18 * min(1, said * 3)), pop, ew)
     if V4['form'] == 'myth':
         for li, (x0, x1, ym) in enumerate(L['lines']):
             p = ease_out(prog(t, V4['strike'] + 0.07 * li, 0.2))
@@ -1638,7 +1640,21 @@ def mix_audio(T, total, scenes, out_mp4):
     with wave.open(raw, 'wb') as wv:
         wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR); wv.writeframes((final * 32767).astype(np.int16).tobytes())
     loud = str(out_mp4) + '.audio.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', loud], check=True)
+    # 2026-12-20 look v4: -14 LUFS, measured in two passes. One-pass loudnorm=I=-16 gave -16.7 LUFS on test build
+    # mltest-creative-20261220-1411 (and on ShelfMade one pass at -14 gave -15.4/-15.6). The other looks stay at -16.
+    target = -14.0 if V4['on'] else -16.0
+    if V4['on']:
+        import json as _j
+        m = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=%g:TP=-1.5:LRA=11:print_format=json' % target, '-f', 'null', '-'], capture_output=True, text=True).stderr
+        try:
+            ms = _j.loads(m[m.rindex('{'):m.rindex('}') + 1])
+            af = ('loudnorm=I=%g:TP=-1.5:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true'
+                  % (target, ms['input_i'], ms['input_tp'], ms['input_lra'], ms['input_thresh'], ms['target_offset']))
+        except Exception:
+            af = 'loudnorm=I=%g:TP=-1.5:LRA=11' % target
+    else:
+        af = 'loudnorm=I=-16:TP=-1.5:LRA=11'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '48000', loud], check=True)
     Path(raw).unlink()
     return loud
 
