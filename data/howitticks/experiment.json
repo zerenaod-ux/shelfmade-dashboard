@@ -1,0 +1,64 @@
+{
+ "experiment": "new first line (question or mistake) vs plain first line",
+ "metric": "YouTube views at 3 and 7 days",
+ "rows": [
+  {
+   "topic": "deadbolt",
+   "group": "plain",
+   "video": "iAybas2ccIc",
+   "age_days": 3,
+   "views_3d": 137,
+   "views_7d": null
+  },
+  {
+   "topic": "dog_leash",
+   "group": "plain",
+   "video": "axN4I2PmMiU",
+   "age_days": 4,
+   "views_3d": 1003,
+   "views_7d": null
+  },
+  {
+   "topic": "egg_timer",
+   "group": "plain",
+   "video": "kExDERfGASI",
+   "age_days": 0,
+   "views_3d": null,
+   "views_7d": null
+  },
+  {
+   "topic": "gate_arm",
+   "group": "plain",
+   "video": "22L1u21owS4",
+   "age_days": 3,
+   "views_3d": 1086,
+   "views_7d": null
+  },
+  {
+   "topic": "power_window",
+   "group": "plain",
+   "video": "dNLJivBEJBA",
+   "age_days": 2,
+   "views_3d": null,
+   "views_7d": null
+  },
+  {
+   "topic": "toilet_siphon",
+   "group": "plain",
+   "video": "H6H7IUu7M0U",
+   "age_days": 0,
+   "views_3d": null,
+   "views_7d": null
+  }
+ ],
+ "report_only": true,
+ "new_first_line": {
+  "films_3d": 0,
+  "median_views_3d": null
+ },
+ "plain": {
+  "films_3d": 3,
+  "median_views_3d": 1003
+ },
+ "verdict": "not enough films (need 5 with 3-day views in each group; have 0 new, 3 plain)"
+}

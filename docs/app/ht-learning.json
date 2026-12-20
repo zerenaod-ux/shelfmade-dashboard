@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T06:13+00:00",
+ "updated": "2026-12-20T14:49+00:00",
  "policy": "ht-learning-v1",
  "metric": {
   "pattern": "views now (videos 2+ days old; exact 48 h / 7 day views build up from daily snapshots)",
@@ -104,110 +104,53 @@
   {
    "title": "Why the Orange Carrier Turns Slower ⚙️",
    "views": 1324,
-   "age_days": 9.3
+   "age_days": 9.7
   },
   {
    "title": "Why a Tiny Ball Locks Your Seatbelt ⚙️",
    "views": 1313,
-   "age_days": 5.5
+   "age_days": 5.8
   },
   {
    "title": "Why Rotor Tips Never Leave the Wall ⚙️",
    "views": 1298,
-   "age_days": 9.5
+   "age_days": 9.8
   },
   {
    "title": "Why Direct‑Drive Needs No Gearbox 💨",
    "views": 1243,
-   "age_days": 32.5
+   "age_days": 32.8
   },
   {
    "title": "How a Turning Crank Lifts a Rod ⚙️",
    "views": 1235,
-   "age_days": 6.5
+   "age_days": 6.8
   }
  ],
  "bottom": [
   {
+   "title": "How 5 Everyday Machines Really Work ⚙️",
+   "views": 2,
+   "age_days": 2.0
+  },
+  {
    "title": "How 10 Everyday Machines Really Work ⚙️",
    "views": 2,
-   "age_days": 2.6
+   "age_days": 3.0
   },
   {
    "title": "How Trapped Gas Lifts Your Office Chair ⚙️",
-   "views": 8,
-   "age_days": 2.3
-  },
-  {
-   "title": "Why Hydraulic Lifts Trade Travel 🏗️",
-   "views": 53,
-   "age_days": 31.5
+   "views": 9,
+   "age_days": 2.7
   }
  ],
- "changes": [
-  {
-   "at": "2026-12-20T06:13+00:00",
-   "rule": "opener",
-   "now": {
-    "prefer": "How",
-    "demote": "Why",
-    "ratio": 2.06,
-    "n": {
-     "How": 10,
-     "Why": 13
-    },
-    "median": {
-     "How": 670,
-     "Why": 325
-    },
-    "confidence": "medium",
-    "metric": "7-day views"
-   },
-   "was": {
-    "prefer": "Why",
-    "demote": "How",
-    "ratio": 1.57,
-    "n": {
-     "Why": 11,
-     "How": 6
-    },
-    "median": {
-     "Why": 299,
-     "How": 191
-    },
-    "confidence": "medium",
-    "metric": "7-day views"
-   },
-   "why": "How median 670 views (n=10) vs Why 325 (n=13), 2.06x"
-  },
-  {
-   "at": "2026-12-20T06:13+00:00",
-   "rule": "length",
-   "now": {
-    "prefer": "under 45 s",
-    "demote": "45 to 60 s",
-    "ratio": 4.09,
-    "n": {
-     "under 45 s": 8,
-     "45 to 60 s": 15
-    },
-    "median": {
-     "under 45 s": 1218,
-     "45 to 60 s": 298
-    },
-    "confidence": "medium",
-    "metric": "7-day views"
-   },
-   "was": null,
-   "why": "under 45 s median 1218 views (n=8) vs 45 to 60 s 298 (n=15), 4.09x"
-  }
- ],
+ "changes": [],
  "rows": [
   {
    "id": "H6H7IUu7M0U",
    "title": "Why Your Toilet Flush Is Secretly a Siphon ⚙",
-   "views": 838,
-   "age_days": 0.3,
+   "views": 854,
+   "age_days": 0.7,
    "seconds": 47,
    "v48": null,
    "v7": null,
@@ -222,8 +165,8 @@
   {
    "id": "kExDERfGASI",
    "title": "Why a Kitchen Timer Needs No Battery ⚙",
-   "views": 82,
-   "age_days": 0.5,
+   "views": 84,
+   "age_days": 0.8,
    "seconds": 51,
    "v48": null,
    "v7": null,
@@ -239,9 +182,9 @@
    "id": "s2oBWSQcOPU",
    "title": "How Velcro Grabs Without Glue ⚙",
    "views": 7,
-   "age_days": 1.3,
+   "age_days": 1.7,
    "seconds": 42,
-   "v48": null,
+   "v48": 7,
    "v7": null,
    "v7_kind": null,
    "views2d": null,
@@ -255,9 +198,9 @@
    "id": "D-TdPTAznWk",
    "title": "How a Bending Metal Strip Pops Your Toast ⚙️",
    "views": 44,
-   "age_days": 1.5,
+   "age_days": 1.8,
    "seconds": 50,
-   "v48": null,
+   "v48": 44,
    "v7": null,
    "v7_kind": null,
    "views2d": null,
@@ -271,7 +214,7 @@
    "id": "ZxQmm8sB9lU",
    "title": "How 5 Everyday Machines Really Work ⚙️",
    "views": 2,
-   "age_days": 1.6,
+   "age_days": 2.0,
    "seconds": 251,
    "v48": 2,
    "v7": null,
@@ -286,13 +229,13 @@
   {
    "id": "9jMnQwqKhko",
    "title": "How Trapped Gas Lifts Your Office Chair ⚙️",
-   "views": 8,
-   "age_days": 2.3,
+   "views": 9,
+   "age_days": 2.7,
    "seconds": 53,
    "v48": 8,
    "v7": null,
    "v7_kind": null,
-   "views2d": 8,
+   "views2d": 9,
    "pattern": "curiosity",
    "opener": "How",
    "look": "3D",
@@ -303,7 +246,7 @@
    "id": "dNLJivBEJBA",
    "title": "How Hidden Scissors Lift Your Car Window ⚙️",
    "views": 159,
-   "age_days": 2.5,
+   "age_days": 2.8,
    "seconds": 51,
    "v48": 159,
    "v7": null,
@@ -319,7 +262,7 @@
    "id": "jYubu6ugCcI",
    "title": "How 10 Everyday Machines Really Work ⚙️",
    "views": 2,
-   "age_days": 2.6,
+   "age_days": 3.0,
    "seconds": 516,
    "v48": 2,
    "v7": null,
@@ -335,7 +278,7 @@
    "id": "iAybas2ccIc",
    "title": "Why You Can't Push a Deadbolt Back In ⚙️",
    "views": 137,
-   "age_days": 3.3,
+   "age_days": 3.7,
    "seconds": 50,
    "v48": 135,
    "v7": null,
@@ -351,7 +294,7 @@
    "id": "22L1u21owS4",
    "title": "Why a Parking Gate Never Sees Your Car ⚙️",
    "views": 1086,
-   "age_days": 3.5,
+   "age_days": 3.8,
    "seconds": 48,
    "v48": 1087,
    "v7": null,
@@ -367,7 +310,7 @@
    "id": "axN4I2PmMiU",
    "title": "How a Snail-Shell Spring Reels In Your Leash ⚙️",
    "views": 1003,
-   "age_days": 4.3,
+   "age_days": 4.7,
    "seconds": 51,
    "v48": 1002,
    "v7": null,
@@ -383,7 +326,7 @@
    "id": "C2DyhzlqRS8",
    "title": "How a Tiny Ball Makes Your Pen Write ⚙️",
    "views": 1099,
-   "age_days": 4.5,
+   "age_days": 4.9,
    "seconds": 45,
    "v48": 1094,
    "v7": null,
@@ -399,7 +342,7 @@
    "id": "IQWDAKYzfV8",
    "title": "Why a Tiny Ball Locks Your Seatbelt ⚙️",
    "views": 1313,
-   "age_days": 5.5,
+   "age_days": 5.8,
    "seconds": 45,
    "v48": 1304,
    "v7": null,
@@ -415,7 +358,7 @@
    "id": "Y37nf-Huc2g",
    "title": "How One Turn Drops One Gumball ⚙️",
    "views": 998,
-   "age_days": 6.3,
+   "age_days": 6.7,
    "seconds": 35,
    "v48": null,
    "v7": 998,
@@ -431,7 +374,7 @@
    "id": "xTtfy1xmuMs",
    "title": "How a Turning Crank Lifts a Rod ⚙️",
    "views": 1235,
-   "age_days": 6.5,
+   "age_days": 6.8,
    "seconds": 32,
    "v48": null,
    "v7": 1235,
@@ -447,7 +390,7 @@
    "id": "o96uZ9FjGKc",
    "title": "How a Tiny Crank Powers a Wide Wiper ⚙️",
    "views": 1228,
-   "age_days": 7.3,
+   "age_days": 7.7,
    "seconds": 37,
    "v48": null,
    "v7": 1228,
@@ -462,13 +405,13 @@
   {
    "id": "WN34zQGqZqk",
    "title": "How Drum Brakes Halt Wheels Instantly ⚙️",
-   "views": 1210,
-   "age_days": 8.5,
+   "views": 1211,
+   "age_days": 8.8,
    "seconds": 37,
    "v48": null,
    "v7": 1209,
    "v7_kind": "exact",
-   "views2d": 1210,
+   "views2d": 1211,
    "pattern": "curiosity",
    "opener": "How",
    "look": "2D",
@@ -479,7 +422,7 @@
    "id": "qlEOZmhkPGY",
    "title": "Why the Orange Carrier Turns Slower ⚙️",
    "views": 1324,
-   "age_days": 9.3,
+   "age_days": 9.7,
    "seconds": 37,
    "v48": null,
    "v7": 1324,
@@ -495,7 +438,7 @@
    "id": "SfUXBUPd4Co",
    "title": "Why Rotor Tips Never Leave the Wall ⚙️",
    "views": 1298,
-   "age_days": 9.5,
+   "age_days": 9.8,
    "seconds": 34,
    "v48": null,
    "v7": 1298,
@@ -510,13 +453,13 @@
   {
    "id": "35Sy5ej2N88",
    "title": "Why Ball Bearings Enable Smooth Shaft Spin ⚙️",
-   "views": 1166,
-   "age_days": 10.3,
+   "views": 1167,
+   "age_days": 10.7,
    "seconds": 49,
    "v48": null,
    "v7": 1158,
    "v7_kind": "exact",
-   "views2d": 1166,
+   "views2d": 1167,
    "pattern": "curiosity",
    "opener": "Why",
    "look": "2D",
@@ -527,7 +470,7 @@
    "id": "tF8PAEBV3Yw",
    "title": "Why a Stapler Bends Staples Only With Paper ⚙️",
    "views": 499,
-   "age_days": 10.5,
+   "age_days": 10.8,
    "seconds": 51,
    "v48": null,
    "v7": 498,
@@ -543,7 +486,7 @@
    "id": "PmEqMr8jHsI",
    "title": "Why Egg‑Beater Blades Spin Faster Than Crank ⚙️",
    "views": 154,
-   "age_days": 21.3,
+   "age_days": 21.7,
    "seconds": 54,
    "v48": null,
    "v7": 153,
@@ -559,7 +502,7 @@
    "id": "RZVpWanR9JU",
    "title": "Why a Geneva Drive Makes Precise Steps ⚙️",
    "views": 216,
-   "age_days": 22.3,
+   "age_days": 22.7,
    "seconds": 53,
    "v48": null,
    "v7": 215,
@@ -575,7 +518,7 @@
    "id": "im8axSSNA78",
    "title": "Why a Pin Tumbler Lock Stays Locked ⚙️",
    "views": 232,
-   "age_days": 22.5,
+   "age_days": 22.8,
    "seconds": 52,
    "v48": null,
    "v7": 231,
@@ -591,7 +534,7 @@
    "id": "tIzenlHK2VI",
    "title": "How a Thermostat Resets When Cooled ⚙️",
    "views": 87,
-   "age_days": 23.5,
+   "age_days": 23.8,
    "seconds": 57,
    "v48": null,
    "v7": 86,
@@ -607,7 +550,7 @@
    "id": "93Ozi-c4XsI",
    "title": "Why a Ratchet Wrench Stops Backward Motion ⚙️",
    "views": 299,
-   "age_days": 25.3,
+   "age_days": 25.7,
    "seconds": 53,
    "v48": null,
    "v7": 298,
@@ -623,7 +566,7 @@
    "id": "pWnt47bYJm0",
    "title": "How entry angle controls fiber reflection ⚙️",
    "views": 84,
-   "age_days": 25.5,
+   "age_days": 25.8,
    "seconds": 58,
    "v48": null,
    "v7": 83,
@@ -639,7 +582,7 @@
    "id": "6Y3Q4PR2A1U",
    "title": "How a Zipper Slider Seals Fabric Edges ⚙️",
    "views": 98,
-   "age_days": 27.3,
+   "age_days": 27.7,
    "seconds": 58,
    "v48": null,
    "v7": 97,
@@ -655,7 +598,7 @@
    "id": "U_kryHA2PR0",
    "title": "How a Tiny Voltage Controls Big Power ⚙️",
    "views": 344,
-   "age_days": 28.3,
+   "age_days": 28.7,
    "seconds": 58,
    "v48": null,
    "v7": 343,
@@ -671,7 +614,7 @@
    "id": "ko9cqbpaGys",
    "title": "Why a Three‑Wheel Padlock Only Releases ⚙️",
    "views": 301,
-   "age_days": 28.5,
+   "age_days": 28.8,
    "seconds": 51,
    "v48": null,
    "v7": 299,
@@ -686,13 +629,13 @@
   {
    "id": "jgztnzUDhfI",
    "title": "How the Iris Aperture Controls Exposure Brightness ⚙️",
-   "views": 287,
-   "age_days": 29.5,
+   "views": 288,
+   "age_days": 29.8,
    "seconds": 50,
    "v48": null,
    "v7": 286,
    "v7_kind": "first seen at 7+ days",
-   "views2d": 287,
+   "views2d": 288,
    "pattern": "curiosity",
    "opener": "How",
    "look": "2D",
@@ -703,7 +646,7 @@
    "id": "D_AKyo8sDfE",
    "title": "Why a Bascule Bridge Uses Counterweights Effectively 🚢",
    "views": 327,
-   "age_days": 30.3,
+   "age_days": 30.7,
    "seconds": 49,
    "v48": null,
    "v7": 325,
@@ -719,7 +662,7 @@
    "id": "nlpiCYbyuZQ",
    "title": "Why Thermal Contact Matters 🌡️",
    "views": 431,
-   "age_days": 31.3,
+   "age_days": 31.7,
    "seconds": 53,
    "v48": null,
    "v7": 430,
@@ -735,7 +678,7 @@
    "id": "smLC0kJuwik",
    "title": "Why Hydraulic Lifts Trade Travel 🏗️",
    "views": 53,
-   "age_days": 31.5,
+   "age_days": 31.8,
    "seconds": 39,
    "v48": null,
    "v7": 52,
@@ -751,7 +694,7 @@
    "id": "tOm-gMfn054",
    "title": "How Turning a Handle Lights a Lamp 💡",
    "views": 1198,
-   "age_days": 32.3,
+   "age_days": 32.7,
    "seconds": 39,
    "v48": null,
    "v7": 1197,
@@ -767,7 +710,7 @@
    "id": "WsyWv1p1fbg",
    "title": "Why Direct‑Drive Needs No Gearbox 💨",
    "views": 1243,
-   "age_days": 32.5,
+   "age_days": 32.8,
    "seconds": 48,
    "v48": null,
    "v7": 1239,
