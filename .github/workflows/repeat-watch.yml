@@ -1,11 +1,11 @@
 name: repeat-watch
+# PARKED 2026-12-20 3:00 PM CT (timer removed, kept for manual runs): needs-you.yml now runs the same repeat report every
+# 30 minutes, so two writers of docs/app/status/repeats.json would collide.
 # 2026-12-20 3:00 PM CT: the repeat list ran only inside morning-check (once a day), so at 2:45 PM CT the status page still
 # flagged 4 repeats that had been parked at 2:24 PM CT. A stale flag sends the check-in on deep work for nothing.
 # This runs the same report every 2 hours from the live cards (sys-* branches), report only. kick.py restarts it if late.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '37 */2 * * *'
 permissions:
   contents: write
 concurrency:
