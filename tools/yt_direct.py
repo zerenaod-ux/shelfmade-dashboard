@@ -494,6 +494,13 @@ def main():
                        if (v.get('due') or '') > now.strftime('%Y-%m-%dT%H:%M:%S'))
     todo = waiting()
     room = max(0, AHEAD - booked_ahead)
+    # GAP_FILL 2026-12-20: a slot emptied INSIDE the booked window (a repeat parked, a Buffer post taken back) was never refilled,
+    # because room only counts how many are booked, not where. MindLore Dec 21 9 PM CT sat empty with 4 approved videos
+    # waiting ("room for 0", run 50672991496). Empty slots up to the last booked time are always room.
+    last = max([v.get('due') or '' for v in state.get('done', {}).values()] or [''])
+    if last:
+        gaps = [z for z in free_slots(state, now, 200) if z <= last]
+        room = max(room, len(gaps))
     print('%s: waiting %d | already booked ahead %d | room for %d' % (BRAND, len(todo), booked_ahead, room))
     if not todo or not room:
         print('nothing to do'); return
