@@ -246,6 +246,7 @@ def park(access, state, tags):
     done = state.setdefault('done', {}); parked = state.setdefault('parked', {})
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     for tag in tags:
+        if tag not in done and tag + '-youtube' in done: tag = tag + '-youtube'   # 2026-12-20: park=gh697 was skipped ('not booked'); the key is gh697-youtube
         rec = done.get(tag)
         if not rec or not rec.get('video'):
             print('  SKIP %s: not a booked video here' % tag); continue
