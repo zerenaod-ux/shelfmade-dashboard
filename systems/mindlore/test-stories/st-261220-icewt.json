@@ -1,0 +1,29 @@
+{
+ "book_id": "st-261220-icewt",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "icon": "thermo",
+ "lane": "experiment",
+ "public_title": "Why People Chose MORE Ice Water 🧊",
+ "hook": "You think a longer pain always feels worse.",
+ "thumbnail_headline": "MORE PAIN, CHOSEN",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think a longer pain always feels worse. In 1993, Daniel Kahneman had people hold one hand in ice water for 60 seconds. Then for 90 seconds, but the water turned one degree warmer at the end. Asked which one to repeat, 69 percent chose more pain. The longer trial, with a softer ending. Your brain does not add up the seconds. It keeps the worst moment and the last one. Doctors saw it too: in 1996, patients judged a colonoscopy by its peak and its end. So a longer pain can feel smaller, if it ends gently."
+  }
+ ],
+ "claims": [
+  {"claim": "In the cold water study, about 69 percent of participants chose to repeat the 90 second trial whose last 30 seconds were about one degree Celsius warmer", "who": "Daniel Kahneman", "year": "1993", "place": "University of California, Berkeley (Kahneman, Fredrickson, Schreiber and Redelmeier, Psychological Science)"},
+  {"claim": "Colonoscopy patients' memory of pain followed the peak and the final moments, not the length of the procedure", "who": "Redelmeier and Kahneman", "year": "1996", "place": "University of Toronto (Pain journal)"}
+ ],
+ "send_line": "Send this to a friend who swears the long queue was the worst part.",
+ "source_url": "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x",
+ "theme": "experiment: the peak-end rule (Daniel Kahneman, 1993)",
+ "exp": "",
+ "opening": "myth",
+ "opening_lab": {"note": "hand-written test script, facts checked against the 1993 paper: 60 s at 14 C, then 90 s with the last 30 s rising to 15 C; 69 percent chose to repeat the long trial"}
+}

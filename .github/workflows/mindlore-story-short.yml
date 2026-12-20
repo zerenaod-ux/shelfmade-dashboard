@@ -20,6 +20,9 @@ on:
       lane:
         description: 'TEST ONLY: force a topic lane (experiment, other_people, money_choice, history, you_body)'
         default: ''
+      story:
+        description: 'TEST ONLY: build this hand-checked script (systems/mindlore/test-stories/<id>.json) instead of writing new ones'
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -49,12 +52,19 @@ jobs:
           MINDLORE_CREATIVE: ${{ vars.MINDLORE_CREATIVE || '1' }}   # owner yes 2026-12-14: the creative look (0 = old live-demo look)
           LOOK_IN: ${{ github.event.inputs.look || '' }}
           LANE_IN: ${{ github.event.inputs.lane || '' }}
+          STORY_IN: ${{ github.event.inputs.story || '' }}
         run: |
           if [ "$TEST" = "true" ]; then export MINDLORE_CREATIVE=1; fi
           # 2026-12-20 look v4 and a forced lane are for TEST builds only: a daily build can never pick them up from an input.
           # The daily switch, once the owner approves the style card, is publish/guard.json {"mindlore_look": "v4"}.
           if [ "$TEST" = "true" ] && [ -n "$LOOK_IN" ]; then export ML_LOOK="$LOOK_IN"; echo "ML_LOOK=$LOOK_IN" >> "$GITHUB_ENV"; fi
           if [ "$TEST" = "true" ] && [ -n "$LANE_IN" ]; then export ML_MIX_LANE="$LANE_IN"; fi
+          # 2026-12-20 a hand-checked test script: build ONLY it. Test mode never commits, so clearing the folder here is
+          # local to this runner. A daily build can never take this path.
+          if [ "$TEST" = "true" ] && [ -n "$STORY_IN" ]; then
+            mkdir -p out gh-state; rm -f story-shorts/mindlore/*.json; cp "$STORY_IN" story-shorts/mindlore/
+            python gh_story_short.py 1; ls -lh out/*.zip || true; exit 0
+          fi
           echo "MINDLORE_CREATIVE (effective) = $MINDLORE_CREATIVE  (1 = creative look, 0 = old look; test=$TEST)"
           echo "::notice title=MindLore look::MINDLORE_CREATIVE=$MINDLORE_CREATIVE"
           mkdir -p out gh-state

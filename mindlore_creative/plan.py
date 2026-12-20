@@ -178,6 +178,7 @@ def fact_chips(story, lines, skip):
 
 
 def icon_for(story):
+    if story.get('icon'): return story['icon']   # 2026-12-20: a script may name its topic object (the drop did not say "ice water")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from render import pick_icon
     return pick_icon(story.get('public_title', ''), story.get('hook', ''), story.get('theme', ''),
