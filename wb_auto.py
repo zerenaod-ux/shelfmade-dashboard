@@ -42,8 +42,25 @@ def pick_book(h, books=None):
     recent = [str(x.get('author') or (x.get('topic', '').split('" by ', 1)[1].split(',', 1)[0] if '" by ' in x.get('topic', '') else '')).lower() for x in h[-8:]]
     fresh = [b for b in pool if b.get('author', '').lower() not in recent]
     pool = fresh or pool
-    fav = [b for b in pool if any(k in b.get('author', '').lower() for k in BOOK_FAVORITES)]
-    return random.choice(fav if fav and random.random() < 0.7 else pool)
+    # 2026-12-20 DEMAND RADAR (idea A6): 70% of picks are weighted by the channel's own YouTube VIEWS per author
+    # (systems/shelfmade/stations/ideas/demand_radar.py), square-rooted so one 416-view Schopenhauer Short does not take
+    # every slot; 30% stay a plain random pick so new authors keep being tried. BOOK_FAVORITES (2026-12-09) is only the
+    # fallback when the analytics file cannot be read: measured 2026-12-20, Sun Tzu, Allen, Franklin and Emerson sat at
+    # a median of 4 views per Short, below the channel median of 10.
+    if random.random() < 0.7:
+        try:
+            import sys as _s; _s.path.insert(0, str(Path(__file__).parent / 'systems' / 'shelfmade' / 'stations' / 'ideas'))
+            import demand_radar
+            sc, _base = demand_radar.load_scores()
+            w = [max(0.5, sc.get(b.get('author', ''), {}).get('score') or _base) ** 0.5 for b in pool]
+            b = random.choices(pool, weights=w)[0]
+            print('DEMAND RADAR pick: %s (score %s, metric YouTube views)' % (b.get('author'), sc.get(b.get('author', ''), {}).get('score')), flush=True)
+            return b
+        except Exception as e:
+            print('DEMAND RADAR skipped:', str(e)[:120], flush=True)
+            fav = [b for b in pool if any(k in b.get('author', '').lower() for k in BOOK_FAVORITES)]
+            if fav: return random.choice(fav)
+    return random.choice(pool)
 
 
 def pick(llm=None):

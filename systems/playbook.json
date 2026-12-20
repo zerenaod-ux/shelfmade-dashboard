@@ -1,0 +1,18 @@
+{
+ "about": "SHARED PLAYBOOK (idea A5, started 2026-12-20 by ShelfMade). One line per change a channel tried. 'status' is proven only when a named metric moved on real posted videos; until then it is testing. A proven entry becomes next week's experiment for the channels in 'try_next'. Every entry names its metric and date (owner notes rule 2026-12-18).",
+ "entries": [
+  {"from": "shelfmade", "date": "2026-12-20", "change": "Strong open: first picture already drawn and the claim in big words at frame 1",
+   "metric": "YouTube average percentage viewed, first Short of the day (strong) vs second (plain), 5 per arm, 48 h old",
+   "status": "testing", "result": null, "reader": "systems/shelfmade/stations/learn/experiment.py (Mon and Thu)",
+   "try_next": ["mindlore", "doodles", "howitticks"]},
+  {"from": "shelfmade", "date": "2026-12-20", "change": "Opening Lab: several first lines written and judged, best one used; no opening pattern repeated within 8 Shorts",
+   "metric": "none yet: judge scores (picked 8.2 to 9.6 vs writer 4.2 to 9.0) are not viewer numbers; How It Ticks found the judge biased toward its own lines",
+   "status": "testing", "result": null, "try_next": []},
+  {"from": "shelfmade", "date": "2026-12-20", "change": "Book author chosen by the channel's own median YouTube views per author (demand radar)",
+   "metric": "YouTube views per Short, next 2 weeks vs the 2 weeks before (median 10 views per Short at 2026-12-20)",
+   "status": "testing", "result": null, "try_next": ["mindlore"]},
+  {"from": "shelfmade", "date": "2026-12-20", "change": "Voice loudness -14 LUFS measured at build and at upload (was -15.4 to -16.7)",
+   "metric": "LUFS measured; effect on views not measured", "status": "applied", "result": "11 scheduled Shorts at -14.1 to -14.7 LUFS",
+   "try_next": ["howitticks", "mindlore"]}
+ ]
+}
