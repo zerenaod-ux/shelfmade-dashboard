@@ -10,13 +10,16 @@ from ht3d_common import *  # noqa: F401,F403
 sc, TL = setup(); at = timeline_at(TL); FPS = TL.get('fps', 24); END = TL['seconds']
 studio(sc, floor=(.3, .24, .18), back=(.5, .42, .32), size=.9, power=1.)
 sc.view_settings.exposure = -.3
-# 2026-12-20: the delivered film (render 50627815321, card #174) read 110 of 255 average brightness (target 115) and its
-# FIRST frame 99. Cause: studio()'s three lights all aim at the floor origin, so the dark walnut house front, which fills
-# the hero/door shots of the first 3 s, is lit only at a grazing angle. A soft front light aimed at the house front fixes
-# the opening; it is low enough to leave the see-through shots (already ~113) near target. Checked on the real renderer.
+# 2026-12-20: the delivered film (render 50627815321, card #174) read 110 of 255 average brightness (target 115). Measured
+# per frame on the delivered mp4: frames 1 and 24 (hero) 134 and 130, frames 48 and 72 (the DOOR close-up, 2 to 3 s into
+# the hook) 98 and 99, the rest 105 to 134. Cause: studio()'s three lights all aim at the floor origin, so the dark walnut
+# door, which fills the frame in the door shot, is lit only at a grazing angle. Fix: a soft front light aimed at the house
+# front, ON ONLY during the door shot (the cut in and out of it are hard cuts, so it never pops on screen).
+# First try (look check 50672677848, light on for the whole film) lifted EVERY frame 15 to 30 (average about 135 against
+# 115), too bright, so it is limited to the door shot. Checked again on the real renderer.
 bpy.ops.object.empty_add(location=(0, -.03, .6)); _FT = bpy.context.object; _FT.name = 'front_target'
 bpy.ops.object.light_add(type='AREA', location=(.15, -1.05, .78)); _FL = bpy.context.object; _FL.name = 'front_soft'
-_FL.data.energy = 9.; _FL.data.size = .6; _FL.data.color = (1., .93, .84); _FL.constraints.new('TRACK_TO').target = _FT
+_FL.data.energy = 0.; _FL.data.size = .6; _FL.data.color = (1., .93, .84); _FL.constraints.new('TRACK_TO').target = _FT
 
 WOOD = mat('walnut', (.28, .14, .06), .5, bump=.35); WB = WOOD.node_tree.nodes['Principled BSDF']; WOOD.use_backface_culling = False
 try: WOOD.surface_render_method = 'BLENDED'
@@ -159,6 +162,7 @@ def update(t):
         z = .25 - .012 * t * (1 if k == 0 else .5) - .05 * (k == 1) * span(t, at('count', 0), at('count', 1))
         w.location.z = z; ch.location.z = (z + .55) / 2; ch.scale = (1, 1, (.55 - z) / .3)
     WB.inputs['Alpha'].default_value = shell_alpha(t)
+    _FL.data.energy = 9. if at('hook', .2) <= t < at('clock', 0) else 0.   # front light for the dark door close-up only
     pos, look, lens = plan_camera(PLAN, SHOTS, t)
     dd = (pos - look).length; e = cuckoo_phase(t); hit = e is not None and e < .2
     cam.location = pos + breathe(t, dd) + shake(t, .003 * dd) * hit; tgt.location = look; cam.data.lens = lens
