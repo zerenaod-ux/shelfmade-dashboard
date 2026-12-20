@@ -1,0 +1,32 @@
+name: fire-drill
+# 2026-12-20 E3 FIRE DRILL (road plan idea E3): once a week, break one thing in a SAFE COPY (a missing booking, a late timer,
+# a short video) and prove the live checks notice it and the repair code offers the fix. Report only: no GitHub or YouTube
+# call is made by the drills. Result: docs/app/status/fire-drill.json. Red when a drill was NOT noticed.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 15 * * 0'
+permissions:
+  contents: write
+concurrency:
+  group: fire-drill
+  cancel-in-progress: false
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; pip install -q pyyaml
+      - id: d
+        run: |
+          python tools/fire_drill.py docs/app/status/fire-drill.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python -c "import json,sys;sys.exit(0 if json.load(open('docs/app/status/fire-drill.json'))['all_noticed'] else 1)"
+      - if: always()
+        run: |
+          git config user.name 'fire-drill'; git config user.email 'bot@users.noreply.github.com'
+          git add -f docs/app/status/fire-drill.json 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git commit -qm "fire drill"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
