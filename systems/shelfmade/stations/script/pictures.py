@@ -159,6 +159,74 @@ def _ok(word, vocab, used, abstract):
     return ch, ''
 
 
+STEM_ALIAS = {'tool': '🔧', 'tools': '🔧', 'jail': '⛓️', 'lightbulb': '💡', 'lightbulbs': '💡'}
+
+
+def _lookup(w, vocab):
+    """2026-12-21 11:20 AM CT: 'Doorway' found nothing (only 'door' is in the list), so the judge drew a BRIDGE for a doorway
+    and a moon for a lightbulb (test run 50847311973). A word now also matches the longest list word it starts with
+    (doorway -> door, lightbulb -> light) when at most 4 letters are left over."""
+    w = str(w or '').lower().strip()
+    if not w: return None
+    ch = STEM_ALIAS.get(w) or vocab.get(w) or vocab.get(w.rstrip('s'))
+    if ch: return ch
+    best = max((k for k in vocab if len(k) >= 4 and ' ' not in k and w.startswith(k) and len(w) - len(k) <= 4), key=len, default=None)
+    return vocab.get(best) if best else None
+
+
+_CONCRETE = None
+
+
+def _concrete():
+    """Things, not word pictures: an emoji whose whole Unicode name is one word (DOOR, MOUNTAIN, EAGLE, ANCHOR), plus
+    STEM_ALIAS. The wider list also maps 'walk', 'life', 'build', 'dark' to pictures; those are ideas, so a line that says
+    'walk' or 'life' does not override the judge (2026-12-21)."""
+    global _CONCRETE
+    if _CONCRETE is None:
+        import unicodedata
+        _CONCRETE = {}
+        for rng in ((0x1F300, 0x1F5FF), (0x1F680, 0x1F6FF), (0x1F900, 0x1F9FF), (0x1FA70, 0x1FAFF), (0x2600, 0x26FF), (0x2700, 0x27BF)):
+            for c in range(*rng):
+                ch = chr(c)
+                if ch in FACES or any(a <= c <= b for a, b in TEXT_DEFAULT): continue
+                try: nm = unicodedata.name(ch).lower()
+                except ValueError: continue
+                if nm.isalpha(): _CONCRETE.setdefault(nm, ch)
+        _CONCRETE.update(STEM_ALIAS)
+    return _CONCRETE
+
+
+def _line_things(say, vocab, abstract):
+    """Concrete things the line itself names, last word first (the end of a line usually carries its picture)."""
+    out = []
+    for w in reversed(re.findall(r"[A-Za-z]+", str(say))):
+        lw = w.lower()
+        if len(lw) < 3 or lw in abstract: continue
+        ch = _lookup(lw, _concrete())
+        if ch and ch.replace('\ufe0f', '')[:1] not in FACES and (lw, ch) not in out: out.append((lw, ch))
+    return out
+
+
+def _verify(ask, pairs, log):
+    """One focused yes/no question per proposed replacement: does a viewer instantly link this object to this line?
+    A refused object goes back to the judge with the reason (2026-12-21: the judge's own picks were never checked, so a
+    BOX stood for 'your body is a jail cell')."""
+    if not ask or not pairs: return {}
+    rows = ['%d. line: %s | object: %s' % (k + 1, say, obj) for k, (say, obj) in enumerate(pairs)]
+    try:
+        got = ask('You check one picture per line of a whiteboard explainer video. Be strict.',
+                  'For each numbered pair: would a viewer INSTANTLY link the drawn object to what the line means? A loose '
+                  'or decorative link is "no". Answer JSON {"items": [{"n": 1, "yes": true, "reason": ""}]}.\n' + '\n'.join(rows))
+    except Exception as e:
+        log.append('pictures verify: ' + str(e)[:100]); return {}
+    out = {}
+    for e in (got.get('items') if isinstance(got, dict) else []) or []:
+        try: n = int(e.get('n')) - 1
+        except Exception: continue
+        if 0 <= n < len(pairs): out[n] = (bool(e.get('yes')), str(e.get('reason') or '')[:80])
+    return out
+
+
 def judge(script, ask, done, log):
     Q = _Q()
     vocab = _vocab(); slots = _slots(script)
@@ -188,7 +256,7 @@ def judge(script, ask, done, log):
             log.append('pictures judge: ' + str(e)[:120]); return
         items = got.get('items') if isinstance(got, dict) else None
         if not isinstance(items, list): log.append('pictures judge: no items'); return
-        bad = []
+        bad = []; props = []
         for e in items:
             try: n = int(e.get('n')) - 1
             except Exception: continue
@@ -203,17 +271,38 @@ def judge(script, ask, done, log):
                 continue
             want[n] = e
             mine = (_emoji_of(it) or '').replace('\ufe0f', '')
-            ch, why = _ok(e.get('object'), vocab, used - {mine}, Q.ABSTRACT)
+            say = s.get('say') or ''
+            # 2026-12-21 11:20 AM CT: a thing the line itself names wins over the judge's own pick (doorway -> door,
+            # lightbulb -> light), even if another ROOM already shows it; within one room it is never drawn twice.
+            named = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT) if c.replace('\ufe0f', '') != mine
+                     and c.replace('\ufe0f', '') not in {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots if x[0] == i}]
+            if named and str(e.get('object') or '').lower() not in {w for w, _ in named}:
+                ch, why, obj, by_line = named[0][1], '', named[0][0], True
+            else:
+                ch, why = _ok(e.get('object'), vocab, used - {mine}, Q.ABSTRACT)
+                obj, by_line = e.get('object'), str(e.get('object') or '').lower() in {w for w, _ in named}
             if not ch:
                 bad.append('%d: %s' % (n + 1, why)); continue
             label = str(e.get('label') or '').strip()
-            if not label or not Q._supported(label, s.get('say') or ''):   # the label is a word of the line (rule 8)
-                cw = [w for w in Q.content(s.get('say')) if w.lower() not in Q.ABSTRACT]
-                label = (cw[-1] if cw else e.get('object'))
+            if by_line: label = obj
+            if not label or not Q._supported(label, say):   # the label is a word of the line (rule 8)
+                cw = [w for w in Q.content(say) if w.lower() not in Q.ABSTRACT]
+                label = (cw[-1] if cw else obj)
+            props.append((n, i, it, sticky, mine, ch, obj, label, say, e, by_line))
+        # every proposal the line does not name is checked once more before it is drawn
+        check = [x for x in props if not x[10]]
+        verdict = _verify(ask, [(x[8], x[6]) for x in check], log)
+        refused = {check[k][0]: r for k, (ok, r) in verdict.items() if not ok}
+        for (n, i, it, sticky, mine, ch, obj, label, say, e, by_line) in props:
+            if n in refused:
+                bad.append('%d: a viewer would not link "%s" to the line (%s)' % (n + 1, obj, refused[n])); continue
+            if not by_line and ch.replace('\ufe0f', '') in used - {mine}:   # two answers of one round picked the same object
+                bad.append("%d: '%s' is already used in this Short" % (n + 1, obj)); continue
             used.discard(mine); used.add(ch.replace('\ufe0f', ''))
-            done.append({'room': i + 1, 'why': ('sticky' if sticky else 'mismatch') + ': ' + str(e.get('reason') or '')[:80],
-                         'was': ('note: ' + str(it.get('text'))) if sticky else mine, 'now': ch, 'object': e.get('object'), 'label': label})
-            _set(it, ch, label, s.get('say') or '')
+            done.append({'room': i + 1, 'why': ('sticky' if sticky else 'mismatch') + ': ' + str(e.get('reason') or '')[:80]
+                         + (' (named in the line)' if by_line else ''),
+                         'was': ('note: ' + str(it.get('text'))) if sticky else mine, 'now': ch, 'object': obj, 'label': label})
+            _set(it, ch, label, say)
             want.pop(n, None)
         if not bad or not want: return
         feedback = '\nYOUR LAST ANSWER WAS REFUSED FOR: ' + '; '.join(bad) + '. Answer again for those numbers only.'
@@ -267,9 +356,14 @@ def named_first(script, done):
         if it.get('kind') != 'text' and _emoji_of(it): continue
         if it.get('kind') == 'icon' and not _emoji_of(it) and _named_in_line(it, s.get('say') or '', vocab): continue
         lab = [w.lower() for w in re.findall(r"[A-Za-z]+", str(it.get('label') or it.get('text') or ''))]
+        line_w = {x.lower().rstrip('s') for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))} | {x.lower() for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))}
+        room_used = {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots if x[0] == i}
         for w in reversed(lab):
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
-            if ch and w in {x.lower().rstrip('s') for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))} | {x.lower() for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))}:
+            if not ch and w not in Q.ABSTRACT:   # 2026-12-21: 'Doorway' -> door; another room may show it too, this room may not
+                c2 = _lookup(w, vocab)
+                if c2 and c2.replace('\ufe0f', '')[:1] not in FACES and c2.replace('\ufe0f', '') not in room_used: ch = c2
+            if ch and w in line_w:
                 used.add(ch.replace('\ufe0f', ''))
                 done.append({'room': i + 1, 'why': 'named in its own label', 'was': ('note: ' + str(it.get('text'))) if it.get('kind') == 'text' else it.get('name'), 'now': ch, 'label': w})
                 _set(it, ch, it.get('label') or it.get('text') or w, s.get('say') or '')

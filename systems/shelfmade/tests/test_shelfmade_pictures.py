@@ -46,6 +46,8 @@ def test_named_first_then_judge_with_refusal_reasons():
     calls = []
 
     def ask(system, prompt):
+        if 'INSTANTLY' in prompt:   # the verify question (2026-12-21): a door for a hall is accepted
+            return {'items': [{'n': 1, 'yes': True, 'reason': ''}]}
         calls.append(prompt)
         if len(calls) == 1:
             return {'items': [{'n': 5, 'ok': False, 'reason': 'note', 'object': 'idea', 'label': 'hall'}]}
@@ -101,3 +103,61 @@ def test_a_picture_the_line_names_is_never_replaced_and_no_faces():
     it = [x['item'] for x in s['panels'][0]['sentences']]
     assert it[0]['name'] == 'emoji:🐺' and it[1]['name'] == 'emoji:🍎'
     assert not (it[2].get('kind') == 'icon' and it[2]['name'][6:7] in P.FACES)
+
+
+def _plato():
+    """Test run 50847311973 (Dec 21): a BRIDGE for 'death's just a doorway', a MOON for 'a warm glowing lightbulb', a BOX
+    for 'your body is a jail cell'."""
+    return {'title': 'Plato: Your Body Is a Prison', 'panels': [
+        {'title': 'The Physical Body', 'sentences': [
+            {'say': 'Plato insists your physical body is actually a jail cell.', 'item': {'kind': 'icon', 'name': 'emoji:🧍', 'label': 'Body', 'anchor': 'body'}},
+            {'say': 'A warm glowing lightbulb turns on in your dark room.', 'item': {'kind': 'icon', 'name': 'emoji:🌑', 'label': 'Dark', 'anchor': 'dark'}}]},
+        {'title': 'The Doorway', 'sentences': [
+            {'say': "Truth: death's just a doorway, not a void.", 'item': {'kind': 'text', 'text': 'Doorway', 'anchor': 'doorway'}}]}]}
+
+
+def test_doorway_becomes_a_door_with_no_model():
+    s = P.apply(_plato(), ask=None)
+    assert _items(s)[2]['name'].replace('\ufe0f', '') == 'emoji:🚪'
+
+
+def test_a_thing_the_line_names_beats_the_judges_pick():
+    def ask(system, prompt):
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': True}]}
+        return {'items': [{'n': 2, 'ok': False, 'reason': 'moon is not a lightbulb', 'object': 'moon', 'label': 'dark'}]}
+    s = P.apply(_plato(), ask=ask)
+    assert _items(s)[1]['name'].replace('\ufe0f', '') == 'emoji:💡'
+
+
+def test_jail_cell_draws_a_named_jail_thing_not_a_box():
+    def ask(system, prompt):
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': True}]}
+        return {'items': [{'n': 1, 'ok': False, 'reason': 'a person is not a jail', 'object': 'box', 'label': 'body'}]}
+    s = P.apply(_plato(), ask=ask)
+    assert _items(s)[0]['name'].replace('\ufe0f', '') == 'emoji:⛓'
+
+
+def _plain():
+    return {'title': 'T', 'panels': [{'title': 'The Hold', 'sentences': [
+        {'say': 'Your worries hold you back every morning.', 'item': {'kind': 'icon', 'name': 'emoji:🧍', 'label': 'Worries', 'anchor': 'worries'}}]}]}
+
+
+def test_a_refused_pick_goes_back_to_the_judge_with_the_reason():
+    calls = []
+    def ask(system, prompt):
+        if 'INSTANTLY' in prompt:
+            return {'items': [{'n': 1, 'yes': 'box' not in prompt, 'reason': 'a box says nothing about worries'}]}
+        calls.append(prompt)
+        obj = 'box' if len(calls) == 1 else 'backpack'
+        return {'items': [{'n': 1, 'ok': False, 'reason': 'x', 'object': obj, 'label': 'worries'}]}
+    s = P.apply(_plain(), ask=ask)
+    assert len(calls) == 2 and 'would not link' in calls[1] and 'says nothing about worries' in calls[1]
+    assert _items(s)[0]['name'].replace('\ufe0f', '') == 'emoji:🎒'
+
+
+def test_a_refused_pick_twice_keeps_the_old_picture():
+    def ask(system, prompt):
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': False, 'reason': 'no'}]}
+        return {'items': [{'n': 1, 'ok': False, 'reason': 'x', 'object': 'box', 'label': 'worries'}]}
+    s = P.apply(_plain(), ask=ask)
+    assert _items(s)[0]['name'] == 'emoji:🧍'
