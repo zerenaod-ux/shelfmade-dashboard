@@ -22,6 +22,8 @@ GEMINI_KEYS = ('GEMINI_API_KEY', 'GEMINI_API_KEY2', 'GEMINI_API_KEY3')
 GAP = float(os.environ.get('AI_GAP_S', '2'))
 STATE = {}          # provider -> 'ok' | 'exhausted' | 'error ...'
 _models = {}
+_ok = set()       # models that answered in this run
+_busy = {}        # 2026-12-21: model -> time it last answered 503 or timed out; skipped on every key for 10 minutes
 _last = [0.0]
 
 
@@ -81,26 +83,27 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
                        'generationConfig': cfg}).encode()
     hit429 = False
     for model in _gemini_models(env, key):
+        if time.time() - _busy.get(model, 0) < 600 and 'lite' not in model: continue   # busy a moment ago on another key: do not wait on it again
         try:
             req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
                                          {'Content-Type': 'application/json', 'x-goog-api-key': key})
-            d = json.load(urllib.request.urlopen(req, timeout=90))
+            d = json.load(urllib.request.urlopen(req, timeout=90 if model in _ok else 50))   # a model not yet seen answering gets 50 s
             c0 = (d.get('candidates') or [{}])[0]
             t = ''.join(p.get('text', '') for p in ((c0.get('content') or {}).get('parts') or []) if not p.get('thought'))
             if c0.get('finishReason') == 'MAX_TOKENS': print('AI CUT OFF: %s %s stopped at the token limit' % (env, model), flush=True); continue
             if t.strip():
-                ms = _models[env]   # 2026-12-21: the model that answered goes first for the rest of this run (ai-quota run 50775052839:
+                _ok.add(model); ms = _models[env]   # 2026-12-21: the model that answered goes first for the rest of this run (ai-quota run 50775052839:
                 if ms and ms[0] != model and model in ms: ms.remove(model); ms.insert(0, model)   # key 1 needed 91.6 s to get past busy models)
                 return t, model
             continue                                            # empty answer (safety or thinking only): try the next model
         except urllib.error.HTTPError as e:
             if e.code == 429: hit429 = True; continue          # this model's quota is gone; a lighter flash model may still have some
             if e.code in (500, 502, 503, 504):
-                time.sleep(3); continue
+                _busy[model] = time.time(); time.sleep(3); continue
             if e.code == 404: continue                          # 2026-12-21: retired model ("no longer available to new users"): try the next
             STATE[env] = 'error HTTP %s' % e.code; return None, None
         except Exception as e:
-            if 'timed out' in str(e): continue                  # 2026-12-21: gemini-flash-latest timed out on keys 2 and 3 under load: next model
+            if 'timed out' in str(e): _busy[model] = time.time(); continue                  # 2026-12-21: gemini-flash-latest timed out on keys 2 and 3 under load: next model
             STATE[env] = 'error %s' % str(e)[:60]; return None, None
     if hit429: STATE[env] = 'exhausted'
     return None, None
