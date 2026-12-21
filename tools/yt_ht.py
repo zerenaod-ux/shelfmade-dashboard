@@ -6,7 +6,7 @@ first checks the key belongs to How It Ticks (UCXjX-Qu_SeFJN-oV4C2JjSQ). State: 
                               ce_publisher.py, read from a checkout in ./ce) get the next free slots, 12:30 and 16:30 Chicago,
                               2 a day, up to 6 booked ahead; each is uploaded private with its publish time.
 Videos come from content-engine data/scenes/videos.json (the same file the review app plays)."""
-import json, os, re, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
