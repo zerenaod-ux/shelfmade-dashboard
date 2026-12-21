@@ -282,6 +282,45 @@
    },
    "lufs_before": -14.5,
    "lufs_after": -14.5
+  },
+  "gh722-youtube": {
+   "video": "ppW4kJw8Wb8",
+   "due": "2026-12-30T03:00:00.000Z",
+   "title": "Aristotle: Why You Need Other People \ud83c\udfdb",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "9caad321c35fe21c",
+    "distance": 20,
+    "note": "frame at 33.9 s"
+   },
+   "lufs_before": -14.4,
+   "lufs_after": -14.4
+  },
+  "gh731-youtube": {
+   "video": "gARX1ARrkWI",
+   "due": "2026-12-30T18:00:00.000Z",
+   "title": "Nietzsche: Imagine Reliving Your Worst Days Forever \u26d3",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "95bd7235ca621d1a",
+    "distance": 16,
+    "note": "frame at 17.0 s"
+   },
+   "lufs_before": -13.8,
+   "lufs_after": -13.8
+  },
+  "gh732-youtube": {
+   "video": "f6do7OZhvYE",
+   "due": "2026-12-31T03:00:00.000Z",
+   "title": "Hawkins: Write Down Your One Big Goal \ud83c\udfaf",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "9e3d12e7c056a55a",
+    "distance": 16,
+    "note": "frame at 8.9 s"
+   },
+   "lufs_before": -14.2,
+   "lufs_after": -14.2
   }
  },
  "parked": {
