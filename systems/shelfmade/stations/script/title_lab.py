@@ -20,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[4]
 EMOJI = re.compile(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]')
 
 
+FLOOR = 7.0      # 2026-12-21: a picked title must reach this, or the lab rewrites (see run)
+REWRITES = 2
+
+
 def _load(p, d):
     try: return json.loads(Path(p).read_text())
     except Exception: return d
@@ -64,12 +68,12 @@ def recent_titles(brand='shelfmade', n=20):
     return [x.get('title') for x in h.get('titles', [])][-n:]
 
 
-def ask_candidates(script, n, ask):
+def ask_candidates(script, n, ask, push=''):
     hook = ''
     try: hook = script['panels'][0]['sentences'][0]['say']
     except Exception: pass
     d = ask('You write YouTube Shorts titles for a classic-book channel. Return ONLY JSON.',
-            'Current title: "%s"\nThe video opens by saying: "%s"\nWrite %d NEW titles that keep the SAME author first ("Surname: ...") and the '
+            push + 'Current title: "%s"\nThe video opens by saying: "%s"\nWrite %d NEW titles that keep the SAME author first ("Surname: ...") and the '
             'SAME claim, in different words: 3-9 words after the colon, plain words, no quotes, ONE emoji at the end. Vary the shape '
             '(a bold claim, a surprising contrast, a warning, a promise). Return {"titles":["..."]}.' % (script.get('title', ''), hook, n))
     return [str(t).strip() for t in (d.get('titles') or []) if str(t).strip()]
@@ -107,11 +111,34 @@ def run(script, ask, n=6, recent=None, videos=None, rnd=random):
     top, bottom = winners(videos)
     try: scores = ask_scores(pool, top, bottom, ask, rnd)
     except Exception as e: rec['error'] = str(e)[:120]; return rec
+    # FLOOR (2026-12-21 8:50 AM CT): the Dec 21 daily build posted "Hawkins: Follow this blueprint for certain results"
+    # at 4.0 of 10, because it beat a 3.0 writer title and nothing asked for better. Below FLOOR: ask again, shown the
+    # channel's most viewed titles and the low score, up to REWRITES rounds; every round's titles are scored together.
+    rounds = 0
+    while rounds < REWRITES and max([x for x in scores if x is not None] or [0]) < FLOOR:
+        rounds += 1
+        bi = max(range(len(pool)), key=lambda i: scores[i] if scores[i] is not None else -1)
+        push = ('The best title so far scored only %s of 10 against this channel: "%s". These titles got the MOST views here: %s. '
+                'Write titles closer to what worked here: a bold, concrete claim about the reader\'s life, not a book summary. '
+                % (scores[bi], pool[bi], '; '.join(r[0] for r in top[:5])))
+        try: more = ask_candidates(script, n, ask, push)
+        except Exception as e: rec.setdefault('notes', []).append('rewrite round %d failed: %s' % (rounds, str(e)[:80])); break
+        added = 0
+        for c in more:
+            if c in pool or not well_formed(c, writer): continue
+            why = variety_guard.title_check('shelfmade', c, recent)
+            if why: rec['candidates'].append({'title': c, 'dropped': why}); continue
+            pool.append(c); added += 1
+        if not added: break
+        try: scores = ask_scores(pool, top, bottom, ask, rnd)
+        except Exception as e: rec.setdefault('notes', []).append('rescore failed: %s' % str(e)[:80]); break
+    rec['candidates'] = [c for c in rec['candidates'] if 'dropped' in c]
     for t, s in zip(pool, scores): rec['candidates'].append({'title': t, 'score': s, 'writer': t == writer})
     rec['writer_score'] = scores[0]
     best = max(range(len(pool)), key=lambda i: (scores[i] if scores[i] is not None else -1, i == 0))
     if scores[best] is not None and (scores[0] is None or scores[best] > scores[0]):
         rec.update(picked=pool[best], picked_score=scores[best], by='lab')
+    rec['floor'] = {'floor': FLOOR, 'rewrite_rounds': rounds, 'met': (scores[best] or 0) >= FLOOR}
     return rec
 
 

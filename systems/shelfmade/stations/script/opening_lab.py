@@ -147,9 +147,10 @@ def body(script, n=6):
     return [str(s.get('say', '')) for p in script.get('panels', []) for s in p.get('sentences', [])][:n]
 
 
-def ask_candidates(script, n, ask, avoid=()):
+def ask_candidates(script, n, ask, avoid=(), push=''):
     says = body(script); au = author_of(script.get('title', ''))
     av = ('Do NOT start like these recent openings (pattern names): %s. ' % ', '.join(sorted(set(avoid)))) if avoid else ''
+    av = push + av
     j = ask('You write the first sentence of 45-second YouTube Shorts about classic books.',
             av + 'Title: "%s"\nThe script so far: %s\nThe FIRST sentence now is: "%s"\nWrite %d DIFFERENT first sentences to replace it. '
             'Each: at most 12 words, names %s, states the SAME idea as the title, only what is really in this book, never an invented quote, '
@@ -195,11 +196,13 @@ def misreads(line, script):
 # When only the fixed fallbacks are fresh, families are taken in the fixed FALLBACK_ORDER (not by score), so siblings can never
 # pick the same family. With model candidates the ranking is per script, so a clash is still possible but needs two scripts
 # to rank families the same way AND share a top family; the history check in status.py still reports any repeat.
+FLOOR = 7.0      # an opening must reach this lab total, or the lab rewrites (see apply)
+REWRITES = 2
 FALLBACK_ORDER = ['question', 'most-people', 'command', 'you-think', 'here is']
 SLOTS = {'short1': 0, 'short2': 1, 'second': 2, 'series': 3}
 
 
-def run(script, ask=None, n=5, recent=(), slot=0):
+def run(script, ask=None, n=5, recent=(), slot=0, push=''):
     """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises. recent = opening patterns of the last Shorts.
     slot = this Short's place among the Shorts built side by side in the same run (see SIBLING SHORTS)."""
     recent = [r for r in recent if r]
@@ -207,7 +210,7 @@ def run(script, ask=None, n=5, recent=(), slot=0):
     cands = [own] if own else []; notes = []
     if ask:
         try:
-            for c in ask_candidates(script, n, ask, recent):
+            for c in ask_candidates(script, n, ask, recent, push):
                 if c.lower() not in [x.lower() for x in cands]: cands.append(c)
         except Exception as e: notes.append('no new openings: ' + str(e)[:80])
     if not cands: return own, {'picked': own, 'by': 'none', 'candidates': [], 'notes': notes + ['nothing to choose from']}
@@ -260,6 +263,20 @@ def apply(script, ask=None, n=5, recent=(), slot=0):
     """Put the best opening into the script (first sentence of the first panel) and save the record on the script.
     The picture of that sentence is kept; its anchor word is moved to a word the new sentence really has."""
     best, rec = run(script, ask, n, recent, slot)
+    # FLOOR (2026-12-21 8:50 AM CT): the Dec 21 daily build spoke "Nietzsche introduced the idea of eternal recurrence, that
+    # everything repeats forever." (total 4.8): the best of five weak lines won because nothing forced a rewrite. Below
+    # FLOOR the lab asks again, told what scored low and why, up to REWRITES more rounds, and keeps the best line seen.
+    # Still below after that: the best is used and the record says so (keep posting).
+    tries = 0
+    while ask and (rec.get('picked_total') or 0) < FLOOR and tries < REWRITES:
+        tries += 1
+        push = ('The best first sentence so far scored only %.1f of 10: "%s". It reads like a definition or a school lesson. '
+                'Write sharper ones: the surprising consequence first, a contradiction, or a direct claim to the viewer about THEIR life. '
+                % (rec.get('picked_total') or 0, best))
+        b2, r2 = run(script, ask, n, recent, slot, push)
+        if (r2.get('picked_total') or 0) > (rec.get('picked_total') or 0): best, rec = b2, r2
+    rec['floor'] = {'floor': FLOOR, 'rewrite_rounds': tries, 'met': (rec.get('picked_total') or 0) >= FLOOR}
+    if not rec['floor']['met']: rec.setdefault('notes', []).append('below the floor %.1f after %d rewrite rounds; best used (keep posting)' % (FLOOR, tries))
     try:
         s0 = script['panels'][0]['sentences'][0]
         if best and best != s0.get('say'):

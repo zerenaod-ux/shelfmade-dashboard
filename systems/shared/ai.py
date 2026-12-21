@@ -27,6 +27,7 @@ _models = {}
 _ok = set()       # models that answered in this run
 _cool = {}        # 2026-12-21: provider -> time a per-MINUTE 429 lets it try again (a per-day 429 is 'exhausted' for the run)
 _busy = {}        # 2026-12-21: model -> time it last answered 503 or timed out; skipped on every key for 10 minutes
+_dayout = {}      # 2026-12-21 9:00 AM CT: (key env, model) -> True once THAT model's per-day quota on THAT key is gone
 _last = [0.0]
 
 
@@ -85,7 +86,9 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
     body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': (system + '\n\n' if system else '') + prompt}]}],
                        'generationConfig': cfg}).encode()
     hit429 = False
-    for model in _gemini_models(env, key):
+    ms_all = _gemini_models(env, key)
+    for model in ms_all:
+        if _dayout.get((env, model)): continue                  # this model's day is over on this key; the others may still answer
         if time.time() - _busy.get(model, 0) < 600 and 'lite' not in model: continue   # busy a moment ago on another key: do not wait on it again
         try:
             req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
@@ -103,7 +106,8 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
             if e.code == 429:
                 try: body429 = e.read().decode('utf-8', 'replace')
                 except Exception: body429 = ''
-                if 'PerDay' in body429 or 'per day' in body429.lower(): hit429 = True   # the day's quota for this model is gone
+                if 'PerDay' in body429 or 'per day' in body429.lower():   # the day's quota for THIS model on this key is gone
+                    _dayout[(env, model)] = True; print('AI DAY QUOTA: %s %s per-day limit reached' % (env, model), flush=True)
                 else: _cool[env] = time.time() + 65                                   # a per-minute limit: back in about a minute
                 continue
             if e.code in (500, 502, 503, 504):
@@ -113,8 +117,12 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
         except Exception as e:
             if 'timed out' in str(e): _busy[model] = time.time(); continue                  # 2026-12-21: gemini-flash-latest timed out on keys 2 and 3 under load: next model
             STATE[env] = 'error %s' % str(e)[:60]; return None, None
-    if hit429: STATE[env] = 'exhausted'
+    # 2026-12-21 9:00 AM CT: a per-day 429 on ONE model used to mark the whole key 'exhausted' for the run, so a key whose other
+    # models were only busy (503) at that moment was never tried again. ShelfMade daily run 50817151780 logged "GEMINI:used up"
+    # on all 3 keys from its first call. Now a key is 'exhausted' only when every one of its models has hit its per-day limit.
+    if ms_all and all(_dayout.get((env, m)) for m in ms_all): STATE[env] = 'exhausted'
     elif _cool.get(env, 0) > time.time(): STATE[env] = 'cooling'
+    else: STATE[env] = 'error no answer (busy or retired models)'
     return None, None
 
 
