@@ -114,6 +114,13 @@ def _set(it, ch, label, say=''):
     """Turn the item into a drawing, KEEPING every other key: wb_build.make_spec times each picture by item['anchor']
     (2026-12-21 9:55 AM CT: the first version cleared the item, test run 50831299970 failed 3 tries on KeyError 'anchor')."""
     lab = str(label).strip().title()[:14]
+    # 2026-12-21: labels like 'Completely' and 'True' said nothing (run 50853257157); a weak label takes a thing word of its line
+    if lab.lower().endswith('ly') or lab.lower() in ('true', 'truly', 'now', 'today'):
+        try:
+            Q = _Q(); cw = [w for w in Q.content(say) if w.lower() not in Q.ABSTRACT and not w.lower().endswith('ly')]
+            if cw: lab = cw[-1].title()[:14]; label = lab
+        except Exception:
+            pass
     old_anchor = it.get('anchor')
     for k in ('text', '_card'): it.pop(k, None)
     it.update(kind='icon', name='emoji:' + ch, label=lab)
@@ -213,11 +220,14 @@ def _verify(ask, pairs, log):
     A refused object goes back to the judge with the reason (2026-12-21: the judge's own picks were never checked, so a
     BOX stood for 'your body is a jail cell')."""
     if not ask or not pairs: return {}
-    rows = ['%d. line: %s | object: %s' % (k + 1, say, obj) for k, (say, obj) in enumerate(pairs)]
+    rows = ['%d. line: %s | new object: %s | old picture: %s' % (k + 1, p[0], p[1], (p[2] if len(p) > 2 else '') or 'sticky note')
+            for k, p in enumerate(pairs)]
     try:
         got = ask('You check one picture per line of a whiteboard explainer video. Be strict.',
-                  'For each numbered pair: would a viewer INSTANTLY link the drawn object to what the line means? A loose '
-                  'or decorative link is "no". Answer JSON {"items": [{"n": 1, "yes": true, "reason": ""}]}.\n' + '\n'.join(rows))
+                  'For each numbered pair: would a viewer INSTANTLY link the new object to what the line means, and does it '
+                  'show the line better than the old picture? A loose or decorative link is "no"; if the old picture already '
+                  'fits (a dove for "peaceful"), answer "no" (2026-12-21: a dove was swapped for an olive in run 50853257157). '
+                  'Answer JSON {"items": [{"n": 1, "yes": true, "reason": ""}]}.\n' + '\n'.join(rows))
     except Exception as e:
         log.append('pictures verify: ' + str(e)[:100]); return {}
     out = {}
@@ -292,7 +302,7 @@ def judge(script, ask, done, log):
             props.append((n, i, it, sticky, mine, ch, obj, label, say, e, by_line))
         # every proposal the line does not name is checked once more before it is drawn
         check = [x for x in props if not x[10]]
-        verdict = _verify(ask, [(x[8], x[6]) for x in check], log)
+        verdict = _verify(ask, [(x[8], x[6], ('sticky note' if x[3] else _name(x[4], vocab))) for x in check], log)
         refused = {check[k][0]: r for k, (ok, r) in verdict.items() if not ok}
         for (n, i, it, sticky, mine, ch, obj, label, say, e, by_line) in props:
             if n in refused:
@@ -375,6 +385,32 @@ def named_first(script, done):
                 break
 
 
+def _pic_id(it):
+    e = (_emoji_of(it) or '').replace('\ufe0f', '')
+    return e or ('canvas:' + str(it.get('name') or '').lower() if it.get('kind') == 'icon' else '')
+
+
+def dedupe(script, done):
+    """2026-12-21 12:20 PM CT: no picture twice in a Short, canvas drawings included (a SWITCH twice and a BRAIN twice in
+    run 50853257157; the used-set only knew emoji). The later copy takes an unused thing its line names, else an unused
+    picture of a word of its line; with nothing left it stays and is logged."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    seen = set(); used = {_pic_id(x[4]) for x in slots}
+    for i, j, p, s, it in slots:
+        pid = _pic_id(it)
+        if not pid: continue
+        if pid not in seen: seen.add(pid); continue
+        say = s.get('say') or ''
+        cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)]
+        cands += [(w, vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT]
+        pick = next(((w, c) for w, c in cands if c and c.replace('\ufe0f', '') not in used and c.replace('\ufe0f', '')[:1] not in FACES), None)
+        if not pick:
+            done.append({'room': i + 1, 'why': 'repeat kept: nothing else drawable in its line', 'picture': pid}); continue
+        used.add(pick[1].replace('\ufe0f', '')); seen.add(pick[1].replace('\ufe0f', ''))
+        done.append({'room': i + 1, 'why': 'repeat', 'was': pid, 'now': pick[1], 'label': pick[0]})
+        _set(it, pick[1], pick[0], say)
+
+
 def apply(script, ask=None):
     done, log = [], []
     try: pun_fix(script, done)
@@ -385,6 +421,8 @@ def apply(script, ask=None):
     except Exception as e: log.append('judge: ' + str(e)[:120])
     try: cap_sticky(script, done, ask, log)
     except Exception as e: log.append('cap: ' + str(e)[:120])
+    try: dedupe(script, done)
+    except Exception as e: log.append('dedupe: ' + str(e)[:120])
     notes = sum(1 for *_, it in _slots(script) if it.get('kind') == 'text')
     q = script.setdefault('quality', {})
     q['pictures'] = {'changed': done, 'log': log, 'sticky_notes': notes, 'pictures': len(_slots(script))}

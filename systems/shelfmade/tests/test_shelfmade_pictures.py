@@ -181,3 +181,18 @@ def test_no_picture_twice_and_no_weightlifter_for_a_burden():
     assert len(pics) == len(set(pics))
     assert it[3]['name'].replace('\ufe0f', '') != 'emoji:🏋'
     assert not (it[1].get('kind') == 'text' and it[1].get('text') == 'Entirely' and not any(d.get('why', '').startswith('sticky kept') for d in s['quality']['pictures']['changed']))
+
+
+def test_canvas_drawings_never_twice_and_weak_labels_fixed():
+    """Run 50853257157: a SWITCH twice (canvas drawings were not counted), a label 'Completely'."""
+    sh = {'title': 'Marden', 'panels': [
+        {'title': 'The Mind', 'sentences': [
+            {'say': 'Try flipping that switch to focus on one goal.', 'item': {'kind': 'icon', 'name': 'switch', 'label': 'Switch', 'anchor': 'switch'}}]},
+        {'title': 'The Garden', 'sentences': [
+            {'say': 'Flip the switch and water your main idea.', 'item': {'kind': 'icon', 'name': 'switch', 'label': 'Switch', 'anchor': 'switch'}},
+            {'say': 'This weakens your mental roots completely.', 'item': {'kind': 'text', 'text': 'Completely', 'anchor': 'completely'}}]}]}
+    s = P.apply(sh, ask=None)
+    it = _items(s)
+    ids = [P._pic_id(i) for i in it if i['kind'] == 'icon']
+    assert len(ids) == len(set(ids))
+    assert all(not str(i.get('label') or '').lower().endswith('ly') for i in it if i['kind'] == 'icon')
