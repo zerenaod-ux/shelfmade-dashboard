@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-import os
+import os, time
 # VOICE AND DELIVERY, owner 2026-12-19. He sent a reference Short (stapler, 137 s) plus its voice and asked for that way of
 # talking, then picked voice 7 of 11 tests by ear: Kokoro am_adam.
 # Measured that day, his recording against our click_pen voice.wav: speech fills 96% of the reference and 63% of ours;
