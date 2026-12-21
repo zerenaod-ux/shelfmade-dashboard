@@ -822,6 +822,149 @@
      "weeks_seen": 1
     }
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "snippets": 83,
+   "topics": [
+    {
+     "topic": "Subscription cost-per-task efficiency tracker",
+     "who": "Freelancer and software buyer",
+     "mentions": 2,
+     "demand": 8.0,
+     "solved": 1.0,
+     "score": 16.2,
+     "product": "Simple spreadsheet template to calculate SaaS subscription usage value",
+     "health": false,
+     "examples": [
+      " no 6.3 Sol. I am assuming you mean Astra. On another note: I wish there was a good source for subscription usage efficiency. Everything is always API pricing. ",
+      "On another note: I wish there was a good source for subscription usage efficiency. Everything is always API pricing. We need a usage-per-task or something. I wi"
+     ],
+     "sources": [
+      "hn"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Privacy-focused offline bicycle computer app",
+     "who": "Cyclist and privacy advocate",
+     "mentions": 1,
+     "demand": 6.0,
+     "solved": 3.0,
+     "score": 14.1,
+     "product": "Open-source Android app for offline bike tracking and GPX export",
+     "health": false,
+     "examples": [
+      "ed in a mostly offline mode, or export easily to GPX, etc.? I wish there was a simple FOSS or privacy-focused bike computer, but none of the companies seem able"
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 2
+    },
+    {
+     "topic": "AI model benchmarking by intelligence per second",
+     "who": "AI researcher",
+     "mentions": 1,
+     "demand": 7.0,
+     "solved": 2.0,
+     "score": 13.9,
+     "product": "Web dashboard comparing model efficiency metrics",
+     "health": false,
+     "examples": [
+      "I wish there was a better metric like intelligence per second that couldn t be gamed by quantizing models or doing the math slightly wrong to go faster."
+     ],
+     "sources": [
+      "hn"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Unsolicited junk mail sender opt-out guide",
+     "who": "Homeowner",
+     "mentions": 1,
+     "demand": 7.0,
+     "solved": 4.0,
+     "score": 12.3,
+     "product": "Step-by-step checklist guide to stop receiving physical junk mail offers",
+     "health": false,
+     "examples": [
+      "or what turned out to be a junk cash offer to buy my house. I wish there was legislation to require sender identity on the envelope, or better yet a way to not "
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Volunteer robotics project Kanban board hub",
+     "who": "Robotics hobbyist",
+     "mentions": 1,
+     "demand": 5.0,
+     "solved": 2.0,
+     "score": 11.9,
+     "product": "Curated job board and task tracker for open-source robotics volunteers",
+     "health": false,
+     "examples": [
+      "n robotics, I would be willing to work on for free however. I wish there was some sort of volunteer Kanban board for it."
+     ],
+     "sources": [
+      "hn"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Vegan french onion soup recipe guide",
+     "who": "Vegetarian home cook",
+     "mentions": 1,
+     "demand": 4.0,
+     "solved": 2.0,
+     "score": 10.9,
+     "product": "PDF recipe guide for authentic-tasting vegan french onion soup",
+     "health": false,
+     "examples": [
+      "Is it made with beef broth? I love french onion soup but I can't find a good vegan/vegetarian one."
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Rare lace making tutorials directory",
+     "who": "Hobbyist lacemaker",
+     "mentions": 1,
+     "demand": 3.0,
+     "solved": 1.0,
+     "score": 10.7,
+     "product": "Curated digital resource hub and starter PDF for Schneeberg lace",
+     "health": false,
+     "examples": [
+      "etimes Schneeburg or Schneeberger or Schneeburger) lace and I can't find any tutorials or books or anything, really. I tried asking deepseek, and that was an in"
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Android Auto compatible map alternative directory",
+     "who": "Driver",
+     "mentions": 1,
+     "demand": 6.0,
+     "solved": 5.0,
+     "score": 10.5,
+     "product": "Comparison guide and setup tool for privacy map apps on Android Auto",
+     "health": false,
+     "examples": [
+      "I use magic earth for maps. It s decent but I wish there was something better that also worked with android auto."
+     ],
+     "sources": [
+      "hn"
+     ],
+     "weeks_seen": 1
+    }
+   ]
   }
  ]
 }
