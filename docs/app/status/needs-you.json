@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T18:42:58Z",
+ "at": "2026-12-21T21:12:04Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -8,22 +8,22 @@
    "since": "2026-12-21T08:01Z"
   },
   {
+   "system": "Platform",
+   "what": "One-time, 5 minutes, optional: let the care job also refresh the private status page and look after Geary Town. On github.com: your picture > Settings > Developer settings > Fine-grained tokens > Generate new token. Repository access: only studio-private, geary-town, Eri-Doodles. Permissions: Contents read and write, Actions read and write. Expiry: 1 year. Copy it, then open the shelfmade-dashboard repo > Settings > Secrets and variables > Actions > New repository secret, name STUDIO_PRIVATE_TOKEN, paste. Everything else already works without it.",
+   "title": "Setup",
+   "since": "2026-12-21T19:00Z"
+  },
+  {
    "system": "Eri-Doodles",
    "what": "Watch and approve the current cut, and a channel and its keys",
    "title": "ep001",
-   "since": "2026-12-21T16:20:08Z"
+   "since": "2026-12-21T19:56:03Z"
   },
   {
    "system": "Eri-Doodles",
    "what": "Record the lines and upload one file",
    "title": "ep002",
-   "since": "2026-12-21T16:20:08Z"
-  },
-  {
-   "system": "Platform",
-   "what": "One-time, 5 minutes, optional: let the care job also refresh the private status page and look after Geary Town. On github.com: your picture > Settings > Developer settings > Fine-grained tokens > Generate new token. Repository access: only studio-private, geary-town, Eri-Doodles. Permissions: Contents read and write, Actions read and write. Expiry: 1 year. Copy it, then open the shelfmade-dashboard repo > Settings > Secrets and variables > Actions > New repository secret, name STUDIO_PRIVATE_TOKEN, paste. Everything else already works without it.",
-   "title": "Setup",
-   "since": "2026-12-21T19:00Z"
+   "since": "2026-12-21T19:56:03Z"
   }
  ],
  "auto_waiting": {},
