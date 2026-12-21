@@ -50,6 +50,11 @@ SKIP_NAME = set('face with sign symbol button black white large small medium lig
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
 
 
+# Real emoji in the old symbol blocks U+2600 to U+27BF (both presentations). Anything else there is a text glyph that
+# draws badly: a TAPE DRIVE symbol for 'drives', an old LIGHTNING glyph (run 50856926586, 2026-12-21 1:15 PM CT).
+EMOJI_2600 = set('☀☁☂☃☄☎☑☔☕☘☝☠☢☣☦☪☮☯☸☹☺♀♂♈♉♊♋♌♍♎♏♐♑♒♓♟♠♣♥♦♨♻♾♿⚒⚓⚔⚕⚖⚗⚙⚛⚜⚠⚡⚧⚪⚫⚰⚱⚽⚾⛄⛅⛈⛎⛏⛑⛓⛔⛩⛪⛰⛱⛲⛳⛴⛵⛷⛸⛹⛺⛽✂✅✈✉✊✋✌✍✏✒✔✖✝✡✨✳✴❄❇❌❎❓❔❕❗❣❤➕➖➗➡➰➿')
+
+
 def _unicode_objects():
     """2026-12-21 10:45 AM CT: our word lists had no horse, chair or chariot, so the judge picked a BIRD for a horse and a
     HAND for a chair (test run 50842884312). Every emoji object is now in the list by its own Unicode name (HORSE, CHAIR,
@@ -60,6 +65,7 @@ def _unicode_objects():
         for c in range(*rng):
             ch = chr(c)
             if ch in FACES or any(a <= c <= b for a, b in TEXT_DEFAULT): continue
+            if 0x2600 <= c <= 0x27BF and ch not in EMOJI_2600: continue
             try: nm = unicodedata.name(ch).lower()
             except ValueError: continue
             ws = [w for w in nm.replace('-', ' ').split() if w.isalpha()]
@@ -172,7 +178,7 @@ def _ok(word, vocab, used, abstract):
     return ch, ''
 
 
-STEM_ALIAS = {'tool': '🔧', 'tools': '🔧', 'jail': '⛓️', 'lightbulb': '💡', 'lightbulbs': '💡'}
+STEM_ALIAS = {'tool': '🔧', 'tools': '🔧', 'jail': '⛓️', 'lightbulb': '💡', 'lightbulbs': '💡', 'lightning': '⚡'}
 
 
 def _lookup(w, vocab):
@@ -202,6 +208,7 @@ def _concrete():
             for c in range(*rng):
                 ch = chr(c)
                 if ch in FACES or any(a <= c <= b for a, b in TEXT_DEFAULT): continue
+                if 0x2600 <= c <= 0x27BF and ch not in EMOJI_2600: continue
                 try: nm = unicodedata.name(ch).lower()
                 except ValueError: continue
                 if nm.isalpha(): _CONCRETE.setdefault(nm, ch)
@@ -212,9 +219,14 @@ def _concrete():
 def _line_things(say, vocab, abstract):
     """Concrete things the line itself names, last word first (the end of a line usually carries its picture)."""
     out = []
-    for w in reversed(re.findall(r"[A-Za-z]+", str(say))):
-        lw = w.lower()
+    words = re.findall(r"[A-Za-z]+", str(say))
+    DET = {'your', 'the', 'a', 'an', 'my', 'his', 'her', 'their', 'this', 'that', 'these', 'those', 'our', 'its', 'it', 'them', 'him', 'you', 'me', 'up', 'down', 'through', 'into'}
+    for k in range(len(words) - 1, -1, -1):
+        lw = words[k].lower()
         if len(lw) < 3 or lw in abstract: continue
+        # 2026-12-21 1:15 PM CT: 'Train your rational mind' drew a TRAIN (run 50856926586). A word right before your/the/a...
+        # or opening the line is a verb there, not a thing.
+        if k == 0 or (k + 1 < len(words) and words[k + 1].lower() in DET): continue
         ch = _lookup(lw, _concrete())
         if ch and ch.replace('\ufe0f', '')[:1] not in FACES and (lw, ch) not in out: out.append((lw, ch))
     return out
@@ -272,7 +284,7 @@ def judge(script, ask, done, log):
             log.append('pictures judge: ' + str(e)[:120]); return
         items = got.get('items') if isinstance(got, dict) else None
         if not isinstance(items, list): log.append('pictures judge: no items'); return
-        bad = []; props = []
+        bad = []; props = []; taken = set()
         for e in items:
             try: n = int(e.get('n')) - 1
             except Exception: continue
@@ -291,7 +303,7 @@ def judge(script, ask, done, log):
             # 2026-12-21 11:20 AM CT: a thing the line itself names wins over the judge's own pick (doorway -> door,
             # lightbulb -> light), unless the Short already shows it.
             named = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT) if c.replace('\ufe0f', '') != mine
-                     and c.replace('\ufe0f', '') not in used]   # never the same picture twice in a Short (test run 50850750868 drew two anchors)
+                     and c.replace('\ufe0f', '') not in used | taken]   # taken: picked earlier this round (3 horses, run 50856926586)   # never the same picture twice in a Short (test run 50850750868 drew two anchors)
             if named and str(e.get('object') or '').lower() not in {w for w, _ in named}:
                 ch, why, obj, by_line = named[0][1], '', named[0][0], True
             else:
@@ -304,6 +316,9 @@ def judge(script, ask, done, log):
             if not label or not Q._supported(label, say):   # the label is a word of the line (rule 8)
                 cw = [w for w in Q.content(say) if w.lower() not in Q.ABSTRACT]
                 label = (cw[-1] if cw else obj)
+            if ch.replace('\ufe0f', '') in taken:
+                bad.append("%d: '%s' is already used in this Short" % (n + 1, obj)); continue
+            taken.add(ch.replace('\ufe0f', ''))
             props.append((n, i, it, sticky, mine, ch, obj, label, say, e, by_line))
         # every proposal the line does not name is checked once more before it is drawn
         check = [x for x in props if not x[10]]

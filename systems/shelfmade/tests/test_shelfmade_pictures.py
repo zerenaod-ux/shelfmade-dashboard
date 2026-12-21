@@ -196,3 +196,20 @@ def test_canvas_drawings_never_twice_and_weak_labels_fixed():
     ids = [P._pic_id(i) for i in it if i['kind'] == 'icon']
     assert len(ids) == len(set(ids))
     assert all(not str(i.get('label') or '').lower().endswith('ly') for i in it if i['kind'] == 'icon')
+
+
+def test_verbs_and_text_glyphs_are_not_drawn_and_one_round_never_repeats():
+    """Run 50856926586: a TRAIN for 'Train your mind', a TAPE DRIVE glyph for 'Drives', three horses in one judge round."""
+    v = P._vocab()
+    assert P._line_things('Train your rational mind to become a steady guide.', v, P._Q().ABSTRACT) == []
+    assert v.get('drive') is None and v.get('drives') is None
+    sh = {'title': 'Plato', 'panels': [{'title': 'The Chariot', 'sentences': [
+        {'say': 'Your mind pulls like a wild horse.', 'item': {'kind': 'text', 'text': 'Horses', 'anchor': 'horse'}},
+        {'say': 'One wild horse pulls toward wisdom.', 'item': {'kind': 'text', 'text': 'Wisdom', 'anchor': 'wisdom'}},
+        {'say': 'The other horse craves a sweet treat.', 'item': {'kind': 'icon', 'name': 'emoji:🍩', 'label': 'Craving', 'anchor': 'craves'}}]}]}
+    def ask(system, prompt):
+        if 'INSTANTLY' in prompt: return {'items': [{'n': k, 'yes': True} for k in (1, 2, 3)]}
+        return {'items': [{'n': k, 'ok': False, 'reason': 'x', 'object': 'horse', 'label': 'horse'} for k in (1, 2, 3)]}
+    s = P.apply(sh, ask=ask)
+    pics = [P._pic_id(i) for i in _items(s) if i['kind'] == 'icon']
+    assert pics.count('🐎') <= 1 and len(pics) == len(set(pics))
