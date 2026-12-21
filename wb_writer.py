@@ -8,7 +8,7 @@ from wb_icons import NAMES
 SYSTEM = 'You write spoken explainer scripts that are drawn on a whiteboard. Return ONLY JSON.'
 STYLE = ('Voice: an energetic, warm friend talking to ONE person, spoken English with contractions (you\'re, it\'s, don\'t), plain everyday words, short punchy sentences (7-16 words), '
          'concrete numbers and real-life pictures. Mix it up like real speech: a surprising fact, a direct question to the viewer, an exclamation when something is shocking, '
-         'a reaction ("Wild, right?", "Here\'s the crazy part."), and clear orders or suggestions ("Do this today.", "Try this tonight."). '
+         'a short reaction in your own fresh words (never the stock lines "Wild, right?" or "Here\'s the crazy part.": they were copied word for word into Short after Short, Dec 20), and clear orders or suggestions ("Do this today.", "Try this tonight."). '
          'No greetings, no "in this video", no filler. One recurring symbol that returns several times. '
          'TRUTH RULE: only facts you are sure are real; round numbers; never invent statistics, studies, quotes or experts; if unsure, say it in a general way or use a clearly imaginary example ("picture 1,000 emails"). ')
 ICON_LIST = ', '.join(NAMES)

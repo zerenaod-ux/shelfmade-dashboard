@@ -43,6 +43,7 @@ def tease_for(script, spec):
 def strong_open(kind):
     if not hook_open(kind) or os.environ.get('WB_STRONG_OPEN', '') == '0': return False
     if os.environ.get('WB_STRONG_OPEN', '') == '1': return True          # a test run can switch it on before the rule does
+    if os.environ.get('JOB', '') in ('series', 'second'): return True   # 2026-12-20 6:5x PM CT: series and second-life Shorts sit outside the A/B test; series test 50701089076 opened on an empty canvas (self-review 7/10), so they always get the strong open
     try:
         _s = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
         if str(_s) not in sys.path: sys.path.insert(0, str(_s))
