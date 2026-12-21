@@ -1611,6 +1611,14 @@ def build_story(T, order=None):
         # So a long sentence brings in the other objects it names (up to 6) on a beat of at most 2.4 s, and when it names no
         # more, the story's own object or a light bulb takes the next beat. Each new object replaces the oldest of 3 places.
         S_END = T.end(slot) + 0.4
+        # 2026-12-20 (second pass, test mltest-creative-20261221-0054): the people object led 4 scenes in a row, and a fraction
+        # scene (ALMOST NONE) held its one object 3.5 s. So a scene never leads with the object the scene before led with, and a
+        # fraction scene's single place also takes a new object on the 2.4 s beat.
+        if len(icons) > 1 and icons[0][0] == ICON_HOLD['lead']: icons = icons[1:] + icons[:1]
+        if fr and len(icons) == 1:
+            for fb in (pick_icon(' '.join(T.text[l] for l in T.slots[slot])), 'eye', 'bulb', 'star'):
+                if len(icons) >= 3: break
+                if fb and fb not in [n_ for n_, _ in icons]: icons.append((fb, None))
         if not fr:
             have = [n_ for n_, _ in icons]
             more = [x for x in act_icons(' '.join(T.text[l] for l in T.slots[slot]), limit=6) if x[0] not in have]
@@ -1619,7 +1627,8 @@ def build_story(T, order=None):
                 if len(icons) >= 6: break
                 if fb and fb not in [n_ for n_, _ in icons]: icons.append((fb, None))
         shown = min(3, len(icons)) or 1
-        if fr: lay = {1: [(640, 690, 1.2)], 2: [(400, 680, 1.0), (800, 740, 1.0)]}[len(icons)]
+        if fr and len(icons) > 2: shown = 1; lay = [(640, 690, 1.2)]   # one place, objects take turns in it
+        elif fr: lay = {1: [(640, 690, 1.2)], 2: [(400, 680, 1.0), (800, 740, 1.0)]}[len(icons)]
         else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[shown]
 
         def beat_times(t0):
@@ -1632,6 +1641,13 @@ def build_story(T, order=None):
                 out.append(ti)
                 if fr and len(out) >= len(icons): break
             return out
+        if not a.get('kit'):   # ICON HOLD measure: the longest stretch with no new object arriving (a kit animates on its own)
+            try:
+                ts_ = beat_times(T.vis[slot]) + [S_END]
+                g_ = max(b_ - a_ for a_, b_ in zip(ts_, ts_[1:]))
+                if g_ > ICON_HOLD['max'][0]: ICON_HOLD['max'] = (round(g_, 2), a['scene'])
+            except Exception: pass
+            ICON_HOLD['lead'] = icons[0][0] if icons else None
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
             kit = a.get('kit') if KITS['on'] and not fr else None
@@ -1827,6 +1843,7 @@ def chrome(title):
 # frame at quarter size: the share of pixels that differ from the background by more than 28 of 255 (before the title chrome).
 FRAME_MIN_SHARE = float(os.environ.get('ML_FRAME_MIN', '0.04'))
 FRAME_CHECK = {'min': (1.0, 0.0), 'low': []}
+ICON_HOLD = {'max': (0.0, ''), 'lead': None}   # longest stretch (s) with no new object in an object scene; the last scene's lead object
 
 
 def main(voice_dir, out_mp4, cfg_path=None):
@@ -1901,8 +1918,10 @@ def main(voice_dir, out_mp4, cfg_path=None):
     print('FRAME CHECK min content %.1f%% at %ss | frames under %.0f%%: %d%s' % (100 * FRAME_CHECK['min'][0], FRAME_CHECK['min'][1], 100 * FRAME_MIN_SHARE, len(lo),
           (' at ' + ', '.join(str(x) for x in lo[:8])) if lo else ''), flush=True)
     if lo: print('FRAME CHECK FAIL: near-empty frames at', lo[:8], flush=True)
+    print('ICON HOLD max %.2fs in %s%s' % (ICON_HOLD['max'][0], ICON_HOLD['max'][1], ' FAIL (over 2.5 s)' if ICON_HOLD['max'][0] > 2.5 else ''), flush=True)
     Path(str(out_mp4) + '.frame-check.json').write_text(json.dumps({'min_share': round(FRAME_CHECK['min'][0], 4), 'min_at': FRAME_CHECK['min'][1],
-                                                                    'line': FRAME_MIN_SHARE, 'low_at': lo[:20], 'ok': not lo}))
+                                                                    'line': FRAME_MIN_SHARE, 'low_at': lo[:20], 'ok': not lo,
+                                                                    'icon_hold_max_s': ICON_HOLD['max'][0], 'icon_hold_scene': ICON_HOLD['max'][1]}))
     print('MINDLORE CREATIVE', out_mp4, round(total, 2), 's')
 
 
