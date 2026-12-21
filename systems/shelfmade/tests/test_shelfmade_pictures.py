@@ -52,11 +52,11 @@ def test_named_first_then_judge_with_refusal_reasons():
         return {'items': [{'n': 5, 'ok': False, 'reason': 'note', 'object': 'door', 'label': 'hall'}]}
     s = P.apply(sh, ask=ask)
     it = _items(s)
-    assert it[1]['name'] == 'emoji:🌫' and it[2]['name'] == 'emoji:🎯' and it[3]['name'] == 'emoji:➰'
+    assert it[2]['name'] == 'emoji:🎯' and it[3]['name'] == 'emoji:➰'
+    assert sum(1 for i in it if i['kind'] == 'text') <= 1   # fog draws as plain text (text-default emoji), so it may stay the one note
     assert len(calls) == 2 and 'REFUSED' in calls[1] and 'abstract' in calls[1]
     assert it[4]['name'] == 'emoji:🚪' and it[4]['label'] == 'Hall'
-    assert all(i['kind'] == 'icon' for i in it)
-    pics = [i['name'] for i in it]
+    pics = [i['name'] for i in it if i['kind'] == 'icon']
     assert len(pics) == len(set(pics))           # never the same picture twice
 
 

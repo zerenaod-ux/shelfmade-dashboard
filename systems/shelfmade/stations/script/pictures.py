@@ -37,6 +37,14 @@ PUN = {'rule': '📜', 'rules': '📜', 'ruler': '👑', 'repeat': '🔁', 'repe
 PUN_BAD = {'📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs'}, '🏋': {'repeat', 'repeats', 'reps', 'rep'}}
 
 
+# Code points that draw as plain text, not a colour picture (test run 50845548232 drew FLAT PANEL MONITOR 🖵 as a blank page).
+TEXT_DEFAULT = [(0x1F321, 0x1F32C), (0x1F336, 0x1F336), (0x1F37D, 0x1F37D), (0x1F394, 0x1F39F), (0x1F3CB, 0x1F3CE),
+                (0x1F3D4, 0x1F3DF), (0x1F3F1, 0x1F3F7), (0x1F43F, 0x1F43F), (0x1F441, 0x1F441), (0x1F4FD, 0x1F4FE),
+                (0x1F53E, 0x1F54A), (0x1F54F, 0x1F54F), (0x1F568, 0x1F579), (0x1F57B, 0x1F594), (0x1F597, 0x1F5A3),
+                (0x1F5A5, 0x1F5FA), (0x1F6C6, 0x1F6CB), (0x1F6CD, 0x1F6CF), (0x1F6E0, 0x1F6EA), (0x1F6F0, 0x1F6F3)]
+# words whose plain object has another name (heartbeat is a BEATING HEART, a screen is a computer or a TV)
+ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens': '💻', 'notification': '🔔', 'notifications': '🔔',
+         'alert': '🔔', 'alerts': '🔔', 'app': '📱', 'apps': '📱', 'scroll': '📜', 'scrolling': '📱', 'distraction': '📱'}
 SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
 
@@ -50,7 +58,7 @@ def _unicode_objects():
     for rng in ((0x1F300, 0x1F5FF), (0x1F680, 0x1F6FF), (0x1F900, 0x1F9FF), (0x1FA70, 0x1FAFF), (0x2600, 0x26FF), (0x2700, 0x27BF)):
         for c in range(*rng):
             ch = chr(c)
-            if ch in FACES: continue
+            if ch in FACES or any(a <= c <= b for a, b in TEXT_DEFAULT): continue
             try: nm = unicodedata.name(ch).lower()
             except ValueError: continue
             ws = [w for w in nm.replace('-', ' ').split() if w.isalpha()]
@@ -77,6 +85,7 @@ def _vocab():
     v.update(Q.EMOJI)
     for k in list(v):
         if k in PUN: v[k] = PUN[k]
+    v.update(ALIAS)
     return v
 
 
@@ -210,14 +219,36 @@ def judge(script, ask, done, log):
         feedback = '\nYOUR LAST ANSWER WAS REFUSED FOR: ' + '; '.join(bad) + '. Answer again for those numbers only.'
 
 
-def cap_sticky(script, done):
+def cap_sticky(script, done, ask=None, log=None):
     Q = _Q()
     vocab = _vocab(); slots = _slots(script)
     used = {(_emoji_of(it) or '').replace('\ufe0f', '') for *_, it in slots if _emoji_of(it)}
     notes = [x for x in slots if x[4].get('kind') == 'text']
-    for i, j, p, s, it in notes[MAX_STICKY:]:
+    extra = notes[MAX_STICKY:]
+    if extra and ask:   # 2026-12-21: one focused question about the notes over the cap (run 50845548232 drew 'off' for Heartbeat)
+        words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
+        rows = ['%d. room "%s" | line: %s | note: %s' % (k + 1, p.get('title') or '', s.get('say') or '', it.get('text')) for k, (i, j, p, s, it) in enumerate(extra)]
+        try:
+            got = ask('You pick one drawable object for a line of a whiteboard explainer video.',
+                      'For each numbered line give "object": ONE concrete object from ALLOWED that a viewer instantly links to '
+                      'the line (prefer a thing the line names; no faces, no puns). Answer JSON {"items": [{"n": 1, "object": ""}]}.'
+                      '\nALLOWED: ' + ', '.join(words) + '\nLINES:\n' + '\n'.join(rows))
+            for e in (got.get('items') if isinstance(got, dict) else []) or []:
+                try: n = int(e.get('n')) - 1
+                except Exception: continue
+                if not (0 <= n < len(extra)): continue
+                i, j, p, s, it = extra[n]
+                ch, why = _ok(e.get('object'), vocab, used, Q.ABSTRACT)
+                if not ch: (log or []).append('cap judge refused %s: %s' % (e.get('object'), why)); continue
+                used.add(ch.replace('\ufe0f', ''))
+                done.append({'room': i + 1, 'why': 'sticky cap (judge)', 'was': 'note: ' + str(it.get('text')), 'now': ch, 'object': e.get('object')})
+                _set(it, ch, it.get('text') or e.get('object'), s.get('say') or '')
+        except Exception as e:
+            (log or []).append('cap judge: ' + str(e)[:100])
+    for i, j, p, s, it in [x for x in extra if x[4].get('kind') == 'text']:
         pick = None
-        for w in Q.words(p.get('title') or '') + Q.content(' '.join(str(x.get('say') or '') for x in p.get('sentences') or [])):
+        line = [w for w in reversed(Q.content(s.get('say') or ''))]
+        for w in line + Q.words(p.get('title') or '') + Q.content(' '.join(str(x.get('say') or '') for x in p.get('sentences') or [])):
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
             if ch: pick = (w, ch); break
         if not pick:
@@ -253,7 +284,7 @@ def apply(script, ask=None):
     except Exception as e: log.append('named: ' + str(e)[:120])
     try: judge(script, ask, done, log)
     except Exception as e: log.append('judge: ' + str(e)[:120])
-    try: cap_sticky(script, done)
+    try: cap_sticky(script, done, ask, log)
     except Exception as e: log.append('cap: ' + str(e)[:120])
     notes = sum(1 for *_, it in _slots(script) if it.get('kind') == 'text')
     q = script.setdefault('quality', {})
