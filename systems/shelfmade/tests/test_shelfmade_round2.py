@@ -186,3 +186,29 @@ def test_round2e_no_passport_control_and_one_book_one_bag():
     done = []; P.dedupe(s, done)
     ids = [P._pic_id(x['item']) for x in s['panels'][0]['sentences']]
     assert ids[0] != ids[1] or any('repeat kept' in d.get('why', '') for d in done)
+
+
+def test_round2f_notes_over_the_cap_are_drawn_without_a_model():
+    # run 50885571450: no model answered and six notes stayed (Information, Around, View, Tricks, Problem, Insight)
+    rows = [('Pure intellect only processes surface level information.', {'kind': 'text', 'text': 'Information'}),
+            ('Deep understanding totally transforms how you view your life.', {'kind': 'text', 'text': 'View'}),
+            ('Stop relying purely on surface level mental tricks.', {'kind': 'text', 'text': 'Tricks'}),
+            ('Shine your bright attention on one tough problem.', {'kind': 'text', 'text': 'Problem'}),
+            ('Write down your deepest moral insight right now.', {'kind': 'text', 'text': 'Insight'})]
+    s = P.apply(_mk(rows), ask=None)
+    notes = [x['item'] for x in s['panels'][0]['sentences'] if x['item'].get('kind') == 'text']
+    assert len(notes) <= P.MAX_STICKY, notes
+    pics = [P._pic_id(x['item']) for x in s['panels'][0]['sentences'] if x['item'].get('kind') != 'text']
+    assert len(pics) == len(set(pics)), pics
+
+
+def test_round2f_patient_ask_retries_when_no_model_answers(monkeypatch):
+    import time
+    monkeypatch.setattr(time, 'sleep', lambda s: None)
+    calls = []
+    def ask(system, user):
+        calls.append(1)
+        if len(calls) < 3: raise RuntimeError('pictures: no model answered (busy)')
+        return {'items': []}
+    log = []
+    assert P._patient(ask, log)('s', 'u') == {'items': []} and len(calls) == 3 and len(log) == 2

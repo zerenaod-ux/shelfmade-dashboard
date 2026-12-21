@@ -55,7 +55,7 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f'}
 # Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
 # never a picture for that word.
-NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5'}
+NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5', '\U0001F198'}   # + SOS button for 'helps' (run 50885571450)
 # One THING drawn by several pictures counts as one picture for the repeat check (round 2e: a canvas BOOK and the open-book
 # emoji in one Short; a canvas BAG and the backpack emoji in another).
 FAMILY = [set('📖📕📗📘📙📚📓📔📒'), {'🎒', '👜', '🛍', '💼', '👝', '🧳'}, {'🔑', '🗝'}, {'🏠', '🏡', '🏘'}, {'⏰', '🕰', '⏱', '⏲', '⌚'},
@@ -190,7 +190,16 @@ SCENE = {'reciprocity': '\U0001F91D', 'reciprocate': '\U0001F91D', 'return': '\U
          'money': '\U0001F4B0', 'wealth': '\U0001F4B0', 'rich': '\U0001F4B0', 'courage': '\U0001F981', 'brave': '\U0001F981',
          'friendship': '\U0001F91D', 'friends': '\U0001F91D', 'trust': '\U0001F91D', 'respect': '\U0001F91D', 'love': '\u2764\ufe0f',
          'fear': '\U0001F311', 'hope': '\U0001F305', 'change': '\U0001F98B', 'mind': '\U0001F9E0', 'thought': '\U0001F9E0',
-         'thoughts': '\U0001F9E0'}
+         'thoughts': '\U0001F9E0',
+         # round 2f (run 50885571450, 1:59 PM CT Dec 21): no model answered and six notes stayed (Information, Around, View,
+         # Tricks, Problem, Insight). Common abstract words get a plain picture with no model.
+         'information': '\U0001F4C4', 'facts': '\U0001F4C4', 'problem': '\U0001F9E9', 'problems': '\U0001F9E9', 'puzzle': '\U0001F9E9',
+         'insight': '\U0001F52D', 'view': '\U0001F52D', 'vision': '\U0001F52D', 'trick': '\U0001F3A9', 'tricks': '\U0001F3A9',
+         'truth': '\U0001F48E', 'truths': '\U0001F48E', 'logic': '\U0001F9EE', 'calculation': '\U0001F9EE', 'idea': '\U0001F4A1',
+         'ideas': '\U0001F4A1', 'understanding': '\U0001F511', 'knowledge': '\U0001F4DA', 'attention': '\U0001F3AF',
+         'moral': '\U0001F9ED', 'morals': '\U0001F9ED', 'duty': '\U0001F9ED', 'world': '\U0001F30D', 'life': '\U0001F331',
+         'freedom': '\U0001F54A\ufe0f', 'free': '\U0001F54A\ufe0f', 'choice': '\U0001F500', 'choices': '\U0001F500', 'path': '\U0001F6E4\ufe0f',
+         'someone': '\U0001F9D1', 'stranger': '\U0001F9D1', 'others': '\U0001F465', 'people': '\U0001F465'}
 PERSON = '\U0001F9D1'
 PERSON_WORDS = set('he she him her man woman person people someone everyone others teacher student friend philosopher sage king '
                    'emperor monk father mother child children boy girl neighbor neighbour stranger'.split())
@@ -470,6 +479,16 @@ def cap_sticky(script, done, ask=None, log=None):
             done.append({'room': x[0] + 1, 'why': 'sticky word has a plain picture', 'was': 'note: ' + str(x[4].get('text')), 'now': sc, 'label': x[4].get('text')})
             _set(x[4], sc, x[4].get('text'), x[3].get('say') or '')
     extra = [x for x in notes if x not in keep and x not in drawn]
+    # round 2f: an over-cap note whose own word, or a word of its line, has a SCENE is drawn first, with no model.
+    for x in list(extra):
+        i, j, p, s, it = x
+        cand = [str(it.get('text') or '').strip().lower()] + [w.lower() for w in reversed(re.findall(r"[A-Za-z]+", str(s.get('say') or '')))]
+        for w in cand:
+            sc = SCENE.get(w) or SCENE.get(w.rstrip('s'))
+            if sc and _FAM.get(sc.replace('\ufe0f', ''), sc.replace('\ufe0f', '')) not in {_FAM.get(u, u) for u in used}:
+                used.add(sc.replace('\ufe0f', '')); extra.remove(x)
+                done.append({'room': i + 1, 'why': 'sticky cap (scene)', 'was': 'note: ' + str(it.get('text')), 'now': sc, 'label': w})
+                _set(it, sc, w, s.get('say') or ''); break
     if extra and ask:   # 2026-12-21: one focused question about the notes over the cap (run 50845548232 drew 'off' for Heartbeat)
         words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
         rows = ['%d. room "%s" | line: %s | note: %s' % (k + 1, p.get('title') or '', s.get('say') or '', it.get('text')) for k, (i, j, p, s, it) in enumerate(extra)]
@@ -579,8 +598,23 @@ def dedupe(script, done):
         _set(target[2], pick[1], pick[0], target[1].get('say') or '')
 
 
+def _patient(ask, log):
+    """round 2f (run 50885571450): 'no free model answered' (per-minute limits) left the judge and the cap without a model
+    and six sticky notes stayed. Wait 70 s and ask again, up to 2 more times; the build keeps going either way."""
+    if not ask: return ask
+    def _ask(system, user):
+        import time
+        for k in range(3):
+            try: return ask(system, user)
+            except Exception as e:
+                if k == 2 or 'no' not in str(e).lower() or 'answered' not in str(e).lower(): raise
+                log.append('pictures: no model answered, waiting 70 s (try %d)' % (k + 1)); time.sleep(70)
+    return _ask
+
+
 def apply(script, ask=None):
     done, log = [], []
+    ask = _patient(ask, log)
     try: pun_fix(script, done)
     except Exception as e: log.append('pun: ' + str(e)[:120])
     try: body_fix(script, done)
