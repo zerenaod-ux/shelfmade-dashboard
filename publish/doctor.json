@@ -7,14 +7,11 @@
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
   "mindlore-story-short": 2,
-  "ht-yt": 1
+  "ht-yt": 1,
+  "review-publish": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-07 00:36Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-07 07:58Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
@@ -250,9 +247,13 @@
   {
    "t": "12-20 22:32Z",
    "msg": "mindlore-story-short: hand-started run failed; reported, no code change"
+  },
+  {
+   "t": "12-21 00:02Z",
+   "msg": "review-publish: no safe automatic fix found"
   }
  ],
- "at": "2026-12-20T22:32:14Z",
+ "at": "2026-12-21T00:02:33Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -264,10 +265,12 @@
  "seen": {
   "shelfmade-whiteboard": 50674792947,
   "ht-yt": 50674675533,
-  "mindlore-story-short": 50688574386
+  "mindlore-story-short": 50688574386,
+  "review-publish": 50698071016
  },
  "fails": {
   "ht-yt": 1,
-  "mindlore-story-short": 1
+  "mindlore-story-short": 1,
+  "review-publish": 1
  }
 }
