@@ -1630,6 +1630,15 @@ def build_story(T, order=None):
         if fr and len(icons) > 2: shown = 1; lay = [(640, 690, 1.2)]   # one place, objects take turns in it
         elif fr: lay = {1: [(640, 690, 1.2)], 2: [(400, 680, 1.0), (800, 740, 1.0)]}[len(icons)]
         else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[shown]
+        # 2026-12-20 9 PM CT (series test mltest-creative-20261221-0237: ICON HOLD 3.40 s and 6.57 s): a long scene ran out of objects,
+        # and the last one then sat still to the end. The object list now repeats (never the same object twice in a row) until
+        # there is one for every 2.2 s of the scene, so a new object always arrives inside the 2.5 s limit.
+        if icons and not (fr and len(icons) <= 2):
+            need_ = int((S_END - T.vis[slot]) / 2.2) + 2
+            base_ = list(icons); k_ = 0
+            while len(icons) < need_ and len(base_) > 1 and k_ < 40:
+                nxt = base_[k_ % len(base_)]; k_ += 1
+                if nxt[0] != icons[-1][0]: icons.append((nxt[0], None))
 
         def beat_times(t0):
             """When each object arrives: on its word, never more than 2.4 s after the one before; only those that land in the scene."""
