@@ -1606,8 +1606,32 @@ def build_story(T, order=None):
         if place == 'room' and len(icons) > 1: icons = [ic for ic in icons if ic[0] != 'house'] or icons   # the room itself is drawn now
         fr = a.get('fraction')
         if fr: icons = icons[:2]
+        # 2026-12-20 ICON HOLD LIMIT (owner rule, MindLore helper): no single object may sit unchanged on screen for more than
+        # 2.5 s. Found on test mltest-creative-20261221-0047: one PEOPLE / STRANGER object held 4 s while the sentence ran on.
+        # So a long sentence brings in the other objects it names (up to 6) on a beat of at most 2.4 s, and when it names no
+        # more, the story's own object or a light bulb takes the next beat. Each new object replaces the oldest of 3 places.
+        S_END = T.end(slot) + 0.4
+        if not fr:
+            have = [n_ for n_, _ in icons]
+            more = [x for x in act_icons(' '.join(T.text[l] for l in T.slots[slot]), limit=6) if x[0] not in have]
+            icons = icons + more
+            for fb in (pick_icon(' '.join(T.text[l] for l in T.slots[slot])), TOPIC['icon'], 'bulb', 'star', 'eye', 'heart'):
+                if len(icons) >= 6: break
+                if fb and fb not in [n_ for n_, _ in icons]: icons.append((fb, None))
+        shown = min(3, len(icons)) or 1
         if fr: lay = {1: [(640, 690, 1.2)], 2: [(400, 680, 1.0), (800, 740, 1.0)]}[len(icons)]
-        else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[len(icons)]
+        else: lay = {1: [(600, 860, 1.7)], 2: [(330, 760, 1.2), (760, 920, 1.2)], 3: [(300, 700, 0.98), (780, 720, 0.98), (540, 1080, 0.98)]}[shown]
+
+        def beat_times(t0):
+            """When each object arrives: on its word, never more than 2.4 s after the one before; only those that land in the scene."""
+            out = []
+            for i, (nm, w) in enumerate(icons):
+                tw_ = T.w(slot, w) - 0.3 if w else 1e9
+                ti = t0 + 0.35 if i == 0 else max(out[-1] + 0.5, min(tw_, out[-1] + 2.4))
+                if i > 0 and ti > S_END - 0.6: break
+                out.append(ti)
+                if fr and len(out) >= len(icons): break
+            return out
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
             kit = a.get('kit') if KITS['on'] and not fr else None
@@ -1615,17 +1639,18 @@ def build_story(T, order=None):
                 ctx.push_group(); {'room': set_room, 'window': set_window, 'city': set_city, 'sunrise': set_sunrise,
                                    'doorway': set_doorway, 'stage': set_stage}[place](ctx, t, 150, ACT_COLS[n % len(ACT_COLS)])
                 ctx.pop_group_to_source(); ctx.paint_with_alpha(0.5 * smooth(prog(t, t0 - 0.2, 0.5)))
-            times = []   # the first object is on screen from the first moment of the scene; the others arrive with their words
-            for i, (nm, w) in enumerate(icons):
-                tw_ = T.w(slot, w) - 0.3 if w else t0 + 0.35
-                times.append(t0 + 0.35 if i == 0 else max(times[-1] + 0.5, tw_))
+            times = beat_times(t0)   # the first object is on screen from the first moment; the others on their words (beat <= 2.4 s)
             tip = None
             if kit: draw_kit(ctx, kit, t, t0)
-            for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay) if not kit else []):
+            vis_ = []   # (index, object, place) of the objects on screen now: object i sits in place i % 3 until object i+3 takes it
+            for i in range(len(times) if not kit else 0):
+                if t >= times[i] - 0.05 and not (i + shown < len(times) and t >= times[i + shown]): vis_.append(i)
+            for i in vis_:
+                (nm, w), (x, y, s) = icons[i], lay[i % shown]
                 p = prog(t, times[i], 0.85)
                 if p <= 0: continue
-                if i > 0:   # a light thread links each new object to the one before it
-                    x0, y0, s0 = lay[i - 1]; q = prog(t, times[i] - 0.2, 0.4)
+                if i > 0 and (i - 1) in vis_:   # a light thread links each new object to the one before it
+                    x0, y0, s0 = lay[(i - 1) % shown]; q = prog(t, times[i] - 0.2, 0.4)
                     stroke(ctx, [(x0 + (x - x0) * 0.28, y0 + (y - y0) * 0.28), (x0 + (x - x0) * 0.72, y0 + (y - y0) * 0.72)], WHITE, 6, 0.55, q)
                 k = back(min(1.0, p * 1.6)); col = ACT_COLS[(n + i) % len(ACT_COLS)]
                 splat(ctx, x, y, 210 * s, col, min(1.0, p * 2), 31 + n * 7 + i, 0.2)
@@ -1648,7 +1673,8 @@ def build_story(T, order=None):
                     _rrect(ctx, 640 - lw / 2 - 36, yl, lw + 72, 128, 40); rgba(ctx, (0.06, 0.045, 0.15), 0.94); ctx.fill_preserve()
                     rgba(ctx, MAG, 1); ctx.set_line_width(7); ctx.stroke(); ctx.move_to(640 - lw / 2, yl + 64 + fs_ * 0.34); rgba(ctx, WHITE, 1); ctx.show_text(nm_)
             elif not fr and not kit:   # otherwise each object carries the word that called it
-                for i, ((nm, w), (x, y, s)) in enumerate(zip(icons, lay)):
+                for i in vis_:
+                    (nm, w), (x, y, s) = icons[i], lay[i % shown]
                     pw_ = prog(t, times[i] + 0.5, 0.3)
                     if pw_ <= 0 or not w: continue
                     ctx.set_font_face(FONTFACE); ctx.set_font_size(58 * back(pw_)); wl = w.upper(); lw = ctx.text_extents(wl)[4]
@@ -1797,6 +1823,12 @@ def chrome(title):
     return np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
 
 
+# FRAME CHECK (2026-12-20, owner rule via the MindLore helper): no frame of a daily build may be near-empty. Measured on every 3rd
+# frame at quarter size: the share of pixels that differ from the background by more than 28 of 255 (before the title chrome).
+FRAME_MIN_SHARE = float(os.environ.get('ML_FRAME_MIN', '0.04'))
+FRAME_CHECK = {'min': (1.0, 0.0), 'low': []}
+
+
 def main(voice_dir, out_mp4, cfg_path=None):
     global FONTFACE
     cfg = json.load(open(cfg_path or (BASE / 'lines.json')))
@@ -1849,6 +1881,12 @@ def main(voice_dir, out_mp4, cfg_path=None):
         if ov is not None: frame = over(frame, ov)
         if t > total - 0.5:
             frame = cv2.addWeighted(frame, 1 - smooth((t - (total - 0.5)) / 0.5), f0, smooth((t - (total - 0.5)) / 0.5), 0)
+        if f % 3 == 0 and t < total - 0.5:   # FRAME CHECK (2026-12-20): share of the picture that differs from the background
+            sm_f = cv2.resize(frame, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.int16)
+            sm_b = cv2.resize(bgt, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.int16)
+            share = float(np.mean(np.max(np.abs(sm_f - sm_b), axis=2) > 28))
+            if share < FRAME_CHECK['min'][0]: FRAME_CHECK['min'] = (share, round(t, 2))
+            if share < FRAME_MIN_SHARE: FRAME_CHECK['low'].append(round(t, 2))
         frame = over(frame, top, glow=False)
         if stills:
             cv2.imwrite(f'{out_mp4}.still_{t:05.2f}.png', cv2.resize(frame, (W // 2, H // 2))); continue
@@ -1859,17 +1897,26 @@ def main(voice_dir, out_mp4, cfg_path=None):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out_mp4) + '.video.mp4', '-i', audio, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                     '-shortest', str(out_mp4)], check=True)
     Path(str(out_mp4) + '.video.mp4').unlink()
+    lo = FRAME_CHECK['low']
+    print('FRAME CHECK min content %.1f%% at %ss | frames under %.0f%%: %d%s' % (100 * FRAME_CHECK['min'][0], FRAME_CHECK['min'][1], 100 * FRAME_MIN_SHARE, len(lo),
+          (' at ' + ', '.join(str(x) for x in lo[:8])) if lo else ''), flush=True)
+    if lo: print('FRAME CHECK FAIL: near-empty frames at', lo[:8], flush=True)
+    Path(str(out_mp4) + '.frame-check.json').write_text(json.dumps({'min_share': round(FRAME_CHECK['min'][0], 4), 'min_at': FRAME_CHECK['min'][1],
+                                                                    'line': FRAME_MIN_SHARE, 'low_at': lo[:20], 'ok': not lo}))
     print('MINDLORE CREATIVE', out_mp4, round(total, 2), 's')
 
 
 def transition(a, b, kind, k, bg):
     if kind == 'flip':   # page flip: old squashes to the left edge, new unfolds from the right
+        # 2026-12-20: the page underneath is the NEW page, dimmed, not the empty background. At the middle of a flip the
+        # frame used to be the background plus one line (test mltest-creative-20261221-0047, about 15 s: near-empty).
+        under = (b.astype(np.float32) * (0.35 + 0.65 * k)).astype(np.uint8)
         if k < 0.5:
             w = max(1, int(W * (1 - k * 2)))
-            sq = cv2.resize(a, (w, H)); out = bg.copy(); out[:, :w] = (sq * (1 - 0.5 * k)).astype(np.uint8); edge = w
+            sq = cv2.resize(a, (w, H)); out = under.copy(); out[:, :w] = (sq * (1 - 0.5 * k)).astype(np.uint8); edge = w
         else:
             w = max(1, int(W * (k - 0.5) * 2))
-            sq = cv2.resize(b, (w, H)); out = bg.copy(); out[:, W - w:] = sq; edge = W - w
+            sq = cv2.resize(b, (w, H)); out = under.copy(); out[:, W - w:] = sq; edge = W - w
         # the turning page: a bright edge with a soft shadow, so the flip reads as a page even when edge-on
         x0 = max(0, edge - 70); sh = out[:, x0:edge].astype(np.float32)
         if sh.size: out[:, x0:edge] = (sh * np.linspace(1, 0.45, edge - x0)[None, :, None]).astype(np.uint8)
@@ -1877,7 +1924,7 @@ def transition(a, b, kind, k, bg):
         return out
     if kind == 'dive':   # zoom hard into the old frame, white flash, the new frame settles from slightly big
         if k < 0.5:
-            z = 1 + 4 * (k * 2) ** 2
+            z = 1 + 1.6 * (k * 2) ** 2   # 2026-12-20: was 1 + 4k^2 (5x): diving into an empty corner left a near-empty frame
             M = np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H * 0.45]])
             out = cv2.warpAffine(a, M, (W, H)); f = 0.3 * math.sin(math.pi * k)
             return cv2.addWeighted(out, 1 - f, np.full_like(out, 255), f, 0)
