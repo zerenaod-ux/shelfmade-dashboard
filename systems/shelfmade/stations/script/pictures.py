@@ -199,7 +199,8 @@ SCENE = {'reciprocity': '\U0001F91D', 'reciprocate': '\U0001F91D', 'return': '\U
          'ideas': '\U0001F4A1', 'understanding': '\U0001F511', 'knowledge': '\U0001F4DA', 'attention': '\U0001F3AF',
          'moral': '\U0001F9ED', 'morals': '\U0001F9ED', 'duty': '\U0001F9ED', 'world': '\U0001F30D', 'life': '\U0001F331',
          'freedom': '\U0001F54A\ufe0f', 'free': '\U0001F54A\ufe0f', 'choice': '\U0001F500', 'choices': '\U0001F500', 'path': '\U0001F6E4\ufe0f',
-         'someone': '\U0001F9D1', 'stranger': '\U0001F9D1', 'others': '\U0001F465', 'people': '\U0001F465'}
+         'someone': '\U0001F9D1', 'stranger': '\U0001F9D1', 'others': '\U0001F465', 'people': '\U0001F465',
+         'bond': '\U0001F517', 'loyalty': '\U0001F517', 'loyal': '\U0001F517', 'boundary': '\U0001F6A7', 'boundaries': '\U0001F6A7', 'barrier': '\U0001F6A7'}   # run 50886913798: a second heart stayed on 'love is a fickle bond'
 PERSON = '\U0001F9D1'
 PERSON_WORDS = set('he she him her man woman person people someone everyone others teacher student friend philosopher sage king '
                    'emperor monk father mother child children boy girl neighbor neighbour stranger'.split())
@@ -580,6 +581,7 @@ def dedupe(script, done):
     def _other(say):
         cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)]
         cands += [(w, ALIAS.get(w.lower()) or vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT]
+        cands += [(w.lower(), SCENE.get(w.lower()) or SCENE.get(w.lower().rstrip('s'))) for w in reversed(re.findall(r"[A-Za-z]+", say))]   # round 2g: a scene word of the line (bond -> a link)
         return next(((w, c) for w, c in cands if c and _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used and not _weak_pic(c)), None)
 
     for k, (i, j, p, s, it) in enumerate(slots):

@@ -212,3 +212,20 @@ def test_round2f_patient_ask_retries_when_no_model_answers(monkeypatch):
         return {'items': []}
     log = []
     assert P._patient(ask, log)('s', 'u') == {'items': []} and len(calls) == 3 and len(log) == 2
+
+
+def test_round2g_second_heart_takes_a_scene_word_and_siblings_split_authors(monkeypatch):
+    s = _mk([('Machiavelli warns that choosing love over fear costs you your crown.', {'kind': 'icon', 'name': 'emoji:❤', 'label': 'Love'}),
+             ('Their loyalty vanished because love is a very fickle bond.', {'kind': 'icon', 'name': 'heart', 'label': 'love'})])
+    done = []; P.dedupe(s, done)
+    ids = [P._pic_id(x['item']) for x in s['panels'][0]['sentences']]
+    assert ids[0] != ids[1], (ids, done)
+    import importlib, os
+    sys.path.insert(0, str(_root)); A = importlib.import_module('wb_auto')
+    books = [{'title': 'T%d' % i, 'author': a} for i, a in enumerate(['Aurelius', 'Machiavelli', 'Seneca', 'Wagner'])]
+    monkeypatch.setattr(A.random, 'random', lambda: 0.99)
+    got = {}
+    for job in ('short1', 'short2'):
+        monkeypatch.setenv('JOB', job)
+        got[job] = {A.pick_book([], books)['author'] for _ in range(40)}
+    assert not (got['short1'] & got['short2']), got

@@ -45,6 +45,15 @@ def pick_book(h, books=None):
     recent = [str(x.get('author') or (x.get('topic', '').split('" by ', 1)[1].split(',', 1)[0] if '" by ' in x.get('topic', '') else '')).lower() for x in h[-8:]]
     fresh = [b for b in pool if b.get('author', '').lower() not in recent]
     pool = fresh or pool
+    # 2026-12-21 2:12 PM CT SIBLING SHORTS: short1 and short2 of one run pick at the same moment and cannot see each other.
+    # Test run 50886913798 built TWO Shorts on Machiavelli's The Prince, both on fear and love. The authors are split:
+    # short1 picks from every other author (sorted by name), short2 from the rest, so one run never repeats an author.
+    _job = __import__('os').environ.get('JOB', '')
+    if _job in ('short1', 'short2'):
+        _auth = sorted({b.get('author', '') for b in pool})
+        if len(_auth) > 1:
+            _mine = set(_auth[(0 if _job == 'short1' else 1)::2])
+            pool = [b for b in pool if b.get('author', '') in _mine] or pool
     # 2026-12-20 DEMAND RADAR (idea A6): 70% of picks are weighted by the channel's own YouTube VIEWS per author
     # (systems/shelfmade/stations/ideas/demand_radar.py), square-rooted so one 416-view Schopenhauer Short does not take
     # every slot; 30% stay a plain random pick so new authors keep being tried. BOOK_FAVORITES (2026-12-09) is only the
