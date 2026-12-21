@@ -5,7 +5,7 @@ and no Claude involved. The demo lane is parked and never posts, so a break here
 
 def check():
     lane = {'slug': 'demo', 'slots': ['12:00', '21:00']}
-    assert len(lane['slots']) == 3   # FIRE DRILL 2026-12-21: broken on purpose; the care ladder must undo this commit by itself
+    assert len(lane['slots']) == 2
     return 'demo lane check OK'
 
 
