@@ -312,6 +312,20 @@ def main(argv):
                 print('SECOND LIFE', json.dumps({'of': _c['of'], 'old': _c['old_title'], 'new': script.get('title'), 'note': _note}, ensure_ascii=False), flush=True)
         except Exception as _e:
             print('SECOND LIFE check skipped:', str(_e)[:160], flush=True)
+    # 2026-12-20 ~7 PM CT WRITER QUALITY: room titles that say what the room teaches, filler lines cut, every line proofread
+    # for grammar (free model through systems/shared/ai.py, local rules always). After the labs, which can change the first
+    # line. systems/shelfmade/stations/script/quality.py. Off: systems/shelfmade/rules.yml quality: off.
+    if kind == 'short' and '--demo' not in sys.argv:
+        try:
+            _sys = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
+            sys.path[:0] = [str(_sys), str(_sys / 'stations' / 'script'), str(_sys.parent / 'shared')]
+            import quality, rules as _sr
+            if str(_sr.load().get('quality', 'on')).lower() != 'off':
+                import lab_ask
+                script = quality.check(script, lab_ask.make('grammar', 0.1, 1500))
+                print('QUALITY', json.dumps(script.get('quality'), ensure_ascii=False), flush=True)
+        except Exception as _e:
+            print('QUALITY skipped:', str(_e)[:160], flush=True)
     # 2026-12-20 SERIES (idea B2): "(Part k/3)" in the title and a spoken end line pointing to the next part; the final
     # title is saved on this build's history entry so the next part avoids the same idea. systems/shelfmade/stations/ideas/series.py
     if kind == 'short' and str(script.get('topic', '')).startswith('SERIES PART'):

@@ -1,0 +1,171 @@
+"""WRITER QUALITY (2026-12-20, ~7:00 PM CT): three checks on every ShelfMade Short script before it is voiced.
+
+Why (measured on 2026-12-20's self-reviews):
+  - the series test Marcus Aurelius Part 1 (run 50701089076 retest) scored 9/10 because its opening line had a grammar slip
+    ("every little bad news"); nothing checked grammar at all;
+  - the rebuilt Lao Tzu Short (gh718, 8SgPN-5bJUY) scored 9/10 because room 3 was "The Secret Garden", a metaphor that says
+    nothing about what the room teaches, and because of filler lines that add no fact ("Think about that.").
+
+1. ROOM TITLES THAT TEACH: a room title must share a content word (light stem) with what the room says. A title that does not
+   (a loose metaphor) is rewritten from the room's own strongest word, the way room_titles.py does for generic titles.
+2. FILLER LINES: a line with fewer than two content words, no number and no drawing on it ("Think about that.", "Let that
+   sink in.") is cut, never the first line (the hook) or a room's last line, and a room always keeps at least two lines.
+3. GRAMMAR: every spoken line is proofread by a free model through systems/shared/ai.py (one AI path), asked to fix grammar
+   ONLY. A fix is accepted when it keeps every number and changes at most 30% of the words; otherwise the line stays as
+   written. When no model answers, the log says "GRAMMAR RAN ON LOCAL RULES ONLY" and a few local rules still apply
+   ("every" + a plural or uncountable noun, "a" before a vowel sound, doubled words).
+check(script, ask=None) -> script with script['quality'] = what changed. Never raises (keep posting)."""
+import re
+
+STOP = set('''the a an and or but so to of in on at for from by with into over under about as is are was were be been being it its
+this that these those you your we our they their he his she her i me my not no yes do does did can could would should will
+just only even still also very more most less much many any some all every each than then when where why how what who which
+said says say tells told believed believe thought think knew know wrote write because while though if like become becomes
+here there now right let lets let's thing things way really okay well yeah wow sink stop see look imagine picture'''.split())
+FILLER_ROOM = set('''the a an room door place space next inside final last first secret hidden another new chapter stage
+step level part idea lesson key truth way'''.split())
+FILLER_PHRASES = ('think about that', 'let that sink in', "here's the thing", 'wild, right', 'crazy, right', 'but wait',
+                  "and that's not all", 'pretty amazing', 'mind blown', 'sounds simple', 'right?')
+UNCOUNTABLE = set('news advice information furniture luggage knowledge evidence progress homework research money'.split())
+
+
+def words(t):
+    return re.findall(r"[A-Za-z][A-Za-z'-]+", str(t or ''))
+
+
+def stem(w):
+    w = w.lower().strip("'")
+    for suf in ('ing', 'ness', 'ment', 'ers', 'er', 'ed', 'es', 's', 'ly'):
+        if len(w) > len(suf) + 3 and w.endswith(suf): return w[:-len(suf)]
+    return w
+
+
+def content(t):
+    return [w for w in words(t) if w.lower() not in STOP and len(w) > 2]
+
+
+# 1. room titles that teach -----------------------------------------------------------------------------------------
+def _room_words(p):
+    out = []
+    for s in p.get('sentences') or []:
+        it = s.get('item') if isinstance(s.get('item'), dict) else {}
+        for src in (s.get('say'), it.get('label'), it.get('text'), it.get('anchor')): out += content(src)
+    return out
+
+
+VERBS = set('''choose chose chosen comes came come belongs belong wrote write makes made make takes took take gives gave give keeps
+kept keep feel feels felt tells told turn turns turned shows showed show means meant mean leads led lead lets wants wanted need needs
+needed starts started stop stops stopped get gets got goes went find finds found learn learns learned teach teaches taught live lives'''.split())
+
+
+def _best_noun(p, avoid):
+    """The word the room is about: a drawing's label first (it names the concept), else the most repeated content word
+    that is not a common verb, longest on a tie."""
+    for s in p.get('sentences') or []:
+        it = s.get('item') if isinstance(s.get('item'), dict) else {}
+        for w in content(it.get('label')) + content(it.get('text')):
+            if w.lower() not in avoid and w.lower() not in VERBS and len(w) > 3: return w
+    count = {}
+    for w in _room_words(p):
+        lw = w.lower()
+        if lw in avoid or lw in VERBS or len(lw) < 4 or lw.endswith('ing') or lw.endswith('ed'): continue
+        k = stem(lw); count.setdefault(k, [0, w]); count[k][0] += 1
+    if not count: return None
+    return max(count.values(), key=lambda v: (v[0], len(v[1])))[1]
+
+
+def fix_room_titles(script, changed):
+    panels = script.get('panels') or []
+    author = set(w.lower() for w in words(str(script.get('title', '')).split(':')[0]))
+    titles = [p.get('title') or '' for p in panels]
+    used = set(w.lower() for t in titles for w in words(t))
+    for i, p in enumerate(panels):
+        t = p.get('title') or ''
+        tw = [stem(w) for w in words(t) if w.lower() not in FILLER_ROOM]
+        body = set(stem(w) for w in _room_words(p))
+        if tw and any(x in body for x in tw): continue          # the title names something the room says: fine
+        best = _best_noun(p, author | used)
+        if not best: continue
+        new = ('The ' + best[:1].upper() + best[1:])[:28]
+        p['title'] = new; used.add(best.lower())
+        changed.append({'check': 'room title', 'room': i + 1, 'was': t, 'now': new})
+
+
+# 2. filler lines -----------------------------------------------------------------------------------------------------
+def filler(say):
+    s = str(say or '').strip().lower()
+    if any(ch.isdigit() for ch in s): return False
+    if any(s.rstrip('.!?') == f.rstrip('.!??') or s == f for f in FILLER_PHRASES): return True
+    return len(content(say)) < 2
+
+
+def cut_filler(script, changed):
+    for i, p in enumerate(script.get('panels') or []):
+        ss = p.get('sentences') or []
+        keep, cuts = [], 0
+        for j, s in enumerate(ss):
+            first_line = (i == 0 and j == 0)
+            last_in_room = (j == len(ss) - 1)
+            if (not first_line and not last_in_room and not s.get('item') and filler(s.get('say'))
+                    and len(ss) - cuts > 2):
+                cuts += 1; changed.append({'check': 'filler', 'room': i + 1, 'cut': s.get('say')}); continue
+            keep.append(s)
+        p['sentences'] = keep
+
+
+# 3. grammar ----------------------------------------------------------------------------------------------------------
+def local_grammar(say):
+    s = str(say or '')
+    s2 = re.sub(r'\b(\w+) \1\b', r'\1', s, flags=re.I)                                    # doubled word
+    s2 = re.sub(r'\b([Ee]very) ((?:[a-z]+ ){0,2})(%s)\b' % '|'.join(UNCOUNTABLE),
+                lambda m: m.group(1) + ' piece of ' + m.group(2) + m.group(3), s2)
+    s2 = re.sub(r'\b([Aa]) ([aeioAEIO]\w+)', lambda m: m.group(0) if m.group(2).lower().startswith(('one', 'once', 'eu')) else m.group(1) + 'n ' + m.group(2), s2)  # a apple -> an apple (u left alone: a useful, a unit)
+    return s2
+
+
+def _accept(old, new):
+    if not new or not isinstance(new, str): return False
+    if re.findall(r'\d+', old) != re.findall(r'\d+', new): return False
+    a, b = [w.lower() for w in words(old)], [w.lower() for w in words(new)]
+    if not a: return False
+    diff = len(set(a) ^ set(b))
+    return diff <= max(2, int(0.3 * len(a)))
+
+
+def grammar(script, ask, changed, log):
+    lines = [(i, j, s) for i, p in enumerate(script.get('panels') or []) for j, s in enumerate(p.get('sentences') or [])]
+    fixed_by_model = False
+    if ask and lines:
+        try:
+            got = ask('You are a careful English proofreader for short spoken video lines.',
+                      'Fix grammar ONLY in each line (agreement, articles, countable/uncountable nouns, tense). Keep the '
+                      'wording, meaning, numbers and length. If a line is correct, return it unchanged. Answer JSON '
+                      '{"lines": [ ...same count, same order... ]}.\nLINES:\n' +
+                      '\n'.join('%d. %s' % (k + 1, s.get('say', '')) for k, (_, _, s) in enumerate(lines)))
+            out = got.get('lines') if isinstance(got, dict) else None
+            if isinstance(out, list) and len(out) == len(lines):
+                fixed_by_model = True
+                for (i, j, s), new in zip(lines, out):
+                    new = re.sub(r'^\s*\d+[.)]\s*', '', str(new or '')).strip()
+                    old = s.get('say', '')
+                    if new and new != old and _accept(old, new):
+                        s['say'] = new; changed.append({'check': 'grammar', 'room': i + 1, 'was': old, 'now': new, 'by': 'model'})
+        except Exception as e:
+            log.append('grammar model: ' + str(e)[:120])
+    if not fixed_by_model:
+        log.append('GRAMMAR RAN ON LOCAL RULES ONLY')
+    for i, j, s in lines:   # local rules always run too (cheap, and catch what a model let through)
+        old = s.get('say', ''); new = local_grammar(old)
+        if new != old: s['say'] = new; changed.append({'check': 'grammar', 'room': i + 1, 'was': old, 'now': new, 'by': 'local'})
+
+
+def check(script, ask=None):
+    changed, log = [], []
+    try: fix_room_titles(script, changed)
+    except Exception as e: log.append('room titles: ' + str(e)[:120])
+    try: cut_filler(script, changed)
+    except Exception as e: log.append('filler: ' + str(e)[:120])
+    try: grammar(script, ask, changed, log)
+    except Exception as e: log.append('grammar: ' + str(e)[:120])
+    script['quality'] = {'changed': changed, 'log': log}
+    return script
