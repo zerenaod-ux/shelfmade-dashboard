@@ -1957,11 +1957,11 @@ def transition(a, b, kind, k, bg):
             z = 1 + 1.6 * (k * 2) ** 2   # 2026-12-20: was 1 + 4k^2 (5x): diving into an empty corner left a near-empty frame
             M = np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H * 0.45]])
             out = cv2.warpAffine(a, M, (W, H)); f = 0.3 * math.sin(math.pi * k)
-            return cv2.addWeighted(out, 1 - f, np.full_like(out, 255), f, 0)
+            return cv2.convertScaleAbs(out, alpha=1 + 2 * f)   # 2026-12-20: a 30% white wash turned the dark page grey for a frame; brighten the drawing only
         z = 1 + 0.25 * (1 - (k - 0.5) * 2)
         M = np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]])
         out = cv2.warpAffine(b, M, (W, H)); f = 0.3 * math.sin(math.pi * k)
-        return cv2.addWeighted(out, 1 - f, np.full_like(out, 255), f, 0)
+        return cv2.convertScaleAbs(out, alpha=1 + 2 * f)   # same: no grey wash over the dark background
     if kind == 'whip':   # whip pan with motion blur
         off = int(W * k)
         out = np.zeros_like(a); out[:, :W - off] = a[:, off:]; out[:, W - off:] = b[:, :off]
