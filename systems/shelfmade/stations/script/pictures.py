@@ -115,10 +115,15 @@ def _set(it, ch, label, say=''):
     (2026-12-21 9:55 AM CT: the first version cleared the item, test run 50831299970 failed 3 tries on KeyError 'anchor')."""
     lab = str(label).strip().title()[:14]
     # 2026-12-21: labels like 'Completely' and 'True' said nothing (run 50853257157); a weak label takes a thing word of its line
-    if lab.lower().endswith('ly') or lab.lower() in ('true', 'truly', 'now', 'today'):
+    try: _content = {w.lower() for w in _Q().content(lab)}
+    except Exception: _content = {lab.lower()}
+    # 2026-12-21 12:45 PM CT: also a label that is not a content word at all ('Else', 'Before', run 50855149948)
+    if lab.lower().endswith('ly') or lab.lower() in ('true', 'truly', 'now', 'today', 'else', 'before', 'after', 'just', 'then') or not _content:
         try:
-            Q = _Q(); cw = [w for w in Q.content(say) if w.lower() not in Q.ABSTRACT and not w.lower().endswith('ly')]
-            if cw: lab = cw[-1].title()[:14]; label = lab
+            Q = _Q(); cw = [w for w in Q.content(say) if w.lower() not in Q.ABSTRACT and not w.lower().endswith('ly')
+                            and w.lower() not in ('else', 'before', 'after', 'just', 'then', 'now', 'today')]
+            v = _vocab(); same = [w for w in re.findall(r"[A-Za-z]+", str(say)) if len(w) > 2 and str(v.get(w.lower()) or '').replace('\ufe0f', '') == str(ch).replace('\ufe0f', '')]
+            if same or cw: lab = (same or cw)[-1].title()[:14]; label = lab   # a word that names this very picture first ('stop' for a stop sign)
         except Exception:
             pass
     old_anchor = it.get('anchor')
