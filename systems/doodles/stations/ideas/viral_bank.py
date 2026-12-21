@@ -93,7 +93,11 @@ def trusted_families(radar=None):
 # 20261220-2d88 (run 50726070750, 2026-12-21 00:10 AM CT) scored 7/10 on self-review: the fridge reveal, the keys in
 # Mia's hand, the empty shelf and the milk in the pocket did not show (fridge off frame; Mia drawn in Leo's jacket).
 # Acts rewritten 2026-12-21; v-keys is built once more.
-REMAKES = {'v-keys': 2}
+# v-donut build 20261221-9ba6 (run 50776219677, 2026-12-21 4:03 AM CT) scored 6/10 on self-review (2026-12-21 7:05 AM CT):
+# the box turned from pink to brown at a14, Leo held the box on "Mia's arms started to shake", Leo held a chocolate donut
+# on "Plain. The same one as always." and ate the PINK sprinkle one while Mia ate the plain one. Causes fixed in the build
+# station (prop colour lock in daily.py, picture check model and stricter question); v-donut is built once more.
+REMAKES = {'v-keys': 2, 'v-donut': 2}
 
 
 def next_story(hist_days):

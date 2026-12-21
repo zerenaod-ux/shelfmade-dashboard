@@ -19,10 +19,15 @@ import base64, json, os, re, shutil, sys, time, urllib.request
 from pathlib import Path
 
 ASK = ("You check pictures for a short cartoon story. Narrator line at this moment: {say!r}. The picture was meant to show: "
-       "{act!r}. Look at the picture. Does it clearly show the KEY point of the narrator line (who does what, the state of the "
-       "important prop, the emotion)? Ignore small style details, background details and clothes colours. Fail only if the key "
-       "point is missing or contradicted (for example the line says he wears his hood but no hood is on his head). "
+       "{act!r}. Look at the picture. Does it clearly show the KEY point of the narrator line and of the intended picture: who "
+       "does what, WHO HOLDS the important prop, the KIND and colour of the important object (for example a plain glazed donut "
+       "versus a pink sprinkle one, a pink box versus a brown one), and the emotion? Ignore background details and clothes. "
+       "Fail if the key point is missing, if the prop is in the wrong person's hands, or if the object is the wrong kind or "
+       "colour (for example the line says he picked the plain one but he holds a chocolate or pink one). "
        "Answer JSON only: {{\"ok\": true or false, \"missing\": \"short: what is missing or wrong, empty if ok\"}}")
+# 2026-12-21 (donut video 20261221-9ba6): the old question said "ignore clothes colours" and only asked for the key point;
+# the punchline picture showed Leo with a PINK donut on "Plain. The same one as always." and Leo holding the box on
+# "Mia's arms started to shake", and every still was passed. Prop holder, kind and colour are now part of the check.
 
 
 def _jpeg(path, side=640):
@@ -33,23 +38,31 @@ def _jpeg(path, side=640):
 
 
 def ask(path, say, act):
-    key = os.environ.get('GEMINI_API_KEY', '').strip()
-    if not key: return {'ok': True, 'missing': '', 'skipped': 'no GEMINI_API_KEY'}
+    """2026-12-21: this used gemini-2.5-flash first, which now answers 404 (retired for new users), then gemini-flash-latest
+    (503 busy), on ONE key. Every still then came back {'ok': True, 'skipped': ...} and the log still printed 'OK', so the
+    check passed the donut video's wrong pictures without looking. Now: the working model first, all three free keys,
+    and a skip is printed as SKIP (never shown as OK)."""
+    keys = [k for k in (os.environ.get(n, '').strip() for n in ('GEMINI_API_KEY', 'GEMINI_API_KEY2', 'GEMINI_API_KEY3')) if k]
+    if not keys: return {'ok': True, 'missing': '', 'skipped': 'no GEMINI_API_KEY'}
     body = json.dumps({'contents': [{'role': 'user', 'parts': [{'inline_data': {'mime_type': 'image/jpeg', 'data': _jpeg(path)}},
                                                                   {'text': ASK.format(say=say, act=act)}]}],
                        'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
     last = ''
-    for model in ('gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'):
-        for attempt in range(3):
-            try:
-                req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
-                                             {'Content-Type': 'application/json', 'x-goog-api-key': key})
-                d = json.load(urllib.request.urlopen(req, timeout=90))
-                t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
-                j = json.loads(re.search(r'\{.*\}', t, re.S).group(0))
-                return {'ok': bool(j.get('ok')), 'missing': str(j.get('missing', ''))[:200], 'model': model}
-            except Exception as e:
-                last = '%s %s' % (model, str(e)[:80]); time.sleep(4 * (attempt + 1))
+    for model in ('gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'):
+        for key in keys:
+            for attempt in range(2):
+                try:
+                    req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                                 {'Content-Type': 'application/json', 'x-goog-api-key': key})
+                    d = json.load(urllib.request.urlopen(req, timeout=90))
+                    t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+                    j = json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+                    return {'ok': bool(j.get('ok')), 'missing': str(j.get('missing', ''))[:200], 'model': model}
+                except Exception as e:
+                    last = '%s %s' % (model, str(e)[:80])
+                    if '404' in str(e): break          # retired model: next model, not another try
+                    time.sleep(3 * (attempt + 1))
+            if last.startswith(model) and '404' in last: break
     return {'ok': True, 'missing': '', 'skipped': 'vision check unavailable: ' + last}   # never block the day on the checker
 
 
@@ -70,10 +83,13 @@ def check(story_p, stills, report_p):
         p = Path(stills) / f'{still}.png'
         if not p.is_file(): continue
         rep[still] = {**a, **ask(p, a['say'], a['act'])}
-        print(('OK  ' if rep[still]['ok'] else 'FAIL'), still, '|', a['say'], '|', rep[still].get('missing', ''), flush=True)
+        tag = 'SKIP' if rep[still].get('skipped') else ('OK  ' if rep[still]['ok'] else 'FAIL')
+        print(tag, still, '|', a['say'], '|', rep[still].get('missing', '') or rep[still].get('skipped', ''), flush=True)
     Path(report_p).write_text(json.dumps(rep, indent=1))
     bad = [k for k, v in rep.items() if not v['ok']]
-    print('PICTURE CHECK: %d of %d stills match their line%s' % (len(rep) - len(bad), len(rep), (', remake: ' + ' '.join(bad)) if bad else ''))
+    skipped = [k for k, v in rep.items() if v.get('skipped')]
+    print('PICTURE CHECK: %d of %d stills match their line%s%s' % (len(rep) - len(bad) - len(skipped), len(rep), (', remake: ' + ' '.join(bad)) if bad else '',
+                                                                    ('; NOT CHECKED (vision unavailable): %d' % len(skipped)) if skipped else ''))
     return bad
 
 

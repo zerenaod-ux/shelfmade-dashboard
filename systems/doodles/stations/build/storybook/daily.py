@@ -306,10 +306,11 @@ def write(out):
     if story.get('close'):
         jobs.append({'name': 'close', 'kind': 'plate', 'prompt': story['close'] + ' Vertical picture.', 'w': 1088, 'h': 1920, 'seed': 5, 'seeds': 1})
     shots = []
+    seen_props = {}   # prop noun -> colour, from the first act that names its colour (see prop_lock)
     for i, x in enumerate(story['shots']):
         if x['pic'] == 'close' and story.get('close'): still = 'close_0'
         elif x['pic'] == 'act' and x.get('act'):
-            jobs.append({'name': 'a%02d' % i, 'kind': 'variant', 'prompt': x['act'] + ' Leo keeps wearing %s and Mia keeps wearing %s. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.' % (leo, mia),
+            jobs.append({'name': 'a%02d' % i, 'kind': 'variant', 'prompt': x['act'] + prop_lock(x['act'], seen_props) + ' Leo keeps wearing %s and Mia keeps wearing %s. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.' % (leo, mia),
                          'src_out': 'master_0', 'w': 1088, 'h': 1920, 'seed': 31 + i, 'seeds': 1})
             still = 'a%02d_0' % i
         else: still = 'master_0'
@@ -401,3 +402,22 @@ def pack(out, video):
 
 if __name__ == '__main__':
     {'write': write, 'check': check, 'pack': pack}[sys.argv[1]](*sys.argv[2:])
+
+
+# 2026-12-21 (donut video 20261221-9ba6): every acting still is drawn fresh from the master picture, so a prop named with
+# its colour once ("a big open pink box") and later only as "the open box" came back BROWN from a14 on. A prop that was
+# given a colour keeps it: each later picture that names it is told its colour again. Food is left out on purpose
+# (a pink donut and a plain donut are different donuts, not one prop).
+PROP_COLOURS = ('pink', 'red', 'blue', 'green', 'yellow', 'white', 'black', 'brown', 'purple', 'orange', 'golden', 'silver', 'grey', 'gray')
+PROP_NOUNS = ('box', 'bag', 'cup', 'mug', 'hat', 'umbrella', 'notepad', 'purse', 'tray', 'backpack', 'suitcase', 'basket', 'jar', 'bottle', 'scarf', 'phone')
+
+
+def prop_lock(act, seen):
+    import re as _re
+    low = act.lower(); add = []
+    for m in _re.finditer(r'\b(%s)\s+(?:[a-z]+\s+){0,2}?(%s)\b' % ('|'.join(PROP_COLOURS), '|'.join(PROP_NOUNS)), low):
+        seen.setdefault(m.group(2), m.group(1))
+    for noun, col in seen.items():
+        if _re.search(r'\b%s\b' % noun, low) and not _re.search(r'\b%s\s+(?:[a-z]+\s+){0,2}?%s\b' % (col, noun), low):
+            add.append('the %s is %s, the same %s as before' % (noun, col, noun))
+    return (' Props keep their colours: ' + '; '.join(add) + '.') if add else ''
