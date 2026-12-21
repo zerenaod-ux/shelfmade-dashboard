@@ -69,3 +69,10 @@ yt_publish.py): each upload gets a cover picked to differ from the channel's las
 each `systems/<brand>/rules.yml`), and a title that opens like, or repeats the topic of, one of the last 10 is held.
 Any new upload path MUST call it, and its history (data/variety/<brand>.json) must be committed by the job.
 Never turn it off or lower its settings without the owner's word.
+
+## How It Ticks: always Andrew, never a question opener (owner, 2026-12-20 6:23 PM CT)
+
+Every How It Ticks film, Short or long, is voiced by Andrew and opens by saying the surprising thing, never with a
+question word (Why/How/What/Did/Do/Does/Is/Can...). Enforced in tools/ht3d_voice.py (exits; no silent Bella fallback)
+and in content-engine publish/ht3d_voice_gate.py (refuses the card and the re-voice delivery; Andrew measures 110 to 125 Hz,
+Bella 190+). A booked Buffer post keeps its old file: after any voice change, run content-engine ce-swap-voice-posts.
