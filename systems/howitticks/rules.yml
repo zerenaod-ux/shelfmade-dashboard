@@ -14,7 +14,7 @@ loudness_target_lufs: -14           # tools/ht3d_mux.py LOUD, owner 2026-12-19
 no_people_no_hands: true            # tools/ht3d_gate.py scan and look, inside ht3d-film-cpu.yml
 render_parallel_jobs_max: 12        # ht3d-film-cpu.yml step plan; tools/ht3d_daily.py sends 12
 script_words_min: 140               # NOT enforced by the old path. cards.py marks a queued script under this as a problem
-script_words_max: 170               # NOT enforced by the old path. status.py warns only. Measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s
+script_words_max: 170               # ENFORCED since 2026-12-21 12:15 AM CT: tools/ht3d_voice.py refuses a longer script (exempt: style_test, stage_*, length_exempt). Measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s
 brightness_metric: average luma 0 to 255
 brightness_stop_below: 50           # content-engine publish/ht3d_cpu_deliver.py DARK_STOP; tools/ht3d_gate.py DARK_STOP
 brightness_target_new_films: 115    # ht3d_cpu_deliver.py BRIGHT_TARGET, reported on the review card, not a stop

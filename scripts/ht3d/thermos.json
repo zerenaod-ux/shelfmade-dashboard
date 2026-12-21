@@ -9,7 +9,7 @@
   },
   {
    "action": "fail_cold",
-   "say": "But it's cold. The heat leaked through the metal, and the air carried it away. Like a hot pan handle, the metal passes heat straight to your hand and the room."
+   "say": "But it's cold. Heat leaked through the metal, and the air carried it away. Like a hot pan handle, metal passes heat straight to your hand."
   },
   {
    "action": "walls",
@@ -17,7 +17,7 @@
   },
   {
    "action": "vacuum",
-   "say": "Then you pump every bit of air out of the gap. No air, so heat can't travel through it. Heat needs something to ride on, and you just took it away."
+   "say": "Then you pump every bit of air out of the gap. No air, so heat can't travel through it. Heat needs something to ride on."
   },
   {
    "action": "fail_glow",
@@ -53,5 +53,6 @@
   "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
   "words_before": 166,
   "words_after": 178
- }
+ },
+ "note_2026_12_21": "12:10 AM CT Dec 21: trimmed 178 -> 167 spoken words to meet rules.yml script_words_max 170 (measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s films). Shortened beats 2 and 4, meaning kept; opener unchanged. hook_rewrite.words_after below is the count before this trim."
 }

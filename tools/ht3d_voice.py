@@ -104,6 +104,16 @@ def edge_say(text, sr=24000):
     raise RuntimeError('edge voice failed: ' + str(last)[:200])
 
 
+def script_words_max():
+    """The How It Ticks word limit from systems/howitticks/rules.yml (script_words_max). 0 when it cannot be read."""
+    import re as _re
+    try:
+        m = _re.search(r'^script_words_max:\s*(\d+)', (Path(__file__).resolve().parent.parent / 'systems' / 'howitticks' / 'rules.yml').read_text(), _re.M)
+        return int(m.group(1)) if m else 0
+    except Exception:
+        return 0
+
+
 def main(script, out, assets=None):
     sc = json.loads(Path(script).read_text()); BEATS = [(b['action'], b['say']) for b in sc['beats']]; TITLE = sc.get('title', '')
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
@@ -116,6 +126,15 @@ def main(script, out, assets=None):
     if _re.match(r"^\s*(why|how|what|did|do|does|is|are|can|could|would|ever|have)\b", first, _re.I) and not sc.get('style_test') \
             and not str(sc.get('topic', '')).startswith('stage_'):
         sys.exit('OPENING RULE: the first line opens with a question ("%s"). Rewrite it to say the surprising thing at once.' % first[:70])
+    # 2026-12-21 12:10 AM CT: LENGTH RULE. rules.yml script_words_max (170) was only a warning on the status page, so two
+    # hook rewrites (pocket knife 172, thermos 178) reached the render queue over it. 145 to 162 words gave 44.8 to 49.9 s
+    # films (measured 2026-12-19). Now the voice step, which every render and re-voice passes, refuses a longer script.
+    # Exempt: style_test and stage_* scripts (as for the opening rule), and a script carrying "length_exempt" with its reason
+    # (the tape measure showcase, 191 words, owner-approved for its final render, and the vacuum v2 style test, 192).
+    _max = script_words_max()
+    _n = len(' '.join(str(b) for _, b in BEATS).split())
+    if _max and _n > _max and not sc.get('style_test') and not sc.get('length_exempt') and not str(sc.get('topic', '')).startswith('stage_'):
+        sys.exit('LENGTH RULE: the script has %d spoken words, the rule is at most %d (systems/howitticks/rules.yml). Trim it before voicing.' % (_n, _max))
     if engine == 'edge':
         last = None
         for a in range(4):   # 2026-12-20: always Andrew. A passing Microsoft hiccup must not turn a film into Bella.
