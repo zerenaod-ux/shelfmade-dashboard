@@ -207,6 +207,8 @@ EMOJI = {'anchor': '⚓', 'door': '🚪', 'key': '🔑', 'candle': '🕯️', 'c
          'office': '🏢', 'desk': '🖥️', 'coffee': '☕', 'hour': '⏰', 'hours': '⏰', 'family': '👪', 'hug': '🤗', 'free': '🕊️',
          'freedom': '🕊️', 'wheel': '⚙️', 'gear': '⚙️', 'daylight': '☀️', 'rat': '🐀', 'race': '🏁', 'cold': '🥶', 'work': '💼',
          'urgency': '⏰', 'deadline': '⏰', 'grind': '⚙️', 'tired': '😴', 'sleep': '😴', 'night': '🌙', 'day': '☀️', 'life': '🌱',
+         'rock': '🪨', 'rocks': '🪨', 'stone': '🪨', 'hill': '⛰️', 'backpack': '🎒', 'bag': '🎒', 'weight': '🏋️', 'clutter': '📦',
+         'stuff': '📦', 'box': '📦', 'floor': '🧹', 'shoulder': '💪', 'pain': '🤕', 'ache': '🤕', 'desire': '💭', 'craving': '🍩',
          'boss': '👔', 'empire': '🏛️', 'ruler': '👑', 'prison': '⛓️', 'cell': '⛓️', 'letter': '✉️', 'text': '💬', 'message': '💬'}
 
 
@@ -356,11 +358,24 @@ SYN = {'lamp': 'light write writing night', 'shield': 'protect protects safe gua
        'clock': 'time hour minute', 'crown': 'king emperor empire rule ruled', 'heart': 'love', 'brain': 'mind think thoughts'}
 
 
+def _emoji_for(word):
+    """A picture for one word: quality.EMOJI first, then the canvas's larger word list (canvas_whiteboard.CR_WORD_EMOJI)."""
+    w = str(word or '').lower()
+    ch = EMOJI.get(w) or EMOJI.get(w.rstrip('s'))
+    if ch: return ch
+    try:
+        import canvas_whiteboard as _cw
+        return _cw.CR_WORD_EMOJI.get(w) or _cw.CR_WORD_EMOJI.get(w.rstrip('s')) or ''
+    except Exception:
+        return ''
+
+
 def _supported(label, room_text):
     rw = {stem(w.lower()) for w in words(room_text)}
+    rw |= {x.rstrip('e') for x in rw}
     for w in words(label):
         lw = w.lower()
-        if stem(lw) in rw: return True
+        if stem(lw) in rw or stem(lw).rstrip('e') in rw: return True   # chase ~ chasing
         for syn in (SYN.get(lw) or SYN.get(lw.rstrip('s')) or '').split():
             if stem(syn) in rw: return True
     return False
@@ -383,16 +398,16 @@ def match_labels(script, changed):
             if label_ok and draw_ok: continue
             if label_ok:
                 lw = [w.lower() for w in words(it['label'])]
-                ch = next((EMOJI.get(w) or EMOJI.get(w.rstrip('s')) for w in reversed(lw) if EMOJI.get(w) or EMOJI.get(w.rstrip('s'))), None)
+                ch = next((_emoji_for(w) for w in reversed(lw) if _emoji_for(w)), None)
                 if ch:
                     changed.append({'check': 'drawing', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'emoji:' + ch})
                     it['name'] = 'emoji:' + ch; continue
-            pick = next((w for w in content(s.get('say')) if EMOJI.get(w.lower()) or EMOJI.get(w.lower().rstrip('s'))), None)
+            pick = next((w for w in content(s.get('say')) if _emoji_for(w)), None)
             if not pick:   # no picture that the words support: the label is written as a sticky note instead of a wrong drawing
                 txt = it['label'] if label_ok else (content(s.get('say')) or [it['label']])[-1]
                 changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'note: ' + str(txt).title()})
                 s['item'] = {'kind': 'text', 'text': str(txt).title()[:14], 'anchor': it.get('anchor')}; continue
-            ch = EMOJI.get(pick.lower()) or EMOJI.get(pick.lower().rstrip('s'))
+            ch = _emoji_for(pick)
             changed.append({'check': 'label', 'room': i + 1, 'was': it['label'], 'now': pick.title(), 'icon': 'emoji:' + ch})
             it['label'] = pick.title(); it['name'] = 'emoji:' + ch
             if it.get('anchor') is not None: it['anchor'] = pick
