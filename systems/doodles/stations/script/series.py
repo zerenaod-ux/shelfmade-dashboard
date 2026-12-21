@@ -60,7 +60,9 @@ def writer_note(sp):
     """Extra instruction for the story writer."""
     step = {1: 'Part 1: the problem starts small and Leo thinks he has it handled.',
             2: 'Part 2: the same problem comes back BIGGER; Leo tries a new fix that makes it worse.',
-            3: 'Part 3, the finale: the problem peaks and gets a surprising, satisfying payoff that closes the series.'}[sp['part']]
+            3: 'Part 3, the finale: the problem peaks and gets a surprising, satisfying payoff that closes the series. The peak must '
+               'come from the running problem itself, never from an outside accident such as a sneeze, wind or someone bumping '
+               'into things (test 50777159282, 9/10: part 3 waited for a sneeze).'}[sp['part']]
     # 2026-12-21 5:05 AM CT: test 50775695082 scored 5/10. Part 1 named its problem "The Magnetic Frost" (it was a coin frozen
     # to a cold ledge); part 2 took the NAME literally, added magnetism, a heat ray and "blue fuzz", and the editor called the
     # jump jarring with no internal logic. So the problem is now a plain sentence of what physically goes wrong, later parts
