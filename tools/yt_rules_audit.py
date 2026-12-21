@@ -78,12 +78,15 @@ def main():
     # answer is the proof and is saved. 50 quota units each, once per video. Made-for-kids IS readable and is checked.
     seen_p = ROOT / ('data/rules/disclosed-%s.json' % BRAND)
     seen = json.loads(seen_p.read_text()) if seen_p.exists() else {}
-    fixed = 0
+    fixed = 0; puts = 0
+    MAX_PUTS = int(os.environ.get('MAX_PUTS', '15'))   # 50 quota units each; 15 a channel a day keeps the shared API quota for uploads
     for row in rows:
         st = row['status']
         row['problems'] = [p for p in row['problems'] if 'containsSyntheticMedia' not in p]   # unreadable, handled by the PUT below
-        need = row['id'] not in seen or any(p.startswith('R1') for p in row['problems'])
-        if not (FIX and need): continue
+        sched = row['privacy'] == 'private' and bool(row['publishAt'])
+        need = sched and (row['id'] not in seen or any(p.startswith('R1') for p in row['problems']))   # only videos not yet public
+        if not (FIX and need) or puts >= MAX_PUTS: continue
+        puts += 1
         new = {k: st[k] for k in ('privacyStatus', 'publishAt', 'license', 'embeddable', 'publicStatsViewable') if k in st}
         new['selfDeclaredMadeForKids'] = R.KIDS.get(BRAND, False); new['containsSyntheticMedia'] = True
         try:
