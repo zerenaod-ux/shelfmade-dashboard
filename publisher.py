@@ -322,6 +322,12 @@ def main():
         print('  ', plat, due, (item['title'] or '')[:50])
         if not LIVE or creates >= MAX_CREATES:
             continue
+        if BRAND == 'shelfmade':   # 2026-12-20 ANDREW ONLY (systems/shared/voice_gate.py): never book a Bella file on any platform
+            try:
+                from systems.shared import voice_gate as _vgate
+                _vw = _vgate.check_url(item['url'])
+            except Exception as _e: _vw = None; print('   voice gate skipped:', str(_e)[:80])
+            if _vw: print('   HOLD (voice) %s: %s' % (item['id'], _vw)); continue
         meta = {'youtube': {'title': item['title'], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': YT_CATEGORY},
                 'instagram': {'type': 'reel', 'shouldShareToFeed': True}, 'tiktok': {'title': item['title']}}[plat]
         inp = {'channelId': CHANNELS[plat], 'text': item['text'], 'schedulingType': 'automatic', 'mode': 'customScheduled', 'needsApproval': False,

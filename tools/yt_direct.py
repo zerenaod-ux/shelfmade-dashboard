@@ -133,6 +133,10 @@ def _cap():
 LAST_COVER = [None]
 
 
+class VoiceRefused(Exception):
+    pass
+
+
 def upload(access, url, title, description, publish_at):
     _cap().check(BRAND)   # 2026-12-20: raises CapReached at the daily cap; main() then ends green, the rest waits for tomorrow
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
@@ -142,6 +146,10 @@ def upload(access, url, title, description, publish_at):
         p = Path(tmp) / 'v.mp4'
         with http(url, headers={'User-Agent': 'ml-yt'}, timeout=600) as r, p.open('wb') as f:
             f.write(r.read())
+        if BRAND == 'shelfmade':   # 2026-12-20 ANDREW ONLY (systems/shared/voice_gate.py): a Bella file is never booked
+            from systems.shared import voice_gate
+            _vw = voice_gate.check_file(p)
+            if _vw: raise VoiceRefused(_vw)
         global LAST_LUFS
         p, _b, _a = louder(p); LAST_LUFS = (_b, _a)
         if _b is not None: print('   sound: %.1f LUFS as built, %.1f LUFS uploaded (target %.0f)' % (_b, _a, LUFS_TARGET))
@@ -636,7 +644,11 @@ def main():
         print('%s  %s  %s' % (local, tag, title[:60]))
         if not LIVE:
             continue
-        res = upload(access, item['url'], title, desc, due)
+        try:
+            res = upload(access, item['url'], title, desc, due)
+        except VoiceRefused as e:   # 2026-12-20: kept off the schedule (not deleted); the slot is filled by the next run
+            state.setdefault('held_voice', {})[tag] = {'title': title, 'why': str(e), 'checked': now.strftime('%Y-%m-%dT%H:%MZ')}
+            STATE.write_text(json.dumps(state, indent=1) + '\n'); print('   HOLD (voice) %s: %s' % (tag, e)); continue
         state.setdefault('done', {})[tag] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
         if LAST_COVER[0]: state['done'][tag]['cover'] = LAST_COVER[0]; LAST_COVER[0] = None
         if LAST_LUFS[0] is not None: state['done'][tag].update(lufs_before=LAST_LUFS[0], lufs_after=LAST_LUFS[1])

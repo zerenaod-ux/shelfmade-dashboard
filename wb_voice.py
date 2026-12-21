@@ -147,13 +147,25 @@ def _energy(pcm):
 def pick_voice():
     import os, time
     if os.environ.get('WB_VOICE'): return os.environ['WB_VOICE']
-    for v in VOICES:
-        for a in range(3 if v == VOICES[0] else 1):   # stay with the brand voice: retry it before ever using a backup
+    # 2026-12-20 8:00 PM CT ANDREW ONLY for ShelfMade (E_FX is set only by ShelfMade's workflow): the two Andrew voices, 3 tries
+    # each with growing waits (5, 15, 30 s). Guy and Jenny are PARKED as backups for ShelfMade (owner: Andrew, never Bella or
+    # another voice); other users of this file (whiteboard-video.yml) keep them.
+    voices = VOICES[:2] if (E_FX or os.environ.get('WB_ANDREW_ONLY') == '1') else VOICES
+    for v in voices:
+        for a in range(3 if v.startswith('en-US-Andrew') else 1):   # stay with the brand voice: retry it before ever using a backup
             try:
                 asyncio.run(_one('Okay, here we go.', v, 10, 0, 0)); return v
             except Exception:
-                time.sleep(4 * (a + 1))
+                time.sleep((5, 15, 30)[a])
     raise RuntimeError('no edge voice available')
+
+
+def _mark_fallback(work, why):
+    """2026-12-20: a Bella build is marked so the review job never auto-approves it, the card says it needs a re-voice in
+    Andrew, and the booking gate (systems/shared/voice_gate.py) refuses to book it."""
+    try:
+        (Path(work).parent / 'VOICE_FALLBACK.txt').write_text('Bella fallback, needs a re-voice in Andrew. Microsoft voice failed: %s\n' % why[:200])
+    except Exception: pass
 
 
 def run(panels, work, voice=None):
@@ -165,8 +177,16 @@ def run(panels, work, voice=None):
     if not voice:
         try: voice = pick_voice()
         except Exception as e:   # 2026-12-20: Bella (Kokoro) is now the PARKED fallback for ShelfMade, so a dead Microsoft service never loses the day's video
-            print('MICROSOFT VOICE FAILED, using the parked Bella voice for this video:', str(e)[:200], flush=True)
-            return run_kokoro(panels, work)
+            print('MICROSOFT VOICE FAILED, using the parked Bella voice for this video (marked: needs a re-voice):', str(e)[:200], flush=True)
+            _mark_fallback(work, str(e)); return run_kokoro(panels, work)
+    try:
+        return _run_edge(panels, work, voice)
+    except RuntimeError as e:   # 2026-12-20: Andrew failed mid-video (after 7 tries on one sentence): Bella, marked, never auto-approved
+        print('MICROSOFT VOICE FAILED MID-VIDEO, using the parked Bella voice (marked: needs a re-voice):', str(e)[:200], flush=True)
+        _mark_fallback(work, str(e)); return run_kokoro(panels, work)
+
+
+def _run_edge(panels, work, voice):
     print('voice:', voice, '| rate +%d%% | energy fx %s' % (BASE_RATE, 'on' if E_FX else 'off'), flush=True)
     timings, wavs = [], []
     for pi, p in enumerate(panels):

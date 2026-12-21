@@ -282,6 +282,8 @@ def main():
                 try: _mf = json.loads(open('data/doodles/mouth_flags.json').read()).get(z.stem, [])
                 except Exception: _mf = []
                 okq, ql = qc(video, title, text, False, known_titles(seen), _mf)
+                if (d / 'VOICE_FALLBACK.txt').is_file():   # 2026-12-20 ShelfMade Andrew-only: a Bella fallback build is never auto-approved
+                    okq = False; ql.append('NO  Bella fallback, needs a re-voice in Andrew (the Microsoft voice failed during the build). It will not be booked in Bella.')
                 if (d / 'SOURCES_UNVERIFIED.txt').is_file():   # 2026-12-20 MindLore source valve: never auto-approved
                     okq = False; ql.append('NO  sources not verified: a claim could not be matched to a real paper. Read the facts before approving.')
                 url = cloud_upload(video, brand)
