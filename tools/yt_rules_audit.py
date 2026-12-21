@@ -54,13 +54,13 @@ def main():
     hdr = {'Authorization': 'Bearer ' + access}
     now = datetime.datetime.now(datetime.timezone.utc); since = (now - datetime.timedelta(days=14)).strftime('%Y-%m-%dT%H:%M:%SZ')
     ids, page = [], ''
-    for _ in range(10):   # newest first; 500 items is far more than two weeks
+    for _ in range(12):   # newest first; 600 items covers every channel's whole upload list (largest: ShelfMade 295, Dec 21)
         with http('https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=%s%s' % (uploads, '&pageToken=' + page if page else ''), headers=hdr) as r:
             d = json.load(r)
         ids += [i['contentDetails']['videoId'] for i in d.get('items', [])]
         page = d.get('nextPageToken') or ''
         if not page: break
-    rows = []; _shown = [False]
+    rows = []; _shown = [False]; backlog = []
     for k in range(0, len(ids), 50):
         with http('https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=' + ','.join(ids[k:k + 50]), headers=hdr) as r:
             for v in json.load(r).get('items', []):
@@ -68,6 +68,10 @@ def main():
                 if not _shown[0]: print('STATUS FIELDS YouTube returns:', json.dumps(st)); _shown[0] = True
                 future = bool(st.get('publishAt')) and st['publishAt'] > now.strftime('%Y-%m-%dT%H:%M:%SZ') and st['publishAt'][:4] < '2030'
                 recent = (sn.get('publishedAt') or '') >= since
+                # 2026-12-21 1:30 PM CT BACKLOG: Studio check (ShelfMade UVr0bV009mg, wkrE5EulM84; How It Ticks IQWDAKYzfV8) showed
+                # public videos posted through Buffer have NO Altered content answer at all. Keep every public video that has no
+                # recorded disclosure, newest first, for the PUT pass below (after the scheduled ones, inside the same daily budget).
+                if st.get('privacyStatus') == 'public': backlog.append({'id': v['id'], 'title': sn.get('title'), 'published': sn.get('publishedAt') or '', 'status': st})
                 if not (future or recent): continue
                 rows.append({'id': v['id'], 'title': sn.get('title'), 'privacy': st.get('privacyStatus'), 'publishAt': st.get('publishAt'),
                              'problems': R.check(BRAND, sn.get('title'), sn.get('description', ''), status=st), 'status': st})
@@ -99,6 +103,25 @@ def main():
             seen[row['id']] = {'title': row['title'], 'set': now.strftime('%Y-%m-%dT%H:%MZ'), 'answer_ai': True, 'answer_kids': ans.get('selfDeclaredMadeForKids')}
             row['problems'] = [p for p in row['problems'] if not p.startswith('R1')]; row['fixed'] = True; fixed += 1
         print('SET' if ok else 'SET FAILED', row['id'], (row['title'] or '')[:50], '| AI disclosure', ans.get('containsSyntheticMedia'), '| kids', ans.get('selfDeclaredMadeForKids'))
+    # BACKLOG pass: public videos with no recorded disclosure, newest first, with what is left of today's budget.
+    todo = sorted([b for b in backlog if b['id'] not in seen], key=lambda b: b['published'], reverse=True)
+    done_b = 0
+    for bk in todo:
+        if not FIX or puts >= MAX_PUTS: break
+        puts += 1; st = bk['status']
+        new = {k: st[k] for k in ('privacyStatus', 'license', 'embeddable', 'publicStatsViewable') if k in st}   # public: no publishAt
+        new['selfDeclaredMadeForKids'] = R.KIDS.get(BRAND, False); new['containsSyntheticMedia'] = True
+        try:
+            with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': bk['id'], 'status': new}).encode(),
+                      dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: ans = json.load(r).get('status', {})
+        except RuntimeError as e:
+            print('BACKLOG FAILED', bk['id'], str(e)[:120]); continue
+        ok = ans.get('containsSyntheticMedia') is True and ans.get('privacyStatus') == 'public'
+        if ok:
+            seen[bk['id']] = {'title': bk['title'], 'set': now.strftime('%Y-%m-%dT%H:%MZ'), 'answer_ai': True, 'answer_kids': ans.get('selfDeclaredMadeForKids'), 'public': True}; done_b += 1
+        print('BACKLOG SET' if ok else 'BACKLOG SET FAILED', bk['id'], (bk['title'] or '')[:50], '| AI disclosure', ans.get('containsSyntheticMedia'), '| privacy', ans.get('privacyStatus'))
+    left = len([b for b in backlog if b['id'] not in seen])
+    print('BACKLOG %s: %d public videos, %d set this run, %d still without a recorded AI disclosure' % (BRAND, len(backlog), done_b, left))
     if FIX:
         seen_p.parent.mkdir(parents=True, exist_ok=True); seen_p.write_text(json.dumps(seen, indent=1, ensure_ascii=False) + '\n')
     row_ids = {r['id'] for r in rows}
@@ -108,7 +131,7 @@ def main():
     for r in bad: print('PROBLEM', r['id'], (r['title'] or '')[:50], '|', '; '.join(r['problems']))
     out = ROOT / ('data/rules/audit-%s.json' % BRAND); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'brand': BRAND, 'at': now.strftime('%Y-%m-%dT%H:%MZ'), 'checked': len(rows), 'with_problems': len(bad),
-                               'fixed': fixed, 'fix_mode': FIX, 'rows': rows}, indent=1, ensure_ascii=False) + '\n')
+                               'fixed': fixed, 'fix_mode': FIX, 'backlog_public': len(backlog), 'backlog_left': left, 'backlog_set_this_run': done_b, 'rows': rows}, indent=1, ensure_ascii=False) + '\n')
     print('AUDIT %s: %d videos checked (scheduled or last 14 days), %d with a problem, %d fixed' % (BRAND, len(rows), len(bad), fixed))
 
 
