@@ -71,18 +71,35 @@ def main():
                 if not (future or recent): continue
                 rows.append({'id': v['id'], 'title': sn.get('title'), 'privacy': st.get('privacyStatus'), 'publishAt': st.get('publishAt'),
                              'problems': R.check(BRAND, sn.get('title'), sn.get('description', ''), status=st), 'status': st})
+    # 2026-12-21 18:51 UTC probe (run 50873555689, video CMgSVSmULVU): YouTube ACCEPTS containsSyntheticMedia on a PUT and
+    # echoes it in the PUT answer, but a later GET never returns the field. So the AI disclosure cannot be read back. It is
+    # therefore SET (not read) once per video: every scheduled or recent video not yet in data/rules/disclosed-<brand>.json
+    # gets a status PUT with the disclosure ON and the channel's made-for-kids value (same privacy and publish time); the PUT
+    # answer is the proof and is saved. 50 quota units each, once per video. Made-for-kids IS readable and is checked.
+    seen_p = ROOT / ('data/rules/disclosed-%s.json' % BRAND)
+    seen = json.loads(seen_p.read_text()) if seen_p.exists() else {}
     fixed = 0
     for row in rows:
-        st = row['status']; bad = [p for p in row['problems'] if p.startswith('R1')]
-        if not (FIX and bad): continue
+        st = row['status']
+        row['problems'] = [p for p in row['problems'] if 'containsSyntheticMedia' not in p]   # unreadable, handled by the PUT below
+        need = row['id'] not in seen or any(p.startswith('R1') for p in row['problems'])
+        if not (FIX and need): continue
         new = {k: st[k] for k in ('privacyStatus', 'publishAt', 'license', 'embeddable', 'publicStatsViewable') if k in st}
         new['selfDeclaredMadeForKids'] = R.KIDS.get(BRAND, False); new['containsSyntheticMedia'] = True
-        with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': row['id'], 'status': new}).encode(),
-                  dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: json.load(r)
-        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + row['id'], headers=hdr) as r:
-            back = json.load(r)['items'][0]['status']
-        row['fixed'] = R.check(BRAND, row['title'], status=back) == [p for p in row['problems'] if not p.startswith('R1')]
-        fixed += bool(row['fixed']); print('FIXED' if row['fixed'] else 'FIX FAILED', row['id'], row['title'][:50], back.get('containsSyntheticMedia'), back.get('selfDeclaredMadeForKids'))
+        try:
+            with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': row['id'], 'status': new}).encode(),
+                      dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: ans = json.load(r).get('status', {})
+        except RuntimeError as e:
+            print('FIX FAILED', row['id'], str(e)[:120]); continue
+        ok = ans.get('containsSyntheticMedia') is True and bool(ans.get('selfDeclaredMadeForKids')) == R.KIDS.get(BRAND, False)
+        if ok:
+            seen[row['id']] = {'title': row['title'], 'set': now.strftime('%Y-%m-%dT%H:%MZ'), 'answer_ai': True, 'answer_kids': ans.get('selfDeclaredMadeForKids')}
+            row['problems'] = [p for p in row['problems'] if not p.startswith('R1')]; row['fixed'] = True; fixed += 1
+        print('SET' if ok else 'SET FAILED', row['id'], (row['title'] or '')[:50], '| AI disclosure', ans.get('containsSyntheticMedia'), '| kids', ans.get('selfDeclaredMadeForKids'))
+    if FIX:
+        seen_p.parent.mkdir(parents=True, exist_ok=True); seen_p.write_text(json.dumps(seen, indent=1, ensure_ascii=False) + '\n')
+    row_ids = {r['id'] for r in rows}
+    print('AI disclosure set (proven by the PUT answer) on %d of %d checked videos' % (len([i for i in row_ids if i in seen]), len(rows)))
     for row in rows: row.pop('status', None)
     bad = [r for r in rows if r['problems']]
     for r in bad: print('PROBLEM', r['id'], (r['title'] or '')[:50], '|', '; '.join(r['problems']))
