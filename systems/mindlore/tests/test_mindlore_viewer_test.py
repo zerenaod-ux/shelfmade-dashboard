@@ -47,3 +47,18 @@ def test_plan_puts_the_test_card_on_the_reveal_sentence(monkeypatch):
     assert cfg['vtest']['key'] == 'stroop' and cfg['hook']['form'] == 'test'
     text = {l['id']: l['text'] for l in cfg['lines']}
     assert text[cfg['vtest']['reveal']].startswith('You read the words first')
+
+
+def test_bank_counts_what_is_left_and_every_effect_has_a_drawing(monkeypatch):
+    # 2026-12-21: the bank grew from 8 to 22 and watches itself; status.py flags fewer than 4 unused.
+    assert len(V.BANK) >= 22
+    monkeypatch.setattr(V, 'verified', lambda: set(V.BANK))
+    assert V.left([])['unused'] == len(V.BANK) and V.left([{'vtest': 'stroop'}, {'vtest': 'phi'}])['unused'] == len(V.BANK) - 2
+    monkeypatch.setattr(V, 'verified', lambda: {'stroop'})
+    lf = V.left([{'vtest': 'stroop'}]); assert lf['unused'] == 0 and 'phi' in lf['not_checked_yet']
+    src = (ROOT / 'mindlore_creative/render.py').read_text()
+    for key in V.BANK: assert "key == '%s'" % key in src, key          # an effect without a drawing would show an empty card
+    said = set(); import re
+    for key, e in V.BANK.items():                                       # every number said aloud is in a claim (the strict check's rule)
+        claims = ' '.join('%s %s' % (c['claim'], c['year']) for c in e['claims'])
+        for n in re.findall(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])', e['narration']): assert n in re.findall(r'\d+(?:\.\d+)?', claims), (key, n)

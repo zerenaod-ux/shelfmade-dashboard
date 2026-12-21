@@ -1246,6 +1246,131 @@ def vt_draw(ctx, key, t, rev, a):
         _vt_word(ctx, l1[k], cx, cy - 60, 92, WHITE if not k else GREEN, a); _vt_word(ctx, l2[k], cx, cy + 70, 62, WHITE if not k else GREEN, a)
         if rev > 0: _vt_label(ctx, 'YOU JUST DID', cy + 330, YEL, a * min(1, rev * 3))
 
+    # ---- 2026-12-21 3:45 PM CT: 14 more effects (viewer_test.py). Every "same" pair is drawn from ONE size or ONE colour
+    # value, so each reveal is true by construction.
+    elif key == 'brightness':
+        g = (0.5, 0.5, 0.52); sq = 150
+        for x, bgc in ((cx - 225, (0.07, 0.07, 0.09)), (cx + 225, (0.93, 0.93, 0.95))):
+            _rrect(ctx, x - 205, cy - 250, 410, 470, 26); rgba(ctx, bgc, a); ctx.fill()
+            ctx.rectangle(x - sq / 2, cy - 15 - sq / 2, sq, sq); rgba(ctx, g, a); ctx.fill()
+        if rev > 0:   # a bar of the very same gray joins the two squares: no step in shade anywhere along it
+            ctx.rectangle(cx - 225, cy - 15 - sq / 2, 450 * r, sq); rgba(ctx, g, a); ctx.fill()
+            _vt_label(ctx, 'SAME GRAY', cy + 330, YEL, a * min(1, rev * 3))
+    elif key == 'vert_horiz':
+        L = 440; by = cy + 200
+        _vt_line(ctx, cx - L / 2, by, cx + L / 2, by, CYAN, 16, a); _vt_line(ctx, cx, by, cx, by - L, MAG, 16, a)
+        if rev > 0:   # a copy of the tall line swings down onto the flat one and ends exactly on its ends
+            an = -math.pi / 2 * (1 - r); px = cx - (L / 2) * r
+            _vt_line(ctx, px, by - 30 * r, px + L * math.cos(an), by - 30 * r + L * math.sin(an), YEL, 10, a)
+            _vt_label(ctx, 'SAME LENGTH', cy + 330, YEL, a * min(1, rev * 3))
+    elif key == 'hermann':
+        n, sz, gap = 5, 84, 22; side = n * sz + (n + 1) * gap; x0 = cx - side / 2; y0 = cy - 30 - side / 2
+        ctx.rectangle(x0, y0, side, side); rgba(ctx, (0.97, 0.97, 0.98), a); ctx.fill()
+        for i in range(n):
+            for j in range(n):
+                ctx.rectangle(x0 + gap + i * (sz + gap), y0 + gap + j * (sz + gap), sz, sz); rgba(ctx, (0.02, 0.02, 0.03), a); ctx.fill()
+        if rev > 0: _vt_label(ctx, 'NO DOTS WERE DRAWN', cy + 345, YEL, a * min(1, rev * 3), 64)
+    elif key == 'necker':
+        s0, off = 270, 115; fx, fy = cx - s0 / 2 - off / 2, cy - 40 - s0 / 2 + off / 2; bx, by = fx + off, fy - off
+        if rev > 0:   # the two readings take turns: each square is "the front" in turn
+            k = 0.5 + 0.5 * math.sin(t * 3.2)
+            ctx.rectangle(fx, fy, s0, s0); rgba(ctx, CYAN, 0.45 * a * k * min(1, rev * 3)); ctx.fill()
+            ctx.rectangle(bx, by, s0, s0); rgba(ctx, MAG, 0.45 * a * (1 - k) * min(1, rev * 3)); ctx.fill()
+        for (x, y) in ((fx, fy), (bx, by)):
+            for (p, q) in (((x, y), (x + s0, y)), ((x + s0, y), (x + s0, y + s0)), ((x + s0, y + s0), (x, y + s0)), ((x, y + s0), (x, y))):
+                _vt_line(ctx, p[0], p[1], q[0], q[1], WHITE, 9, a)
+        for dx, dy in ((0, 0), (s0, 0), (s0, s0), (0, s0)): _vt_line(ctx, fx + dx, fy + dy, bx + dx, by + dy, WHITE, 9, a)
+        if rev > 0: _vt_label(ctx, 'BOTH ANSWERS FIT', cy + 330, YEL, a * min(1, rev * 3))
+    elif key == 'subitize':
+        left = ((-60, -70), (55, -40), (-45, 60), (70, 75))
+        right = ((-95, -120), (10, -135), (100, -95), (-110, -15), (-5, -25), (105, 5), (-80, 85), (20, 100), (110, 110))
+        for dx, dy in left: disc(ctx, cx - 250 + dx, cy - 30 + dy, 34, CYAN, a)
+        for dx, dy in right: disc(ctx, cx + 235 + dx, cy - 30 + dy, 34, YEL, a)
+        _vt_line(ctx, cx - 10, cy - 220, cx - 10, cy + 160, PURP, 5, a * 0.6)
+        if rev > 0:
+            _vt_word(ctx, '4', cx - 250, cy + 265, 120, CYAN, a * min(1, rev * 4)); _vt_word(ctx, '9', cx + 235, cy + 265, 120, YEL, a * min(1, prog(rev, 0.45, 0.4)))
+    elif key == 'mental_rotation':
+        cells = ((0, 0), (0, 1), (0, 2), (1, 2), (1, 3)); u = 62   # one chiral shape, drawn twice: only the angle differs
+        for x, col, ang in ((cx - 235, CYAN, 0.0), (cx + 235, MAG, math.radians(125) * (1 - r))):
+            ctx.save(); ctx.translate(x, cy - 30); ctx.rotate(ang)
+            for i, j in cells:
+                _rrect(ctx, (i - 1) * u + 3, (j - 2) * u + 3, u - 6, u - 6, 10); rgba(ctx, col, a); ctx.fill()
+            ctx.restore()
+        if rev > 0: _vt_label(ctx, 'SAME SHAPE, TURNED', cy + 330, YEL, a * min(1, rev * 3), 66)
+    elif key == 'cafe_wall':
+        tw, th, rows, mort = 96, 74, 6, 7; pw = 768; x0 = cx - pw / 2; y0 = cy - 40 - (rows * th + (rows + 1) * mort) / 2
+        ctx.save(); ctx.rectangle(x0, y0, pw, rows * th + (rows + 1) * mort); ctx.clip()
+        ctx.rectangle(x0, y0, pw, rows * th + (rows + 1) * mort); rgba(ctx, (0.5, 0.5, 0.5), a); ctx.fill()   # the mortar: mid gray, between the tiles' black and white
+        fade = 1 - 0.75 * r
+        for j in range(rows):
+            offx = (0, 24, 48, 24)[j % 4]; yy = y0 + mort + j * (th + mort)
+            for i in range(-1, 10):
+                ctx.rectangle(x0 + offx + i * tw, yy, tw, th); c = (0.03, 0.03, 0.04) if i % 2 == 0 else (0.97, 0.97, 0.98)
+                c = tuple(0.5 + (v - 0.5) * fade for v in c); rgba(ctx, c, a); ctx.fill()
+        ctx.restore()
+        if rev > 0:
+            for j in range(rows + 1):
+                yy = y0 + mort / 2 + j * (th + mort); _vt_dash(ctx, x0, yy, x0 + pw, yy, YEL, a, r)
+            _vt_label(ctx, 'EVERY LINE IS LEVEL', cy + 345, YEL, a * min(1, rev * 3), 64)
+    elif key == 'flanker':
+        for i in range(5):
+            x = cx + (i - 2) * 178; d = -1 if i == 2 else 1; col = YEL if (i == 2 and rev > 0) else WHITE
+            _vt_line(ctx, x - 58 * d, cy - 20, x + 58 * d, cy - 20, col, 16, a)
+            _vt_line(ctx, x + 58 * d, cy - 20, x + 8 * d, cy - 72, col, 16, a); _vt_line(ctx, x + 58 * d, cy - 20, x + 8 * d, cy + 32, col, 16, a)
+        if rev > 0: _vt_label(ctx, 'THE NEIGHBORS SLOWED YOU', cy + 330, YEL, a * min(1, rev * 3), 58)
+    elif key == 'navon':
+        for i in range(5):
+            for j in range(7):
+                if i in (0, 4) or j == 3: _vt_word(ctx, 'S', cx + (i - 2) * 112, cy - 300 + j * 76 + 58, 72, CYAN if rev > 0.4 else WHITE, a)
+        if rev > 0: _vt_label(ctx, 'ONE H, MADE OF SMALL S', cy + 345, YEL, a * min(1, rev * 3), 60)
+    elif key == 'popout':
+        blue = (0.25, 0.55, 1.0); rr = __import__('random').Random(7); pts = []
+        while len(pts) < 26:
+            q = (cx + rr.uniform(-390, 390), cy - 30 + rr.uniform(-240, 230))
+            if all((q[0] - o[0]) ** 2 + (q[1] - o[1]) ** 2 > 95 ** 2 for o in pts): pts.append(q)
+        for k, (x, y) in enumerate(pts): disc(ctx, x, y, 30, RED if k == 17 else blue, a)
+        if rev > 0:
+            x, y = pts[17]; ctx.new_path(); ctx.arc(x, y, 30 + 26 * r, 0, math.tau); rgba(ctx, YEL, a); ctx.set_line_width(8); ctx.stroke()
+            _vt_label(ctx, 'YOU SAW IT AT ONCE', cy + 345, YEL, a * min(1, rev * 3), 64)
+    elif key == 'phi':
+        lx, rx, yy = cx - 210, cx + 210, cy - 30
+        if rev <= 0:
+            ph = (t % 0.5) / 0.5
+            if ph < 0.4: disc(ctx, lx, yy, 58, YEL, a)
+            elif 0.5 <= ph < 0.9: disc(ctx, rx, yy, 58, YEL, a)
+        else:   # both dots shown at once, each fixed in its ring: nothing travels between them
+            for x in (lx, rx):
+                disc(ctx, x, yy, 58, YEL, a); ctx.new_path(); ctx.arc(x, yy, 84, 0, math.tau); rgba(ctx, WHITE, a * min(1, rev * 3)); ctx.set_line_width(6); ctx.stroke()
+            _vt_label(ctx, 'TWO DOTS. NOTHING MOVES', cy + 330, YEL, a * min(1, rev * 3), 60)
+    elif key == 'dot_compare':
+        blue = (0.25, 0.55, 1.0); rr = __import__('random').Random(11)
+        for x, n, col in ((cx - 245, 16, YEL), (cx + 245, 11, blue)):
+            pts = []
+            while len(pts) < n:
+                q = (x + rr.uniform(-175, 175), cy - 40 + rr.uniform(-215, 190))
+                if all((q[0] - o[0]) ** 2 + (q[1] - o[1]) ** 2 > 74 ** 2 for o in pts): pts.append(q)
+            for (px, py) in pts: disc(ctx, px, py, 27, col, a)
+        _vt_line(ctx, cx, cy - 250, cx, cy + 170, PURP, 5, a * 0.6)
+        if rev > 0:
+            _vt_word(ctx, '16', cx - 245, cy + 275, 110, YEL, a * min(1, rev * 4)); _vt_word(ctx, '11', cx + 245, cy + 275, 110, blue, a * min(1, prog(rev, 0.3, 0.4)))
+    elif key == 'size_congruity':
+        _vt_word(ctx, '3', cx - 210, cy + 110, 400, CYAN, a); _vt_word(ctx, '8', cx + 250, cy + 30, 130, MAG, a)
+        if rev > 0:
+            ctx.new_path(); ctx.arc(cx + 250, cy - 15, 95, 0, math.tau * r); rgba(ctx, YEL, a); ctx.set_line_width(8); ctx.stroke()
+            _vt_label(ctx, '8 IS THE BIGGER NUMBER', cy + 345, YEL, a * min(1, rev * 3), 60)
+    elif key == 'moses':
+        fs = 52; ctx.set_font_face(FONTFACE); ctx.set_font_size(fs)
+        _vt_word(ctx, 'How many animals of each kind', cx, cy - 110, fs, WHITE, a)
+        parts = ('did ', 'Moses', ' take on the ark?'); ws = [ctx.text_extents(q)[4] for q in parts]; x = cx - sum(ws) / 2
+        for q, w0 in zip(parts, ws):
+            hot = q == 'Moses' and rev > 0
+            ctx.set_font_size(fs); ctx.move_to(x, cy); rgba(ctx, RED if hot else WHITE, a); ctx.show_text(q)
+            if hot:
+                _vt_line(ctx, x, cy - 20, x + w0 * r, cy - 20, RED, 8, a)
+                _vt_word(ctx, 'Noah', x + w0 / 2, cy + 110, 84, GREEN, a * min(1, prog(rev, 0.3, 0.4)))
+            x += w0
+        if rev > 0: _vt_label(ctx, "IT WAS NOAH'S ARK", cy + 330, YEL, a * min(1, rev * 3))
+
 
 def v4_vtest(ctx, t):
     vt = V4.get('vtest')

@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtphi",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "phi",
+ "public_title": "Why Two Blinking Dots Look Like One Moving 💡",
+ "hook": "Do you see one dot jumping, or two dots blinking?",
+ "thumbnail_headline": "ONE DOT OR TWO",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Do you see one dot jumping, or two dots blinking? There are two, and neither one ever moves. Max Wertheimer studied this in 1912. The result? Your brain invents the trip between the flashes. In 1976, Paul Kolers made the two dots different colors. People saw the color switch in mid-jump. In 2005, Lars Muckli scanned people watching it. The visual cortex lit up along the empty path. Your jumping dot is drawn by your brain, between two dots that stay put."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Shape and color in apparent motion: when two alternating flashes differ in color the color is seen to change abruptly in the middle of the illusory path",
+   "who": "Paul Kolers",
+   "year": "1976",
+   "place": "University of Toronto (Vision Research)",
+   "paper": "Shape and color in apparent motion"
+  },
+  {
+   "claim": "Primary visual cortex activity along the apparent-motion trace reflects illusory perception: apparent motion, studied by Max Wertheimer in 1912, activates the cortex along the empty path",
+   "who": "Lars Muckli",
+   "year": "2005",
+   "place": "Max Planck Institute for Brain Research (PLoS Biology)",
+   "paper": "Primary visual cortex activity along the apparent-motion trace reflects illusory perception"
+  }
+ ],
+ "send_line": ""
+}

@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtmrot",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "mental_rotation",
+ "public_title": "Why Turning Shapes in Your Head Takes Time 🔄",
+ "hook": "Can you tell if these two shapes are the same?",
+ "thumbnail_headline": "SAME SHAPE?",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Can you tell if these two shapes are the same? They are, and you had to spin one in your head to be sure. In 1971, Roger Shepard and Jacqueline Metzler timed people doing this task. The more one shape was turned, the longer the answer took. The result? Your mind rotates a picture at a steady speed, like a real object. In 1975, Lynn Cooper found the same with flat random shapes. So you never just see that two shapes match. You turn one until it fits."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Mental rotation of three-dimensional objects: the time to judge that two drawings show the same object rose steadily with the angle between them",
+   "who": "Roger Shepard and Jacqueline Metzler",
+   "year": "1971",
+   "place": "Stanford University (Science)",
+   "paper": "Mental rotation of three-dimensional objects"
+  },
+  {
+   "claim": "Mental rotation of random two-dimensional shapes: reaction time rose with the angle of rotation for flat random shapes as well",
+   "who": "Lynn Cooper",
+   "year": "1975",
+   "place": "Stanford University (Cognitive Psychology)",
+   "paper": "Mental rotation of random two-dimensional shapes"
+  }
+ ],
+ "send_line": ""
+}

@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtmoses",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "moses",
+ "public_title": "Why You Missed the Wrong Name 📖",
+ "hook": "Can you answer this question in two seconds?",
+ "thumbnail_headline": "ANSWER FAST",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Can you answer this question in two seconds? If you said two, look again: the ark was Noah's, not Moses'. In 1981, Thomas Erickson and Mark Mattson asked students this question. Most answered two, though they knew the story well. The result? Your brain checks that a word roughly fits, then stops checking. In 1991, Lynne Reder and Gail Kusbit found the slip survives a warning. So when a question sounds right, you answer it, even when Moses never had an ark."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "From words to meaning, a semantic illusion: asked how many animals of each kind Moses took on the ark, most people answered two although they knew it was Noah",
+   "who": "Thomas Erickson and Mark Mattson",
+   "year": "1981",
+   "place": "University of California, San Diego (Journal of Verbal Learning and Verbal Behavior)",
+   "paper": "From words to meaning: a semantic illusion"
+  },
+  {
+   "claim": "Locus of the Moses illusion, imperfect encoding, retrieval, or match: the illusion persisted even when people were warned to look for distorted questions",
+   "who": "Lynne Reder and Gail Kusbit",
+   "year": "1991",
+   "place": "Carnegie Mellon University (Journal of Memory and Language)",
+   "paper": "Locus of the Moses illusion: imperfect encoding, retrieval, or match?"
+  }
+ ],
+ "send_line": ""
+}

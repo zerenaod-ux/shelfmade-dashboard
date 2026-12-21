@@ -64,6 +64,17 @@ def main(root='.', out_json=None):
           % (rep['approved_waiting_for_a_slot'], rep['stock'], rep['stock_target'], len(rep['old_style_booked_in_future'])))
     print('  parked on YouTube: %d | old style approved and kept off the schedule: %d' % (rep['parked_on_youtube'], rep['old_style_approved_kept_off']))
     for b in rep['rule_breaks']: print('  BREAK:', b)
+    # 2026-12-21 3:40 PM CT: the viewer-test bank watches itself (stations/script/viewer_test.py left()). One line here; the
+    # words "VIEWER TEST BANK LOW" are a FLAG on the studio status page (studio-private tools/status_now.py) under 4 unused.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / 'stations/script')); import viewer_test as VT
+        hf = Path(root) / 'data/mindlore/story-shorts.json'   # the same history story_short.py pick() reads
+        lf = VT.left(json.loads(hf.read_text()).get('items', []) if hf.is_file() else []); rep['viewer_test_bank'] = dict(lf, mode=VT.mode())
+        print('  viewer-test bank: %d unused of %d (source-checked %d%s) | switch %s%s' % (lf['unused'], lf['bank'], lf['checked_ok'],
+              ', not checked yet: ' + ', '.join(lf['not_checked_yet']) if lf['not_checked_yet'] else '', VT.mode(),
+              ' | VIEWER TEST BANK LOW: write more effects' if VT.mode() != 'off' and lf['unused'] < 4 else ''))
+    except Exception as e:
+        print('  viewer-test bank: could not be read (%s)' % str(e)[:60])
     if out_json: Path(out_json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')
     return rep
 
