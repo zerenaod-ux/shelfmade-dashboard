@@ -63,3 +63,7 @@ demand_radar: weighted_random
 # brain, memory kits) and -0038 (habit loop). First test 20261220-2231 was 7/10 (washed-out mirror scene, memory read as
 # one small icon); fixed in 36e25bd and 90abb57.
 motion_kits: on
+series: off                    # 2026-12-20 studio idea B2 for MindLore: three Shorts on one idea, one a day, title '<Name>: <claim> (Part k/3)', last line 'Part N is next on MindLore.' (story_short.py _ml_series_on; test with env ML_SERIES=1). Off until a test series is self-reviewed 10/10. Values: on, off
+line_quality: on               # 2026-12-20 systems/mindlore/stations/script/line_quality.py in story_short.py: grammar slips and stock filler go back to the writer. Checked on 223 past stories: 8 flagged, all real slips
+icon_hold_max_s: 2.4           # 2026-12-20 mindlore_creative/render.py make_act beat_times: a new object at least every 2.4 s (test 0047 held PEOPLE 4 s)
+frame_min_share: 0.04          # 2026-12-20 render.py FRAME CHECK: share of pixels differing from the background, every 3rd frame (old flip had 0.006 at its middle)

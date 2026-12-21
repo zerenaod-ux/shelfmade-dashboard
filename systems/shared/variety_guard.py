@@ -83,6 +83,13 @@ def words(t): return {w for w in re.findall(r"[a-z']+", _clean(t).lower()) if w 
 def opening(t, n): return ' '.join(re.findall(r"[a-z0-9']+", _clean(t).lower())[:n])
 
 
+def _same_series(t1, t2):
+    import re as _re
+    P = _re.compile(r'\(Part \d+/\d+\)')
+    a1, a2 = str(t1 or '').split(':', 1)[0].strip().lower(), str(t2 or '').split(':', 1)[0].strip().lower()
+    return bool(P.search(t1 or '') and P.search(t2 or '') and ':' in str(t1) and a1 and a1 == a2)
+
+
 def title_check(brand, title, recent, cfg=None):
     """recent: the channel's titles, newest last. Returns None when the title is different enough, else the reason."""
     cfg = cfg or settings(brand)
@@ -90,6 +97,7 @@ def title_check(brand, title, recent, cfg=None):
     last = [r for r in recent if r][-cfg['title_last_n']:]
     op = opening(title, cfg['title_open_words']); w = words(title)
     for r in reversed(last):
+        if _same_series(title, r): continue   # 2026-12-20: parts of one marked series ('Name: ... (Part k/3)') may share words
         if op and len(op.split()) >= cfg['title_open_words'] and opening(r, cfg['title_open_words']) == op:
             return 'opens like "%s" (same first %d words)' % (r, cfg['title_open_words'])
         rw = words(r)

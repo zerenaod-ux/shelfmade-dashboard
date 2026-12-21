@@ -64,6 +64,9 @@ def pick_theme(h):
             return h['items'][-1]['theme']   # SERIES (owner OK 2026-11-11): the same book for 3 Shorts in a row, "Part 1/2/3"
         books = load(B / 'books.json', []); cand = [b for b in books if ('%s by %s' % (b['title'], b['author'])) not in used] or books
         b = random.choice(cand); return '%s by %s' % (b['title'], b['author'])
+    if _ml_series_on() and h['items'] and h['items'][-1].get('series') and h['items'][-1].get('part', 1) < 3 \
+            and h['items'][-1].get('date', '') >= (datetime.date.today() - datetime.timedelta(days=3)).isoformat():
+        return h['items'][-1]['theme']   # 2026-12-20 B2: a MindLore series stays on one idea for 3 Shorts in a row
     used = [i.get('theme') for i in h['items'][-60:]]
     cand = [t for t in THEMES if t not in used and not _blocked(t, h)] or [t for t in THEMES if t not in used] or THEMES
     # owner 2026-12-13: half of MindLore's Shorts build on what already got views, half stay brand new ideas.
@@ -138,6 +141,16 @@ def _ending_bad(d):
 # vidIQ 2026-12-09: the one MindLore hit (1,023 views, "Your Kids Expect Shock") opened by breaking a belief the viewer holds.
 HOOK_FLIP = ('\nHOOK (STRICT): the first sentence states a common belief the viewer holds, starting with "You think" or "You believe" '
              '(for example "You think kids love happy endings."). The second sentence breaks it with what research actually found. The surprise must arrive by second 3.\n')
+def _ml_series_on():
+    """2026-12-20 B2 SERIES for MindLore: three Shorts on one idea, one a day, 'Name: ... (Part k/3)', spoken end line
+    'Part N is next on MindLore.' Switch: systems/mindlore/rules.yml series (off until a test series is self-reviewed 10/10),
+    or env ML_SERIES=1 for a test."""
+    if SM: return False
+    if os.environ.get('ML_SERIES') in ('0', '1'): return os.environ['ML_SERIES'] == '1'
+    try: return any(re.match(r'\s*series:\s*on\b', l) for l in (B / 'systems/mindlore/rules.yml').read_text().splitlines())
+    except OSError: return False
+
+
 def one(llm_call):
     import story_rules
     h = hist(); lane = ''
@@ -148,13 +161,15 @@ def one(llm_call):
     if not (lane and lane not in ('you_body', 'breakout')): theme = pick_theme(h)
     if _BRK['src']: lane = 'breakout'
     part = (h['items'][-1].get('part', 1) + 1) if (SM and h['items'] and h['items'][-1].get('theme') == theme) else 1
+    ml_series = _ml_series_on() and lane in ('', 'you_body', 'experiment', 'other_people')
+    if ml_series: part = (h['items'][-1].get('part', 1) + 1) if (h['items'] and h['items'][-1].get('series') and h['items'][-1].get('theme') == theme) else 1
     recent = [i['title'] for i in h['items'][-15:]]
     _recent_words = set(w for t in recent[-10:] for w in re.findall(r'[a-z]{4,}', t.lower()))   # DIVERSITY (owner 2026-11-15: topics and openings repeated)
     # H1b TEST: our data says <=30s Shorts win ~7x; make the first 3 of every 14 days short (~30s), measured later by the scoreboard
     # vidIQ 2026-12-09 (docs/vidiq/mindlore-2026-12-09.md): viewers left after about 23 s of 50-70 s Shorts. MindLore is now about 30 s by default (70-90 words).
     # S12 TEST (docs/vidiq/VIRAL-STUDY-LOOP.md): small psychology channels got 300k-1.5M views with 8-12 s single-claim Shorts. 3 of every 14 days are 30-45 word micro Shorts, measured later.
     _lo, _hi, exp, _words = 60, 100, '', '70-90'
-    if not SM and not _BRK['src'] and lane in ('', 'you_body'):
+    if not SM and not _BRK['src'] and lane in ('', 'you_body') and not ml_series:
         try:
             _cut = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
             if sum(1 for i in h['items'] if i.get('exp') == 's12' and i.get('date', '') >= _cut) < 3: exp = 's12'; _lo, _hi, _words = 25, 50, '30-45'
@@ -185,7 +200,12 @@ def one(llm_call):
         base += ('\nTOPIC LANE (STRICT): this Short is %s. The THEME above names the real study and its year: tell THAT study, with its real numbers. '
                  'The first sentence still speaks to the viewer ("You think you would notice a gorilla."). The public_title still starts with Why or How, '
                  'but it must NOT contain the words You or Your: it names the thing (for example "Why Half Missed the Gorilla \U0001f98d", "How Three Lines Fooled a Room \U0001f4cf").\n' % LANES[lane][0])
-    if not SM: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
+    if ml_series:
+        base += ('\nSERIES (STRICT): this is Part %d of 3 on this one idea. public_title is "<Series name, 2 or 3 words>: <the claim> (Part %d/3)"%s. '
+                 'Each part tells a DIFFERENT real study or angle on the same idea. %s\n') % (
+            part, part, (' and the series name must be exactly "%s"' % h['items'][-1].get('series_name')) if part > 1 and h['items'][-1].get('series_name') else '',
+            ('The very last sentence is exactly "Part %d is next on MindLore."' % (part + 1)) if part < 3 else 'Close the series: the last sentence ties all three parts together.')
+    if not SM and not ml_series: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
     prompt = base; bad = ['no usable answer']; d = None; _strict_only = None
     for attempt in range(4):
         try: d = llm_call(prompt)
@@ -201,7 +221,10 @@ def one(llm_call):
         _hit = sorted(_tw & _recent_words)
         if not SM and not _BRK['src'] and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
         if not bad: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
-        if not bad and not SM and exp != 's12': bad = _ending_bad(d)
+        if not bad and not SM and exp != 's12' and not ml_series: bad = _ending_bad(d)
+        if not bad and ml_series:
+            if not re.search(r'\(Part %d/3\)' % part, str(d.get('public_title', ''))) or ':' not in str(d.get('public_title', '')): bad = ['public_title must be "<Series name>: <claim> (Part %d/3)"' % part]
+            elif part < 3 and not nar.rstrip().endswith('Part %d is next on MindLore.' % (part + 1)): bad = ['the last sentence must be exactly "Part %d is next on MindLore."' % (part + 1)]
         if not bad and BRAND == 'mindlore':   # 2026-12-20 LINE QUALITY: grammar slips and stock filler in any sentence go back to the writer
             try:
                 sys.path.insert(0, str(B / 'systems/mindlore/stations/script')); import line_quality
@@ -244,7 +267,8 @@ def one(llm_call):
     out = {'book_id': sid, 'title': bk[0], 'author': bk[-1] if SM else '', 'brand': BRAND, 'story_short': True, 'public_title': str(d.get('public_title') or d['hook'])[:95], 'hook': d['hook'], 'thumbnail_headline': str(d.get('thumb', ''))[:40].upper(),
            'sections': d['sections'], 'claims': d.get('claims', []), 'send_line': str(d.get('send_line', '')).strip()[:120], 'source_url': '', 'theme': theme, 'exp': exp, 'lane': lane, 'opening': lab.get('type', ''), 'opening_lab': lab, 'source_check': d.get('source_check', 'verified' if BRAND == 'mindlore' else '')}
     OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'breakout': _BRK['src'], 'lane': lane, 'opening': lab.get('type', ''), 'opening_changed': bool(lab.get('changed')), 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
+    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': part, 'exp': exp, 'winner': bool(_WIN['on']), 'proven': _LEARN['on'], 'breakout': _BRK['src'], 'lane': lane, 'opening': lab.get('type', ''), 'opening_changed': bool(lab.get('changed')), 'date': datetime.date.today().isoformat(),
+                       'series': bool(ml_series), 'series_name': str(d.get('public_title', '')).split(':', 1)[0].strip() if ml_series else ''}); h['items'] = h['items'][-200:]
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))
     print('story_short: wrote', sid, '-', out['public_title'], flush=True)
     _BRK.update(src='', views=0)

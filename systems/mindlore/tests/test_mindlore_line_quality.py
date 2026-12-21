@@ -23,3 +23,13 @@ def test_a_clean_story_passes():
     s = ("You think you would notice a gorilla. In 1999, Simons and Chabris asked people at Harvard to count basketball passes. "
          "Half of them never saw a person in a gorilla suit walk through. Your attention is a spotlight, and an hour of focus leaves a lot in the dark.")
     assert lq.problems(s, "You think you would notice a gorilla.") == []
+
+
+def test_series_switch(monkeypatch):
+    import importlib, os
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    monkeypatch.setenv('BRAND', 'mindlore'); monkeypatch.setenv('ML_SERIES', '1')
+    import story_short; importlib.reload(story_short)
+    assert story_short._ml_series_on()
+    monkeypatch.setenv('ML_SERIES', '0'); assert not story_short._ml_series_on()
+    monkeypatch.delenv('ML_SERIES'); assert not story_short._ml_series_on()   # rules.yml says off

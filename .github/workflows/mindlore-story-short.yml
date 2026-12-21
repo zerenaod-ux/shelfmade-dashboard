@@ -26,6 +26,9 @@ on:
       kits:
         description: 'TEST ONLY: 1 = D6 motion kits on, 0 = off. Empty = rules.yml motion_kits'
         required: false
+      series:
+        description: 'TEST ONLY: 1 = write a MindLore series part (B2, Part k/3). Empty = systems/mindlore/rules.yml series'
+        default: ''
       hold:
         description: 'TEST ONLY: 1 = hold beat on (pill 4 to 9.5 s, THE ANSWER at the last line), 0 = off. Empty = rules.yml hold_beat'
         default: ''
@@ -63,6 +66,7 @@ jobs:
           STORY_IN: ${{ github.event.inputs.story || '' }}
           HOLD_IN: ${{ github.event.inputs.hold || '' }}
           KITS_IN: ${{ github.event.inputs.kits || '' }}
+          SERIES_IN: ${{ github.event.inputs.series || '' }}
         run: |
           if [ "$TEST" = "true" ]; then export MINDLORE_CREATIVE=1; fi
           # 2026-12-20 look v4 and a forced lane are for TEST builds only: a daily build can never pick them up from an input.
@@ -70,7 +74,8 @@ jobs:
           if [ "$TEST" = "true" ] && [ -n "$LOOK_IN" ]; then export ML_LOOK="$LOOK_IN"; echo "ML_LOOK=$LOOK_IN" >> "$GITHUB_ENV"; fi
           if [ "$TEST" = "true" ] && [ -n "$LANE_IN" ]; then export ML_MIX_LANE="$LANE_IN"; fi
           if [ "$TEST" = "true" ] && [ -n "$HOLD_IN" ]; then export ML_HOLD="$HOLD_IN"; fi
-          if [ "$TEST" = "true" ] && [ -n "$KITS_IN" ]; then export ML_KITS="$KITS_IN"; fi   # 2026-12-20 D6 motion kits test switch   # 2026-12-20 hold beat test switch
+          if [ "$TEST" = "true" ] && [ -n "$KITS_IN" ]; then export ML_KITS="$KITS_IN"; fi
+          if [ "$TEST" = "true" ] && [ -n "$SERIES_IN" ]; then export ML_SERIES="$SERIES_IN"; fi   # 2026-12-20 B2 series test switch   # 2026-12-20 D6 motion kits test switch   # 2026-12-20 hold beat test switch
           # 2026-12-20 a hand-checked test script: build ONLY it. Test mode never commits, so clearing the folder here is
           # local to this runner. A daily build can never take this path.
           if [ "$TEST" = "true" ] && [ -n "$STORY_IN" ]; then
