@@ -29,7 +29,7 @@ VERIFIED = B / 'data/mindlore/viewer-test-verified.json'
 
 BANK = {
     'stroop': {
-        'title': 'Why This One Word Tricks Your Brain 🎨', 'thumb': 'SAY THE COLOR',
+        'title': 'Why These Color Words Trick Your Brain 🎨', 'thumb': 'SAY THE COLOR',
         'narration': ("Quick, say the color you see, not the word. You read the words first, didn't you? In 1935, John Ridley Stroop "
                       "timed students naming ink colors. When the ink and the word disagreed, they took 74 percent longer. The result? "
                       "Reading is so practiced that your brain does it without asking. Naming a color takes effort, so the word wins "
@@ -107,7 +107,7 @@ BANK = {
              'who': 'Nelson Cowan', 'year': '2001', 'place': 'University of Missouri (Behavioral and Brain Sciences)', 'paper': 'The magical number 4 in short-term memory: a reconsideration of mental storage capacity'}],
     },
     'kanizsa': {
-        'title': 'Why You See a Triangle That Is Missing 🔺', 'thumb': 'SEE THE TRIANGLE',
+        'title': 'Why You See a Triangle Nobody Drew 🔺', 'thumb': 'SEE THE TRIANGLE',
         'narration': ("Do you see a bright white triangle here? Nobody ever drew one there. Scientists call it an illusory edge. Three "
                       "notched circles are all that is on the screen. "
                       "Your brain fills in the rest. In 1984, Rüdiger von der Heydt recorded single brain cells in monkeys. "

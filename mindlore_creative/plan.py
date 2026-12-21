@@ -161,7 +161,7 @@ def plan(story):
     # Words are fixed (nothing new is claimed). Switch: hold_on() below.
     if cfg.get('look') == 'v4' and hold_on():
         form = cfg.get('hook', {}).get('form') or hook_form(sents[0])   # the words match the hook: a struck belief, a question, or a plain scene
-        ask = {'myth': "See why that's wrong", 'question': 'Stay for the answer', 'test': 'See why it fooled you'}.get(form, 'Stay for the twist')
+        ask = {'myth': "See why that's wrong", 'question': 'Stay for the answer', 'test': 'See why your brain does this'}.get(form, 'Stay for the twist')
         cfg['hold'] = {'ask': ask, 'pay': {'myth': 'HERE IS WHY'}.get(form, 'THE ANSWER'), 't0': 4.2, 't1': 9.6, 'pay_line': last}
     # D6 MOTION KITS (2026-12-20): an animated explanation (brain, memory, habit loop, social mirror) replaces the object
     # row of one act scene whose sentence names the idea. Switch: kits_on() below.
