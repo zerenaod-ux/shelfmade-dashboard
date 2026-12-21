@@ -33,3 +33,8 @@ def test_series_switch(monkeypatch):
     assert story_short._ml_series_on()
     monkeypatch.setenv('ML_SERIES', '0'); assert not story_short._ml_series_on()
     monkeypatch.delenv('ML_SERIES'); assert not story_short._ml_series_on()   # rules.yml says off
+
+
+def test_repeated_sentence():
+    nar = 'Your quiet face triggers panic faster than shouting. That habit actually triggers panic faster than shouting. Babies cried.'
+    assert any('repeats sentence' in p for p in lq.problems(nar))

@@ -45,4 +45,15 @@ def problems(narration, hook=''):
                 out.append('grammar in sentence %d: %s' % (i + 1, msg.format(m.group(0).strip()))); break
         if any(re.search(rx, low) for rx in FILLER):
             out.append('sentence %d is filler ("%s"): replace it with a fact, a number or a step of the story' % (i + 1, s[:60]))
+    # 2026-12-20 (series test mltest-creative-20261221-0112): sentence 2 said sentence 1 again ("triggers panic faster than
+    # shouting" twice). Two NEIGHBOURING sentences sharing 5 words in a row say the same thing twice. Checked on 472 past
+    # MindLore scripts (2026-12-20): any-pair with 4 words flagged 46 (10%), mostly stock phrases ("at the university of") and
+    # the loop ending; neighbours with 5 words flag only real restatements.
+    grams = []
+    for s in ss:
+        w = re.findall(r"[a-z']+", s.lower()); grams.append({tuple(w[k:k + 5]) for k in range(len(w) - 4)})
+    for i in range(len(ss)):
+        for j in range(i + 1, min(i + 2, len(ss))):
+            if grams[i] & grams[j]:
+                out.append('sentence %d repeats sentence %d ("%s"): say something new' % (j + 1, i + 1, ' '.join(sorted(grams[i] & grams[j])[0]))); break
     return out

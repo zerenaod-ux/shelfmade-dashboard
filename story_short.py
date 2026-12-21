@@ -204,7 +204,7 @@ def one(llm_call):
         base += ('\nSERIES (STRICT): this is Part %d of 3 on this one idea. public_title is "<Series name, 2 or 3 words>: <the claim> (Part %d/3)"%s. '
                  'Each part tells a DIFFERENT real study or angle on the same idea. %s\n') % (
             part, part, (' and the series name must be exactly "%s"' % h['items'][-1].get('series_name')) if part > 1 and h['items'][-1].get('series_name') else '',
-            ('The very last sentence is exactly "Part %d is next on MindLore."' % (part + 1)) if part < 3 else 'Close the series: the last sentence ties all three parts together.')
+            ('The sentence before the end gives the answer in NEW words and reuses one or two key words of the first sentence. Then the very last sentence is exactly "Part %d is next on MindLore." (not counted in the word limit)' % (part + 1)) if part < 3 else 'Close the series: the last sentence ties all three parts together.')
     if not SM and not ml_series: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
     prompt = base; bad = ['no usable answer']; d = None; _strict_only = None
     for attempt in range(4):
@@ -213,14 +213,18 @@ def one(llm_call):
         if not isinstance(d, dict): continue
         nar = re.sub(r'\s+', ' ', str(d.get('narration', ''))).strip(); d['narration'] = nar; d['hook'] = str(d.get('hook', '')).strip()
         d['sections'] = [{'title': 'Story', 'narration': nar}]
-        n = len(nar.split()); bad = []
+        n = len(nar.split()) - (6 if ml_series and part < 3 else 0); bad = []   # the fixed series line is not counted
         if not (_lo <= n <= _hi): bad.append('narration must be %s words (now %d)' % (_words, n))
         if d['hook'] and not nar.startswith(d['hook']): bad.append('the narration must start with exactly the hook sentence')
         if re.search(r'[_#*]', nar): bad.append('no underscores, hashtags or stage directions')
         _tw = set(re.findall(r'[a-z]{4,}', str(d.get('public_title', '')).lower())) - {'your', 'why', 'how', 'what', 'that', 'this', 'with', 'from', 'when'}
         _hit = sorted(_tw & _recent_words)
         if not SM and not _BRK['src'] and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
-        if not bad: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
+        if not bad:
+            if ml_series and part < 3:   # 2026-12-20: the fixed "Part N is next" line is the series hook; the loop echo is checked on the sentence before it (test -0112 failed 6 of 8 attempts on the echo)
+                d_ = json.loads(json.dumps(d)); d_['narration'] = re.sub(r'\s*Part \d is next on MindLore\.\s*$', '', nar); d_['sections'] = [{'title': 'Story', 'narration': d_['narration']}]
+                bad = story_rules.check(d_, 'mindlore', short=True)
+            else: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
         if not bad and not SM and exp != 's12' and not ml_series: bad = _ending_bad(d)
         if not bad and ml_series:
             if not re.search(r'\(Part %d/3\)' % part, str(d.get('public_title', ''))) or ':' not in str(d.get('public_title', '')): bad = ['public_title must be "<Series name>: <claim> (Part %d/3)"' % part]
