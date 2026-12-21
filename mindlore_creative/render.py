@@ -1637,7 +1637,9 @@ def build_story(T, order=None):
             for i, (nm, w) in enumerate(icons):
                 tw_ = T.w(slot, w) - 0.3 if w else 1e9
                 ti = t0 + 0.35 if i == 0 else max(out[-1] + 0.5, min(tw_, out[-1] + 2.4))
-                if i > 0 and ti > S_END - 0.6: break
+                if i > 0 and ti > S_END - 0.6:
+                    if S_END - out[-1] > 2.4: ti = out[-1] + (S_END - out[-1]) / 2   # still too long a stretch: split it (test -0059: 2.78 s)
+                    else: break
                 out.append(ti)
                 if fr and len(out) >= len(icons): break
             return out
