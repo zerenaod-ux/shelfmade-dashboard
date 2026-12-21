@@ -7,14 +7,19 @@
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
   "mindlore-story-short": 2,
-  "sys-mindlore-status": 2
+  "care-drill": 1
  },
- "pending": [],
- "log": [
+ "pending": [
   {
-   "t": "12-09 03:43Z",
-   "msg": "doodles-full: no safe automatic fix found"
-  },
+   "wf": "care-drill",
+   "commit": "5f35dee53fe06b79e1720ad1e04a0c19d27b1a15",
+   "what": "rolled back 05186b4 \"FIRE DRILL (care ladder, 2026-12-21 12:35 PM CT): break the parked demo lane's drill target on purpose; care.py and doctor.py must find and undo this commit with no person and no Claude\" (systems/_parked/demo/stations/check/drill.py)",
+   "at": "2026-12-21T19:05:47Z",
+   "ts": 1797879943.2460742,
+   "log": "n/3.11.18/x64/lib\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4132217Z ##[endgroup]\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4643764Z Traceback (most recent call last):\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4732234Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/systems/_parked/demo/stations/check/drill.py\", line 13, in <module>\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4733135Z     print(check())\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4733408Z           ^^^^^^^\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4734060Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/systems/_parked/demo/stations/check/drill.py\", line 8, in check\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4735415Z     assert len(lane['slots']) == 3   # FIRE DRILL 2026-12-21: broken on purpose; the care ladder must undo this commit by itself\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4736064Z            ^^^^^^^^^^^^^^^^^^^^^^^\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4736375Z AssertionError\ndrill\tRun python systems/_parked/demo/stations/check/drill.py\t2026-12-21T18:44:38.4748605Z ##[error]Process completed with exit code 1."
+  }
+ ],
+ "log": [
   {
    "t": "12-09 05:44Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
@@ -250,15 +255,22 @@
   {
    "t": "12-21 11:09Z",
    "msg": "mindlore-story-short: hand-started run failed; reported, no code change"
+  },
+  {
+   "t": "12-21 19:05Z",
+   "msg": "care-drill: rolled back 05186b4 \"FIRE DRILL (care ladder, 2026-12-21 12:35 PM CT): break the parked demo lane's drill target on purpose; care.py and doctor.py must find and undo this commit with no person and no Claude\" (systems/_parked/demo/stations/check/drill.py) -> re-run started"
   }
  ],
- "at": "2026-12-21T11:09:34Z",
+ "at": "2026-12-21T19:05:53Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
   },
   {
    "sha": "bc23e0eb39bce8950aca1f52ba574dcda44153d9"
+  },
+  {
+   "sha": "05186b486d6e9538596caee206cef6bd812d8e29"
   }
  ],
  "seen": {
@@ -266,10 +278,11 @@
   "ht-yt": 50674675533,
   "mindlore-story-short": 50767749600,
   "review-publish": 50698071016,
-  "sys-mindlore-status": 50784299592
+  "sys-mindlore-status": 50784299592,
+  "care-drill": 50870422600
  },
  "fails": {
   "mindlore-story-short": 1,
-  "sys-mindlore-status": 2
+  "care-drill": 1
  }
 }
