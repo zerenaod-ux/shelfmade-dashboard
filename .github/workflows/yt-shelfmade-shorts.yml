@@ -4,7 +4,7 @@ name: yt-shelfmade-shorts
 # the YouTube API does not. Same fix How It Ticks got on 2026-12-15. Buffer keeps Instagram and TikTok.
 # Dry run by default. live=1 uploads and schedules.
 on:
-  # 2026-12-18: was every 6 hours, copied along with no reason recorded anywhere. AHEAD=14 is a week of
+  # 2026-12-18: was every 6 hours, copied along with no reason recorded anywhere. AHEAD=20 (since 2026-12-21, was 14) is 10 days of
   # runway at two a day and the run is idempotent, so extra passes do nothing. What matters is booking soon
   # after APPROVAL, which is a commit to this brand's approved list. Same change made to Doodles the same day.
   push:

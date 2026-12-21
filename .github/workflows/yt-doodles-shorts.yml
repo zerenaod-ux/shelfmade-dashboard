@@ -10,7 +10,7 @@ on:
   # 2026-12-18, owner asked why this ran every 6 hours and told me to investigate rather than defend it.
   # Answer: there was no reason. The 6-hour cron was copied from yt-mindlore-shorts.yml, and nothing in any doc
   # or commit ever justified it there either. The facts that settle it:
-  #   - AHEAD=14 bookings, which is a WEEK of runway at two a day. Missing a booking pass costs nothing, because
+  #   - AHEAD=20 bookings since 2026-12-21 (was 14), which is 10 DAYS of runway at two a day. Missing a booking pass costs nothing, because
   #     the next week is already scheduled on YouTube.
   #   - the run is idempotent: it books only what is unbooked, so extra passes do nothing but spend a runner.
   # So polling 4x a day was never the right shape. What actually matters is booking a Short SOON AFTER IT IS
