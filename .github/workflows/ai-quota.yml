@@ -4,6 +4,7 @@ name: ai-quota
 on:
   workflow_dispatch:
     inputs:
+      detail: {description: '1 = also print, per Gemini key and model, Google own 429 text (per minute or per day, limit) and the free models Groq and OpenRouter list', default: ''}
       prove: {description: 'yes = also run a real lab call with GEMINI_API_KEY treated as used up (the Dec 20 fault), to prove the chain answers', default: ''}
   schedule:
     - cron: '41 */2 * * *'
@@ -29,7 +30,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
         run: |
-          python tools/ai_quota.py | tee -a "$GITHUB_STEP_SUMMARY"
+          AI_QUOTA_DETAIL="${{ inputs.detail }}" python tools/ai_quota.py | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "${{ inputs.prove }}" = "yes" ]; then
             AI_SKIP=GEMINI_API_KEY python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import sys; sys.path.insert(0, '.'); sys.path.insert(0, 'systems/shared')
