@@ -79,6 +79,24 @@
     "youtube_shows_distance": 0
    },
    "title_before": "Why His Sunset Selfie Went Wrong | Leo & Mia"
+  },
+  "gh724-dd-youtube": {
+   "video": "PAdLoYN9DyY",
+   "due": "2026-12-24T18:00:00.000Z",
+   "title": "Why He Searched His Pockets \ud83d\udd11 | Leo & Mia",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "e8dc8747548f38e2",
+    "distance": 26,
+    "note": "frame at 7.0 s"
+   }
+  }
+ },
+ "held_repeat": {
+  "gh725-dd-youtube": {
+   "title": "Why He Checked His Pocket Again \ud83d\udd11 | Leo & Mia",
+   "why": "same topic as gh724-dd-youtube \"Why He Searched His Pockets \ud83d\udd11 | Leo & Mia\" (2026-12-24, 0.4 days apart, like 0.40)",
+   "checked": "2026-12-21T10:51Z"
   }
  }
 }
