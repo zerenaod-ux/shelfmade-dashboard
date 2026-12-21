@@ -1,0 +1,49 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "a24",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Both stand side by side facing the camera: Leo smiles holding his plain donut, Mia gives the camera a flat knowing look, holding the open box. Props keep their colours: the box is pink, the same box as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Ten minutes. One donut. Guess which.. (Last try was wrong: Leo is holding a pink sprinkle donut instead of a plain one as described..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 555,
+   "seeds": 3,
+   "src": "sb/fix/20261221-bdd0/master_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans over the glass case, staring at a pink frosted donut with sparkling eyes. Mia holds her purse. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo looked at the pink one.. (Last try was wrong: Leo's expression is sad instead of having sparkling eyes, and there are multiple pink donuts making 'the pink one' ambiguous..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261221-bdd0/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo points at a rainbow sprinkle donut, amazed. Mia glances at her wristwatch. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Then the one with sprinkles.. (Last try was wrong: Mia is looking at the camera instead of glancing at her wristwatch..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261221-bdd0/master_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo rests his chin on top of the glass case, staring at the donuts. Mia leans on the case with her chin in her hand, bored. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Five minutes passed.. (Last try was wrong: Leo is not resting his chin on top of the glass case; he is holding his chin with his hand..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261221-bdd0/master_0.png"
+  }
+ ]
+}
