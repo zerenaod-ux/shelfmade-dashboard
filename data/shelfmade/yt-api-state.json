@@ -261,18 +261,16 @@
    "lufs_after": -14.3
   },
   "gh718-youtube": {
-   "video": "-Ox0x4j_B6w",
+   "video": "8SgPN-5bJUY",
    "due": "2026-12-28T18:00:00.000Z",
-   "title": "Lao Tzu: Quiet Power Wins \ud83c\udf0a",
+   "title": "Lao Tzu: Why Being Gentle Makes You Unbeatable \ud83c\udf43",
    "by": "youtube-api",
-   "cover": {
-    "hash": "df5fc260a1803e3e",
-    "distance": 22,
-    "note": "frame at 12.0 s",
-    "youtube_shows_distance": 0
-   },
-   "lufs_before": -14.3,
-   "lufs_after": -14.3
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50685262570-short1",
+   "lufs_before": -14.4,
+   "lufs_after": -14.4,
+   "replaces": "-Ox0x4j_B6w",
+   "swapped_at": "2026-12-21T00:26:02Z"
   }
  },
  "parked": {
@@ -626,6 +624,24 @@
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "hold_confirmed": true,
    "why": "2026-12-20: replaced by the Andrew-voice upload Uw6upMonSg8 (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh718-youtube@-Ox0x4j_B6w": {
+   "video": "-Ox0x4j_B6w",
+   "title": "Lao Tzu: Quiet Power Wins \ud83c\udf0a",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "df5fc260a1803e3e",
+    "distance": 22,
+    "note": "frame at 12.0 s",
+    "youtube_shows_distance": 0
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3,
+   "was_due": "2026-12-28T18:00:00.000Z",
+   "parked_at": "2026-12-21T00:26:02Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload 8SgPN-5bJUY (owner: Bella not interesting, back to Andrew)"
   }
  }
 }
