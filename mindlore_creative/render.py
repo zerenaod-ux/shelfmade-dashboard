@@ -828,7 +828,7 @@ ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then
     (r'blush|cheek|embarrass|ashamed|shy', 'blush_face'), (r'anger|angry|rage|jealous|furious|mad\b', 'flame'),
     (r'breath|breathe|lung|inhale|exhale|oxygen|sigh', 'lungs'), (r'compliment|praise|flatter|apolog|thank|gossip|talk', 'speech'),
     (r'photo|picture|selfie|camera|album|nostalg|old memor', 'photo'), (r'nature|forest|tree|park\b|plant|garden|outdoor|green space|hik', 'leaf'), (r'saying yes|yes\b|agree|people.pleas|obey|pressure|say no|saying no', 'check'), (r'smell|scent|nose|perfume|odou?r|aroma', 'flower_jar'), (r'cloud|sky\b|rain|weather|storm', 'cloud_face'),
-    (r'song|music|melod|tune|hum\b|humm|sing|chill|goosebump|playlist', 'music'), (r'sweat|water|cry\b|cries|crying|tears?\b|drink|shower|swim', 'drop'),
+    (r'song|music|melod|tune|hum\b|humm|sing(?:s|ing)?\b|chill|goosebump|playlist', 'music'), (r'sweat|water|cry\b|cries|crying|tears?\b|drink|shower|swim', 'drop'),
     (r'deadline|clock|late\b|wait|queue|minute|procrastin|time', 'clock'), (r'news|letter|e-?mail|mail\b|message|inbox|text back', 'mail'), (r'food|eat|hungry|sugar|bite|meal|snack|fridge|taste|chocolate|lunch|dinner|breakfast|carb|diet|appetite', 'apple'), (r'sleep|dream|nap\b|naps|night|tired|yawn|bed\b|insomnia|fatigue|drows|exhaust', 'moon'),
     (r'coffee|tea\b|caffeine|morning', 'cup'),
     (r'love|kind|heart|hug\b|hugs|grati|touch|altruis|car(e|ing)\b', 'heart'), (r'phone|scroll|notification|social media|screen|text|online', 'phone'),
@@ -868,11 +868,26 @@ def act_fraction(text):
     return None
 
 
+# 2026-12-21 (viewer-test builds mltest-creative-20261221-2018 and -2032-r230): three kinds of wrong picture were found.
+# 1. A NAME drew an object: Richard a coin (rich), Tai Sing Lee a music note (sing). A capitalised word that does not start
+#    a sentence is a name and now draws nothing. 2. "single brain cells" drew a music note: sing now needs a word end.
+# 3. A word used in another sense: "letters" of a word drew an envelope, a "longer" LINE drew an hourglass. A viewer-test
+#    script names the objects that are wrong for it in VT_ICON_SKIP; plan() and render set ICON_SKIP from the story's effect.
+ICON_SKIP = set()
+VT_ICON_SKIP = {'muller_lyer': {'hourglass'}, 'ponzo': {'hourglass'}, 'jumbled': {'mail', 'coin'}, 'kanizsa': {'flame'}}
+
+
+def set_icon_skip(vtest_key):
+    ICON_SKIP.clear(); ICON_SKIP.update(VT_ICON_SKIP.get(str(vtest_key or ''), ()))
+
+
 def act_icons(text, limit=3, avoid=()):
     """The objects one sentence names, in the order they are said: [(icon, the word that calls it)]. Each icon once."""
-    out, seen = [], set()
-    toks = [w.lower().strip('.,;:!?"\'()\u2019') for w in str(text).split()]
+    out, seen = [], set(ICON_SKIP)
+    raw = str(text).split()
+    toks = [w.lower().strip('.,;:!?"\'()\u2019') for w in raw]
     for i, w in enumerate(toks):
+        if i and raw[i].lstrip('"\'(')[:1].isupper() and not raw[i - 1].rstrip('"\')\u2019').endswith(('.', '!', '?', ':')): continue   # a name
         two = w + ' ' + (toks[i + 1] if i + 1 < len(toks) else '')
         for rx, name in ACT_WORDS:
             if name in seen: continue
@@ -887,7 +902,7 @@ def pick_icon(*texts):
     for t in texts:
         low = str(t or '').lower()
         for rx, name in ICON_WORDS:
-            if re.search(r'\b(?:' + rx + ')', low): return name
+            if name not in ICON_SKIP and re.search(r'\b(?:' + rx + ')', low): return name
     return 'bulb'
 
 
@@ -2001,6 +2016,7 @@ def main(voice_dir, out_mp4, cfg_path=None):
     TOPIC['icon'] = cfg.get('icon')
     ACTS[:] = cfg.get('acts') or []
     KITS.update(on=bool(cfg.get('kits')), used=set())   # D6 motion kits switch (plan.py)
+    set_icon_skip((cfg.get('vtest') or {}).get('key'))
     global BG0, BG1
     if os.environ.get('ML_OPEN_VARY', '1') == '1':   # owner 2026-12-14: a different first picture in every video
         OPEN.update(choose_opening(cfg.get('title', ''))); BG0, BG1 = OPEN_PALETTES[OPEN['pal']]

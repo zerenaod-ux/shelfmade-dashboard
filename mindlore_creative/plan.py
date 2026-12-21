@@ -111,7 +111,8 @@ def plan(story):
     acts = acts_on(story)   # 2026-12-20 ACT SCENES: each middle sentence drawn from its OWN objects (see acts_on)
     act_n = 0; cfg_acts = []
     if acts:
-        sys.path.insert(0, str(Path(__file__).resolve().parent)); from render import act_icons
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); from render import act_icons, set_icon_skip
+        set_icon_skip(story.get('vtest') if look_v4(story) else '')
     prev = ()
     for lid in middle:
         ic = act_icons(text[lid], avoid=prev) if acts else []
