@@ -834,7 +834,7 @@ ICON_WORDS = [   # topic words -> icon (first match wins: title, then hook, then
     (r'love|kind|heart|hug\b|hugs|grati|touch|altruis|car(e|ing)\b', 'heart'), (r'phone|scroll|notification|social media|screen|text|online', 'phone'),
     (r'expression|facial|faces?\b', 'eye'), (r'book|read|learn|language|story|write|handwrit|memor', 'book'), (r'sound|noise|voice|names?\b|hear|silence|ears?\b|laugh', 'ear'),
     (r'look|see\b|seeing|face|stare|watched|eyes?\b|smile|mirror|déjà|deja', 'eye'), (r'cold|hot\b|heat|temperature|warm|fever', 'thermo'),
-    (r'fire|burn', 'flame'), (r'money|buy|price|cost|gift|sample|spend|rich|happiness', 'coin'),
+    (r'fire|burn', 'flame'), (r'money|buy|price|cost|gift|sample|spend|rich(?:er|est|es)?\b|happiness', 'coin'),   # 2026-12-21: bare 'rich' matched the NAME Richard and drew a coin labelled RICHARD (test mltest-creative-20261221-2018, 6.5 s)
     (r'friend|group|crowd|stranger|people|team|together|copy|belong|lonel|brave', 'people'),
     (r'idea|creativ|think|curio|decid|choice|brain|mind|focus', 'bulb')]
 
