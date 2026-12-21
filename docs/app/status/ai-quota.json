@@ -1,14 +1,14 @@
 {
- "at": "2026-12-21T08:01Z",
+ "at": "2026-12-21T09:37Z",
  "providers": {
-  "GEMINI_API_KEY": "ok gemini-flash-lite-latest (6.2 s)",
-  "GEMINI_API_KEY2": "ok gemini-flash-lite-latest (8.5 s)",
-  "GEMINI_API_KEY3": "ok gemini-flash-lite-latest (10.8 s)",
-  "GROQ_API_KEY": "ok qwen/qwen3.8-27b (0.4 s)",
+  "GEMINI_API_KEY": "ok gemini-flash-lite-latest (4.3 s)",
+  "GEMINI_API_KEY2": "error The read operation timed out",
+  "GEMINI_API_KEY3": "ok gemini-flash-lite-latest (6.4 s)",
+  "GROQ_API_KEY": "ok qwen/qwen3.8-27b (0.3 s)",
   "CEREBRAS_API_KEY": "no key",
-  "OPENROUTER_API_KEY": "exhausted",
+  "OPENROUTER_API_KEY": "ok google/gemma-4-31b-it:free (3.8 s)",
   "MISTRAL_API_KEY": "no key",
   "KEYLESS_LLM7": "error no answer",
-  "KEYLESS_OVH": "exhausted"
+  "KEYLESS_OVH": "ok Meta-Llama-3_3-70B-Instruct (3.0 s)"
  }
 }
