@@ -132,3 +132,39 @@ def test_room_titles_share_no_word():
         {'title': 'The Vault Room', 'sentences': [{'say': 'Your inner calm grows when the phone rests in a drawer.', 'item': None}]}]}
     ch = []; Q.fix_room_titles(s, ch, ask=lambda a, b: {'title': 'The Inner Calm'})
     assert s['panels'][1]['title'].lower() != 'the inner calm', s['panels'][1]['title']
+
+
+# ---- round 2d (2026-12-21 2:00 PM CT, test run 50881530470) ----
+def _load(name):
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location(name + '2d', pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'script' / (name + '.py'))
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def test_stock_bridges_are_empty_transitions_and_real_lines_are_not():
+    Q = _load('quality')
+    for bad in ("And that is where the secret power really begins.", "And that is where the frantic daily rush begins.",
+                "But the deeper truth hides inside your own thoughts.", "The real power is found in this daily act."):
+        assert Q.transition(bad), bad
+    for good in ("Heavy rain beats down on his thin canvas tent outside.", "And that is where the Roman army lost three legions in the forest.",
+                 "Write down three things you can actually fix right now.", "The real cause is a tired brain after ten hours of work."):
+        assert not Q.transition(good), good
+
+
+def test_warm_hands_is_one_open_hand_not_clapping():
+    P = _load('pictures')
+    s = _mk([('It feels solid and real under your warm hands.', {'kind': 'text', 'text': 'Hands', 'anchor': 'hands'})])
+    done = []; P.named_first(s, done)
+    it = s['panels'][0]['sentences'][0]['item']
+    assert it.get('name') == 'emoji:\u270B', (it, done)
+
+
+def test_over_cap_note_never_takes_a_shape_or_another_lines_word():
+    P = _load('pictures')
+    s = _mk([('Russell proves the table is an illusion.', {'kind': 'text', 'text': 'Illusion', 'anchor': 'illusion'}),
+             ('Your mind builds the whole room from sensory signals.', {'kind': 'icon', 'name': 'emoji:\U0001F9E0', 'label': 'Mind', 'anchor': 'mind'}),
+             ("Isn't it odd how perception shapes reality daily?", {'kind': 'text', 'text': 'Daily', 'anchor': 'daily'})])
+    done = []; P.cap_sticky(s, done)
+    for x in s['panels'][0]['sentences']:
+        it = x['item']
+        if it.get('kind') == 'icon': assert not P._weak_pic(P._emoji_of(it)), it

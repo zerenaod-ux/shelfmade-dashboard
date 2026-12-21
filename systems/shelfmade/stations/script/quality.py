@@ -24,7 +24,7 @@ said says say tells told believed believe thought think knew know wrote write be
 here there now right let lets let's thing things way really okay well yeah wow sink stop see look imagine picture'''.split())
 FILLER_ROOM = set('''the a an room door place space next inside final last first secret hidden another new chapter stage
 step level part idea lesson key truth way'''.split())
-FILLER_PHRASES = ('think about that', 'let that sink in', "here's the thing", 'wild, right', 'crazy, right', 'but wait',
+FILLER_PHRASES = ("isn't it wild", "isn't it crazy", "isn't it amazing", 'think about that', 'let that sink in', "here's the thing", 'wild, right', 'crazy, right', 'but wait',
                   "and that's not all", 'pretty amazing', 'mind blown', 'sounds simple', 'right?')
 UNCOUNTABLE = set('news advice information furniture luggage knowledge evidence progress homework research money'.split())
 
@@ -114,6 +114,7 @@ def filler(say):
     s = str(say or '').strip().lower()
     if any(ch.isdigit() for ch in s): return False
     if any(s.rstrip('.!?') == f.rstrip('.!??') or s == f for f in FILLER_PHRASES): return True
+    if re.match(r"isn't it (wild|crazy|amazing|funny|strange)\b", s): return True   # round 2d: "Isn't it wild how your perception shapes reality daily?" (run 50881530470)
     return len(content(say)) < 2
 
 
@@ -124,7 +125,8 @@ def cut_filler(script, changed):
         for j, s in enumerate(ss):
             first_line = (i == 0 and j == 0)
             last_in_room = (j == len(ss) - 1)
-            if (not first_line and not last_in_room and not s.get('item') and filler(s.get('say'))
+            _stock = bool(re.match(r"isn't it (wild|crazy|amazing|funny|strange)\b", str(s.get('say') or '').strip().lower()))
+            if (not first_line and not last_in_room and (not s.get('item') or (_stock and len(ss) - cuts > 3)) and filler(s.get('say'))
                     and len(ss) - cuts > 2):
                 cuts += 1; changed.append({'check': 'filler', 'room': i + 1, 'cut': s.get('say')}); continue
             keep.append(s)
@@ -340,6 +342,12 @@ TRANSITION_WORDS |= set('let us gets getting got bold quiet calm soft still sile
                         'peaceful cozy warm cool bright dim'.split())
 
 
+EMPTY_BRIDGE = re.compile(r"^(and|but|so|yet)?\s*(that is|that's|this is|here is|here's) where\b|"
+                          r"\b(secret|real|deeper|hidden|true|actual) (power|truth|cause|secret|magic|shift|reason|answer)\b.*\b(begins?|hides?|lies|starts?|is found|waits?|goes deeper)\b", re.I)
+BRIDGE_WORDS = set('secret real really deeper hidden true actual power truth cause magic shift reason answer begins begin hides hide lies '
+                   'starts start found waits wait where inside own daily entire whole changes change view act'.split())
+
+
 def transition(say):
     s = str(say or '').strip()
     if any(ch.isdigit() for ch in s): return False
@@ -347,6 +355,11 @@ def transition(say):
     # 2026-12-21 1:50 PM CT (test run 50870461250): "And that core respect changes how the next room operates entirely." talks
     # about the video's own rooms, not the book. A line about "the next room/door/hall" is a door line whatever else it says.
     if re.search(r"\bnext (room|rooms|door|doorway|hall|hallway|level|floor)\b", s, re.I): return True
+    # 2026-12-21 2:00 PM CT (round 2d, runs 50873386038 and 50881530470): every script ended a room on the writer prompt's own
+    # example: "And that is where the secret power really begins.", "And that is where the frantic daily rush begins.",
+    # "But the deeper truth hides inside your own thoughts.", "The real power is found in this daily act." A stock bridge
+    # that only promises more teaches nothing: it is an empty transition line.
+    if EMPTY_BRIDGE.search(s) and len([w for w in content(s) if w.lower() not in BRIDGE_WORDS and w.lower() not in TRANSITION_WORDS]) < 3: return True
     cw = content(s)
     if cw and len(re.findall(r"[A-Za-z']+", s)) <= 6 and all(w.lower() in TRANSITION_WORDS for w in cw):
         return True   # "Now it gets weird." / "Open the door." teach nothing on their own

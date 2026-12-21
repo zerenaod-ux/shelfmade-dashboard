@@ -48,6 +48,7 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          'alert': '🔔', 'alerts': '🔔', 'app': '📱', 'apps': '📱', 'scroll': '📜', 'scrolling': '📱', 'distraction': '📱',
          # 2026-12-21 1:50 PM CT, run 50859131362: 'cup of tea' drew a SAKE bottle and BUBBLE TEA (the last word of a longer
          # Unicode name won); everyday words get the everyday picture
+         'hand': '\u270B', 'hands': '\u270B',
          'cup': '☕', 'cups': '☕', 'tea': '☕', 'coffee': '☕', 'mug': '☕', 'drink': '🥤', 'glass': '🥛', 'phone': '📱'}
 SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
@@ -204,6 +205,8 @@ def _body_named(ch, say):
     'Silence' were kept because the picture list names them after the label word. A face or a gesture stays only when the line
     names the face or the gesture itself (its own Unicode words: 'clapped' for CLAPPING HANDS, 'smile' for SMILING FACE)."""
     import unicodedata
+    # round 2d (run 50881530470): "under your warm hands" drew CLAPPING hands. A line that names a hand gets one open hand.
+    if ch.replace('\ufe0f', '')[:1] == '\u270B' and re.search(r"\bhands?\b", str(say), re.I): return True
     try: nm = [w.lower() for w in unicodedata.name(ch.replace('\ufe0f', '')[:1]).split() if len(w) > 3 and w not in ('FACE', 'WITH', 'SIGN', 'HAND', 'HANDS')]
     except Exception: return False
     lw = [w.lower() for w in re.findall(r"[A-Za-z']+", str(say)) if len(w) > 3]
@@ -333,6 +336,7 @@ def _verify(ask, pairs, log):
                   'For each numbered pair: would a viewer INSTANTLY link the new object to what the line means, and does it '
                   'show the line better than the old picture? A loose or decorative link is "no"; if the old picture already '
                   'fits (a dove for "peaceful"), answer "no" (2026-12-21: a dove was swapped for an olive in run 50853257157). '
+                  'If the line names a thing and the new object is a DIFFERENT thing, answer "no" (a crate or a brick for "the table", run 50881530470). '
                   'Answer JSON {"items": [{"n": 1, "yes": true, "reason": ""}]}.\n' + '\n'.join(rows))
     except Exception as e:
         log.append('pictures verify: ' + str(e)[:100]); return {}
@@ -472,14 +476,17 @@ def cap_sticky(script, done, ask=None, log=None):
     for i, j, p, s, it in [x for x in extra if x[4].get('kind') == 'text']:
         pick = None
         line = [w for w in reversed(Q.content(s.get('say') or ''))]
-        for w in line + Q.words(p.get('title') or '') + Q.content(' '.join(str(x.get('say') or '') for x in p.get('sentences') or [])):
+        # round 2d (run 50881530470): a note 'Table' became a BRICK (picked for 'builds', a word of ANOTHER line) still
+        # labelled 'Table', and a note 'Daily' became a QUESTION MARK. Only a word of the note's own line may draw it, the
+        # label is that word, and a shape or a gesture is never picked.
+        for w in line:
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
-            if ch: pick = (w, ch); break
+            if ch and not _weak_pic(ch): pick = (w, ch); break
         if not pick:
-            done.append({'room': i + 1, 'why': 'sticky kept: nothing drawable in this room', 'note': it.get('text')}); continue
+            done.append({'room': i + 1, 'why': 'sticky kept: nothing drawable in its line', 'note': it.get('text')}); continue
         used.add(pick[1].replace('\ufe0f', ''))
         done.append({'room': i + 1, 'why': 'sticky cap', 'was': 'note: ' + str(it.get('text')), 'now': pick[1], 'label': pick[0]})
-        _set(it, pick[1], it.get('text') or pick[0], s.get('say') or '')
+        _set(it, pick[1], pick[0], s.get('say') or '')
 
 
 def named_first(script, done):
@@ -498,6 +505,7 @@ def named_first(script, done):
             if not ch and w not in Q.ABSTRACT:   # 2026-12-21: 'Doorway' -> door; never a picture the Short already shows (two stars in run 50850750868)
                 c2 = _lookup(w, vocab)
                 if c2 and c2.replace('\ufe0f', '')[:1] not in FACES and c2.replace('\ufe0f', '') not in used | room_used: ch = c2
+            if ch and _weak_pic(ch) and not _body_named(ch, s.get('say') or ''): ch = None   # round 2d: clapping hands for 'warm hands'
             if ch and w in line_w:
                 used.add(ch.replace('\ufe0f', ''))
                 done.append({'room': i + 1, 'why': 'named in its own label', 'was': ('note: ' + str(it.get('text'))) if it.get('kind') == 'text' else it.get('name'), 'now': ch, 'label': w})
