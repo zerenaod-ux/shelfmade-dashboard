@@ -1,0 +1,17 @@
+name: ht-stats
+# 2026-12-21: read-only How It Ticks per-video stats (views, avg view duration, percent viewed, likes, subs gained).
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+        run: python tools/ht_video_stats.py
