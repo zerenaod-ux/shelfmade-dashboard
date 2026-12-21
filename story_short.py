@@ -202,6 +202,12 @@ def one(llm_call):
         if not SM and not _BRK['src'] and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
         if not bad: bad = story_rules.check_micro(d) if exp == 's12' else story_rules.check(d, 'shelfmade' if SM else 'mindlore', short=True)
         if not bad and not SM and exp != 's12': bad = _ending_bad(d)
+        if not bad and BRAND == 'mindlore':   # 2026-12-20 LINE QUALITY: grammar slips and stock filler in any sentence go back to the writer
+            try:
+                sys.path.insert(0, str(B / 'systems/mindlore/stations/script')); import line_quality
+                bad = line_quality.problems(nar, d['hook'])
+                if bad: print('story_short: LINE QUALITY', bad[:3], flush=True)
+            except Exception as e: print('line quality skipped:', str(e)[:120], flush=True)
         if not bad and lane in LANES and re.search(r'\byou(r)?\b', str(d.get('public_title', '')), re.I): bad = ['the public_title of this lane must not contain You or Your; name the experiment, the people or the thing']
         if not bad:
             v, rep = story_rules.verify_claims(d, strict=(BRAND == 'mindlore')); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)

@@ -1,0 +1,48 @@
+"""LINE QUALITY (2026-12-20, MindLore writer): every sentence of the narration is checked for plain grammar slips and filler
+before a story is accepted. Rule-based and free, so it never waits on an AI quota. A failure goes back to the writer as a
+"fix this" note, like the other writer checks (story_short.py). Found the same day on ShelfMade: a slip like "every little
+bad news" reached a test Short, and stock filler ("Wild, right?") was copied Short after Short.
+
+Filler = a stock reaction line that adds no fact ("Wild, right?"). Short beat lines like "The result?" are the house style and
+are NOT flagged: a first version that flagged every line of 3 words or less hit 140 of 150 past MindLore stories (checked 2026-12-20).
+
+Checked against 223 past MindLore stories on 2026-12-20: 8 flagged, all real slips ("a endless", "a octopus",
+"a involuntary", "a outcome", "Allison Allison"), plus one stock "Think about that." line.
+"""
+import re
+
+FILLER = [r"\bwild,? right\b", r"\bcrazy,? right\b", r"\bpretty (wild|crazy|amazing)\b", r"\blet that sink in\b", r"\bthink about (it|that)\b\W*$",
+          r"\bhere'?s the (thing|kicker|twist)\b", r"\bbelieve it or not\b", r"\byou won'?t believe\b", r"\bbut wait\b", r"\band that'?s not all\b",
+          r"\bmind[- ]?blowing\b", r"\bisn'?t that (amazing|crazy|wild)\b", r"\bfun fact\b", r"\bguess what\b", r"\bstay with me\b"]
+UNCOUNT = r"news|advice|information|furniture|evidence|research|knowledge|homework|luggage|equipment|feedback"
+GRAMMAR = [
+    (r"\b(?!had\b|that\b)(\w+) \1\b", 'a word is doubled: "{0}"'),
+    (r"\ba (?=[aeiou]\w)(?!(?:uni|use|usu|uti|uto|ura|ure|one|once|eu|ur)\w*)", '"a" before a vowel sound: use "an"'),
+    (r"\ban (?=[bcdfgjklmnpqrstvwxyz]\w)(?!(?:hour|honest|honou?r|heir)\w*)", '"an" before a consonant sound: use "a"'),
+    (r"\b(?<!piece of )(?:a|an|every|each|many|several) (?:(?!of\b)\w+ ){0,2}(?:%s)\b(?=\s*(?:[.,;:!?]|$)|\s+(?:is|was|adds|makes|hurts|helps|comes|goes|has|feels|seems|gets|piles|counts)\b)" % UNCOUNT, '"{0}" uses a count word with a word that has no plural (news, advice, research...)'),
+    (r"\b(?:%s)s\b" % UNCOUNT, '"{0}" has no plural form'),
+    (r"\bmore (?:better|worse|easier|harder|faster|bigger|smaller|happier|sadder|stronger|weaker|older|younger)\b", 'double comparative: "{0}"'),
+    (r"\bcould of|should of|would of\b", '"{0}" should be "could have / should have / would have"'),
+    (r"\byour (?:welcome|right|wrong)\b", '"{0}" should use "you\'re"'),
+    (r"\bits (?:a|the|not|been|going)\b", '"{0}" should use "it\'s"'),
+]
+FACT = re.compile(r"\d|percent|half|twice|third|quarter|study|studies|research|experiment|scientist|psycholog|university|found|showed|measured|[A-Z][a-z]+ (?:\d{4}|[A-Z])")
+
+
+def sentences(text):
+    return [s.strip() for s in re.split(r'(?<=[.!?])\s+', str(text or '').strip()) if s.strip()]
+
+
+def problems(narration, hook=''):
+    """List of 'fix this' notes for the writer; empty = every sentence passes."""
+    out = []
+    ss = sentences(narration)
+    for i, s in enumerate(ss):
+        low = s.lower()
+        for rx, msg in GRAMMAR:
+            m = re.search(rx, low)
+            if m:
+                out.append('grammar in sentence %d: %s' % (i + 1, msg.format(m.group(0).strip()))); break
+        if any(re.search(rx, low) for rx in FILLER):
+            out.append('sentence %d is filler ("%s"): replace it with a fact, a number or a step of the story' % (i + 1, s[:60]))
+    return out

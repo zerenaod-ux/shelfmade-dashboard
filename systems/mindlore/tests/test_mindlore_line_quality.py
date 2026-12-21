@@ -1,0 +1,25 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'stations' / 'script'))
+import line_quality as lq
+
+
+def test_grammar_slips_are_caught():
+    assert lq.problems("You think bad news hurts. Every little bad news adds up in 2010 studies.")
+    assert lq.problems("It is a involuntary reset in 2011. Researchers found 40 percent.")
+    assert lq.problems("It was a amazing result in 1998.")
+    assert lq.problems("They found the the same thing in 2003.")
+
+
+def test_filler_is_caught():
+    p = lq.problems("You think you copy nobody. Wild, right? In 1999 Chartrand found people copied a stranger's foot shake.")
+    assert any('filler' in x for x in p)
+    # house-style beats are not filler (they are in most past stories)
+    assert lq.problems("You think you choose alone. The result? In 1951 Asch showed 75 percent went along once. That's it.") == []
+    assert lq.problems("Picture a news clip from 1990 that repeats all day. One piece of information clashes.") == []
+
+
+def test_a_clean_story_passes():
+    s = ("You think you would notice a gorilla. In 1999, Simons and Chabris asked people at Harvard to count basketball passes. "
+         "Half of them never saw a person in a gorilla suit walk through. Your attention is a spotlight, and an hour of focus leaves a lot in the dark.")
+    assert lq.problems(s, "You think you would notice a gorilla.") == []
