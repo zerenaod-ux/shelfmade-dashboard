@@ -31,6 +31,7 @@ def run(seed='series-test'):
         if why: return {'score': 0, 'why': 'part %d failed the writer rules: %s' % (n, ', '.join(why)), 'parts': parts}
         if n == 1: sp['problem'] = str(s.get('problem') or kind)[:80]
         parts.append({'part': n, 'title': s['title'], 'lines': [x['say'] for x in s['shots']]})
+        sp['prev'] = ' '.join(x['say'] for x in s['shots'])[:900]   # 2026-12-21: the next part sees this one (same as the live build)
     listing = '\n\n'.join('PART %d (%s): %s' % (p['part'], p['title'], ' / '.join(p['lines'])) for p in parts)
     j = ai.ask_json(EDITOR, 'A 3-part series of Leo and Mia Shorts in %s, running problem: %s. Each part ends with "Part N is next".\n\n%s\n\n'
                     'Check: each part works alone for a new viewer; the problem clearly escalates; part 3 pays it off; every part is '

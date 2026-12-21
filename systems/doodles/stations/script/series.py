@@ -49,7 +49,7 @@ def next_part(days, today, new_place=None, new_problem=None):
     if a:
         built = [e for e in days if (e.get('series') or {}).get('id') == a['id']]
         if built and _day(built[-1]) == today: return None
-        return {'id': a['id'], 'part': a['part'] + 1, 'of': PARTS, 'problem': a['problem']}
+        return {'id': a['id'], 'part': a['part'] + 1, 'of': PARTS, 'problem': a['problem'], 'prev': a.get('prev', '')}
     last = next((e for e in reversed(days) if e.get('series')), None)
     if last and _day(last) and (today - _day(last)).days < SERIES_GAP_DAYS: return None
     if not new_place: return None
@@ -61,10 +61,17 @@ def writer_note(sp):
     step = {1: 'Part 1: the problem starts small and Leo thinks he has it handled.',
             2: 'Part 2: the same problem comes back BIGGER; Leo tries a new fix that makes it worse.',
             3: 'Part 3, the finale: the problem peaks and gets a surprising, satisfying payoff that closes the series.'}[sp['part']]
-    prob = ('Running problem: %s.' % sp['problem']) if sp.get('problem') else \
-        'Invent ONE small everyday running problem for this place and name it in a short JSON field "problem".'
-    return (' SERIES (part %d of %d), same place every part. %s %s Every part must work alone for a new viewer.'
-            % (sp['part'], sp['of'], prob, step))
+    # 2026-12-21 5:05 AM CT: test 50775695082 scored 5/10. Part 1 named its problem "The Magnetic Frost" (it was a coin frozen
+    # to a cold ledge); part 2 took the NAME literally, added magnetism, a heat ray and "blue fuzz", and the editor called the
+    # jump jarring with no internal logic. So the problem is now a plain sentence of what physically goes wrong, later parts
+    # see what happened before, and they may only escalate that same cause. No writer rule is changed.
+    prob = ('Running problem (the SAME cause in every part): %s.' % sp['problem']) if sp.get('problem') else \
+        ('Invent ONE small everyday running problem for this place. Put it in a JSON field "problem" as a plain sentence that says '
+         'exactly what physically keeps going wrong (like "things stick to the ice-cold metal ledge"), never a made-up name.')
+    prev = (' What happened in the earlier part: %s. Continue from it: the same cause comes back bigger, with no new powers, '
+            'gadgets, magic or science that the earlier part did not show.' % sp['prev']) if sp.get('prev') else ''
+    return (' SERIES (part %d of %d), same place every part. %s %s%s Every part must work alone for a new viewer.'
+            % (sp['part'], sp['of'], prob, step, prev))
 
 
 def mark(title, sp):

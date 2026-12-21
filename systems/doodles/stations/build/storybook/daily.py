@@ -285,6 +285,7 @@ def write(out):
     who = ("Leo (left: a young adult man in his twenties, curly dark hair, wearing %s) and Mia (right: a young adult woman in her twenties, short dark bob, wearing %s), the same faces as the reference" % (leo, mia))
     if sp:   # B2: the spoken pointer to the next part, and the running problem for parts 2 and 3
         sp['problem'] = sp.get('problem') or str(story.get('problem') or kind)[:80]
+        sp['prev'] = ' '.join(str(x.get('say', '')) for x in story.get('shots') or [])[:900]   # 2026-12-21: the next part continues from this one
     jobs = [{'name': 'master', 'kind': 'scene', 'prompt': story['master'] + ' ' + who + '. Vertical picture.', 'w': 1088, 'h': 1920, 'seed': rnd.randint(1, 999), 'seeds': 1}]
     if story.get('close'):
         jobs.append({'name': 'close', 'kind': 'plate', 'prompt': story['close'] + ' Vertical picture.', 'w': 1088, 'h': 1920, 'seed': 5, 'seeds': 1})
