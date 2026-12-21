@@ -120,7 +120,8 @@ jobs:
         run: |
           shopt -s nullglob; F=(out/ml-story-*.zip)
           [ ${#F[@]} -eq 0 ] && { echo "Nothing built"; exit 1; }
-          TAG=mltest-creative-$(date -u +%Y%m%d-%H%M)
+          # minute-only tags collided when two test builds finished in the same minute (2026-12-21: runs 50888994718, 50889081292, 50889329913 failed "same tag name already exists"), so the run number is added
+          TAG=mltest-creative-$(date -u +%Y%m%d-%H%M)-r${{ github.run_number }}
           gh release create "$TAG" "${F[@]}" out/fv/*.mp4 out/fv/*.json --title "MindLore creative TEST $TAG" --notes "Test build only. Not reviewed, not posted. Look: ${ML_LOOK:-creative}."
       - name: Publish to GitHub Release and save state
         if: github.event.inputs.test != 'true'
