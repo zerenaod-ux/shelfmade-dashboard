@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: {description: 'audit (fix=0 reads only), fix, or pages', default: 'fix'}
+      probe: {description: 'one video id: test whether YouTube echoes the AI disclosure back (howitticks only)', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-rules, cancel-in-progress: false}
 jobs:
@@ -28,6 +29,7 @@ jobs:
       - name: Audit ${{ matrix.brand }}
         env:
           BRAND: ${{ matrix.brand }}
+          PROBE: ${{ matrix.brand == 'howitticks' && inputs.probe || '' }}
           FIX: ${{ (github.event_name == 'schedule' || inputs.mode == 'fix') && '1' || '0' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

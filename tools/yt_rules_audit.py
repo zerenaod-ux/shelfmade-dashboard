@@ -37,8 +37,21 @@ def token():
     return access, items[0]['contentDetails']['relatedPlaylists']['uploads']
 
 
+def probe(access, vid):
+    """One-off: does YouTube echo containsSyntheticMedia back? PUT it ON for one video (same privacy and time), read back."""
+    hdr = {'Authorization': 'Bearer ' + access}
+    with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r: st = json.load(r)['items'][0]['status']
+    new = {k: st[k] for k in ('privacyStatus', 'publishAt', 'license', 'embeddable', 'publicStatsViewable', 'selfDeclaredMadeForKids') if k in st}
+    new['containsSyntheticMedia'] = True
+    with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': vid, 'status': new}).encode(),
+              dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: print('PUT answer:', json.dumps(json.load(r).get('status')))
+    with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r: print('READ BACK:', json.dumps(json.load(r)['items'][0]['status']))
+
+
 def main():
-    access, uploads = token(); hdr = {'Authorization': 'Bearer ' + access}
+    access, uploads = token()
+    if os.environ.get('PROBE'): probe(access, os.environ['PROBE']); return
+    hdr = {'Authorization': 'Bearer ' + access}
     now = datetime.datetime.now(datetime.timezone.utc); since = (now - datetime.timedelta(days=14)).strftime('%Y-%m-%dT%H:%M:%SZ')
     ids, page = [], ''
     for _ in range(10):   # newest first; 500 items is far more than two weeks
