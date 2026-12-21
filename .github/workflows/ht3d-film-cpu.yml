@@ -97,10 +97,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env: {GH_TOKEN: '${{ github.token }}'}
+        continue-on-error: true   # 2026-12-20 6:40 PM CT: the bank may only delay a render, never stop it
         run: python3 tools/render_bank.py gate ht3d-film-cpu 90
   render:
     needs: [voice, look, bank]
-    if: always() && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped') && (needs.bank.result == 'success' || needs.bank.result == 'skipped')
+    if: always() && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped') && (needs.bank.result == 'success' || needs.bank.result == 'skipped' || needs.bank.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:

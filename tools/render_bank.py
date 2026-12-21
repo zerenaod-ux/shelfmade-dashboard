@@ -97,5 +97,9 @@ def gate(name, max_min=90):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'plan': plan(sys.argv[2] if len(sys.argv) > 2 else None)
-    elif len(sys.argv) > 2 and sys.argv[1] == 'gate': sys.exit(gate(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 90))
+    elif len(sys.argv) > 2 and sys.argv[1] == 'gate':
+        # 2026-12-20 6:40 PM CT: any error in the bank lets the render go (posting never stops); it never fails the job
+        try: sys.exit(gate(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 90))
+        except SystemExit: raise
+        except Exception as e: print('BANK: error, render goes ahead:', str(e)[:200]); sys.exit(0)
     else: print(__doc__)
