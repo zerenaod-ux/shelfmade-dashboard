@@ -491,7 +491,7 @@ def revoice(access, state, pairs):
 
 
 def _social_retitle(tag, new):
-    """2026-12-20 11:00 PM CT: a retitle also fixes the Instagram and TikTok side (approved entries and posts already in
+    """2026-12-20 10:50 PM CT: a retitle also fixes the Instagram and TikTok side (approved entries and posts already in
     Buffer), so a corrected title can never stay broken on the other platforms (gh723 did). A failure here is reported,
     never fatal: YouTube is already right."""
     try:

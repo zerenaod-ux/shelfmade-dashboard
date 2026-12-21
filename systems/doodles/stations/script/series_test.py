@@ -1,4 +1,4 @@
-"""B2 series writer test (2026-12-20 11:40 PM CT): writes the three parts of one series with the LIVE writer prompt and rules
+"""B2 series writer test (2026-12-20 11:00 PM CT): writes the three parts of one series with the LIVE writer prompt and rules
 (storybook daily.py SYSTEM, PROMPT, valid()) plus the series notes, then a strict editor scores the run out of 10.
 The switch in systems/doodles/rules.yml goes on only at 10/10 (owner rule: self-review to 10/10). Run by doodles-series-test.yml.
 Prints SERIES TEST SCORE <n>/10 and writes series-test.json."""

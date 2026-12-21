@@ -1,4 +1,4 @@
-"""POSTING HOURS for Doodles (studio idea C3, 2026-12-20 11:15 PM CT): which Chicago publish hour Doodles' own viewers reward.
+"""POSTING HOURS for Doodles (studio idea C3, 2026-12-20 10:55 PM CT): which Chicago publish hour Doodles' own viewers reward.
 
 Same method as systems/shelfmade/stations/learn/posting_hours.py (imported, unchanged): data/analytics/doodles.json, videos
 at least 3 days old, median YouTube VIEWS per video by Chicago publish hour, compared with the YouTube slots tools/yt_direct.py

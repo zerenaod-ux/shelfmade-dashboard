@@ -1,4 +1,4 @@
-"""Buffer side of a retitle (2026-12-20 11:00 PM CT, owner rule: titles must be right everywhere, not only on YouTube).
+"""Buffer side of a retitle (2026-12-20 10:50 PM CT, owner rule: titles must be right everywhere, not only on YouTube).
 
 Why: on Dec 20 gh723 and gh707 were retitled on YouTube only. Their Instagram and TikTok entries kept the broken
 title ("Why The Sunset Photo Ruined"), so Buffer would have posted it. tools/yt_direct.py retitle() now calls this

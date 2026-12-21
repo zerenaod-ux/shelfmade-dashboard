@@ -1,5 +1,5 @@
 name: doodles-series-test
-# 2026-12-20 11:40 PM CT: B2 series writer test for Doodles (systems/doodles/stations/script/series_test.py). The switch
+# 2026-12-20 11:00 PM CT: B2 series writer test for Doodles (systems/doodles/stations/script/series_test.py). The switch
 # (systems/doodles/rules.yml series:) goes on only at 10/10. Manual, plus one run a day after the Gemini reset (09:00 UTC).
 on:
   workflow_dispatch:

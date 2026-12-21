@@ -1,4 +1,4 @@
-"""SERIES WITH A HOOK for Doodles (studio idea B2, 2026-12-20 11:30 PM CT): three Leo and Mia Shorts in ONE place with ONE running
+"""SERIES WITH A HOOK for Doodles (studio idea B2, 2026-12-20 11:00 PM CT): three Leo and Mia Shorts in ONE place with ONE running
 problem that gets worse each part, each ending with a spoken line that points to the next part.
 
 Why: a single Doodles Short ends and the viewer has nothing to come back for. A run of three gives a reason to follow.
