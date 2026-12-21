@@ -213,14 +213,30 @@ def write(out):
     import bank   # 2026-12-15: hand-written stories first (the free LLMs failed 4 tests), the LLM only when the bank is empty
     used = {d.get('bank') for d in hist['days']}
     nxt = next((b for b in bank.BANK if b['id'] not in used), None)
+    smod, vrec = bank, {}
+    try:   # 2026-12-20 10 PM CT owner: viral patterns LEAD while own views are thin (systems/doodles/stations/ideas/viral_bank.py)
+        from systems.doodles.stations.ideas import viral_bank as _vb, viral_stories as _vs
+        if _vb.viral_leads():
+            vnx = _vb.next_story(hist['days'])
+            if vnx:
+                nxt, smod = vnx, _vs; vrec = {'viral': vnx['id'], 'pattern': _vb.source_of(vnx['id'])}
+                _p = _vb.pattern(vrec['pattern']) or {}
+                print('IDEAS viral pattern story', vnx['id'], '| pattern', vrec['pattern'], _p.get('name'), '| source views', (_p.get('source') or {}).get('views'), flush=True)
+            elif not nxt:
+                vid = _vb.next_idea(hist['days'])
+                if vid:
+                    place, kind = vid['place'], vid['kind']; vrec = {'viral': vid['id'], 'pattern': vid['pattern']}
+                    print('IDEAS viral pattern idea', vid['id'], '| pattern', vid['pattern'], '|', place, '|', kind, flush=True)
+        else: print('IDEAS own views lead (every storybook family has %d+ videos)' % _vb.OWN_VIEWS_AFTER, flush=True)
+    except Exception as _e: print('IDEAS viral bank off:', str(_e)[:100], flush=True)
     story, why, cands = None, [], []
     if nxt:
-        hk = getattr(bank, 'HOOKS', {}).get(nxt['id'])
-        more = bool(getattr(bank, 'MORE', {}).get(nxt['id']))   # 2026-12-16 owner "very short": more real beats, ~25 to 35 s
-        src = bank.expand(nxt) if more else nxt['shots']
+        hk = getattr(smod, 'HOOKS', {}).get(nxt['id'])
+        more = bool(getattr(smod, 'MORE', {}).get(nxt['id']))   # 2026-12-16 owner "very short": more real beats, ~25 to 35 s
+        src = smod.expand(nxt) if more else nxt['shots']
         story = {'title': hk[1] if hk else nxt['title'], 'hook': hk[0] if hk else '', 'extra': '' if more else (hk[2] if hk and len(hk) > 2 else ''), 'idea': nxt['id'], 'master': nxt['master'], 'caption': nxt['caption'],
                  'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in src]}
-        place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], 'bank'
+        place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], ('viral' if vrec.get('viral') == nxt['id'] else 'bank')
         print('BANK story', nxt['id'], flush=True)
     for attempt in range(0 if story else 8):
         ask = PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000])
@@ -308,7 +324,7 @@ def write(out):
         sys.path.insert(0, str(ROOT / 'systems' / 'doodles' / 'stations' / 'build')); import hold as _hold
         _arm = {'hold': bool(_hold.on()), 'run': _hold.run_id()}
     except Exception: pass
-    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {}), **_arm})
+    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {}), **vrec, **_arm})
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(hist, indent=1))
     print('STORY', sid, '|', story['title'], '|', place, '|', kind, '|', len(shots), 'shots,', len(jobs), 'stills')
     print('SB_ID=' + sid)
