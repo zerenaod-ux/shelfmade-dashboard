@@ -1,0 +1,73 @@
+"""ShelfMade drawing station (2026-12-21): pictures match their room, at most one sticky note per Short.
+Built from the Dec 21 read-back of run 50817151780: Fog, Targets, Hall and Loop were sticky notes; Rules got a ruler."""
+import sys
+from pathlib import Path
+_root = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(_root), str(Path(__file__).resolve().parents[1] / 'stations' / 'script')]
+import pictures as P
+
+
+def _short():
+    return {'title': 'Hawkins: Success Is Built', 'panels': [
+        {'title': 'The Sales Floor', 'sentences': [
+            {'say': 'Hawkins said every sale follows the same rules.', 'item': {'kind': 'icon', 'name': 'emoji:📏', 'label': 'Rules'}},
+            {'say': 'Most people walk through a fog of doubt.', 'item': {'kind': 'text', 'text': 'Fog'}}]},
+        {'title': 'The Long Hall', 'sentences': [
+            {'say': 'He set clear targets every single morning.', 'item': {'kind': 'text', 'text': 'Targets'}},
+            {'say': 'The loop of habit builds the result.', 'item': {'kind': 'text', 'text': 'Loop'}}]},
+        {'title': 'The Workshop', 'sentences': [
+            {'say': 'Repeat the work until it feels easy.', 'item': {'kind': 'icon', 'name': 'emoji:🏋️', 'label': 'Repeats'}}]}]}
+
+
+def _items(s):
+    return [x['item'] for p in s['panels'] for x in p['sentences']]
+
+
+def test_pun_drawings_are_swapped_without_any_model():
+    s = P.apply(_short(), ask=None)
+    it = _items(s)
+    assert it[0]['name'] == 'emoji:📜'          # rules -> scroll, not a ruler
+    assert it[4]['name'] == 'emoji:🔁'          # repeats -> repeat arrows, not a weightlifter
+
+
+def test_at_most_one_sticky_note_without_any_model():
+    s = P.apply(_short(), ask=None)
+    notes = [i for i in _items(s) if i.get('kind') == 'text']
+    assert len(notes) <= P.MAX_STICKY
+    assert s['quality']['pictures']['sticky_notes'] <= 1
+
+
+def test_judge_replaces_notes_and_refused_proposals_get_the_reason_back():
+    calls = []
+
+    def ask(system, prompt):
+        calls.append(prompt)
+        if len(calls) == 1:   # first answer: an abstract word and a repeat, both must be refused
+            return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'idea', 'label': 'doubt'},
+                              {'n': 3, 'ok': False, 'reason': 'note', 'object': 'target', 'label': 'targets'},
+                              {'n': 4, 'ok': False, 'reason': 'note', 'object': 'target', 'label': 'habit'}]}
+        return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'umbrella', 'label': 'doubt'},
+                          {'n': 4, 'ok': False, 'reason': 'note', 'object': 'gear', 'label': 'habit'}]}
+    s = P.apply(_short(), ask=ask)
+    it = _items(s)
+    assert len(calls) == 2 and 'REFUSED' in calls[1] and 'abstract' in calls[1] and 'already used' in calls[1]
+    assert it[1]['name'] == 'emoji:☂️' and it[1]['label'] == 'Doubt'
+    assert it[2]['name'] == 'emoji:🎯'
+    assert it[3]['name'] == 'emoji:⚙️' and it[3]['label'] == 'Habit'
+    assert all(i['kind'] == 'icon' for i in it)
+    pics = [i['name'] for i in it]
+    assert len(pics) == len(set(pics))           # never the same picture twice
+
+
+def test_a_label_not_in_the_line_is_replaced_by_a_word_of_the_line():
+    def ask(system, prompt):
+        return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'umbrella', 'label': 'Weather'}]}
+    s = P.apply(_short(), ask=ask)
+    assert _items(s)[1]['label'] in ('Doubt', 'Fog')
+
+
+def test_model_failure_keeps_the_local_rules():
+    def ask(system, prompt): raise RuntimeError('no model')
+    s = P.apply(_short(), ask=ask)
+    assert s['quality']['pictures']['sticky_notes'] <= 1
+    assert any('judge' in l for l in s['quality']['pictures']['log'])

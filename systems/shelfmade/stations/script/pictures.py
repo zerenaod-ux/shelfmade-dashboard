@@ -1,0 +1,183 @@
+"""Every picture matches its room, and sticky notes are rare (ShelfMade drawing station, 2026-12-21 9:30 AM CT).
+
+Why: the Dec 21 read-back of the first daily build (run 50817151780, see shelfmade/HANDBOOK.md) found sticky notes carrying
+the ideas (Fog, Targets, Hall, Loop) and pun drawings that do not fit their room (a RULER for "Rules" on "The Sales Floor",
+a WEIGHTLIFTER for "Repeats"). Before, a word with no icon became a sticky note, and an icon was picked by the spelling of a
+word, not by what the line means.
+
+What this step does, after quality.check:
+  1. PUN FIX (local, always): a picture chosen only because it shares spelling with the word (ruler for rules) is swapped for
+     the object that means it (a scroll for rules).
+  2. JUDGE (one model call): every picture is shown with its room title and line. The judge says whether a viewer instantly
+     links the picture to the line, and for each mismatch and each sticky note proposes ONE concrete object from our
+     picture list (a real thing that can be drawn), plus the line's own key word as the label.
+  3. CHECK: a proposal is used only if it is in the picture list, not abstract, not already used in this Short. Rejected
+     proposals go back to the judge once with the reason ("'idea' is abstract", "'clock' is already used in room 2").
+  4. STICKY CAP: at most ONE sticky note per Short. Extra notes take the room title's own picture or the first unused picture
+     of a word in the room; a note stays only when nothing drawable fits.
+Nothing is dropped: every sentence keeps an item. The changes are logged in script['quality']['pictures'].
+"""
+import importlib.util, json, re
+from pathlib import Path
+
+
+def _Q():
+    """ShelfMade's own quality.py from this folder (another 'quality' module can sit earlier on sys.path in wb_build)."""
+    global _QMOD
+    try: return _QMOD
+    except NameError: pass
+    spec = importlib.util.spec_from_file_location('shelfmade_quality', Path(__file__).with_name('quality.py'))
+    _QMOD = importlib.util.module_from_spec(spec); spec.loader.exec_module(_QMOD)
+    return _QMOD
+
+MAX_STICKY = 1
+# spelling look-alikes: the drawing shares the word's letters but not its meaning
+PUN = {'rule': '📜', 'rules': '📜', 'ruler': '👑', 'repeat': '🔁', 'repeats': '🔁', 'rep': '🔁', 'reps': '🔁',
+       'weigh': '⚖️', 'weighs': '⚖️', 'press': '📰', 'bank': '🏦', 'match': '🔥', 'spring': '🌱', 'bark': '🌳'}
+PUN_BAD = {'📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs'}, '🏋': {'repeat', 'repeats', 'reps', 'rep'}}
+
+
+def _vocab():
+    """word -> emoji for every picture we can draw (quality.EMOJI and the canvas word list)."""
+    Q = _Q()
+    v = {}
+    try:
+        import canvas_whiteboard as _cw
+        v.update(_cw.CR_WORD_EMOJI)
+    except Exception:
+        pass
+    v.update(Q.EMOJI)
+    for k in list(v):
+        if k in PUN: v[k] = PUN[k]
+    return v
+
+
+def _emoji_of(it):
+    nm = str(it.get('name') or '')
+    return nm[6:] if nm.startswith('emoji:') else ''
+
+
+def _slots(script):
+    out = []
+    for i, p in enumerate(script.get('panels') or []):
+        for j, s in enumerate(p.get('sentences') or []):
+            it = s.get('item')
+            if not isinstance(it, dict) or it.get('kind') not in ('icon', 'text'): continue
+            out.append((i, j, p, s, it))
+    return out
+
+
+def _name(ch, vocab):
+    ch = str(ch).replace('\ufe0f', '')
+    return next((w for w, e in vocab.items() if str(e).replace('\ufe0f', '') == ch and len(w) > 2), ch)
+
+
+def _set(it, ch, label):
+    it.clear(); it.update(kind='icon', name='emoji:' + ch, label=str(label).strip().title()[:14])
+
+
+def pun_fix(script, done):
+    for i, j, p, s, it in _slots(script):
+        ch = _emoji_of(it).replace('\ufe0f', '')
+        lab = str(it.get('label') or '').lower().split()
+        bad = PUN_BAD.get(ch) or PUN_BAD.get(ch + '\ufe0f') or set()
+        if lab and lab[-1] in bad:
+            new = PUN.get(lab[-1])
+            if new:
+                done.append({'room': i + 1, 'why': 'pun', 'was': ch, 'now': new, 'label': it.get('label')})
+                it['name'] = 'emoji:' + new
+
+
+def _ok(word, vocab, used, abstract):
+    w = str(word or '').strip().lower()
+    if not w: return None, 'empty'
+    if w in abstract: return None, "'%s' is abstract, pick a thing you can hold or see" % w
+    ch = vocab.get(w) or vocab.get(w.rstrip('s'))
+    if not ch: return None, "'%s' is not in the picture list" % w
+    if ch.replace('\ufe0f', '') in used: return None, "'%s' is already used in this Short" % w
+    return ch, ''
+
+
+def judge(script, ask, done, log):
+    Q = _Q()
+    vocab = _vocab(); slots = _slots(script)
+    if not ask or not slots: return
+    words = sorted(w for w in vocab if len(w) > 2 and w not in Q.ABSTRACT)
+    rows = []
+    for k, (i, j, p, s, it) in enumerate(slots):
+        pic = ('STICKY NOTE "%s"' % it.get('text')) if it.get('kind') == 'text' else _name(_emoji_of(it) or it.get('name'), vocab)
+        rows.append('%d. room "%s" | line: %s | picture: %s | label: %s' % (k + 1, p.get('title') or '', s.get('say') or '', pic, it.get('label') or it.get('text') or ''))
+    system = ('You check pictures in a whiteboard explainer video. A viewer must instantly link each picture to the meaning of '
+              'its line. A picture chosen because it shares spelling with a word (a ruler for "rules", a weightlifter for '
+              '"repeats") is WRONG. A sticky note with a word is a last resort.')
+    base = ('For each numbered picture answer ok true/false and a short reason. For every picture that is not ok, and for every '
+            'STICKY NOTE, give "object": ONE concrete object from ALLOWED that shows what the line means (a thing you can draw, '
+            'not a feeling or an idea), and "label": one or two words taken from the line itself. Never repeat an object. '
+            'Answer JSON {"items": [{"n": 1, "ok": true, "reason": "", "object": "", "label": ""}, ...]} with one entry per '
+            'picture.\nALLOWED: ' + ', '.join(words) + '\nPICTURES:\n' + '\n'.join(rows))
+    used = {(_emoji_of(it) or '').replace('\ufe0f', '') for _, _, _, _, it in slots if _emoji_of(it)}
+    want = {}
+    feedback = ''
+    for round_ in (1, 2):
+        try:
+            got = ask(system, base + feedback)
+        except Exception as e:
+            log.append('pictures judge: ' + str(e)[:120]); return
+        items = got.get('items') if isinstance(got, dict) else None
+        if not isinstance(items, list): log.append('pictures judge: no items'); return
+        bad = []
+        for e in items:
+            try: n = int(e.get('n')) - 1
+            except Exception: continue
+            if not (0 <= n < len(slots)): continue
+            i, j, p, s, it = slots[n]
+            sticky = it.get('kind') == 'text'
+            if e.get('ok') and not sticky: continue
+            if round_ == 2 and n not in want: continue
+            want[n] = e
+            mine = (_emoji_of(it) or '').replace('\ufe0f', '')
+            ch, why = _ok(e.get('object'), vocab, used - {mine}, Q.ABSTRACT)
+            if not ch:
+                bad.append('%d: %s' % (n + 1, why)); continue
+            label = str(e.get('label') or '').strip()
+            if not label or not Q._supported(label, s.get('say') or ''):   # the label is a word of the line (rule 8)
+                cw = [w for w in Q.content(s.get('say')) if w.lower() not in Q.ABSTRACT]
+                label = (cw[-1] if cw else e.get('object'))
+            used.discard(mine); used.add(ch.replace('\ufe0f', ''))
+            done.append({'room': i + 1, 'why': ('sticky' if sticky else 'mismatch') + ': ' + str(e.get('reason') or '')[:80],
+                         'was': ('note: ' + str(it.get('text'))) if sticky else mine, 'now': ch, 'object': e.get('object'), 'label': label})
+            _set(it, ch, label)
+            want.pop(n, None)
+        if not bad or not want: return
+        feedback = '\nYOUR LAST ANSWER WAS REFUSED FOR: ' + '; '.join(bad) + '. Answer again for those numbers only.'
+
+
+def cap_sticky(script, done):
+    Q = _Q()
+    vocab = _vocab(); slots = _slots(script)
+    used = {(_emoji_of(it) or '').replace('\ufe0f', '') for *_, it in slots if _emoji_of(it)}
+    notes = [x for x in slots if x[4].get('kind') == 'text']
+    for i, j, p, s, it in notes[MAX_STICKY:]:
+        pick = None
+        for w in Q.words(p.get('title') or '') + Q.content(' '.join(str(x.get('say') or '') for x in p.get('sentences') or [])):
+            ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
+            if ch: pick = (w, ch); break
+        if not pick:
+            done.append({'room': i + 1, 'why': 'sticky kept: nothing drawable in this room', 'note': it.get('text')}); continue
+        used.add(pick[1].replace('\ufe0f', ''))
+        done.append({'room': i + 1, 'why': 'sticky cap', 'was': 'note: ' + str(it.get('text')), 'now': pick[1], 'label': pick[0]})
+        _set(it, pick[1], it.get('text') or pick[0])
+
+
+def apply(script, ask=None):
+    done, log = [], []
+    try: pun_fix(script, done)
+    except Exception as e: log.append('pun: ' + str(e)[:120])
+    try: judge(script, ask, done, log)
+    except Exception as e: log.append('judge: ' + str(e)[:120])
+    try: cap_sticky(script, done)
+    except Exception as e: log.append('cap: ' + str(e)[:120])
+    notes = sum(1 for *_, it in _slots(script) if it.get('kind') == 'text')
+    q = script.setdefault('quality', {})
+    q['pictures'] = {'changed': done, 'log': log, 'sticky_notes': notes, 'pictures': len(_slots(script))}
+    return script

@@ -161,7 +161,7 @@ CR_WORD_EMOJI = {
     'secret': '🤫', 'light': '💡', 'dark': '🌑', 'night': '🌙', 'sleep': '😴', 'rest': '😴', 'pause': '⏸', 'stop': '🛑',
     'start': '🚀', 'launch': '🚀', 'build': '🧱', 'self': '🪞', 'yourself': '🪞', 'mirror': '🪞', 'nature': '🌳', 'tree': '🌳',
     'storm': '⛈', 'rain': '🌧', 'sun': '☀', 'fire': '🔥', 'water': '💧', 'mountain': '⛰', 'climb': '🧗', 'war': '⚔',
-    'fight': '🥊', 'peace': '🕊', 'freedom': '🕊', 'free': '🕊', 'law': '⚖', 'justice': '⚖', 'rule': '📏', 'rules': '📏',
+    'fight': '🥊', 'peace': '🕊', 'freedom': '🕊', 'free': '🕊', 'law': '⚖', 'justice': '⚖', 'rule': '📜', 'rules': '📜',
     'plan': '📋', 'list': '📋', 'phone': '📱', 'social': '📱', 'music': '🎵', 'art': '🎨', 'create': '🎨', 'gift': '🎁',
     'food': '🍎', 'eat': '🍎', 'health': '💪', 'strong': '💪', 'strength': '💪', 'courage': '🦁', 'brave': '🦁', 'king': '👑',
     'leader': '👑', 'crown': '👑', 'god': '✨', 'soul': '✨', 'spirit': '✨', 'magic': '✨', 'star': '⭐', 'dream': '💭',

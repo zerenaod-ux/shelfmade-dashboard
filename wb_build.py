@@ -326,6 +326,14 @@ def main(argv):
             if str(_sr.load().get('quality', 'on')).lower() != 'off':
                 import lab_ask
                 script = quality.check(script, lab_ask.make('grammar', 0.1, 1500))
+                # 2026-12-21 9:30 AM CT DRAWINGS: every picture matches its room's line, at most one sticky note per Short
+                # (systems/shelfmade/stations/script/pictures.py; the Dec 21 read-back found Fog/Targets/Hall/Loop as notes, a ruler for Rules)
+                try:
+                    import pictures
+                    script = pictures.apply(script, lab_ask.make('pictures', 0.2, 2500))
+                    print('PICTURES', json.dumps(script['quality'].get('pictures'), ensure_ascii=False), flush=True)
+                except Exception as _pe:
+                    print('PICTURES skipped:', str(_pe)[:160], flush=True)
                 print('QUALITY', json.dumps(script.get('quality'), ensure_ascii=False), flush=True)
         except Exception as _e:
             print('QUALITY skipped:', str(_e)[:160], flush=True)
