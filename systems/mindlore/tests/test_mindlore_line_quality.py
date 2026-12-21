@@ -1,3 +1,4 @@
+import unittest
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'stations' / 'script'))
@@ -55,3 +56,10 @@ def test_real_good_endings_pass():
                  "That's it.", "The result? In 1951 Asch showed 75 percent went along once.",
                  "Next time a stranger smiles back, you will know why."):
         assert not any('unfinished' in x for x in lq.problems(good)), good
+
+
+class YearEndingIsFinished(unittest.TestCase):
+    def test_sentence_ending_on_a_year_is_not_unfinished(self):
+        # run 50834495724 (2026-12-21) refused "...Wilson reported this at UVA in 2014." as stopping on "in"
+        self.assertFalse([p for p in lq.problems("Wilson reported this at UVA in 2014.") if 'unfinished' in p])
+        self.assertTrue([p for p in lq.problems("So next time, remember that you think.") if 'unfinished' in p])

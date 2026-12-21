@@ -50,7 +50,7 @@ def problems(narration, hook=''):
             m = re.search(rx, low)
             if m:
                 out.append('grammar in sentence %d: %s' % (i + 1, msg.format(m.group(0).strip()))); break
-        _w = re.findall(r"[a-z']+", low)
+        _w = re.findall(r"[a-z0-9']+", low)   # 2026-12-21 10:50 AM CT: digits count as words; "...at UVA in 2014." ends on 2014, not "in" (false refusals in run 50834495724)
         if _w and _w[-1] in UNFINISHED_END:
             out.append('sentence %d is unfinished: it stops on "%s" ("...%s"). Finish the thought: for a loop ending, repeat the opening claim in full' % (i + 1, _w[-1], s[-50:]))
         if any(re.search(rx, low) for rx in FILLER):
