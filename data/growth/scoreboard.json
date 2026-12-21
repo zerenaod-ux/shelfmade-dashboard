@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-21T15:29:14+00:00",
+ "updated": "2026-12-21T16:15:21+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
     "videos": 295,
-    "views": 4702,
+    "views": 4701,
     "likes": 131,
     "subs": 11,
     "est_watch_hours": 26.7
@@ -16,8 +16,8 @@
      "id": "zO_QwwPWhAk",
      "title": "Why Venus Spins Backwards \ud83e\ude90",
      "views": 48,
-     "vpd": 10.33,
-     "age_days": 4.6,
+     "vpd": 10.26,
+     "age_days": 4.7,
      "avg_percent": 7.249999999999999,
      "subs": 0
     },
@@ -25,8 +25,8 @@
      "id": "-H37SKB1H5U",
      "title": "How Arctic Foxes Outsmart Winter \u2744",
      "views": 47,
-     "vpd": 7.21,
-     "age_days": 6.5,
+     "vpd": 7.17,
+     "age_days": 6.6,
      "avg_percent": 26.86,
      "subs": 0
     },
@@ -34,7 +34,7 @@
      "id": "fRLEmhTG_dg",
      "title": "Why Your Phone Dies Up North \ud83d\udcf1",
      "views": 80,
-     "vpd": 6.73,
+     "vpd": 6.71,
      "age_days": 11.9,
      "avg_percent": 33.75,
      "subs": 0
@@ -43,7 +43,7 @@
      "id": "318wFWISd8c",
      "title": "Studies In Pessimism",
      "views": 416,
-     "vpd": 6.14,
+     "vpd": 6.13,
      "age_days": 67.8,
      "avg_percent": 59.81000000000001,
      "subs": 3
@@ -52,7 +52,7 @@
      "id": "fTbM9vlEoO4",
      "title": "How a Pen Flows Ink Smoothly \ud83d\udd8a",
      "views": 73,
-     "vpd": 4.9,
+     "vpd": 4.89,
      "age_days": 14.9,
      "avg_percent": 44.72,
      "subs": 0
@@ -64,7 +64,7 @@
      "title": "Why The Horizon Moon Looks Giant \ud83c\udf15",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 21.6,
+     "age_days": 21.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -73,7 +73,7 @@
      "title": "Lao Tzu would hate how you live.",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 32.6,
+     "age_days": 32.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -82,7 +82,7 @@
      "title": "Think before you fight | The Art of War",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 40.6,
+     "age_days": 40.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -192,8 +192,8 @@
      "feature": "emoji",
      "value": "has emoji",
      "n": 58,
-     "median_vpd": 0.38,
-     "lift": 1.21,
+     "median_vpd": 0.37,
+     "lift": 1.19,
      "rest_median_vpd": 0.29
     },
     {
@@ -221,7 +221,7 @@
      "n": 113,
      "median_vpd": 0.29,
      "lift": 0.94,
-     "rest_median_vpd": 0.38
+     "rest_median_vpd": 0.37
     },
     {
      "metric": "vpd",
@@ -507,13 +507,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 105,
+    "views": 104,
     "likes": 0,
     "subs": 0,
     "videos": 43
    },
    "change_7d": {
-    "views": 138,
+    "views": 137,
     "likes": 0,
     "subs": 0,
     "videos": 54
@@ -522,8 +522,8 @@
   "mindlore": {
    "totals": {
     "videos": 238,
-    "views": 14496,
-    "likes": 199,
+    "views": 14515,
+    "likes": 198,
     "subs": 17,
     "est_watch_hours": 85.9
    },
@@ -534,8 +534,8 @@
      "id": "I8UcwQSaxYM",
      "title": "Why You Prefer Things Matching Your Initial \ud83d\udd24",
      "views": 765,
-     "vpd": 217.41,
-     "age_days": 3.5,
+     "vpd": 215.45,
+     "age_days": 3.6,
      "avg_percent": 41.79,
      "subs": 0
     },
@@ -543,8 +543,8 @@
      "id": "2bOuW9kV2uM",
      "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
      "views": 1162,
-     "vpd": 210.52,
-     "age_days": 5.5,
+     "vpd": 209.31,
+     "age_days": 5.6,
      "avg_percent": 34.94,
      "subs": 0
     },
@@ -552,8 +552,8 @@
      "id": "hN9cvYeSi48",
      "title": "Why You Hum Without Realizing It \ud83c\udfb6",
      "views": 497,
-     "vpd": 109.98,
-     "age_days": 4.5,
+     "vpd": 109.21,
+     "age_days": 4.6,
      "avg_percent": 41.54,
      "subs": 1
     },
@@ -561,7 +561,7 @@
      "id": "UEF3HL1iAfo",
      "title": "Why Altruism Makes Your Chest Warm \ud83e\udec0",
      "views": 772,
-     "vpd": 86.82,
+     "vpd": 86.51,
      "age_days": 8.9,
      "avg_percent": 36.92,
      "subs": 0
@@ -570,7 +570,7 @@
      "id": "tuC3lDUYUH4",
      "title": "Why Stress Makes Your Body Freeze \ud83e\uddca",
      "views": 493,
-     "vpd": 73.75,
+     "vpd": 73.4,
      "age_days": 6.7,
      "avg_percent": 72.38,
      "subs": 1
@@ -600,7 +600,7 @@
      "title": "Why we notice so little of what is in front of us | William James",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 11.6,
+     "age_days": 11.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -609,7 +609,7 @@
      "title": "Can a crowd be better than the people in it? | Gustave Le Bon",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 18.6,
+     "age_days": 18.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -629,8 +629,8 @@
      "feature": "emoji",
      "value": "has emoji",
      "n": 56,
-     "median_vpd": 2.46,
-     "lift": 4.06,
+     "median_vpd": 2.45,
+     "lift": 4.05,
      "rest_median_vpd": 0.47
     },
     {
@@ -666,7 +666,7 @@
      "value": "not a question",
      "n": 108,
      "median_vpd": 1.0,
-     "lift": 1.66,
+     "lift": 1.65,
      "rest_median_vpd": 0.17
     },
     {
@@ -674,8 +674,8 @@
      "feature": "hook style",
      "value": "statement",
      "n": 89,
-     "median_vpd": 0.98,
-     "lift": 1.62,
+     "median_vpd": 0.97,
+     "lift": 1.6,
      "rest_median_vpd": 0.43
     },
     {
@@ -703,7 +703,7 @@
      "n": 120,
      "median_vpd": 0.6,
      "lift": 1.0,
-     "rest_median_vpd": 1.72
+     "rest_median_vpd": 1.71
     },
     {
      "metric": "vpd",
@@ -748,7 +748,7 @@
      "n": 82,
      "median_vpd": 0.47,
      "lift": 0.79,
-     "rest_median_vpd": 2.46
+     "rest_median_vpd": 2.45
     },
     {
      "metric": "vpd",
@@ -962,14 +962,14 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 3539,
-    "likes": 37,
+    "views": 3558,
+    "likes": 36,
     "subs": 1,
     "videos": 14
    },
    "change_7d": {
-    "views": 4732,
-    "likes": 55,
+    "views": 4751,
+    "likes": 54,
     "subs": 3,
     "videos": 17
    }
@@ -989,7 +989,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 267,
-     "vpd": 14.92,
+     "vpd": 14.9,
      "age_days": 17.9,
      "avg_percent": 17.44,
      "subs": 1
@@ -998,7 +998,7 @@
      "id": "qGad1uVq6Bw",
      "title": "Why One Rude Comment Ruins Your Day \ud83d\ude20 | Leo & Mia",
      "views": 278,
-     "vpd": 13.98,
+     "vpd": 13.95,
      "age_days": 19.9,
      "avg_percent": 43.7,
      "subs": 0
@@ -1007,8 +1007,8 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 236,
-     "vpd": 10.48,
-     "age_days": 22.5,
+     "vpd": 10.47,
+     "age_days": 22.6,
      "avg_percent": 21.86,
      "subs": 1
     },
@@ -1016,7 +1016,7 @@
      "id": "vz_gR7GgfU0",
      "title": "The Confidence Curve",
      "views": 211,
-     "vpd": 4.41,
+     "vpd": 4.4,
      "age_days": 47.9,
      "avg_percent": 24.06,
      "subs": 1
@@ -1037,7 +1037,7 @@
      "title": "How Friends Steal Your Laugh \ud83d\ude02 | Leo & Mia",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 23.5,
+     "age_days": 23.6,
      "avg_percent": null,
      "subs": 0
     },
