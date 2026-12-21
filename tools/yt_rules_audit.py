@@ -73,7 +73,7 @@ def main():
                 # recorded disclosure, newest first, for the PUT pass below (after the scheduled ones, inside the same daily budget).
                 if st.get('privacyStatus') == 'public': backlog.append({'id': v['id'], 'title': sn.get('title'), 'published': sn.get('publishedAt') or '', 'status': st})
                 if not (future or recent): continue
-                rows.append({'id': v['id'], 'title': sn.get('title'), 'privacy': st.get('privacyStatus'), 'publishAt': st.get('publishAt'),
+                rows.append({'id': v['id'], 'title': sn.get('title'), 'privacy': st.get('privacyStatus'), 'publishAt': st.get('publishAt'), 'uploaded': sn.get('publishedAt') or '',
                              'problems': R.check(BRAND, sn.get('title'), sn.get('description', ''), status=st), 'status': st})
     # 2026-12-21 18:51 UTC probe (run 50873555689, video CMgSVSmULVU): YouTube ACCEPTS containsSyntheticMedia on a PUT and
     # echoes it in the PUT answer, but a later GET never returns the field. So the AI disclosure cannot be read back. It is
@@ -82,6 +82,19 @@ def main():
     # answer is the proof and is saved. 50 quota units each, once per video. Made-for-kids IS readable and is checked.
     seen_p = ROOT / ('data/rules/disclosed-%s.json' % BRAND)
     seen = json.loads(seen_p.read_text()) if seen_p.exists() else {}
+    # 2026-12-21 1:50 PM CT: a video uploaded by our own API poster already carries the disclosure from the upload itself
+    # (tools/yt_direct.py since 2026-12-17 23:33 UTC, tools/yt_ht.py since 2026-12-15 18:20 UTC; seen as "Yes" in Studio on
+    # twW0rOBugcI). Record those without a PUT, so the daily budget goes to the Buffer-posted public backlog instead.
+    try:
+        _api = json.loads((ROOT / ('data/%s/yt-api-state.json' % BRAND)).read_text())
+        _ours = {v.get('video') for grp in ('done', 'parked') for v in (_api.get(grp) or {}).values() if isinstance(v, dict) and v.get('by', 'youtube-api') == 'youtube-api'}
+    except Exception:
+        _ours = set()
+    _since = '2026-12-15T18:20' if BRAND == 'howitticks' else '2026-12-17T23:33'
+    _up = {b['id']: b for b in backlog}; _up.update({r['id']: {'title': r['title'], 'published': r.get('uploaded') or ''} for r in rows})
+    for _id, _b in _up.items():
+        if _id in _ours and _id not in seen and (_b.get('published') or '') >= _since:
+            seen[_id] = {'title': _b.get('title'), 'set': 'at upload', 'by': 'api upload (flag sent with the file)'}
     fixed = 0; puts = 0
     MAX_PUTS = int(os.environ.get('MAX_PUTS', '15'))   # 50 quota units each; 15 a channel a day keeps the shared API quota for uploads
     for row in rows:
