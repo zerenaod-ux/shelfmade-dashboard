@@ -16,7 +16,11 @@ import subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]                 # repo root (systems/doodles/stations/build/build.py)
-ENGINE = 'doodles_engine/storybook'                        # path from ROOT; the only line that changes when the engine moves
+import os
+# OWN LANE step 2 (2026-12-20): the engine is copied to systems/doodles/stations/build/storybook. The live default stays the
+# parked original until one real build from the copy passes; DOODLES_ENGINE=lane (workflow input engine=lane) tests the copy.
+ENGINES = {'old': 'doodles_engine/storybook', 'lane': 'systems/doodles/stations/build/storybook'}
+ENGINE = ENGINES.get(os.environ.get('DOODLES_ENGINE', ''), ENGINES['old'])   # path from ROOT; the only line that changes when the engine moves
 
 STEPS = {   # name: (how to run, engine file, number of arguments)
     'write':  ('python', 'daily.py', 1),

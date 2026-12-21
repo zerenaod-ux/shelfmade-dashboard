@@ -26,3 +26,13 @@ def test_draws_only_in_windows():
     assert (b.draw(base.copy(), 15.0) == base).all()                     # between: untouched
     assert (b.draw(base.copy(), 20.5) != base).any()                     # pay-off at the punchline shot (t0 = 20)
     assert b.pay_t == 20
+
+
+def test_engine_switch(monkeypatch):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'stations' / 'build'))
+    import importlib, build
+    monkeypatch.setenv('DOODLES_ENGINE', 'lane'); importlib.reload(build)
+    assert build.command('render', ['s', 'st', 'o'])[1] == 'systems/doodles/stations/build/storybook/make.py'
+    assert (build.ROOT / build.ENGINE / 'make.py').is_file() and (build.ROOT / build.ENGINE / 'daily.py').is_file()
+    monkeypatch.setenv('DOODLES_ENGINE', ''); importlib.reload(build)
+    assert build.ENGINE == 'doodles_engine/storybook'

@@ -12,6 +12,7 @@ on:
     inputs:
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
       test: {description: '1 = test only: the story is not used up, release doodles-sbtest-<id>, no review card, nothing posts', default: '0'}
+      engine: {description: 'own lane step 2 test: lane = run the copied engine in systems/doodles/stations/build/storybook, empty = the live one', default: ''}
       hold: {description: 'HOLD BEAT (systems/doodles/stations/build/hold.py): 1 = on, 0 = off, empty = systems/doodles/rules.yml hold_beat (run_parity)', default: ''}
 permissions:
   contents: write
@@ -44,6 +45,8 @@ jobs:
     if: needs.once.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      DOODLES_ENGINE: ${{ inputs.engine }}   # own lane step 2 test; empty = the live engine (systems/doodles/stations/build/build.py)
     steps:
       # 2026-12-20: without ref, a run that WAITED in the queue checks out master as it was when it was asked for. Run
       # 50645706129 waited 92 minutes, so storybook-history.json was old, the push hit a merge conflict, the story file

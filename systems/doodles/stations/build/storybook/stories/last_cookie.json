@@ -1,0 +1,61 @@
+{
+ "title": "The Last Cookie",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "shots": [
+  {
+   "still": "cookie_close_0",
+   "say": "One cookie.",
+   "hold": 0.3,
+   "cam": "push"
+  },
+  {
+   "still": "hungry_0",
+   "say": "Two very hungry people.",
+   "hold": 0.4,
+   "cam": "still"
+  },
+  {
+   "still": "leo_plan_1",
+   "say": "Leo had a plan.",
+   "hold": 0.5,
+   "cam": "pushleo"
+  },
+  {
+   "still": "leo_point_1",
+   "say": "\"Look, Mia! A puppy!\" said Leo.",
+   "hold": 0.5,
+   "cam": "left"
+  },
+  {
+   "still": "mia_flat_0",
+   "say": "Mia did not look. Mia never looks.",
+   "hold": 0.7,
+   "cam": "pushmia"
+  },
+  {
+   "still": "leo_sheepish_0",
+   "say": "Plan B. There was no plan B.",
+   "hold": 0.7,
+   "cam": "right"
+  },
+  {
+   "still": "mia_share_0",
+   "say": "Then Mia did something Leo never saw coming. She shared.",
+   "hold": 0.6,
+   "cam": "push"
+  },
+  {
+   "still": "leo_tiny_0",
+   "say": "Just... not equally.",
+   "hold": 0.9,
+   "cam": "pushleo"
+  },
+  {
+   "still": "mia_laugh_0",
+   "say": "Mia always wins.",
+   "hold": 1.4,
+   "cam": "faces"
+  }
+ ]
+}
