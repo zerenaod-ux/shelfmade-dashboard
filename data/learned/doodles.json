@@ -1,44 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Focus on highly relatable emotional distress and internal micro-anxieties like panic, rude comments, and harsh feedback",
-   "Use standard runtime lengths (around 42 seconds) which outperform tight and micro formats in this channel",
-   "Feature Leo and Mia dealing with relatable, highly specific social or psychological overthinking scenarios",
-   "Use direct, action-driven titles starting with 'How' or 'Why' paired with an expressive emoji"
+   "Focus on high-stakes social embarrassment or deep personal frustration (e.g., panic, rude comments, hurt feelings) rather than mundane logistics like planning or shopping.",
+   "Use direct, second-person accusatory or empathetic hooks ('Why One Rude Comment Ruins Your Day') instead of abstract nouns or 'How to' guides.",
+   "Keep the pacing tight and conversational, ensuring the psychological concept is revealed only after the relatable pain point is fully established.",
+   "Prioritize topics where the viewer immediately recognizes their own behavior in the character's reaction."
   ],
   "avoid": [
-   "Avoid dry abstract psychology concepts like 'The Planning Fallacy' or vague single-noun titles",
-   "Avoid overly dramatic inanimate object topics like crying over toasters or rebellious staplers",
-   "Never repeat the rejected styles, topics, or hook patterns from the banned list"
+   "Avoid 'How to' or instructional framing; the audience wants to see a skit, not a tutorial.",
+   "Do not use abstract psychological terms (e.g., 'Planning Fallacy', 'Rehearsal Trap') in the title or opening line.",
+   "Avoid low-stakes, low-emotion scenarios like ordering tap water or finding a door, which failed to generate engagement.",
+   "Stop using numbered episode titles (e.g., 'Ep. 4', '#11') as primary hooks; they performed poorly compared to descriptive emotional titles."
   ],
-  "title_style": "Titles perform best when they start with 'How' or 'Why', address a specific personal psychological pain point, and end with a relevant emoji and '| Leo & Mia'.",
+  "title_style": "Lead with a specific, relatable emotional trigger or social dilemma in the second person (e.g., 'Your Day', 'Your Panic') rather than naming the character or the abstract concept.",
   "next_tests": [
-   "Test a standard-length skit about the psychology of why minor inconveniences ruin an entire morning",
-   "Test an episode on the awkward overthinking behind normal social interactions using the proven 'How/Why' title structure"
+   "Test a 'Panic vs. Reaction' skit where Leo overreacts to a minor social glitch, contrasting it with Mia's calm dismissal.",
+   "Create a skit about 'The Regret Spiral' where Leo replays a 5-second awkward moment for 10 minutes, highlighting the psychology of rumination.",
+   "Experiment with a title that uses a direct question about a common annoyance, such as 'Why You Can't Ignore That One Comment?'"
   ],
   "n": 87,
-  "best_vpd": 14.9,
+  "best_vpd": 14.7,
   "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
  "updated": "2026-12-21",
  "full": {
   "do_more": [
-   "Use a clear \u201cHow/What\u201d hook that names a specific, relatable situation",
-   "Add a playful emoji in the title to signal humor",
-   "Keep titles under 60 characters and start with a verb",
-   "Focus on everyday challenges that can be explained with a psychology twist",
-   "Aim for the tighter 30\u2011second (tight) edit to boost watch\u2011through"
+   "Focus topics on physical activities and athletic or digital failures rather than workplace panic or late-night anxiety",
+   "Use action-oriented titles starting with 'How' followed by a specific humorous failure or challenge",
+   "Maintain the standard full-length video format as it outperforms shorter narrative variants in retention and daily views",
+   "Incorporate rapid-fire comedic friction between Leo and Mia involving tangible obstacles like muddy shortcuts or races"
   ],
   "avoid": [
-   "Episode numbers or vague labels like \u201cEp.5\u201d in the title",
-   "Generic panic or disaster wording without a concrete payoff",
-   "Overly long titles or abstract concepts that lack an immediate hook"
+   "Avoid slice-of-life workplace disasters or corporate slide deck themes which show low engagement",
+   "Avoid early morning panic or insomnia-related topics that rely on quiet psychological dread rather than overt comedy",
+   "Avoid episodic numbering like 'Ep. 5' in titles as standalone descriptive hooks perform better"
   ],
-  "title_style": "Begin with a concrete \u2018How/What\u2019 phrase, name a specific everyday problem, and punctuate with a funny emoji to promise a comedic psychology lesson",
+  "title_style": "Winning titles start with 'How' followed by a relatable protagonist failure and an emoji, avoiding episodic numbers.",
   "next_tests": [
-   "Release a tight\u2011length (\u224830\u202fs) version of a \u201cHow \u2026\u201d video and compare VPD",
-   "Try a \u201cWhat if \u2026?\u201d hook instead of \u201cHow \u2026\u201d on a similar topic",
-   "Add a 5\u2011second teaser line that teases the punchline before the intro"
+   "Test a full-length video exploring psychological concepts through a disastrous cooking competition instead of a social outing",
+   "Test framing a procrastination concept around attempting a absurdly difficult physical DIY project"
   ],
   "n": 7,
   "best_vpd": 0.22,

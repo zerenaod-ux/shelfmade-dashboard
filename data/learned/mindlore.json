@@ -1,46 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Focus on highly relatable, physical micro-reactions (sweating, humming, staring, freezing)",
-   "Use direct second-person framing starting with 'Why You...' or 'Why [Body Part/Action]...'",
-   "Incorporate sensory emojis directly into the title text for visual contrast",
-   "Keep topics grounded in immediate, everyday human behaviors rather than abstract theories"
+   "Focus on highly relatable, everyday behavioral quirks and physical sensations (e.g., matching initial preferences, sad songs, humming, fridge staring).",
+   "Use specific physiological or emotional triggers in titles that spark immediate curiosity (e.g., chest warmth, freezing, glowing cheeks).",
+   "Keep phrasing punchy and direct, starting titles with 'Why You...' to establish an immediate, personal psychological loop.",
+   "Target concise, highly observable psychological phenomena rather than abstract theoretical book titles."
   ],
   "avoid": [
-   "Using broad, academic book titles or author names as video titles",
-   "Asking vague, open-ended philosophical questions like 'Do you truly know yourself?'",
-   "Creating clickbait premises that feel detached from immediate physical experiences"
+   "Using dry, academic book titles or direct author/publication references as video titles (e.g., 'Psychology And Industrial Efficiency').",
+   "Asking overly broad, rhetorical philosophical questions that lack an immediate behavioral hook (e.g., 'Do you truly know yourself?').",
+   "Cluttering titles with obscure historical names or outdated concepts."
   ],
-  "title_style": "Titles must start with 'Why You' followed by a surprisingly specific physical or psychological quirk, finished with a relevant emoji.",
+  "title_style": "Winning titles invariably use a direct 'Why You [Relatable Behavior/Reaction] [Emoji]' formula that immediately names a hidden psychological quirk the viewer instantly recognizes in themselves.",
   "next_tests": [
-   "Test 'Why You Do [X Common Habit] When Stressed' with a high-contrast physical reaction emoji",
-   "Compare a 'Why your brain does [X]' hook against a traditional philosophical question hook",
-   "Test a fast-paced 30-second tight cut versus a standard 42-second explanation on a physical reflex topic"
+   "Test 3 new Shorts starting with 'Why You [Common Habit]' based on classic behavioral observations from public-domain texts.",
+   "Compare a standard psychological phenomenon framed as a physical body reaction versus an abstract mental state."
   ],
   "n": 160,
-  "best_vpd": 215.51,
+  "best_vpd": 201.78,
   "best_title": "Why You Prefer Things Matching Your Initial \ud83d\udd24"
  },
  "full": {
   "do_more": [
-   "Focus topics on Sigmund Freud and specific relatable anxieties like overthinking or falling dreams",
-   "Use direct second-person questions addressing immediate personal habits or contradictions",
-   "Keep author attribution clear in the title using a pipe separator followed by the psychologist name",
-   "Target psychological phenomena that reveal hidden flaws in everyday self-perception"
+   "Focus on relatable internal psychological conflicts like contradictions, overthinking, and dreams, drawing from authors like Freud and Le Bon.",
+   "Use direct second-person interrogative hooks starting with 'Do you' or 'Why do you' addressing specific subconscious habits.",
+   "Keep full-length titles formatted as a direct personal question paired with the psychologist's name using a pipe separator.",
+   "Target emotional friction points where the listener feels caught off guard by their own mind's hidden mechanics."
   ],
   "avoid": [
-   "Avoid dry generic guided reading titles and academic chapter numbers",
-   "Avoid broad philosophical or sociological questions without a personal psychological hook",
-   "Never repeat the rejected Gustave Le Bon group opinion style, topic, or hook patterns"
+   "Generic textbook chapter titles like 'Guided reading' or dry academic topic names.",
+   "Abstract group psychology and crowd behavior topics that failed in past uploads.",
+   "Starting hooks with statements or observations instead of an immediate, provocative personal question."
   ],
-  "title_style": "Pose a direct, provocative question about a bizarre subconscious habit, followed by the author's name using a pipe separator.",
+  "title_style": "Phrased as a direct, provocative second-person question tackling a specific mental quirk, followed by the author's name separated by a pipe.",
   "next_tests": [
-   "Test a Freud-based full-length video tackling why people sabotage their own happiness",
-   "Test a William James video focusing on a weird quirk of human habit rather than general observation",
-   "Test an emotional trigger title format exploring why we secretly crave things that stress us out"
+   "Test a Freud-based full-length video exploring why people sabotage their own happiness using a 'Why do you...' hook.",
+   "Test a William James-based full-length video targeting why we ignore obvious truths in daily life with a 'Do you...' hook.",
+   "Test a shorter duration structural variant for a high-performing topic to see if higher average percentage retention boosts daily views."
   ],
   "n": 35,
-  "best_vpd": 3.23,
+  "best_vpd": 3.25,
   "best_title": "Do you hold contradictory beliefs at once? | Gustave Le Bon"
  },
  "updated": "2026-12-21"

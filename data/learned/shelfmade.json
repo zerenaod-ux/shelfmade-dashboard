@@ -1,45 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Focus on tangible natural phenomena and practical mechanical explanations (e.g., how things work, animal survival tactics)",
-   "Use curiosity-driven, mechanism-focused framing like 'How [X] Outsmart [Y]' or 'Why Your [X] Does [Y]'",
-   "Keep hooks direct, punchy, and centered on everyday pain points or surprising facts rather than abstract philosophical questions",
-   "Target shorter, punchier runtimes (tight ~30s variants) to maintain high average percentage viewed"
+   "Create titles that start with a curiosity\u2011driven \"How\" or \"Why\" phrase followed by a surprising fact and an emoji",
+   "Focus on concrete, observable phenomena (animals, physics, everyday hacks) rather than abstract philosophy",
+   "Keep the script tight (~30\u202fseconds) with a fast hook in the first 3\u20115 seconds",
+   "Use simple, vivid language and end with a quick takeaway or question to spark comments",
+   "Add a visual hook (e.g., unexpected animation or close\u2011up) that matches the title promise"
   ],
   "avoid": [
-   "Vague, rhetorical philosophical questions (e.g., 'Can you face oblivion?', 'Do you fear death like Socrates?') which tank completion rates",
-   "Generic book-summary titles and straightforward 'Author: Quote' or '[Book Title] in 60 Seconds' formats",
-   "Part 1 numbered sequencing or overly academic book titles without a hook"
+   "Opening with personal names or quote attributions (e.g., \"Allen:\" or \"Seneca:\")",
+   "Purely abstract or moral\u2011lesson hooks without a tangible hook",
+   "Longer, slower\u2011pacing scripts (~45\u202fseconds+) that dilute the curiosity spark",
+   "Generic \"self\u2011help\" phrasing without a specific, surprising element"
   ],
-  "title_style": "Action-oriented utility and curiosity hooks starting with 'How' or 'Why' followed by a specific subject and emoji (e.g., 'How Arctic Foxes Outsmart Winter \u2744\ufe0f').",
+  "title_style": "Lead with a \"How/Why\" hook, a concrete surprise, and a relevant emoji to signal the video\u2019s punchy, visual story",
   "next_tests": [
-   "Test a mechanical breakdown of a classic book's core mental model framed as a 'How [Author] Hacks [Problem]' short",
-   "Test a nature or science curiosity fact (like the top-performing animal/physics shorts) paired with a brief philosophical lesson from a public-domain text",
-   "Test an abrupt, contrarian declaration title ('You've been reading [Book] backward') against standard 'How' titles"
+   "A/B test 30\u2011second \"tight\" scripts vs 45\u2011second \"standard\" versions for the same \"How X\" topic to see which drives higher VPD",
+   "Try adding a direct question at the end of the title (e.g., \"How Ants Build Living Bridges \ud83c\udf09?\"), measuring click\u2011through and retention",
+   "Experiment with swapping emojis for different visual cues (science vs nature icons) to gauge impact on shares and binge\u2011watching"
   ],
   "n": 181,
-  "best_vpd": 7.18,
+  "best_vpd": 6.92,
   "best_title": "How Arctic Foxes Outsmart Winter \u2744"
  },
  "full": {
   "do_more": [
-   "Focus on concrete, visual science and process topics like astronomy and mechanics rather than abstract philosophy.",
-   "Use high-curiosity scientific questions or transformation steps in titles, such as 'Why Venus Spins Backwards' or 'How Cacao Becomes Chocolate Bar'.",
-   "Include relevant, eye-catching emojis directly in the title to boost visual appeal.",
-   "Keep initial hooks grounded in tangible physical phenomena instead of vague conceptual warnings."
+   "Focus on concrete science, nature, and physical processes (e.g., Venus, Cacao, Light, Sleep) rather than abstract philosophical warnings.",
+   "Use clear, visually descriptive nouns in titles like 'Venus', 'Cacao', 'Light', and 'Rainbow'.",
+   "Include relevant emojis in titles for science and process-based topics to signal high-value educational content."
   ],
   "avoid": [
-   "Avoid generic philosophical clickbait titles featuring historical figures telling the viewer off (e.g., 'had a warning for you' or 'would hate how you live').",
-   "Avoid overly abstract, rhetorical questions that fail to establish a clear premise early on.",
-   "Avoid zero-view science topics that lack a strong consumer-friendly anchor."
+   "Avoid generic philosophical clickbait titles using author names and warnings like 'had a warning for you' or 'You were taught X wrong'.",
+   "Avoid zero-view science/nature topics that lack strong search intent or clear everyday visual appeal."
   ],
-  "title_style": "Winning titles directly state a fascinating, counterintuitive physical phenomenon or a tangible transformation process, paired with a relevant emoji.",
+  "title_style": "Winning titles clearly promise a physical 'how-to' or 'why' explanation of a tangible phenomenon using concrete nouns.",
   "next_tests": [
-   "Test 3 new science or nature process breakdowns (e.g., 'How Deep Sea Creatures Make Light') using the exact title format of the top Venus and Cacao videos.",
-   "Apply the high-performing visual/process title structure to a classic literature summary to see if the packaging lifts philosophy views."
+   "Test a 3-minute+ deep-dive video explaining a single complex physical science topic using public domain historical texts.",
+   "Test applying the high-performing 'How X Becomes Y' structure to a new everyday item or natural phenomenon."
   ],
   "n": 57,
-  "best_vpd": 10.27,
+  "best_vpd": 9.76,
   "best_title": "Why Venus Spins Backwards \ud83e\ude90"
  },
  "updated": "2026-12-21"
