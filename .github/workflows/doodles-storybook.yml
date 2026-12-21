@@ -1,4 +1,8 @@
 name: doodles-storybook
+# 2026-12-21: a TEST run carries TEST in its run name, so the once-a-day guard below can leave test runs out of its count.
+# Before: the guard counted every run of the day. On Dec 21 eight test runs (the donut picture-check tests) made the
+# scheduled 17:55 UTC build skip itself ("already 8 story runs today (limit 2)", run 50863323556), so no real story was built.
+run-name: ${{ inputs.test == '1' && 'doodles-storybook TEST' || 'doodles-storybook' }}
 # Daily Doodles STORYBOOK Short (owner 2026-12-15 7:50 AM CT approved the style). Free: LLM story (llm.py), Kaggle stills
 # (FLUX.2 klein, stills only), Kokoro narrator and render on this runner. Output: release doodles-sb-<id> -> review card.
 on:
@@ -36,7 +40,7 @@ jobs:
           go=1
           if [ "${{ github.event_name }}" = "schedule" ]; then
             n=$(gh api "repos/${{ github.repository }}/actions/workflows/doodles-storybook.yml/runs?per_page=20&created=>=$(date -u +%Y-%m-%d)" \
-                --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.conclusion == "success" or .status == "in_progress" or .status == "queued"))] | length' || echo 0)
+                --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and ((.display_title // "") | test("TEST") | not) and (.conclusion == "success" or .status == "in_progress" or .status == "queued"))] | length' || echo 0)
             [ "${n:-0}" -ge "${STORIES_PER_DAY:-2}" ] && go=0 && echo "already $n story runs today (limit ${STORIES_PER_DAY:-2}), skipping this late timer"
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
