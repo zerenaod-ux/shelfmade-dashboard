@@ -103,6 +103,10 @@ def revoice(card, dry):
 
 
 def main():
+    try:
+        if re.search(r'^fallback_revoice:\s*off', (ROOT / 'systems' / 'shelfmade' / 'rules.yml').read_text(), re.M):
+            print('FALLBACK REVOICE: off in systems/shelfmade/rules.yml'); return
+    except OSError: pass
     dry = os.environ.get('DRY') == '1' or bool(os.environ.get('SIMULATE'))
     cs = cards()
     print('FALLBACK REVOICE: %d marked card(s)%s' % (len(cs), ' (dry run)' if dry else ''))
