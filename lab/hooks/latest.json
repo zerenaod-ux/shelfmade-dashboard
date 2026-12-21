@@ -1,5 +1,5 @@
 {
- "read_at": "2026-12-20T21:32Z",
+ "read_at": "2026-12-21T22:41Z",
  "metric": "averageViewPercentage",
  "films": [
   {
@@ -15,24 +15,24 @@
    "video": "22L1u21owS4",
    "rewritten": false,
    "ripe": true,
-   "pct": 54.81,
-   "views": 1089
+   "pct": 54.92,
+   "views": 1086
   },
   {
    "tag": "ce-20261214-1805-deadbolt",
    "video": "iAybas2ccIc",
    "rewritten": false,
    "ripe": true,
-   "pct": 38.04,
-   "views": 135
+   "pct": 39.45,
+   "views": 137
   },
   {
    "tag": "ce-20261214-1804-powerwindow",
    "video": "dNLJivBEJBA",
    "rewritten": false,
    "ripe": true,
-   "pct": 33.52,
-   "views": 157
+   "pct": 34.02,
+   "views": 159
   },
   {
    "tag": "ce-20261214-1641-chairlift",
@@ -40,7 +40,7 @@
    "rewritten": false,
    "ripe": true,
    "pct": 60.83,
-   "views": 7
+   "views": 9
   },
   {
    "tag": "ce-20261214-1637-toaster",
@@ -48,23 +48,23 @@
    "rewritten": false,
    "ripe": true,
    "pct": 10.07,
-   "views": 42
+   "views": 44
   },
   {
    "tag": "ce-20261214-1800-eggtimer",
    "video": "kExDERfGASI",
    "rewritten": false,
-   "ripe": false,
-   "pct": 43.71,
-   "views": 2
+   "ripe": true,
+   "pct": 39.74,
+   "views": 84
   },
   {
    "tag": "ce-20261216-1000-clickpen",
    "video": "hsJZNANQFfU",
    "rewritten": false,
    "ripe": false,
-   "pct": 0,
-   "views": 0
+   "pct": 100.66999999999999,
+   "views": 2
   },
   {
    "tag": "ce-20261214-1803-discbrake",
@@ -76,7 +76,7 @@
   },
   {
    "tag": "ce-20261216-1005-spraycan",
-   "video": "pOLEIsX30bI",
+   "video": "TO7fwN5kb6Y",
    "rewritten": false,
    "ripe": false,
    "pct": 0,
@@ -84,7 +84,15 @@
   },
   {
    "tag": "ce-20261216-1020-pressurecooker",
-   "video": "gWbE0ZByZIk",
+   "video": "yRr-bI0xP-g",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261214-1807-cuckooclock",
+   "video": "39SEB7BomZ0",
    "rewritten": false,
    "ripe": false,
    "pct": 0,
@@ -92,7 +100,7 @@
   }
  ],
  "ripe_rewritten": 0,
- "ripe_old": 6,
+ "ripe_old": 7,
  "needed": 3,
  "verdict": "not yet: 0 of 3 rewritten-hook Shorts are 48 h old"
 }
