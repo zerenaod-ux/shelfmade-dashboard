@@ -48,7 +48,7 @@ def ask(path, say, act):
                                                                   {'text': ASK.format(say=say, act=act)}]}],
                        'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
     last = ''
-    for model in ('gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'):
+    for model in ('gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-flash-lite-latest'):   # 2.5 and 2.0 answer 404 (retired)
         for key in keys:
             for attempt in range(2):
                 try:
@@ -61,7 +61,9 @@ def ask(path, say, act):
                 except Exception as e:
                     last = '%s %s' % (model, str(e)[:80])
                     if '404' in str(e): break          # retired model: next model, not another try
-                    time.sleep(3 * (attempt + 1))
+                    # 2026-12-21 test run 50805242858: after 7 stills every call got 429 (per-minute limit) and 17 of 24
+                    # stills went unchecked. A 429 is a per-minute limit: wait it out instead of giving up.
+                    time.sleep(65 if '429' in str(e) else 3 * (attempt + 1))
             if last.startswith(model) and '404' in last: break
     return {'ok': True, 'missing': '', 'skipped': 'vision check unavailable: ' + last}   # never block the day on the checker
 
@@ -118,7 +120,8 @@ def pick(story_p, stills, report_p, new_dir):
         name = still.rsplit('_', 1)[0]
         for s in range(3):
             p = Path(new_dir) / f'{name}_{s}.png'
-            if p.is_file() and ask(p, r['say'], r['act'])['ok']:
+            v = ask(p, r['say'], r['act']) if p.is_file() else {'ok': False}
+            if v['ok'] and not v.get('skipped'):   # 2026-12-21: a skipped check is not a pass (a24 'fixed' to another pink donut)
                 shutil.copy(p, Path(stills) / f'{still}.png'); fixed[still] = f'seed {s}'; break
         if still not in fixed:   # still wrong: show the previous line's picture instead of a contradicting one
             i = order.index(still); prev = next((order[k] for k in range(i - 1, -1, -1) if order[k] != still), 'master_0')

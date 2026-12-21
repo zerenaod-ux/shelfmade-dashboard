@@ -55,6 +55,8 @@ STORIES = [
        ('And now he was even later.', 'Both stand side by side facing the camera with flat faces: Leo holds the milk carton and the car keys, Mia holds her mug. The fridge door is open. ' + D, 'pull')]),
 
     # Pattern P2 "can't decide on a simple choice" (source: 10.3M-view kids animation Short)
+    # 2026-12-21: punchline acts spell out the plain donut (no frosting, no sprinkles) and whose hands hold the box: two builds
+    # drew Leo with the PINK donut on 'Plain.' and Leo holding the box on "Mia's arms started to shake".
     S('v-donut', 'Ten Minutes to Choose One Donut \U0001F369 | Leo & Mia', 'a bakery shop window', 'mustard-yellow hoodie and jeans', 'pink cardigan',
       'A cozy bakery with warm light. Leo and Mia stand side by side facing the camera, waist-up, behind a low glass display case full of colorful donuts: '
       'pink frosted, chocolate, rainbow sprinkles and plain glazed. Mia holds a small purse.',
@@ -77,13 +79,13 @@ STORIES = [
        ('Leo looked at every single one.', 'Leo leans over the open donut box Mia holds, squinting, one finger on his chin.', 'pushleo'),
        ('He sniffed the chocolate one. Twice.', 'Leo sniffs a chocolate donut in the open box with his eyes closed. Mia holds the box with a tight, patient smile.', 'faces'),
        ('Again.', 'Leo still squints over the open donut box, now on tiptoe. Mia\'s smile freezes, holding the box.', 'still'),
-       ('Mia\'s arms started to shake.', 'Mia holds the heavy open donut box with shaking arms and a strained face. Leo still hovers one hand over the donuts, undecided.', 'pushmia'),
+       ('Mia\'s arms started to shake.', 'Mia alone holds the heavy open pink donut box in both of her own hands, her arms shaking, a strained face. Leo holds nothing: his empty hand only hovers over the donuts, undecided.', 'pushmia'),
        ('Finally, he chose.', 'Leo lifts one donut out of the open box with great ceremony, eyes closed, proud. Mia holds the box, relieved.', 'push'),
-       ('Plain. The same one as always.', 'Leo holds up a plain glazed donut and beams. Mia stares at it with her jaw dropped, holding the open box of colorful donuts.', 'pushleo'),
-       ('Mia took the sprinkles one.', 'Mia bites a rainbow sprinkle donut, very satisfied, holding the open box. Leo happily bites his plain glazed donut.', 'faces'),
-       ('Leo stopped chewing.', 'Leo freezes mid-chew and stares at Mia\'s sprinkle donut with longing eyes, holding his bitten plain donut. Mia chews happily, holding the box.', 'pushleo'),
-       ('"Next time," he said. "Sprinkles."', 'Leo raises one finger with a serious promise face, holding his bitten plain donut. Mia rolls her eyes, smiling, holding the open box.', 'faces'),
-       ('He has said that for six years.', 'Both stand side by side facing the camera: Leo smiles holding his plain donut, Mia gives the camera a flat knowing look, holding the open box.', 'pull')]),
+       ('Plain. The same one as always.', 'Leo holds up a plain golden-brown glazed donut with no frosting and no sprinkles and beams. Mia stares at it with her jaw dropped, holding the open pink box of colorful donuts.', 'pushleo'),
+       ('Mia took the sprinkles one.', 'Mia bites a pink-frosted donut covered in rainbow sprinkles, very satisfied, holding the open pink box. Leo happily bites a plain golden-brown glazed donut with no frosting and no sprinkles.', 'faces'),
+       ('Leo stopped chewing.', 'Leo freezes mid-chew and stares at Mia\'s pink sprinkle donut with longing eyes; in his own hand he holds his bitten a plain golden-brown glazed donut with no frosting and no sprinkles. Mia chews happily, holding the pink box.', 'pushleo'),
+       ('"Next time," he said. "Sprinkles."', 'Leo raises one finger with a serious promise face, holding his bitten a plain golden-brown glazed donut with no frosting and no sprinkles. Mia rolls her eyes, smiling, holding the open pink box.', 'faces'),
+       ('He has said that for six years.', 'Both stand side by side facing the camera: Leo smiles holding a plain golden-brown glazed donut with no frosting and no sprinkles, Mia gives the camera a flat knowing look, holding the open pink box. No words or letters anywhere in the picture.', 'pull')]),
 
     # Pattern P3 "the calm friend in the middle of chaos", with a role swap twist (source: 8.1M-view Short)
     S('v-spider', 'Mia Fears Nothing. Almost Nothing \U0001F577\uFE0F | Leo & Mia', 'a living room sofa', 'blue pajamas', 'teal sweater and jeans',
