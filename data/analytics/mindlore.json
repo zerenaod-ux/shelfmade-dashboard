@@ -2,7 +2,7 @@
  "brand": "mindlore",
  "channel": "MindLore",
  "subscribers": "17",
- "collected": "2026-12-20",
+ "collected": "2026-12-21",
  "note": "",
  "videos": [
   {
@@ -17,7 +17,7 @@
    "avgSeconds": 13,
    "avgPercent": 34.94,
    "subsGained": 0,
-   "engagedPct": 62.8
+   "engagedPct": 62.7
   },
   {
    "id": "6tz6Hvcipk0",
@@ -53,13 +53,13 @@
    "published": "2026-12-18T03:02:23Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 763,
+   "views": 765,
    "likes": 8,
    "comments": 1,
-   "avgSeconds": 13,
-   "avgPercent": 38.93,
+   "avgSeconds": 14,
+   "avgPercent": 41.79,
    "subsGained": 0,
-   "engagedPct": 63.7
+   "engagedPct": 64.3
   },
   {
    "id": "hN9cvYeSi48",
@@ -67,13 +67,13 @@
    "published": "2026-12-17T03:01:52Z",
    "duration": "PT33S",
    "privacy": "public",
-   "views": 494,
+   "views": 497,
    "likes": 6,
    "comments": 1,
    "avgSeconds": 13,
-   "avgPercent": 42.1,
+   "avgPercent": 41.54,
    "subsGained": 1,
-   "engagedPct": 51.4
+   "engagedPct": 51.5
   },
   {
    "id": "tuC3lDUYUH4",
@@ -85,9 +85,19 @@
    "likes": 6,
    "comments": 1,
    "avgSeconds": 11,
-   "avgPercent": 73.38,
+   "avgPercent": 72.38,
    "subsGained": 1,
-   "engagedPct": 24.6
+   "engagedPct": 24.7
+  },
+  {
+   "id": "BgwkAyrdU8E",
+   "title": "Why You Eat More With Friends \ud83c\udf55",
+   "published": "2026-12-20T23:03:28Z",
+   "duration": "PT37S",
+   "privacy": "public",
+   "views": 470,
+   "likes": 9,
+   "comments": 0
   },
   {
    "id": "r5LKEo0UVXw",
@@ -95,9 +105,13 @@
    "published": "2026-12-19T03:02:19Z",
    "duration": "PT32S",
    "privacy": "public",
-   "views": 425,
+   "views": 435,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 13,
+   "avgPercent": 40.99,
+   "subsGained": 0,
+   "engagedPct": 33.2
   },
   {
    "id": "uOqGecmhSTs",
@@ -128,6 +142,16 @@
    "engagedPct": 26.5
   },
   {
+   "id": "HbhR_5X_RLM",
+   "title": "Why You Stay Awake When Exhausted \ud83c\udf19",
+   "published": "2026-12-20T03:00:30Z",
+   "duration": "PT33S",
+   "privacy": "public",
+   "views": 315,
+   "likes": 2,
+   "comments": 1
+  },
+  {
    "id": "TbWW3mHgwVQ",
    "title": "The Principles Of Psychology",
    "published": "2026-10-20T19:44:13Z",
@@ -142,6 +166,16 @@
    "engagedPct": 29.2
   },
   {
+   "id": "cIv4CPHRfSo",
+   "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
+   "published": "2026-12-21T03:00:35Z",
+   "duration": "PT35S",
+   "privacy": "public",
+   "views": 304,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "I7-W0BvJbsw",
    "title": "Why Direct Glares Make Cheeks Warm \ud83d\ude33",
    "published": "2026-12-10T03:02:20Z",
@@ -154,16 +188,6 @@
    "avgPercent": 28.84,
    "subsGained": 0,
    "engagedPct": 38.0
-  },
-  {
-   "id": "HbhR_5X_RLM",
-   "title": "Why You Stay Awake When Exhausted \ud83c\udf19",
-   "published": "2026-12-20T03:00:30Z",
-   "duration": "PT33S",
-   "privacy": "public",
-   "views": 261,
-   "likes": 2,
-   "comments": 0
   },
   {
    "id": "YXhEij7lpgo",
@@ -191,7 +215,7 @@
    "avgSeconds": 22,
    "avgPercent": 31.480000000000004,
    "subsGained": 0,
-   "engagedPct": 61.5
+   "engagedPct": 61.3
   },
   {
    "id": "THxILKUHd50",
@@ -248,6 +272,20 @@
    "avgPercent": 46.86,
    "subsGained": 1,
    "engagedPct": 42.6
+  },
+  {
+   "id": "fDa1hXcortA",
+   "title": "Why You Avoid What You Love \ud83c\udfa8",
+   "published": "2026-12-18T23:00:24Z",
+   "duration": "PT34S",
+   "privacy": "public",
+   "views": 121,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 25,
+   "avgPercent": 75.81,
+   "subsGained": 0,
+   "engagedPct": 34.4
   },
   {
    "id": "9WzReCi_1lc",
@@ -320,16 +358,6 @@
    "engagedPct": 22.0
   },
   {
-   "id": "fDa1hXcortA",
-   "title": "Why You Avoid What You Love \ud83c\udfa8",
-   "published": "2026-12-18T23:00:24Z",
-   "duration": "PT34S",
-   "privacy": "public",
-   "views": 108,
-   "likes": 1,
-   "comments": 1
-  },
-  {
    "id": "JRQqIm2kxkM",
    "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
    "published": "2026-12-14T18:06:51Z",
@@ -341,7 +369,7 @@
    "avgSeconds": 10,
    "avgPercent": 62.12,
    "subsGained": 0,
-   "engagedPct": 22.4
+   "engagedPct": 22.2
   },
   {
    "id": "5VsGb5G4mYA",
@@ -358,6 +386,20 @@
    "engagedPct": 48.1
   },
   {
+   "id": "UKeLPRRr2Gg",
+   "title": "Why You Can't Tick \ud83e\udd10",
+   "published": "2026-12-13T23:02:40Z",
+   "duration": "PT1M2S",
+   "privacy": "public",
+   "views": 101,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 12,
+   "avgPercent": 20.96,
+   "subsGained": 0,
+   "engagedPct": 50.5
+  },
+  {
    "id": "j1NIT56Mo8w",
    "title": "Why Waiting Feels Slower \u23f3",
    "published": "2026-12-05T23:02:12Z",
@@ -372,20 +414,6 @@
    "engagedPct": 52.0
   },
   {
-   "id": "UKeLPRRr2Gg",
-   "title": "Why You Can't Tick \ud83e\udd10",
-   "published": "2026-12-13T23:02:40Z",
-   "duration": "PT1M2S",
-   "privacy": "public",
-   "views": 99,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 20.96,
-   "subsGained": 0,
-   "engagedPct": 50.5
-  },
-  {
    "id": "V8InsNplcoc",
    "title": "Why do you dream about falling? | Sigmund Freud",
    "published": "2026-11-10T00:00:03Z",
@@ -398,6 +426,20 @@
    "avgPercent": 22.38,
    "subsGained": 0,
    "engagedPct": 28.1
+  },
+  {
+   "id": "zC6Ji_p63kI",
+   "title": "Why You Forget Room Purpose \ud83d\udeaa",
+   "published": "2026-12-08T03:01:46Z",
+   "duration": "PT51S",
+   "privacy": "public",
+   "views": 95,
+   "likes": 2,
+   "comments": 1,
+   "avgSeconds": 24,
+   "avgPercent": 48.49,
+   "subsGained": 0,
+   "engagedPct": 42.1
   },
   {
    "id": "E1K-cmyQVMA",
@@ -453,7 +495,7 @@
    "avgSeconds": 18,
    "avgPercent": 49.05,
    "subsGained": 0,
-   "engagedPct": 30.8
+   "engagedPct": 28.6
   },
   {
    "id": "leCHsYO2yWM",
@@ -578,20 +620,6 @@
    "engagedPct": 24.3
   },
   {
-   "id": "md9q--G7er8",
-   "title": "Why Wolves Chase Each Other \ud83e\udd14",
-   "published": "2026-11-21T23:01:52Z",
-   "duration": "PT55S",
-   "privacy": "public",
-   "views": 63,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 17,
-   "avgPercent": 31.75,
-   "subsGained": 0,
-   "engagedPct": 31.7
-  },
-  {
    "id": "X9Z1e8QV6PQ",
    "title": "Why Silence Heals Your Brain",
    "published": "2026-11-11T03:02:00Z",
@@ -600,10 +628,24 @@
    "views": 63,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 27,
-   "avgPercent": 41.91,
+   "avgSeconds": 31,
+   "avgPercent": 46.98,
    "subsGained": 0,
-   "engagedPct": 51.7
+   "engagedPct": 50.8
+  },
+  {
+   "id": "mFEk4odtwLg",
+   "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
+   "published": "2026-12-19T03:00:02Z",
+   "duration": "PT33S",
+   "privacy": "public",
+   "views": 62,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 19,
+   "avgPercent": 59.27,
+   "subsGained": 0,
+   "engagedPct": 37.0
   },
   {
    "id": "70hQFkZl71o",
@@ -634,6 +676,20 @@
    "engagedPct": 29.5
   },
   {
+   "id": "j1B3iRBBZZY",
+   "title": "The Theory Of The Leisure Class",
+   "published": "2026-10-22T01:12:07Z",
+   "duration": "PT46S",
+   "privacy": "public",
+   "views": 59,
+   "likes": 1,
+   "comments": 0,
+   "avgSeconds": 24,
+   "avgPercent": 53.21,
+   "subsGained": 1,
+   "engagedPct": 51.7
+  },
+  {
    "id": "xPmE_Y7DFjI",
    "title": "The Expression Of The Emotions",
    "published": "2026-10-23T04:21:54Z",
@@ -646,20 +702,6 @@
    "avgPercent": 41.58,
    "subsGained": 1,
    "engagedPct": 56.9
-  },
-  {
-   "id": "j1B3iRBBZZY",
-   "title": "The Theory Of The Leisure Class",
-   "published": "2026-10-22T01:12:07Z",
-   "duration": "PT46S",
-   "privacy": "public",
-   "views": 58,
-   "likes": 1,
-   "comments": 0,
-   "avgSeconds": 24,
-   "avgPercent": 53.21,
-   "subsGained": 1,
-   "engagedPct": 51.7
   },
   {
    "id": "uMGBg4McEfU",
@@ -716,16 +758,6 @@
    "avgPercent": 32.74,
    "subsGained": 0,
    "engagedPct": 59.1
-  },
-  {
-   "id": "mFEk4odtwLg",
-   "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
-   "published": "2026-12-19T03:00:02Z",
-   "duration": "PT33S",
-   "privacy": "public",
-   "views": 55,
-   "likes": 1,
-   "comments": 1
   },
   {
    "id": "_l6TVDbYKnE",
@@ -792,20 +824,6 @@
    "avgPercent": 44.36,
    "subsGained": 0,
    "engagedPct": 46.2
-  },
-  {
-   "id": "3ULgPsJpiV0",
-   "title": "Why Mimicry Builds Your Tribe \ud83e\udd1d",
-   "published": "2026-12-08T23:03:21Z",
-   "duration": "PT1M2S",
-   "privacy": "public",
-   "views": 51,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 18,
-   "avgPercent": 29.93,
-   "subsGained": 0,
-   "engagedPct": 37.3
   },
   {
    "id": "QX32htUsT_w",
@@ -906,6 +924,20 @@
    "engagedPct": 100.0
   },
   {
+   "id": "acDC59ifHBA",
+   "title": "Why Your Goals Drive You Forward \ud83d\ude80",
+   "published": "2026-12-07T23:03:02Z",
+   "duration": "PT59S",
+   "privacy": "public",
+   "views": 43,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 23,
+   "avgPercent": 40.06,
+   "subsGained": 0,
+   "engagedPct": 35.7
+  },
+  {
    "id": "MTXe8IAf__g",
    "title": "Why a deadline makes your stomach knot",
    "published": "2026-11-09T18:02:22Z",
@@ -976,6 +1008,20 @@
    "engagedPct": 25.0
   },
   {
+   "id": "xlBpcfuR69U",
+   "title": "Crowds trigger ancient survival alarms",
+   "published": "2026-11-11T18:05:09Z",
+   "duration": "PT1M",
+   "privacy": "public",
+   "views": 38,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 28,
+   "avgPercent": 47.88,
+   "subsGained": 0,
+   "engagedPct": 41.7
+  },
+  {
    "id": "tYBOS4KWpIg",
    "title": "Why Hugs Heal Your Brain \ud83e\udd17",
    "published": "2026-12-06T18:04:19Z",
@@ -1004,20 +1050,6 @@
    "engagedPct": 55.6
   },
   {
-   "id": "xlBpcfuR69U",
-   "title": "Crowds trigger ancient survival alarms",
-   "published": "2026-11-11T18:05:09Z",
-   "duration": "PT1M",
-   "privacy": "public",
-   "views": 36,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 28,
-   "avgPercent": 47.88,
-   "subsGained": 0,
-   "engagedPct": 41.7
-  },
-  {
    "id": "fpl-ZNdJENw",
    "title": "Do you truly know yourself?",
    "published": "2026-06-16T19:45:14Z",
@@ -1044,6 +1076,20 @@
    "avgPercent": 71.11,
    "subsGained": 0,
    "engagedPct": 100.0
+  },
+  {
+   "id": "jOEdfTNOhvc",
+   "title": "Why First Impressions Decide Fast \u26a1",
+   "published": "2026-12-07T18:06:13Z",
+   "duration": "PT52S",
+   "privacy": "public",
+   "views": 33,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 32,
+   "avgPercent": 62.88,
+   "subsGained": 0,
+   "engagedPct": 48.5
   },
   {
    "id": "7zNAsTDT2p0",
@@ -1238,18 +1284,18 @@
    "engagedPct": 50.0
   },
   {
-   "id": "EjL5HV6eh3E",
-   "title": "Why Loneliness Feels Real \ud83d\ude14",
-   "published": "2026-12-09T03:02:18Z",
-   "duration": "PT57S",
+   "id": "YG8unHg5xWw",
+   "title": "Psychology: Briefer Course \u00b7 Observation and interpretation \u00b7 Reading 4",
+   "published": "2026-11-02T00:00:18Z",
+   "duration": "PT5M29S",
    "privacy": "public",
    "views": 27,
    "likes": 1,
-   "comments": 1,
-   "avgSeconds": 23,
-   "avgPercent": 41.23,
-   "subsGained": 1,
-   "engagedPct": 33.3
+   "comments": 0,
+   "avgSeconds": 12,
+   "avgPercent": 3.84,
+   "subsGained": 2,
+   "engagedPct": 38.5
   },
   {
    "id": "EzKs0ef9QYY",
@@ -1264,20 +1310,6 @@
    "avgPercent": 25.4,
    "subsGained": 0,
    "engagedPct": 53.8
-  },
-  {
-   "id": "YG8unHg5xWw",
-   "title": "Psychology: Briefer Course \u00b7 Observation and interpretation \u00b7 Reading 4",
-   "published": "2026-11-02T00:00:18Z",
-   "duration": "PT5M29S",
-   "privacy": "public",
-   "views": 26,
-   "likes": 1,
-   "comments": 0,
-   "avgSeconds": 12,
-   "avgPercent": 3.84,
-   "subsGained": 2,
-   "engagedPct": 38.5
   },
   {
    "id": "-FD8LOO2XG4",
@@ -1305,35 +1337,7 @@
    "avgSeconds": 39,
    "avgPercent": 78.12,
    "subsGained": 0,
-   "engagedPct": 37.5
-  },
-  {
-   "id": "ZxFKXhCEx_c",
-   "title": "Why Dolphins Flip When Happy \ud83d\ude04",
-   "published": "2026-11-21T18:03:51Z",
-   "duration": "PT1M8S",
-   "privacy": "public",
-   "views": 25,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 17,
-   "avgPercent": 25.730000000000004,
-   "subsGained": 0,
-   "engagedPct": 20.0
-  },
-  {
-   "id": "vf5N9t4z-x0",
-   "title": "The part of Psychology nobody mentions.",
-   "published": "2026-11-05T03:01:46Z",
-   "duration": "PT1M4S",
-   "privacy": "public",
-   "views": 25,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 20,
-   "avgPercent": 32.74,
-   "subsGained": 0,
-   "engagedPct": 56.0
+   "engagedPct": 42.9
   },
   {
    "id": "jcbv6oWRsSk",
@@ -1445,7 +1449,7 @@
    "avgSeconds": 287,
    "avgPercent": 58.440000000000005,
    "subsGained": 0,
-   "engagedPct": 41.2
+   "engagedPct": 43.8
   },
   {
    "id": "9yF9rKW9KlU",
@@ -1515,7 +1519,7 @@
    "avgSeconds": 46,
    "avgPercent": 96.94,
    "subsGained": 0,
-   "engagedPct": 31.8
+   "engagedPct": 30.4
   },
   {
    "id": "GUUj1ASdeLg",
@@ -1553,7 +1557,7 @@
    "avgSeconds": 154,
    "avgPercent": 89.61,
    "subsGained": 0,
-   "engagedPct": 50.0
+   "engagedPct": 57.1
   },
   {
    "id": "z9hWcaXaosE",
@@ -1594,20 +1598,6 @@
    "engagedPct": 33.3
   },
   {
-   "id": "xGaGRBalAvQ",
-   "title": "Can psychology boost industry efficiency?",
-   "published": "2026-11-05T18:04:28Z",
-   "duration": "PT1M1S",
-   "privacy": "public",
-   "views": 21,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 72,
-   "avgPercent": 118.09,
-   "subsGained": 0,
-   "engagedPct": 38.1
-  },
-  {
    "id": "UAe6oPKqTX0",
    "title": "Psychology and Industrial Efficiency \u00b7 From laboratory to task \u00b7 Reading 5",
    "published": "2026-10-27T01:08:55Z",
@@ -1634,6 +1624,20 @@
    "avgPercent": 21.9,
    "subsGained": 0,
    "engagedPct": 52.4
+  },
+  {
+   "id": "zqBNuIFyTpU",
+   "title": "Why Your Face Freezes On Surprise",
+   "published": "2026-11-17T23:04:12Z",
+   "duration": "PT1M7S",
+   "privacy": "public",
+   "views": 19,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 25,
+   "avgPercent": 38.64,
+   "subsGained": 0,
+   "engagedPct": 36.8
   },
   {
    "id": "ivGIglijofs",
@@ -1690,6 +1694,20 @@
    "avgPercent": 36.35,
    "subsGained": 0,
    "engagedPct": 55.6
+  },
+  {
+   "id": "0-d5ZC_tONQ",
+   "title": "What Your Sudden Laughter Reveals About Brain",
+   "published": "2026-11-17T03:01:31Z",
+   "duration": "PT58S",
+   "privacy": "public",
+   "views": 18,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 13,
+   "avgPercent": 23.65,
+   "subsGained": 0,
+   "engagedPct": 50.0
   },
   {
    "id": "yza63zQvJqI",
@@ -1770,10 +1788,10 @@
    "views": 17,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 21.57,
+   "avgSeconds": 11,
+   "avgPercent": 19.98,
    "subsGained": 0,
-   "engagedPct": 50.0
+   "engagedPct": 52.9
   },
   {
    "id": "Kjx5KmP1s7w",
@@ -1975,11 +1993,7 @@
    "privacy": "public",
    "views": 14,
    "likes": 1,
-   "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 0
   },
   {
    "id": "Z5ifzR5nOV0",
@@ -2015,13 +2029,13 @@
    "published": "2026-12-17T00:00:23Z",
    "duration": "PT8M35S",
    "privacy": "public",
-   "views": 11,
+   "views": 12,
    "likes": 1,
    "comments": 1,
    "avgSeconds": 102,
    "avgPercent": 19.85,
    "subsGained": 0,
-   "engagedPct": 70.0
+   "engagedPct": 63.6
   },
   {
    "id": "D2NH7kCZ1ac",
@@ -2314,6 +2328,20 @@
    "engagedPct": 33.3
   },
   {
+   "id": "vcqR_YZVpvg",
+   "title": "Why Kids Love Surprising Endings",
+   "published": "2026-11-17T18:05:09Z",
+   "duration": "PT1M6S",
+   "privacy": "public",
+   "views": 5,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 22,
+   "avgPercent": 33.57,
+   "subsGained": 0,
+   "engagedPct": 60.0
+  },
+  {
    "id": "CKZhAbMI7Ek",
    "title": "What your daily habits were really built from | William James",
    "published": "2026-11-11T00:00:15Z",
@@ -2468,6 +2496,16 @@
    "engagedPct": 100.0
   },
   {
+   "id": "P8P40XX9vbk",
+   "title": "Why do you jump to conclusions so quickly? | John Dewey",
+   "published": "2026-12-20T00:00:17Z",
+   "duration": "PT8M35S",
+   "privacy": "public",
+   "views": 3,
+   "likes": 0,
+   "comments": 1
+  },
+  {
    "id": "Nl1SAPaJEuY",
    "title": "Are children's dreams really simpler than ours? | Freud",
    "published": "2026-11-10T00:00:05Z",
@@ -2554,16 +2592,6 @@
    "duration": "PT2M58S",
    "privacy": "public",
    "views": 3,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "P8P40XX9vbk",
-   "title": "Why do you jump to conclusions so quickly? | John Dewey",
-   "published": "2026-12-20T00:00:17Z",
-   "duration": "PT8M35S",
-   "privacy": "public",
-   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -2704,6 +2732,26 @@
    "comments": 0
   },
   {
+   "id": "IHmTAQdIfB0",
+   "title": "Why You Wake Up At 3am \ud83c\udf19",
+   "published": "2026-12-20T20:39:49Z",
+   "duration": "PT36S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "dn5B0OhvauA",
+   "title": "Why Your Mind Races In Silence \ud83e\udd10",
+   "published": "2026-12-20T20:39:46Z",
+   "duration": "PT35S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "ErzgjLFlQaY",
    "title": "Why Entering A Room Makes You Hesitate \ud83d\udeaa",
    "published": "2026-12-20T13:45:24Z",
@@ -2787,16 +2835,6 @@
    "id": "oEm2lGIiHcs",
    "title": "Why You Copy People Around You \ud83d\udc65",
    "published": "2026-12-19T15:32:31Z",
-   "duration": "PT35S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "cIv4CPHRfSo",
-   "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
-   "published": "2026-12-19T15:32:28Z",
    "duration": "PT35S",
    "privacy": "private",
    "views": 0,
@@ -2964,16 +3002,6 @@
    "comments": 2
   },
   {
-   "id": "E7C0S1zqKl0",
-   "title": "Why We Repeat Meaningless Habits \ud83e\udd14",
-   "published": "2026-12-09T17:33:42Z",
-   "duration": "PT8M35S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "jHbN7cb0rqA",
    "title": "Why You Trust Unresearched Opinions \ud83e\udd14",
    "published": "2026-12-06T04:45:26Z",
@@ -3021,11 +3049,7 @@
    "privacy": "public",
    "views": 0,
    "likes": 0,
-   "comments": 2,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": null
+   "comments": 2
   },
   {
    "id": "yuzFRnMY8zM",
@@ -3078,16 +3102,6 @@
    "comments": 0
   },
   {
-   "id": "jJFrEF7iTvA",
-   "title": "Why do you make bad split second decisions under pressure? | M\u00fcnsterberg",
-   "published": "2026-11-21T19:16:36Z",
-   "duration": "PT7M13S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "FIMRv-bdI5k",
    "title": "Your ability to focus is a trainable muscle \u2014 here's how \ud83c\udfaf",
    "published": "2026-06-26T02:31:24Z",
@@ -3095,11 +3109,7 @@
    "privacy": "private",
    "views": 0,
    "likes": 0,
-   "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": null
+   "comments": 0
   },
   {
    "id": "I2T4IFkCqyc",
