@@ -160,6 +160,38 @@ def grammar(script, ask, changed, log):
         if new != old: s['say'] = new; changed.append({'check': 'grammar', 'room': i + 1, 'was': old, 'now': new, 'by': 'local'})
 
 
+# 4. drawing matches its label (2026-12-20 ~7:15 PM CT): series test 50704790126 drew a SHIELD labelled "Anchor" and a KEY
+# labelled "Door". When the label is a common object we have an emoji for and the drawn icon is something else, draw the label.
+EMOJI = {'anchor': '⚓', 'door': '🚪', 'key': '🔑', 'candle': '🕯️', 'clock': '⏰', 'coin': '🪙', 'money': '💰', 'book': '📖',
+         'phone': '📱', 'heart': '❤️', 'brain': '🧠', 'mind': '🧠', 'rocket': '🚀', 'tree': '🌳', 'seed': '🌱', 'sun': '☀️',
+         'moon': '🌙', 'fire': '🔥', 'water': '💧', 'mountain': '⛰️', 'ship': '⛵', 'boat': '⛵', 'sword': '⚔️', 'crown': '👑',
+         'lamp': '💡', 'bulb': '💡', 'idea': '💡', 'map': '🗺️', 'compass': '🧭', 'hourglass': '⏳', 'time': '⏳', 'scale': '⚖️',
+         'mirror': '🪞', 'ladder': '🪜', 'bridge': '🌉', 'house': '🏠', 'home': '🏠', 'castle': '🏰', 'net': '🥅', 'bell': '🔔',
+         'letter': '✉️', 'pen': '🖊️', 'scroll': '📜', 'gift': '🎁', 'trophy': '🏆', 'medal': '🏅', 'chain': '⛓️', 'lock': '🔒',
+         'shield': '🛡️', 'target': '🎯', 'storm': '⛈️', 'rain': '🌧️', 'umbrella': '☂️', 'snail': '🐌', 'turtle': '🐢',
+         'wallet': '👛', 'battery': '🔋', 'magnet': '🧲', 'flag': '🚩', 'calendar': '📅', 'mask': '🎭', 'eye': '👁️', 'ear': '👂'}
+
+
+def fix_icons(script, changed):
+    try:
+        import wb_emoji
+        ok = lambda ch: wb_emoji.available() and wb_emoji.icon(ch)
+    except Exception:
+        ok = lambda ch: True
+    for i, p in enumerate(script.get('panels') or []):
+        for s in p.get('sentences') or []:
+            it = s.get('item')
+            if not isinstance(it, dict) or it.get('kind') != 'icon': continue
+            lab = str(it.get('label') or '').strip().lower().rstrip('s') if len(str(it.get('label') or '')) > 3 else str(it.get('label') or '').strip().lower()
+            want = EMOJI.get(lab) or EMOJI.get(str(it.get('label') or '').strip().lower())
+            name = str(it.get('name') or '')
+            drawn = name.split(':', 1)[1] if name.startswith('emoji:') else name
+            if not want or drawn in (want, lab) or name == 'emoji:' + want: continue
+            if not ok(want): continue
+            changed.append({'check': 'icon', 'room': i + 1, 'label': it.get('label'), 'was': name, 'now': 'emoji:' + want})
+            it['name'] = 'emoji:' + want
+
+
 SMALL = set('a an and as at but by for in nor of on or the to vs via with from into than'.split())
 
 
@@ -184,6 +216,8 @@ def check(script, ask=None):
     except Exception as e: log.append('room titles: ' + str(e)[:120])
     try: cut_filler(script, changed)
     except Exception as e: log.append('filler: ' + str(e)[:120])
+    try: fix_icons(script, changed)
+    except Exception as e: log.append('icons: ' + str(e)[:120])
     try: grammar(script, ask, changed, log)
     except Exception as e: log.append('grammar: ' + str(e)[:120])
     try:

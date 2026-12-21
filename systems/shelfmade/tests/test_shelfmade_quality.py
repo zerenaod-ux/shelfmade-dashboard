@@ -65,3 +65,12 @@ def test_label_kept_whole_and_possessive_matches():
 def test_title_case():
     assert q.title_case('Aurelius: Master your thoughts instead of the world 🛡️') == 'Aurelius: Master Your Thoughts Instead of the World 🛡️'
     assert q.title_case('Seneca: Time Is Life') == 'Seneca: Time Is Life'
+
+
+def test_icon_follows_label():
+    s = {'title': 'A: B', 'panels': [{'title': 'The Anchor', 'sentences': [
+        {'say': 'Drop this steel anchor in your mind.', 'item': {'kind': 'icon', 'name': 'shield', 'label': 'Anchor', 'anchor': 'anchor'}},
+        {'say': 'Storms crash while you stay calm.', 'item': {'kind': 'icon', 'name': 'storm', 'label': 'Storm', 'anchor': 'Storms'}}]}]}
+    q.check(s)
+    its = [x['item'] for x in s['panels'][0]['sentences']]
+    assert its[0]['name'] == 'emoji:⚓' and its[1]['name'] == 'storm'
