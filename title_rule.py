@@ -6,7 +6,12 @@ import json, re
 
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿⭐⭕⌚-⏿]')
 RULE = ('The title must start with "How" or "Why", be 4 to 8 words, plain everyday words, true to the video, no question mark, no hashtags, '
-        'no quotes, no author or book tag, and end with exactly ONE fitting emoji. Examples: "How Habits Really Form 🤔", "Why Your Stomach Knots Up 😬".')
+        'no quotes, no author or book tag, and end with exactly ONE fitting emoji. Examples: "How Habits Really Form 🤔", "Why Your Stomach Knots Up 😬". '
+        # 2026-12-20 10:20 PM CT: the writer dropped small words and verbs to fit the word count. Measured on the Doodles bookings of
+        # Dec 20 (7 titles): 3 were broken English ("Why The Sunset Photo Ruined", "How to Find Missing Puzzle Piece",
+        # "How to Make Pancakes Without Recipe"). Two were corrected on YouTube by hand (gh723, gh707); this line stops new ones.
+        'It must be correct, natural English a native speaker would say: keep the small words (a, the, his, her) and a real verb. '
+        'Good: "Why His Sunset Selfie Went Wrong". Bad: "Why The Sunset Photo Ruined", "How to Find Missing Puzzle Piece".')
 SERIES = ' | Leo & Mia'
 # SHELFMADE_NAME (2026-12-12, channel data): every top ShelfMade video named the book or author (Studies In Pessimism 415 views,
 # Know Your Enemy 138, The Art of War 106), while generic How/Why titles on ShelfMade sat near 10 views. ShelfMade titles lead with the name.

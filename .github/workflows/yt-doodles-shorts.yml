@@ -26,6 +26,8 @@ on:
       verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
       park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
       covers: {description: 'variety guard: all = give every future booking without one a cover that differs from the last covers; or post ids. Read back from YouTube', default: ''}
+      # 2026-12-20 10:20 PM CT: added (ShelfMade had it, Doodles did not) to correct broken booked titles, first use gh723 and gh707.
+      retitle: {description: 'correct a booked title on YouTube: gh723-dd=New Title (several: split with |). Read back from YouTube', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-doodles-shorts, cancel-in-progress: false}
 jobs:
@@ -50,6 +52,7 @@ jobs:
           LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '1' }}
           PARK: ${{ inputs.park || '' }}
           COVERS: ${{ inputs.covers || '' }}
+          RETITLE: ${{ inputs.retitle || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: doodles
         run: python3 tools/yt_direct.py
