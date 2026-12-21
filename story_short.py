@@ -205,6 +205,19 @@ def one(llm_call):
                  'Each part tells a DIFFERENT real study or angle on the same idea. %s\n') % (
             part, part, (' and the series name must be exactly "%s"' % h['items'][-1].get('series_name')) if part > 1 and h['items'][-1].get('series_name') else '',
             ('The sentence before the end gives the answer in NEW words and reuses one or two key words of the first sentence. Then the very last sentence is exactly "Part %d is next on MindLore." (not counted in the word limit)' % (part + 1)) if part < 3 else 'Close the series: the last sentence ties all three parts together.')
+        # 2026-12-20 8 PM CT: test Part 1s scored about 6/10 (two pivot lines back to back, stock loop endings, generic series
+        # names). One worked 10/10 example teaches the shape better than more rules. The study in it is real (Freedman and Fraser,
+        # 1966, Journal of Personality and Social Psychology: 76% vs 17% agreed to the big lawn sign). Never copy its words.
+        base += ('\nSERIES SHAPE (STRICT): the series name is SPECIFIC to this idea (like "The Tiny Yes Trap", never "Mind Secrets" or '
+                 '"Psychology Facts"). At most ONE turn line ("But...", "Here is the twist") in the whole script, never two in a row. '
+                 'Do NOT end with a stock line ("And that changes everything.", "Think about that.", "Now you know.", "Wild, right?").\n'
+                 'WORKED EXAMPLE of a 10/10 Part 1 (a different idea; copy its SHAPE, never its words):\n'
+                 'public_title: "The Tiny Yes Trap: One Small Sticker Wins (Part 1/3)"\n'
+                 'narration: "You think saying yes to something tiny costs you nothing. In 1966, Jonathan Freedman and Scott Fraser '
+                 'asked California homeowners to put up a huge, ugly sign on their lawn that said Drive Carefully. Only 17 percent said yes. '
+                 'Other homeowners had first been asked, two weeks earlier, to stick a tiny card in their window. Almost all agreed. '
+                 'When those same people were asked about the huge sign, 76 percent said yes. The tiny yes changed how they saw '
+                 'themselves: as people who help with safety. Your small yes quietly decides your next big one. Part 2 is next on MindLore."\n')
     if not SM and not ml_series: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
     prompt = base; bad = ['no usable answer']; d = None; _strict_only = None
     for attempt in range(4):
@@ -229,6 +242,16 @@ def one(llm_call):
         if not bad and ml_series:
             if not re.search(r'\(Part %d/3\)' % part, str(d.get('public_title', ''))) or ':' not in str(d.get('public_title', '')): bad = ['public_title must be "<Series name>: <claim> (Part %d/3)"' % part]
             elif part < 3 and not nar.rstrip().endswith('Part %d is next on MindLore.' % (part + 1)): bad = ['the last sentence must be exactly "Part %d is next on MindLore."' % (part + 1)]
+            else:   # 2026-12-20 8 PM CT: the three faults that kept test Part 1s at 6/10, now hard checks
+                _sn = str(d.get('public_title', '')).split(':', 1)[0].strip().lower()
+                _sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', re.sub(r'\s*Part \d is next on MindLore\.\s*$', '', nar)) if s.strip()]
+                _turn = [bool(re.match(r"(but|yet|here'?s the (twist|catch)|here is the (twist|catch)|plot twist|now,? here)", s, re.I)) for s in _sents]
+                if re.search(r'\b(mind|brain|psychology|secrets?|facts?|hacks?|tricks?)\b', _sn) and len(_sn.split()) <= 2:
+                    bad = ['the series name "%s" is generic: name the idea itself (like "The Tiny Yes Trap")' % _sn]
+                elif sum(_turn) > 1 or any(a and b for a, b in zip(_turn, _turn[1:])):
+                    bad = ['use at most ONE turn line (But / Here is the twist) and never two in a row']
+                elif _sents and re.search(r"(changes everything|think about that|now you know|wild,? right|mind[- ]?blown|isn'?t that (crazy|wild))", _sents[-1], re.I):
+                    bad = ['the sentence before "Part N is next" is a stock line: end with the answer in new words']
         if not bad and BRAND == 'mindlore':   # 2026-12-20 LINE QUALITY: grammar slips and stock filler in any sentence go back to the writer
             try:
                 sys.path.insert(0, str(B / 'systems/mindlore/stations/script')); import line_quality
