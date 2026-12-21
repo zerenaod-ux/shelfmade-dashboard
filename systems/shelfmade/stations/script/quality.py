@@ -102,7 +102,7 @@ def fix_room_titles(script, changed, ask=None):
             best = _best_noun(p, author | used)
             if not best: continue
             new = ('The ' + best[:1].upper() + best[1:])[:28]
-        p['title'] = new; used.add(best.lower())
+        p['title'] = new; used.update(w.lower() for w in words(new))
         changed.append({'check': 'room title', 'room': i + 1, 'was': t, 'now': new})
 
 
@@ -214,7 +214,8 @@ def fix_icons(script, changed):
             it = s.get('item')
             if not isinstance(it, dict) or it.get('kind') != 'icon': continue
             lab = str(it.get('label') or '').strip().lower().rstrip('s') if len(str(it.get('label') or '')) > 3 else str(it.get('label') or '').strip().lower()
-            want = EMOJI.get(lab) or EMOJI.get(str(it.get('label') or '').strip().lower())
+            _lw = words(it.get('label'))
+            want = EMOJI.get(lab) or EMOJI.get(str(it.get('label') or '').strip().lower()) or (EMOJI.get(_lw[-1].lower()) if _lw else None)   # 'Open Door' -> door
             name = str(it.get('name') or '')
             drawn = name.split(':', 1)[1] if name.startswith('emoji:') else name
             if not want or drawn in (want, lab) or name == 'emoji:' + want: continue

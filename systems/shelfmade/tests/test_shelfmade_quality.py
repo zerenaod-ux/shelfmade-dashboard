@@ -74,3 +74,13 @@ def test_icon_follows_label():
     q.check(s)
     its = [x['item'] for x in s['panels'][0]['sentences']]
     assert its[0]['name'] == 'emoji:⚓' and its[1]['name'] == 'storm'
+
+
+def test_model_room_title_and_last_word_icon():
+    s = {'title': 'A: B', 'panels': [{'title': 'The Quiet Desk', 'sentences': [
+        {'say': 'Write down one problem bothering you.', 'item': {'kind': 'icon', 'name': 'key', 'label': 'Open Door'}},
+        {'say': 'Cross out every problem you cannot fix.'}]}]}
+    q.check(s, lambda a, b: {'title': 'The Fixable Problem'} if 'room' in a else {'lines': []})
+    assert s['panels'][0]['title'] == 'The Fixable Problem'
+    assert s['panels'][0]['sentences'][0]['item']['name'] == 'emoji:🚪'
+    assert not any('room titles' in x for x in s['quality']['log'])
