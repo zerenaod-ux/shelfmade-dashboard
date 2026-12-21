@@ -70,7 +70,12 @@ motion_kits: on
 # Why: leaving map run 50684899952 (39 Shorts, audienceWatchRatio, 2026-12-20): 95% at 3 s, 12% at the end, falls 4.5 to 9 s.
 # Judged on averageViewPercentage by stations/learn/experiment.py (experiment 2); adopt.py: 5 ripe Shorts per arm, gap 3 points.
 # off | ab_first_of_run (the A/B test) | first_of_run (adopted by the weekly test: same build, test over)
-viewer_test: off
+# 2026-12-21 2:50 PM CT: ab_first_of_run (the A/B test is LIVE). Before that: 17 test builds, all 8 effects built and read frame by
+# frame (releases mltest-creative-20261221-2011 to -2047-r235). Faults found and fixed first: Stroop showed one word (too easy),
+# chip "700 studies and found", coin drawn for the name Richard, music note for "single" and for Tai Sing Lee, envelope for
+# "letters", hourglass for a longer LINE, chip title "Triangle That Missing". Not checked: nobody listened to the voice (loudness
+# measured -14.6 to -14.9 LUFS, no silent gap over 0.8 s) and the First Viewer check did not run (vision model unavailable).
+viewer_test: ab_first_of_run
 series: off                    # 2026-12-20 studio idea B2 for MindLore: three Shorts on one idea, one a day, title '<Name>: <claim> (Part k/3)', last line 'Part N is next on MindLore.' (story_short.py _ml_series_on; test with env ML_SERIES=1). Off until a test series is self-reviewed 10/10. Values: on, off
 line_quality: on               # 2026-12-20 systems/mindlore/stations/script/line_quality.py in story_short.py: grammar slips and stock filler go back to the writer. Checked on 223 past stories: 8 flagged, all real slips
 icon_hold_max_s: 2.4           # 2026-12-20 mindlore_creative/render.py make_act beat_times: a new object at least every 2.4 s (test 0047 held PEOPLE 4 s)
