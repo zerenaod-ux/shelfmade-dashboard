@@ -46,7 +46,14 @@ def sentences(text):
 
 
 def short_title(story):
-    t = re.sub(r'[^\w\s\'-]', '', str(story.get('public_title') or story.get('hook') or '')).strip()
+    # 2026-12-20 B2 series (test mltest-creative-20261221-0123): "The Persuasion Secret: How Tiny Asks Win Big (Part 1/3)" became the chip
+    # "Persuasion Secret How Tiny Asks 13". A series chip is now the claim after the colon plus "Part 1 of 3".
+    raw = str(story.get('public_title') or story.get('hook') or '')
+    m = re.search(r'\(Part (\d+)/(\d+)\)', raw)
+    if m:
+        claim = raw[:m.start()].split(':', 1)[-1]
+        return short_title({'public_title': claim}) + ' Part %s of %s' % (m.group(1), m.group(2))
+    t = re.sub(r'[^\w\s\'-]', '', raw).strip()
     t = re.sub(r'^(Why|How)\s+', '', t)
     words = t.split()
     small = {'a', 'an', 'the', 'you', 'your', 'are', 'is', 'do', 'does', 'so', 'just', 'really'}

@@ -1646,6 +1646,7 @@ def build_story(T, order=None):
         if not a.get('kit'):   # ICON HOLD measure: the longest stretch with no new object arriving (a kit animates on its own)
             try:
                 ts_ = beat_times(T.vis[slot]) + [S_END]
+                if fr: ts_ = sorted(ts_ + [T.w(slot, fr[1].split()[0]) - 0.05])   # the share lighting up on its word is a new event (test -0123 measured 6.1 s without it)
                 g_ = max(b_ - a_ for a_, b_ in zip(ts_, ts_[1:]))
                 if g_ > ICON_HOLD['max'][0]: ICON_HOLD['max'] = (round(g_, 2), a['scene'])
             except Exception: pass
