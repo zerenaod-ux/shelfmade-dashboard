@@ -1,6 +1,28 @@
 {
  "_note": "Own lane step 4 (2026-12-20 11:10 PM CT): the only secrets the Doodles lane's own jobs may use (names only, never values). systems/doodles/tests/test_doodles_keys.py fails if a lane job uses any other secret, so no other channel's key can creep in. When Doodles moves to its own repo (step B) the owner enters exactly these names there. Audit 2026-12-20: all 5 lane jobs already used only these; no new secret was needed. The AI keys and KAGGLE_API_TOKEN are the shared free accounts (same values every lane uses); the YouTube and Buffer keys are Doodles' own.",
- "lane_jobs": ["doodles-storybook.yml", "yt-doodles-shorts.yml", "publisher-doodles.yml", "doodles-reslot.yml", "sys-doodles-experiment.yml"],
- "doodles_own": ["YT_REFRESH_TOKEN_DOODLES", "BUFFER_TOKEN_DOODLES", "CLOUDINARY_JSON_DOODLES"],
- "shared_accounts": ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "KAGGLE_API_TOKEN", "GEMINI_API_KEY", "GEMINI_API_KEY2", "GEMINI_API_KEY3", "GROQ_API_KEY", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "OPENROUTER_API_KEY"]
+ "lane_jobs": [
+  "doodles-storybook.yml",
+  "yt-doodles-shorts.yml",
+  "publisher-doodles.yml",
+  "doodles-reslot.yml",
+  "sys-doodles-experiment.yml",
+  "doodles-series-test.yml"
+ ],
+ "doodles_own": [
+  "YT_REFRESH_TOKEN_DOODLES",
+  "BUFFER_TOKEN_DOODLES",
+  "CLOUDINARY_JSON_DOODLES"
+ ],
+ "shared_accounts": [
+  "YT_CLIENT_ID",
+  "YT_CLIENT_SECRET",
+  "KAGGLE_API_TOKEN",
+  "GEMINI_API_KEY",
+  "GEMINI_API_KEY2",
+  "GEMINI_API_KEY3",
+  "GROQ_API_KEY",
+  "CEREBRAS_API_KEY",
+  "MISTRAL_API_KEY",
+  "OPENROUTER_API_KEY"
+ ]
 }

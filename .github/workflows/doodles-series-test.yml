@@ -1,0 +1,26 @@
+name: doodles-series-test
+# 2026-12-20 11:40 PM CT: B2 series writer test for Doodles (systems/doodles/stations/script/series_test.py). The switch
+# (systems/doodles/rules.yml series:) goes on only at 10/10. Manual, plus one run a day after the Gemini reset (09:00 UTC).
+on:
+  workflow_dispatch:
+    inputs:
+      seed: {description: 'any word; a new word gives a new place and story', default: 'series-test'}
+  schedule:
+    - cron: '20 9 * * *'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python3 systems/doodles/stations/script/series_test.py "${{ inputs.seed || github.run_id }}"
