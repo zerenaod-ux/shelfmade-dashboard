@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtdigit",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "digit_span",
+ "public_title": "Why Phone Numbers Come in Chunks 🔢",
+ "hook": "Can you remember these numbers after two seconds?",
+ "thumbnail_headline": "REMEMBER THESE",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Can you remember these numbers after two seconds? Most people lose a few of them. In 1956, George Miller noticed the same limit everywhere. People could hold about 7 items, give or take 2. The result? Your short memory is a small desk, not a warehouse. In 2001, Nelson Cowan looked closer. Without tricks like grouping, the real limit is nearer 4. Phone numbers come in chunks for that reason. So you remember numbers best when you fold them into fewer pieces."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The magical number seven, plus or minus two: people hold about 7 items, give or take 2, in immediate memory",
+   "who": "George Miller",
+   "year": "1956",
+   "place": "Harvard University (Psychological Review)",
+   "paper": "The magical number seven, plus or minus two: some limits on our capacity for processing information"
+  },
+  {
+   "claim": "The magical number 4 in short-term memory: without grouping or rehearsal the capacity is about 4 chunks",
+   "who": "Nelson Cowan",
+   "year": "2001",
+   "place": "University of Missouri (Behavioral and Brain Sciences)",
+   "paper": "The magical number 4 in short-term memory: a reconsideration of mental storage capacity"
+  }
+ ],
+ "send_line": ""
+}

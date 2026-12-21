@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtjumbl",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "jumbled",
+ "public_title": "Why You Can Read Scrambled Words 🔀",
+ "hook": "Can you read this scrambled sentence?",
+ "thumbnail_headline": "CAN YOU READ THIS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Can you read this scrambled sentence? You just did, even with the letters mixed up. Many people believed only the first and last letters matter. In 2006, Keith Rayner put that to a test. Readers were about 11 percent slower with scrambled middles. Scrambled first letters hurt much more. The result? Your brain does read every letter, only very fast. In 2004, Jonathan Grainger showed words are not read as whole shapes. So you can read a scrambled sentence, but it costs you."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Reading words with jumbled letters has a cost: readers were about 11 percent slower when internal letters were transposed, and slower still for first letters",
+   "who": "Keith Rayner",
+   "year": "2006",
+   "place": "University of Massachusetts Amherst (Psychological Science)",
+   "paper": "Raeding wrods with jubmled lettres: there is a cost"
+  },
+  {
+   "claim": "Does the human mind read words as a whole: letter position coding shows words are not read as whole shapes",
+   "who": "Jonathan Grainger",
+   "year": "2004",
+   "place": "CNRS and University of Provence (Trends in Cognitive Sciences)",
+   "paper": "Does the huamn mnid raed wrods as a wlohe?"
+  }
+ ],
+ "send_line": ""
+}

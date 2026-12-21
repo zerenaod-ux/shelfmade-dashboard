@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtkaniz",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "kanizsa",
+ "public_title": "Why You See a Triangle That Is Missing 🔺",
+ "hook": "Do you see a bright white triangle here?",
+ "thumbnail_headline": "SEE THE TRIANGLE",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Do you see a bright white triangle here? Nobody ever drew one there. Scientists call it an illusory edge. Three notched circles are all that is on the screen. Your brain fills in the rest. In 1984, Rüdiger von der Heydt recorded single brain cells in monkeys. Cells fired at an edge that was missing. The result? Seeing is partly guessing. In 2001, Tai Sing Lee found the earliest vision areas build these edges too. Your triangle is the brain's best guess, drawn so well that you see it."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Illusory contours and cortical neuron responses: cells in monkey visual cortex responded to a contour that was not physically present",
+   "who": "Rüdiger von der Heydt",
+   "year": "1984",
+   "place": "University of Zurich (Science)",
+   "paper": "Illusory contours and cortical neuron responses"
+  },
+  {
+   "claim": "Dynamics of subjective contour formation in the early visual cortex: the earliest visual areas respond to illusory contours",
+   "who": "Tai Sing Lee",
+   "year": "2001",
+   "place": "Carnegie Mellon University (Proceedings of the National Academy of Sciences)",
+   "paper": "Dynamics of subjective contour formation in the early visual cortex"
+  }
+ ],
+ "send_line": ""
+}

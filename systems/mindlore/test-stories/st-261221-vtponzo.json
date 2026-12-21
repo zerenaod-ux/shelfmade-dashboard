@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtponzo",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "ponzo",
+ "public_title": "Why the Top Bar Looks Longer 🛤️",
+ "hook": "Which yellow bar looks longer to you?",
+ "thumbnail_headline": "WHICH IS LONGER",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Which yellow bar looks longer to you? They are the same length, but the top one wins. In 1963, Richard Gregory explained why. Your brain reads the two slanted lines as a road running away. So the top bar seems farther, and a farther thing must be bigger. The result? Your eyes stretch it for you. In 1969, Herschel Leibowitz tested students in Guam and Pennsylvania. Those raised among long roads and rails were fooled more. Your longer bar is only a guess about distance."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Distortion of visual space as inappropriate constancy scaling: converging lines are read as depth, so the farther-seeming bar is scaled up",
+   "who": "Richard Gregory",
+   "year": "1963",
+   "place": "University of Cambridge (Nature)",
+   "paper": "Distortion of visual space as inappropriate constancy scaling"
+  },
+  {
+   "claim": "The Ponzo perspective illusion as a manifestation of space perception: students in Pennsylvania were fooled more than students in Guam",
+   "who": "Herschel Leibowitz",
+   "year": "1969",
+   "place": "Pennsylvania State University (Science)",
+   "paper": "Ponzo perspective illusion as a manifestation of space perception"
+  }
+ ],
+ "send_line": ""
+}
