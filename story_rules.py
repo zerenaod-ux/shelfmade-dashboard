@@ -199,7 +199,9 @@ def match_claim(c, fetch=_get):
                   % (yr[0] - 1, yr[1] + 1, urllib.parse.quote(' '.join(_qwords(title, 6)))))
         for w in (r.get('results') or []):
             names = ' '.join((a.get('author') or {}).get('display_name', '') for a in (w.get('authorships') or [])).lower()
-            if any(s in names for s in sur) and len(tw & _words(w.get('title') or '')) >= max(2, int(0.6 * len(tw))):
+            # 2026-12-20 9 PM CT: the title path matched a DIFFERENT Cartwright's 1991 paper ("Balance of care for the dying") for a
+            # dream claim, because the writer's own title words were the only test. The matched paper must also share a word with the claim.
+            if any(s in names for s in sur) and len(tw & _words(w.get('title') or '')) >= max(2, int(0.6 * len(tw))) and (not topic or topic & _words(w.get('title') or '')):
                 return True, 'paper (title): %s (%s)' % ((w.get('title') or '')[:80], w.get('publication_year'))
     if len(topic) < 2: return False, 'claim text too thin to check'
     need = 3 if len(topic) >= 4 else 2   # a real source shares at least 3 of the claim's topic words
