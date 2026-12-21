@@ -1659,7 +1659,7 @@ def build_story(T, order=None):
         if True:   # ICON HOLD measure: the longest stretch with no new object arriving (a kit counts as moving while it plays)
             try:
                 if a.get('kit') and not kit_off: raise StopIteration
-                ts_ = ([T.vis[slot]] if kit_off else []) + beat_times(kit_off - 0.35 if kit_off else T.vis[slot]) + [S_END]
+                ts_ = ([kit_off] if kit_off else []) + beat_times(kit_off - 0.35 if kit_off else T.vis[slot]) + [S_END]   # 2026-12-20: the kit MOVES for its 3.4 s, so the hold is measured from when it stops (test -0247 reported 3.40 s = the kit's own run)
                 if fr: ts_ = sorted(ts_ + [T.w(slot, fr[1].split()[0]) - 0.05])   # the share lighting up on its word is a new event (test -0123 measured 6.1 s without it)
                 g_ = max(b_ - a_ for a_, b_ in zip(ts_, ts_[1:]))
                 if g_ > ICON_HOLD['max'][0]: ICON_HOLD['max'] = (round(g_, 2), a['scene'])

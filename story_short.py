@@ -230,7 +230,7 @@ def one(llm_call):
         if not (_lo <= n <= _hi): bad.append('narration must be %s words (now %d)' % (_words, n))
         if d['hook'] and not nar.startswith(d['hook']): bad.append('the narration must start with exactly the hook sentence')
         if re.search(r'[_#*]', nar): bad.append('no underscores, hashtags or stage directions')
-        _tw = set(re.findall(r'[a-z]{4,}', str(d.get('public_title', '')).lower())) - {'your', 'why', 'how', 'what', 'that', 'this', 'with', 'from', 'when'}
+        _tw = set(re.findall(r'[a-z]{4,}', re.sub(r'\(part \d/3\)', '', str(d.get('public_title', '')).lower()))) - {'your', 'why', 'how', 'what', 'that', 'this', 'with', 'from', 'when', 'part', 'trap'}   # 2026-12-20: series titles all carry "(Part k/3)"; test -0247 lost 5 attempts to 'part'
         _hit = sorted(_tw & _recent_words)
         if not SM and not _BRK['src'] and len(_hit) >= 2: bad.append('the title repeats key words from recent videos (%s); choose a clearly different subject' % ', '.join(_hit[:4]))
         if not bad:
