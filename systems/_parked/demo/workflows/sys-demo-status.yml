@@ -1,0 +1,41 @@
+name: sys-demo-status
+# Demo Lane cards and rule check (made by tools/channel_factory.py on 2026-12-20 11:31 PM CT from sys-doodles-status.yml).
+# Staged inside the lane until `channel_factory.py activate`. Its records go to its OWN branch (sys-demo), never master.
+# Ends RED when a rule is broken (a day with fewer than two YouTube posts), and rings the phone once per break per day.
+on:
+  schedule:
+    - cron: '19 */3 * * *'
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: sys-demo-status, cancel-in-progress: false}
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Tests of the Demo Lane lane
+        run: python -m unittest discover -s systems/_parked/demo/tests -p 'test_*.py'
+      - name: Cards and status
+        id: st
+        run: |
+          mkdir -p out
+          python systems/_parked/demo/cards.py . out/cards
+          set +e; python systems/_parked/demo/status.py . out/status.json | tee out/status.txt; echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"; set -e
+          cp systems/_parked/demo/rules.yml out/rules.yml
+      - name: Save to the lane's own branch
+        run: |
+          cd out && git init -q -b sys-demo && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "Demo Lane cards and status $(date -u +%FT%RZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-demo
+      - name: Phone alert when a rule is broken
+        if: steps.st.outputs.rc != '0'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -z "$NTFY_TOPIC" ] && exit 0
+          curl -s -H "Title: Demo Lane rule broken" -H "Tags: warning" -d "$(grep '^  BREAK' out/status.txt | head -3)" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+      - name: Red when a rule is broken
+        run: test "${{ steps.st.outputs.rc }}" = "0"

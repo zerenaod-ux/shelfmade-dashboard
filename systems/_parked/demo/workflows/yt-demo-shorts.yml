@@ -1,0 +1,47 @@
+name: yt-demo-shorts
+# Demo Lane Shorts straight to YouTube, booked ahead (made by tools/channel_factory.py on 2026-12-20 11:31 PM CT from yt-doodles-shorts.yml).
+# Staged inside the lane until `channel_factory.py activate` copies it to .github/workflows; a parked lane runs nothing.
+# Books within a minute of approval (push on publish/approved-demo.json), plus a daily safety pass. Live by default.
+on:
+  push:
+    paths: ['publish/approved-demo.json']
+  schedule:
+    - cron: '35 11 * * *'
+  workflow_dispatch:
+    inputs:
+      live: {description: '1 = upload and schedule, 0 = dry run', default: '1'}
+      verify: {description: '1 = read the bookings back from YouTube and check each one', default: '0'}
+      park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
+      covers: {description: 'variety guard: all = give every future booking a cover that differs from the last covers', default: ''}
+      retitle: {description: 'correct a booked title: <id>=New Title (several: split with |). Read back from YouTube', default: ''}
+permissions: {contents: write}
+concurrency: {group: yt-demo-shorts, cancel-in-progress: false}
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Variety guard tools (covers must differ)
+        continue-on-error: true
+        run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg; }
+      - name: Book through the lane's publish station (variety guard, upload cap, repeat guard in the shared booker)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_DEMO: ${{ secrets.YT_REFRESH_TOKEN_DEMO }}
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN_DEMO }}
+          LIVE: ${{ github.event_name != 'workflow_dispatch' && '1' || inputs.live || '1' }}
+          PARK: ${{ inputs.park || '' }}
+          COVERS: ${{ inputs.covers || '' }}
+          RETITLE: ${{ inputs.retitle || '' }}
+          VERIFY: ${{ inputs.verify || '0' }}
+        run: python systems/_parked/demo/stations/publish/book.py
+      - name: Save booking records
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/demo data/variety data/uploads 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "Demo Lane bookings $(date -u +%FT%RZ)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i*7)); done; exit 1

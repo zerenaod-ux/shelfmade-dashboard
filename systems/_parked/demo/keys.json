@@ -1,0 +1,25 @@
+{
+ "_note": "Made by tools/channel_factory.py on 2026-12-20 11:31 PM CT (Doodles own lane step 4 pattern). The only secrets this lane's jobs may use (names only, never values). tests/test_demo_lane.py fails if a lane job uses any other secret. The lane's own keys are entered by the owner (channel_factory.py prints the steps); the AI keys and KAGGLE_API_TOKEN are the shared free accounts.",
+ "lane_jobs": [
+  "sys-demo-status.yml",
+  "yt-demo-shorts.yml"
+ ],
+ "own": [
+  "YT_REFRESH_TOKEN_DEMO",
+  "BUFFER_TOKEN_DEMO",
+  "CLOUDINARY_JSON_DEMO"
+ ],
+ "shared_accounts": [
+  "YT_CLIENT_ID",
+  "YT_CLIENT_SECRET",
+  "KAGGLE_API_TOKEN",
+  "GEMINI_API_KEY",
+  "GEMINI_API_KEY2",
+  "GEMINI_API_KEY3",
+  "GROQ_API_KEY",
+  "CEREBRAS_API_KEY",
+  "MISTRAL_API_KEY",
+  "OPENROUTER_API_KEY",
+  "NTFY_TOPIC"
+ ]
+}

@@ -1,0 +1,24 @@
+# __NAME__ handbook
+
+Made by tools/channel_factory.py on __DATE__ (E4 channel factory, studio-private PLATFORM.md). State: __STATE__.
+
+- Niche: __NICHE__ | language: __LANG__ | style: __STYLE__ | posting hours (Chicago): __SLOTS__
+- Code: shelfmade-dashboard `__LANE_PATH__/` (rules.yml is the only place the rules live). Template: systems/_factory/template.
+- Stations: ideas, script, build, check, publish, learn. check and publish have code from day one; the other four are notes
+  until filled from the closest system (see each station's README.md).
+- Guards wired in from day one: variety guard (covers and titles, rules.yml), upload cap (brand "__SLUG__", 9 a quota day),
+  repeat guard, trust level 1 (owner reviews every video).
+- Keys: keys.json lists the only secret names the lane's jobs may use; a test fails on any other.
+
+## Owner-only steps (the factory prints them and does NOT do them)
+1. Create the YouTube channel.
+2. Sign in once with the key script (upload, readonly, force-ssl, yt-analytics.readonly); paste it as YT_REFRESH_TOKEN___UPPER__.
+3. Verify the channel at youtube.com/verify (custom covers).
+4. Say the posting hours if not __SLOTS__.
+
+## Turning it on (after the owner steps)
+`python tools/channel_factory.py activate --slug __SLUG__` moves a parked lane to systems/__SLUG__, copies its workflows to
+.github/workflows and prints the BRANDS entry for tools/yt_direct.py and the kick.py line. Each step is checked live.
+
+## Log
+- __DATE__: made by the factory (__STATE__).

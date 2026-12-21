@@ -1,0 +1,17 @@
+{
+ "slug": "demo",
+ "name": "Demo Lane",
+ "niche": "factory proof only, never posts",
+ "lang": "en",
+ "style": "storybook",
+ "slots_chicago": "12:00, 21:00",
+ "made": "2026-12-20 11:31 PM CT",
+ "made_by": "tools/channel_factory.py (E4 channel factory, template systems/_factory/template, copied from the Doodles lane)",
+ "state": "parked",
+ "owner_steps": [
+  "Create the YouTube channel for Demo Lane (only the owner can).",
+  "Sign in once with the key script (scopes: youtube.upload, youtube.readonly, youtube.force-ssl, yt-analytics.readonly) and paste the key as GitHub secret YT_REFRESH_TOKEN_DEMO.",
+  "Verify the channel at youtube.com/verify so custom covers work (the variety guard needs them).",
+  "Say the posting hours if not 12:00, 21:00 (Chicago time)."
+ ]
+}

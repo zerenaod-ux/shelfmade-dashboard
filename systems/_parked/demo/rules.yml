@@ -1,0 +1,40 @@
+# Demo Lane: the owner's rules. The ONLY place they live for this lane (systems/demo).
+# Made by tools/channel_factory.py on 2026-12-20 11:31 PM CT from the Doodles lane template (studio-private PLATFORM.md, E4).
+# Read by stations/check/check.py, status.py and the shared guards. Plain "key: value" lines, no extra library.
+# Niche: factory proof only, never posts | language: en | style: storybook
+# Changing a rule = changing this file in the same change as its note (studio-private demo/HANDBOOK.md).
+length_seconds_min: 40          # starting rule copied from Doodles (owner 2026-12-18); metric: ffprobe length of the final video
+length_seconds_max: 60
+posts_per_day: 2                # every channel posts two a day
+youtube_slots_chicago: 12:00, 21:00
+live_engine: storybook
+title_words_min: 4
+title_words_max: 8
+booked_ahead_days_min: 1        # status goes red when tomorrow has fewer YouTube posts than posts_per_day
+stock_days_target: 3
+builds_per_day_max: 5
+review: owner_approves_in_app_before_booking
+never: pause_posting, delete_video_or_version
+trust_level: 1                  # E1 trust levels: a new lane starts at 1 (owner reviews every video)
+loudness_lufs: -14              # metric: integrated loudness, ffmpeg ebur128
+
+# REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking.
+repeat_guard: on
+repeat_days: 30
+repeat_like: 0.3
+
+# VARIETY GUARD (owner 2026-12-20 2:49-2:52 PM CT, strict, every channel, Shorts and long videos alike).
+# systems/shared/variety_guard.py reads these lines from systems/demo/rules.yml. Never turn off without the owner's word.
+variety_guard: on
+cover_min_distance: 14
+cover_last_n: 20
+title_last_n: 10
+title_open_words: 3
+title_like: 0.5
+
+# UPLOAD CAP (systems/shared/upload_cap.py): counted per brand "demo", 9 a quota day, resets midnight Pacific.
+upload_cap_brand: demo
+
+# Experiments start OFF and report only (learn station) until 5 Shorts per arm have 48 h of data.
+hold_beat: off
+series: off
