@@ -78,3 +78,7 @@ title_lab: on
 series: off                     # 2026-12-20 studio idea B2: three Shorts on one book (job series, one part a build day, outside both A/B tests), spoken end line 'Part N is next on ShelfMade', title '(Part k/3)', playlist '<Author> in 3 parts' (playlists.py). Off until one test series is self-reviewed 10/10. Values: on, off
 title_lab_candidates: 6
 quality: on                     # 2026-12-20 ~7 PM CT: every Short: room titles must name what the room says (Lao Tzu gh718 had 'The Secret Garden', 9/10), filler lines with under two content words cut ('Think about that.'), every line proofread for grammar (series test had 'every little bad news', 9/10). stations/script/quality.py. Values: on, off
+# 2026-12-20 8:40 PM CT: a Bella-fallback card fixes itself. sm-fallback-revoice.yml (every 3 h, kick restarts it) re-voices it
+# in Andrew from its own script.json, checks the voice gate (<= 160 Hz), parks the Bella zip on the release, points the card at
+# the new video with checks-ok; autopilot approves it on its normal hold. Off: fallback_revoice: off (read by nothing else yet).
+fallback_revoice: on

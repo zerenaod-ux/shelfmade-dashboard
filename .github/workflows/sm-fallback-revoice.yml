@@ -1,0 +1,50 @@
+name: sm-fallback-revoice
+# 2026-12-20 8:30 PM CT: a ShelfMade build that fell back to Bella (card marked "Bella fallback, needs a re-voice in Andrew",
+# never auto-approved, commit 7cd9697) is re-voiced in Andrew from its own script.json, checked by the voice gate, and its card
+# pointed at the new video with checks-ok. The Bella zip is parked on the release. Every 3 hours; kick.py restarts it if late.
+# systems/shelfmade/stations/check/fallback_revoice.py
+on:
+  workflow_dispatch:
+    inputs:
+      dry: {description: '1 = say what it would do, change nothing', default: '0'}
+      simulate: {description: 'release tag to treat as a fallback card (dry run): builds it in Andrew and shows the card edit', default: ''}
+  schedule:
+    - cron: '23 */3 * * *'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: sm-fallback-revoice
+  cancel-in-progress: false
+jobs:
+  revoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: System packages
+        run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+      - name: Python packages
+        run: pip install --quiet numpy opencv-python-headless pillow edge-tts requests kokoro-onnx soundfile pytest
+      - name: Re-voice marked cards in Andrew
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          CLOUDINARY_JSON: ${{ secrets.CLOUDINARY_JSON }}
+          CLOUDINARY_JSON_DOODLES: ${{ secrets.CLOUDINARY_JSON_DOODLES }}
+          WB_VOICE_ENGINE: edge
+          WB_EDGE_RATE: '0'
+          WB_EDGE_FX: '1'
+          WB_BOOKS: '1'
+          WB_HOOK_OPEN: ${{ vars.SHELFMADE_CREATIVE || '1' }}
+          WB_CREATIVE: ${{ vars.SHELFMADE_CREATIVE || '1' }}
+          JOB: short1
+          DRY: ${{ inputs.dry || '0' }}
+          SIMULATE: ${{ inputs.simulate || '' }}
+        run: |
+          python -m pytest -q systems/shelfmade/tests/test_fallback_revoice.py
+          python systems/shelfmade/stations/check/fallback_revoice.py
