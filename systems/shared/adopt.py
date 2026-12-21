@@ -22,7 +22,9 @@ LOG = ROOT / 'data/experiments/adopted.jsonl'
 TABLE = {
     'shelfmade': [(('verdict',), 'strong_open', {'strong open WINS': 'on', 'plain WINS': 'off'}),
                   (('hold_beat', 'verdict'), 'hold_beat', {'hold beat WINS': 'on', 'no hold beat WINS': 'off'})],
-    'mindlore': [(('verdict',), 'hold_beat', {'hold beat WINS': 'on', 'plain WINS': 'off'})],
+    'mindlore': [(('verdict',), 'hold_beat', {'hold beat WINS': 'on', 'plain WINS': 'off'}),
+                 # 2026-12-21 viewer-test opener: a win keeps one test Short per run (first_of_run), a loss switches it off
+                 (('viewer_test', 'verdict'), 'viewer_test', {'viewer test WINS': 'first_of_run', 'no viewer test WINS': 'off'})],
     'doodles': [(('verdict',), 'hold_beat', {'hold beat WINS': 'on', 'plain WINS': 'off'})],
 }
 

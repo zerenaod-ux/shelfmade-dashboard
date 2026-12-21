@@ -151,9 +151,44 @@ def _ml_series_on():
     except OSError: return False
 
 
+_VT = {'left': 1}   # 2026-12-21 VIEWER TEST arm: at most one test Short per run (the first story), see viewer_test.py
+
+
+def one_viewer_test(h):
+    """VIEWER TEST opener (A/B arm, 2026-12-21): a hand-written, source-checked script whose first sentence is a 2-second
+    test on the viewer. It passes the SAME checks as a written story (story rules, loop ending, line quality, strict source
+    check). Returns the story id, or None (then the run writes a normal story instead)."""
+    import story_rules
+    sys.path.insert(0, str(B / 'systems/mindlore/stations/script')); import viewer_test
+    key = viewer_test.pick(h['items'])
+    if not key: print('viewer test: no effect to use (switch off, bank used up or not verified)', flush=True); return None
+    bad = viewer_test.rule_problems(key)
+    d = viewer_test.story(key)
+    if not bad:
+        v, rep = story_rules.verify_claims(d, strict=True); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
+    if bad: print('viewer test: %s refused: %s' % (key, bad[:3]), flush=True); return None
+    sid = 'st-%s-%s' % (datetime.date.today().strftime('%y%m%d'), hashlib.md5(d['hook'].encode()).hexdigest()[:5])
+    theme = 'viewer test: ' + key
+    out = {'book_id': sid, 'title': '', 'author': '', 'brand': BRAND, 'story_short': True, 'public_title': d['public_title'], 'hook': d['hook'],
+           'thumbnail_headline': d['thumb'], 'sections': d['sections'], 'claims': d['claims'], 'send_line': '', 'source_url': '', 'theme': theme,
+           'exp': '', 'lane': 'viewer_test', 'opening': 'viewer_test', 'opening_lab': {}, 'source_check': '', 'vtest': key}
+    OUT.mkdir(parents=True, exist_ok=True); (OUT / (sid + '.json')).write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    h['items'].append({'id': sid, 'title': out['public_title'], 'theme': theme, 'part': 1, 'exp': '', 'lane': 'viewer_test', 'opening': 'viewer_test',
+                       'vtest': key, 'date': datetime.date.today().isoformat()}); h['items'] = h['items'][-200:]
+    HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(h, indent=1))
+    print('story_short: wrote', sid, '-', out['public_title'], '| VIEWER TEST', key, flush=True)
+    return sid
+
+
 def one(llm_call):
     import story_rules
     h = hist(); lane = ''
+    if not SM and BRAND == 'mindlore' and _VT['left'] > 0:
+        _VT['left'] -= 1
+        try:
+            _sid = one_viewer_test(h)
+            if _sid: return _sid
+        except Exception as e: print('viewer test skipped:', str(e)[:160], flush=True)
     if not SM and _guard('mindlore_topic_mix'):
         _brk_waiting = bool(load(B / ('data/breakout-ideas-%s.json' % BRAND), []))
         lane, _lt = ('breakout', '') if _brk_waiting else mix_lane(h)

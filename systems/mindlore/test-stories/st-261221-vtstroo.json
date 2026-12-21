@@ -1,0 +1,36 @@
+{
+ "book_id": "st-261221-vtstroo",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "look": "v4",
+ "lane": "viewer_test",
+ "vtest": "stroop",
+ "public_title": "Why This One Word Tricks Your Brain 🎨",
+ "hook": "Quick, say the color you see, not the word.",
+ "thumbnail_headline": "SAY THE COLOR",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Quick, say the color you see, not the word. You read the word first, didn't you? In 1935, John Ridley Stroop timed students naming ink colors. When the ink and the word disagreed, they took 74 percent longer. The result? Reading is so practiced that your brain does it without asking. Naming a color takes effort, so the word wins the race. In 1991, Colin MacLeod reviewed more than 700 studies and found the same thing. Your eyes see the color, but the word arrives first."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Naming the ink color of a color word printed in a different color took 74 percent longer than naming plain color patches: interference in serial verbal reactions",
+   "who": "John Ridley Stroop",
+   "year": "1935",
+   "place": "George Peabody College (Journal of Experimental Psychology)",
+   "paper": "Studies of interference in serial verbal reactions"
+  },
+  {
+   "claim": "A review of more than 700 Stroop studies: reading the word is automatic and interferes with naming the color, half a century of research on the Stroop effect",
+   "who": "Colin MacLeod",
+   "year": "1991",
+   "place": "University of Toronto (Psychological Bulletin)",
+   "paper": "Half a century of research on the Stroop effect: an integrative review"
+  }
+ ],
+ "send_line": ""
+}

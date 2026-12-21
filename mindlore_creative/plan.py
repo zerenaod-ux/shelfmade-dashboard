@@ -148,6 +148,12 @@ def plan(story):
     if look_v4(story):
         cfg['look'] = 'v4'; cfg['hook'] = {'ids': ids[:h], 'form': hook_form(sents[0])}
         cfg['chips'] = fact_chips(story, lines, set(ids[:h]) | {last})
+    # VIEWER TEST opener (2026-12-21, A/B arm; systems/mindlore/stations/script/viewer_test.py): the story carries
+    # "vtest": "<effect>". The hook is the test, the next sentence is the reveal; render.py draws the test card under the
+    # hook from frame 1 and keeps both until the reveal sentence ends. No struck-belief stamp: form 'test'.
+    if cfg.get('look') == 'v4' and story.get('vtest') and len(ids) > h:
+        cfg['vtest'] = {'key': str(story['vtest']), 'reveal': ids[h]}; cfg['hook']['form'] = 'test'
+        cfg['chips'] = [c for c in cfg['chips'] if c.get('line') != ids[h]]
     # HOLD BEAT (2026-12-20, idea A4 experiment 1 for MindLore): the leaving map (run 50684899952, 39 Shorts, metric
     # audienceWatchRatio) showed 95% still watching at 3 s, 12% at the end, biggest falls 4.5 to 9 s: viewers stay
     # through the hook and leave right after it. So from about 4 s to 9.5 s a small pill at the bottom promises the
@@ -155,7 +161,7 @@ def plan(story):
     # Words are fixed (nothing new is claimed). Switch: hold_on() below.
     if cfg.get('look') == 'v4' and hold_on():
         form = cfg.get('hook', {}).get('form') or hook_form(sents[0])   # the words match the hook: a struck belief, a question, or a plain scene
-        ask = {'myth': "See why that's wrong", 'question': 'Stay for the answer'}.get(form, 'Stay for the twist')
+        ask = {'myth': "See why that's wrong", 'question': 'Stay for the answer', 'test': 'See why it fooled you'}.get(form, 'Stay for the twist')
         cfg['hold'] = {'ask': ask, 'pay': {'myth': 'HERE IS WHY'}.get(form, 'THE ANSWER'), 't0': 4.2, 't1': 9.6, 'pay_line': last}
     # D6 MOTION KITS (2026-12-20): an animated explanation (brain, memory, habit loop, social mirror) replaces the object
     # row of one act scene whose sentence names the idea. Switch: kits_on() below.

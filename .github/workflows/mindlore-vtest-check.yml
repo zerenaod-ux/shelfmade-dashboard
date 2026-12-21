@@ -1,0 +1,26 @@
+name: mindlore-vtest-check
+# 2026-12-21 VIEWER TEST opener (systems/mindlore/stations/script/viewer_test.py): run every effect's hand-written script
+# through the script rules and the STRICT source check (OpenAlex, Semantic Scholar, Wikipedia: needs the network, so it
+# runs here). Writes data/mindlore/viewer-test-verified.json; only effects marked ok there are ever built.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 1'   # weekly re-check, Monday 07:23 UTC
+permissions: {contents: write}
+concurrency: {group: mindlore-vtest-check, cancel-in-progress: false}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Rules and strict source check of every effect
+        run: python systems/mindlore/stations/script/viewer_test.py verify
+      - name: Save
+        run: |
+          git config user.name 'vtest-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/mindlore/viewer-test-verified.json; git diff --cached --quiet && exit 0
+          git commit -qm "viewer test: sources checked"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done

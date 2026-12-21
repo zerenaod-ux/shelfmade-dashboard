@@ -65,12 +65,43 @@ def summary(rows):
     return {'experiment': NAME, 'metric': 'avgPercent (YouTube average percentage viewed)', 'arms': out, 'verdict': v}
 
 
+# EXPERIMENT 2 (2026-12-21): VIEWER TEST opener, systems/mindlore/stations/script/viewer_test.py. Arms: a Short whose learn-log
+# entry has "vtest": "<effect>" is the viewer-test arm; an entry with "vtest": "" (built after the arm existed) is plain.
+# One test Short per daily run, the rest of the same run plain, so both arms share the run's hold-beat setting.
+# Same metric and win rule as experiment 1: avgPercent, MIN_EACH ripe Shorts per arm, a gap of 3 points.
+def vtest_arms_by_title(log):
+    out = {}
+    for it in log.get('items', []):
+        if 'vtest' not in it or not str(it.get('run', '')).isdigit(): continue
+        out[words(it.get('title'))] = 'viewer test' if it['vtest'] else 'plain'
+    return out
+
+
+def vtest_summary(rows):
+    out = {}
+    for arm in ('viewer test', 'plain'):
+        rr = [r for r in rows if r['arm'] == arm and r['ripe']]
+        vals = [r['avgPercent'] for r in rr if r['avgPercent'] is not None]
+        out[arm] = {'ripe': len(rr), 'booked': sum(1 for r in rows if r['arm'] == arm), 'avgPercent': round(sum(vals) / len(vals), 1) if vals else None}
+    a, b = out['viewer test'], out['plain']
+    if min(a['ripe'], b['ripe']) < MIN_EACH:
+        v = 'NOT YET: %d and %d ripe Shorts, need %d each (posted at least 48 h ago, with analytics)' % (a['ripe'], b['ripe'], MIN_EACH)
+    else:
+        d = (a['avgPercent'] or 0) - (b['avgPercent'] or 0)
+        v = ('viewer test WINS by %.1f points of avgPercent' % d if d >= 3 else 'no viewer test WINS by %.1f points of avgPercent' % -d if d <= -3
+             else 'NO CLEAR DIFFERENCE (%.1f points): keep the simpler one' % d)
+    return {'experiment': 'mindlore_viewer_test_first_of_run_vs_rest', 'metric': 'avgPercent (YouTube average percentage viewed)', 'arms': out, 'verdict': v}
+
+
 def main():
     state = json.loads((B / 'data/mindlore/yt-api-state.json').read_text())
     an = json.loads((B / 'data/analytics/mindlore.json').read_text())
     log = json.loads((B / 'data/story-learn-log-mindlore.json').read_text()) if (B / 'data/story-learn-log-mindlore.json').is_file() else {}
     rows = collect(state, {v['id']: v for v in an.get('videos', [])}, arms_by_title(log))
     s = summary(rows); s['analytics_collected'] = an.get('collected'); s['rows'] = rows
+    vrows = collect(state, {v['id']: v for v in an.get('videos', [])}, vtest_arms_by_title(log))
+    s['viewer_test'] = vtest_summary(vrows); s['viewer_test']['rows'] = vrows
+    print('EXPERIMENT 2', json.dumps({k: v for k, v in s['viewer_test'].items() if k != 'rows'}, ensure_ascii=False))
     for r in rows: print('%-18s %-10s %-11s ripe=%-5s views=%-5s avg%%=%-5s %s' % (r['post'], r['arm'], r['video'], r['ripe'], r['views'], r['avgPercent'], r['title'][:40]))
     print('EXPERIMENT', json.dumps({k: v for k, v in s.items() if k != 'rows'}, ensure_ascii=False))
     if len(sys.argv) > 1: Path(sys.argv[1]).write_text(json.dumps(s, indent=1, ensure_ascii=False) + '\n')

@@ -63,6 +63,14 @@ demand_radar: weighted_random
 # brain, memory kits) and -0038 (habit loop). First test 20261220-2231 was 7/10 (washed-out mirror scene, memory read as
 # one small icon); fixed in 36e25bd and 90abb57.
 motion_kits: on
+# VIEWER TEST opener (2026-12-21, idea "MindLore does it to you", PLATFORM.md; owner 1:52 PM CT: Claude decides). One Short per
+# daily run (the first story) opens with a 2-second test on the viewer (a classic illusion or memory test drawn on screen),
+# reveals the answer in sentence 2, then tells the real study. Scripts are hand-written and source-checked:
+# systems/mindlore/stations/script/viewer_test.py (8 effects; only effects in data/mindlore/viewer-test-verified.json run).
+# Why: leaving map run 50684899952 (39 Shorts, audienceWatchRatio, 2026-12-20): 95% at 3 s, 12% at the end, falls 4.5 to 9 s.
+# Judged on averageViewPercentage by stations/learn/experiment.py (experiment 2); adopt.py: 5 ripe Shorts per arm, gap 3 points.
+# off | ab_first_of_run (the A/B test) | first_of_run (adopted by the weekly test: same build, test over)
+viewer_test: off
 series: off                    # 2026-12-20 studio idea B2 for MindLore: three Shorts on one idea, one a day, title '<Name>: <claim> (Part k/3)', last line 'Part N is next on MindLore.' (story_short.py _ml_series_on; test with env ML_SERIES=1). Off until a test series is self-reviewed 10/10. Values: on, off
 line_quality: on               # 2026-12-20 systems/mindlore/stations/script/line_quality.py in story_short.py: grammar slips and stock filler go back to the writer. Checked on 223 past stories: 8 flagged, all real slips
 icon_hold_max_s: 2.4           # 2026-12-20 mindlore_creative/render.py make_act beat_times: a new object at least every 2.4 s (test 0047 held PEOPLE 4 s)

@@ -997,7 +997,7 @@ def draw_kit(ctx, name, t, t0, cx=600, cy=820):
 #      and the claims only: nothing new is stated.
 #   3. DEPTH: drifting light dots behind everything and a slow breathing camera.
 # On only when the plan says look = v4 (plan.py: env ML_LOOK=v4 or the story's own "look"). Off = the look of 2026-12-14.
-V4 = {'on': False, 'hook': [], 'form': 'scene', 'strike': 9e9, 'out': 9e9, 'chips': [], 'lay': None, 'hold': None}
+V4 = {'on': False, 'hook': [], 'form': 'scene', 'strike': 9e9, 'out': 9e9, 'chips': [], 'lay': None, 'hold': None, 'vtest': None}
 SMALL = set('a an the of to in on at for and or but is are was were be it its this that with from by as your you'.split())
 
 
@@ -1017,6 +1017,13 @@ def v4_setup(cfg, T, scenes):
         for i, w in enumerate(toks): V4['hook'].append((re.sub('[\u2010\u2011\u2012\u2013]', '-', w), tok_time(T, lid, i, len(toks))))
     V4['strike'] = T.lwords[ids[-1]][-1][2] - 0.05
     V4['out'] = (scenes[1][0] + 0.35) if len(scenes) > 1 else V4['strike'] + 1.2
+    V4['vtest'] = None
+    vt = cfg.get('vtest')
+    if vt and vt.get('reveal') in T.lwords:   # 2026-12-21 VIEWER TEST: the hook and the test card stay until the reveal sentence ends
+        rw = T.lwords[vt['reveal']]
+        V4['vtest'] = {'key': vt['key'], 'rev': rw[0][1], 'end': rw[-1][2] + 0.45}
+        V4['strike'] = 9e9; V4['out'] = V4['vtest']['end']
+        print('VIEWER TEST', vt['key'], 'reveal at', round(rw[0][1], 2), 'card until', round(V4['out'], 2), flush=True)
     last = V4['out'] + 0.3
     for c in cfg.get('chips') or []:
         if c['line'] not in T.lwords: continue
@@ -1110,6 +1117,119 @@ def v4_hook(ctx, t):
             rgba(ctx, stamp[1], a); ctx.set_line_width(10); ctx.stroke()
             ctx.move_to(-ew / 2, 0); rgba(ctx, stamp[1], a * min(1, k * 3)); ctx.show_text(stamp[0]); ctx.restore()
     ctx.restore()
+
+
+# ---------------- VIEWER TEST opener (2026-12-21, A/B arm; systems/mindlore/stations/script/viewer_test.py) ----------------
+# The Short opens with a test ON the viewer: a card under the hook shows a classic illusion from frame 1; when the second
+# sentence (the reveal) starts, the card shows the answer (guides, labels). The hook and the card stay until the reveal
+# sentence ends. Each drawing is the published figure, drawn to exact equal sizes so the reveal is true.
+VT_CY = 1230
+
+
+def _vt_label(ctx, s, y, col, a, fs=74):
+    ctx.set_font_face(FONTFACE); ctx.set_font_size(fs); tw = ctx.text_extents(s)[4]
+    while tw > 880 and fs > 40: fs -= 4; ctx.set_font_size(fs); tw = ctx.text_extents(s)[4]
+    _rrect(ctx, W / 2 - tw / 2 - 36, y - fs * 0.95, tw + 72, fs * 1.45, 30); rgba(ctx, col, 0.96 * a); ctx.fill()
+    ctx.move_to(W / 2 - tw / 2, y); rgba(ctx, (0.06, 0.045, 0.15), a); ctx.show_text(s)
+
+
+def _vt_dash(ctx, x0, y0, x1, y1, col, a, p=1.0):
+    ctx.save(); ctx.set_dash([18, 14]); ctx.set_line_width(7); rgba(ctx, col, a); ctx.move_to(x0, y0); ctx.line_to(x0 + (x1 - x0) * p, y0 + (y1 - y0) * p); ctx.stroke(); ctx.restore()
+
+
+def _vt_line(ctx, x0, y0, x1, y1, col, w, a=1.0):
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(w); rgba(ctx, col, a); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
+
+
+def _vt_word(ctx, s, cx, y, fs, col, a=1.0):
+    ctx.set_font_face(FONTFACE); ctx.set_font_size(fs); tw = ctx.text_extents(s)[4]
+    ctx.move_to(cx - tw / 2, y); rgba(ctx, col, a); ctx.show_text(s)
+
+
+def vt_draw(ctx, key, t, rev, a):
+    """Draw effect `key` in the card (centre 540, VT_CY). rev = 0..1 progress of the reveal; a = alpha."""
+    cx, cy = W / 2, VT_CY; r = ease_out(rev); bob = 6 * math.sin(t * 2.2)
+    if key == 'muller_lyer':
+        half = 250
+        for y, out in ((cy - 120, True), (cy + 120, False)):
+            _vt_line(ctx, cx - half, y, cx + half, y, WHITE, 14, a)
+            for sx in (-1, 1):
+                ex = cx + sx * half; d = (sx if out else -sx) * 70
+                fa = a * (1 - 0.75 * r)   # the fins fade at the reveal: the two lines are plainly equal
+                _vt_line(ctx, ex, y, ex + d, y - 70, CYAN if out else MAG, 12, fa); _vt_line(ctx, ex, y, ex + d, y + 70, CYAN if out else MAG, 12, fa)
+        if rev > 0:
+            for sx in (-1, 1): _vt_dash(ctx, cx + sx * half, cy - 230, cx + sx * half, cy + 230, YEL, a, r)
+            _vt_label(ctx, 'SAME LENGTH', cy + 330, YEL, a * min(1, rev * 3))
+    elif key == 'ponzo':
+        _vt_line(ctx, cx - 330, cy + 260, cx - 90, cy - 290, PURP, 12, a * (1 - 0.7 * r)); _vt_line(ctx, cx + 330, cy + 260, cx + 90, cy - 290, PURP, 12, a * (1 - 0.7 * r))
+        for k in range(5):
+            yy = cy + 230 - k * 115; hw = 300 - k * 50
+            _vt_line(ctx, cx - hw, yy, cx + hw, yy, PURP, 5, a * 0.5 * (1 - 0.8 * r))
+        half = 115
+        for y in (cy - 150, cy + 150): _vt_line(ctx, cx - half, y, cx + half, y, YEL, 26, a)
+        if rev > 0:
+            for sx in (-1, 1): _vt_dash(ctx, cx + sx * half, cy - 240, cx + sx * half, cy + 240, WHITE, a, r)
+            _vt_label(ctx, 'SAME LENGTH', cy + 330, YEL, a * min(1, rev * 3))
+    elif key == 'ebbinghaus':
+        R = 62
+        for x, big in ((cx - 225, True), (cx + 245, False)):
+            n, rr, dist = (6, 70, 158) if big else (8, 24, 100)
+            for i in range(n):
+                an = i * math.tau / n + (0.12 * math.sin(t * 0.9) if rev <= 0 else 0)
+                disc(ctx, x + dist * math.cos(an), cy + dist * math.sin(an), rr, CYAN if big else MAG, a * 0.9 * (1 - 0.85 * r))
+            disc(ctx, x, cy, R, ORNG, a)
+        if rev > 0:
+            _vt_dash(ctx, cx - 225, cy - R, cx + 245, cy - R, YEL, a, r); _vt_dash(ctx, cx - 225, cy + R, cx + 245, cy + R, YEL, a, r)
+            _vt_label(ctx, 'SAME SIZE', cy + 330, YEL, a * min(1, rev * 3))
+    elif key == 'stroop':
+        blue = (0.25, 0.55, 1.0)
+        _vt_word(ctx, 'RED', cx, cy + 70 + bob * (1 - r), 300, blue, a)
+        if rev > 0:
+            _vt_word(ctx, 'the word says RED', cx, cy - 215, 62, WHITE, a * min(1, rev * 3))
+            _vt_label(ctx, 'THE INK IS BLUE', cy + 330, blue, a * min(1, rev * 3))
+    elif key == 'bouba_kiki':
+        lx, rx = cx - 235, cx + 235
+        pts = [(lx + (150 if i % 2 == 0 else 66) * math.cos(i * math.tau / 14 - 0.3), cy - 20 + (150 if i % 2 == 0 else 66) * math.sin(i * math.tau / 14 - 0.3)) for i in range(14)]
+        fill_poly(ctx, pts, MAG, a)
+        blob = [(rx + (122 + 20 * math.sin(3 * u + 0.6)) * math.cos(u), cy - 20 + (116 + 18 * math.sin(3 * u + 0.6)) * math.sin(u)) for u in np.linspace(0, math.tau, 80)]
+        fill_poly(ctx, blob, CYAN, a)
+        if rev > 0:
+            _vt_word(ctx, 'KIKI', lx, cy + 250, 96, YEL, a * min(1, rev * 3)); _vt_word(ctx, 'BOUBA', rx, cy + 250, 96, YEL, a * min(1, prog(rev, 0.25, 0.4)))
+        else:
+            _vt_word(ctx, '?', lx, cy + 250, 96, WHITE, a * (0.6 + 0.4 * math.sin(t * 5) ** 2)); _vt_word(ctx, '?', rx, cy + 250, 96, WHITE, a * (0.6 + 0.4 * math.cos(t * 5) ** 2))
+    elif key == 'kanizsa':
+        Rt, rr = 190, 84; rot = r * math.pi   # at the reveal the three notched circles turn, and the triangle is gone
+        _rrect(ctx, 90, cy - 300, W - 180, 560, 40); rgba(ctx, (0.93, 0.92, 0.97), a); ctx.fill()   # a light panel: the missing triangle then looks brighter than the paper around it
+        for i in range(3):
+            an = -math.pi / 2 + i * math.tau / 3; x = cx + Rt * math.cos(an); y = cy + 25 + Rt * math.sin(an)
+            mouth = an + math.pi + rot   # the notch points at the centre until the reveal
+            ctx.new_path(); ctx.move_to(x, y); ctx.arc(x, y, rr, mouth + math.pi / 6, mouth - math.pi / 6 + math.tau); ctx.close_path(); rgba(ctx, INK, a); ctx.fill()
+        if rev > 0: _vt_label(ctx, 'NO TRIANGLE WAS DRAWN', cy + 330, YEL, a * min(1, rev * 3), 64)
+    elif key == 'digit_span':
+        digs = '7 2 9 4 1 8 3 6 5'.split()
+        for i, dgt in enumerate(digs):
+            x = cx - 380 + i * 95; hide = prog(rev, 0.0 + i * 0.02, 0.25)
+            if hide < 1: _vt_word(ctx, dgt, x, cy + 40 + bob * math.sin(i), 130, YEL, a * (1 - hide))
+            if hide > 0: _rrect(ctx, x - 36, cy - 60, 72, 110, 18); rgba(ctx, PURP, 0.9 * a * hide); ctx.fill()
+        if rev > 0: _vt_label(ctx, 'HOW MANY DID YOU KEEP?', cy + 330, YEL, a * min(1, rev * 3), 62)
+    elif key == 'jumbled':
+        l1 = ('Yuo cna raed tihs', 'You can read this'); l2 = ('eevn wtih jmbueld ltteers', 'even with jumbled letters')
+        k = 1 if rev > 0.45 else 0
+        _vt_word(ctx, l1[k], cx, cy - 60, 92, WHITE if not k else GREEN, a); _vt_word(ctx, l2[k], cx, cy + 70, 62, WHITE if not k else GREEN, a)
+        if rev > 0: _vt_label(ctx, 'YOU JUST DID', cy + 330, YEL, a * min(1, rev * 3))
+
+
+def v4_vtest(ctx, t):
+    vt = V4.get('vtest')
+    if not vt or t > vt['end'] + 0.4: return
+    a = min(1, prog(t, -0.2, 0.2) + 1) * (1 - prog(t, vt['end'], 0.35))
+    ctx.rectangle(0, 0, W, H); rgba(ctx, (0.02, 0.012, 0.06), 0.86 * a); ctx.fill()   # the test is the only thing on screen
+    _rrect(ctx, 50, VT_CY - 330, W - 100, 760, 54); rgba(ctx, (0.085, 0.065, 0.2), 0.98 * a); ctx.fill_preserve(); rgba(ctx, CYAN, 0.9 * a); ctx.set_line_width(7); ctx.stroke()
+    rev = prog(t, vt['rev'], 0.55)
+    if rev <= 0:   # a thin timer under the card: the test is quick
+        k = prog(t, 0.0, max(0.5, vt['rev'])); _rrect(ctx, 110, VT_CY + 392, (W - 220) * k, 14, 7); rgba(ctx, YEL, a); ctx.fill()
+    vt_draw(ctx, vt['key'], t, rev, a)
+
 
 
 def _fmt_count(c, k):
@@ -1208,7 +1328,7 @@ def v4_layer(t):
     if hd and ((hd['t0'] - 0.3 <= t <= hd['t1'] + 0.3) or (hd['pay_t'] - 0.2 <= t <= hd['pay_t'] + 1.8)): live = True
     if not live: return None
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
-    v4_hook(ctx, t); v4_chips(ctx, t); v4_hold(ctx, t)
+    v4_vtest(ctx, t); v4_hook(ctx, t); v4_chips(ctx, t); v4_hold(ctx, t)
     return np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
 
 
