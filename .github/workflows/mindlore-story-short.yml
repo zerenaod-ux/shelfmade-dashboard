@@ -122,6 +122,9 @@ jobs:
           [ ${#F[@]} -eq 0 ] && { echo "Nothing built"; exit 1; }
           # minute-only tags collided when two test builds finished in the same minute (2026-12-21: runs 50888994718, 50889081292, 50889329913 failed "same tag name already exists"), so the run number is added
           TAG=mltest-creative-$(date -u +%Y%m%d-%H%M)-r${{ github.run_number }}
+          # 2026-12-21 3:20 PM CT: the word times the captions are drawn from go into the test release too, so caption timing can be
+          # measured against the sound afterwards (nobody listens to test builds; the first check had no timing file to read)
+          mkdir -p out/fv; n=0; for t in $(find . -path ./node_modules -prune -o -path '*/voice/timings.json' -print 2>/dev/null | head -5); do n=$((n+1)); cp "$t" "out/fv/word-times-$n.json" || true; done
           gh release create "$TAG" "${F[@]}" out/fv/*.mp4 out/fv/*.json --title "MindLore creative TEST $TAG" --notes "Test build only. Not reviewed, not posted. Look: ${ML_LOOK:-creative}."
       - name: Publish to GitHub Release and save state
         if: github.event.inputs.test != 'true'

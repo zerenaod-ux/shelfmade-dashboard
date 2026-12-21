@@ -17,7 +17,7 @@ How it is kept honest:
     hold-beat setting. systems/mindlore/stations/learn/experiment.py compares the arms on YouTube average percentage
     viewed; systems/shared/adopt.py applies the win rule (5 ripe Shorts per arm, gap of 3 points).
 
-Limit, written down: the bank had 8 effects on go-live and has 22 since 2026-12-21 3:30 PM CT, so the arm can run about
+Limit, written down: the bank had 8 effects on go-live and has 22 since 2026-12-21 3:10 PM CT, so the arm can run about
 22 days before it has nothing new (an effect is not reused within the last 60 stories). The arm then builds nothing and the
 run stays plain. left() counts the unused, source-checked effects; systems/mindlore/status.py flags fewer than 4.
 """
@@ -133,7 +133,7 @@ BANK = {
             {'claim': 'Does the human mind read words as a whole: letter position coding shows words are not read as whole shapes',
              'who': 'Jonathan Grainger', 'year': '2004', 'place': 'CNRS and University of Provence (Trends in Cognitive Sciences)', 'paper': 'Does the huamn mnid raed wrods as a wlohe?'}],
     },
-    # ---- 2026-12-21 3:30 PM CT: 14 more effects (bank was 8 = about 8 days). Same format, same rules, same strict source
+    # ---- 2026-12-21 3:10 PM CT: 14 more effects (bank was 8 = about 8 days). Same format, same rules, same strict source
     # check. Numbers said aloud are only those in the claims. Hand-written; no AI wrote them.
 
     'brightness': {

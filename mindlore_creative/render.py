@@ -1246,7 +1246,7 @@ def vt_draw(ctx, key, t, rev, a):
         _vt_word(ctx, l1[k], cx, cy - 60, 92, WHITE if not k else GREEN, a); _vt_word(ctx, l2[k], cx, cy + 70, 62, WHITE if not k else GREEN, a)
         if rev > 0: _vt_label(ctx, 'YOU JUST DID', cy + 330, YEL, a * min(1, rev * 3))
 
-    # ---- 2026-12-21 3:45 PM CT: 14 more effects (viewer_test.py). Every "same" pair is drawn from ONE size or ONE colour
+    # ---- 2026-12-21 3:10 PM CT: 14 more effects (viewer_test.py). Every "same" pair is drawn from ONE size or ONE colour
     # value, so each reveal is true by construction.
     elif key == 'brightness':
         g = (0.5, 0.5, 0.52); sq = 150
