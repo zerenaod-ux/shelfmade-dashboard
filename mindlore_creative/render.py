@@ -934,17 +934,19 @@ def _kit_memory(ctx, t, t0, cx, cy):
     hx, hy = cx - 120, cy
     p = prog(t, t0 + 0.2, 0.7)
     stroke(ctx, circle_pts(hx, hy, 190, 64), CYAN, 9, 1, p); fill_poly(ctx, circle_pts(hx, hy, 190, 64), CYAN, 0.1 * p)
+    brain(ctx, hx, hy + 10, 0.5, p, MAG)   # 2026-12-20: the head reads as a mind, not an empty ring
     for k in range(5):   # cards fly in one by one; four fade inside, the third stays lit
         tk = t0 + 0.6 + k * 0.55; q = prog(t, tk, 0.6)
         if q <= 0: continue
         x = cx + 330 - (cx + 330 - hx) * smooth(q); y = cy - 260 + k * 110 - (cy - 260 + k * 110 - hy) * smooth(q)
         keep = k == 2; fade = 1.0 if keep else 1 - prog(t, tk + 0.9, 0.9)
         if fade <= 0: continue
-        w_, h_ = 120, 80; col = YEL if keep else WHITE
+        grow = 1 + 0.5 * prog(t, tk + 0.9, 0.6) if keep else 1.0   # the one memory that stays grows as the others fade
+        w_, h_ = 120 * grow, 80 * grow; col = YEL if keep else WHITE
         _rrect(ctx, x - w_ / 2, y - h_ / 2, w_, h_, 14); rgba(ctx, (0.1, 0.08, 0.24), 0.9 * fade); ctx.fill_preserve()
         rgba(ctx, col, fade); ctx.set_line_width(6); ctx.stroke()
-        for j in range(2): stroke(ctx, [(x - 40, y - 12 + j * 24), (x + 40, y - 12 + j * 24)], col, 4, 0.8 * fade)
-        if keep and q >= 1: disc(ctx, x, y, 70 + 10 * math.sin(t * 6), YEL, 0.18)
+        for j in range(2): stroke(ctx, [(x - 40 * grow, y + (-12 + j * 24) * grow), (x + 40 * grow, y + (-12 + j * 24) * grow)], col, 4, 0.8 * fade)
+        if keep and q >= 1: disc(ctx, x, y, (70 + 10 * math.sin(t * 6)) * grow, YEL, 0.25)
 
 
 def _kit_habit(ctx, t, t0, cx, cy):
@@ -973,9 +975,9 @@ def _kit_mirror(ctx, t, t0, cx, cy):
     feet = cy + 300; p = prog(t, t0 + 0.1, 0.5)
     if p <= 0: return
     stroke(ctx, [(cx, cy - 300), (cx, feet + 20)], CYAN, 5, 0.5 * p)   # the mirror line between them
-    mo(ctx, cx - 210, feet, 0.78, pose_at_(t), 'happy', GREEN, t)
+    mo(ctx, cx - 210, feet, 0.95, pose_at_(t), 'happy', GREEN, t)
     ctx.save(); ctx.translate(2 * (cx + 210), 0); ctx.scale(-1, 1)
-    mo(ctx, cx + 210, feet, 0.78, pose_at_(t - 0.45), 'happy', MAG, t, phase=1.0)   # the copy is a beat late
+    mo(ctx, cx + 210, feet, 0.95, pose_at_(t - 0.45), 'happy', MAG, t, phase=1.0)   # the copy is a beat late
     ctx.restore()
 
 
@@ -1609,7 +1611,7 @@ def build_story(T, order=None):
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
             kit = a.get('kit') if KITS['on'] and not fr else None
-            if place:   # the place the sentence happens in, drawn faintly behind its objects
+            if place and not kit:   # the place the sentence happens in, drawn faintly behind its objects (not behind a kit: it washed the mirror kit out, test mltest-creative-20261220-2231)
                 ctx.push_group(); {'room': set_room, 'window': set_window, 'city': set_city, 'sunrise': set_sunrise,
                                    'doorway': set_doorway, 'stage': set_stage}[place](ctx, t, 150, ACT_COLS[n % len(ACT_COLS)])
                 ctx.pop_group_to_source(); ctx.paint_with_alpha(0.5 * smooth(prog(t, t0 - 0.2, 0.5)))
