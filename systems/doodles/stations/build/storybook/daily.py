@@ -132,6 +132,16 @@ def fit_title(title, story, ask=None):
     return n2 + tag
 
 
+def retry_note(s, why):
+    """2026-12-21 4:20 AM CT: a rejected draft goes back to the writer WITH its faults, to be edited, not thrown away.
+    Before this, all 8 tries sent the same prompt, so a writer that broke a rule once broke it again (Doodles series tests
+    50732172037 and 50732389359: 0/10, part 1 never passed). The rules in valid() are unchanged."""
+    try: draft = json.dumps({k: s.get(k) for k in ('title', 'problem', 'shots') if k in s}, ensure_ascii=False)[:3500]
+    except Exception: draft = ''
+    return ('\n\nYOUR LAST DRAFT FAILED these checks: ' + '; '.join(str(w) for w in why[:8]) + '.\nLast draft: ' + draft +
+            '\nEDIT it: keep what works, fix ONLY those problems, and answer with the full JSON again.')
+
+
 def valid(s):
     why = []
     sh = s.get('shots') or []
@@ -247,8 +257,9 @@ def write(out):
                  'shots': [{'say': x['say'], 'pic': 'act' if x['act'] else 'master', 'act': bank.KEEP + (x['act'] or ''), 'cam': x['cam']} for x in src]}
         place, leo, mia, kind = nxt['place'], nxt['leo'], nxt['mia'], ('viral' if vrec.get('viral') == nxt['id'] else 'bank')
         print('BANK story', nxt['id'], flush=True)
+    _fix = ''
     for attempt in range(0 if story else 8):
-        ask = PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000])
+        ask = PROMPT.format(place=place, season=season(today), leo=leo, mia=mia, kind=kind, recent=recent[:3000]) + _fix
         try: s = gemini_json(SYSTEM, ask)
         except Exception as e:
             print('gemini:', str(e)[:100], flush=True)
@@ -260,6 +271,7 @@ def write(out):
             if len(cands) == 3: break
             continue
         print('rewrite: ' + ', '.join(why), flush=True)
+        _fix = retry_note(s, why)
     if not story and not cands: sys.exit('no valid story: ' + ', '.join(why))
     story = story or cands[0]
     if len(cands) > 1:

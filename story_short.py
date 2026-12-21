@@ -219,7 +219,7 @@ def one(llm_call):
                  'When those same people were asked about the huge sign, 76 percent said yes. The tiny yes changed how they saw '
                  'themselves: as people who help with safety. Your small yes quietly decides your next big one. Part 2 is next on MindLore."\n')
     if not SM and not ml_series: base += '\nENDING (STRICT): the last sentence gives the answer in NEW words and reuses one or two key words of the first sentence. Never repeat the first sentence itself.\n'
-    prompt = base; bad = ['no usable answer']; d = None; _strict_only = None
+    prompt = base; bad = ['no usable answer']; d = None; _strict_only = None; _seen_faults = []; n = 0
     for attempt in range(4):
         try: d = llm_call(prompt)
         except Exception as e: print('story_short: writer failed:', str(e)[:120], flush=True); continue
@@ -276,7 +276,17 @@ def one(llm_call):
                 except Exception as e: print('story_short: bank not saved:', str(e)[:80], flush=True)
         if not bad: break
         print('story_short: attempt %d rejected: %s' % (attempt + 1, bad[:3]), flush=True)
-        prompt = base + '\nYour last attempt failed these checks, fix them: ' + '; '.join(bad[:6])
+        # 2026-12-21 4:10 AM CT: EDIT, DO NOT RESTART. MindLore series test 50767749600 failed 4 of 4 by swinging between faults:
+        # attempt 1 no claims, 2 no loop echo, 3 101 words, 4 no claims again. Each retry only heard the LAST fault and wrote a
+        # fresh draft. Now every fault seen so far stays on the list, and the writer gets its own last draft to edit, with the
+        # word count measured here. No rule is loosened: the same checks run on the result.
+        for b in bad:
+            if b not in _seen_faults: _seen_faults.append(b)
+        _draft = {k: d.get(k) for k in ('public_title', 'hook', 'narration', 'claims') if k in d}
+        prompt = (base + '\nYour last draft (%d words in the narration, the target is %s):\n%s\n' % (n, _words, json.dumps(_draft, ensure_ascii=False))
+                  + 'EDIT that draft: keep everything that already works and fix ONLY these problems: ' + '; '.join(bad[:6])
+                  + ('\nIt must ALSO still pass every earlier check, which earlier drafts failed: ' + '; '.join(x for x in _seen_faults if x not in bad)[:900] if len(_seen_faults) > len(bad) else '')
+                  + '\nCount the narration words before you answer.')
         if BRAND == 'mindlore' and any('real source' in b or 'number' in b for b in bad):
             prompt += story_rules.bank_prompt(str(B))   # 2026-12-20: offer studies already matched to real papers
     else:

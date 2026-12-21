@@ -54,11 +54,18 @@ def _gemini_models(env, key):
         req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': key})
         ms = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(req, timeout=45)).get('models', [])
               if 'generateContent' in m.get('supportedGenerationMethods', [])]
-        out = [m for m in ms if 'flash' in m and not any(x in m for x in ('image', 'tts', 'audio', 'live', 'embedding', 'thinking'))]
-        out.sort(key=lambda m: ('latest' not in m, 'lite' in m, 'preview' in m or 'exp' in m, [-int(x) for x in re.findall(r'\d+', m)[:2]] or [0]))
+        out = [m for m in ms if 'flash' in m and not any(x in m for x in ('image', 'tts', 'audio', 'live', 'embedding', 'thinking', 'omni'))]
+        # 2026-12-21 4:30 AM CT: full models first, newest version first, the 'latest' alias after them, lite last. Why: ai-quota
+        # detail run 50774014091 showed the full Gemini model was NOT out of quota after the reset: gemini-flash-latest answered
+        # HTTP 503 "high demand" or timed out on all 3 keys, and the old order (latest alias first, top 3 only) fell straight to
+        # gemini-flash-lite-latest, so the MindLore series test (run 50767749600) wrote on lite. gemini-2.5-flash and -pro now
+        # answer 404 "no longer available to new users"; gemini-3-flash-preview answered OK on all 3 keys.
+        def _ver(m): return [-int(x) for x in re.findall(r'\d+', m)[:2]] or [0]
+        out.sort(key=lambda m: ('lite' in m, 'latest' in m, 'preview' in m or 'exp' in m, _ver(m)))
     except Exception as e:
         STATE[env] = 'error model list: %s' % str(e)[:60]
-    _models[env] = out[:3] or ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite']
+    out = [m for m in out if 'lite' not in m][:6] + [m for m in out if 'lite' in m][:1]   # six full models, then one lite as the last resort
+    _models[env] = out or ['gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-flash-lite-latest']
     return _models[env]
 
 
@@ -81,8 +88,10 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
             if e.code == 429: hit429 = True; continue          # this model's quota is gone; a lighter flash model may still have some
             if e.code in (500, 502, 503, 504):
                 time.sleep(3); continue
+            if e.code == 404: continue                          # 2026-12-21: retired model ("no longer available to new users"): try the next
             STATE[env] = 'error HTTP %s' % e.code; return None, None
         except Exception as e:
+            if 'timed out' in str(e): continue                  # 2026-12-21: gemini-flash-latest timed out on keys 2 and 3 under load: next model
             STATE[env] = 'error %s' % str(e)[:60]; return None, None
     if hit429: STATE[env] = 'exhausted'
     return None, None
