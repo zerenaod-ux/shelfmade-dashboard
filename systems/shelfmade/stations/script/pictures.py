@@ -60,7 +60,8 @@ NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5', '\U0001F198'
 # One THING drawn by several pictures counts as one picture for the repeat check (round 2e: a canvas BOOK and the open-book
 # emoji in one Short; a canvas BAG and the backpack emoji in another).
 FAMILY = [set('📖📕📗📘📙📚📓📔📒'), {'🎒', '👜', '🛍', '💼', '👝', '🧳'}, {'🔑', '🗝'}, {'🏠', '🏡', '🏘'}, {'⏰', '🕰', '⏱', '⏲', '⌚'},
-          {'💡', '🔦'}, {'🌱', '🌿', '🪴'}, {'⛰', '🏔', '🗻'}, {'📱', '☎', '📞'}, {'✉', '📧', '📨', '📩'}, {'🚪'}, {'💰', '💵', '🪙', '💸'}]
+          {'💡', '🔦'}, {'❤', '💕', '💖', '💓', '💗', '💘', '💝', '💞', '♥'},   # run 50888876495: two hearts (Hearts, Health) in one Short
+          {'🌱', '🌿', '🪴'}, {'⛰', '🏔', '🗻'}, {'📱', '☎', '📞'}, {'✉', '📧', '📨', '📩'}, {'🚪'}, {'💰', '💵', '🪙', '💸'}]
 _FAM = {m: sorted(f)[0] for f in FAMILY for m in f}
 SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
