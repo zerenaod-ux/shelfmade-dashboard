@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T21:12:04Z",
+ "at": "2026-12-21T23:20:44Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -24,6 +24,14 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-21T19:56:03Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: playlists",
+   "title": "Repair",
+   "card": 744,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-21T23:00:36Z"
   }
  ],
  "auto_waiting": {},
