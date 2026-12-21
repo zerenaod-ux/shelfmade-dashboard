@@ -1359,18 +1359,20 @@ def vt_draw(ctx, key, t, rev, a):
             ctx.new_path(); ctx.arc(cx + 250, cy - 15, 95, 0, math.tau * r); rgba(ctx, YEL, a); ctx.set_line_width(8); ctx.stroke()
             _vt_label(ctx, '8 IS THE BIGGER NUMBER', cy + 345, YEL, a * min(1, rev * 3), 60)
     elif key == 'moses':
-        fs = 52; ctx.set_font_face(FONTFACE); ctx.set_font_size(fs)
-        _vt_word(ctx, 'How many animals of each kind', cx, cy - 110, fs, WHITE, a)
-        parts = ('did ', 'Moses', ' take on the ark?'); ws = [ctx.text_extents(q)[4] for q in parts]; x = cx - sum(ws) / 2
+        # three short lines at a readable size (first test build mltest-creative-20261221-2118-r239 had two lines at 52 px:
+        # small on a phone, half the card empty)
+        fs = 76; ctx.set_font_face(FONTFACE); ctx.set_font_size(fs); y0 = cy - 150
+        _vt_word(ctx, 'How many animals', cx, y0, fs, WHITE, a)
+        parts = ('of each kind did ', 'Moses'); ws = [ctx.text_extents(q)[4] for q in parts]; x = cx - sum(ws) / 2
         for q, w0 in zip(parts, ws):
             hot = q == 'Moses' and rev > 0
-            ctx.set_font_size(fs); ctx.move_to(x, cy); rgba(ctx, RED if hot else WHITE, a); ctx.show_text(q)
+            ctx.set_font_size(fs); ctx.move_to(x, y0 + 105); rgba(ctx, RED if hot else WHITE, a); ctx.show_text(q)
             if hot:
-                _vt_line(ctx, x, cy - 20, x + w0 * r, cy - 20, RED, 8, a)
-                _vt_word(ctx, 'Noah', x + w0 / 2, cy + 110, 84, GREEN, a * min(1, prog(rev, 0.3, 0.4)))
+                ctx.new_path(); _vt_line(ctx, x, y0 + 80, x + w0 * r, y0 + 80, RED, 9, a)
+                _vt_word(ctx, 'Noah', x + w0 / 2, y0 + 330, 92, GREEN, a * min(1, prog(rev, 0.3, 0.4)))
             x += w0
-        if rev > 0: _vt_label(ctx, "IT WAS NOAH'S ARK", cy + 330, YEL, a * min(1, rev * 3))
-
+        _vt_word(ctx, 'take on the ark?', cx, y0 + 210, fs, WHITE, a)
+        if rev > 0: _vt_label(ctx, "IT WAS NOAH'S ARK", cy + 345, YEL, a * min(1, rev * 3))
 
 def v4_vtest(ctx, t):
     vt = V4.get('vtest')
