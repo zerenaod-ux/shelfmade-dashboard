@@ -490,6 +490,17 @@ def revoice(access, state, pairs):
     print('REVOICE DONE: %d replaced' % n)
 
 
+def _social_retitle(tag, new):
+    """2026-12-20 11:00 PM CT: a retitle also fixes the Instagram and TikTok side (approved entries and posts already in
+    Buffer), so a corrected title can never stay broken on the other platforms (gh723 did). A failure here is reported,
+    never fatal: YouTube is already right."""
+    try:
+        from systems.shared.buffer_retitle import retitle_social
+        retitle_social(BRAND, tag, new)
+    except Exception as e:
+        print('BUFFER RETITLE %s failed: %s' % (tag, str(e)[:200]))
+
+
 def retitle(access, state, pairs):
     """RETITLE (2026-12-20): correct the title of a booked video on YouTube. RETITLE='gh695=Bennett: Habit Shapes Character'.
     First use: gh695 was booked as "Bennet: ..." (the author is Arnold Bennett). Reads the video, writes the new title and
@@ -510,6 +521,7 @@ def retitle(access, state, pairs):
         if old == new[:100]:
             print('RETITLE %s %s  YouTube already shows %r' % (tag, vid, old))
             if rec.get('title') != old: rec.setdefault('title_before', rec.get('title')); rec['title'] = old; STATE.write_text(json.dumps(state, indent=1) + '\n')
+            _social_retitle(tag, new[:100])
             continue
         body = {'id': vid, 'snippet': {'title': new[:100], 'description': sn.get('description', '').replace(old, new), 'categoryId': sn.get('categoryId', '27'),
                                        'defaultLanguage': sn.get('defaultLanguage', 'en')}}
@@ -528,6 +540,7 @@ def retitle(access, state, pairs):
         if ok:
             rec['title_before'] = old; rec['title'] = it['snippet']['title']
             STATE.write_text(json.dumps(state, indent=1) + '\n')
+            _social_retitle(tag, new[:100])
         else:
             raise SystemExit('RETITLE not confirmed for ' + tag)
 
