@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A small bright apartment kitchen with a white fridge on the left, a counter with closed drawers and a fruit bowl full of red apples. Leo and Mia stand side by side facing the camera, waist-up. Leo wears his jacket open. Mia holds a coffee mug. Leo (left: a young adult man in his twenties, curly dark hair, wearing brown leather jacket) and Mia (right: a young adult woman in her twenties, short dark bob, wearing black turtleneck), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 380,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo pats his jacket pockets with both hands, panicked wide eyes. Mia sips from her coffee mug calmly. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds his jacket open with both hands and looks inside, horrified. Mia sips coffee. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sweeps both hands over the counter; the fruit bowl is tipped over and red apples roll across the counter. Mia sips coffee. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Every kitchen drawer is pulled open with spoons and forks spilling out. Red apples are scattered on the counter. Leo digs through a drawer with both arms. Mia sips coffee. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo shakes an open drawer with both hands, forks flying out, angry face. Drawers open, apples scattered on the counter. Mia covers one ear, holding her mug. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia points at the closed fridge with her coffee mug, calm. Leo stares at her as if she is crazy. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo laughs with his head thrown back and his hands on his belly. Mia sips coffee with a flat face. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans deep into the open trash bin with only his legs and back showing. Drawers open, apples scattered on the counter. Mia sips coffee, unimpressed. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo lifts the empty fruit bowl and squints under it. Drawers open, apples scattered on the counter. Mia sips coffee. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds a red apple up to one eye, inspecting it like a detective. Drawers open, apples scattered on the counter. Mia covers her face with her free hand. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The white fridge door is open with cold light glowing out. Mia stands by it holding her mug. Leo turns to look, holding the apple. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds up a ring of car keys from the open fridge, eyebrows raised. Leo has dropped the apple, jaw open. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo hugs the car keys to his chest with tears of joy. Mia raises her mug in a small toast. The fridge door is open. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the frosty car keys and shivers dramatically with chattering teeth. Mia smirks with her mug; the fridge door is open. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo frowns at the keys in his hand, one finger raised, thinking hard. Mia sips coffee. The fridge door is open. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo slowly turns to look into the open fridge, worried. Mia slowly turns to look at Leo. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo and Mia both stare at an empty space on the open fridge shelf. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia narrows her eyes at a big lumpy bulge in Leo's jacket pocket. Leo looks down at his own pocket. The fridge door is open. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo pulls a white milk carton out of his jacket pocket, wide-eyed, the car keys in his other hand. Mia chokes on her coffee. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the milk carton at arm's length with a disgusted face, the car keys in his other hand. Mia laughs, holding her mug. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Both stand side by side facing the camera with flat faces: Leo holds the milk carton and the car keys, Mia holds her mug. The fridge door is open. Drawers open, apples scattered on the counter. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
