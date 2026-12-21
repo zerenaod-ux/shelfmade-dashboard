@@ -496,6 +496,9 @@ def retitle(access, state, pairs):
     the same description with the old title replaced, keeps category and schedule, then reads it back from YouTube."""
     for pair in pairs:
         tag, _, new = pair.partition('='); tag, new = tag.strip(), new.strip()
+        # 2026-12-20 10:30 PM CT: RETITLE is split on '|', so a Doodles title cannot carry its ' | Leo & Mia' series name in the
+        # input (first use dropped it on gh723 and gh707). The series name is added here for Doodles when missing.
+        if BRAND == 'doodles' and new and not new.endswith('| Leo & Mia'): new = new + ' | Leo & Mia'
         key = tag if tag in state.get('done', {}) else tag + '-youtube'
         rec = state.get('done', {}).get(key)
         if not rec or not new: print('RETITLE skipped, not booked here:', tag); continue
