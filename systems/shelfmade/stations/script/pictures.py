@@ -32,9 +32,9 @@ def _Q():
 
 MAX_STICKY = 1
 # spelling look-alikes: the drawing shares the word's letters but not its meaning
-PUN = {'rule': '📜', 'rules': '📜', 'ruler': '👑', 'repeat': '🔁', 'repeats': '🔁', 'rep': '🔁', 'reps': '🔁',
+PUN = {'runs': '\U0001F9ED', 'rule': '📜', 'rules': '📜', 'ruler': '👑', 'repeat': '🔁', 'repeats': '🔁', 'rep': '🔁', 'reps': '🔁',
        'weigh': '⚖️', 'weighs': '⚖️', 'weight': '🎒', 'weights': '🎒', 'lift': '🎈', 'press': '📰', 'bank': '🏦', 'match': '🔥', 'spring': '🌱', 'bark': '🌳'}
-PUN_BAD = {'📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs', 'weight', 'weights', 'lift'}, '🏋': {'repeat', 'repeats', 'reps', 'rep', 'weight', 'weights', 'lift'}}
+PUN_BAD = {'\U0001F3C3': {'runs'}, '📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs', 'weight', 'weights', 'lift'}, '🏋': {'repeat', 'repeats', 'reps', 'rep', 'weight', 'weights', 'lift'}}
 # 2026-12-21 11:50 AM CT: 'drop the extra weight' and 'feel the weight lift' drew a WEIGHTLIFTER (test run 50850750868): a burden is a heavy load, not a gym
 
 
@@ -183,9 +183,24 @@ PERSON_WORDS = set('he she him her man woman person people someone everyone othe
                    'emperor monk father mother child children boy girl neighbor neighbour stranger'.split())
 
 
+# faces outside the main block (SHUSHING FACE U+1F92B, YAWNING U+1F971...), handshake excluded
+FACES_MORE = {chr(c) for c in list(range(0x1F910, 0x1F930)) + list(range(0x1F970, 0x1F97B)) + [0x1F9D0, 0x1FAE0, 0x1FAE1, 0x1FAE2, 0x1FAE3, 0x1FAE4, 0x1FAE5, 0x1FAE8]} - {'\U0001F91D', '\U0001F91E', '\U0001F91F', '\U0001F918', '\U0001F919', '\U0001F91A', '\U0001F91B', '\U0001F91C'}
+
+
 def _weak_pic(ch):
     c = (ch or '').replace('\ufe0f', '')
-    return bool(c) and (c[:1] in FACES or c[:1] in GESTURES or c in GESTURES)
+    return bool(c) and (c[:1] in FACES or c[:1] in FACES_MORE or c[:1] in GESTURES or c in GESTURES)
+
+
+def _body_named(ch, say):
+    """2026-12-21 1:50 PM CT (test run 50870461250): a PERSEVERING FACE labelled 'Stress' and a SHUSHING FACE labelled
+    'Silence' were kept because the picture list names them after the label word. A face or a gesture stays only when the line
+    names the face or the gesture itself (its own Unicode words: 'clapped' for CLAPPING HANDS, 'smile' for SMILING FACE)."""
+    import unicodedata
+    try: nm = [w.lower() for w in unicodedata.name(ch.replace('\ufe0f', '')[:1]).split() if len(w) > 3 and w not in ('FACE', 'WITH', 'SIGN', 'HAND', 'HANDS')]
+    except Exception: return False
+    lw = [w.lower() for w in re.findall(r"[A-Za-z']+", str(say)) if len(w) > 3]
+    return any(a[:5] == b[:5] for a in nm for b in lw)
 
 
 def body_fix(script, done):
@@ -197,7 +212,7 @@ def body_fix(script, done):
         ch = _emoji_of(it)
         if it.get('kind') == 'text' or not _weak_pic(ch): continue
         say = s.get('say') or ''
-        if _named_in_line(it, say, vocab): continue   # "she clapped" keeps its clapping hands
+        if _body_named(ch, say): continue   # "she clapped" keeps its clapping hands
         lw = [w.lower() for w in re.findall(r"[A-Za-z']+", say)]
         cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT) if not _weak_pic(c)]
         cands += [(w, SCENE[w]) for w in reversed(lw) if w in SCENE]

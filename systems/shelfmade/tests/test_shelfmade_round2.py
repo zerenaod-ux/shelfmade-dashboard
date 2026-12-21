@@ -61,3 +61,17 @@ def test_short_room_trims_the_door_part():
     Q.cut_transitions(script, ch)
     assert script['panels'][1]['sentences'][1]['say'] == 'But why?'
     assert any(c['check'] == 'transition trimmed' for c in ch)
+
+
+def test_label_named_faces_are_still_replaced():
+    # run 50870461250: PERSEVERING FACE 'Stress', SHUSHING FACE 'Silence', RUNNER for 'runs your whole life'
+    sh = {'title': 'Kempis', 'panels': [{'title': 'The Dusty Mind', 'sentences': [
+        {'say': 'Stress spikes when you chase every worldly desire.', 'item': {'kind': 'icon', 'name': 'emoji:😣', 'label': 'Stress', 'anchor': 'stress'}},
+        {'say': 'Yet inner silence brings calm to a busy soul.', 'item': {'kind': 'icon', 'name': 'emoji:🤫', 'label': 'Silence', 'anchor': 'silence'}},
+        {'say': 'Treating others well silently runs your whole life.', 'item': {'kind': 'icon', 'name': 'emoji:🏃', 'label': 'Runs', 'anchor': 'runs'}}]}]}
+    it = _items(P.apply(sh, ask=None))
+    assert it[0]['name'] != 'emoji:😣' and it[1]['name'] != 'emoji:🤫' and it[2]['name'] != 'emoji:🏃'
+
+
+def test_next_room_line_is_a_door_line():
+    assert Q.transition('And that core respect changes how the next room operates entirely.')

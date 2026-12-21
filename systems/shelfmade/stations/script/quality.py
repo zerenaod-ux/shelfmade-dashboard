@@ -341,6 +341,9 @@ def transition(say):
     s = str(say or '').strip()
     if any(ch.isdigit() for ch in s): return False
     s = re.sub(r"\blet us\b", "let's", s, flags=re.I)
+    # 2026-12-21 1:50 PM CT (test run 50870461250): "And that core respect changes how the next room operates entirely." talks
+    # about the video's own rooms, not the book. A line about "the next room/door/hall" is a door line whatever else it says.
+    if re.search(r"\bnext (room|rooms|door|doorway|hall|hallway|level|floor)\b", s, re.I): return True
     cw = content(s)
     if cw and len(re.findall(r"[A-Za-z']+", s)) <= 6 and all(w.lower() in TRANSITION_WORDS for w in cw):
         return True   # "Now it gets weird." / "Open the door." teach nothing on their own
