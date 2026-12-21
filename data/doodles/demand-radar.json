@@ -1,0 +1,62 @@
+{
+ "at": "2026-12-21T03:51Z",
+ "metric": "YouTube views per video (data/analytics/doodles.json), public, at least 3 days old",
+ "videos": 93,
+ "channel_median_views": 4,
+ "families": {
+  "home": {
+   "videos": 2,
+   "median_views": 10.0,
+   "score": 7.0,
+   "median_watch_percent": 51.7
+  },
+  "shopping": {
+   "videos": 1,
+   "median_views": 9,
+   "score": 5.7,
+   "median_watch_percent": 22.8
+  },
+  "holiday": {
+   "videos": 1,
+   "median_views": 8,
+   "score": 5.3,
+   "median_watch_percent": 29.5
+  },
+  "food": {
+   "videos": 10,
+   "median_views": 5.5,
+   "score": 5.2,
+   "median_watch_percent": 32.4
+  },
+  "fun": {
+   "videos": 1,
+   "median_views": 7,
+   "score": 5.0,
+   "median_watch_percent": 14.9
+  },
+  "sports": {
+   "videos": 1,
+   "median_views": 6,
+   "score": 4.7,
+   "median_watch_percent": 17.2
+  },
+  "nature": {
+   "videos": 4,
+   "median_views": 4.5,
+   "score": 4.3,
+   "median_watch_percent": 26.0
+  },
+  "other": {
+   "videos": 60,
+   "median_views": 4.0,
+   "score": 4.0,
+   "median_watch_percent": 18.2
+  },
+  "social": {
+   "videos": 13,
+   "median_views": 3,
+   "score": 3.1,
+   "median_watch_percent": 13.0
+  }
+ }
+}

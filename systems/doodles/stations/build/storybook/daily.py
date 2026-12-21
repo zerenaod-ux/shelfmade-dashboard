@@ -195,13 +195,21 @@ def write(out):
     today = datetime.datetime.now(datetime.timezone.utc).astimezone(datetime.timezone(datetime.timedelta(hours=-6))).date()
     sid = os.environ.get('SB_ID') or today.strftime('%Y%m%d') + '-' + hashlib.sha1(str(datetime.datetime.now()).encode()).hexdigest()[:4]
     rnd = random.Random(sid)
-    place = pick(PLACES, {d.get('place') for d in last}, rnd)
+    try:   # 2026-12-20 Ideas station: place weighted by the channel's own views per situation family (systems/doodles/stations/ideas/demand_radar.py)
+        sys.path.insert(0, str(ROOT)); from systems.doodles.stations.ideas import demand_radar as _dr
+        place = _dr.weighted_pick(PLACES, {d.get('place') for d in last}, rnd); print('IDEAS demand radar place:', place, '| family', _dr.family(place), flush=True)
+    except Exception as _e:
+        print('IDEAS demand radar off:', str(_e)[:80], flush=True); place = pick(PLACES, {d.get('place') for d in last}, rnd)
     kind = pick(KINDS, {d.get('kind') for d in last[-8:]}, rnd)
     cold = today.month in (11, 12, 1, 2, 3) and not any(w in place for w in ('beach', 'gym', 'kitchen', 'cafe', 'library', 'museum', 'hotel', 'store', 'shop', 'class', 'restaurant', 'theater', 'alley', 'laundromat', 'room', 'train', 'airport', 'rink'))
     fit = lambda o: (not any(w in o for w in WARM)) if cold else True   # 2026-12-15: no sundress in the snow
     leo = pick([o for o in OUTFITS['leo'] if fit(o)], {d.get('leo') for d in last[-6:]}, rnd)
     mia = pick([o for o in OUTFITS['mia'] if fit(o)], {d.get('mia') for d in last[-6:]}, rnd)
     recent = '; '.join('%s (%s)' % (d.get('title', ''), d.get('idea', '')) for d in last[-30:]) or 'none yet'
+    try:   # 2026-12-20 Ideas station: a topic real viewers asked for (comment_ideas.py) is offered to the writer first
+        _vt = _dr.viewer_topic()
+        if _vt: recent += '. VIEWERS ASKED FOR (use it if it fits Leo and Mia): ' + _vt; print('IDEAS viewer topic:', _vt, flush=True)
+    except Exception: pass
     import bank   # 2026-12-15: hand-written stories first (the free LLMs failed 4 tests), the LLM only when the bank is empty
     used = {d.get('bank') for d in hist['days']}
     nxt = next((b for b in bank.BANK if b['id'] not in used), None)
