@@ -59,4 +59,7 @@ hold_beat: run_parity        # turned on 2026-12-20 ~4:20 PM CT after test build
 demand_radar: weighted_random
 # 2026-12-20 D6 motion kits (brain, memory, habit loop, social mirror; pictures only, one kit per scene, each kit once
 # per video). off until a test build passes self-review at 10 of 10; test builds use the workflow input kits=1.
-motion_kits: off
+# 2026-12-20 6:50 PM CT: ON after self-review 10/10 of test mltest-creative-20261221-0047 (chameleon effect: mirror,
+# brain, memory kits) and -0038 (habit loop). First test 20261220-2231 was 7/10 (washed-out mirror scene, memory read as
+# one small icon); fixed in 36e25bd and 90abb57.
+motion_kits: on
