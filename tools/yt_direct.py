@@ -59,7 +59,7 @@ STATE = Path(C['state'])
 APPROVED = Path(C['approved'])
 BUFFER_STATE = Path(C['buffer_state'])
 SLOTS = C['slots']
-AHEAD = int(os.environ.get('AHEAD', '14'))   # bookings held open at once: a week at two a day
+AHEAD = int(os.environ.get('AHEAD', '20'))   # bookings held open at once. 2026-12-21: 14 -> 20 (10 days at two a day; owner: the systems must keep posting a whole week without Claude). Upload cap 9 a day per channel still applies.
 TZ = ZoneInfo('America/Chicago')
 LIVE = os.environ.get('LIVE') == '1'
 DESC_TAIL = C['tail']
