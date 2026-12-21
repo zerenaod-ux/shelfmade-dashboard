@@ -237,7 +237,11 @@ def one(llm_call):
             except Exception as e: print('line quality skipped:', str(e)[:120], flush=True)
         if not bad and lane in LANES and re.search(r'\byou(r)?\b', str(d.get('public_title', '')), re.I): bad = ['the public_title of this lane must not contain You or Your; name the experiment, the people or the thing']
         if not bad:
-            v, rep = story_rules.verify_claims(d, strict=(BRAND == 'mindlore')); bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
+            if ml_series and part < 3:   # 2026-12-20: the "2" in "Part 2 is next" is not a claim (test -0118 lost 3 of 4 attempts to it)
+                d_ = json.loads(json.dumps(d)); d_['narration'] = re.sub(r'\s*Part \d is next on MindLore\.\s*$', '', nar); d_['sections'] = [{'title': 'Story', 'narration': d_['narration']}]
+                v, rep = story_rules.verify_claims(d_, strict=True)
+            else: v, rep = story_rules.verify_claims(d, strict=(BRAND == 'mindlore'))
+            bad = v; print('story_short: fact check:', '; '.join(rep), flush=True)
             if v and BRAND == 'mindlore': _strict_only = json.loads(json.dumps(d))   # passed every other rule; only the source check failed
             if BRAND == 'mindlore' and story_rules.LAST_OK:   # 2026-12-20: keep every claim matched to a real paper (verified study bank)
                 try: story_rules.bank_add([c for c, _ in story_rules.LAST_OK], str(B), {(str(c.get('who', '')).lower(), str(c.get('year'))): w for c, w in story_rules.LAST_OK})
