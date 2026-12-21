@@ -47,11 +47,12 @@ def main():
         ids += [i['contentDetails']['videoId'] for i in d.get('items', [])]
         page = d.get('nextPageToken') or ''
         if not page: break
-    rows = []
+    rows = []; _shown = [False]
     for k in range(0, len(ids), 50):
         with http('https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=' + ','.join(ids[k:k + 50]), headers=hdr) as r:
             for v in json.load(r).get('items', []):
                 st, sn = v['status'], v['snippet']
+                if not _shown[0]: print('STATUS FIELDS YouTube returns:', json.dumps(st)); _shown[0] = True
                 future = bool(st.get('publishAt')) and st['publishAt'] > now.strftime('%Y-%m-%dT%H:%M:%SZ') and st['publishAt'][:4] < '2030'
                 recent = (sn.get('publishedAt') or '') >= since
                 if not (future or recent): continue
@@ -72,7 +73,7 @@ def main():
     for row in rows: row.pop('status', None)
     bad = [r for r in rows if r['problems']]
     for r in bad: print('PROBLEM', r['id'], (r['title'] or '')[:50], '|', '; '.join(r['problems']))
-    out = ROOT / 'data/rules/audit-%s.json' % BRAND; out.parent.mkdir(parents=True, exist_ok=True)
+    out = ROOT / ('data/rules/audit-%s.json' % BRAND); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'brand': BRAND, 'at': now.strftime('%Y-%m-%dT%H:%MZ'), 'checked': len(rows), 'with_problems': len(bad),
                                'fixed': fixed, 'fix_mode': FIX, 'rows': rows}, indent=1, ensure_ascii=False) + '\n')
     print('AUDIT %s: %d videos checked (scheduled or last 14 days), %d with a problem, %d fixed' % (BRAND, len(rows), len(bad), fixed))
