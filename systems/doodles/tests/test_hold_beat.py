@@ -35,4 +35,6 @@ def test_engine_switch(monkeypatch):
     assert build.command('render', ['s', 'st', 'o'])[1] == 'systems/doodles/stations/build/storybook/make.py'
     assert (build.ROOT / build.ENGINE / 'make.py').is_file() and (build.ROOT / build.ENGINE / 'daily.py').is_file()
     monkeypatch.setenv('DOODLES_ENGINE', ''); importlib.reload(build)
+    assert build.ENGINE == 'systems/doodles/stations/build/storybook'   # lane is the default since 2026-12-20
+    monkeypatch.setenv('DOODLES_ENGINE', 'old'); importlib.reload(build)
     assert build.ENGINE == 'doodles_engine/storybook'

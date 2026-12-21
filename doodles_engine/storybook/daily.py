@@ -1,4 +1,7 @@
-"""Daily Doodles STORYBOOK Short (owner 2026-12-15 7:50 AM CT: "change our style to this... very creative, tons of
+"""PARKED 2026-12-20 8:55 PM CT: the live Doodles engine is now systems/doodles/stations/build/storybook (own lane step 2;
+test build 50702606965 passed from the copy). This folder stays as the original for doodles-sb-fix.yml and any bring-back;
+run it with DOODLES_ENGINE=old. Do not edit only one of the two copies without noting it in doodles/HANDBOOK.md.
+Daily Doodles STORYBOOK Short (owner 2026-12-15 7:50 AM CT: "change our style to this... very creative, tons of
 different stories, different scenarios, different clothes and acting; make the system build that way").
 
 Steps (doodles-storybook.yml runs them on a free GitHub runner):

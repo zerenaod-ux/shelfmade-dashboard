@@ -20,7 +20,7 @@ import os
 # OWN LANE step 2 (2026-12-20): the engine is copied to systems/doodles/stations/build/storybook. The live default stays the
 # parked original until one real build from the copy passes; DOODLES_ENGINE=lane (workflow input engine=lane) tests the copy.
 ENGINES = {'old': 'doodles_engine/storybook', 'lane': 'systems/doodles/stations/build/storybook'}
-ENGINE = ENGINES.get(os.environ.get('DOODLES_ENGINE', ''), ENGINES['old'])   # path from ROOT; the only line that changes when the engine moves
+ENGINE = ENGINES.get(os.environ.get('DOODLES_ENGINE', ''), ENGINES['lane'])   # 2026-12-20 8:55 PM CT: lane is live (test build 50702606965 passed: 47.2 s, every step from the copy); old = parked original   # path from ROOT; the only line that changes when the engine moves
 
 STEPS = {   # name: (how to run, engine file, number of arguments)
     'write':  ('python', 'daily.py', 1),

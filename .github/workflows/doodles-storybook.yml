@@ -12,7 +12,7 @@ on:
     inputs:
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
       test: {description: '1 = test only: the story is not used up, release doodles-sbtest-<id>, no review card, nothing posts', default: '0'}
-      engine: {description: 'own lane step 2 test: lane = run the copied engine in systems/doodles/stations/build/storybook, empty = the live one', default: ''}
+      engine: {description: 'own lane: empty = the live engine (systems/doodles/stations/build/storybook since 2026-12-20), old = the parked doodles_engine/storybook', default: ''}
       hold: {description: 'HOLD BEAT (systems/doodles/stations/build/hold.py): 1 = on, 0 = off, empty = systems/doodles/rules.yml hold_beat (run_parity)', default: ''}
 permissions:
   contents: write
