@@ -146,7 +146,7 @@ def schedule_long(access, state, now):
         desc = (v.get('description') or title) + '\n\n#howitticks #explained #science #howthingswork'
         res = upload(access, v['video'], title, due, desc)
         if v.get('thumbnail') and res.get('id'): set_thumbnail(access, res['id'], v['thumbnail'])
-        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'kind': 'full'}
+        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'kind': 'full', 'voice': 'andrew'}   # held above unless Andrew
         days.add(due[:10]); STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('SCHEDULED FULL', item['tag'], due, title)
 
@@ -195,9 +195,14 @@ def schedule(access, state, now):
             if _why: print('VARIETY (title) %s: %s - booked anyway, the slot is within 24 h' % (item['tag'], _why))
         except Exception as e:
             print('variety title check skipped:', str(e)[:100])
+        # ALWAYS ANDREW (owner 2026-12-20 6:23 PM CT), Shorts too (added 2026-12-21 5:30 AM CT: only full videos were
+        # checked here). A Short whose videos.json voice is not 'andrew' is held for a re-voice; the booking records its voice.
+        _voice = vids.get(item['tag'], {}).get('voice')
+        if _voice != 'andrew':
+            print('HOLD SHORT %s: voice is %s, not Andrew; re-voice it (ht3d-revoice) first' % (item['tag'], _voice or 'unmarked')); continue
         due = free.pop(0); url = P.video_url(item['tag']) or vids.get(item['tag'], {}).get('video')
         res = upload(access, url, title, due)
-        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}
+        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'voice': _voice}
         STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('SCHEDULED', item['tag'], due, title)
 

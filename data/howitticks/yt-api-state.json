@@ -185,14 +185,18 @@
    "video": "39SEB7BomZ0",
    "due": "2026-12-23T22:30:00.000Z",
    "title": "How Two Tiny Bellows Make a Cuckoo Sing \u2699",
-   "by": "youtube-api"
+   "by": "youtube-api",
+   "voice": "andrew",
+   "voice_why": "backfilled 2026-12-21: videos.json says andrew, file from re-voice run 50700947882 (after the Andrew switch run 50673817510)"
   },
   "ce-long-20261220-1405": {
    "video": "QHNPUFe7bOw",
    "due": "2026-12-21T16:00:00.000Z",
    "title": "How a Toilet and a Watch Really Work \u2699\ufe0f",
    "by": "youtube-api",
-   "kind": "full"
+   "kind": "full",
+   "voice": "andrew",
+   "voice_why": "backfilled 2026-12-21: remake run 50740334093 in Andrew, pitch measured 116.8 to 124.0 Hz"
   }
  },
  "parked": {
