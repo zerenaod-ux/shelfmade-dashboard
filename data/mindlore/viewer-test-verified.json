@@ -1,0 +1,77 @@
+{
+ "checked_at": "2026-12-21T20:00Z",
+ "effects": {
+  "stroop": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "John Ridley Stroop 1935: OK paper (title): Studies of interference in serial verbal reactions. (1935)",
+    "Colin MacLeod 1991: OK paper (title): Half a century of research on the Stroop effect: An integrative review. (1991)"
+   ],
+   "source_problems": []
+  },
+  "muller_lyer": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Marshall Segall 1963: OK paper (title): Cultural Differences in the Perception of Geometric Illusions (1963)",
+    "Dale Purves 2005: OK paper (title): The Müller-Lyer illusion explained by the statistics of image–source relationshi (2005)"
+   ],
+   "source_problems": []
+  },
+  "ebbinghaus": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Salvatore Aglioti 1995: OK paper (title): Size-contrast illusions deceive the eye but not the hand (1995)",
+    "Martin Doherty 2010: OK paper (title): The Ebbinghaus illusion deceives adults but not young children (2010)"
+   ],
+   "source_problems": []
+  },
+  "bouba_kiki": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Vilayanur Ramachandran 2001: OK paper (title): Synaesthesia? A window into perception, thought and language (2001)",
+    "Daphne Maurer 2006: OK paper (title): The shape of boubas: sound–shape correspondences in toddlers and adults (2006)"
+   ],
+   "source_problems": []
+  },
+  "ponzo": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Richard Gregory 1963: OK paper (title): Distortion of Visual Space as Inappropriate Constancy Scaling (1963)",
+    "Herschel Leibowitz 1969: OK paper (title): Ponzo Perspective Illusion as a Manifestation of Space Perception (1969)"
+   ],
+   "source_problems": []
+  },
+  "digit_span": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "George Miller 1956: OK paper (title): The magical number seven, plus or minus two: Some limits on our capacity for pro (1956)",
+    "Nelson Cowan 2001: OK paper (title): The magical number 4 in short-term memory: A reconsideration of mental storage c (2001)"
+   ],
+   "source_problems": []
+  },
+  "kanizsa": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Rüdiger von der Heydt 1984: OK paper (title): Illusory Contours and Cortical Neuron Responses (1984)",
+    "Tai Sing Lee 2001: OK paper (title): Dynamics of subjective contour formation in the early visual cortex (2001)"
+   ],
+   "source_problems": []
+  },
+  "jumbled": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Keith Rayner 2006: OK paper (title): Raeding Wrods With Jubmled Lettres: There Is a Cost (2006)",
+    "Jonathan Grainger 2004: OK paper: Letter position coding in printed word perception: Effects of repeated and trans (2004)"
+   ],
+   "source_problems": []
+  }
+ }
+}
