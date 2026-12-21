@@ -142,6 +142,15 @@ def upload(access, url, title, description, publish_at):
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {'privacyStatus': 'private', 'publishAt': publish_at,
                        'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
+    # 2026-12-21 YOUTUBE RULES GATE (systems/shared/youtube_rules.py; rules with sources in studio-private YOUTUBE-RULES.md):
+    # refused before any download or upload; main() holds the video with the reason and the next run fills the slot.
+    from systems.shared import youtube_rules
+    # FIX FIRST, BLOCK LAST (owner 12:42 PM CT): metadata and settings are repaired here and re-checked; only content that
+    # cannot be fixed raises RulesRefused, and the caller holds it for a remake and books the next approved video.
+    _t, _d, _tags, _st, _ch, _bad = youtube_rules.review(BRAND, meta['snippet']['title'], meta['snippet']['description'], status=meta['status'])
+    if _ch: print('   RULES FIXED: ' + '; '.join(_ch))
+    if _bad: raise youtube_rules.RulesRefused('needs a remake: ' + '; '.join(_bad))
+    meta['snippet']['title'], meta['snippet']['description'], meta['status'] = _t[:100], _d, _st
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'v.mp4'
         with http(url, headers={'User-Agent': 'ml-yt'}, timeout=600) as r, p.open('wb') as f:
@@ -664,7 +673,13 @@ def main():
             continue
         try:
             res = upload(access, item['url'], title, desc, due)
-        except VoiceRefused as e:   # 2026-12-20: kept off the schedule (not deleted); the slot is filled by the next run
+        except Exception as e:
+            if type(e).__name__ not in ('VoiceRefused', 'RulesRefused'): raise
+            # 2026-12-20 voice gate, 2026-12-21 YouTube rules gate: kept off the schedule (not deleted); the slot is filled by the next run
+            _k = 'held_rules' if type(e).__name__ == 'RulesRefused' else 'held_voice'
+            state.setdefault(_k, {})[tag] = {'title': title, 'why': str(e), 'checked': now.strftime('%Y-%m-%dT%H:%MZ')}
+            STATE.write_text(json.dumps(state, indent=1) + '\n'); print('   HOLD (%s) %s: %s' % ('rules' if _k == 'held_rules' else 'voice', tag, e)); continue
+        except VoiceRefused as e:   # unreachable since 2026-12-21 (handled above); kept so the old record shape stays documented
             state.setdefault('held_voice', {})[tag] = {'title': title, 'why': str(e), 'checked': now.strftime('%Y-%m-%dT%H:%MZ')}
             STATE.write_text(json.dumps(state, indent=1) + '\n'); print('   HOLD (voice) %s: %s' % (tag, e)); continue
         state.setdefault('done', {})[tag] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api'}

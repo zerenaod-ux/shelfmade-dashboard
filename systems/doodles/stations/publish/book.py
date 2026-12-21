@@ -11,6 +11,8 @@ import os, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]                 # repo root (systems/doodles/stations/publish/book.py)
+# 2026-12-21: the shared booker runs the YouTube rules gate (systems/shared/youtube_rules.py) on every upload: settings
+# and metadata are fixed first, content problems are held for a remake, posting never stops. Rules: studio-private YOUTUBE-RULES.md
 BOOKER = 'tools/yt_direct.py'                              # path from ROOT; the only line that changes when the booker moves
 
 

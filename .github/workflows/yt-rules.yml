@@ -1,0 +1,60 @@
+name: yt-rules
+# 2026-12-21 YouTube rules (owner 12:39 PM CT). Daily: audit the AI disclosure and made-for-kids settings of every scheduled
+# or recent video on the four channels this repo books, and fix wrong settings in place (same privacy and publish time).
+# Monthly (1st): re-read YouTube's policy pages and put any change on the Needs you list (never applied automatically).
+# Rules with sources: studio-private YOUTUBE-RULES.md. Check: systems/shared/youtube_rules.py.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+    - cron: '43 10 1 * *'
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'audit (fix=0 reads only), fix, or pages', default: 'fix'}
+permissions: {contents: write}
+concurrency: {group: yt-rules, cancel-in-progress: false}
+jobs:
+  audit:
+    if: (github.event_name == 'schedule' && github.event.schedule == '17 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix: {brand: [mindlore, shelfmade, doodles, howitticks]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Audit ${{ matrix.brand }}
+        env:
+          BRAND: ${{ matrix.brand }}
+          FIX: ${{ (github.event_name == 'schedule' || inputs.mode == 'fix') && '1' || '0' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_MINDLORE: ${{ secrets.YT_REFRESH_TOKEN_MINDLORE }}
+          YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
+          YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
+          YT_REFRESH_TOKEN_HOWITTICKS: ${{ secrets.YT_REFRESH_TOKEN_HOWITTICKS }}
+        run: python tools/yt_rules_audit.py
+      - name: Save the audit
+        if: always()
+        run: |
+          git config user.name 'yt-rules-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/rules 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "yt rules: audit ${{ matrix.brand }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
+  pages:
+    if: (github.event_name == 'schedule' && github.event.schedule == '43 10 1 * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python tools/yt_rules_pages.py
+      - name: Save
+        run: |
+          git config user.name 'yt-rules-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/rules data/variety/owner-actions.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "yt rules: policy pages read"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done

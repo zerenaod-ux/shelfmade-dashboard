@@ -42,6 +42,14 @@ def upload(access, url, title, publish_at=None, description=None):
     status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}
     meta = {'snippet': {'title': title[:100], 'description': description or (title + DESC), 'categoryId': '27', 'defaultLanguage': 'en'},
             'status': {**status, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
+    # 2026-12-21 YOUTUBE RULES GATE (systems/shared/youtube_rules.py, studio-private YOUTUBE-RULES.md): refused before upload
+    from systems.shared import youtube_rules
+    # FIX FIRST, BLOCK LAST (owner 12:42 PM CT): metadata and settings are repaired here and re-checked; only content that
+    # cannot be fixed raises RulesRefused, and the caller holds it for a remake and books the next approved video.
+    _t, _d, _tags, _st, _ch, _bad = youtube_rules.review('howitticks', meta['snippet']['title'], meta['snippet']['description'], status=meta['status'])
+    if _ch: print('   RULES FIXED: ' + '; '.join(_ch))
+    if _bad: raise youtube_rules.RulesRefused('needs a remake: ' + '; '.join(_bad))
+    meta['snippet']['title'], meta['snippet']['description'], meta['status'] = _t[:100], _d, _st
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / 'v.mp4'
         # 2026-12-20: the cuckoo clock (approved, run 50673877246) failed here: its jsDelivr URL pins a gh-pages commit that
@@ -144,7 +152,11 @@ def schedule_long(access, state, now):
         if _clash:
             print('HOLD FULL %s: title "%s" repeats the opening of "%s" (variety rule)' % (item['tag'], title, _clash[0])); continue
         desc = (v.get('description') or title) + '\n\n#howitticks #explained #science #howthingswork'
-        res = upload(access, v['video'], title, due, desc)
+        try:
+            res = upload(access, v['video'], title, due, desc)
+        except Exception as e:
+            if type(e).__name__ != 'RulesRefused': raise
+            print('HOLD FULL %s (YouTube rules): %s' % (item['tag'], e)); continue
         if v.get('thumbnail') and res.get('id'): set_thumbnail(access, res['id'], v['thumbnail'])
         state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'kind': 'full', 'voice': 'andrew'}   # held above unless Andrew
         days.add(due[:10]); STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
@@ -201,7 +213,11 @@ def schedule(access, state, now):
         if _voice != 'andrew':
             print('HOLD SHORT %s: voice is %s, not Andrew; re-voice it (ht3d-revoice) first' % (item['tag'], _voice or 'unmarked')); continue
         due = free.pop(0); url = P.video_url(item['tag']) or vids.get(item['tag'], {}).get('video')
-        res = upload(access, url, title, due)
+        try:
+            res = upload(access, url, title, due)
+        except Exception as e:
+            if type(e).__name__ != 'RulesRefused': raise
+            free.insert(0, due); print('HOLD SHORT %s (YouTube rules): %s' % (item['tag'], e)); continue
         state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'voice': _voice}
         STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('SCHEDULED', item['tag'], due, title)
