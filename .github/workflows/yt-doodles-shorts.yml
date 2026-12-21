@@ -27,7 +27,7 @@ on:
       park: {description: 'comma-separated post ids to take OFF the schedule (kept private, nothing deleted)', default: ''}
       covers: {description: 'variety guard: all = give every future booking without one a cover that differs from the last covers; or post ids. Read back from YouTube', default: ''}
       # 2026-12-20 10:20 PM CT: added (ShelfMade had it, Doodles did not) to correct broken booked titles, first use gh723 and gh707.
-      retitle: {description: 'correct a booked title on YouTube: gh723-dd=New Title (several: split with |; the ' | Leo & Mia' series name is added automatically). Read back from YouTube', default: ''}
+      retitle: {description: 'correct a booked title on YouTube: gh723-dd=New Title (several: split with |; the Leo and Mia series name is added automatically). Read back from YouTube', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-doodles-shorts, cancel-in-progress: false}
 jobs:
