@@ -15,7 +15,7 @@ usage:
   python picture_check.py pick STORY.json STILLS_DIR REPORT.json NEW_DIR -> checks the remade seeds, copies the first
            one that passes over the old still; a still that still fails falls back to the picture of the line before it
            (never a picture that contradicts its line)."""
-import base64, json, os, re, shutil, sys, time, urllib.request
+import base64, json, os, re, shutil, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ASK = ("You check pictures for a short cartoon story. Narrator line at this moment: {say!r}. The picture was meant to show: "
@@ -37,34 +37,59 @@ def _jpeg(path, side=640):
     return base64.b64encode(cv2.imencode('.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()).decode()
 
 
-def ask(path, say, act):
+MODELS = ('gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-flash-lite-latest')   # 2.5 and 2.0 answer 404 (retired)
+BUDGET_S = 60 * float(os.environ.get('PICTURE_CHECK_BUDGET_MIN', '45'))
+_dead = set()     # (key number, model): retired (404) or its per-DAY quota is gone; never asked again in this run
+_cool = {}        # (key number, model) -> time it may be asked again (per-minute 429, 5xx, timeout)
+_t0 = []
+
+
+def ask(path, say, act, _sleep=time.sleep, _now=time.time):
     """2026-12-21: this used gemini-2.5-flash first, which now answers 404 (retired for new users), then gemini-flash-latest
     (503 busy), on ONE key. Every still then came back {'ok': True, 'skipped': ...} and the log still printed 'OK', so the
     check passed the donut video's wrong pictures without looking. Now: the working model first, all three free keys,
-    and a skip is printed as SKIP (never shown as OK)."""
+    and a skip is printed as SKIP (never shown as OK).
+    2026-12-21 3:00 PM CT (daily check): test runs 50824083563 and 50850049185 sat in this step 1 h 25 min and 2 h 20 min+
+    (2 to 13 MINUTES per still; the first was cancelled, the second ran into the job's 240-min limit) because EVERY 429
+    slept 65 s, also a per-DAY 429 that can never clear, on 3 keys x 2 tries x 3 models. Now, as in systems/shared/ai.py:
+    a per-day 429 or a 404 marks that key and model dead for the run (no wait), a per-minute 429, 5xx or timeout only rests
+    that key and model and the next one is asked at once; the run waits only when every pair is resting. And a time budget
+    (PICTURE_CHECK_BUDGET_MIN, default 45 per step) so this check can never again eat the whole build: past it, stills are
+    SKIP (shown as not checked, never as OK)."""
     keys = [k for k in (os.environ.get(n, '').strip() for n in ('GEMINI_API_KEY', 'GEMINI_API_KEY2', 'GEMINI_API_KEY3')) if k]
     if not keys: return {'ok': True, 'missing': '', 'skipped': 'no GEMINI_API_KEY'}
+    if not _t0: _t0.append(_now())
     body = json.dumps({'contents': [{'role': 'user', 'parts': [{'inline_data': {'mime_type': 'image/jpeg', 'data': _jpeg(path)}},
                                                                   {'text': ASK.format(say=say, act=act)}]}],
                        'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
     last = ''
-    for model in ('gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-flash-lite-latest'):   # 2.5 and 2.0 answer 404 (retired)
-        for key in keys:
-            for attempt in range(2):
+    for _round in range(4):
+        if _now() - _t0[0] > BUDGET_S: return {'ok': True, 'missing': '', 'skipped': 'time budget used up (%d min)' % (BUDGET_S // 60)}
+        for model in MODELS:
+            for ki, key in enumerate(keys):
+                if (ki, model) in _dead or _cool.get((ki, model), 0) > _now(): continue
                 try:
                     req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
                                                  {'Content-Type': 'application/json', 'x-goog-api-key': key})
-                    d = json.load(urllib.request.urlopen(req, timeout=90))
-                    t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'])
+                    d = json.load(urllib.request.urlopen(req, timeout=60))
+                    t = ''.join(p.get('text', '') for p in d['candidates'][0]['content']['parts'] if not p.get('thought'))
                     j = json.loads(re.search(r'\{.*\}', t, re.S).group(0))
                     return {'ok': bool(j.get('ok')), 'missing': str(j.get('missing', ''))[:200], 'model': model}
+                except urllib.error.HTTPError as e:
+                    last = '%s key%d HTTP %s' % (model, ki + 1, e.code)
+                    if e.code == 404:
+                        _dead.update((k, model) for k in range(len(keys))); break
+                    if e.code == 429:
+                        try: b = e.read().decode('utf-8', 'replace')
+                        except Exception: b = ''
+                        if 'PerDay' in b or 'per day' in b.lower(): _dead.add((ki, model)); last += ' per-day'
+                        else: _cool[(ki, model)] = _now() + 65
+                    else: _cool[(ki, model)] = _now() + 30
                 except Exception as e:
-                    last = '%s %s' % (model, str(e)[:80])
-                    if '404' in str(e): break          # retired model: next model, not another try
-                    # 2026-12-21 test run 50805242858: after 7 stills every call got 429 (per-minute limit) and 17 of 24
-                    # stills went unchecked. A 429 is a per-minute limit: wait it out instead of giving up.
-                    time.sleep(65 if '429' in str(e) else 3 * (attempt + 1))
-            if last.startswith(model) and '404' in last: break
+                    last = '%s key%d %s' % (model, ki + 1, str(e)[:60]); _cool[(ki, model)] = _now() + 30
+        live = [(k, m) for m in MODELS for k in range(len(keys)) if (k, m) not in _dead]
+        if not live: break
+        _sleep(max(1, min(65, min(_cool.get(x, 0) for x in live) - _now())))
     return {'ok': True, 'missing': '', 'skipped': 'vision check unavailable: ' + last}   # never block the day on the checker
 
 
