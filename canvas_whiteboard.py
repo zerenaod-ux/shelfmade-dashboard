@@ -360,6 +360,25 @@ class Renderer:
                     else:
                         ch = nm; alts = [a for a in CR_EMOJI.get(nm, '') if a != '\ufe0f']
                     n = seen.get(ch, 0); seen[ch] = n + 1
+                    if alts and n > 0 and it.get('_say') is not None:
+                        # 2026-12-20 ~8 PM CT: the second shield in series test 50706756699 became a CASTLE (the alternate) under
+                        # a line about a shield and a room that never says castle. A repeat now takes the alternate only when the
+                        # room's words support it; else a picture of a word of its own line; else a sticky note.
+                        alt = alts[n % len(alts)]
+                        room_w = set(re.findall(r'[a-z]+', str(it.get('_room', '')).lower()))
+                        aname = CR_SHORT.get(alt.replace('\ufe0f', ''), '').lower()
+                        if aname and (aname in room_w or aname + 's' in room_w):
+                            pass
+                        else:
+                            pick = ''
+                            for w in re.findall(r'[A-Za-z]+', str(it.get('_say', ''))):
+                                ch2 = cr_word_emoji(w)
+                                if ch2 and seen.get(ch2, 0) == 0 and ch2 != ch: pick = ch2; break
+                            if pick:
+                                seen[pick] = 1; it['name'] = 'emoji:' + pick; it['label'] = w.title()[:14]; it['_orig'] = nm
+                                continue
+                            it['kind'] = 'text'; it['text'] = str(it.get('label') or '').strip().title()[:14] or 'Note'; it['_card'] = True
+                            continue
                     if alts:
                         if not nm.startswith('emoji:'): it['_orig'] = nm
                         it['name'] = 'emoji:' + alts[n % len(alts)]

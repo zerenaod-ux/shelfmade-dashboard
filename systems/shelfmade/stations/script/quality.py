@@ -200,7 +200,10 @@ EMOJI = {'anchor': '⚓', 'door': '🚪', 'key': '🔑', 'candle': '🕯️', 'c
          'pencil': '✏️', 'breath': '💨', 'breathe': '💨', 'wind': '💨', 'paper': '📄', 'note': '📝', 'notes': '📝', 'list': '📝',
          'tent': '⛺', 'traffic': '🚗', 'car': '🚗', 'energy': '⚡', 'fortress': '🏰', 'emperor': '👑', 'king': '👑', 'stress': '😣',
          'panic': '😱', 'calm': '😌', 'peace': '🕊️', 'anger': '😠', 'fear': '😨', 'joy': '😊', 'sleep': '😴', 'food': '🍎',
-         'run': '🏃', 'walk': '🚶', 'friend': '🤝', 'team': '🤝', 'goal': '🎯', 'plan': '🗒️', 'habit': '🔁', 'step': '👣'}
+         'run': '🏃', 'walk': '🚶', 'friend': '🤝', 'team': '🤝', 'goal': '🎯', 'plan': '🗒️', 'habit': '🔁', 'step': '👣',
+         # 2026-12-20 ~8 PM CT: series test 50706756699 drew a BUILDING for "Brick wall" and a BAG for "Bin" (no icon for either)
+         'wall': '🧱', 'brick': '🧱', 'bin': '🗑️', 'trash': '🗑️', 'garbage': '🗑️', 'rubbish': '🗑️', 'armor': '🛡️', 'armour': '🛡️',
+         'boss': '👔', 'empire': '🏛️', 'ruler': '👑', 'prison': '⛓️', 'cell': '⛓️', 'letter': '✉️', 'text': '💬', 'message': '💬'}
 
 
 def fix_icons(script, changed):
@@ -224,6 +227,138 @@ def fix_icons(script, changed):
             it['name'] = 'emoji:' + want
 
 
+# 5. hook goes in a circle (2026-12-20 ~8 PM CT) -----------------------------------------------------------------------
+# Series test 50706756699 opened "By mastering your thoughts like Aurelius, you finally control your mind, not events.":
+# master ~ control, thoughts ~ mind, the same idea twice. A circular hook spends the first seconds saying nothing new.
+SAME_IDEA = [set('master mastering mastered control controlling controlled rule ruling command commanding govern tame'.split()),
+             set('thought thoughts mind minds thinking head brain'.split()),
+             set('feel feeling feelings emotion emotions mood'.split()),
+             set('habit habits routine routines'.split()),
+             set('money wealth rich riches cash fortune'.split()),
+             set('fear afraid scared fears'.split()),
+             set('happy happiness joy joyful content'.split()),
+             set('time hours days moments'.split()),
+             set('work job career labor'.split())]
+
+
+def _idea_hits(text):
+    ws = [w.lower() for w in words(text)]
+    return [k for k, g in enumerate(SAME_IDEA) for w in ws if w in g]
+
+
+def circular(hook):
+    """True when the hook names the same idea twice in different words (two different words of one SAME_IDEA group,
+    in two different clauses), or repeats one content word."""
+    clauses = [c for c in re.split(r'[,;:\u2014]|\bbut\b|\band\b', str(hook or '')) if c.strip()]
+    if len(clauses) < 2: return False
+    seen = {}
+    for ci, c in enumerate(clauses):
+        for w in words(c):
+            lw = w.lower()
+            for k, g in enumerate(SAME_IDEA):
+                if lw in g:
+                    if k in seen and seen[k][0] != ci and seen[k][1] != lw: return True
+                    seen.setdefault(k, (ci, lw))
+    cw = [stem(w) for w in content(hook)]
+    return len(cw) != len(set(cw))
+
+
+def fix_hook(script, ask, changed, log):
+    try:
+        s0 = script['panels'][0]['sentences'][0]
+    except (KeyError, IndexError, TypeError):
+        return
+    old = str(s0.get('say') or '')
+    if not circular(old): return
+    author = str(script.get('title', '')).split(':', 1)[0].strip()
+    new = ''
+    if ask:
+        try:
+            got = ask('You write the first spoken line of a 50-second book Short.',
+                      'This opening line says the same idea twice in different words. Rewrite it so it says ONE idea once, '
+                      'keeps its claim, names nobody new, puts no words in anybody\'s mouth, is not a question, and is under 16 '
+                      'words. Answer JSON {"line": "..."}.\nLINE: ' + old)
+            cand = str((got or {}).get('line') or '').strip()
+            if cand and not circular(cand) and len(cand.split()) <= 18 and not cand.endswith('?') and re.findall(r'\d+', cand) == re.findall(r'\d+', old):
+                new = cand
+        except Exception as e:
+            log.append('hook model: ' + str(e)[:120])
+    if not new:   # local: keep the last clause, the claim; keep the author's name as a frame if it was there
+        parts = [c.strip() for c in re.split(r',', old) if c.strip()]
+        tail = ', '.join(parts[1:]) if len(parts) > 1 else old
+        tail = tail[:1].upper() + tail[1:]
+        new = ('Like %s, %s' % (author, tail[:1].lower() + tail[1:])) if author and author.lower() in old.lower() and author.lower() not in tail.lower() else tail
+        if circular(new): return
+        log.append('HOOK REWRITTEN ON LOCAL RULES')
+    s0['say'] = new
+    changed.append({'check': 'circular hook', 'was': old, 'now': new})
+
+
+# 6. transition lines that teach nothing (2026-12-20 ~8 PM CT) --------------------------------------------------------
+# "Step through this secret door to see it work." carries a drawing (a key) but says nothing about the book.
+TRANSITION_WORDS = set('step steps through door doors room rooms next enter inside walk come let lets go see work follow open opens '
+                       'secret hidden way inside behind find look here there now this that it'.split())
+TRANSITION_START = re.compile(r"^(now\s+)?(step|walk|come|follow|let'?s|lets|open|enter|go|head)\b", re.I)
+
+
+def transition(say):
+    s = str(say or '').strip()
+    if any(ch.isdigit() for ch in s): return False
+    if not (TRANSITION_START.search(s) or re.search(r'\b(this|the|next|secret) (door|room)\b', s, re.I)): return False
+    left = [w for w in content(s) if w.lower() not in TRANSITION_WORDS]
+    return len(left) < 2
+
+
+def cut_transitions(script, changed):
+    for i, p in enumerate(script.get('panels') or []):
+        ss = p.get('sentences') or []
+        if i == len(script['panels']) - 1: continue      # the last room ends the video (series end line etc.)
+        keep = []
+        for j, s in enumerate(ss):
+            if (i, j) != (0, 0) and transition(s.get('say')) and len(ss) - (len(ss) - len(keep)) > 0 and len(keep) + (len(ss) - j - 1) >= 2:
+                changed.append({'check': 'transition', 'room': i + 1, 'cut': s.get('say')}); continue
+            keep.append(s)
+        p['sentences'] = keep
+
+
+# 7. every drawing's label is said or clearly implied in its room (2026-12-20 ~8 PM CT) ---------------------------------
+# A "Bin" under "Drop your anger the second something goes wrong", "Keys" under "You hold the keys to your own prison"
+# (the second is a real word in the line, so it stays). A label no word of the room supports is replaced by a picture of a
+# content word of its own line; with none, the label becomes that word with the drawing kept only if EMOJI has it.
+SYN = {'lamp': 'light write writing night', 'shield': 'protect protects safe guard armor armour defend', 'storm': 'chaos trouble weather',
+       'boss': 'bosses manager work job', 'bin': 'drop throw discard toss', 'book': 'read write wrote writing journal meditations',
+       'key': 'keys unlock open', 'phone': 'text message call', 'wall': 'walls brick protect', 'brick': 'wall walls',
+       'clock': 'time hour minute', 'crown': 'king emperor empire rule ruled', 'heart': 'love', 'brain': 'mind think thoughts'}
+
+
+def _supported(label, room_text):
+    rw = {stem(w.lower()) for w in words(room_text)}
+    for w in words(label):
+        lw = w.lower()
+        if stem(lw) in rw: return True
+        for syn in (SYN.get(lw) or SYN.get(lw.rstrip('s')) or '').split():
+            if stem(syn) in rw: return True
+    return False
+
+
+def match_labels(script, changed):
+    for i, p in enumerate(script.get('panels') or []):
+        ss = p.get('sentences') or []
+        room = ' '.join(str(s.get('say') or '') for s in ss)
+        for s in ss:
+            it = s.get('item')
+            if not isinstance(it, dict) or it.get('kind') != 'icon' or not it.get('label'): continue
+            if _supported(it['label'], room): continue
+            pick = next((w for w in content(s.get('say')) if EMOJI.get(w.lower()) or EMOJI.get(w.lower().rstrip('s'))), None)
+            if not pick:
+                changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'note': 'no supported picture; drawing dropped'})
+                s.pop('item', None); continue
+            ch = EMOJI.get(pick.lower()) or EMOJI.get(pick.lower().rstrip('s'))
+            changed.append({'check': 'label', 'room': i + 1, 'was': it['label'], 'now': pick.title(), 'icon': 'emoji:' + ch})
+            it['label'] = pick.title(); it['name'] = 'emoji:' + ch
+            if it.get('anchor') is not None: it['anchor'] = pick
+
+
 SMALL = set('a an and as at but by for in nor of on or the to vs via with from into than'.split())
 
 
@@ -244,10 +379,16 @@ def title_case(title):
 
 def check(script, ask=None):
     changed, log = [], []
+    try: fix_hook(script, ask, changed, log)
+    except Exception as e: log.append('hook: ' + str(e)[:120])
+    try: cut_transitions(script, changed)
+    except Exception as e: log.append('transitions: ' + str(e)[:120])
     try: fix_room_titles(script, changed, ask)
     except Exception as e: log.append('room titles: ' + str(e)[:120])
     try: cut_filler(script, changed)
     except Exception as e: log.append('filler: ' + str(e)[:120])
+    try: match_labels(script, changed)
+    except Exception as e: log.append('labels: ' + str(e)[:120])
     try: fix_icons(script, changed)
     except Exception as e: log.append('icons: ' + str(e)[:120])
     try: grammar(script, ask, changed, log)

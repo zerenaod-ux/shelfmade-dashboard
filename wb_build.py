@@ -131,6 +131,7 @@ def make_spec(script, timings):
             try: k = ws.index(norm(it['anchor']))
             except ValueError: k = 0
             d = dict(it); d.pop('anchor', None)
+            d['_say'] = say; d['_room'] = ' '.join(str(x.get('say') or '') for x in p['sentences'])   # 2026-12-20: the canvas checks a swapped picture against the words (no Castle under a shield line)
             d['t'] = t0 + max(0.0, word_t[si][0] - 0.05)   # the pen starts when the sentence starts and keeps drawing through it
             items.append(d)
         panels.append({'title': p['title'], 'tag': p.get('tag') or 'Level %d' % (len(panels) + 1), 'items': items, 'start': t0})

@@ -78,9 +78,41 @@ def test_icon_follows_label():
 
 def test_model_room_title_and_last_word_icon():
     s = {'title': 'A: B', 'panels': [{'title': 'The Quiet Desk', 'sentences': [
-        {'say': 'Write down one problem bothering you.', 'item': {'kind': 'icon', 'name': 'key', 'label': 'Open Door'}},
+        {'say': 'Open the door on one problem bothering you.', 'item': {'kind': 'icon', 'name': 'key', 'label': 'Open Door'}},   # 2026-12-20: the line now names the door (a label must be said or implied in its room)
         {'say': 'Cross out every problem you cannot fix.'}]}]}
     q.check(s, lambda a, b: {'title': 'The Fixable Problem'} if 'room' in a else {'lines': []})
     assert s['panels'][0]['title'] == 'The Fixable Problem'
     assert s['panels'][0]['sentences'][0]['item']['name'] == 'emoji:🚪'
     assert not any('room titles' in x for x in s['quality']['log'])
+
+
+def test_circular_hook_rewritten_locally():
+    import quality as q
+    s = {'title': 'Aurelius: Control Your Mind, Not Events', 'panels': [{'title': 'A', 'sentences': [
+        {'say': 'By mastering your thoughts like Aurelius, you finally control your mind, not events.'},
+        {'say': 'He ruled a massive empire while sleeping on frozen ground.'}, {'say': 'Rome watched him write.'}]}]}
+    out = q.check(s, None)
+    first = out['panels'][0]['sentences'][0]['say']
+    assert not q.circular(first) and 'Aurelius' in first
+
+
+def test_transition_line_cut_but_not_teaching_line():
+    import quality as q
+    assert q.transition('Step through this secret door to see it work.')
+    assert not q.transition('Drop your anger the second something goes totally wrong today.')
+    assert not q.transition('Walk 20 minutes a day to clear your head.')
+
+
+def test_label_unsupported_by_room_is_replaced():
+    import quality as q
+    s = {'title': 'X: Y', 'panels': [{'title': 'Room', 'sentences': [
+        {'say': 'Anger burns hot when plans fail.', 'item': {'kind': 'icon', 'name': 'castle', 'label': 'Castle'}},
+        {'say': 'Breathe slowly before you answer.'}, {'say': 'Then reply with care.'}]}]}
+    out = q.check(s, None)
+    it = out['panels'][0]['sentences'][0]['item']
+    assert it['label'].lower() == 'anger' and it['name'].startswith('emoji:')
+
+
+def test_wall_and_bin_get_their_own_icon():
+    import quality as q
+    assert q.EMOJI['wall'] == '🧱' and q.EMOJI['bin'] == '🗑️'
