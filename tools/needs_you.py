@@ -128,6 +128,19 @@ def main(out):
             if a.get('deferred') or a.get('resolved'): continue   # 2026-12-20: owner parked it until he says he did it
             items.append({'system': names.get(b, b), 'what': a['what'], 'title': 'Video covers', 'since': a.get('since')})
     except (OSError, ValueError): pass
+    try:   # 2026-12-21 care ladder, last rung: a failure the doctor could not fix (re-run, playbook, roll back, free-AI patch) reaches the owner here
+        r = subprocess.run(['gh', 'api', 'repos/zerenaod-ux/shelfmade-dashboard/issues?state=open&per_page=100'], capture_output=True, text=True)
+        for i in json.loads(r.stdout or '[]'):
+            if 'pull_request' in i or not str(i.get('title', '')).startswith('Doctor:'): continue
+            body = str(i.get('body') or '')
+            if 'No safe automatic fix' not in body and 'did not fix' not in body: continue
+            items.append({'system': 'Platform', 'what': 'A job keeps failing and the automatic repair could not fix it: ' + clean(i['title'])[8:],
+                          'title': 'Repair', 'card': i['number'], 'repo': 'shelfmade-dashboard', 'since': i.get('created_at')})
+    except Exception: errors.append('doctor cards')
+    try:   # 2026-12-21 one-time owner setup steps the care job needs (data/autopilot/owner-setup.json)
+        for a in json.loads((ROOT / 'data/autopilot/owner-setup.json').read_text()):
+            if not a.get('done'): items.append({'system': 'Platform', 'what': a['what'], 'title': a.get('title', 'Setup'), 'since': a.get('since')})
+    except (OSError, ValueError): pass
     items.sort(key=lambda x: (x.get('by') or x.get('fills') or '9999', x.get('since') or ''))
     res = {'at': ts(now), 'items': items, 'auto_waiting': auto, 'could_not_read': errors}
     try:   # keep the file (and git) quiet when nothing changed: 'at' moves only on a change or every 6 hours, so the app can tell a dead job

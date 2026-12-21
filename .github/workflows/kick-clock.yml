@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: '13,43 * * * *'
 permissions:
-  contents: read
+  contents: write   # 2026-12-21: care.py writes its log and state
   actions: write
 concurrency:
   group: kick-clock
@@ -26,6 +26,30 @@ jobs:
       - name: Start overdue jobs
         continue-on-error: true
         run: python kick.py
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Care (stuck runs, re-run once, doctor, empty slots; tools/care.py, 2026-12-21)
+        continue-on-error: true
+        run: python tools/care.py
+      - name: Save the care log
+        continue-on-error: true
+        run: |
+          git config user.name 'care-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/autopilot docs/app/status/care.json 2>/dev/null; git diff --cached --quiet && exit 0
+          git commit -qm "care: pass log"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
+      - name: Private status page (only when the owner has added STUDIO_PRIVATE_TOKEN; 2026-12-21)
+        continue-on-error: true
+        env:
+          SP: ${{ secrets.STUDIO_PRIVATE_TOKEN }}
+        run: |
+          [ -n "$SP" ] || { echo "no STUDIO_PRIVATE_TOKEN yet: private status page left to the Claude check-in"; exit 0; }
+          git clone -q --depth 1 "https://x-access-token:${SP}@github.com/zerenaod-ux/studio-private" /tmp/sp
+          cd /tmp/sp && GH_TOKEN="$SP" python3 tools/status_now.py STATUS-NOW.md >/dev/null
+          git config user.name 'care-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -qm "care: status page"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
       - name: Wait 20 minutes
         run: sleep 1200
       - name: Start overdue jobs again

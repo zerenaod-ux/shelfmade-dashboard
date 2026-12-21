@@ -1,0 +1,4 @@
+[
+ {"title": "Setup", "since": "2026-12-21T19:00Z",
+  "what": "One-time, 5 minutes, optional: let the care job also refresh the private status page and look after Geary Town. On github.com: your picture > Settings > Developer settings > Fine-grained tokens > Generate new token. Repository access: only studio-private, geary-town, Eri-Doodles. Permissions: Contents read and write, Actions read and write. Expiry: 1 year. Copy it, then open the shelfmade-dashboard repo > Settings > Secrets and variables > Actions > New repository secret, name STUDIO_PRIVATE_TOKEN, paste. Everything else already works without it."}
+]

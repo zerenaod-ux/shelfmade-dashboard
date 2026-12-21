@@ -1,0 +1,195 @@
+"""CARE: the check-in that runs WITHOUT Claude (owner, 2026-12-21 12:28 PM CT: "even if something failed, the system can
+handle it better ... manage problems by itself, without waiting"). It runs inside kick-clock.yml (every 20 minutes, a chain
+that restarts itself), after kick.py. One pass:
+
+  1. STUCK RUN    a run in progress far past its own normal length (the longest of its last 10 good runs x 1.5, at least
+                  45 min) is cancelled; on a later pass the cancelled run is re-run once (same inputs). Seen 2026-12-21:
+                  Doodles test run 50824083563 sat in its Picture check step for 2 hours.
+  2. RERUN ONCE   the newest run of a workflow failed (started by a timer, a push or a bot, not by a person) and it is its
+                  first attempt: re-run its failed jobs once.
+  3. DOCTOR       the newest run failed again after that re-run: start doctor.yml at once (it no longer waits for its
+                  3-hour timer). The doctor does the rest of the ladder (playbook, roll back, free-AI patch with tests,
+                  verify, undo, card for the owner).
+  4. EMPTY SLOT   a lane's status shows fewer than 2 YouTube posts today or tomorrow: start that lane's booking job
+                  (it refills gaps from approved stock), at most once every 3 hours per lane.
+  5. LOG          one line per action in data/autopilot/care-log.jsonl (workflow names, run ids, what was done; nothing
+                  private), and the pass summary in docs/app/status/care.json for the app.
+
+Never touches the scanners (they are not in this repo). Kill switch: publish/care.json {"on": false}.
+Needs GH_TOKEN with actions: write. Fails soft: one broken step never stops the others."""
+import datetime, json, os, re, subprocess, sys
+from pathlib import Path
+
+REPO = os.environ.get('GH_REPO') or os.environ.get('GITHUB_REPOSITORY') or 'zerenaod-ux/shelfmade-dashboard'
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / 'data/autopilot/care-state.json'
+LOG = ROOT / 'data/autopilot/care-log.jsonl'
+SUMMARY = ROOT / 'docs/app/status/care.json'
+SWITCH = ROOT / 'publish/care.json'
+# Workflows care leaves alone: itself, the clock, the doctor, one-off tests. The doctor's own SKIP list is added at run time.
+SKIP = {'kick-clock', 'doctor', 'pages build and deployment', 'care', 'fire-drill'}
+BOOKERS = {'doodles': 'yt-doodles-shorts.yml', 'shelfmade': 'yt-shelfmade-shorts.yml',
+           'mindlore': 'yt-mindlore-shorts.yml', 'howitticks': 'ht-yt.yml'}
+UTC = datetime.timezone.utc
+
+
+DRY = os.environ.get('CARE_DRY') == '1'   # 1 = say what would be done, change nothing
+
+
+def sh(*a, timeout=90):
+    if DRY and a[:2] != ('gh', 'api'):
+        return 0, 'dry run'
+    try:
+        r = subprocess.run(a, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, (r.stdout or '') + (r.stderr or '')
+    except Exception as e:
+        return 1, str(e)
+
+
+def api(path):
+    code, out = sh('gh', 'api', '-H', 'Accept: application/vnd.github+json', 'repos/%s/%s' % (REPO, path))
+    try:
+        return json.loads(out) if code == 0 and out.strip() else {}
+    except ValueError:
+        return {}
+
+
+def t(s):
+    return datetime.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
+
+
+def load_state():
+    try:
+        s = json.loads(STATE.read_text())
+    except (OSError, ValueError):
+        s = {}
+    for k in ('cancelled', 'reran', 'doctored', 'booked'):
+        s.setdefault(k, {})
+    return s
+
+
+def log(acts, kind, wf, run_id, what):
+    rec = {'at': datetime.datetime.now(UTC).strftime('%Y-%m-%dT%H:%MZ'), 'kind': kind, 'workflow': wf, 'run': run_id, 'what': what}
+    acts.append(rec)
+    print('CARE', kind.upper(), wf, run_id or '', '-', what, flush=True)
+
+
+def by_human(r):
+    """A run a PERSON started by hand is usually a test with its own inputs: care leaves it alone (the doctor does the same)."""
+    if r.get('event') != 'workflow_dispatch':
+        return False
+    actor = ((r.get('triggering_actor') or {}).get('login') or '')
+    return not actor.endswith('[bot]')
+
+
+def doctor_skip():
+    try:
+        src = (ROOT / 'doctor.py').read_text()
+        m = re.search(r"SKIP = \{(.*?)\}", src, re.S)
+        return set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+    except OSError:
+        return set()
+
+
+def normal_minutes(wf_id):
+    """Longest of the last 10 successful runs, in minutes (None when there is no history)."""
+    runs = api('actions/workflows/%s/runs?status=success&per_page=10' % wf_id).get('workflow_runs', [])
+    d = [(t(r['updated_at']) - t(r['run_started_at'] or r['created_at'])).total_seconds() / 60 for r in runs if r.get('updated_at')]
+    return max(d) if d else None
+
+
+def stuck_and_failed(s, acts, now, skip):
+    runs = api('actions/runs?per_page=100').get('workflow_runs', [])
+    newest = {}
+    for r in runs:
+        if r['name'] in skip:
+            continue
+        newest.setdefault(r['name'], r)
+        # 1) STUCK: in progress far past its normal length
+        if r['status'] == 'in_progress':
+            age = (now - t(r.get('run_started_at') or r['created_at'])).total_seconds() / 60
+            if age < 45 or str(r['id']) in s['cancelled']:
+                continue
+            norm = normal_minutes(r['workflow_id'])
+            limit = max(45, (norm or 0) * 1.5) if norm else 360
+            if by_human(r): limit = max(limit * 2, 180)   # a hand-started test gets twice the room (it may be a long proof run)
+            if age > limit:
+                code, out = sh('gh', 'run', 'cancel', str(r['id']), '-R', REPO)
+                s['cancelled'][str(r['id'])] = {'wf': r['name'], 'at': now.isoformat(), 'age': round(age), 'limit': round(limit), 'rerun': False}
+                log(acts, 'stuck', r['name'], r['id'], 'running %d min, normal is at most %d: cancelled, re-run next pass (%s)' % (age, limit, 'ok' if code == 0 else out.strip()[:80]))
+    # 1b) re-run the runs cancelled for being stuck, once they show as cancelled
+    for rid, c in s['cancelled'].items():
+        if c.get('rerun'):
+            continue
+        r = api('actions/runs/%s' % rid)
+        if r.get('status') == 'completed':
+            code, out = sh('gh', 'run', 'rerun', rid, '-R', REPO)
+            c['rerun'] = True
+            log(acts, 'rerun-stuck', c['wf'], rid, 're-run after the stuck cancel (%s)' % ('ok' if code == 0 else out.strip()[:80]))
+    # 2) and 3) failed newest runs
+    for name, r in newest.items():
+        if r['status'] != 'completed' or r.get('conclusion') not in ('failure', 'timed_out') or by_human(r):
+            continue
+        if (now - t(r['updated_at'])).total_seconds() > 6 * 3600:
+            continue
+        rid = str(r['id'])
+        if r.get('run_attempt', 1) == 1 and rid not in s['reran']:
+            code, out = sh('gh', 'run', 'rerun', rid, '--failed', '-R', REPO)
+            s['reran'][rid] = now.isoformat()
+            log(acts, 'rerun', name, r['id'], 'failed: re-ran its failed jobs once (%s)' % ('ok' if code == 0 else out.strip()[:80]))
+        elif rid not in s['doctored']:
+            code, out = sh('gh', 'workflow', 'run', 'doctor.yml', '-R', REPO)
+            s['doctored'][rid] = now.isoformat()
+            log(acts, 'doctor', name, r['id'], 'failed again after the re-run: doctor started (%s)' % ('ok' if code == 0 else out.strip()[:80]))
+
+
+def empty_slots(s, acts, now):
+    today = now.astimezone(datetime.timezone(datetime.timedelta(hours=-6))).date()
+    days = {today.isoformat(), (today + datetime.timedelta(days=1)).isoformat()}
+    for lane, wf in BOOKERS.items():
+        code, out = sh('gh', 'api', '-H', 'Accept: application/vnd.github.raw', 'repos/%s/contents/status.txt?ref=sys-%s' % (REPO, lane))
+        if code != 0:
+            continue
+        short = [(d, int(n)) for d, n in re.findall(r'(\d{4}-\d{2}-\d{2}): (\d+) of 2 YouTube', out) if d in days and int(n) < 2]
+        if not short:
+            continue
+        last = s['booked'].get(lane)
+        if last and (now - t(last)).total_seconds() < 3 * 3600:
+            continue
+        code, o2 = sh('gh', 'workflow', 'run', wf, '-R', REPO)
+        s['booked'][lane] = now.isoformat()
+        log(acts, 'refill', wf, None, '%s: %s; booking job started (%s)' % (lane, ', '.join('%s has %d of 2' % x for x in short), 'ok' if code == 0 else o2.strip()[:80]))
+
+
+def trim(s, now):
+    for k in ('cancelled', 'reran', 'doctored'):
+        s[k] = {a: b for a, b in s[k].items() if (now - t(b['at'] if isinstance(b, dict) else b)).total_seconds() < 3 * 86400}
+
+
+def main():
+    now = datetime.datetime.now(UTC)
+    try:
+        if json.loads(SWITCH.read_text()).get('on') is False:
+            print('care is switched off (publish/care.json)'); return
+    except (OSError, ValueError):
+        pass
+    s = load_state(); acts = []
+    skip = SKIP | doctor_skip()
+    for step in (lambda: stuck_and_failed(s, acts, now, skip), lambda: empty_slots(s, acts, now)):
+        try:
+            step()
+        except Exception as e:
+            print('care step skipped:', str(e)[:200], flush=True)
+    trim(s, now)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(s, indent=1) + '\n')
+    old = LOG.read_text().splitlines() if LOG.exists() else []
+    LOG.write_text('\n'.join((old + [json.dumps(a, ensure_ascii=False) for a in acts])[-500:]) + '\n')
+    SUMMARY.parent.mkdir(parents=True, exist_ok=True)
+    SUMMARY.write_text(json.dumps({'at': now.strftime('%Y-%m-%dT%H:%MZ'), 'actions': acts,
+                                   'plain': ('%d things handled' % len(acts)) if acts else 'all quiet'}, indent=1, ensure_ascii=False) + '\n')
+    print('CARE PASS', now.strftime('%H:%MZ'), len(acts), 'actions', flush=True)
+
+
+if __name__ == '__main__':
+    main()

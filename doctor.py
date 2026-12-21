@@ -5,7 +5,12 @@ Finds a workflow whose latest run failed, reads the log, then:
   3. ai patch  - free LLM proposes a tiny exact-string fix (root .py only, <=25 lines, must compile)
 Every change is verified: the workflow is re-run; if it still fails the change is undone and an
 ALERT issue explains what was tried. Max 2 attempts per failure. Kill switch: publish/doctor.json {"on":false}.
-Never edits .github/, never touches data/ or secrets."""
+Never edits .github/, never touches data/ or secrets.
+2026-12-21 (owner: the systems must fix themselves when Claude is not there): the patch and the roll back now reach code
+anywhere in the repo (systems/**, tools/**, root), except the files in PROTECTED (keys, privacy, posting limits, the
+guards); a change to a lane's code must pass that lane's own tests before it is pushed, then the real re-run verifies it.
+care.py (inside kick-clock, every 20 min) re-runs a failure once and starts this doctor right after a second failure.
+A run a bot started by hand (kick, care) counts as automatic; only a PERSON's hand-started run is report-only."""
 import json, os, re, subprocess, sys, time, py_compile
 from pathlib import Path
 from datetime import datetime, timezone
@@ -16,6 +21,8 @@ SKIP = {'watchdog', 'doctor', 'selfcheck', 'pages build and deployment', 'mindlo
         # Content Engine and test jobs: they fix themselves next run; the doctor must never patch the channels' code because of them (2026-11-13)
         'scene-factory', 'how-it-ticks-factory', 'scene-test', 'scene-dam-test', 'scene-stitch-test', 'story-art-test', 'story-art-cmp', 'story-art-cmp2', 'story-fast-test', 'blender-test', 'blender-probe', 'ntfy-test'}   # one-off / test workflows never need healing
 MAX_ATTEMPTS = 2
+# 2026-12-21: never changed automatically: keys, privacy, posting limits and the guards that keep repeats and bad videos out
+PROTECTED = re.compile(r'(^\.github/|^data/|^publish/|keys\.json$|privacy|PRIVACY|upload_cap|repeat_guard|variety_guard|voice_gate|trust|rules\.ya?ml$|secret|scanner)', re.I)
 PLAYBOOK = [  # (regex, why) -> nothing to change in code; it heals itself
     (r'quotaExceeded|exceeded your (daily )?quota|rate.?limit|429', 'API quota/rate limit: resets by itself'),
     (r'Temporary failure in name resolution|Connection (reset|timed out)|502 Bad Gateway|503 Service', 'Network blip: next run retries'),
@@ -74,20 +81,33 @@ def suspects(last_ok_sha, bad_sha, log):
     out = []
     for c in reversed(cmp):  # newest first
         files = [f['filename'] for f in api('commits/' + c['sha']).get('files', [])]
-        code = [f for f in files if f.endswith('.py') and '/' not in f]
-        if not code or any(f.startswith('.github/') for f in files): continue
-        if any(f in log or f[:-3] in log for f in code): out.append((c['sha'], c['commit']['message'].splitlines()[0], code))
+        code = [f for f in files if f.endswith('.py') and not PROTECTED.search(f)]
+        if not code or any(PROTECTED.search(f) for f in files): continue
+        if any(f in log or os.path.basename(f) in log for f in code): out.append((c['sha'], c['commit']['message'].splitlines()[0], code))
     return out
 
 def compiles():
-    return all(not _bad(p) for p in Path('.').glob('*.py'))
+    return all(not _bad(p) for p in list(Path('.').glob('*.py')) + list(Path('systems').rglob('*.py')) + list(Path('tools').glob('*.py')))
+
+
+def lane_tests_pass(files):
+    """2026-12-21: a change under systems/<lane>/ must pass that lane's own tests before it is pushed."""
+    lanes = {f.split('/')[1] for f in files if f.startswith('systems/') and f.count('/') >= 2}
+    for lane in lanes:
+        d = Path('systems') / lane / 'tests'
+        if not d.is_dir(): continue
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pytest', 'pyyaml', 'numpy', 'pillow'], capture_output=True)
+        r = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-x', str(d)], capture_output=True, text=True)
+        print('lane tests', lane, 'passed' if r.returncode == 0 else 'FAILED', (r.stdout or '')[-300:], flush=True)
+        if r.returncode != 0: return False
+    return True
 def _bad(p):
     try: py_compile.compile(str(p), doraise=True); return False
     except Exception: return True
 
 def push(msg):
     sh('git', 'config', 'user.name', 'doctor-bot'); sh('git', 'config', 'user.email', 'bot@users.noreply.github.com')
-    sh('git', 'add', '-A', '--', '*.py', 'publish/doctor.json')
+    sh('git', 'add', '-A', '--', '*.py', 'systems', 'tools', 'publish/doctor.json')
     if sh('git', 'status', '--porcelain'):
         sh('git', 'commit', '-qm', msg)
     elif sh('git', 'rev-parse', 'HEAD') == sh('git', 'rev-parse', '@{u}'):
@@ -106,8 +126,9 @@ def ai_patch(log):
         import llm
         if not llm.available(): return None
         files = []
-        for f in dict.fromkeys(re.findall(r'File "(?:/[^"]*/)?([A-Za-z0-9_]+\.py)", line (\d+)', log)):
-            if Path(f[0]).is_file(): files.append(f)
+        for path, ln0 in dict.fromkeys(re.findall(r'File "([^"]+\.py)", line (\d+)', log)):
+            rel = path.split('/shelfmade-dashboard/shelfmade-dashboard/')[-1] if '/shelfmade-dashboard/shelfmade-dashboard/' in path else path
+            if Path(rel).is_file() and not PROTECTED.search(rel) and not rel.startswith('/'): files.append((rel, ln0))
         if not files: return None
         name, ln = files[-1]; ln = int(ln); src = Path(name).read_text().splitlines()
         ctx = '\n'.join('%d: %s' % (i + 1, src[i]) for i in range(max(0, ln - 25), min(len(src), ln + 25)))
@@ -155,7 +176,7 @@ def main():
         # 2026-12-20: a hand-started run (workflow_dispatch) is usually a helper's TEST with its own inputs (doctor #713 was a
         # voice re-do in progress, #714 a test-script input). Rolling back or AI-patching code because of it would fight
         # the person or helper running it. Report only: one card, with the count, no code change.
-        if last.get('event') == 'workflow_dispatch':
+        if last.get('event') == 'workflow_dispatch' and not ((last.get('triggering_actor') or {}).get('login') or '').endswith('[bot]'):
             s['attempts'][name] = s['attempts'].get(name, 0) + 1
             note(s, '%s: hand-started run failed; reported, no code change' % name)
             issue('Doctor: ' + name, 'Hand-started run failed: %s. Not changed automatically (it may be a test). Log tail:\n```\n%s\n```' % (last['html_url'], log[-1500:]), count=s['fails'][name]); changed = True; continue
@@ -167,16 +188,18 @@ def main():
         sus = suspects(ok_sha, last['head_sha'], log)
         if sus and not any(c['sha'] == sus[0][0] for c in s.get('undone', [])):
             c, msg, files = sus[0]
-            if subprocess.run(['git', 'revert', '--no-edit', c], capture_output=True).returncode == 0 and compiles():
+            head0 = sh('git', 'rev-parse', 'HEAD')
+            if subprocess.run(['git', 'revert', '--no-edit', c], capture_output=True).returncode == 0 and compiles() and lane_tests_pass(files):
                 what = 'rolled back %s "%s" (%s)' % (c[:7], msg, ', '.join(files)); s.setdefault('undone', []).append({'sha': c})
-            else: sh('git', 'revert', '--abort')
+            else:
+                sh('git', 'revert', '--abort'); sh('git', 'reset', '-q', '--hard', head0)   # 2026-12-21: a finished revert that fails the tests is dropped too
         if not what:
             p = ai_patch(log)
             if p:
                 f, old, new, w = p; t = Path(f).read_text()
                 if t.count(old) == 1 and abs(len(new.splitlines()) - len(old.splitlines())) <= 25 and len(old.splitlines()) <= 25:
                     Path(f).write_text(t.replace(old, new, 1))
-                    if _bad(Path(f)): Path(f).write_text(t)
+                    if _bad(Path(f)) or not lane_tests_pass([f]): Path(f).write_text(t)
                     else: what = 'AI patch in %s: %s' % (f, w)
         if what:
             t0 = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')   # taken BEFORE the re-run starts so that run is counted when verifying

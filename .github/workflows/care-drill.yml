@@ -1,0 +1,22 @@
+name: care-drill
+# 2026-12-21 CARE DRILL: proves the care ladder (tools/care.py inside kick-clock, then doctor.py) repairs a break with no
+# person and no Claude involved. It runs the parked demo lane's drill target. A drill = a commit that breaks that file;
+# care re-runs once, then starts the doctor, which rolls the breaking commit back and verifies. The demo lane never posts.
+on:
+  push:
+    branches: [master]
+    paths: ['systems/_parked/demo/stations/check/drill.py']
+  schedule:
+    - cron: '29 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python systems/_parked/demo/stations/check/drill.py
