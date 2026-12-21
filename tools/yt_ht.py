@@ -282,11 +282,45 @@ def replace(access, state, pairs):
         print('REPLACED', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'must be parked in Studio')
 
 
+
+def park_pending(access, state):
+    """PARK every old copy waiting in state['to_park'] (added 2026-12-21 2:55 AM CT). The How It Ticks key gained the
+    force-ssl scope on Dec 20, so the old copies no longer need Studio clicks. Each one is set Private (and, if it was
+    still scheduled, given the holding date so it can never go live), read back, then moved to state['parked'].
+    Nothing is deleted. A copy that does not read back as private stays in to_park and the run goes red."""
+    hdr = {'Authorization': 'Bearer ' + access}
+    failed = []
+    for old, rec in list((state.get('to_park') or {}).items()):
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + old, headers=hdr) as r: items = json.load(r).get('items') or []
+        if not items:
+            print('PARK skip', old, '(not found on the channel; kept in to_park)'); failed.append(old); continue
+        st = items[0]['status']
+        new = {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}
+        if st.get('privacyStatus') == 'private' and st.get('publishAt'): new['publishAt'] = HOLD   # still scheduled: move it far out
+        body = json.dumps({'id': old, 'status': new}).encode()
+        with http('https://www.googleapis.com/youtube/v3/videos?part=status', body, dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: json.load(r)
+        back = {}
+        for _ in range(8):
+            time.sleep(4)
+            with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + old, headers=hdr) as r: back = json.load(r)['items'][0]['status']
+            if back.get('privacyStatus') == 'private' and (not back.get('publishAt') or back['publishAt'][:10] == HOLD[:10]): break
+        ok = back.get('privacyStatus') == 'private' and (not back.get('publishAt') or back['publishAt'][:10] == HOLD[:10])
+        if not ok:
+            print('PARK FAILED', old, rec.get('title'), back); failed.append(old); continue
+        state.setdefault('parked', {})[rec['tag'] + '@' + old] = dict(rec, holding_publishAt=back.get('publishAt'), parked_by='api')
+        del state['to_park'][old]
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
+        print('PARKED', old, rec.get('tag'), '| was', st.get('privacyStatus'), st.get('publishAt'), '| now private', back.get('publishAt'))
+    if failed: raise SystemExit('park: %d old copies NOT parked: %s. Park them in Studio.' % (len(failed), ', '.join(failed)))
+
+
 def main():
     import datetime
     state = json.loads(STATE.read_text()) if STATE.is_file() else {'done': {}}
     vids = {v['tag']: v for v in json.load(http(RAW + 'data/scenes/videos.json', headers={'User-Agent': 'ht-yt'}))}
     access = token()
+    if os.environ.get('HT_PARK') == 'pending':
+        park_pending(access, state); return
     if '|' in os.environ.get('HT_REPLACE', ''):
         replace(access, state, [tuple(y.strip() for y in x.split('|', 1)) for x in os.environ['HT_REPLACE'].split(';') if '|' in x]); return
     if '|' in os.environ.get('HT_SWAP', ''):

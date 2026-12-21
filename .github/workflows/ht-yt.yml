@@ -7,6 +7,7 @@ on:
     inputs:
       now: {description: 'tag|title;tag|title to upload public now', default: ''}
       swap: {description: 'tag|url: replace a scheduled video with a rebuilt file, old one parked not deleted', default: ''}
+      park: {description: 'pending = set every old copy in to_park Private through the API, read back, move to parked (nothing deleted)', default: ''}
       replace: {description: 'tag|url;tag|url: upload re-voiced files into the same slots (old ones must then be parked in Studio)', default: ''}
 permissions: {contents: write}
 concurrency: {group: ht-yt, cancel-in-progress: false}
@@ -30,6 +31,7 @@ jobs:
           HT_NOW: ${{ inputs.now }}
           HT_SWAP: ${{ inputs.swap }}
           HT_REPLACE: ${{ inputs.replace }}
+          HT_PARK: ${{ inputs.park }}
         run: python tools/yt_ht.py
       - if: always()
         run: |
