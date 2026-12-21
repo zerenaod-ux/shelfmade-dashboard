@@ -71,7 +71,11 @@ def _gemini_models(env, key):
 
 def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
     key = os.environ.get(env, '').strip()
-    cfg = {'temperature': temperature, 'maxOutputTokens': max_tokens}
+    # 2026-12-21 4:50 AM CT: Gemini 3 models think before answering and the thinking counts against maxOutputTokens. Doodles
+    # series test 50775056804 (gemini-3-flash-preview) got 8 cut-off answers for part 2 that were not valid JSON ("'NoneType'
+    # object has no attribute 'group'"), so the run scored 0 without one real draft. Room for thinking plus the answer;
+    # unused tokens cost nothing on the free tier.
+    cfg = {'temperature': temperature, 'maxOutputTokens': min(65536, max(max_tokens * 4, 16000))}
     if json_mode: cfg['responseMimeType'] = 'application/json'
     body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': (system + '\n\n' if system else '') + prompt}]}],
                        'generationConfig': cfg}).encode()
@@ -81,7 +85,9 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
             req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
                                          {'Content-Type': 'application/json', 'x-goog-api-key': key})
             d = json.load(urllib.request.urlopen(req, timeout=90))
-            t = ''.join(p.get('text', '') for p in (((d.get('candidates') or [{}])[0].get('content') or {}).get('parts') or []))
+            c0 = (d.get('candidates') or [{}])[0]
+            t = ''.join(p.get('text', '') for p in ((c0.get('content') or {}).get('parts') or []) if not p.get('thought'))
+            if c0.get('finishReason') == 'MAX_TOKENS': print('AI CUT OFF: %s %s stopped at the token limit' % (env, model), flush=True); continue
             if t.strip(): return t, model
             continue                                            # empty answer (safety or thinking only): try the next model
         except urllib.error.HTTPError as e:
@@ -161,7 +167,10 @@ def ask_text(system, prompt, label='ai', json_mode=False, temperature=0.8, max_t
 def parse(t):
     t = re.sub(r'^```(?:json)?|```$', '', t.strip(), flags=re.M).strip()
     try: return json.loads(t)
-    except ValueError: return json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+    except ValueError:
+        m = re.search(r'\{.*\}', t, re.S)
+        if not m: raise ValueError('the answer was not JSON (%d characters, starts %r)' % (len(t), t[:60]))   # 2026-12-21: was a bare NoneType error
+        return json.loads(m.group(0))
 
 
 def ask_json(system, prompt, label='ai', **kw):
