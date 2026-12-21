@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: python -m unittest discover -s systems/howitticks/tests -p 'test_*.py'
-      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
+      - run: command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true); sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
       - name: Lab branch
         run: |
           git clone -q --depth 1 -b sys-howitticks-lab "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" labout 2>/dev/null \

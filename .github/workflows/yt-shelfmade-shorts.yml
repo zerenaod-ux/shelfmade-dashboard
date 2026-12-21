@@ -43,9 +43,9 @@ jobs:
         with: {python-version: '3.11'}
       - name: Variety guard tools (2026-12-20, covers must differ)
         continue-on-error: true
-        run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+        run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg; }
       - name: ffmpeg for the sound level check
-        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+        run: command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg; }
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
