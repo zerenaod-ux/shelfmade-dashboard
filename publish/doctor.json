@@ -5,8 +5,7 @@
   "blender-test": 2,
   "scene-factory": 1,
   "doodles": 2,
-  ".github/workflows/ht3d-seatbelt.yml": 2,
-  "mindlore-story-short": 2
+  ".github/workflows/ht3d-seatbelt.yml": 2
  },
  "pending": [],
  "log": [
@@ -251,7 +250,7 @@
    "msg": "VERIFIED fix for care-drill (rolled back 05186b4 \"FIRE DRILL (care ladder, 2026-12-21 12:35 PM CT): break the parked demo lane's drill target on purpose; care.py and doctor.py must find and undo this commit with no person and no Claude\" (systems/_parked/demo/stations/check/drill.py))"
   }
  ],
- "at": "2026-12-21T20:18:48Z",
+ "at": "2026-12-21T21:16:31Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -272,7 +271,6 @@
   "care-drill": 50870422600
  },
  "fails": {
-  "mindlore-story-short": 3,
   "care-drill": 1
  }
 }
