@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T20:49Z",
+ "checked_at": "2026-12-21T21:12Z",
  "effects": {
   "stroop": {
    "ok": true,
@@ -70,6 +70,132 @@
    "sources": [
     "Keith Rayner 2006: OK paper (title): Raeding Wrods With Jubmled Lettres: There Is a Cost (2006)",
     "Jonathan Grainger 2004: OK paper: Letter position coding in printed word perception: Effects of repeated and trans (2004)"
+   ],
+   "source_problems": []
+  },
+  "brightness": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Alan Gilchrist 1977: OK paper (title): Perceived Lightness Depends on Perceived Spatial Arrangement (1977)",
+    "Edward Adelson 1993: OK paper (title): Perceptual Organization and the Judgment of Brightness (1993)"
+   ],
+   "source_problems": []
+  },
+  "vert_horiz": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Teodor Künnapas 1955: OK paper (title): An analysis of the \"vertical-horizontal illusion.\" (1955)",
+    "G. C. Avery and R. H. Day 1969: OK paper (title): Basis of the horizontal-vertical illusion. (1969)"
+   ],
+   "source_problems": []
+  },
+  "hermann": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Peter Schiller 2005: OK paper (title): The Hermann Grid Illusion Revisited (2005)",
+    "János Geier 2008: OK paper (title): Straightness as the Main Factor of the Hermann Grid Illusion (2008)"
+   ],
+   "source_problems": []
+  },
+  "necker": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Gerald Long and Thomas Toppino 2004: OK paper (title): Enduring Interest in Perceptual Ambiguity: Alternating Views of Reversible Figur (2004)",
+    "Jürgen Kornmeier and Michael Bach 2005: OK paper (title): The Necker cube—an ambiguous figure disambiguated in early visual processing (2004)"
+   ],
+   "source_problems": []
+  },
+  "subitize": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "E. L. Kaufman 1949: OK paper (title): The Discrimination of Visual Number (1949)",
+    "Lana Trick and Zenon Pylyshyn 1994: OK paper (title): Why are small and large numbers enumerated differently? A limited-capacity preat (1994)"
+   ],
+   "source_problems": []
+  },
+  "mental_rotation": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Roger Shepard and Jacqueline Metzler 1971: OK paper (title): Mental Rotation of Three-Dimensional Objects (1971)",
+    "Lynn Cooper 1975: OK paper (title): Mental rotation of random two-dimensional shapes (1975)"
+   ],
+   "source_problems": []
+  },
+  "cafe_wall": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Richard Gregory and Priscilla Heard 1979: OK paper (title): Border Locking and the Café Wall Illusion (1979)",
+    "Akiyoshi Kitaoka 2004: OK paper (title): Contrast Polarities Determine the Direction of Café Wall Tilts (2004)"
+   ],
+   "source_problems": []
+  },
+  "flanker": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Barbara Eriksen and Charles Eriksen 1974: OK paper (title): Effects of noise letters upon the identification of a target letter in a nonsear (1974)",
+    "Gabriele Gratton 1992: OK paper (title): Optimizing the use of information: Strategic control of activation of responses. (1992)"
+   ],
+   "source_problems": []
+  },
+  "navon": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "David Navon 1977: OK paper (title): Forest before trees: The precedence of global features in visual perception (1977)",
+    "Jules Davidoff 2008: OK paper (title): Local and global processing: Observations from a remote culture (2008)"
+   ],
+   "source_problems": []
+  },
+  "popout": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Anne Treisman and Garry Gelade 1980: OK paper (title): A feature-integration theory of attention (1980)",
+    "Jeremy Wolfe 1994: OK paper (title): Guided Search 2.0 A revised model of visual search (1994)"
+   ],
+   "source_problems": []
+  },
+  "phi": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Paul Kolers 1976: OK paper (title): Shape and color in apparent motion (1976)",
+    "Lars Muckli 2005: OK paper (title): Primary Visual Cortex Activity along the Apparent-Motion Trace Reflects Illusory (2005)"
+   ],
+   "source_problems": []
+  },
+  "dot_compare": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "David Burr and John Ross 2008: OK paper (title): A Visual Sense of Number (2008)",
+    "Justin Halberda 2008: OK paper (title): Individual differences in non-verbal number acuity correlate with maths achievem (2008)"
+   ],
+   "source_problems": []
+  },
+  "size_congruity": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Avishai Henik and Joseph Tzelgov 1982: OK paper (title): Is three greater than five: The relation between physical and semantic size in c (1982)",
+    "Luisa Girelli 2000: OK paper (title): The Development of Automaticity in Accessing Number Magnitude (2000)"
+   ],
+   "source_problems": []
+  },
+  "moses": {
+   "ok": true,
+   "rules": [],
+   "sources": [
+    "Thomas Erickson and Mark Mattson 1981: OK paper (title): From words to meaning: A semantic illusion (1981)",
+    "Lynne Reder and Gail Kusbit 1991: OK paper (title): Locus of the Moses Illusion: Imperfect encoding, retrieval, or match? (1991)"
    ],
    "source_problems": []
   }
