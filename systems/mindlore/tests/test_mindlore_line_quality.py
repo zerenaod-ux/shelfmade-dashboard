@@ -38,3 +38,20 @@ def test_series_switch(monkeypatch):
 def test_repeated_sentence():
     nar = 'Your quiet face triggers panic faster than shouting. That habit actually triggers panic faster than shouting. Babies cried.'
     assert any('repeats sentence' in p for p in lq.problems(nar))
+
+
+def test_unfinished_closing_line_is_refused():
+    # 2026-12-21: the real closing line of series test 50775060660, cut short to pass the loop-echo check
+    p = lq.problems("You think a baby ignores an expressionless face. In 1975, Edward Tronick showed babies panic within two minutes. "
+                    "So next time you see a blank stare, remember that you think.")
+    assert any('unfinished' in x and '"think"' in x for x in p)
+    for bad in ("This is why we all copy the.", "Your brain decides before you know that.", "Scientists still argue about what this means."):
+        assert any('unfinished' in x for x in lq.problems(bad))
+
+
+def test_real_good_endings_pass():
+    # closing lines of past MindLore stories (story-shorts/mindlore), all complete
+    for good in ("So next time you watch a dog romp, remember that you think play is just silly entertainment.",
+                 "That's it.", "The result? In 1951 Asch showed 75 percent went along once.",
+                 "Next time a stranger smiles back, you will know why."):
+        assert not any('unfinished' in x for x in lq.problems(good)), good

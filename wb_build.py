@@ -291,12 +291,13 @@ def main(argv):
                 _last = int(_rl.get('opening_no_repeat_last', 8))
                 import lab_ask
                 script = opening_lab.apply(script, lab_ask.make('opening lab', 0.9, 900), int(_rl.get('opening_lab_candidates', 5)),
-                                           opening_lab.recent_patterns(_hist, _last) if _last > 0 else [])
+                                           opening_lab.recent_patterns(_hist, _last) if _last > 0 else [],
+                                           opening_lab.SLOTS.get(os.environ.get('JOB', ''), 0))   # 2026-12-21: sibling Shorts of one run
                 _r = script.get('opening_lab', {})
                 if opening_lab.remember(_hist, script, _r):   # OPENING VARIETY: the next build sees this pattern (a test build never saves the history file)
                     _hp.write_text(json.dumps(_hist, indent=1, ensure_ascii=False))
                 print('OPENING LAB', json.dumps({'picked': _r.get('picked'), 'total': _r.get('picked_total'), 'writer': _r.get('writer_line'),
-                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'models': lab_ask.summary(), 'n': len(_r.get('candidates', [])), 'pattern': _r.get('pattern'), 'recent': _r.get('recent_patterns')}, ensure_ascii=False), flush=True)
+                                                 'writer_total': _r.get('writer_total'), 'by': _r.get('by'), 'models': lab_ask.summary(), 'n': len(_r.get('candidates', [])), 'pattern': _r.get('pattern'), 'recent': _r.get('recent_patterns'), 'slot': _r.get('slot')}, ensure_ascii=False), flush=True)
         except Exception as _e:
             print('OPENING LAB skipped:', str(_e)[:160], flush=True)
     # 2026-12-20 SECOND LIFE (idea B6): a rebuilt book must not look like its old Short: a new title (variety guard rules);

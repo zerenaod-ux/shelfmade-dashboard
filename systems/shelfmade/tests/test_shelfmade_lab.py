@@ -125,3 +125,31 @@ if __name__ == '__main__':
 def test_fallback_keeps_two_word_author():
     import opening_lab as _o
     assert _o.fallbacks({'title': 'Lao Tzu: Quiet Power Wins 🌊'})[0].startswith('Why did Lao Tzu believe')
+
+
+def _script(title, first):
+    return {'title': title, 'panels': [{'sentences': [{'say': first, 'item': {'kind': 'icon', 'anchor': 'x'}}, {'say': 'More.'}]}]}
+
+
+def test_sibling_shorts_never_share_a_fallback_family():
+    # 2026-12-21: run of 00:37 UTC built short1 (Lubbock) and short2 (Aristotle) side by side, no model answered, and both
+    # opened "Most people miss what ... saw". Same recent list as that day; short2 now takes a different family.
+    recent = ['dare', 'dare', 'author-says', 'dare', 'you-think', 'question']
+    a = OL.apply(_script('Lubbock: You Are Misunderstanding the Power of Rest', 'Sir John Lubbock says rest is power.'), None, recent=recent, slot=0)
+    b = OL.apply(_script('Aristotle: Why You Need Other People', 'Aristotle says people need people.'), None, recent=recent, slot=1)
+    pa, pb = a['opening_lab']['pattern'], b['opening_lab']['pattern']
+    assert pa != pb, (pa, pb)
+    assert pa not in recent and pb not in recent
+    assert any('sibling slot 1' in n for n in b['opening_lab']['notes'])
+
+
+def test_slot_zero_is_unchanged():
+    # short1 keeps the plain best pick (no behaviour change for a single Short)
+    recent = ['author-says']
+    a = OL.apply(_script('Plato: Love Is Divine Madness', 'Plato said love is a kind of divine madness.'), None, recent=recent)
+    b = OL.apply(_script('Plato: Love Is Divine Madness', 'Plato said love is a kind of divine madness.'), None, recent=recent, slot=0)
+    assert a['opening_lab']['picked'] == b['opening_lab']['picked']
+
+
+def test_slots_from_job_names():
+    assert (OL.SLOTS['short1'], OL.SLOTS['short2'], OL.SLOTS['second'], OL.SLOTS['series']) == (0, 1, 2, 3)

@@ -188,8 +188,20 @@ def misreads(line, script):
     return ''
 
 
-def run(script, ask=None, n=5, recent=()):
-    """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises. recent = opening patterns of the last Shorts."""
+# SIBLING SHORTS (2026-12-21 6:10 AM CT). Daily build run of 00:37 UTC Dec 21 built short1 (Lubbock) and short2 (Aristotle) side
+# by side (matrix jobs). Neither could see the other's pick (each saves its pattern only after it is built), no model answered,
+# and both took the same best fallback: "Most people miss what ... saw" twice in a row. Rule now: a Short knows its place in the
+# run (slot: short1 = 0, short2 = 1, second = 2, series = 3) and takes the slot-th best FRESH pattern family, not the best one.
+# When only the fixed fallbacks are fresh, families are taken in the fixed FALLBACK_ORDER (not by score), so siblings can never
+# pick the same family. With model candidates the ranking is per script, so a clash is still possible but needs two scripts
+# to rank families the same way AND share a top family; the history check in status.py still reports any repeat.
+FALLBACK_ORDER = ['question', 'most-people', 'command', 'you-think', 'here is']
+SLOTS = {'short1': 0, 'short2': 1, 'second': 2, 'series': 3}
+
+
+def run(script, ask=None, n=5, recent=(), slot=0):
+    """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises. recent = opening patterns of the last Shorts.
+    slot = this Short's place among the Shorts built side by side in the same run (see SIBLING SHORTS)."""
     recent = [r for r in recent if r]
     says = body(script, 1); own = says[0].strip() if says else ''
     cands = [own] if own else []; notes = []
@@ -228,17 +240,26 @@ def run(script, ask=None, n=5, recent=()):
     pool = fresh or list(range(len(cands)))
     if recent and not fresh: notes.append('every candidate repeats a recent opening pattern; best used anyway (keep posting)')
     best = max(pool, key=lambda k: (tot[k], -k))    # a tie keeps the earlier one (the writer's own is first)
+    if slot and fresh:                               # SIBLING SHORTS: the slot-th best fresh family
+        fams = {}
+        for k in sorted(fresh, key=lambda k: (-tot[k], k)): fams.setdefault(pat[k], k)
+        if nfb and all(k >= len(cands) - nfb for k in fresh):   # only fixed fallbacks are fresh: fixed order, never by score
+            order = [f for f in FALLBACK_ORDER if f in fams] + [f for f in fams if f not in FALLBACK_ORDER]
+        else:
+            order = list(fams)
+        best = fams[order[slot % len(order)]]
+        notes.append('sibling slot %d: took fresh family %d of %d (%s)' % (slot, slot % len(order) + 1, len(order), pat[best]))
     rec = {'picked': cands[best], 'picked_total': tot[best], 'writer_line': own, 'writer_total': tot[0] if own else None,
-           'by': 'judge+local' if jud else 'local only', 'notes': notes, 'blocked': blocked, 'pattern': pat[best], 'recent_patterns': list(recent),
+           'by': 'judge+local' if jud else 'local only', 'notes': notes, 'blocked': blocked, 'pattern': pat[best], 'recent_patterns': list(recent), 'slot': slot,
            'candidates': [{'line': cands[k], 'local': loc[k], 'judge': jud[k] if jud else None, 'total': tot[k],
                            'from': 'writer' if own and k == 0 else 'fallback' if k >= len(cands) - nfb else 'lab', 'pattern': pat[k]} for k in range(len(cands))]}
     return cands[best], rec
 
 
-def apply(script, ask=None, n=5, recent=()):
+def apply(script, ask=None, n=5, recent=(), slot=0):
     """Put the best opening into the script (first sentence of the first panel) and save the record on the script.
     The picture of that sentence is kept; its anchor word is moved to a word the new sentence really has."""
-    best, rec = run(script, ask, n, recent)
+    best, rec = run(script, ask, n, recent, slot)
     try:
         s0 = script['panels'][0]['sentences'][0]
         if best and best != s0.get('say'):

@@ -26,6 +26,13 @@ GRAMMAR = [
     (r"\byour (?:welcome|right|wrong)\b", '"{0}" should use "you\'re"'),
     (r"\bits (?:a|the|not|been|going)\b", '"{0}" should use "it\'s"'),
 ]
+# 2026-12-21 (series test 50775060660): the closing line "So next time you see a blank stare, remember that you think." stops
+# mid-thought: it was cut short to pass the loop-echo check. A sentence that ENDS on a function word (the, that, to, of...),
+# a linking verb (is, are...) or a verb that needs what follows (think, know, believe, remember, means...) is unfinished.
+# Checked on 166 past MindLore stories (2026-12-21): 0 sentences end on one of these words, so this refuses nothing good.
+UNFINISHED_END = set("""the a an to of and or but that which who whom whose because if than as with for from in on at by about into onto
+is are was were be been being am think thinks thought know knows believe believes feel feels remember remembers realize realizes
+mean means say says assume assumes your my their our his her its this these those very so not""".split())
 FACT = re.compile(r"\d|percent|half|twice|third|quarter|study|studies|research|experiment|scientist|psycholog|university|found|showed|measured|[A-Z][a-z]+ (?:\d{4}|[A-Z])")
 
 
@@ -43,6 +50,9 @@ def problems(narration, hook=''):
             m = re.search(rx, low)
             if m:
                 out.append('grammar in sentence %d: %s' % (i + 1, msg.format(m.group(0).strip()))); break
+        _w = re.findall(r"[a-z']+", low)
+        if _w and _w[-1] in UNFINISHED_END:
+            out.append('sentence %d is unfinished: it stops on "%s" ("...%s"). Finish the thought: for a loop ending, repeat the opening claim in full' % (i + 1, _w[-1], s[-50:]))
         if any(re.search(rx, low) for rx in FILLER):
             out.append('sentence %d is filler ("%s"): replace it with a fact, a number or a step of the story' % (i + 1, s[:60]))
     # 2026-12-20 (series test mltest-creative-20261221-0112): sentence 2 said sentence 1 again ("triggers panic faster than
