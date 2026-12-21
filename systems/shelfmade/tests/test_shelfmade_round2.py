@@ -168,3 +168,21 @@ def test_over_cap_note_never_takes_a_shape_or_another_lines_word():
     for x in s['panels'][0]['sentences']:
         it = x['item']
         if it.get('kind') == 'icon': assert not P._weak_pic(P._emoji_of(it)), it
+
+
+def _mk(rows):
+    return {'panels': [{'title': 'Room', 'sentences': [{'say': say, 'item': dict(item)} for say, item in rows]}]}
+
+
+def test_round2e_no_passport_control_and_one_book_one_bag():
+    # run 50883669468: 'control your reactions' drew PASSPORT CONTROL; a canvas book plus the open-book emoji; a canvas bag plus a backpack
+    v = P._vocab()
+    assert '\U0001F6C2' not in {str(c).replace('\ufe0f', '') for c in v.values()}
+    assert v.get('control', '').replace('\ufe0f', '') == '\U0001F39B'
+    assert P._pic_id({'kind': 'icon', 'name': 'emoji:📖'}) == P._pic_id({'kind': 'icon', 'name': 'emoji:📕'})
+    assert P._pic_id({'kind': 'icon', 'name': 'emoji:🎒'}) == P._pic_id({'kind': 'icon', 'name': 'emoji:👜'})
+    s = _mk([('Aurelius wrote these thoughts in his private journal every night.', {'kind': 'icon', 'name': 'emoji:📕', 'label': 'journal'}),
+             ('Do this today by reading the classic book Meditations at your desk.', {'kind': 'icon', 'name': 'emoji:📖', 'label': 'Book'})])
+    done = []; P.dedupe(s, done)
+    ids = [P._pic_id(x['item']) for x in s['panels'][0]['sentences']]
+    assert ids[0] != ids[1] or any('repeat kept' in d.get('why', '') for d in done)

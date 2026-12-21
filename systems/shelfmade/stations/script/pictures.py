@@ -49,7 +49,18 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          # 2026-12-21 1:50 PM CT, run 50859131362: 'cup of tea' drew a SAKE bottle and BUBBLE TEA (the last word of a longer
          # Unicode name won); everyday words get the everyday picture
          'hand': '\u270B', 'hands': '\u270B',
-         'cup': '☕', 'cups': '☕', 'tea': '☕', 'coffee': '☕', 'mug': '☕', 'drink': '🥤', 'glass': '🥛', 'phone': '📱'}
+         'cup': '☕', 'cups': '☕', 'tea': '☕', 'coffee': '☕', 'mug': '☕', 'drink': '🥤', 'glass': '🥛', 'phone': '📱',
+         # 2026-12-21 2:10 PM CT, round 2e run 50883669468: 'control your reactions' drew PASSPORT CONTROL (the label matched
+         # one word of a longer Unicode name) and Rome drew a fairy-tale castle
+         'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f'}
+# Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
+# never a picture for that word.
+NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5'}
+# One THING drawn by several pictures counts as one picture for the repeat check (round 2e: a canvas BOOK and the open-book
+# emoji in one Short; a canvas BAG and the backpack emoji in another).
+FAMILY = [set('📖📕📗📘📙📚📓📔📒'), {'🎒', '👜', '🛍', '💼', '👝', '🧳'}, {'🔑', '🗝'}, {'🏠', '🏡', '🏘'}, {'⏰', '🕰', '⏱', '⏲', '⌚'},
+          {'💡', '🔦'}, {'🌱', '🌿', '🪴'}, {'⛰', '🏔', '🗻'}, {'📱', '☎', '📞'}, {'✉', '📧', '📨', '📩'}, {'🚪'}, {'💰', '💵', '🪙', '💸'}]
+_FAM = {m: sorted(f)[0] for f in FAMILY for m in f}
 SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
 
@@ -96,6 +107,7 @@ def _vocab():
     v.update(Q.EMOJI)
     for k in list(v):
         if k in PUN: v[k] = PUN[k]
+    v = {k: c for k, c in v.items() if str(c).replace('\ufe0f', '') not in NAME_PUN}
     v.update(ALIAS)
     return v
 
@@ -369,6 +381,11 @@ def judge(script, ask, done, log):
             'Answer JSON {"items": [{"n": 1, "ok": true, "reason": "", "object": "", "label": ""}, ...]} with one entry per '
             'picture.\nALLOWED: ' + ', '.join(words) + '\nPICTURES:\n' + '\n'.join(rows))
     used = {(_emoji_of(it) or '').replace('\ufe0f', '') for _, _, _, _, it in slots if _emoji_of(it)}
+    # round 2e (run 50883669468): the judge gave a BACKPACK to a Short that already had a canvas bag. Every picture of a
+    # thing already shown (its whole FAMILY, canvas drawings included) counts as used.
+    for _x in slots:
+        _pid = _pic_id(_x[4])
+        if _pid and not _pid.startswith('canvas:'): used |= next((f for f in FAMILY if _pid in f), {_pid})
     want = {}
     feedback = ''
     for round_ in (1, 2):
@@ -423,7 +440,7 @@ def judge(script, ask, done, log):
                 bad.append('%d: a viewer would not link "%s" to the line (%s)' % (n + 1, obj, refused[n])); continue
             if not by_line and ch.replace('\ufe0f', '') in used - {mine}:   # two answers of one round picked the same object
                 bad.append("%d: '%s' is already used in this Short" % (n + 1, obj)); continue
-            used.discard(mine); used.add(ch.replace('\ufe0f', ''))
+            used.discard(mine); used |= next((f for f in FAMILY if ch.replace('\ufe0f', '') in f), {ch.replace('\ufe0f', '')})
             done.append({'room': i + 1, 'why': ('sticky' if sticky else 'mismatch') + ': ' + str(e.get('reason') or '')[:80]
                          + (' (named in the line)' if by_line else ''),
                          'was': ('note: ' + str(it.get('text'))) if sticky else mine, 'now': ch, 'object': obj, 'label': label})
@@ -515,14 +532,14 @@ def named_first(script, done):
 
 def _pic_id(it):
     e = (_emoji_of(it) or '').replace('\ufe0f', '')
-    if e: return e
+    if e: return _FAM.get(e, e)
     if it.get('kind') != 'icon': return ''
     # 2026-12-21 1:45 PM CT (round 2c, run 50873386038): a canvas PHONE and the phone emoji were both in one Short; the
     # repeat check saw 'canvas:phone' and the emoji as different pictures. A canvas drawing counts as its word's emoji.
     nm = str(it.get('name') or '').lower().replace('_', ' ').split()
     for w in reversed(nm):
         c = ALIAS.get(w) or _concrete().get(w) or _concrete().get(w.rstrip('s'))
-        if c: return c.replace('\ufe0f', '')
+        if c: return _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', ''))
     return 'canvas:' + ' '.join(nm)
 
 
@@ -536,7 +553,7 @@ def dedupe(script, done):
     def _other(say):
         cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)]
         cands += [(w, ALIAS.get(w.lower()) or vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT]
-        return next(((w, c) for w, c in cands if c and c.replace('\ufe0f', '') not in used and not _weak_pic(c)), None)
+        return next(((w, c) for w, c in cands if c and _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used and not _weak_pic(c)), None)
 
     for k, (i, j, p, s, it) in enumerate(slots):
         pid = _pic_id(it)
@@ -549,7 +566,7 @@ def dedupe(script, done):
             if pick: target = (i0, s0, it0); seen[pid] = k
         if not pick:
             done.append({'room': i + 1, 'why': 'repeat kept: nothing else drawable in its line', 'picture': pid}); continue
-        used.add(pick[1].replace('\ufe0f', '')); seen[pick[1].replace('\ufe0f', '')] = k
+        _np = _FAM.get(pick[1].replace('\ufe0f', ''), pick[1].replace('\ufe0f', '')); used.add(_np); seen[_np] = k
         done.append({'room': target[0] + 1, 'why': 'repeat', 'was': pid, 'now': pick[1], 'label': pick[0]})
         _set(target[2], pick[1], pick[0], target[1].get('say') or '')
 
