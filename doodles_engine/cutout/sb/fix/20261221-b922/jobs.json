@@ -1,0 +1,79 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo points at a rainbow sprinkle donut, amazed. Mia glances at her wristwatch. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Then the one with sprinkles.. (Last try was wrong: Mia glances at her wristwatch..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia points firmly down at the glass case with a flat face. Leo holds his head in both hands. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia said, \"Pick one.\". (Last try was wrong: Leo and Mia's roles are reversed: Leo is pointing at the donuts while Mia is holding her head with both hands..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo scribbles on a small notepad with a pencil, thinking hard. Mia stares at the ceiling. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: He made a list.. (Last try was wrong: Mia stares at the bakery display instead of staring at the ceiling..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia stands with her hands on her hips and a determined face. Leo looks at her over his notepad. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Ten minutes. Mia had seen enough.. (Last try was wrong: The roles of who holds the notepad are reversed: the prompt says Leo looks at her over his notepad, but here Mia holds the notepad while Leo has his hands on his hips..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia alone holds the heavy open pink donut box in both of her own hands, her arms shaking, a strained face. Leo holds nothing: his empty hand only hovers over the donuts, undecided. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia's arms started to shake.. (Last try was wrong: Leo is holding the pink donut box instead of Mia holding it with shaking arms, and Leo's hands are not just hovering undecided..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia bites a pink-frosted donut covered in rainbow sprinkles, very satisfied, holding the open pink box. Leo happily bites a plain golden-brown glazed donut with no frosting and no sprinkles. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia took the sprinkles one.. (Last try was wrong: Leo is holding a pink frosted donut instead of a plain golden-brown one, and Mia is holding a plain glazed donut instead of a pink sprinkle one..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo raises one finger with a serious promise face, holding his bitten a plain golden-brown glazed donut with no frosting and no sprinkles. Mia rolls her eyes, smiling, holding the open pink box. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: \"Next time,\" he said. \"Sprinkles.\". (Last try was wrong: Leo is holding the hoodie strings instead of a plain golden-brown glazed donut, and the donuts are actually stuck to his hoodie rather than being held in his hand..)",
+   "w": 1088,
+   "h": 1920,
+   "seed": 554,
+   "seeds": 3,
+   "src": "sb/fix/20261221-b922/master_0.png"
+  }
+ ]
+}
