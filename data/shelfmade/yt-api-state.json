@@ -347,6 +347,19 @@
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
+  },
+  "gh741-youtube": {
+   "video": "8R9Ct8IZO20",
+   "due": "2027-01-01T18:00:00.000Z",
+   "title": "Aurelius: The Secret To Total Mental Peace \ud83d\udd4a",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "fa9d96a5c8609d13",
+    "distance": 18,
+    "note": "frame at 54.9 s"
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3
   }
  },
  "parked": {
