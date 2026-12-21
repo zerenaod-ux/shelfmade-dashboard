@@ -22,7 +22,7 @@ def run(seed='series-test'):
         sp['part'] = n
         ask = daily.PROMPT.format(place=place, season=daily.season(today), leo=leo, mia=mia, kind=kind, recent='none yet' + series.writer_note(sp))
         s, why = None, ['not written']
-        for _ in range(3):
+        for _ in range(8):   # the live writer gets 8 tries (daily.py); 3 failed the first test on gemini-flash-lite
             try: s = ai.ask_json(daily.SYSTEM, ask, label='doodles series part %d' % n, temperature=0.9)
             except Exception as e: why = [str(e)[:120]]; continue
             why = daily.valid(s)
