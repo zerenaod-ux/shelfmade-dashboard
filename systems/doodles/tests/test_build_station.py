@@ -11,12 +11,14 @@ def test_engine_files_exist():
 
 
 def test_same_commands_as_before():
+    """Same steps and arguments; since 2026-12-20 8:55 PM CT the folder is the own-lane copy (E)."""
     py = sys.executable
-    assert B.command('write', ['work']) == [py, 'doodles_engine/storybook/daily.py', 'write', 'work']
-    assert B.command('pack', ['work', 'work/final.mp4']) == [py, 'doodles_engine/storybook/daily.py', 'pack', 'work', 'work/final.mp4']
-    assert B.command('render', ['work/story.json', 'stills', 'work/final.mp4']) == [py, 'doodles_engine/storybook/make.py', 'work/story.json', 'stills', 'work/final.mp4']
-    assert B.command('stills', ['sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']) == ['bash', 'doodles_engine/storybook/kaggle_stills.sh', 'sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']
-    assert B.command('fix', ['work', 'stills', 'x', '90']) == ['bash', 'doodles_engine/storybook/picture_fix.sh', 'work', 'stills', 'x', '90']
+    E = B.ENGINE
+    assert B.command('write', ['work']) == [py, E + '/daily.py', 'write', 'work']
+    assert B.command('pack', ['work', 'work/final.mp4']) == [py, E + '/daily.py', 'pack', 'work', 'work/final.mp4']
+    assert B.command('render', ['work/story.json', 'stills', 'work/final.mp4']) == [py, E + '/make.py', 'work/story.json', 'stills', 'work/final.mp4']
+    assert B.command('stills', ['sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']) == ['bash', E + '/kaggle_stills.sh', 'sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']
+    assert B.command('fix', ['work', 'stills', 'x', '90']) == ['bash', E + '/picture_fix.sh', 'work', 'stills', 'x', '90']
 
 
 def test_wrong_argument_count_stops():
