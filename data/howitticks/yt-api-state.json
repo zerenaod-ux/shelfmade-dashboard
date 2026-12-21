@@ -94,55 +94,57 @@
    "sound": "loud"
   },
   "ce-20261214-1906": {
-   "video": "y-hHu8-jP98",
+   "video": "ghZclJ8YJG0",
    "due": "2026-12-21T18:30:00.000Z",
    "title": "How a Sewing Machine Ties Every Stitch \u2699",
    "by": "youtube-api",
-   "swapped_from": "2_ppsAPidnc",
-   "voice": "bella"
+   "swapped_from": "y-hHu8-jP98",
+   "voice": "andrew",
+   "sound": "loud"
   },
   "ce-20261214-1905": {
-   "video": "n2wp6x9Hskg",
+   "video": "F_hEi6QWhEA",
    "due": "2026-12-21T22:30:00.000Z",
    "title": "How a Watch Winds Itself \u2699",
    "by": "youtube-api",
-   "swapped_from": "Db7C6fYOtfk",
-   "voice": "bella"
+   "swapped_from": "n2wp6x9Hskg",
+   "voice": "andrew",
+   "sound": "loud"
   },
   "ce-20261214-2005": {
-   "video": "U7ol9OsYmIs",
+   "video": "-5kP62Q0POo",
    "due": "2026-12-22T22:30:00.000Z",
    "title": "Why Roller Coasters Clack Uphill \u2699",
    "by": "youtube-api",
-   "swapped_from": "Op6rkKeGaWU",
-   "voice": "bella",
+   "swapped_from": "U7ol9OsYmIs",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-20261214-1936": {
-   "video": "Q_zTYxdaB8Q",
+   "video": "WMSzgdiu-M8",
    "due": "2026-12-23T18:30:00.000Z",
    "title": "Why an Elevator Can't Fall \u2699",
    "by": "youtube-api",
-   "swapped_from": "y37JQY4eVcw",
-   "voice": "bella",
+   "swapped_from": "Q_zTYxdaB8Q",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-20261214-1825": {
-   "video": "d5E3KvkfKA0",
+   "video": "CMgSVSmULVU",
    "due": "2026-12-24T18:30:00.000Z",
    "title": "How a Wind-Up Car Stores Your Twists \u2699",
    "by": "youtube-api",
-   "swapped_from": "k0GuwKXzQCU",
-   "voice": "bella",
+   "swapped_from": "d5E3KvkfKA0",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-20261216-1005-spraycan": {
-   "video": "pOLEIsX30bI",
+   "video": "TO7fwN5kb6Y",
    "due": "2026-12-24T22:30:00.000Z",
    "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
    "by": "youtube-api",
-   "swapped_from": "LeuoftQj8X8",
-   "voice": "bella",
+   "swapped_from": "pOLEIsX30bI",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-20261214-1826": {
@@ -164,12 +166,12 @@
    "sound": "loud"
   },
   "ce-20261216-1020-pressurecooker": {
-   "video": "gWbE0ZByZIk",
+   "video": "yRr-bI0xP-g",
    "due": "2026-12-22T18:30:00.000Z",
    "title": "Why a Pressure Cooker Beats Boiling Water \u2699",
    "by": "youtube-api",
-   "swapped_from": "qyGPXzmg5V0",
-   "voice": "bella",
+   "swapped_from": "gWbE0ZByZIk",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-long-20261219-1534": {
@@ -317,6 +319,48 @@
    "title": "How One Finger Stops a Speeding Bike \u2699",
    "was_due": "2026-12-20T22:30:00.000Z",
    "why": "replaced by P5IObZVThxs (andrew voice, -14 LUFS file)"
+  },
+  "y-hHu8-jP98": {
+   "tag": "ce-20261214-1906",
+   "title": "How a Sewing Machine Ties Every Stitch \u2699",
+   "was_due": "2026-12-21T18:30:00.000Z",
+   "why": "replaced by ghZclJ8YJG0 (andrew voice, -14 LUFS file)"
+  },
+  "n2wp6x9Hskg": {
+   "tag": "ce-20261214-1905",
+   "title": "How a Watch Winds Itself \u2699",
+   "was_due": "2026-12-21T22:30:00.000Z",
+   "why": "replaced by F_hEi6QWhEA (andrew voice, -14 LUFS file)"
+  },
+  "gWbE0ZByZIk": {
+   "tag": "ce-20261216-1020-pressurecooker",
+   "title": "Why a Pressure Cooker Beats Boiling Water \u2699",
+   "was_due": "2026-12-22T18:30:00.000Z",
+   "why": "replaced by yRr-bI0xP-g (andrew voice, -14 LUFS file)"
+  },
+  "U7ol9OsYmIs": {
+   "tag": "ce-20261214-2005",
+   "title": "Why Roller Coasters Clack Uphill \u2699",
+   "was_due": "2026-12-22T22:30:00.000Z",
+   "why": "replaced by -5kP62Q0POo (andrew voice, -14 LUFS file)"
+  },
+  "Q_zTYxdaB8Q": {
+   "tag": "ce-20261214-1936",
+   "title": "Why an Elevator Can't Fall \u2699",
+   "was_due": "2026-12-23T18:30:00.000Z",
+   "why": "replaced by WMSzgdiu-M8 (andrew voice, -14 LUFS file)"
+  },
+  "d5E3KvkfKA0": {
+   "tag": "ce-20261214-1825",
+   "title": "How a Wind-Up Car Stores Your Twists \u2699",
+   "was_due": "2026-12-24T18:30:00.000Z",
+   "why": "replaced by CMgSVSmULVU (andrew voice, -14 LUFS file)"
+  },
+  "pOLEIsX30bI": {
+   "tag": "ce-20261216-1005-spraycan",
+   "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
+   "was_due": "2026-12-24T22:30:00.000Z",
+   "why": "replaced by TO7fwN5kb6Y (andrew voice, -14 LUFS file)"
   }
  }
 }
