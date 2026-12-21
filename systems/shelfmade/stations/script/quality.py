@@ -75,7 +75,7 @@ def _best_noun(p, avoid):
     return max(count.values(), key=lambda v: (v[0], len(v[1])))[1]
 
 
-def fix_room_titles(script, changed):
+def fix_room_titles(script, changed, ask=None):
     panels = script.get('panels') or []
     author = set(w.lower() for w in words(str(script.get('title', '')).split(':')[0]))
     titles = [p.get('title') or '' for p in panels]
@@ -85,9 +85,23 @@ def fix_room_titles(script, changed):
         tw = [stem(w) for w in words(t) if w.lower() not in FILLER_ROOM]
         body = set(stem(w) for w in _room_words(p))
         if tw and any(x in body for x in tw): continue          # the title names something the room says: fine
-        best = _best_noun(p, author | used)
-        if not best: continue
-        new = ('The ' + best[:1].upper() + best[1:])[:28]
+        new = None
+        if ask:   # 2026-12-20 ~7:25 PM CT: the label rule gave 'The Pencil' for a room about letting go (run 50705381664)
+            try:
+                got = ask('You name rooms in a short whiteboard video.',
+                          'These lines make one room. Give it a 2 to 3 word name that says WHAT THE ROOM TEACHES, as "The <Noun>" '
+                          'or "The <Adjective> <Noun>", using a word that appears in the lines. Answer JSON {"title": "..."}.\nLINES:\n' +
+                          '\n'.join(s.get('say', '') for s in p.get('sentences') or []))
+                cand = str((got or {}).get('title') or '').strip().strip('"')[:28]
+                cw = [stem(w) for w in words(cand) if w.lower() not in FILLER_ROOM]
+                if cand and 2 <= len(words(cand)) <= 4 and cw and all(c in body for c in cw[-1:]) and cand.lower() not in used:
+                    new = cand if cand.lower().startswith('the ') else 'The ' + cand
+            except Exception:
+                new = None
+        if not new:
+            best = _best_noun(p, author | used)
+            if not best: continue
+            new = ('The ' + best[:1].upper() + best[1:])[:28]
         p['title'] = new; used.add(best.lower())
         changed.append({'check': 'room title', 'room': i + 1, 'was': t, 'now': new})
 
@@ -155,6 +169,19 @@ def grammar(script, ask, changed, log):
             log.append('grammar model: ' + str(e)[:120])
     if not fixed_by_model:
         log.append('GRAMMAR RAN ON LOCAL RULES ONLY')
+    if ask and ':' in str(script.get('title', '')):   # 2026-12-20: the title too ('Events Don't Hurt You Your Reactions Do', run 50705381664)
+        try:
+            head, tail = str(script['title']).split(':', 1)
+            emo = re.findall(r'[^\w\s\'\-,.!?()/:]+\s*$', tail); core = tail[:len(tail) - len(emo[0])] if emo else tail
+            got = ask('You are a careful English proofreader for video titles.',
+                      'Fix punctuation and grammar ONLY in this Title Case title (add a missing comma or apostrophe). Keep every word. '
+                      'Answer JSON {"title": "..."}.\nTITLE: ' + core.strip())
+            new = str((got or {}).get('title') or '').strip()
+            if new and new != core.strip() and _accept(core, new):
+                old = script['title']; script['title'] = head + ': ' + new + ((' ' + emo[0].strip()) if emo else '')
+                changed.append({'check': 'grammar', 'room': 0, 'was': old, 'now': script['title'], 'by': 'model'})
+        except Exception as e:
+            log.append('title grammar: ' + str(e)[:120])
     for i, j, s in lines:   # local rules always run too (cheap, and catch what a model let through)
         old = s.get('say', ''); new = local_grammar(old)
         if new != old: s['say'] = new; changed.append({'check': 'grammar', 'room': i + 1, 'was': old, 'now': new, 'by': 'local'})
@@ -169,7 +196,11 @@ EMOJI = {'anchor': '⚓', 'door': '🚪', 'key': '🔑', 'candle': '🕯️', 'c
          'mirror': '🪞', 'ladder': '🪜', 'bridge': '🌉', 'house': '🏠', 'home': '🏠', 'castle': '🏰', 'net': '🥅', 'bell': '🔔',
          'letter': '✉️', 'pen': '🖊️', 'scroll': '📜', 'gift': '🎁', 'trophy': '🏆', 'medal': '🏅', 'chain': '⛓️', 'lock': '🔒',
          'shield': '🛡️', 'target': '🎯', 'storm': '⛈️', 'rain': '🌧️', 'umbrella': '☂️', 'snail': '🐌', 'turtle': '🐢',
-         'wallet': '👛', 'battery': '🔋', 'magnet': '🧲', 'flag': '🚩', 'calendar': '📅', 'mask': '🎭', 'eye': '👁️', 'ear': '👂'}
+         'wallet': '👛', 'battery': '🔋', 'magnet': '🧲', 'flag': '🚩', 'calendar': '📅', 'mask': '🎭', 'eye': '👁️', 'ear': '👂',
+         'pencil': '✏️', 'breath': '💨', 'breathe': '💨', 'wind': '💨', 'paper': '📄', 'note': '📝', 'notes': '📝', 'list': '📝',
+         'tent': '⛺', 'traffic': '🚗', 'car': '🚗', 'energy': '⚡', 'fortress': '🏰', 'emperor': '👑', 'king': '👑', 'stress': '😣',
+         'panic': '😱', 'calm': '😌', 'peace': '🕊️', 'anger': '😠', 'fear': '😨', 'joy': '😊', 'sleep': '😴', 'food': '🍎',
+         'run': '🏃', 'walk': '🚶', 'friend': '🤝', 'team': '🤝', 'goal': '🎯', 'plan': '🗒️', 'habit': '🔁', 'step': '👣'}
 
 
 def fix_icons(script, changed):
@@ -212,7 +243,7 @@ def title_case(title):
 
 def check(script, ask=None):
     changed, log = [], []
-    try: fix_room_titles(script, changed)
+    try: fix_room_titles(script, changed, ask)
     except Exception as e: log.append('room titles: ' + str(e)[:120])
     try: cut_filler(script, changed)
     except Exception as e: log.append('filler: ' + str(e)[:120])
