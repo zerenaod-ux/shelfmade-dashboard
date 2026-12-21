@@ -898,9 +898,19 @@ def act_icons(text, limit=3, avoid=()):
     return fresh[:limit]
 
 
+def _no_names(text):
+    """The text without names: capitalised words that do not start a sentence. A Title Case line (most words
+    capitalised, e.g. a video title) is left as it is. 2026-12-21: pick_icon drew a music note for Tai Sing Lee
+    (test mltest-creative-20261221-2040-r231) after act_icons had already learned to skip names."""
+    raw = str(text or '').split()
+    caps = sum(1 for w in raw if w.lstrip('"\'(')[:1].isupper())
+    if len(raw) < 4 or caps * 2 > len(raw): return str(text or '')
+    return ' '.join(w for i, w in enumerate(raw) if not (i and w.lstrip('"\'(')[:1].isupper() and not raw[i - 1].rstrip('"\')\u2019').endswith(('.', '!', '?', ':'))))
+
+
 def pick_icon(*texts):
     for t in texts:
-        low = str(t or '').lower()
+        low = _no_names(t).lower()
         for rx, name in ICON_WORDS:
             if name not in ICON_SKIP and re.search(r'\b(?:' + rx + ')', low): return name
     return 'bulb'
