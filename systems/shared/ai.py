@@ -88,7 +88,10 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
             c0 = (d.get('candidates') or [{}])[0]
             t = ''.join(p.get('text', '') for p in ((c0.get('content') or {}).get('parts') or []) if not p.get('thought'))
             if c0.get('finishReason') == 'MAX_TOKENS': print('AI CUT OFF: %s %s stopped at the token limit' % (env, model), flush=True); continue
-            if t.strip(): return t, model
+            if t.strip():
+                ms = _models[env]   # 2026-12-21: the model that answered goes first for the rest of this run (ai-quota run 50775052839:
+                if ms and ms[0] != model and model in ms: ms.remove(model); ms.insert(0, model)   # key 1 needed 91.6 s to get past busy models)
+                return t, model
             continue                                            # empty answer (safety or thinking only): try the next model
         except urllib.error.HTTPError as e:
             if e.code == 429: hit429 = True; continue          # this model's quota is gone; a lighter flash model may still have some
