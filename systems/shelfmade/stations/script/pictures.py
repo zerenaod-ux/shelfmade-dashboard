@@ -158,6 +158,59 @@ def pun_fix(script, done):
 FACES = set(chr(c) for c in range(0x1F600, 0x1F650)) | {'\U0001F92F', '\U0001F975', '\U0001F976', '\U0001F971'}
 
 
+# 2026-12-21 12:50 PM CT (drawings round 2, run 50859131362): the writer drew a TIRED FACE for a person and CLAPPING HANDS for
+# "practice reciprocity". A face or a bare hand gesture is a feeling, not a picture of the line. It is replaced, before the
+# judge, by a thing the line names, else a concrete scene for an abstract word of the line (SCENE), else a person drawing
+# when the line is about a person. The judge is also told a face or a gesture is never ok.
+GESTURES = {'\U0001F44F', '\U0001F64C', '\U0001F450', '\U0001F932', '\U0001F64F', '\U0001F44D', '\U0001F44E', '\u270B',
+            '\U0001F91A', '\U0001F590', '\U0001F44B', '\U0001F44C', '\u270C', '\U0001F91E', '\U0001F44A', '\U0001F91F'}
+SCENE = {'reciprocity': '\U0001F91D', 'reciprocate': '\U0001F91D', 'return': '\U0001F91D', 'fairness': '\u2696\ufe0f', 'fair': '\u2696\ufe0f',
+         'justice': '\u2696\ufe0f', 'kindness': '\U0001F381', 'generosity': '\U0001F381', 'give': '\U0001F381', 'giving': '\U0001F381',
+         'gift': '\U0001F381', 'share': '\U0001F35E', 'sharing': '\U0001F35E', 'help': '\U0001FA9C', 'helping': '\U0001FA9C',
+         'patience': '\u23F3', 'patient': '\u23F3', 'wait': '\u23F3', 'waiting': '\u23F3', 'habit': '\U0001F4C5', 'habits': '\U0001F4C5',
+         'routine': '\U0001F4C5', 'daily': '\U0001F4C5', 'focus': '\U0001F3AF', 'goal': '\U0001F3AF', 'goals': '\U0001F3AF',
+         'comfort': '\U0001F9F8', 'rest': '\U0001F6CC', 'tired': '\U0001F6CC', 'exhausted': '\U0001F6CC',
+         'sleep': '\U0001F6CC', 'worry': '\U0001F30A', 'worries': '\U0001F30A', 'stress': '\U0001F30A',
+         'anxiety': '\U0001F30A', 'anger': '\U0001F30B', 'angry': '\U0001F30B', 'rage': '\U0001F30B', 'peace': '\U0001F9D8',
+         'calm': '\U0001F9D8', 'growth': '\U0001F331', 'grow': '\U0001F331', 'success': '\U0001F3C6', 'win': '\U0001F3C6',
+         'learn': '\U0001F4DA', 'learning': '\U0001F4DA', 'study': '\U0001F4DA', 'wisdom': '\U0001F4DC', 'time': '\u23F3',
+         'money': '\U0001F4B0', 'wealth': '\U0001F4B0', 'rich': '\U0001F4B0', 'courage': '\U0001F981', 'brave': '\U0001F981',
+         'friendship': '\U0001F91D', 'friends': '\U0001F91D', 'trust': '\U0001F91D', 'respect': '\U0001F91D', 'love': '\u2764\ufe0f',
+         'fear': '\U0001F311', 'hope': '\U0001F305', 'change': '\U0001F98B', 'mind': '\U0001F9E0', 'thought': '\U0001F9E0',
+         'thoughts': '\U0001F9E0'}
+PERSON = '\U0001F9D1'
+PERSON_WORDS = set('he she him her man woman person people someone everyone others teacher student friend philosopher sage king '
+                   'emperor monk father mother child children boy girl neighbor neighbour stranger'.split())
+
+
+def _weak_pic(ch):
+    c = (ch or '').replace('\ufe0f', '')
+    return bool(c) and (c[:1] in FACES or c[:1] in GESTURES or c in GESTURES)
+
+
+def body_fix(script, done):
+    """A face or a hand gesture (not named by its own line) becomes a thing the line names, a scene for an abstract word,
+    or a person drawing for a line about a person. Nothing found: logged and left to the judge."""
+    vocab = _vocab(); slots = _slots(script); Q = _Q()
+    used = {(_emoji_of(it) or '').replace('\ufe0f', '') for *_, it in slots if _emoji_of(it)}
+    for i, j, p, s, it in slots:
+        ch = _emoji_of(it)
+        if it.get('kind') == 'text' or not _weak_pic(ch): continue
+        say = s.get('say') or ''
+        if _named_in_line(it, say, vocab): continue   # "she clapped" keeps its clapping hands
+        lw = [w.lower() for w in re.findall(r"[A-Za-z']+", say)]
+        cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT) if not _weak_pic(c)]
+        cands += [(w, SCENE[w]) for w in reversed(lw) if w in SCENE]
+        if any(w in PERSON_WORDS for w in lw) or re.search(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{3,}", say.strip()):
+            cands.append(('person', PERSON))
+        pick = next(((w, c) for w, c in cands if c.replace('\ufe0f', '') not in used), None)
+        if not pick:
+            done.append({'room': i + 1, 'why': 'face or gesture kept for the judge: nothing drawable in its line', 'was': ch}); continue
+        used.discard(ch.replace('\ufe0f', '')); used.add(pick[1].replace('\ufe0f', ''))
+        done.append({'room': i + 1, 'why': 'face or gesture is a feeling, not the line', 'was': ch, 'now': pick[1], 'label': pick[0]})
+        _set(it, pick[1], it.get('label') or pick[0], say)
+
+
 def _named_in_line(it, say, vocab):
     lw = {w.lower().rstrip('s') for w in re.findall(r"[A-Za-z']+", str(say))}
     ch = _emoji_of(it).replace('\ufe0f', '')
@@ -178,6 +231,7 @@ def _ok(word, vocab, used, abstract):
     if not ch: return None, "'%s' is not in the picture list" % w
     if ch.replace('\ufe0f', '') in used: return None, "'%s' is already used in this Short" % w
     if ch.replace('\ufe0f', '')[:1] in FACES: return None, "'%s' is a face; pick an object, not a feeling" % w
+    if ch.replace('\ufe0f', '')[:1] in GESTURES: return None, "'%s' is a hand gesture; pick an object" % w
     return ch, ''
 
 
@@ -271,7 +325,7 @@ def judge(script, ask, done, log):
               'its line. A picture chosen because it shares spelling with a word (a ruler for "rules", a weightlifter for '
               '"repeats") is WRONG. A sticky note with a word is a last resort.')
     base = ('For each numbered picture answer ok true/false and a short reason. Say ok=true unless the picture is clearly '
-            'unrelated to its line or is a pun; do not replace a picture that already fits. For every picture that is not ok, and for every '
+            'unrelated to its line, is a pun, or is a face or a bare hand gesture (clapping, thumbs up) the line does not name; do not replace a picture that already fits. For every picture that is not ok, and for every '
             'STICKY NOTE, give "object": ONE concrete object from ALLOWED that shows what the line means (a thing you can draw; '
             'prefer a thing the line itself names, such as a backpack for a hiker; never a person for a person, never a trap or weapon unless the line says so), '
             'not a feeling or an idea), and "label": one or two words taken from the line itself. Never repeat an object. '
@@ -351,7 +405,17 @@ def cap_sticky(script, done, ask=None, log=None):
     # strong word; a note on an adverb or an abstract word is never the one we keep.
     weak = [x for x in notes if str(x[4].get('text') or '').strip().lower().endswith('ly') or str(x[4].get('text') or '').strip().lower() in Q.ABSTRACT]
     keep = [x for x in notes if x not in weak][:MAX_STICKY]
-    extra = [x for x in notes if x not in keep]
+    # 2026-12-21 12:55 PM CT: the one kept note said "Comfort" (run 50859131362), a word with a plain picture (a sofa). A note
+    # whose word has a SCENE is drawn instead; the note stays only for a word nothing draws.
+    drawn = []
+    for x in list(keep):
+        w = str(x[4].get('text') or '').strip().lower()
+        sc = SCENE.get(w) or SCENE.get(w.rstrip('s'))
+        if sc and sc.replace('\ufe0f', '') not in used:
+            used.add(sc.replace('\ufe0f', '')); keep.remove(x); drawn.append(x)
+            done.append({'room': x[0] + 1, 'why': 'sticky word has a plain picture', 'was': 'note: ' + str(x[4].get('text')), 'now': sc, 'label': x[4].get('text')})
+            _set(x[4], sc, x[4].get('text'), x[3].get('say') or '')
+    extra = [x for x in notes if x not in keep and x not in drawn]
     if extra and ask:   # 2026-12-21: one focused question about the notes over the cap (run 50845548232 drew 'off' for Heartbeat)
         words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
         rows = ['%d. room "%s" | line: %s | note: %s' % (k + 1, p.get('title') or '', s.get('say') or '', it.get('text')) for k, (i, j, p, s, it) in enumerate(extra)]
@@ -438,6 +502,8 @@ def apply(script, ask=None):
     done, log = [], []
     try: pun_fix(script, done)
     except Exception as e: log.append('pun: ' + str(e)[:120])
+    try: body_fix(script, done)
+    except Exception as e: log.append('body: ' + str(e)[:120])
     try: named_first(script, done)
     except Exception as e: log.append('named: ' + str(e)[:120])
     try: judge(script, ask, done, log)

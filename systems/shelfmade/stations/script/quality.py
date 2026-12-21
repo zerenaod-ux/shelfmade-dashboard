@@ -330,9 +330,27 @@ TRANSITION_WORDS |= set('heavy metal wooden iron steel old dark big small huge t
 TRANSITION_START = re.compile(r"^(now\s+)?(step|walk|come|follow|let'?s|lets|open|enter|go|head)\b", re.I)
 
 
+# 2026-12-21 12:40 PM CT: "Now it gets bold, open the hidden door" and "Let us step inside this quiet room" came back in the
+# drawings test runs (50859131362): the verb was not at the start ("Now it gets bold, open ...") and "let us" was not
+# "let's". A clause after a comma counts as a start, "let us" counts as "let's", and mood words (bold, quiet...) teach nothing.
+TRANSITION_WORDS |= set('let us gets getting got bold quiet calm soft still silent strange weird wild real interesting exciting '
+                        'peaceful cozy warm cool bright dim'.split())
+
+
 def transition(say):
     s = str(say or '').strip()
     if any(ch.isdigit() for ch in s): return False
+    s = re.sub(r"\blet us\b", "let's", s, flags=re.I)
+    cw = content(s)
+    if cw and len(re.findall(r"[A-Za-z']+", s)) <= 6 and all(w.lower() in TRANSITION_WORDS for w in cw):
+        return True   # "Now it gets weird." / "Open the door." teach nothing on their own
+    for part in re.split(r"\s*[,;:?!.\u2014-]\s*", s)[1:]:   # "Now it gets bold, open the hidden door" / "But why? Let's step inside."
+        if part and _transition_one(part) and len([w for w in content(s) if w.lower() not in TRANSITION_WORDS]) < 2:
+            return True
+    return _transition_one(s)
+
+
+def _transition_one(s):
     if re.search(r'\b(door|doors|room|hallway|gate|corridor|doorway|staircase|stairs)\b', s, re.I) and TRANSITION_START.search(s):
         return True   # "Open the heavy wooden door." (50707676149), "Step through this heavy courtroom door to see what happened." (50715623669): a walk through a door teaches nothing, whatever its adjectives
     if not (TRANSITION_START.search(s) or re.search(r'\b(this|the|next|secret) (door|room)\b', s, re.I)): return False
@@ -348,6 +366,21 @@ def cut_transitions(script, changed):
         for j, s in enumerate(ss):
             if (i, j) != (0, 0) and transition(s.get('say')) and len(ss) - (len(ss) - len(keep)) > 0 and len(keep) + (len(ss) - j - 1) >= 2:
                 changed.append({'check': 'transition', 'room': i + 1, 'cut': s.get('say')}); continue
+            if (i, j) != (0, 0) and transition(s.get('say')):
+                # 2026-12-21 12:45 PM CT: a room too short to lose the line kept the whole door line. Keep only its part that
+                # is not a door ("But why? Let's step inside." -> "But why?"); with none, it is logged, never silent.
+                say = str(s.get('say') or '')
+                parts = re.split(r"(?<=[,;:?!.])\s+", say)
+                head = []
+                for part in parts:
+                    if transition(part): break
+                    head.append(part)
+                short = ' '.join(head).strip().rstrip(',;:')
+                if short and short != say.strip():
+                    if not short.endswith(('.', '?', '!')): short += '.'
+                    changed.append({'check': 'transition trimmed', 'room': i + 1, 'was': say, 'now': short}); s['say'] = short
+                else:
+                    changed.append({'check': 'transition kept (room too short)', 'room': i + 1, 'line': say})
             keep.append(s)
         p['sentences'] = keep
 
