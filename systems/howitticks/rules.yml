@@ -8,8 +8,9 @@ red_days: 2                         # status.py: today and tomorrow must be full
 status_days: 4                      # status.py prints today and the next three days
 length_seconds_min: 40              # metric: ffprobe length of the final film. ht3d-revoice.yml allows 40 to 60
 length_seconds_max: 60              # content-engine publish/ht3d_cpu_deliver.py still allows up to 62 (known gap, handbook defect 2)
-voice: af_bella                     # tools/ht3d_voice.py VOICE, owner 2026-12-19: permanent
-voice_bella_from_run: 50521455982   # first render run after the voice change (2026-12-19 18:07 UTC). A film from this run or later, or marked bella, is Bella; all else is "old"
+voice: en-US-AndrewNeural          # tools/ht3d_voice.py default. Owner 2026-12-20: back to Andrew, keeping Bella's energy rules. REVERSES the Dec 19 'Bella permanent' decision.
+voice_andrew_from_run: 50673817510  # first re-voice run in Andrew (rv-50673817510, 2026-12-20). From this run on, a film is Andrew
+voice_bella_from_run: 50521455982   # Bella period start (2026-12-19 18:07 UTC), ended by the Andrew run above. Films rendered in between are Bella.
 loudness_target_lufs: -14           # tools/ht3d_mux.py LOUD, owner 2026-12-19
 no_people_no_hands: true            # tools/ht3d_gate.py scan and look, inside ht3d-film-cpu.yml
 render_parallel_jobs_max: 12        # ht3d-film-cpu.yml step plan; tools/ht3d_daily.py sends 12

@@ -38,15 +38,17 @@ def words(root, topic):
     return len(' '.join(str(b.get('say', '')) for b in sc.get('beats', [])).split())
 
 
-def voice_of(v, q, yt, bella_from):
-    """bella or old, with the reason. Marked bella in a record, or rendered by a run after the voice change.
+def voice_of(v, q, yt, bella_from, andrew_from=None):
+    """andrew, bella or unknown, with the reason (2026-12-21: Andrew is the target voice again, owner Dec 20; this used
+    to return bella/old with Bella as the target, which reported 9 Andrew bookings as "OLD voice" on Dec 21).
     The caller sets None for a film that is not finished yet and for a full video."""
-    if (v.get('voice') or '') == 'bella': return 'bella', 'videos.json says bella'
-    if (yt or {}).get('voice') == 'bella': return 'bella', 'the YouTube record says bella'
+    for src, why in ((v.get('voice'), 'videos.json says %s'), ((yt or {}).get('voice'), 'the YouTube record says %s')):
+        if src in ('andrew', 'bella'): return src, why % src
     rel = str(v.get('source_release') or q.get('checked_release') or '')
     m = re.search(r'-(\d{9,})$', rel)
-    if m and bella_from and int(m.group(1)) >= int(bella_from): return 'bella', 'rendered by run %s, after the voice change' % m.group(1)
-    return 'old', 'no bella mark and no render after the voice change'
+    if m and andrew_from and int(m.group(1)) >= int(andrew_from): return 'andrew', 'rendered by run %s, after the switch back to Andrew' % m.group(1)
+    if m and bella_from and int(m.group(1)) >= int(bella_from): return 'bella', 'rendered by run %s, in the Bella period' % m.group(1)
+    return 'unknown', 'no voice mark and no render run to tell'
 
 
 def build(root, ce, now=None, rules=None):
@@ -69,7 +71,7 @@ def build(root, ce, now=None, rules=None):
         a = api.get('done', {}).get(tag); b = buf.get('done', {}).get(tag + '/youtube')
         approved = rv.get('folder') == 'saved'; no_post = str(v.get('no_post', '')).lower() == 'true'
         full = tag.startswith('ce-long-') or (a or {}).get('kind') == 'full'
-        voice, why = voice_of(v, q, None, rules.get('voice_bella_from_run'))
+        voice, why = voice_of(v, q, None, rules.get('voice_bella_from_run'), rules.get('voice_andrew_from_run'))
         if full: voice, why = None, 'full video: its voice is not in any record'
         elif not v and not q.get('delivered'): voice, why = None, 'no finished film yet'
         state = ('delivered' if q.get('delivered') else 'problem' if q.get('problem') else 'waiting_for_render') if q else 'not_in_queue'
@@ -92,7 +94,7 @@ def build(root, ce, now=None, rules=None):
             if plat == 'youtube':
                 if a and b: c['problems'].append('booked on YouTube by BOTH Buffer and the YouTube API')
                 if rec:   # the voice of the file that sits on YouTube, which can be older than the film's newest file
-                    p['voice'] = 'bella' if rec.get('voice') == 'bella' or (voice == 'bella' and not v.get('previous_video')) else 'old'
+                    p['voice'] = rec.get('voice') if rec.get('voice') in ('andrew', 'bella') else (voice if voice and not v.get('previous_video') else 'unknown')   # the file on YouTube can be older than the film's newest file
                 if parked.get(tag):
                     p['parked_videos'] = [{'video': x.get('video'), 'was_due': x.get('was_due'), 'why': x.get('why')} for x in parked[tag]]
                     if not rec: p['parked'] = True
@@ -101,8 +103,8 @@ def build(root, ce, now=None, rules=None):
                 if gone: p['cancelled'] = {'was_due': gone.get('due'), 'why': gone.get('why')}
             c['publish'][plat] = p
         y = c['publish']['youtube']
-        if y['booked'] and not y['public'] and y.get('voice') == 'old':
-            c['problems'].append('booked on YouTube for %s in the OLD voice' % y['slot'])
+        if y['booked'] and not y['public'] and y.get('voice') != 'andrew':
+            c['problems'].append('booked on YouTube for %s NOT in Andrew (voice: %s)' % (y['slot'], y.get('voice')))
         if state == 'problem': c['problems'].append('render queue problem: %s' % q['problem'])
         if approved and not no_post and not y['booked'] and not y['parked']:
             c['problems'].append('approved but has no YouTube booking')

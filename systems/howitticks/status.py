@@ -38,7 +38,7 @@ def report(cards, rules, now=None, slots=None):
             (full_day if c['kind'] == 'full' else per_day).setdefault(d.date().isoformat(), []).append(d.strftime('%H:%M') + ' ' + c['title'][:40])
             if c['kind'] == 'short' and times and d.strftime('%H:%M') not in times:
                 if not y['public']: warnings.append('%s: YouTube slot %s is not one of %s' % (c['id'], d.strftime('%H:%M'), ', '.join(times)))
-            if not y['public'] and y.get('voice') == 'old': old_voice += 1
+            if not y['public'] and y.get('voice') != 'andrew': old_voice += 1   # 2026-12-21: not Andrew (was: not Bella)
         for plat in ahead:
             p = c['publish'][plat]
             if p['booked'] and not p['public']: ahead[plat] += 1
@@ -71,7 +71,7 @@ def main(root='.', ce='ce', out_json=None):
     print('HOW IT TICKS', 'OK' if rep['ok'] else 'RULE BROKEN', '| read', rep['read_at'], '| cards', rep['cards'])
     [print(' ', l) for l in rep['days']]
     print('  booked through %s: %d days ahead, %d full days in a row from today' % (rep['booked_through'], rep['days_booked_ahead'], rep['full_days_in_a_row_from_today']))
-    print('  films waiting for a render: %d | stuck with a problem: %d | future YouTube bookings still in the old voice: %d'
+    print('  films waiting for a render: %d | stuck with a problem: %d | future YouTube bookings not in Andrew: %d'
           % (rep['films_waiting_for_a_render'], rep['films_stuck_with_a_problem'], rep['future_youtube_bookings_in_old_voice']))
     b = rep['buffer_booked_ahead']
     print('  Buffer booked ahead: Instagram %d, TikTok %d (limit %s each)' % (b['instagram'], b['tiktok'], b['limit']))

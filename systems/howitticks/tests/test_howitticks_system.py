@@ -35,29 +35,32 @@ class HowItTicksSystem(unittest.TestCase):
         r = R.load()
         self.assertEqual((r['youtube_posts_per_day'], r['length_seconds_min'], r['length_seconds_max']), (2, 40, 60))
         self.assertEqual(r['youtube_slots_chicago'], ['12:30', '16:30'])
-        self.assertEqual((r['voice'], r['loudness_target_lufs'], r['render_parallel_jobs_max']), ('af_bella', -14, 12))
+        self.assertEqual((r['voice'], r['loudness_target_lufs'], r['render_parallel_jobs_max']), ('en-US-AndrewNeural', -14, 12))
         self.assertEqual((r['script_words_min'], r['script_words_max'], r['brightness_stop_below'], r['brightness_target_new_films']), (140, 170, 50, 115))
 
     def test_one_card_per_film_joins_both_repos(self):
         root, ce = make(queue=[{'topic': 'pen', 'tag': 'f1', 'delivered': True, 'seconds': 46.9, 'brightness': 80}],
-                        videos=[vid('f1', voice='bella', seconds='45.1', source_release='ht3d-pen-rv-1'), vid('old2d', topic_key='rainbow')],
+                        videos=[vid('f1', voice='andrew', seconds='45.1', source_release='ht3d-pen-rv-1'), vid('old2d', topic_key='rainbow')],
                         review=[('f1', 'saved')],
                         buf={'done': {'f1/instagram': {'remote': 'r', 'due': '2099-01-01T01:00:00.000Z'}, 'f1/tiktok': {'remote': 'r', 'due': '2000-01-01T00:00:00.000Z'}}},
-                        api={'done': {'f1': {'video': 'v', 'due': '2099-01-01T18:30:00.000Z', 'voice': 'bella'}}}, scripts={'pen': 150})
+                        api={'done': {'f1': {'video': 'v', 'due': '2099-01-01T18:30:00.000Z', 'voice': 'andrew'}}}, scripts={'pen': 150})
         c = C.build(root, ce, NOW); self.assertEqual(list(c), ['f1']); f = c['f1']; p = f['publish']
-        self.assertEqual((f['voice'], f['no_post'], f['review']['decision'], f['build']['seconds'], f['build']['script_words']), ('bella', False, 'approved', 45.1, 150))
-        self.assertEqual((p['youtube']['booked'], p['youtube']['public'], p['youtube']['by'], p['youtube']['voice']), (True, False, 'youtube-api', 'bella'))
+        self.assertEqual((f['voice'], f['no_post'], f['review']['decision'], f['build']['seconds'], f['build']['script_words']), ('andrew', False, 'approved', 45.1, 150))
+        self.assertEqual((p['youtube']['booked'], p['youtube']['public'], p['youtube']['by'], p['youtube']['voice']), (True, False, 'youtube-api', 'andrew'))
         self.assertEqual((p['instagram']['booked'], p['instagram']['public'], p['tiktok']['public']), (True, False, True))
         self.assertEqual(f['problems'], [])
 
-    def test_old_voice_booked_in_the_future_is_a_problem(self):
+    def test_a_booking_not_in_andrew_is_a_problem(self):
+        # 2026-12-21: Andrew is the target voice again (owner Dec 20). a: no voice mark. b: not Andrew but already public.
+        # c: re-voiced in Bella, file on YouTube unknown. d: YouTube record says andrew (the Dec 21 swap) - no problem.
         api = {'done': {'a': {'video': 'v1', 'due': '2099-01-01T18:30:00.000Z'}, 'b': {'video': 'v2', 'due': '2000-01-01T18:30:00.000Z'},
-                        'c': {'video': 'v3', 'due': '2099-01-02T18:30:00.000Z'}}}
-        # a: no Bella file at all. b: old voice but already public. c: re-voiced, yet the old file still sits on YouTube
-        root, ce = make(videos=[vid('a'), vid('b'), vid('c', voice='bella', previous_video='x')], review=[('a', 'saved'), ('b', 'saved'), ('c', 'saved')], api=api)
+                        'c': {'video': 'v3', 'due': '2099-01-02T18:30:00.000Z'}, 'd': {'video': 'v4', 'due': '2099-01-03T18:30:00.000Z', 'voice': 'andrew'}}}
+        root, ce = make(videos=[vid('a'), vid('b'), vid('c', voice='bella', previous_video='x'), vid('d', voice='andrew', previous_video='x')],
+                        review=[('a', 'saved'), ('b', 'saved'), ('c', 'saved'), ('d', 'saved')], api=api)
         c = C.build(root, ce, NOW)
-        self.assertTrue(any('OLD voice' in x for x in c['a']['problems'])); self.assertEqual(c['b']['problems'], [])
-        self.assertEqual((c['c']['voice'], c['c']['publish']['youtube']['voice']), ('bella', 'old')); self.assertTrue(c['c']['problems'])
+        self.assertTrue(any('NOT in Andrew' in x for x in c['a']['problems'])); self.assertEqual(c['b']['problems'], [])
+        self.assertEqual((c['c']['voice'], c['c']['publish']['youtube']['voice']), ('bella', 'unknown')); self.assertTrue(c['c']['problems'])
+        self.assertEqual(c['d']['problems'], []); self.assertEqual(c['d']['publish']['youtube']['voice'], 'andrew')
         self.assertEqual(ST.report(c, R.load(), datetime.datetime(2026, 12, 19, 23, 0, tzinfo=UTC))['future_youtube_bookings_in_old_voice'], 2)
 
     def test_queue_problem_short_script_and_render_after_voice_change(self):
@@ -72,9 +75,9 @@ class HowItTicksSystem(unittest.TestCase):
 
     def test_approved_without_booking_no_post_parked_and_double_slot(self):
         due = '2099-01-01T18:30:00.000Z'
-        api = {'done': {'s1': {'video': 'v1', 'due': due, 'voice': 'bella'}, 's2': {'video': 'v2', 'due': due, 'voice': 'bella'}},
+        api = {'done': {'s1': {'video': 'v1', 'due': due, 'voice': 'andrew'}, 's2': {'video': 'v2', 'due': due, 'voice': 'andrew'}},
                'parked': {'pk@old': {'video': 'old', 'was_due': due, 'why': 'person part'}}}
-        root, ce = make(videos=[vid('wait'), vid('test', no_post=True), vid('pk', no_post=True), vid('s1', voice='bella'), vid('s2', voice='bella')],
+        root, ce = make(videos=[vid('wait'), vid('test', no_post=True), vid('pk', no_post=True), vid('s1', voice='andrew'), vid('s2', voice='andrew')],
                         review=[(t, 'saved') for t in ('wait', 'test', 'pk', 's1', 's2')], api=api)
         c = C.build(root, ce, NOW)
         self.assertEqual(c['wait']['problems'], ['approved but has no YouTube booking'])
