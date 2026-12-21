@@ -19,6 +19,7 @@ def hold_beat(kind):
     a build, stays balanced across it). WB_HOLD_BEAT=1/0 forces it for a test run."""
     if not hook_open(kind) or os.environ.get('WB_HOLD_BEAT', '') == '0': return False
     if os.environ.get('WB_HOLD_BEAT', '') == '1': return True
+    if os.environ.get('JOB', '') in ('series', 'second'): return True   # 2026-12-20 ~7:05 PM CT: series and second-life Shorts sit outside both A/B tests; series test 50704181068 (even run id) got no hold beat, so they always get it, like the strong open
     try:
         _s = Path(__file__).resolve().parent / 'systems' / 'shelfmade'
         if str(_s) not in sys.path: sys.path.insert(0, str(_s))

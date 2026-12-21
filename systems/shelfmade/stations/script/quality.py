@@ -160,6 +160,24 @@ def grammar(script, ask, changed, log):
         if new != old: s['say'] = new; changed.append({'check': 'grammar', 'room': i + 1, 'was': old, 'now': new, 'by': 'local'})
 
 
+SMALL = set('a an and as at but by for in nor of on or the to vs via with from into than'.split())
+
+
+def title_case(title):
+    """'Aurelius: Master your thoughts instead of the world' -> '... Master Your Thoughts Instead of the World' (the channel's
+    titles are Title Case; the title lab sometimes returns sentence case, series test 50704181068)."""
+    t = str(title or '')
+    if ':' not in t: return t
+    head, tail = t.split(':', 1)
+    out, first = [], True
+    for tok in re.split(r'(\s+)', tail):
+        if not tok.strip() or not re.match(r'[A-Za-z]', tok): out.append(tok); continue
+        low = tok.lower()
+        out.append(tok if not first and low in SMALL else (tok[:1].upper() + tok[1:]))
+        first = False
+    return head + ':' + ''.join(out)
+
+
 def check(script, ask=None):
     changed, log = [], []
     try: fix_room_titles(script, changed)
@@ -168,5 +186,9 @@ def check(script, ask=None):
     except Exception as e: log.append('filler: ' + str(e)[:120])
     try: grammar(script, ask, changed, log)
     except Exception as e: log.append('grammar: ' + str(e)[:120])
+    try:
+        tc = title_case(script.get('title'))
+        if tc != script.get('title'): changed.append({'check': 'title case', 'was': script.get('title'), 'now': tc}); script['title'] = tc
+    except Exception as e: log.append('title case: ' + str(e)[:120])
     script['quality'] = {'changed': changed, 'log': log}
     return script

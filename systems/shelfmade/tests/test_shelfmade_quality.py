@@ -60,3 +60,8 @@ def test_label_kept_whole_and_possessive_matches():
     assert s['panels'][0]['title'] == "The Captain's Deck"
     assert s['panels'][1]['title'] in ('The Wooden Ship', 'The Mind')
     assert s['panels'][1]['title'] != 'The Wooden'
+
+
+def test_title_case():
+    assert q.title_case('Aurelius: Master your thoughts instead of the world 🛡️') == 'Aurelius: Master Your Thoughts Instead of the World 🛡️'
+    assert q.title_case('Seneca: Time Is Life') == 'Seneca: Time Is Life'
