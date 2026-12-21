@@ -138,7 +138,23 @@ def retry_note(s, why):
     50732172037 and 50732389359: 0/10, part 1 never passed). The rules in valid() are unchanged."""
     try: draft = json.dumps({k: s.get(k) for k in ('title', 'problem', 'shots') if k in s}, ensure_ascii=False)[:3500]
     except Exception: draft = ''
-    return ('\n\nYOUR LAST DRAFT FAILED these checks: ' + '; '.join(str(w) for w in why[:8]) + '.\nLast draft: ' + draft +
+    # 2026-12-21 5:40 AM CT: say each fault as an instruction. Test 50778753778 lost part 2 to "167 words" and "shot 14 needs
+    # movement" 9 times in a row: the writer did not know the limit, nor that "needs movement" means the line names a big motion
+    # (skating, falling, jumping...) that a still picture cannot show.
+    plain = []
+    for w in why[:8]:
+        w = str(w); m = re.fullmatch(r'(\d+) words', w); k = re.match(r'shot (\d+) ', w)
+        if m:
+            n = int(m.group(1)); plain.append('the spoken lines add up to %d words; they must add up to 115 to 160, so %s about %d words'
+                                              % (n, 'cut' if n > 160 else 'add', (n - 150) if n > 160 else (125 - n)))
+        elif k and 'movement' in w:
+            plain.append('shot %s says a big motion (skate, spin, crash, fall, throw, chase, dance, slip, launch, lunge, jump, fly, run, '
+                         'topple, tumble) that a still picture cannot show: rewrite that line without any of those words' % k.group(1))
+        elif k and 'someone else' in w:
+            plain.append('shot %s mentions someone other than Leo and Mia (no other people or animals): rewrite that line' % k.group(1))
+        else: plain.append(w)
+    nums = '\n'.join('shot %d: %s' % (i + 1, str(x.get('say', ''))) for i, x in enumerate(s.get('shots') or []) if isinstance(x, dict))[:2500]
+    return ('\n\nYOUR LAST DRAFT FAILED these checks: ' + '; '.join(plain) + '.\nIts lines, numbered:\n' + nums + '\nLast draft: ' + draft +
             '\nEDIT it: keep what works, fix ONLY those problems, and answer with the full JSON again.')
 
 
