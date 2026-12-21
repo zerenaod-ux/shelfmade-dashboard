@@ -55,7 +55,8 @@ jobs:
           RETITLE: ${{ inputs.retitle || '' }}
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: doodles
-        run: python3 tools/yt_direct.py
+        # 2026-12-20 10:30 PM CT: own lane step 3, the job calls the Doodles publish station (shared booker unchanged, BRAND forced doodles).
+        run: python3 systems/doodles/stations/publish/book.py
       - name: Save state
         if: always()
         run: |
