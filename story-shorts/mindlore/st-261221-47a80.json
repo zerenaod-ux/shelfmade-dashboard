@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261221-47a80",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why You Check Your Phone in Waiting Rooms 📱",
+ "hook": "You are sitting in an empty room right now.",
+ "thumbnail_headline": "WHY YOU GRAB PHONES",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You are sitting in an empty room right now. That nervous habit actually protects your brain from pure boredom. In 2014, Timothy Wilson and researchers at the University of Virginia tested people left alone with their thoughts. About 25 percent of women and 67 percent of men chose to give themselves mild electric shocks instead of sitting quietly. The result? Our minds panic in total silence. So why do we fear empty spaces? Evolution wired us to seek stimulation. That's it. So next time you sit in an empty room, remember why you sit."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Participants preferred giving themselves electric shocks rather than being left alone with their thoughts for 15 minutes",
+   "who": "Timothy D. Wilson",
+   "year": "2014",
+   "place": "University of Virginia",
+   "paper": "Just think: The challenges of the disengaged mind"
+  },
+  {
+   "claim": "People dislike being left alone with their own thoughts and prefer external stimulation",
+   "who": "Erin C. Westgate",
+   "year": "2014",
+   "place": "University of Virginia",
+   "paper": "Just think: The challenges of the disengaged mind"
+  }
+ ],
+ "send_line": "Send this to the friend who cannot sit still for five seconds.",
+ "source_url": "",
+ "theme": "why you check your phone in an empty waiting room",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "moment",
+ "opening_lab": {
+  "written": "You sit in an empty room and immediately reach for your phone.",
+  "type": "moment",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You sit in an empty room and immediately reach for your phone.",
+    "score": 8,
+    "why": "Instantly relatable, calls out my exact current action."
+   },
+   {
+    "type": "moment",
+    "text": "You are sitting in an empty room right now.",
+    "score": 9,
+    "why": "Creepily accurate, creates an immediate psychological hook."
+   },
+   {
+    "type": "question",
+    "text": "Why do you always sit in an empty room?",
+    "score": 4,
+    "why": "False premise, I don't always sit in empty rooms."
+   },
+   {
+    "type": "mistake",
+    "text": "You think you can sit in an empty room.",
+    "score": 5,
+    "why": "A bit cliché and combative, but sparks mild curiosity."
+   },
+   {
+    "type": "surprise",
+    "text": "In 2014, you would shock yourself in an empty room.",
+    "score": 8,
+    "why": "Bizarre and shocking claim makes me stay to hear the proof."
+   },
+   {
+    "type": "payoff",
+    "text": "You fear an empty room because your mind panics.",
+    "score": 3,
+    "why": "Too dramatic and psychoanalytical too fast, feels fake."
+   }
+  ],
+  "note": "",
+  "picked": "You are sitting in an empty room right now.",
+  "score": 9,
+  "written_score": 8
+ },
+ "source_check": "unverified"
+}

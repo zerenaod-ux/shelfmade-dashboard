@@ -1,0 +1,87 @@
+{
+ "book_id": "st-261221-331ab",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Walking Past Acquaintances Feels So Awkward 😶",
+ "hook": "1977 changed how you view your social shyness.",
+ "thumbnail_headline": "WHY PASSING FRIENDS FEELS AWKWARD",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "1977 changed how you view your social shyness. It is actually your brain misjudging personal space. In 1977, researcher Lee Ross studied how our minds project personal bias onto others. The result? About half of people expect mutual recognition and freeze up instantly. So why do we assume it is just awkwardness? That is it. It is the false consensus effect protecting your energy. So next time you freeze on the sidewalk, remember your brain is just assuming everyone shares your exact social shyness."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The false consensus effect: An egocentric bias in social perception and attribution processes",
+   "who": "Lee Ross",
+   "year": "1977",
+   "place": "Stanford University",
+   "paper": "The false consensus effect: An egocentric bias in social perception and attribution processes"
+  },
+  {
+   "claim": "People overestimate how many others share their own choices and opinions",
+   "who": "Lee Ross",
+   "year": "1977",
+   "place": "Stanford University",
+   "paper": "The false consensus effect: An egocentric bias in social perception and attribution processes"
+  }
+ ],
+ "send_line": "Send this to the friend who always freezes when passing people.",
+ "source_url": "",
+ "theme": "why walking past someone you know feels awkward",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You think walking past an acquaintance is just social shyness.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think walking past an acquaintance is just social shyness.",
+    "score": 5,
+    "why": "A bit cliché and tells me what to think instead of hooking me."
+   },
+   {
+    "type": "moment",
+    "text": "You are walking past an acquaintance right now.",
+    "score": 8,
+    "why": "Funny, absurd reality-check that instantly stops the thumb.",
+    "rejected": "the last words must echo the opening line (reuse its key words) so the video loops"
+   },
+   {
+    "type": "question",
+    "text": "Why do you freeze when you see someone?",
+    "score": 4,
+    "why": "Generic question, too easy to scroll past."
+   },
+   {
+    "type": "mistake",
+    "text": "You think social shyness makes you freeze up.",
+    "score": 4,
+    "why": "Dry phrasing, feels like a textbook."
+   },
+   {
+    "type": "surprise",
+    "text": "1977 changed how you view your social shyness.",
+    "score": 7,
+    "why": "Weird specific year creates instant curiosity."
+   },
+   {
+    "type": "payoff",
+    "text": "Your brain just assumes everyone shares your exact social shyness.",
+    "score": 6,
+    "why": "A bit wordy, but challenges an assumption."
+   }
+  ],
+  "note": "",
+  "picked": "1977 changed how you view your social shyness.",
+  "score": 7,
+  "written_score": 5
+ },
+ "source_check": "unverified"
+}

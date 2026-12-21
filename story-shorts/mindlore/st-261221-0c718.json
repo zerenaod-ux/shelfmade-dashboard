@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261221-0c718",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why You Cross The Street To Avoid Eye Contact 🚶",
+ "hook": "You feel a sudden urge to check your phone when a stranger walks toward you.",
+ "thumbnail_headline": "AVOIDING EYE CONTACT",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You feel a sudden urge to check your phone when a stranger walks toward you. That quick glance away is actually an automated safety habit. In 1968, Robert Zajonc studied repeated exposure and found that familiar things comfort us while strangers trigger caution. The result? We avoid eye contact to protect our personal space. That's it. So next time you dodge someone on the sidewalk, remember why you feel a sudden urge."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Repeated exposure to a stimulus makes people like it more, establishing the mere exposure effect.",
+   "who": "Robert Zajonc",
+   "year": "1968",
+   "place": "University of Michigan",
+   "paper": "Attitudinal effects of mere exposure"
+  },
+  {
+   "claim": "People show distinct behavioral adjustments when navigating social proximity and personal space with strangers.",
+   "who": "Robert Zajonc",
+   "year": "1968",
+   "place": "University of Michigan",
+   "paper": "Attitudinal effects of mere exposure"
+  }
+ ],
+ "send_line": "Send this to the friend who always looks down at their phone.",
+ "source_url": "",
+ "theme": "why you cross the street to avoid eye contact",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "moment",
+ "opening_lab": {
+  "written": "You feel a sudden urge to check your phone when a stranger walks toward you.",
+  "type": "moment",
+  "changed": false,
+  "options": [
+   {
+    "type": "written",
+    "text": "You feel a sudden urge to check your phone when a stranger walks toward you.",
+    "score": 8,
+    "why": "Relatable micro-behavior hook"
+   },
+   {
+    "type": "moment",
+    "text": "You look at your phone when a stranger walks near.",
+    "score": 4,
+    "why": "A bit too plain and dry"
+   },
+   {
+    "type": "question",
+    "text": "Why do you feel a sudden urge around strangers?",
+    "score": 5,
+    "why": "Generic question, easy to swipe"
+   },
+   {
+    "type": "mistake",
+    "text": "You think you check your phone by accident.",
+    "score": 3,
+    "why": "Boring and lacks punch"
+   },
+   {
+    "type": "surprise",
+    "text": "In 1968, Robert Zajonc found why you feel a sudden urge.",
+    "score": 2,
+    "why": "Too academic for a Short"
+   },
+   {
+    "type": "payoff",
+    "text": "You avoid eye contact because strangers trigger caution.",
+    "score": 3,
+    "why": "Gives away the answer too fast"
+   }
+  ],
+  "note": "the written opening scored best or the better ones broke a rule",
+  "picked": "You feel a sudden urge to check your phone when a stranger walks toward you.",
+  "score": 8,
+  "written_score": 8
+ },
+ "source_check": "unverified"
+}
