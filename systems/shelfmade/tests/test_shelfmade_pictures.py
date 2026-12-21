@@ -213,3 +213,9 @@ def test_verbs_and_text_glyphs_are_not_drawn_and_one_round_never_repeats():
     s = P.apply(sh, ask=ask)
     pics = [P._pic_id(i) for i in _items(s) if i['kind'] == 'icon']
     assert pics.count('🐎') <= 1 and len(pics) == len(set(pics))
+
+
+def test_everyday_words_get_everyday_pictures():
+    """Run 50859131362: 'a hot cup of tea' drew a sake bottle; 'tea' drew bubble tea."""
+    v = P._vocab()
+    assert v['cup'] == '☕' and v['tea'] == '☕'

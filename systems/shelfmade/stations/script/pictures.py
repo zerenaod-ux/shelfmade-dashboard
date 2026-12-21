@@ -45,7 +45,10 @@ TEXT_DEFAULT = [(0x1F321, 0x1F32C), (0x1F336, 0x1F336), (0x1F37D, 0x1F37D), (0x1
                 (0x1F5A5, 0x1F5FA), (0x1F6C6, 0x1F6CB), (0x1F6CD, 0x1F6CF), (0x1F6E0, 0x1F6EA), (0x1F6F0, 0x1F6F3)]
 # words whose plain object has another name (heartbeat is a BEATING HEART, a screen is a computer or a TV)
 ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens': '💻', 'notification': '🔔', 'notifications': '🔔',
-         'alert': '🔔', 'alerts': '🔔', 'app': '📱', 'apps': '📱', 'scroll': '📜', 'scrolling': '📱', 'distraction': '📱'}
+         'alert': '🔔', 'alerts': '🔔', 'app': '📱', 'apps': '📱', 'scroll': '📜', 'scrolling': '📱', 'distraction': '📱',
+         # 2026-12-21 1:50 PM CT, run 50859131362: 'cup of tea' drew a SAKE bottle and BUBBLE TEA (the last word of a longer
+         # Unicode name won); everyday words get the everyday picture
+         'cup': '☕', 'cups': '☕', 'tea': '☕', 'coffee': '☕', 'mug': '☕', 'drink': '🥤', 'glass': '🥛', 'phone': '📱'}
 SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
 
