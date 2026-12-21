@@ -1643,9 +1643,14 @@ def build_story(T, order=None):
                 out.append(ti)
                 if fr and len(out) >= len(icons): break
             return out
-        if not a.get('kit'):   # ICON HOLD measure: the longest stretch with no new object arriving (a kit animates on its own)
+        # 2026-12-20 (series test -0153): the memory kit's picture sat still for about 6 s of a long sentence. A kit now plays
+        # for KIT_RUN s; after that the sentence's objects take over on the usual 2.4 s beat, so nothing holds over 2.5 s.
+        KIT_RUN = 3.4
+        kit_off = T.vis[slot] + KIT_RUN if a.get('kit') and S_END - T.vis[slot] > KIT_RUN + 1.0 else None
+        if True:   # ICON HOLD measure: the longest stretch with no new object arriving (a kit counts as moving while it plays)
             try:
-                ts_ = beat_times(T.vis[slot]) + [S_END]
+                if a.get('kit') and not kit_off: raise StopIteration
+                ts_ = ([T.vis[slot]] if kit_off else []) + beat_times(kit_off - 0.35 if kit_off else T.vis[slot]) + [S_END]
                 if fr: ts_ = sorted(ts_ + [T.w(slot, fr[1].split()[0]) - 0.05])   # the share lighting up on its word is a new event (test -0123 measured 6.1 s without it)
                 g_ = max(b_ - a_ for a_, b_ in zip(ts_, ts_[1:]))
                 if g_ > ICON_HOLD['max'][0]: ICON_HOLD['max'] = (round(g_, 2), a['scene'])
@@ -1654,13 +1659,16 @@ def build_story(T, order=None):
         def act(ctx, t, cam):
             t0 = T.vis[slot]; txt = ' '.join(T.text[l] for l in T.slots[slot]).lower()
             kit = a.get('kit') if KITS['on'] and not fr else None
+            if kit and kit_off and t > kit_off + 0.3: kit = None
             if place and not kit:   # the place the sentence happens in, drawn faintly behind its objects (not behind a kit: it washed the mirror kit out, test mltest-creative-20261220-2231)
                 ctx.push_group(); {'room': set_room, 'window': set_window, 'city': set_city, 'sunrise': set_sunrise,
                                    'doorway': set_doorway, 'stage': set_stage}[place](ctx, t, 150, ACT_COLS[n % len(ACT_COLS)])
                 ctx.pop_group_to_source(); ctx.paint_with_alpha(0.5 * smooth(prog(t, t0 - 0.2, 0.5)))
-            times = beat_times(t0)   # the first object is on screen from the first moment; the others on their words (beat <= 2.4 s)
+            times = beat_times(kit_off - 0.35 if (kit_off and not kit) or (kit_off and t > kit_off) else t0)   # the first object is on screen from the first moment; the others on their words (beat <= 2.4 s)
             tip = None
-            if kit: draw_kit(ctx, kit, t, t0)
+            if kit and kit_off and t > kit_off:   # the kit fades out over 0.3 s as the objects come in
+                ctx.push_group(); draw_kit(ctx, kit, t, t0); ctx.pop_group_to_source(); ctx.paint_with_alpha(max(0.0, 1 - (t - kit_off) / 0.3)); kit = None
+            elif kit: draw_kit(ctx, kit, t, t0)
             vis_ = []   # (index, object, place) of the objects on screen now: object i sits in place i % 3 until object i+3 takes it
             for i in range(len(times) if not kit else 0):
                 if t >= times[i] - 0.05 and not (i + shown < len(times) and t >= times[i + shown]): vis_.append(i)
