@@ -323,6 +323,10 @@ def fix_hook(script, ask, changed, log):
 # "Step through this secret door to see it work." carries a drawing (a key) but says nothing about the book.
 TRANSITION_WORDS = set('step steps through door doors room rooms next enter inside walk come let lets go see work follow open opens '
                        'secret hidden way inside behind find look here there now this that it'.split())
+# 2026-12-20 ~8:45 PM CT: "Step through this heavy metal door to see deeper." survived (series test 50714460351): adjectives
+# of the door and 'see deeper / learn more' teach nothing either.
+TRANSITION_WORDS |= set('heavy metal wooden iron steel old dark big small huge tiny golden glowing deeper deep more further '
+                        'closer inside learn discover explore reveal'.split())
 TRANSITION_START = re.compile(r"^(now\s+)?(step|walk|come|follow|let'?s|lets|open|enter|go|head)\b", re.I)
 
 
@@ -431,8 +435,19 @@ def title_case(title):
     return head + ':' + ''.join(out)
 
 
+def unchecked_tags(script, changed):
+    """2026-12-20 ~8:45 PM CT: series test 50714460351 showed '1916' on room 1 of Marden's Ambition and Success (published 1919).
+    books.json holds no years, so a year on a room tag cannot be checked: it is dropped and the room shows 'Level N'."""
+    for i, p in enumerate(script.get('panels') or []):
+        tg = str(p.get('tag') or '').strip()
+        if re.search(r'\b(1[0-9]{3}|20[0-9]{2})\b', tg) or re.search(r'\b\d{2,4}\s*(bc|ad|bce|ce)\b', tg, re.I):
+            changed.append({'check': 'tag', 'room': i + 1, 'was': tg, 'now': None}); p['tag'] = None
+
+
 def check(script, ask=None):
     changed, log = [], []
+    try: unchecked_tags(script, changed)
+    except Exception as e: log.append('tags: ' + str(e)[:120])
     try: clean_hook(script, changed)
     except Exception as e: log.append('hook clean: ' + str(e)[:120])
     try: fix_hook(script, ask, changed, log)

@@ -176,6 +176,18 @@ def ask_judge(cands, script, ask):
     return [max(0.0, min(10.0, float(x))) for x in sc]
 
 
+# 2026-12-20 ~8:45 PM CT: the lab picked "Ignore Marden, and bad thoughts will ruin your life." (series test 50714460351,
+# total 9.0): a dare aimed at the AUTHOR reads as 'do not listen to this book'. Such a line is thrown away like an invented quote.
+DISMISS = ('ignore', 'forget', 'skip', 'dismiss', 'doubt', 'mock', 'reject', 'disobey', 'defy')
+
+
+def misreads(line, script):
+    w = words(line); au = author_of(str(script.get('title', '')))
+    if au and len(w) > 1 and w[0] in DISMISS and au in w[1:3]: return 'tells the viewer to %s the author' % w[0]
+    if au and ("don't listen to " + au) in str(line).lower(): return 'tells the viewer not to listen to the author'
+    return ''
+
+
 def run(script, ask=None, n=5, recent=()):
     """Returns (best_sentence, record). ask(system, prompt) -> dict, or raises. recent = opening patterns of the last Shorts."""
     recent = [r for r in recent if r]
@@ -188,7 +200,7 @@ def run(script, ask=None, n=5, recent=()):
         except Exception as e: notes.append('no new openings: ' + str(e)[:80])
     if not cands: return own, {'picked': own, 'by': 'none', 'candidates': [], 'notes': notes + ['nothing to choose from']}
     blocked = []; first = 1 if own else 0                         # the writer's own sentence (index 0) is never thrown away
-    why = [invented(c, script) for c in cands]
+    why = [invented(c, script) or misreads(c, script) for c in cands]
     if ask and len(cands) > first:
         try:
             for k, bad in enumerate(ask_fact(cands, script, ask)):
@@ -207,7 +219,7 @@ def run(script, ask=None, n=5, recent=()):
     nfb = 0
     if recent and not fresh:                                      # FALLBACK OPENINGS: variety without any model
         for f in fallbacks(script):
-            if f.lower() in [x.lower() for x in cands] or invented(f, script) or pattern(f, script) in recent: continue
+            if f.lower() in [x.lower() for x in cands] or invented(f, script) or misreads(f, script) or pattern(f, script) in recent: continue
             cands.append(f); loc.append(local_score(f, script)); pat.append(pattern(f, script)); nfb += 1
             if jud: jud.append(None)
             tot.append(loc[-1])
