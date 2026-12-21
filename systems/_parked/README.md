@@ -6,4 +6,4 @@ Lanes made by tools/channel_factory.py that are not running. A parked lane has i
 
 | lane | parked | why |
 |---|---|---|
-| demo | 2026-12-20 11:45 PM CT | proof that the factory makes a whole lane that passes its own 8 tests; never meant to post |
+| demo | 2026-12-20 11:31 PM CT | proof that the factory makes a whole lane that passes its own 8 tests; never meant to post |
