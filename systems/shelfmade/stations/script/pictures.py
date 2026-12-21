@@ -52,6 +52,7 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          'cup': '☕', 'cups': '☕', 'tea': '☕', 'coffee': '☕', 'mug': '☕', 'drink': '🥤', 'glass': '🥛', 'phone': '📱',
          # 2026-12-21 1:55 PM CT, round 2e run 50883669468: 'control your reactions' drew PASSPORT CONTROL (the label matched
          # one word of a longer Unicode name) and Rome drew a fairy-tale castle
+         'tool': '\U0001F527', 'tools': '\U0001F527', 'map': '\U0001F5FA\ufe0f', 'maps': '\U0001F5FA\ufe0f', 'blueprint': '\U0001F4D0', 'blueprints': '\U0001F4D0',   # run 50888876495: FORK AND KNIFE for 'a sharp tool', a target for 'the only map'
          'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f'}
 # Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
 # never a picture for that word.
@@ -467,7 +468,11 @@ def cap_sticky(script, done, ask=None, log=None):
     notes = [x for x in slots if x[4].get('kind') == 'text']
     # 2026-12-21 11:50 AM CT: the one allowed note said "Entirely" (test run 50850750868). A note must carry a thing or a
     # strong word; a note on an adverb or an abstract word is never the one we keep.
-    weak = [x for x in notes if str(x[4].get('text') or '').strip().lower().endswith('ly') or str(x[4].get('text') or '').strip().lower() in Q.ABSTRACT]
+    # round 2h (run 50888876495): the one kept note said "Long" (from "all day long"). Short filler words are weak too.
+    WEAK_NOTE = set('long around else before after again away back down over under very more most much many some any every all '
+                    'still just even only also then there here now today always never often soon later about above below'.split())
+    weak = [x for x in notes if str(x[4].get('text') or '').strip().lower().endswith('ly') or str(x[4].get('text') or '').strip().lower() in Q.ABSTRACT
+            or str(x[4].get('text') or '').strip().lower() in WEAK_NOTE or len(str(x[4].get('text') or '').strip()) < 4]
     keep = [x for x in notes if x not in weak][:MAX_STICKY]
     # 2026-12-21 12:55 PM CT: the one kept note said "Comfort" (run 50859131362), a word with a plain picture (a sofa). A note
     # whose word has a SCENE is drawn instead; the note stays only for a word nothing draws.

@@ -229,3 +229,9 @@ def test_round2g_second_heart_takes_a_scene_word_and_siblings_split_authors(monk
         monkeypatch.setenv('JOB', job)
         got[job] = {A.pick_book([], books)['author'] for _ in range(40)}
     assert not (got['short1'] & got['short2']), got
+
+
+def test_round2h_weak_note_long_is_never_the_kept_note():
+    s = P.apply(_mk([("Why try to fit inside someone else's borrowed beliefs all day long?", {'kind': 'text', 'text': 'Long'})]), ask=None)
+    assert s['panels'][0]['sentences'][0]['item'].get('kind') != 'text'
+    v = P._vocab(); assert v['tool'] == '\U0001F527' and v['map'].startswith('\U0001F5FA')
