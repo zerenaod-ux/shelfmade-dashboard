@@ -125,7 +125,7 @@ def main(out):
     try:   # 2026-12-20 variety guard: covers YouTube refused for a channel (systems/shared/variety_guard._owner_action)
         names = {'doodles': 'Doodles', 'shelfmade': 'ShelfMade', 'mindlore': 'MindLore', 'howitticks': 'How It Ticks', 'geary': 'Geary Town'}
         for b, a in json.loads((ROOT / 'data/variety/owner-actions.json').read_text()).items():
-            if a.get('deferred'): continue   # 2026-12-20: owner parked it until he says he did it
+            if a.get('deferred') or a.get('resolved'): continue   # 2026-12-20: owner parked it until he says he did it
             items.append({'system': names.get(b, b), 'what': a['what'], 'title': 'Video covers', 'since': a.get('since')})
     except (OSError, ValueError): pass
     items.sort(key=lambda x: (x.get('by') or x.get('fills') or '9999', x.get('since') or ''))
