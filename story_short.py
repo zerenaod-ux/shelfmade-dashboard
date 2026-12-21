@@ -250,6 +250,11 @@ def one(llm_call):
                     bad = ['the series name "%s" is generic: name the idea itself (like "The Tiny Yes Trap")' % _sn]
                 elif sum(_turn) > 1 or any(a and b for a, b in zip(_turn, _turn[1:])):
                     bad = ['use at most ONE turn line (But / Here is the twist) and never two in a row']
+                elif _sents and len(_sents) > 1 and (lambda a, b: bool({tuple(a[k:k + 6]) for k in range(len(a) - 5)} & {tuple(b[k:k + 6]) for k in range(len(b) - 5)}))(
+                        re.findall(r"[a-z']+", _sents[0].lower()), re.findall(r"[a-z']+", _sents[-1].lower())):
+                    bad = ['the last sentence repeats the first one word for word: give the answer in NEW words (reuse one or two key words only)']   # test -0218 Decoy ended "remember you think your final choice is entirely your own"
+                elif any(re.fullmatch(r"(that'?s it|the result\?|and that'?s it)\W*", s, re.I) for s in _sents[1:]) and sum(bool(re.fullmatch(r"(that'?s it|the result\?)\W*", s, re.I)) for s in _sents) > 1:
+                    bad = ['use at most one empty beat line ("The result?") and never "That\'s it."']   # test -0218 Pygmalion
                 elif _sents and re.search(r"(changes everything|think about that|now you know|wild,? right|mind[- ]?blown|isn'?t that (crazy|wild))", _sents[-1], re.I):
                     bad = ['the sentence before "Part N is next" is a stock line: end with the answer in new words']
         if not bad and BRAND == 'mindlore':   # 2026-12-20 LINE QUALITY: grammar slips and stock filler in any sentence go back to the writer
