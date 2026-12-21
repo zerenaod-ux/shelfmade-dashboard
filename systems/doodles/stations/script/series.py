@@ -72,8 +72,13 @@ def writer_note(sp):
          'exactly what physically keeps going wrong (like "things stick to the ice-cold metal ledge"), never a made-up name.')
     prev = (' What happened in the earlier part: %s. Continue from it: the same cause comes back bigger, with no new powers, '
             'gadgets, magic or science that the earlier part did not show.' % sp['prev']) if sp.get('prev') else ''
-    return (' SERIES (part %d of %d), same place every part. %s %s%s Every part must work alone for a new viewer.'
-            % (sp['part'], sp['of'], prob, step, prev))
+    # 2026-12-21 6:00 AM CT: test 50780127768 scored 8/10: part 3 jumped from "the table tipped over" to Leo floating on a
+    # few balloons, and one line spoke as "the narrator". Each step must follow from the one before and stay physically possible.
+    logic = (' Every escalation must follow step by step from what happened just before, and stay physically possible for a real '
+             'person in a real room (nobody floats, flies or turns into an object). Lines are only what we see and what Leo or Mia say; '
+             'never mention a narrator.')
+    return (' SERIES (part %d of %d), same place every part. %s %s%s%s Every part must work alone for a new viewer.'
+            % (sp['part'], sp['of'], prob, step, prev, logic))
 
 
 def mark(title, sp):
