@@ -37,32 +37,34 @@ def test_at_most_one_sticky_note_without_any_model():
     assert s['quality']['pictures']['sticky_notes'] <= 1
 
 
-def test_judge_replaces_notes_and_refused_proposals_get_the_reason_back():
+def test_named_first_then_judge_with_refusal_reasons():
+    # Fog, Targets and Loop name drawable things, so they become a fog, a target and a loop with no model.
+    # "Hall" names nothing we can draw: the judge is asked, its abstract and repeated proposals are refused with the reason.
+    sh = _short()
+    sh['panels'][1]['title'] = 'The Long Hall'
+    sh['panels'][1]['sentences'].append({'say': 'Walk down the long hall of doubt.', 'item': {'kind': 'text', 'text': 'Hall', 'anchor': 'hall'}})
     calls = []
 
     def ask(system, prompt):
         calls.append(prompt)
-        if len(calls) == 1:   # first answer: an abstract word and a repeat, both must be refused
-            return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'idea', 'label': 'doubt'},
-                              {'n': 3, 'ok': False, 'reason': 'note', 'object': 'target', 'label': 'targets'},
-                              {'n': 4, 'ok': False, 'reason': 'note', 'object': 'target', 'label': 'habit'}]}
-        return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'umbrella', 'label': 'doubt'},
-                          {'n': 4, 'ok': False, 'reason': 'note', 'object': 'gear', 'label': 'habit'}]}
-    s = P.apply(_short(), ask=ask)
+        if len(calls) == 1:
+            return {'items': [{'n': 5, 'ok': False, 'reason': 'note', 'object': 'idea', 'label': 'hall'}]}
+        return {'items': [{'n': 5, 'ok': False, 'reason': 'note', 'object': 'door', 'label': 'hall'}]}
+    s = P.apply(sh, ask=ask)
     it = _items(s)
-    assert len(calls) == 2 and 'REFUSED' in calls[1] and 'abstract' in calls[1] and 'already used' in calls[1]
-    assert it[1]['name'] == 'emoji:☂️' and it[1]['label'] == 'Doubt'
-    assert it[2]['name'] == 'emoji:🎯'
-    assert it[3]['name'] == 'emoji:⚙️' and it[3]['label'] == 'Habit'
+    assert it[1]['name'] == 'emoji:🌫' and it[2]['name'] == 'emoji:🎯' and it[3]['name'] == 'emoji:➰'
+    assert len(calls) == 2 and 'REFUSED' in calls[1] and 'abstract' in calls[1]
+    assert it[4]['name'] == 'emoji:🚪' and it[4]['label'] == 'Hall'
     assert all(i['kind'] == 'icon' for i in it)
     pics = [i['name'] for i in it]
     assert len(pics) == len(set(pics))           # never the same picture twice
 
 
 def test_a_label_not_in_the_line_is_replaced_by_a_word_of_the_line():
+    sh = _short(); sh['panels'][0]['sentences'][1]['item'] = {'kind': 'text', 'text': 'Haze', 'anchor': 'doubt'}
     def ask(system, prompt):
         return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'umbrella', 'label': 'Weather'}]}
-    s = P.apply(_short(), ask=ask)
+    s = P.apply(sh, ask=ask)
     assert _items(s)[1]['label'] in ('Doubt', 'Fog')
 
 

@@ -37,10 +37,38 @@ PUN = {'rule': '📜', 'rules': '📜', 'ruler': '👑', 'repeat': '🔁', 'repe
 PUN_BAD = {'📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs'}, '🏋': {'repeat', 'repeats', 'reps', 'rep'}}
 
 
+SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
+                'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
+
+
+def _unicode_objects():
+    """2026-12-21 10:45 AM CT: our word lists had no horse, chair or chariot, so the judge picked a BIRD for a horse and a
+    HAND for a chair (test run 50842884312). Every emoji object is now in the list by its own Unicode name (HORSE, CHAIR,
+    RACING CAR -> 'racing car' and 'car'). Faces and people-only symbols are left out."""
+    import unicodedata
+    out, full = {}, {}
+    for rng in ((0x1F300, 0x1F5FF), (0x1F680, 0x1F6FF), (0x1F900, 0x1F9FF), (0x1FA70, 0x1FAFF), (0x2600, 0x26FF), (0x2700, 0x27BF)):
+        for c in range(*rng):
+            ch = chr(c)
+            if ch in FACES: continue
+            try: nm = unicodedata.name(ch).lower()
+            except ValueError: continue
+            ws = [w for w in nm.replace('-', ' ').split() if w.isalpha()]
+            if not ws or any(w in ('face', 'person', 'man', 'woman', 'skin', 'modifier', 'family', 'couple') for w in ws): continue
+            key = ' '.join(ws)
+            full.setdefault(key, ch)
+            core = [w for w in ws if w not in SKIP_NAME]
+            if core: out.setdefault(core[-1], ch)
+    out.update(full)   # an exact name wins: 'horse' is HORSE, not CAROUSEL HORSE
+    return out
+
+
 def _vocab():
-    """word -> emoji for every picture we can draw (quality.EMOJI and the canvas word list)."""
+    """word -> emoji for every picture we can draw (quality.EMOJI, the canvas word list, then every emoji object by name)."""
     Q = _Q()
     v = {}
+    try: v.update(_unicode_objects())
+    except Exception: pass
     try:
         import canvas_whiteboard as _cw
         v.update(_cw.CR_WORD_EMOJI)
@@ -126,7 +154,7 @@ def judge(script, ask, done, log):
     Q = _Q()
     vocab = _vocab(); slots = _slots(script)
     if not ask or not slots: return
-    words = sorted(w for w in vocab if len(w) > 2 and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
+    words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
     rows = []
     for k, (i, j, p, s, it) in enumerate(slots):
         pic = ('STICKY NOTE "%s"' % it.get('text')) if it.get('kind') == 'text' else _name(_emoji_of(it) or it.get('name'), vocab)
@@ -199,10 +227,30 @@ def cap_sticky(script, done):
         _set(it, pick[1], it.get('text') or pick[0], s.get('say') or '')
 
 
+def named_first(script, done):
+    """A sticky note, or a named canvas drawing, whose own label (or a word of its line) names a drawable object gets
+    that object first, with no model: 'Chair' -> a chair, 'Wild Horse' -> a horse (test run 50842884312)."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    used = {(_emoji_of(it) or '').replace('\ufe0f', '') for *_, it in slots if _emoji_of(it)}
+    for i, j, p, s, it in slots:
+        if it.get('kind') != 'text' and _emoji_of(it): continue
+        if it.get('kind') == 'icon' and not _emoji_of(it) and _named_in_line(it, s.get('say') or '', vocab): continue
+        lab = [w.lower() for w in re.findall(r"[A-Za-z]+", str(it.get('label') or it.get('text') or ''))]
+        for w in reversed(lab):
+            ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
+            if ch and w in {x.lower().rstrip('s') for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))} | {x.lower() for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))}:
+                used.add(ch.replace('\ufe0f', ''))
+                done.append({'room': i + 1, 'why': 'named in its own label', 'was': ('note: ' + str(it.get('text'))) if it.get('kind') == 'text' else it.get('name'), 'now': ch, 'label': w})
+                _set(it, ch, it.get('label') or it.get('text') or w, s.get('say') or '')
+                break
+
+
 def apply(script, ask=None):
     done, log = [], []
     try: pun_fix(script, done)
     except Exception as e: log.append('pun: ' + str(e)[:120])
+    try: named_first(script, done)
+    except Exception as e: log.append('named: ' + str(e)[:120])
     try: judge(script, ask, done, log)
     except Exception as e: log.append('judge: ' + str(e)[:120])
     try: cap_sticky(script, done)
