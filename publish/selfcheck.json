@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T15:59:07+00:00",
+ "at": "2026-12-21T22:07:28+00:00",
  "level": "warn",
  "checks": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "Doodles daily run",
    "ok": true,
-   "text": "last: success 2026-12-21T12:55"
+   "text": "last: success 2026-12-21T19:48"
   },
   {
    "name": "Best-of-3 judge",
@@ -20,12 +20,12 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 3 h ago"
+   "text": "ok=True, checked 2 h ago"
   },
   {
    "name": "Approved videos reach the queue",
    "ok": false,
-   "text": "approved but NOT queued: #730 Review: Nietzsche: Break Free From Endle; #729 Review: Hawkins: Follow This Blueprint f; #706 Review ML: STYLE TEST Why Nobody Noticed; #700 Review ML: STYLE TEST Why People Chose M"
+   "text": "approved but NOT queued: #730 Review: Nietzsche: Break Free From Endle; #729 Review: Hawkins: Follow This Blueprint f; #728 Review DOODLES: Why Choosing One Donut T; #706 Review ML: STYLE TEST Why Nobody Noticed; #700 Review ML: STYLE TEST Why People Chose M"
   },
   {
    "name": "Free-tier room",
@@ -45,7 +45,7 @@
   {
    "name": "Weekly report",
    "ok": true,
-   "text": "last: success 2026-12-15"
+   "text": "last: success 2026-12-21"
   },
   {
    "name": "Title proposals",
@@ -55,7 +55,7 @@
   {
    "name": "Learning + scoreboard",
    "ok": true,
-   "text": "last: success 2026-12-17"
+   "text": "last: success 2026-12-21"
   },
   {
    "name": "Playlist flywheel",
@@ -65,12 +65,12 @@
   {
    "name": "Retitle campaign",
    "ok": true,
-   "text": "last: success 2026-12-20"
+   "text": "last: success 2026-12-21"
   },
   {
    "name": "Access check (logins)",
    "ok": true,
-   "text": "last: success 2026-12-15"
+   "text": "last: success 2026-12-21"
   },
   {
    "name": "Viral DNA study",
@@ -80,17 +80,17 @@
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 12 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 12 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 13 h ago"
+   "text": "newest public video 2 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": true,
-   "text": "15.6 h used in 7 days, stories/day cap 3"
+   "text": "16.0 h used in 7 days, stories/day cap 3"
   },
   {
    "name": "No module shadowing",
