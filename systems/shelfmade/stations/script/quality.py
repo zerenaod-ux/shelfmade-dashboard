@@ -94,7 +94,10 @@ def fix_room_titles(script, changed, ask=None):
                           '\n'.join(s.get('say', '') for s in p.get('sentences') or []))
                 cand = str((got or {}).get('title') or '').strip().strip('"')[:28]
                 cw = [stem(w) for w in words(cand) if w.lower() not in FILLER_ROOM]
-                if cand and 2 <= len(words(cand)) <= 4 and cw and all(c in body for c in cw[-1:]) and cand.lower() not in used:
+                # 2026-12-21 1:45 PM CT (round 2c, run 50873386038): rooms 1 and 3 were both named 'The Inner Calm' and room 4
+                # 'The Inner Peace' ('cand.lower() not in used' compared a whole title with single words, so it never refused).
+                others = {stem(w.lower()) for k2, p2 in enumerate(panels) if k2 != i for w in words(p2.get('title') or '') if w.lower() not in FILLER_ROOM}
+                if cand and 2 <= len(words(cand)) <= 4 and cw and all(c in body for c in cw[-1:]) and not (set(cw) & others):
                     new = cand if cand.lower().startswith('the ') else 'The ' + cand
             except Exception:
                 new = None
@@ -395,7 +398,16 @@ def cut_transitions(script, changed):
 SYN = {'lamp': 'light write writing night', 'shield': 'protect protects safe guard armor armour defend', 'storm': 'chaos trouble weather',
        'boss': 'bosses manager work job', 'bin': 'drop throw discard toss', 'book': 'read write wrote writing journal meditations',
        'key': 'keys unlock open', 'phone': 'text message call', 'wall': 'walls brick protect', 'brick': 'wall walls',
-       'clock': 'time hour minute', 'crown': 'king emperor empire rule ruled', 'heart': 'love', 'brain': 'mind think thoughts'}
+       'clock': 'time hour minute', 'crown': 'king emperor empire rule ruled', 'heart': 'love', 'brain': 'mind think thoughts',
+       # 2026-12-21 1:45 PM CT (round 2c, run 50873386038): match_labels threw away drawings that FIT their line because the
+       # line did not say the drawing's own word: SNOW under 'cold morning' became a cold FACE, a CALENDAR under 'daily act'
+       # a repeat sign, a BAG under 'weight' a weightlifter, a SUN under 'lighter', PEOPLE under 'others'.
+       'snow': 'cold winter freezing frozen ice', 'calendar': 'daily day days habit routine week month year schedule',
+       'bag': 'weight burden load carry carrying heavy pack', 'backpack': 'weight burden load carry carrying heavy',
+       'sun': 'light lighter bright warm warmth morning day shine', 'people': 'others everyone crowd person strangers society',
+       'person': 'stranger someone yourself friend man woman', 'coat': 'warm warmth cold', 'blanket': 'warm warmth comfort',
+       'gift': 'kind kindness give giving generous present', 'handshake': 'respect reciprocity trust agree deal',
+       'feather': 'light lighter soft gentle', 'scale': 'fair fairness balance justice reciprocity weigh'}
 
 
 def _emoji_for(word):
@@ -428,6 +440,28 @@ ABSTRACT = set('nothing something everything anything life today now way thing t
                'moment day days time times part start end level'.split())
 
 
+def _weak(ch):
+    """A face, a hand gesture or a bare shape (pictures._weak_pic): never chosen here either (round 2c, 2026-12-21)."""
+    try:
+        import importlib.util, os
+        global _PICS
+        if '_PICS' not in globals():
+            sp = importlib.util.spec_from_file_location('shelfmade_pictures', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pictures.py'))
+            _PICS = importlib.util.module_from_spec(sp); sp.loader.exec_module(_PICS)
+        return _PICS._weak_pic(ch)
+    except Exception:
+        return False
+
+
+def _pic_for(word):
+    """_emoji_for, but a face, gesture or bare shape gives way to the scene picture of the word (anger -> a volcano), else none."""
+    ch = _emoji_for(word)
+    if ch and _weak(ch):
+        try: ch = _PICS.SCENE.get(str(word).lower()) or ''
+        except Exception: ch = ''
+    return ch
+
+
 def match_labels(script, changed):
     used = set()
     for p in script.get('panels') or []:
@@ -450,18 +484,18 @@ def match_labels(script, changed):
             if label_ok and draw_ok: continue
             if label_ok:
                 lw = [w.lower() for w in words(it['label'])]
-                ch = next((_emoji_for(w) for w in reversed(lw) if _emoji_for(w) and 'emoji:' + _emoji_for(w) not in used), None)
+                ch = next((_pic_for(w) for w in reversed(lw) if _pic_for(w) and 'emoji:' + _pic_for(w) not in used), None)
                 if ch:
                     used.add('emoji:' + ch)
                     changed.append({'check': 'drawing', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'emoji:' + ch})
                     it['name'] = 'emoji:' + ch; continue
-            pick = next((w for w in content(s.get('say')) if w.lower() not in ABSTRACT and _emoji_for(w) and 'emoji:' + _emoji_for(w) not in used), None)
+            pick = next((w for w in content(s.get('say')) if w.lower() not in ABSTRACT and _pic_for(w) and 'emoji:' + _pic_for(w) not in used), None)
             if not pick:   # no picture that the words support: the label is written as a sticky note instead of a wrong drawing
                 _cw = [w for w in (content(s.get('say')) or []) if w.lower() not in ABSTRACT and len(w) > 3]
                 txt = it['label'] if label_ok else (_cw or [it['label']])[-1]   # 2026-12-20: a note read 'Out' (50716248513)
                 changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'note: ' + str(txt).title()})
                 s['item'] = {'kind': 'text', 'text': str(txt).title()[:14], 'anchor': it.get('anchor')}; continue
-            ch = _emoji_for(pick)
+            ch = _pic_for(pick)
             changed.append({'check': 'label', 'room': i + 1, 'was': it['label'], 'now': pick.title(), 'icon': 'emoji:' + ch})
             it['label'] = pick.title(); it['name'] = 'emoji:' + ch; used.add('emoji:' + ch)
             if it.get('anchor') is not None: it['anchor'] = pick

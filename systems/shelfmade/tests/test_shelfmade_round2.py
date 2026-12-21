@@ -75,3 +75,60 @@ def test_label_named_faces_are_still_replaced():
 
 def test_next_room_line_is_a_door_line():
     assert Q.transition('And that core respect changes how the next room operates entirely.')
+
+
+# ---- round 2c (2026-12-21 1:45 PM CT, test run 50873386038) ----
+def _mk(rows):
+    return {'title': 'T: x', 'panels': [{'title': 'The Room', 'sentences': [{'say': say, 'item': dict(item)} for say, item in rows]}]}
+
+
+def test_face_on_a_person_line_becomes_the_person_with_its_own_label():
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location('pics2c', pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'script' / 'pictures.py')
+    P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    s = _mk([('Imagine a tired stranger standing on a cold morning.', {'kind': 'icon', 'name': 'emoji:\U0001F976', 'label': 'Cold Morning', 'anchor': 'morning'})])
+    done = []; P.body_fix(s, done)
+    it = s['panels'][0]['sentences'][0]['item']
+    assert it['name'] == 'emoji:' + P.PERSON and it['label'] == 'Stranger', it
+
+
+def test_bare_circle_becomes_the_gift_the_line_names():
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location('pics2c', pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'script' / 'pictures.py')
+    P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    s = _mk([('It costs you nothing, but it feels like a gift.', {'kind': 'icon', 'name': 'emoji:\u2B55', 'label': 'Costs nothing', 'anchor': 'nothing'})])
+    done = []; P.body_fix(s, done)
+    it = s['panels'][0]['sentences'][0]['item']
+    assert it['name'] == 'emoji:\U0001F381' and it['label'] == 'Gift', it
+
+
+def test_canvas_phone_and_phone_emoji_are_one_picture():
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location('pics2c', pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'script' / 'pictures.py')
+    P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    s = _mk([('Picture turning off fifty blaring phone notifications to sit in silence.', {'kind': 'icon', 'name': 'phone', 'label': 'Phone', 'anchor': 'phone'}),
+             ('Turn off your phone for ten whole minutes right this afternoon.', {'kind': 'icon', 'name': 'emoji:\U0001F4F1', 'label': 'Phone', 'anchor': 'phone'})])
+    done = []; P.dedupe(s, done)
+    ids = [P._pic_id(x['item']) for x in s['panels'][0]['sentences']]
+    assert len(set(ids)) == 2, (ids, done)
+
+
+def test_related_canvas_drawing_is_kept_and_no_face_is_picked():
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location('q2c', pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'script' / 'quality.py')
+    Q = importlib.util.module_from_spec(sp); sp.loader.exec_module(Q)
+    s = _mk([('Imagine a tired stranger standing on a cold morning.', {'kind': 'icon', 'name': 'snow', 'label': 'Cold morning', 'anchor': 'morning'}),
+             ('The real power is found in this daily act.', {'kind': 'icon', 'name': 'calendar', 'label': 'Daily habit', 'anchor': 'daily'})])
+    ch = []; Q.match_labels(s, ch)
+    assert [x['item']['name'] for x in s['panels'][0]['sentences']] == ['snow', 'calendar'], ch
+
+
+def test_room_titles_share_no_word():
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location('q2c', pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'script' / 'quality.py')
+    Q = importlib.util.module_from_spec(sp); sp.loader.exec_module(Q)
+    s = {'title': 'Kempis: x', 'panels': [
+        {'title': 'The Inner Calm', 'sentences': [{'say': 'Inner calm beats outer noise.', 'item': None}]},
+        {'title': 'The Vault Room', 'sentences': [{'say': 'Your inner calm grows when the phone rests in a drawer.', 'item': None}]}]}
+    ch = []; Q.fix_room_titles(s, ch, ask=lambda a, b: {'title': 'The Inner Calm'})
+    assert s['panels'][1]['title'].lower() != 'the inner calm', s['panels'][1]['title']

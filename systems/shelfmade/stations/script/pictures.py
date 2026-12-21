@@ -187,9 +187,16 @@ PERSON_WORDS = set('he she him her man woman person people someone everyone othe
 FACES_MORE = {chr(c) for c in list(range(0x1F910, 0x1F930)) + list(range(0x1F970, 0x1F97B)) + [0x1F9D0, 0x1FAE0, 0x1FAE1, 0x1FAE2, 0x1FAE3, 0x1FAE4, 0x1FAE5, 0x1FAE8]} - {'\U0001F91D', '\U0001F91E', '\U0001F91F', '\U0001F918', '\U0001F919', '\U0001F91A', '\U0001F91B', '\U0001F91C'}
 
 
+# 2026-12-21 1:45 PM CT (round 2c, test run 50873386038): "It costs you nothing, but it feels like a gift." drew a red
+# CIRCLE labelled 'Costs nothing'. A bare shape or mark says nothing; it is treated like a face: replaced by a thing or a
+# scene of its line (here the gift).
+SHAPES = set('\u2B55\u26AA\u26AB\u2B1B\u2B1C\u274C\u274E\u2705\u2753\u2754\u2757\u2755\u2795\u2796\u2797\u2716\u2714\u2611\u25AA\u25AB\u25FB\u25FC\u25FD\u25FE') | \
+    {chr(c) for c in list(range(0x1F534, 0x1F53E)) + list(range(0x1F7E0, 0x1F7EC)) + [0x1F4AF, 0x1F6AB, 0x1F518, 0x1F532, 0x1F533]}
+
+
 def _weak_pic(ch):
     c = (ch or '').replace('\ufe0f', '')
-    return bool(c) and (c[:1] in FACES or c[:1] in FACES_MORE or c[:1] in GESTURES or c in GESTURES)
+    return bool(c) and (c[:1] in FACES or c[:1] in FACES_MORE or c[:1] in GESTURES or c in GESTURES or c[:1] in SHAPES)
 
 
 def _body_named(ch, say):
@@ -215,15 +222,25 @@ def body_fix(script, done):
         if _body_named(ch, say): continue   # "she clapped" keeps its clapping hands
         lw = [w.lower() for w in re.findall(r"[A-Za-z']+", say)]
         cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT) if not _weak_pic(c)]
+        # 2026-12-21 1:45 PM CT (round 2c, run 50873386038): "a tired stranger standing on a cold morning" drew a BED labelled
+        # 'Cold Morning' ('tired' is a SCENE word and came before the person). A FACE on a line that names a person is that
+        # person: the person drawing comes first, and its label is the person word ('Stranger').
+        pw = next((w for w in lw if w in PERSON_WORDS), None)
+        is_face = ch.replace('\ufe0f', '')[:1] in FACES or ch.replace('\ufe0f', '')[:1] in FACES_MORE
+        if pw and is_face: cands.append((pw, PERSON))
         cands += [(w, SCENE[w]) for w in reversed(lw) if w in SCENE]
-        if any(w in PERSON_WORDS for w in lw) or re.search(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{3,}", say.strip()):
-            cands.append(('person', PERSON))
+        if pw or re.search(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{3,}", say.strip()):
+            cands.append((pw or 'person', PERSON))
         pick = next(((w, c) for w, c in cands if c.replace('\ufe0f', '') not in used), None)
         if not pick:
             done.append({'room': i + 1, 'why': 'face or gesture kept for the judge: nothing drawable in its line', 'was': ch}); continue
         used.discard(ch.replace('\ufe0f', '')); used.add(pick[1].replace('\ufe0f', ''))
-        done.append({'room': i + 1, 'why': 'face or gesture is a feeling, not the line', 'was': ch, 'now': pick[1], 'label': pick[0]})
-        _set(it, pick[1], it.get('label') or pick[0], say)
+        done.append({'room': i + 1, 'why': 'face, gesture or bare shape is not the line', 'was': ch, 'now': pick[1], 'label': pick[0]})
+        # the old label described the old picture ('Cold Morning' under a person, 'Costs nothing' under a gift): the new
+        # picture takes the word it was picked for, unless the old label already says that word
+        old_lab = str(it.get('label') or '')
+        keep = old_lab and pick[0].lower()[:5] in old_lab.lower()
+        _set(it, pick[1], old_lab if keep else pick[0], say)
 
 
 def _named_in_line(it, say, vocab):
@@ -338,7 +355,8 @@ def judge(script, ask, done, log):
         rows.append('%d. room "%s" | line: %s | picture: %s | label: %s' % (k + 1, p.get('title') or '', s.get('say') or '', pic, it.get('label') or it.get('text') or ''))
     system = ('You check pictures in a whiteboard explainer video. A viewer must instantly link each picture to the meaning of '
               'its line. A picture chosen because it shares spelling with a word (a ruler for "rules", a weightlifter for '
-              '"repeats") is WRONG. A sticky note with a word is a last resort.')
+              '"repeats") is WRONG. A container or a size drawn only for a describing word (a jar for "full", a box for "empty", '
+              'a mountain for "big") is WRONG too: draw what the line is about. A sticky note with a word is a last resort.')
     base = ('For each numbered picture answer ok true/false and a short reason. Say ok=true unless the picture is clearly '
             'unrelated to its line, is a pun, or is a face or a bare hand gesture (clapping, thumbs up) the line does not name; do not replace a picture that already fits. For every picture that is not ok, and for every '
             'STICKY NOTE, give "object": ONE concrete object from ALLOWED that shows what the line means (a thing you can draw; '
@@ -489,7 +507,15 @@ def named_first(script, done):
 
 def _pic_id(it):
     e = (_emoji_of(it) or '').replace('\ufe0f', '')
-    return e or ('canvas:' + str(it.get('name') or '').lower() if it.get('kind') == 'icon' else '')
+    if e: return e
+    if it.get('kind') != 'icon': return ''
+    # 2026-12-21 1:45 PM CT (round 2c, run 50873386038): a canvas PHONE and the phone emoji were both in one Short; the
+    # repeat check saw 'canvas:phone' and the emoji as different pictures. A canvas drawing counts as its word's emoji.
+    nm = str(it.get('name') or '').lower().replace('_', ' ').split()
+    for w in reversed(nm):
+        c = ALIAS.get(w) or _concrete().get(w) or _concrete().get(w.rstrip('s'))
+        if c: return c.replace('\ufe0f', '')
+    return 'canvas:' + ' '.join(nm)
 
 
 def dedupe(script, done):
@@ -497,20 +523,27 @@ def dedupe(script, done):
     run 50853257157; the used-set only knew emoji). The later copy takes an unused thing its line names, else an unused
     picture of a word of its line; with nothing left it stays and is logged."""
     Q = _Q(); vocab = _vocab(); slots = _slots(script)
-    seen = set(); used = {_pic_id(x[4]) for x in slots}
-    for i, j, p, s, it in slots:
+    seen = {}; used = {_pic_id(x[4]) for x in slots}
+
+    def _other(say):
+        cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)]
+        cands += [(w, ALIAS.get(w.lower()) or vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT]
+        return next(((w, c) for w, c in cands if c and c.replace('\ufe0f', '') not in used and not _weak_pic(c)), None)
+
+    for k, (i, j, p, s, it) in enumerate(slots):
         pid = _pic_id(it)
         if not pid: continue
-        if pid not in seen: seen.add(pid); continue
-        say = s.get('say') or ''
-        cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)]
-        cands += [(w, vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT]
-        pick = next(((w, c) for w, c in cands if c and c.replace('\ufe0f', '') not in used and c.replace('\ufe0f', '')[:1] not in FACES), None)
+        if pid not in seen: seen[pid] = k; continue
+        target = (i, s, it); pick = _other(s.get('say') or '')
+        if not pick:   # round 2c: the later line names nothing else ("Turn off your phone"); the earlier copy changes instead
+            i0, _, _, s0, it0 = slots[seen[pid]]
+            pick = _other(s0.get('say') or '')
+            if pick: target = (i0, s0, it0); seen[pid] = k
         if not pick:
             done.append({'room': i + 1, 'why': 'repeat kept: nothing else drawable in its line', 'picture': pid}); continue
-        used.add(pick[1].replace('\ufe0f', '')); seen.add(pick[1].replace('\ufe0f', ''))
-        done.append({'room': i + 1, 'why': 'repeat', 'was': pid, 'now': pick[1], 'label': pick[0]})
-        _set(it, pick[1], pick[0], say)
+        used.add(pick[1].replace('\ufe0f', '')); seen[pick[1].replace('\ufe0f', '')] = k
+        done.append({'room': target[0] + 1, 'why': 'repeat', 'was': pid, 'now': pick[1], 'label': pick[0]})
+        _set(target[2], pick[1], pick[0], target[1].get('say') or '')
 
 
 def apply(script, ask=None):
