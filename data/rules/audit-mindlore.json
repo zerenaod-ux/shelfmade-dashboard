@@ -1,631 +1,508 @@
 {
  "brand": "mindlore",
- "at": "2026-12-21T18:50Z",
+ "at": "2026-12-21T18:53Z",
  "checked": 69,
- "with_problems": 69,
- "fixed": 0,
- "fix_mode": false,
+ "with_problems": 0,
+ "fixed": 15,
+ "fix_mode": true,
  "rows": [
   {
    "id": "cIv4CPHRfSo",
    "title": "Why Strangers Look Away In Elevators 👥",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "BgwkAyrdU8E",
    "title": "Why You Eat More With Friends 🍕",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "IHmTAQdIfB0",
    "title": "Why You Wake Up At 3am 🌙",
    "privacy": "private",
    "publishAt": "2026-12-30T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "dn5B0OhvauA",
    "title": "Why Your Mind Races In Silence 🤐",
    "privacy": "private",
    "publishAt": "2026-12-22T03:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "ErzgjLFlQaY",
    "title": "Why Entering A Room Makes You Hesitate 🚪",
    "privacy": "private",
    "publishAt": "2026-12-31T03:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "3sMDdriUbEs",
    "title": "Why Your Stomach Drops When an Alarm Sounds 🚨",
    "privacy": "private",
    "publishAt": "2026-12-30T03:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "HbhR_5X_RLM",
    "title": "Why You Stay Awake When Exhausted 🌙",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "P8P40XX9vbk",
    "title": "Why do you jump to conclusions so quickly? | John Dewey",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "nH_Wrwf0Eyo",
    "title": "Why Eyes Widen When Scared 👁️",
    "privacy": "private",
    "publishAt": "2026-12-29T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "NsLNLmZhUbE",
    "title": "Why the Last Bite Tastes Best 🍽️",
    "privacy": "private",
    "publishAt": "2026-12-28T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "9KvaFNmE4VM",
    "title": "Why Your Stomach Flutters Before A Date 🦋",
    "privacy": "private",
    "publishAt": "2026-12-27T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "Llk3ooKvRTY",
    "title": "Why Writing Notes Helps You Remember Better 📝",
    "privacy": "private",
    "publishAt": "2026-12-26T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "g58UPk7R3U4",
    "title": "Why You Bounce Your Leg Sitting Still 🦵",
    "privacy": "private",
    "publishAt": "2026-12-23T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "Sk9UJM_0VaU",
    "title": "Why Talking to Yourself Improves Focus 🗣️",
    "privacy": "private",
    "publishAt": "2026-12-22T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "oEm2lGIiHcs",
    "title": "Why You Copy People Around You 👥",
    "privacy": "private",
    "publishAt": "2026-12-21T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "QXWZ02dpCyM",
    "title": "Why A Messy Room Stresses You Out 🧹",
    "privacy": "private",
    "publishAt": "2026-12-26T03:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "jOwfokoKDys",
    "title": "Why You Spot Anger In A Second 😠",
    "privacy": "private",
    "publishAt": "2026-12-25T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "r5LKEo0UVXw",
    "title": "Why You Get A Second Wind 🏃",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "mFEk4odtwLg",
    "title": "Why Standing Up Makes You Dizzy 😵",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "fDa1hXcortA",
    "title": "Why You Avoid What You Love 🎨",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "t8ewVNtZdKk",
    "title": "Why Cold Hands Mean You Are Stressed 🥶",
    "privacy": "private",
    "publishAt": "2026-12-25T03:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "eovzuLXR5SE",
    "title": "How Itchy Fingers Change Thoughts 🤔",
    "privacy": "private",
    "publishAt": "2026-12-24T23:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": [],
+   "fixed": true
   },
   {
    "id": "T7HKc2Zdsn4",
    "title": "Why Blushing Signals Social Anxiety 😳",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "CzbFGDQ9pYU",
    "title": "Why Blushing Burns Your Ears 😳",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "_vmGqV2GqRY",
    "title": "Why Groups Make You Braver 🦁",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "s6GBPEMFNSc",
    "title": "Why Deadlines Make Your Stomach Knot 🤢",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "1U4UW0QIIe4",
    "title": "Why Anger Makes Your Hands Hot 🔥",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "2KSACcudqQ0",
    "title": "Why Cold Water Tingles Your Skin ❄️",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "BpcLikoRWX0",
    "title": "Why Scrolling Makes Your Head Hurt 📱",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "gDI7ms3fsm4",
    "title": "Why We Dream While We Sleep 💤",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "C0My8-InIos",
    "title": "Why You Hear Your Name in Noise 👂",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "knmBINmuUdQ",
    "title": "Why Music Gives You Goosebumps 🎵",
    "privacy": "private",
    "publishAt": "2030-01-01T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "I8UcwQSaxYM",
    "title": "Why You Prefer Things Matching Your Initial 🔤",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "hN9cvYeSi48",
    "title": "Why You Hum Without Realizing It 🎶",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "PAXSM0lkgEk",
    "title": "Why do you suddenly overthink a minor mistake? | Freud",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "2bOuW9kV2uM",
    "title": "Why Sad Songs Feel So Good 🎧",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "tuC3lDUYUH4",
    "title": "Why Stress Makes Your Body Freeze 🧊",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "JRQqIm2kxkM",
    "title": "Why Public Speaking Makes Your Heart Race 💓",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "UKeLPRRr2Gg",
    "title": "Why You Can't Tick 🤐",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "zm7AFEO6250",
    "title": "Why Old Scents Unlock Deep Memories 🌸",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "Ylxy6FpM934",
    "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "UEF3HL1iAfo",
    "title": "Why Altruism Makes Your Chest Warm 🫀",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "1-RCXZAFSjM",
    "title": "Why Yawning Is Contagious 🤔",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "n76zWeDgRaU",
    "title": "Why Small Mistakes Cause Heavy Guilt 😔",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "YXhEij7lpgo",
    "title": "Why You Stare Inside The Fridge 🧊",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "VrzeqqTVbe8",
    "title": "Why You Pick The Middle Option 🎯",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "zdP50VIvZLo",
    "title": "Why Your Job Feels Mismatched 🤔",
    "privacy": "private",
    "publishAt": "2027-01-31T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "I7-W0BvJbsw",
    "title": "Why Direct Glares Make Cheeks Warm 😳",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "pnp7OZO0fJA",
    "title": "Why we notice so little of what is in front of us | William James",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "g89AyIXHR5E",
    "title": "Why Insults Stick In Memory 📌",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "P8P40XX9vbk",
    "title": "Why do you jump to conclusions so quickly? | John Dewey",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "PAXSM0lkgEk",
    "title": "Why do you suddenly overthink a minor mistake? | Freud",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "Ylxy6FpM934",
    "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "pnp7OZO0fJA",
    "title": "Why we notice so little of what is in front of us | William James",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "zC6Ji_p63kI",
    "title": "Why You Forget Room Purpose 🚪",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "acDC59ifHBA",
    "title": "Why Your Goals Drive You Forward 🚀",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "jHbN7cb0rqA",
    "title": "Why You Trust Unresearched Opinions 🤔",
    "privacy": "private",
    "publishAt": "2027-01-24T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "3ht0m6Ak2Yk",
    "title": "Why You Defend Politics Unresearched 🤔",
    "privacy": "private",
    "publishAt": "2027-01-21T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "GuxuTO2gFW0",
    "title": "Why You Sabotage Your Plans 😔",
    "privacy": "private",
    "publishAt": "2027-01-17T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "yg9cEJT1_6g",
    "title": "Why Effort Feels Like Mental Block 🤯",
    "privacy": "private",
    "publishAt": "2027-01-14T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "yuzFRnMY8zM",
    "title": "Why Your Forehead Creases When Worried 😟",
    "privacy": "private",
    "publishAt": "2027-01-10T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "1POmp39yeBA",
    "title": "Why Easy Tasks Feel Impossible 😕",
    "privacy": "private",
    "publishAt": "2027-01-07T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "h5Vvl6pbuxE",
    "title": "Why Tying Knots Improves Memory 🪢",
    "privacy": "private",
    "publishAt": "2027-01-03T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "X3V_PUpkS_M",
    "title": "Why do you feel dizzy when standing still? | William James",
    "privacy": "private",
    "publishAt": "2026-12-31T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "Djn2cCJZsfs",
    "title": "Why Bad Split Second Decisions Happen 🤔",
    "privacy": "private",
    "publishAt": "2026-12-27T00:00:00Z",
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "P8P40XX9vbk",
    "title": "Why do you jump to conclusions so quickly? | John Dewey",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "PAXSM0lkgEk",
    "title": "Why do you suddenly overthink a minor mistake? | Freud",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "Ylxy6FpM934",
    "title": "Do you hold contradictory beliefs at once? | Gustave Le Bon",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   },
   {
    "id": "pnp7OZO0fJA",
    "title": "Why we notice so little of what is in front of us | William James",
    "privacy": "public",
    "publishAt": null,
-   "problems": [
-    "R1: the AI disclosure (containsSyntheticMedia) is not ON; every video on this channel uses AI voice or pictures"
-   ]
+   "problems": []
   }
  ]
 }
