@@ -13,7 +13,9 @@ Every call prints one line: "AI ANSWERED BY <provider> <model> (<label>)" or "AI
 
   ask_text(system, prompt, label='...') -> str      ask_json(system, prompt, label='...') -> dict
   both raise AIUnanswered when nothing answered; callers keep their local rules then.
-  status() -> {provider: 'ok' | 'exhausted' | 'error ...' | 'no key'} for this run."""
+  status() -> {provider: 'ok' | 'exhausted' | 'cooling' | 'error ...' | 'no key'} for this run.
+  2026-12-21: a 429 that says per DAY marks a provider 'exhausted' for the run; any other 429 (per minute) only pauses it
+  for 65 s ('cooling'), because one burst of calls was making a whole 75-min run write with no AI at all."""
 import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
@@ -23,6 +25,7 @@ GAP = float(os.environ.get('AI_GAP_S', '2'))
 STATE = {}          # provider -> 'ok' | 'exhausted' | 'error ...'
 _models = {}
 _ok = set()       # models that answered in this run
+_cool = {}        # 2026-12-21: provider -> time a per-MINUTE 429 lets it try again (a per-day 429 is 'exhausted' for the run)
 _busy = {}        # 2026-12-21: model -> time it last answered 503 or timed out; skipped on every key for 10 minutes
 _last = [0.0]
 
@@ -97,7 +100,12 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
                 return t, model
             continue                                            # empty answer (safety or thinking only): try the next model
         except urllib.error.HTTPError as e:
-            if e.code == 429: hit429 = True; continue          # this model's quota is gone; a lighter flash model may still have some
+            if e.code == 429:
+                try: body429 = e.read().decode('utf-8', 'replace')
+                except Exception: body429 = ''
+                if 'PerDay' in body429 or 'per day' in body429.lower(): hit429 = True   # the day's quota for this model is gone
+                else: _cool[env] = time.time() + 65                                   # a per-minute limit: back in about a minute
+                continue
             if e.code in (500, 502, 503, 504):
                 _busy[model] = time.time(); time.sleep(3); continue
             if e.code == 404: continue                          # 2026-12-21: retired model ("no longer available to new users"): try the next
@@ -106,6 +114,7 @@ def _gemini(env, system, prompt, json_mode, temperature, max_tokens):
             if 'timed out' in str(e): _busy[model] = time.time(); continue                  # 2026-12-21: gemini-flash-latest timed out on keys 2 and 3 under load: next model
             STATE[env] = 'error %s' % str(e)[:60]; return None, None
     if hit429: STATE[env] = 'exhausted'
+    elif _cool.get(env, 0) > time.time(): STATE[env] = 'cooling'
     return None, None
 
 
@@ -130,11 +139,15 @@ def _openai(env, system, prompt, json_mode, temperature, max_tokens):
                 break
             except urllib.error.HTTPError as e:
                 if e.code == 400 and json_mode and attempt == 0: body.pop('response_format', None); continue
-                if e.code == 429: hit429 = True
+                if e.code == 429:
+                    try: b = e.read().decode('utf-8', 'replace').lower()
+                    except Exception: b = ''
+                    if 'per day' in b or 'daily' in b or 'tokens per day' in b or 'rpd' in b: hit429 = True
+                    else: _cool[env] = time.time() + 65   # 2026-12-21: most 429s here are per-minute limits, not the day's quota
                 break
             except Exception:
                 break
-    STATE[env] = 'exhausted' if hit429 else STATE.get(env, 'error no answer')
+    STATE[env] = 'exhausted' if hit429 else ('cooling' if _cool.get(env, 0) > time.time() else STATE.get(env, 'error no answer'))
     return None, None
 
 
@@ -155,6 +168,9 @@ def ask_text(system, prompt, label='ai', json_mode=False, temperature=0.8, max_t
     for env, f in providers():
         if STATE.get(env) == 'exhausted':
             tried.append(env.replace('_API_KEY', '') + ':used up'); continue
+        if _cool.get(env, 0) > time.time():   # 2026-12-21: MindLore test 50775060660 marked EVERY provider "used up" for the rest
+            tried.append(env.replace('_API_KEY', '') + ':per-minute limit'); continue   # of a 75-min run after per-minute 429s;
+        if STATE.get(env) == 'cooling': STATE.pop(env, None)                            # ai-quota 23 min later found all of them answering
         t, model = f(env, system, prompt, json_mode, temperature, max_tokens)
         tried.append(env.replace('_API_KEY', '') + ':' + STATE.get(env, 'no answer'))
         if t:
