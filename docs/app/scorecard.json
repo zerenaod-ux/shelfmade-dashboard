@@ -1,38 +1,32 @@
 {
- "updated": "2026-12-21T07:01:50+00:00",
+ "updated": "2026-12-21T16:47:33+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
- "problems": [
-  "How It Ticks feed unavailable (HTTP Error 503: Service Unavailable)",
-  "ShelfMade feed unavailable (HTTP Error 503: Service Unavailable)",
-  "MindLore feed unavailable (HTTP Error 503: Service Unavailable)",
-  "AnimationDoodles feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town feed unavailable (HTTP Error 503: Service Unavailable)"
- ],
+ "problems": [],
  "groups": {
-  "gearytown": {
-   "Older style": {
-    "videos": 11,
-    "views24": 56,
-    "likes24": 17,
-    "avg_views24": 5,
-    "avg_likes24": 1.5
-   }
-  },
   "howitticks": {
+   "Older style": {
+    "videos": 6,
+    "views24": 2808,
+    "likes24": 36,
+    "avg_views24": 468,
+    "avg_likes24": 6.0
+   },
    "3D": {
     "videos": 8,
     "views24": 3282,
     "likes24": 76,
     "avg_views24": 410,
     "avg_likes24": 9.5
-   },
+   }
+  },
+  "gearytown": {
    "Older style": {
-    "videos": 5,
-    "views24": 2808,
-    "likes24": 36,
-    "avg_views24": 562,
-    "avg_likes24": 7.2
+    "videos": 12,
+    "views24": 57,
+    "likes24": 17,
+    "avg_views24": 5,
+    "avg_likes24": 1.4
    }
   },
   "shelfmade": {
@@ -79,6 +73,90 @@
  },
  "videos": [
   {
+   "id": "QHNPUFe7bOw",
+   "system": "howitticks",
+   "title": "How a Toilet and a Watch Really Work \u2699\ufe0f",
+   "published": "2026-12-21T16:00:01+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 0.8
+  },
+  {
+   "id": "Vxzei02mSSE",
+   "system": "gearytown",
+   "title": "Big and Small! \ud83d\udccf Learn Sizes with Dot for Toddlers | Geary Town",
+   "published": "2026-12-21T13:30:04+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 3.3
+  },
+  {
+   "id": "OAJn-YWC0U4",
+   "system": "shelfmade",
+   "title": "Cicero: Death Isn't Fearful \ud83d\udd4a",
+   "published": "2026-12-21T03:00:39+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 15,
+   "likes_now": 0,
+   "age_h": 13.8
+  },
+  {
+   "id": "cIv4CPHRfSo",
+   "system": "mindlore",
+   "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
+   "published": "2026-12-21T03:00:35+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 304,
+   "likes_now": 0,
+   "age_h": 13.8
+  },
+  {
+   "id": "FFnPEcbtXG0",
+   "system": "doodles",
+   "title": "How to Make Pancakes Without Recipe \ud83e\udd5e | Leo & Mia",
+   "published": "2026-12-21T03:00:35+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 13.8
+  },
+  {
+   "id": "BgwkAyrdU8E",
+   "system": "mindlore",
+   "title": "Why You Eat More With Friends \ud83c\udf55",
+   "published": "2026-12-20T23:03:28+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 489,
+   "likes_now": 8,
+   "age_h": 17.7
+  },
+  {
+   "id": "P5IObZVThxs",
+   "system": "howitticks",
+   "title": "How One Finger Stops a Speeding Bike \u2699",
+   "published": "2026-12-20T22:30:29+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 840,
+   "likes_now": 9,
+   "age_h": 18.3
+  },
+  {
    "id": "hsJZNANQFfU",
    "system": "howitticks",
    "title": "Why a Click Pen Remembers Up and Down \u2699",
@@ -86,9 +164,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 74,
+   "views_now": 109,
    "likes_now": 2,
-   "age_h": 12.5
+   "age_h": 22.3
   },
   {
    "id": "0S2PwgYedTE",
@@ -98,9 +176,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
+   "views_now": 2,
    "likes_now": 0,
-   "age_h": 13.0
+   "age_h": 22.7
   },
   {
    "id": "twW0rOBugcI",
@@ -110,9 +188,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 5,
+   "views_now": 12,
    "likes_now": 0,
-   "age_h": 13.0
+   "age_h": 22.8
   },
   {
    "id": "f4P_5ABEerI",
@@ -124,7 +202,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 13.5
+   "age_h": 23.3
   },
   {
    "id": "FZ1s1BOUTcc",
@@ -132,11 +210,11 @@
    "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
    "published": "2026-12-20T16:00:29+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 15.0
+   "age_h": 24.8
   },
   {
    "id": "4IHIBNa737I",
@@ -144,11 +222,11 @@
    "title": "Learn Colors, Shapes and Counting! \ud83d\ude8c 4 Geary Town Cartoons for Toddlers",
    "published": "2026-12-20T13:30:16+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 0,
+   "views24": 1,
+   "likes24": 0,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 17.5
+   "age_h": 27.3
   },
   {
    "id": "DpgWn6zVbZM",
@@ -160,7 +238,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 28.0
+   "age_h": 37.8
   },
   {
    "id": "HbhR_5X_RLM",
@@ -170,9 +248,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 283,
+   "views_now": 317,
    "likes_now": 2,
-   "age_h": 28.0
+   "age_h": 37.8
   },
   {
    "id": "tr5nvolqopI",
@@ -182,9 +260,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 7,
+   "views_now": 9,
    "likes_now": 0,
-   "age_h": 28.0
+   "age_h": 37.8
   },
   {
    "id": "P8P40XX9vbk",
@@ -196,7 +274,7 @@
    "likes24": null,
    "views_now": 3,
    "likes_now": 0,
-   "age_h": 31.0
+   "age_h": 40.8
   },
   {
    "id": "H6H7IUu7M0U",
@@ -206,9 +284,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 863,
+   "views_now": 877,
    "likes_now": 5,
-   "age_h": 32.5
+   "age_h": 42.3
   },
   {
    "id": "rEkF9ZaPBrQ",
@@ -220,7 +298,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 33.4
+   "age_h": 43.1
   },
   {
    "id": "kExDERfGASI",
@@ -230,9 +308,9 @@
    "style": "3D",
    "views24": 87,
    "likes24": 0,
-   "views_now": 89,
+   "views_now": 93,
    "likes_now": 0,
-   "age_h": 36.5
+   "age_h": 46.3
   },
   {
    "id": "UVr0bV009mg",
@@ -244,7 +322,7 @@
    "likes24": 0,
    "views_now": 14,
    "likes_now": 0,
-   "age_h": 37.0
+   "age_h": 46.7
   },
   {
    "id": "XcsT1j9326Y",
@@ -254,9 +332,9 @@
    "style": "Creative",
    "views24": 16,
    "likes24": 0,
-   "views_now": 16,
+   "views_now": 17,
    "likes_now": 0,
-   "age_h": 37.0
+   "age_h": 46.8
   },
   {
    "id": "7gCpD8aQyoQ",
@@ -268,7 +346,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 37.5
+   "age_h": 47.3
   },
   {
    "id": "h7fZrVbHJoU",
@@ -280,7 +358,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 41.5
+   "age_h": 51.3
   },
   {
    "id": "r5LKEo0UVXw",
@@ -290,9 +368,9 @@
    "style": "Creative",
    "views24": 413,
    "likes24": 2,
-   "views_now": 428,
+   "views_now": 435,
    "likes_now": 2,
-   "age_h": 52.0
+   "age_h": 61.8
   },
   {
    "id": "YhZ7KAe15kY",
@@ -304,7 +382,7 @@
    "likes24": 0,
    "views_now": 33,
    "likes_now": 0,
-   "age_h": 52.0
+   "age_h": 61.8
   },
   {
    "id": "mFEk4odtwLg",
@@ -314,9 +392,9 @@
    "style": "Creative",
    "views24": 45,
    "likes24": 1,
-   "views_now": 57,
+   "views_now": 62,
    "likes_now": 1,
-   "age_h": 52.0
+   "age_h": 61.8
   },
   {
    "id": "AfB1JURo83Q",
@@ -326,9 +404,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 55.0
+   "age_h": 64.8
   },
   {
    "id": "fDa1hXcortA",
@@ -338,9 +416,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 110,
+   "views_now": 121,
    "likes_now": 1,
-   "age_h": 56.0
+   "age_h": 65.8
   },
   {
    "id": "s2oBWSQcOPU",
@@ -352,7 +430,7 @@
    "likes24": null,
    "views_now": 7,
    "likes_now": 0,
-   "age_h": 56.5
+   "age_h": 66.3
   },
   {
    "id": "D-TdPTAznWk",
@@ -362,9 +440,9 @@
    "style": "3D",
    "views24": 44,
    "likes24": 0,
-   "views_now": 44,
+   "views_now": 45,
    "likes_now": 0,
-   "age_h": 60.5
+   "age_h": 70.3
   },
   {
    "id": "sGsmc-WIcDc",
@@ -376,7 +454,7 @@
    "likes24": 0,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 60.9
+   "age_h": 70.7
   },
   {
    "id": "3xcGleKKJes",
@@ -388,7 +466,7 @@
    "likes24": 0,
    "views_now": 10,
    "likes_now": 0,
-   "age_h": 61.0
+   "age_h": 70.8
   },
   {
    "id": "zYeCqodjI48",
@@ -400,7 +478,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 61.5
+   "age_h": 71.3
   },
   {
    "id": "ZxQmm8sB9lU",
@@ -412,7 +490,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 63.0
+   "age_h": 72.8
   },
   {
    "id": "I8UcwQSaxYM",
@@ -422,9 +500,9 @@
    "style": "Creative",
    "views24": 577,
    "likes24": 5,
-   "views_now": 764,
+   "views_now": 765,
    "likes_now": 8,
-   "age_h": 76.0
+   "age_h": 85.8
   },
   {
    "id": "Y8nOe7WR1UI",
@@ -434,9 +512,9 @@
    "style": "Creative",
    "views24": 6,
    "likes24": 0,
-   "views_now": 7,
+   "views_now": 10,
    "likes_now": 0,
-   "age_h": 76.0
+   "age_h": 85.8
   },
   {
    "id": "5zKRIKw6UQU",
@@ -448,7 +526,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 79.0
+   "age_h": 88.8
   },
   {
    "id": "Fr2eN7YNd_4",
@@ -460,7 +538,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 79.0
+   "age_h": 88.8
   },
   {
    "id": "9jMnQwqKhko",
@@ -472,7 +550,7 @@
    "likes24": 0,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 80.5
+   "age_h": 90.3
   },
   {
    "id": "_4VYNr-QWpA",
@@ -484,7 +562,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 81.4
+   "age_h": 91.1
   },
   {
    "id": "dNLJivBEJBA",
@@ -496,7 +574,7 @@
    "likes24": 3,
    "views_now": 159,
    "likes_now": 3,
-   "age_h": 84.5
+   "age_h": 94.3
   },
   {
    "id": "QD16YV99KmE",
@@ -506,9 +584,9 @@
    "style": "",
    "views24": 3,
    "likes24": 0,
-   "views_now": 8,
+   "views_now": 9,
    "likes_now": 0,
-   "age_h": 84.9
+   "age_h": 94.7
   },
   {
    "id": "DGJ9J5gX424",
@@ -520,7 +598,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 85.5
+   "age_h": 95.3
   },
   {
    "id": "jYubu6ugCcI",
@@ -532,7 +610,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 87.0
+   "age_h": 96.8
   },
   {
    "id": "Srr_LXvnVmw",
@@ -544,7 +622,7 @@
    "likes24": 1,
    "views_now": 7,
    "likes_now": 1,
-   "age_h": 89.5
+   "age_h": 99.3
   },
   {
    "id": "hN9cvYeSi48",
@@ -554,9 +632,9 @@
    "style": "Creative",
    "views24": 436,
    "likes24": 6,
-   "views_now": 495,
+   "views_now": 497,
    "likes_now": 6,
-   "age_h": 100.0
+   "age_h": 109.8
   },
   {
    "id": "zO_QwwPWhAk",
@@ -568,7 +646,7 @@
    "likes24": null,
    "views_now": 48,
    "likes_now": 1,
-   "age_h": 103.0
+   "age_h": 112.8
   },
   {
    "id": "PAXSM0lkgEk",
@@ -578,9 +656,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 11,
+   "views_now": 12,
    "likes_now": 1,
-   "age_h": 103.0
+   "age_h": 112.8
   },
   {
    "id": "iAybas2ccIc",
@@ -590,9 +668,9 @@
    "style": "3D",
    "views24": 105,
    "likes24": 2,
-   "views_now": 137,
+   "views_now": 139,
    "likes_now": 2,
-   "age_h": 104.5
+   "age_h": 114.3
   },
   {
    "id": "22L1u21owS4",
@@ -604,7 +682,7 @@
    "likes24": 15,
    "views_now": 1086,
    "likes_now": 16,
-   "age_h": 108.5
+   "age_h": 118.3
   },
   {
    "id": "7p-tIgNnXas",
@@ -616,7 +694,7 @@
    "likes24": 0,
    "views_now": 14,
    "likes_now": 0,
-   "age_h": 109.0
+   "age_h": 118.7
   },
   {
    "id": "2bOuW9kV2uM",
@@ -628,7 +706,7 @@
    "likes24": 17,
    "views_now": 1162,
    "likes_now": 18,
-   "age_h": 124.0
+   "age_h": 133.8
   },
   {
    "id": "xU6ZQGN73rg",
@@ -640,7 +718,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 127.0
+   "age_h": 136.8
   },
   {
    "id": "axN4I2PmMiU",
@@ -650,9 +728,9 @@
    "style": "3D",
    "views24": 980,
    "likes24": 19,
-   "views_now": 1003,
+   "views_now": 1004,
    "likes_now": 19,
-   "age_h": 128.5
+   "age_h": 138.3
   },
   {
    "id": "fyfThO9IPMA",
@@ -664,7 +742,7 @@
    "likes24": 0,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 131.7
+   "age_h": 141.5
   },
   {
    "id": "C2DyhzlqRS8",
@@ -676,7 +754,7 @@
    "likes24": 21,
    "views_now": 1099,
    "likes_now": 21,
-   "age_h": 132.7
+   "age_h": 142.4
   },
   {
    "id": "2ESloPb5Kpw",
@@ -688,7 +766,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 133.4
+   "age_h": 143.2
   },
   {
    "id": "hHc-MncaHFU",
@@ -700,7 +778,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 133.4
+   "age_h": 143.2
   },
   {
    "id": "2uPJEppZVAs",
@@ -712,91 +790,7 @@
    "likes24": 8,
    "views_now": 27,
    "likes_now": 8,
-   "age_h": 133.4
-  },
-  {
-   "id": "2AfAbMj1b-Y",
-   "system": "gearytown",
-   "title": "Five Balloons! \ud83c\udf88 Learn Counting 1 to 5 for Toddlers | Geary Town",
-   "published": "2026-12-15T12:45:35+00:00",
-   "style": "",
-   "views24": 25,
-   "likes24": 8,
-   "views_now": 25,
-   "likes_now": 8,
-   "age_h": 138.3
-  },
-  {
-   "id": "-H37SKB1H5U",
-   "system": "shelfmade",
-   "title": "How Arctic Foxes Outsmart Winter \u2744",
-   "published": "2026-12-15T03:02:11+00:00",
-   "style": "",
-   "views24": 40,
-   "likes24": 0,
-   "views_now": 47,
-   "likes_now": 0,
-   "age_h": 148.0
-  },
-  {
-   "id": "Krm0ET9S-sI",
-   "system": "shelfmade",
-   "title": "How Arctic Foxes Outsmart Snowstorms \ud83e\udd8a",
-   "published": "2026-12-15T00:00:25+00:00",
-   "style": "",
-   "views24": 1,
-   "likes24": 1,
-   "views_now": 1,
-   "likes_now": 1,
-   "age_h": 151.0
-  },
-  {
-   "id": "tuC3lDUYUH4",
-   "system": "mindlore",
-   "title": "Why Stress Makes Your Body Freeze \ud83e\uddca",
-   "published": "2026-12-14T23:03:39+00:00",
-   "style": "",
-   "views24": 448,
-   "likes24": 6,
-   "views_now": 493,
-   "likes_now": 6,
-   "age_h": 152.0
-  },
-  {
-   "id": "IQWDAKYzfV8",
-   "system": "howitticks",
-   "title": "Why a Tiny Ball Locks Your Seatbelt \u2699\ufe0f",
-   "published": "2026-12-14T18:31:32+00:00",
-   "style": "3D",
-   "views24": 1177,
-   "likes24": 37,
-   "views_now": 1313,
-   "likes_now": 41,
-   "age_h": 156.5
-  },
-  {
-   "id": "JRQqIm2kxkM",
-   "system": "mindlore",
-   "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
-   "published": "2026-12-14T18:06:51+00:00",
-   "style": "",
-   "views24": 94,
-   "likes24": 0,
-   "views_now": 108,
-   "likes_now": 0,
-   "age_h": 156.9
-  },
-  {
-   "id": "RvjEVFN-7Io",
-   "system": "shelfmade",
-   "title": "Why We Overvalue Things We Own \ud83d\ude32",
-   "published": "2026-12-14T18:06:30+00:00",
-   "style": "",
-   "views24": 0,
-   "likes24": 0,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 156.9
+   "age_h": 143.2
   }
  ]
 }
