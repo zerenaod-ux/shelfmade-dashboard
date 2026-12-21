@@ -936,11 +936,11 @@ function loadToday(){
     var tp=scanFeed();
     if(tp){var sl=el('div','');c.appendChild(sl);
       fetch('https://ntfy.sh/'+tp+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
-        var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),seen={},st=[];
+        var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),seen={},st=[],ea=[];
         t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var j=JSON.parse(o.message);if(!j.v3||j.day!==et)return;
-          (j.rows||[]).forEach(function(x){var k=x.s+x.t;if(seen[k])return;seen[k]=1;if(x.g==='S')st.push(x.s)})}catch(e){}});
+          (j.rows||[]).forEach(function(x){var k=x.s+x.t;if(seen[k])return;seen[k]=1;if(x.g==='S')st.push(x.s);if(x.g==='E')ea.push(x.s)})}catch(e){}});
         var n3=Object.keys(seen).length;sl.textContent='';var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
-        r.appendChild(el('b','',st.length?'★':'○'));r.appendChild(el('span','',n3?('Scanner: '+n3+' alarm'+(n3>1?'s':'')+' graded today'+(st.length?', STRONG: '+st.join(', '):', none STRONG yet')+'.'):'Scanner: no graded alarms yet today.'));
+        r.appendChild(el('b','',(st.length||ea.length)?'★':'○'));r.appendChild(el('span','',n3?('Scanner: '+n3+' alarm'+(n3>1?'s':'')+' graded today'+(ea.length?', EARLY: '+ea.join(', '):'')+(st.length?', STRONG (late confirm): '+st.join(', '):', none STRONG yet')+'.'):'Scanner: no graded alarms yet today.'));
         var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab('scanner')};r.appendChild(b);sl.appendChild(r)}).catch(function(){})}
     box.appendChild(c)});
 }
@@ -1390,7 +1390,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='S',SCAN_V3OPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1432,13 +1432,16 @@ function loadScanner(){
 // show in a first look in my app". One card, at the very top of the Scanner tab, holding ONLY today's STRONG
 // alarms. Big type, the reason in plain words, biggest mover first, RUNNER ones marked gold. Everything else
 // stays below, unchanged. Heads-up rows are left out on purpose: they are not alarms and do not ring.
-var V3LAB={up13:'Up 13%+',newhigh:'New high of day',headsup:'Heads-up first',sweetclimb:'Climb setup',down:'Down on the day',openburst:'Opening-minute burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'};
+var V3LAB={quietpop:'Quiet wake-up near the day high',up13:'Up 13%+',newhigh:'New high of day',headsup:'Heads-up first',sweetclimb:'Climb setup',down:'Down on the day',openburst:'Opening-minute burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'};
 var V3BAD={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
 function renderFocus(host){
   var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
   var isToday=SCAN_V3&&SCAN_V3.day===etToday;
   var rows=(isToday&&SCAN_V3.rows)||[];
   // STRONG alarms only. Not heads-ups (x.e), because those never ring and win far less often.
+  // 2026-12-21 owner's yes: V3 has a new grade EARLY (letter E) = his quiet wake-up, graded BEFORE the run. It rings
+  // like STRONG, so it shows here first. STRONG is now the late confirm (the stock already ran).
+  var early=rows.filter(function(x){return x.g==='E'&&!x.e}).sort(function(a,b){return a.t<b.t?1:(a.t>b.t?-1:0)});
   var strong=rows.filter(function(x){return x.g==='S'&&!x.e});
   // NEWEST first. 2026-12-17: sorting by size was wrong for live trading. WIMI showed only +23% at its alarm
   // and then ran +376%, so the gain at alarm time does not tell you which one matters. What matters is which
@@ -1449,12 +1452,13 @@ function renderFocus(host){
   // and it separated on every one of the three days. Shown as a top tier, still newest-first within it.
   function isPrime(x){return x.hi!=null&&x.hi>=5}
   strong=strong.filter(isPrime).concat(strong.filter(function(x){return !isPrime(x)}));
+  var nStrong=strong.length;strong=early.concat(strong);
   var c=el('div','fx-card'+(strong.length?'':' fx-none'));
   var t=el('p','fx-ttl');t.appendChild(el('b','','\u2605 Look at these first'));
-  t.appendChild(el('span','',strong.length?(strong.length+' strong today'):'nothing strong yet'));
+  t.appendChild(el('span','',strong.length?(early.length+' early, '+nStrong+' strong (late confirm) today'):'nothing early or strong yet'));
   c.appendChild(t);
   if(!strong.length){
-    c.appendChild(el('p','fx-why',isToday?'No strong alarm yet today. Anything weaker is below, and is usually a skip.':'No grades yet today. They start arriving at 3 AM your time.'));
+    c.appendChild(el('p','fx-why',isToday?'No early or strong alarm yet today. Anything weaker is below, and is usually a skip.':'No grades yet today. They start arriving at 3 AM your time.'));
     host.appendChild(c);return}
   strong.slice(0,6).forEach(function(x){
     var b=el('button','fx-big'+(isPrime(x)?' fx-prime':'')+(x.run?' fx-run':''));b.type='button';
@@ -1463,30 +1467,35 @@ function renderFocus(host){
     if(x.up!=null)top.appendChild(el('span','fx-up',(x.up>0?'+':'')+x.up+'%'));
     top.appendChild(el('span','fx-when',ctTime(x.t)));
     b.appendChild(top);
-    if(isPrime(x))b.appendChild(el('span','fx-tag fx-prime-tag','\u2714 CLEARS THE DAY HIGH BY '+x.hi+'%'));
+    if(x.g==='E')b.appendChild(el('span','fx-tag fx-gold','EARLY: quiet wake-up, before the run'));
+    if(x.g!=='E'&&isPrime(x))b.appendChild(el('span','fx-tag fx-prime-tag','\u2714 CLEARS THE DAY HIGH BY '+x.hi+'%'));
     if(x.run)b.appendChild(el('span','fx-tag fx-gold','\u2605 BIG RUN profile'));
     (x.m||[]).forEach(function(k){b.appendChild(el('span','fx-tag'+(V3BAD[k]?' fx-warn':''),(V3BAD[k]?'! ':'+ ')+(V3LAB[k]||k)))});
-    b.appendChild(el('p','fx-why',isPrime(x)
+    b.appendChild(el('p','fx-why',x.g==='E'
+      ? 'Quiet stock, first pop, not down on the day, within 3% of the day\u2019s high. Dec 14-21: 37 of 63 reached +10% and 27 held; it lost on 2 days of 5. A quick +10%, not a proven long hold. Set your stop.'
+      : isPrime(x)
       ? 'Clears the day\u2019s earlier high by 5%+. Over Dec 15-17 these held 90% of the time (20 of 22); strongs under 5% held 28%. Still set your stop.'
       : (x.run ? 'Matches the profile that ran 50%+ most often. Still set your stop.'
-               : 'Two or more good signs and no killer warning. It is NOT clearing the day\u2019s earlier high by 5%, and those held 28% over Dec 15-17.')));
+               : 'LATE CONFIRM: the stock already ran. Two or more good signs and no killer warning. It is NOT clearing the day\u2019s earlier high by 5%, and those held 28% over Dec 15-17.')));
     b.onclick=function(){window.open('https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US','_blank','noopener')};
     c.appendChild(b)});
-  if(strong.length>6)c.appendChild(el('p','fx-hint','+'+(strong.length-6)+' more strong today, in the list below.'));
+  if(strong.length>6)c.appendChild(el('p','fx-hint','+'+(strong.length-6)+' more early or strong today, in the list below.'));
   c.appendChild(el('p','fx-hint','Tap one to open its chart. Everything weaker is below.'));
   host.appendChild(c)}
   // 2026-12-15 owner: Scanner V3 section (grades on top of V2's alarms; marks only, nothing hidden)
-function renderV3(host,d){var c=el('div','card hu-card'+(SCAN_V3TAB==='S'?' hu-card-good':''));var hd=el('div','hu-head');hd.appendChild(el('b','','\u2605 Scanner V3 grades (test)'));
+function renderV3(host,d){var c=el('div','card hu-card'+((SCAN_V3TAB==='S'||SCAN_V3TAB==='E')?' hu-card-good':''));var hd=el('div','hu-head');hd.appendChild(el('b','','\u2605 Scanner V3 grades (test)'));
     var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),isToday=SCAN_V3&&SCAN_V3.day===etToday;   // 2026-12-16 owner saw yesterday's grades: show today only
     var rows=(isToday&&SCAN_V3.rows)||[],cnt=function(g){return rows.filter(function(x){return x.g===g}).length};
-    hd.appendChild(el('span','hu-count',String(cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(host,d)};hd.appendChild(tg);c.appendChild(hd);
+    hd.appendChild(el('span','hu-count',String(cnt('E')+cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(host,d)};hd.appendChild(tg);c.appendChild(hd);
     if(SCAN_V3OPEN){
-      c.appendChild(el('p','sc-rule','STRONG = 2+ good signs and no killer warning. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT, the whole session. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
-      var tb=el('p','');[['S','Strong'],['C','Check'],['W','Weak']].forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+cnt(p[0]));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(host,d)};tb.appendChild(b)});c.appendChild(tb);
+      c.appendChild(el('p','sc-rule','EARLY = quiet wake-up, before the run (a burst, not down on the day, within 3% of the day high). STRONG = late confirm: the stock already ran, quick +10%, do not hold. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
+      // 2026-12-21: a grade letter this card does not know (E was new today) must never hide rows again: it gets an Other tab. H = heads-up rows, shown on the V3 page only.
+      var V3KNOWN={E:1,S:1,C:1,W:1,H:1},nOther=rows.filter(function(x){return !V3KNOWN[x.g]}).length;
+      var tb=el('p','');[['E','Early'],['S','Strong (late confirm)'],['C','Check'],['W','Weak']].concat(nOther?[['O','Other']]:[]).forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+(p[0]==='O'?nOther:cnt(p[0])));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(host,d)};tb.appendChild(b)});c.appendChild(tb);
       var L=V3LAB,bad=V3BAD;
-      var shown=rows.filter(function(x){return x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
+      var shown=rows.filter(function(x){return SCAN_V3TAB==='O'?!V3KNOWN[x.g]:x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
       if(!shown.length)c.appendChild(el('p','muted',isToday?'None in this group today.':('No V3 grades yet today'+(SCAN_V3&&SCAN_V3.day?' (last ones were from '+SCAN_V3.day.slice(5).replace('-','/')+')':'')+'. They arrive from 3 AM CT while V3 runs on the Mac.')));
-      shown.forEach(function(x){var r=el('div','hu-row'+(x.g==='S'?' hu-good':''));var lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.up!=null)lf.appendChild(el('span','hu-px',(x.up>0?'+':'')+x.up+'%'));r.appendChild(lf);
+      shown.forEach(function(x){var r=el('div','hu-row'+((x.g==='S'||x.g==='E')?' hu-good':''));var lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.up!=null)lf.appendChild(el('span','hu-px',(x.up>0?'+':'')+x.up+'%'));r.appendChild(lf);
         var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));(x.m||[]).forEach(function(k){md.appendChild(el('span','sc-tag'+(bad[k]?'':' sc-ok'),(bad[k]?'! ':'+ ')+(L[k]||k)))});r.appendChild(md);
         var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';r.appendChild(ch);c.appendChild(r)});
     }
