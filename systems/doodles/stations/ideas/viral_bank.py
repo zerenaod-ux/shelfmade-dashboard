@@ -89,13 +89,21 @@ def trusted_families(radar=None):
     return [f for f, v in (radar.get('families') or {}).items() if f in STORYBOOK_FAMILIES and int(v.get('videos') or 0) >= OWN_VIEWS_AFTER]
 
 
+# REMAKES: how many times a story may be built. Self-review rule (owner): below 10/10, fix and remake. v-keys build
+# 20261220-2d88 (run 50726070750, 2026-12-21 00:10 AM CT) scored 7/10 on self-review: the fridge reveal, the keys in
+# Mia's hand, the empty shelf and the milk in the pocket did not show (fridge off frame; Mia drawn in Leo's jacket).
+# Acts rewritten 2026-12-21; v-keys is built once more.
+REMAKES = {'v-keys': 2}
+
+
 def next_story(hist_days):
-    """The next unused hand-written viral-pattern story (viral_stories.STORIES), or None."""
+    """The next hand-written viral-pattern story (viral_stories.STORIES) still to build, or None."""
     import importlib, sys
+    from collections import Counter
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     vs = importlib.import_module('viral_stories')
-    used = {d.get('bank') for d in hist_days} | {d.get('viral') for d in hist_days}
-    return next((s for s in vs.STORIES if s['id'] not in used), None)
+    n = Counter(d.get('viral') or d.get('bank') for d in hist_days)
+    return next((s for s in vs.STORIES if n[s['id']] < REMAKES.get(s['id'], 1)), None)
 
 
 def next_idea(hist_days):

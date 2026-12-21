@@ -22,8 +22,9 @@ D = 'Drawers open, apples scattered on the counter.'
 STORIES = [
     # Pattern P1 "the search for a lost thing goes wrong" (source: 11.7M-view kids animation Short, see viral_bank.PATTERNS)
     S('v-keys', 'He Found His Keys. Then Checked His Pocket \U0001F511 | Leo & Mia', 'a small home kitchen', 'brown leather jacket', 'black turtleneck',
-      'A small bright apartment kitchen with a white fridge on the left, a counter with closed drawers and a fruit bowl full of red apples. '
-      'Leo and Mia stand side by side facing the camera, waist-up. Leo wears his jacket open. Mia holds a coffee mug.',
+      'A small bright apartment kitchen. A tall white fridge with a CLOSED door stands in the middle of the back wall, fully visible between and behind '
+      'Leo and Mia. Beside them is a counter with closed drawers and a fruit bowl full of red apples. Leo and Mia stand side by side facing the camera, '
+      'waist-up. Leo wears his brown jacket open. Mia wears a black turtleneck and holds a coffee mug.',
       'He was late. The keys were somewhere. So was the milk.\nWhere is the strangest place you found your keys?\n#AnimationDoodles #LeoAndMia #Shorts #Funny #Relatable',
       [('Leo was late. Very late.', None, 'push'),
        ('Only one problem. His car keys.', 'Leo pats his jacket pockets with both hands, panicked wide eyes. Mia sips from her coffee mug calmly.', 'pushleo'),
@@ -36,16 +37,16 @@ STORIES = [
        ('He checked the sink. And the trash.', 'Leo leans deep into the open trash bin with only his legs and back showing. ' + D + ' Mia sips coffee, unimpressed.', 'pull'),
        ('He checked under the fruit bowl.', 'Leo lifts the empty fruit bowl and squints under it. ' + D + ' Mia sips coffee.', 'still'),
        ('Then inside an apple. Somehow.', 'Leo holds a red apple up to one eye, inspecting it like a detective. ' + D + ' Mia covers her face with her free hand.', 'pushleo'),
-       ('Mia opened the fridge.', 'The white fridge door is open with cold light glowing out. Mia stands by it holding her mug. Leo turns to look, holding the apple. ' + D, 'pushmia'),
-       ('There they were. Next to the butter.', 'Mia holds up a ring of car keys from the open fridge, eyebrows raised. Leo has dropped the apple, jaw open. ' + D, 'push'),
-       ('Leo had never been so happy to be wrong.', 'Leo hugs the car keys to his chest with tears of joy. Mia raises her mug in a small toast. The fridge door is open. ' + D, 'faces'),
-       ('Cold keys. Very cold.', 'Leo holds the frosty car keys and shivers dramatically with chattering teeth. Mia smirks with her mug; the fridge door is open. ' + D, 'pushleo'),
-       ('Then Leo had a thought.', 'Leo frowns at the keys in his hand, one finger raised, thinking hard. Mia sips coffee. The fridge door is open. ' + D, 'still'),
-       ('If the keys were in the fridge...', 'Leo slowly turns to look into the open fridge, worried. Mia slowly turns to look at Leo. ' + D, 'faces'),
-       ('...where was the milk?', 'Leo and Mia both stare at an empty space on the open fridge shelf. ' + D, 'push'),
-       ('Mia looked at his jacket.', 'Mia narrows her eyes at a big lumpy bulge in Leo\'s jacket pocket. Leo looks down at his own pocket. The fridge door is open. ' + D, 'pushmia'),
-       ('A whole carton of milk.', 'Leo pulls a white milk carton out of his jacket pocket, wide-eyed, the car keys in his other hand. Mia chokes on her coffee. ' + D, 'push'),
-       ('Warm milk. Very warm.', 'Leo holds the milk carton at arm\'s length with a disgusted face, the car keys in his other hand. Mia laughs, holding her mug. ' + D, 'faces'),
+       ('Mia opened the fridge.', 'The tall white fridge behind them now stands WIDE OPEN, its door swung out and its lit shelves showing butter and eggs. Mia, in her black turtleneck, holds the fridge door handle with one hand and her coffee mug with the other. Leo, in his brown jacket, turns to look. ' + D, 'pull'),
+       ('There they were. Next to the butter.', 'The tall white fridge behind them stands wide open with lit shelves. Mia, in her black turtleneck, holds up a ring of car keys in her raised hand, eyebrows raised. Leo, in his brown jacket, stares at the keys with his jaw dropped. ' + D, 'still'),
+       ('Leo had never been so happy to be wrong.', 'Leo, in his brown jacket, hugs the car keys to his chest with happy tears in his eyes. Mia raises her coffee mug in a small toast. The fridge behind them stands wide open. ' + D, 'faces'),
+       ('Cold keys. Very cold.', 'Leo holds the car keys at arm\'s length, the keys white with frost, and hugs himself with his other arm, shivering. Mia smirks, holding her mug. The fridge behind them stands wide open. ' + D, 'pushleo'),
+       ('Then Leo had a thought.', 'Leo frowns at the frosty keys in his hand, one finger raised, thinking hard. Mia sips coffee. The fridge behind them stands wide open. ' + D, 'still'),
+       ('If the keys were in the fridge...', 'Leo and Mia both turn their heads to look back at the wide open fridge behind them. ' + D, 'pull'),
+       ('...where was the milk?', 'The wide open fridge behind them has one completely EMPTY lit shelf in the middle. Leo and Mia stare at the empty shelf, worried. ' + D, 'still'),
+       ('Mia pointed at his jacket.', 'The top of a white milk carton sticks out of Leo\'s brown jacket pocket. Mia points at it with one finger, eyebrows raised. Leo looks down at his own pocket, surprised. The fridge behind them stands wide open. ' + D, 'pushmia'),
+       ('A whole carton of milk.', 'Leo pulls a white milk carton out of his brown jacket pocket, wide-eyed, the car keys in his other hand. Mia covers her mouth, laughing, holding her mug. The fridge behind them stands wide open. ' + D, 'push'),
+       ('Warm milk. Very warm.', 'Leo holds the milk carton at arm\'s length with a disgusted face, the car keys in his other hand. Mia laughs, holding her mug. The fridge behind them stands wide open. ' + D, 'faces'),
        ('And now he was even later.', 'Both stand side by side facing the camera with flat faces: Leo holds the milk carton and the car keys, Mia holds her mug. The fridge door is open. ' + D, 'pull')]),
 
     # Pattern P2 "can't decide on a simple choice" (source: 10.3M-view kids animation Short)
@@ -82,7 +83,7 @@ STORIES = [
     # Pattern P3 "the calm friend in the middle of chaos", with a role swap twist (source: 8.1M-view Short)
     S('v-spider', 'Mia Fears Nothing. Almost Nothing \U0001F577\uFE0F | Leo & Mia', 'a living room sofa', 'blue pajamas', 'teal sweater and jeans',
       'A cozy living room in the evening. Leo and Mia sit side by side on a sofa facing the camera, with a window behind the sofa. Mia reads an open book. '
-      'An empty drinking glass stands on a small table beside Mia. A small black spider sits on the sofa armrest next to Leo.',
+      'An empty drinking glass stands on a small table beside Mia. A black spider the size of a cookie, clearly visible, sits on the sofa armrest next to Leo.',
       'One of them is scared of spiders. The other is scared of something much smaller.\nWhich one are you?\n#AnimationDoodles #LeoAndMia #Shorts #Funny #Spider',
       [('Quiet evening. Then Leo saw it.', None, 'push'),
        ('A spider. On his armrest.', 'Leo stares at the small black spider on the armrest next to him, frozen with huge eyes. Mia reads her book calmly.', 'pushleo'),
@@ -98,7 +99,7 @@ STORIES = [
        ('Back to her book. Ten seconds.', 'Mia sits reading her book again, calm, the empty glass back on the small table and the window open. Leo still stands on the sofa holding his pillow, staring at her.', 'faces'),
        ('"You fear nothing," Leo said.', 'Leo sits beside Mia holding the pillow and bows his head to her with deep respect. Mia shrugs with a small proud smile, reading. The window is open.', 'pushleo'),
        ('Mia agreed. She fears nothing.', 'Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open.', 'pushmia'),
-       ('Then something landed on her book.', 'A tiny red ladybug sits on the open page of Mia\'s book. Mia stares at it, frozen. Leo has not noticed. The window is open.', 'push'),
+       ('Then something landed on her book.', 'A round red ladybug with black spots, the size of a coin and clearly visible, sits on the open page of Mia\'s book. Mia stares at it, frozen. Leo has not noticed. The window is open.', 'push'),
        ('A ladybug. A tiny, friendly ladybug.', 'Mia stares at the tiny red ladybug on her open book with huge eyes and her mouth open in silent horror. Leo glances over. The window is open.', 'pushmia'),
        ('Mia screamed.', 'Mia throws her book into the air and screams with her mouth wide open and her hands up. Leo leans back, startled. The window is open.', 'faces'),
        ('Mia climbed the sofa.', 'Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open.', 'pull'),

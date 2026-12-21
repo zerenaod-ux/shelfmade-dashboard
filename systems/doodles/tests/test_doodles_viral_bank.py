@@ -18,8 +18,11 @@ def test_switch_rule():
 
 def test_next_story_skips_used():
     assert vb.next_story([])['id'] == 'v-keys'
-    assert vb.next_story([{'bank': 'v-keys', 'viral': 'v-keys'}])['id'] == 'v-donut'
-    assert vb.next_story([{'viral': s['id']} for s in vs.STORIES]) is None
+    once = [{'bank': 'v-keys', 'viral': 'v-keys'}]
+    assert vb.next_story(once)['id'] == ('v-keys' if vb.REMAKES.get('v-keys', 1) > 1 else 'v-donut')
+    assert vb.next_story(once * vb.REMAKES.get('v-keys', 1))['id'] == 'v-donut'
+    done = [{'viral': s['id']} for s in vs.STORIES for _ in range(vb.REMAKES.get(s['id'], 1))]
+    assert vb.next_story(done) is None
     assert vb.next_idea([])['id'] == vb.IDEAS[0]['id']
 
 
