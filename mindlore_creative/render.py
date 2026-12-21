@@ -933,15 +933,15 @@ def _kit_brain(ctx, t, t0, cx, cy):
 def _kit_memory(ctx, t, t0, cx, cy):
     hx, hy = cx - 120, cy
     p = prog(t, t0 + 0.2, 0.7)
-    stroke(ctx, circle_pts(hx, hy, 190, 64), CYAN, 9, 1, p); fill_poly(ctx, circle_pts(hx, hy, 190, 64), CYAN, 0.1 * p)
-    brain(ctx, hx, hy + 10, 0.5, p, MAG)   # 2026-12-20: the head reads as a mind, not an empty ring
+    stroke(ctx, circle_pts(hx, hy, 230, 64), CYAN, 9, 1, p); fill_poly(ctx, circle_pts(hx, hy, 230, 64), CYAN, 0.1 * p)
+    brain(ctx, hx, hy + 10, 0.62, p, MAG)   # 2026-12-20: the head reads as a mind, not an empty ring
     for k in range(5):   # cards fly in one by one; four fade inside, the third stays lit
-        tk = t0 + 0.6 + k * 0.55; q = prog(t, tk, 0.6)
+        tk = t0 + 0.3 + k * 0.35; q = prog(t, tk, 0.5)   # 2026-12-20: faster, so the one kept memory glows within about 2.5 s (the scene can be short)
         if q <= 0: continue
         x = cx + 330 - (cx + 330 - hx) * smooth(q); y = cy - 260 + k * 110 - (cy - 260 + k * 110 - hy) * smooth(q)
-        keep = k == 2; fade = 1.0 if keep else 1 - prog(t, tk + 0.9, 0.9)
+        keep = k == 2; fade = 1.0 if keep else 1 - prog(t, tk + 0.6, 0.6)
         if fade <= 0: continue
-        grow = 1 + 0.5 * prog(t, tk + 0.9, 0.6) if keep else 1.0   # the one memory that stays grows as the others fade
+        grow = 1 + 0.5 * prog(t, tk + 0.6, 0.5) if keep else 1.0   # the one memory that stays grows as the others fade
         w_, h_ = 120 * grow, 80 * grow; col = YEL if keep else WHITE
         _rrect(ctx, x - w_ / 2, y - h_ / 2, w_, h_, 14); rgba(ctx, (0.1, 0.08, 0.24), 0.9 * fade); ctx.fill_preserve()
         rgba(ctx, col, fade); ctx.set_line_width(6); ctx.stroke()
