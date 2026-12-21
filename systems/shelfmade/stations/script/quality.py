@@ -333,8 +333,8 @@ TRANSITION_START = re.compile(r"^(now\s+)?(step|walk|come|follow|let'?s|lets|ope
 def transition(say):
     s = str(say or '').strip()
     if any(ch.isdigit() for ch in s): return False
-    if len(s.split()) <= 7 and re.search(r'\b(door|doors|room|hallway|gate|corridor)\b', s, re.I) and TRANSITION_START.search(s):
-        return True   # "Open the heavy wooden door." (50707676149): adjectives are not teaching
+    if re.search(r'\b(door|doors|room|hallway|gate|corridor|doorway|staircase|stairs)\b', s, re.I) and TRANSITION_START.search(s):
+        return True   # "Open the heavy wooden door." (50707676149), "Step through this heavy courtroom door to see what happened." (50715623669): a walk through a door teaches nothing, whatever its adjectives
     if not (TRANSITION_START.search(s) or re.search(r'\b(this|the|next|secret) (door|room)\b', s, re.I)): return False
     left = [w for w in content(s) if w.lower() not in TRANSITION_WORDS]
     return len(left) < 2
@@ -385,7 +385,19 @@ def _supported(label, room_text):
     return False
 
 
+# 2026-12-20 ~9 PM CT: series test 50715623669 replaced a 'Wise Owl', an 'Ego' and a 'Book' all with "Nothing" (a circle):
+# abstract words make empty pictures, and one picture three times reads as a mistake. They are never picked, and no
+# replacement picture is used twice in one Short.
+ABSTRACT = set('nothing something everything anything life today now way thing things alive real fast right truth fact idea ideas '
+               'moment day days time times part start end level'.split())
+
+
 def match_labels(script, changed):
+    used = set()
+    for p in script.get('panels') or []:
+        for s in p.get('sentences') or []:
+            it = s.get('item')
+            if isinstance(it, dict) and str(it.get('name') or '').startswith('emoji:'): used.add(it['name'])
     for i, p in enumerate(script.get('panels') or []):
         ss = p.get('sentences') or []
         room = ' '.join(str(s.get('say') or '') for s in ss)
@@ -406,14 +418,14 @@ def match_labels(script, changed):
                 if ch:
                     changed.append({'check': 'drawing', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'emoji:' + ch})
                     it['name'] = 'emoji:' + ch; continue
-            pick = next((w for w in content(s.get('say')) if _emoji_for(w)), None)
+            pick = next((w for w in content(s.get('say')) if w.lower() not in ABSTRACT and _emoji_for(w) and 'emoji:' + _emoji_for(w) not in used), None)
             if not pick:   # no picture that the words support: the label is written as a sticky note instead of a wrong drawing
                 txt = it['label'] if label_ok else (content(s.get('say')) or [it['label']])[-1]
                 changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'note: ' + str(txt).title()})
                 s['item'] = {'kind': 'text', 'text': str(txt).title()[:14], 'anchor': it.get('anchor')}; continue
             ch = _emoji_for(pick)
             changed.append({'check': 'label', 'room': i + 1, 'was': it['label'], 'now': pick.title(), 'icon': 'emoji:' + ch})
-            it['label'] = pick.title(); it['name'] = 'emoji:' + ch
+            it['label'] = pick.title(); it['name'] = 'emoji:' + ch; used.add('emoji:' + ch)
             if it.get('anchor') is not None: it['anchor'] = pick
 
 
