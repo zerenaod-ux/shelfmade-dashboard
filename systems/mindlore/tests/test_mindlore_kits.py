@@ -18,8 +18,9 @@ def test_kit_words():
     assert r.kit_for('Your brain keeps the loop') == 'brain'   # 'loop' no longer calls habit once habit is used
 
 
-def test_switch_default_off(monkeypatch):
+def test_switch_daily_on(monkeypatch):   # 2026-12-20: on for daily builds after self-review 10/10 (rules.yml)
     import plan
     monkeypatch.delenv('ML_KITS', raising=False)
-    assert plan.kits_on() is False                   # rules.yml motion_kits: off until reviewed
+    assert plan.kits_on() is True                    # rules.yml motion_kits: on since 2026-12-20 6:50 PM CT
+    monkeypatch.setenv('ML_KITS', '0'); assert plan.kits_on() is False
     monkeypatch.setenv('ML_KITS', '1'); assert plan.kits_on() is True
