@@ -109,10 +109,23 @@ def main(script, out, assets=None):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     assets = Path(assets or out); assets.mkdir(parents=True, exist_ok=True)
     engine = ENGINE
+    # 2026-12-20 6:23 PM CT owner: every How It Ticks film opens like our viral Shorts (the surprising thing at once),
+    # never with a question opener; card #176 (fridge door) reached him opening "Why does a fridge door stay shut?".
+    import re as _re
+    first = BEATS[0][1] if BEATS else ''
+    if _re.match(r"^\s*(why|how|what|did|do|does|is|are|can|could|would|ever|have)\b", first, _re.I) and not sc.get('style_test') \
+            and not str(sc.get('topic', '')).startswith('stage_'):
+        sys.exit('OPENING RULE: the first line opens with a question ("%s"). Rewrite it to say the surprising thing at once.' % first[:70])
     if engine == 'edge':
-        try: edge_say('Okay.')
-        except Exception as e:
-            print('ANDREW VOICE FAILED, using the parked Bella voice for this film:', str(e)[:200], flush=True); engine = 'kokoro'
+        last = None
+        for a in range(4):   # 2026-12-20: always Andrew. A passing Microsoft hiccup must not turn a film into Bella.
+            try: edge_say('Okay.'); last = None; break
+            except Exception as e: last = e; time.sleep(20 * (a + 1))
+        if last is not None:
+            if os.environ.get('HT3D_ALLOW_BELLA') == '1':
+                print('ANDREW VOICE FAILED, using the parked Bella voice because HT3D_ALLOW_BELLA=1:', str(last)[:200], flush=True); engine = 'kokoro'
+            else:
+                sys.exit('ANDREW VOICE FAILED after 4 tries (%s). Not falling back to Bella (owner 2026-12-20: always Andrew); run again later.' % str(last)[:160])
     K = {}
     def speak(text):
         if engine == 'edge': return edge_say(text), 24000
@@ -147,7 +160,7 @@ def main(script, out, assets=None):
         parts += [audio, np.zeros(int((end - t - dur) * sr), np.float32)]
         t = end
     sf.write(out / "voice.wav", brighten(np.concatenate(parts).astype(np.float32), sr), sr)
-    (out / "timeline.json").write_text(json.dumps({"topic": sc.get("topic"), "title": TITLE, "fps": 24, "seconds": round(t, 3), "beats": beats}, indent=1))
+    (out / "timeline.json").write_text(json.dumps({"topic": sc.get("topic"), "title": TITLE, "fps": 24, "seconds": round(t, 3), "voice_engine": engine, "beats": beats}, indent=1))
     print(f"VOICE {t:.1f} s, {sum(len(s.split()) for _, s in BEATS)} words")
 
 

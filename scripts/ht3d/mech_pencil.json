@@ -5,7 +5,7 @@
  "beats": [
   {
    "action": "tube",
-   "say": "How does a skinny metal tube stop pencil lead from sliding up?"
+   "say": "Press hard, and this thin lead never slides back in. Start with a skinny metal tube."
   },
   {
    "action": "fail_slide",
@@ -54,5 +54,10 @@
   "new_judge_score": 8,
   "judge": "sys-howitticks-lab run 50631219215 (Gemini flash, 1 to 10, report only)",
   "compare_later": "read this film's YouTube stayed-to-watch percent after 3 days and compare with films whose first line was not changed (pen 52.9, leash 50.6, gate 41.4, window 37.1, deadbolt 31.8, egg timer 30.8, toaster 6.8; read 2026-12-19)"
+ },
+ "opening_rule_2026_12_20": {
+  "old_first_line": "How does a skinny metal tube stop pencil lead from sliding up?",
+  "new_first_line": "Press hard, and this thin lead never slides back in. Start with a skinny metal tube.",
+  "why": "owner 6:23 PM CT Dec 20: every How It Ticks film opens like our viral Shorts, saying the surprising thing at once, never a question opener; leaving map Dec 20: viewers left during question hooks (gate arm at 12%, power window at 10%, audienceWatchRatio)"
  }
 }
