@@ -1,12 +1,12 @@
 {
- "at": "2026-12-21T18:44Z",
+ "at": "2026-12-21T19:05Z",
  "actions": [
   {
-   "at": "2026-12-21T18:44Z",
-   "kind": "rerun",
+   "at": "2026-12-21T19:05Z",
+   "kind": "doctor",
    "workflow": "care-drill",
    "run": 50870422600,
-   "what": "failed: re-ran its failed jobs once (ok)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
  "plain": "1 things handled"
