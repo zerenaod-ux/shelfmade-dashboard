@@ -38,3 +38,12 @@ def test_no_abstract_or_repeated_replacement_picture():
     assert all('⭕' not in str(n) for n in names)
     pics = [n for n in names if str(n).startswith('emoji:')]
     assert len(pics) == len(set(pics))
+
+
+def test_duplicate_room_title_renamed():
+    s = {'title': 'Mill: Defend Free Speech', 'panels': [
+        {'title': 'The Free Speech', 'sentences': [{'say': 'Defend free speech every day.'}]},
+        {'title': 'The Free Speech', 'sentences': [{'say': 'The banned opinion might contain truth about free speech and arguments.'}]}]}
+    ch = []
+    quality.fix_room_titles(s, ch)
+    assert s['panels'][0]['title'].lower() != s['panels'][1]['title'].lower()

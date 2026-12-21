@@ -84,7 +84,7 @@ def fix_room_titles(script, changed, ask=None):
         t = p.get('title') or ''
         tw = [stem(w) for w in words(t) if w.lower() not in FILLER_ROOM]
         body = set(stem(w) for w in _room_words(p))
-        if tw and any(x in body for x in tw): continue          # the title names something the room says: fine
+        if tw and any(x in body for x in tw) and t.lower() not in [x.lower() for x in titles[:i]]: continue   # names something the room says, and no earlier room has it (50716248513 had 'The Free Speech' twice)
         new = None
         if ask:   # 2026-12-20 ~7:25 PM CT: the label rule gave 'The Pencil' for a room about letting go (run 50705381664)
             try:
@@ -414,13 +414,15 @@ def match_labels(script, changed):
             if label_ok and draw_ok: continue
             if label_ok:
                 lw = [w.lower() for w in words(it['label'])]
-                ch = next((_emoji_for(w) for w in reversed(lw) if _emoji_for(w)), None)
+                ch = next((_emoji_for(w) for w in reversed(lw) if _emoji_for(w) and 'emoji:' + _emoji_for(w) not in used), None)
                 if ch:
+                    used.add('emoji:' + ch)
                     changed.append({'check': 'drawing', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'emoji:' + ch})
                     it['name'] = 'emoji:' + ch; continue
             pick = next((w for w in content(s.get('say')) if w.lower() not in ABSTRACT and _emoji_for(w) and 'emoji:' + _emoji_for(w) not in used), None)
             if not pick:   # no picture that the words support: the label is written as a sticky note instead of a wrong drawing
-                txt = it['label'] if label_ok else (content(s.get('say')) or [it['label']])[-1]
+                _cw = [w for w in (content(s.get('say')) or []) if w.lower() not in ABSTRACT and len(w) > 3]
+                txt = it['label'] if label_ok else (_cw or [it['label']])[-1]   # 2026-12-20: a note read 'Out' (50716248513)
                 changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'note: ' + str(txt).title()})
                 s['item'] = {'kind': 'text', 'text': str(txt).title()[:14], 'anchor': it.get('anchor')}; continue
             ch = _emoji_for(pick)
