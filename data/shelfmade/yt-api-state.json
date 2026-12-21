@@ -233,18 +233,16 @@
    }
   },
   "gh705-youtube": {
-   "video": "GX5OvbqZMuw",
+   "video": "UrcGYsKHtQI",
    "due": "2026-12-29T03:00:00.000Z",
-   "title": "Schopenhauer: Desire Fuels Suffering \ud83c\udf00",
+   "title": "Schopenhauer: Desire Drives Suffering \u26a1",
    "by": "youtube-api",
-   "lufs_before": -14.2,
-   "lufs_after": -14.2,
-   "cover": {
-    "hash": "ad0ed033ce71ea0e",
-    "distance": 20,
-    "note": "frame at 21.9 s",
-    "youtube_shows_distance": 0
-   }
+   "voice": "andrew",
+   "from_release": "wbtest-shorts-wb-50681526361-short1",
+   "lufs_before": -14.4,
+   "lufs_after": -14.4,
+   "replaces": "GX5OvbqZMuw",
+   "swapped_at": "2026-12-21T08:47:25Z"
   },
   "gh717-youtube": {
    "video": "VhjEXBDgdbM",
@@ -655,6 +653,24 @@
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "hold_confirmed": true,
    "why": "2026-12-20: replaced by the Andrew-voice upload 8SgPN-5bJUY (owner: Bella not interesting, back to Andrew)"
+  },
+  "gh705-youtube@GX5OvbqZMuw": {
+   "video": "GX5OvbqZMuw",
+   "title": "Schopenhauer: Desire Fuels Suffering \ud83c\udf00",
+   "by": "youtube-api",
+   "lufs_before": -14.2,
+   "lufs_after": -14.2,
+   "cover": {
+    "hash": "ad0ed033ce71ea0e",
+    "distance": 20,
+    "note": "frame at 21.9 s",
+    "youtube_shows_distance": 0
+   },
+   "was_due": "2026-12-29T03:00:00.000Z",
+   "parked_at": "2026-12-21T08:47:25Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-20: replaced by the Andrew-voice upload UrcGYsKHtQI (owner: Bella not interesting, back to Andrew)"
   }
  }
 }
