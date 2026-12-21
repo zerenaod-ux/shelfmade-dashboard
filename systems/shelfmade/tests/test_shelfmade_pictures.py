@@ -161,3 +161,23 @@ def test_a_refused_pick_twice_keeps_the_old_picture():
         return {'items': [{'n': 1, 'ok': False, 'reason': 'x', 'object': 'box', 'label': 'worries'}]}
     s = P.apply(_plain(), ask=ask)
     assert _items(s)[0]['name'] == 'emoji:🧍'
+
+
+def test_no_picture_twice_and_no_weightlifter_for_a_burden():
+    """Test run 50850750868: two anchors, two stars, a weightlifter for 'drop the extra weight', a note saying 'Entirely'."""
+    sh = {'title': 'Emerson', 'panels': [
+        {'title': 'The Heavy Anchor', 'sentences': [
+            {'say': 'Your daily grind feels like dragging a heavy anchor.', 'item': {'kind': 'icon', 'name': 'emoji:⚓', 'label': 'anchor', 'anchor': 'anchor'}},
+            {'say': 'Thoreau proved you can start fresh by leaving town entirely.', 'item': {'kind': 'text', 'text': 'Entirely', 'anchor': 'entirely'}}]},
+        {'title': 'The Changing Fortune', 'sentences': [
+            {'say': "Break the anchor's grip; shift your wagon's direction.", 'item': {'kind': 'text', 'text': 'Direction', 'anchor': 'direction'}},
+            {'say': 'Drop the extra weight and step inside.', 'item': {'kind': 'icon', 'name': 'emoji:🏋️', 'label': 'Weight', 'anchor': 'weight'}}]}]}
+    def ask(system, prompt):
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': True}]}
+        return {'items': [{'n': 3, 'ok': False, 'reason': 'note', 'object': 'compass', 'label': 'direction'}]}
+    s = P.apply(sh, ask=ask)
+    it = _items(s)
+    pics = [i['name'].replace('\ufe0f', '') for i in it if i['kind'] == 'icon']
+    assert len(pics) == len(set(pics))
+    assert it[3]['name'].replace('\ufe0f', '') != 'emoji:🏋'
+    assert not (it[1].get('kind') == 'text' and it[1].get('text') == 'Entirely' and not any(d.get('why', '').startswith('sticky kept') for d in s['quality']['pictures']['changed']))

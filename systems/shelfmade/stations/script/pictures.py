@@ -33,8 +33,9 @@ def _Q():
 MAX_STICKY = 1
 # spelling look-alikes: the drawing shares the word's letters but not its meaning
 PUN = {'rule': '📜', 'rules': '📜', 'ruler': '👑', 'repeat': '🔁', 'repeats': '🔁', 'rep': '🔁', 'reps': '🔁',
-       'weigh': '⚖️', 'weighs': '⚖️', 'press': '📰', 'bank': '🏦', 'match': '🔥', 'spring': '🌱', 'bark': '🌳'}
-PUN_BAD = {'📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs'}, '🏋': {'repeat', 'repeats', 'reps', 'rep'}}
+       'weigh': '⚖️', 'weighs': '⚖️', 'weight': '🎒', 'weights': '🎒', 'lift': '🎈', 'press': '📰', 'bank': '🏦', 'match': '🔥', 'spring': '🌱', 'bark': '🌳'}
+PUN_BAD = {'📏': {'rule', 'rules'}, '🏋️': {'repeat', 'repeats', 'reps', 'rep', 'weigh', 'weighs', 'weight', 'weights', 'lift'}, '🏋': {'repeat', 'repeats', 'reps', 'rep', 'weight', 'weights', 'lift'}}
+# 2026-12-21 11:50 AM CT: 'drop the extra weight' and 'feel the weight lift' drew a WEIGHTLIFTER (test run 50850750868): a burden is a heavy load, not a gym
 
 
 # Code points that draw as plain text, not a colour picture (test run 50845548232 drew FLAT PANEL MONITOR 🖵 as a blank page).
@@ -273,9 +274,9 @@ def judge(script, ask, done, log):
             mine = (_emoji_of(it) or '').replace('\ufe0f', '')
             say = s.get('say') or ''
             # 2026-12-21 11:20 AM CT: a thing the line itself names wins over the judge's own pick (doorway -> door,
-            # lightbulb -> light), even if another ROOM already shows it; within one room it is never drawn twice.
+            # lightbulb -> light), unless the Short already shows it.
             named = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT) if c.replace('\ufe0f', '') != mine
-                     and c.replace('\ufe0f', '') not in {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots if x[0] == i}]
+                     and c.replace('\ufe0f', '') not in used]   # never the same picture twice in a Short (test run 50850750868 drew two anchors)
             if named and str(e.get('object') or '').lower() not in {w for w, _ in named}:
                 ch, why, obj, by_line = named[0][1], '', named[0][0], True
             else:
@@ -313,7 +314,11 @@ def cap_sticky(script, done, ask=None, log=None):
     vocab = _vocab(); slots = _slots(script)
     used = {(_emoji_of(it) or '').replace('\ufe0f', '') for *_, it in slots if _emoji_of(it)}
     notes = [x for x in slots if x[4].get('kind') == 'text']
-    extra = notes[MAX_STICKY:]
+    # 2026-12-21 11:50 AM CT: the one allowed note said "Entirely" (test run 50850750868). A note must carry a thing or a
+    # strong word; a note on an adverb or an abstract word is never the one we keep.
+    weak = [x for x in notes if str(x[4].get('text') or '').strip().lower().endswith('ly') or str(x[4].get('text') or '').strip().lower() in Q.ABSTRACT]
+    keep = [x for x in notes if x not in weak][:MAX_STICKY]
+    extra = [x for x in notes if x not in keep]
     if extra and ask:   # 2026-12-21: one focused question about the notes over the cap (run 50845548232 drew 'off' for Heartbeat)
         words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
         rows = ['%d. room "%s" | line: %s | note: %s' % (k + 1, p.get('title') or '', s.get('say') or '', it.get('text')) for k, (i, j, p, s, it) in enumerate(extra)]
@@ -360,9 +365,9 @@ def named_first(script, done):
         room_used = {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots if x[0] == i}
         for w in reversed(lab):
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
-            if not ch and w not in Q.ABSTRACT:   # 2026-12-21: 'Doorway' -> door; another room may show it too, this room may not
+            if not ch and w not in Q.ABSTRACT:   # 2026-12-21: 'Doorway' -> door; never a picture the Short already shows (two stars in run 50850750868)
                 c2 = _lookup(w, vocab)
-                if c2 and c2.replace('\ufe0f', '')[:1] not in FACES and c2.replace('\ufe0f', '') not in room_used: ch = c2
+                if c2 and c2.replace('\ufe0f', '')[:1] not in FACES and c2.replace('\ufe0f', '') not in used | room_used: ch = c2
             if ch and w in line_w:
                 used.add(ch.replace('\ufe0f', ''))
                 done.append({'room': i + 1, 'why': 'named in its own label', 'was': ('note: ' + str(it.get('text'))) if it.get('kind') == 'text' else it.get('name'), 'now': ch, 'label': w})
