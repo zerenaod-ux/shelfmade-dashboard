@@ -1615,9 +1615,9 @@ def build_story(T, order=None):
         # scene (ALMOST NONE) held its one object 3.5 s. So a scene never leads with the object the scene before led with, and a
         # fraction scene's single place also takes a new object on the 2.4 s beat.
         if len(icons) > 1 and icons[0][0] == ICON_HOLD['lead']: icons = icons[1:] + icons[:1]
-        if fr and len(icons) == 1:
-            for fb in (pick_icon(' '.join(T.text[l] for l in T.slots[slot])), 'eye', 'bulb', 'star'):
-                if len(icons) >= 3: break
+        if fr and len(icons) < 4:   # 2026-12-20 test -0131: a 12 s fraction scene with 2 objects held its eye 6.3 s; pad to 4 and rotate
+            for fb in (pick_icon(' '.join(T.text[l] for l in T.slots[slot])), TOPIC['icon'], 'eye', 'bulb', 'star', 'heart'):
+                if len(icons) >= 4: break
                 if fb and fb not in [n_ for n_, _ in icons]: icons.append((fb, None))
         if not fr:
             have = [n_ for n_, _ in icons]

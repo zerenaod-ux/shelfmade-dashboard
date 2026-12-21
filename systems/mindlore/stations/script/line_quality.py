@@ -49,6 +49,8 @@ def problems(narration, hook=''):
     # shouting" twice). Two NEIGHBOURING sentences sharing 5 words in a row say the same thing twice. Checked on 472 past
     # MindLore scripts (2026-12-20): any-pair with 4 words flagged 46 (10%), mostly stock phrases ("at the university of") and
     # the loop ending; neighbours with 5 words flag only real restatements.
+    # 2026-12-20 (series test -0131): "The result? That's it." - two pivots in a row say nothing.
+    if re.search(r"\bThe result\? That's it\.", narration): out.append('"The result? That\'s it." is two pivots with nothing between: use one, then the result itself')
     grams = []
     for s in ss:
         w = re.findall(r"[a-z']+", s.lower()); grams.append({tuple(w[k:k + 5]) for k in range(len(w) - 4)})
