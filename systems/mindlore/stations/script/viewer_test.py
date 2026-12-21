@@ -30,11 +30,11 @@ VERIFIED = B / 'data/mindlore/viewer-test-verified.json'
 BANK = {
     'stroop': {
         'title': 'Why This One Word Tricks Your Brain 🎨', 'thumb': 'SAY THE COLOR',
-        'narration': ("Quick, say the color you see, not the word. You read the word first, didn't you? In 1935, John Ridley Stroop "
+        'narration': ("Quick, say the color you see, not the word. You read the words first, didn't you? In 1935, John Ridley Stroop "
                       "timed students naming ink colors. When the ink and the word disagreed, they took 74 percent longer. The result? "
                       "Reading is so practiced that your brain does it without asking. Naming a color takes effort, so the word wins "
-                      "the race. In 1991, Colin MacLeod reviewed more than 700 studies and found the same thing. Your eyes see the "
-                      "color, but the word arrives first."),
+                      "the race. In 1991, Colin MacLeod reviewed more than 700 studies of this effect. Every one showed the same pull. "
+                      "Your eyes see the color, but the word arrives first."),
         'claims': [
             {'claim': 'Naming the ink color of a color word printed in a different color took 74 percent longer than naming plain color patches: interference in serial verbal reactions',
              'who': 'John Ridley Stroop', 'year': '1935', 'place': 'George Peabody College (Journal of Experimental Psychology)', 'paper': 'Studies of interference in serial verbal reactions'},

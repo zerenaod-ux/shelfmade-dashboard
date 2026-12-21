@@ -46,4 +46,4 @@ def test_plan_puts_the_test_card_on_the_reveal_sentence(monkeypatch):
     cfg = P.plan(s)
     assert cfg['vtest']['key'] == 'stroop' and cfg['hook']['form'] == 'test'
     text = {l['id']: l['text'] for l in cfg['lines']}
-    assert text[cfg['vtest']['reveal']].startswith('You read the word first')
+    assert text[cfg['vtest']['reveal']].startswith('You read the words first')

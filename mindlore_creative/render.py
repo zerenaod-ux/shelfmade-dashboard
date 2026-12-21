@@ -1182,11 +1182,14 @@ def vt_draw(ctx, key, t, rev, a):
             _vt_dash(ctx, cx - 225, cy - R, cx + 245, cy - R, YEL, a, r); _vt_dash(ctx, cx - 225, cy + R, cx + 245, cy + R, YEL, a, r)
             _vt_label(ctx, 'SAME SIZE', cy + 330, YEL, a * min(1, rev * 3))
     elif key == 'stroop':
+        # three colour words, each in the wrong ink (first test build mltest-creative-20261221-2006 showed ONE word: too easy
+        # to feel the pull; a short list is how Stroop's own cards worked). At the reveal each ink is named beside its word.
         blue = (0.25, 0.55, 1.0)
-        _vt_word(ctx, 'RED', cx, cy + 70 + bob * (1 - r), 300, blue, a)
-        if rev > 0:
-            _vt_word(ctx, 'the word says RED', cx, cy - 215, 62, WHITE, a * min(1, rev * 3))
-            _vt_label(ctx, 'THE INK IS BLUE', cy + 330, blue, a * min(1, rev * 3))
+        for i, (wd, ink, name) in enumerate((('RED', blue, 'blue'), ('GREEN', RED, 'red'), ('BLUE', YEL, 'yellow'))):
+            y = cy - 120 + i * 170
+            _vt_word(ctx, wd, cx - 150 * r, y + bob * (1 - r) * math.sin(i + 1), 170, ink, a)
+            if rev > 0: _vt_word(ctx, name, cx + 300, y - 20, 66, WHITE, a * min(1, prog(rev, 0.15 * i, 0.4) * 2))
+        if rev > 0: _vt_label(ctx, 'YOU READ THE WORDS FIRST', cy + 365, YEL, a * min(1, rev * 3), 58)
     elif key == 'bouba_kiki':
         lx, rx = cx - 235, cx + 235
         pts = [(lx + (150 if i % 2 == 0 else 66) * math.cos(i * math.tau / 14 - 0.3), cy - 20 + (150 if i % 2 == 0 else 66) * math.sin(i * math.tau / 14 - 0.3)) for i in range(14)]
@@ -1227,7 +1230,8 @@ def v4_vtest(ctx, t):
     _rrect(ctx, 50, VT_CY - 330, W - 100, 760, 54); rgba(ctx, (0.085, 0.065, 0.2), 0.98 * a); ctx.fill_preserve(); rgba(ctx, CYAN, 0.9 * a); ctx.set_line_width(7); ctx.stroke()
     rev = prog(t, vt['rev'], 0.55)
     if rev <= 0:   # a thin timer under the card: the test is quick
-        k = prog(t, 0.0, max(0.5, vt['rev'])); _rrect(ctx, 110, VT_CY + 392, (W - 220) * k, 14, 7); rgba(ctx, YEL, a); ctx.fill()
+        k = prog(t, 0.0, max(0.5, vt['rev']))
+        if k > 0.03: _rrect(ctx, 110, VT_CY + 392, (W - 220) * k, 14, 7); rgba(ctx, YEL, a); ctx.fill()
     vt_draw(ctx, vt['key'], t, rev, a)
 
 
