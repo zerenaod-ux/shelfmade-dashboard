@@ -90,17 +90,6 @@
     "distance": 26,
     "note": "frame at 7.0 s"
    }
-  },
-  "gh728-dd-youtube": {
-   "video": "RHN1bvIZNlI",
-   "due": "2026-12-25T03:00:00.000Z",
-   "title": "Why Choosing One Donut Takes Forever \ud83c\udf69 | Leo & Mia",
-   "by": "youtube-api",
-   "cover": {
-    "hash": "cc6817937b6c8b25",
-    "distance": 26,
-    "note": "frame at 7.9 s"
-   }
   }
  },
  "held_repeat": {
@@ -108,6 +97,22 @@
    "title": "Why He Checked His Pocket Again \ud83d\udd11 | Leo & Mia",
    "why": "same topic as gh724-dd-youtube \"Why He Searched His Pockets \ud83d\udd11 | Leo & Mia\" (2026-12-24, 1.0 days apart, like 0.40)",
    "checked": "2026-12-21T17:52Z"
+  }
+ },
+ "parked": {
+  "gh728-dd-youtube": {
+   "video": "RHN1bvIZNlI",
+   "title": "Why Choosing One Donut Takes Forever \ud83c\udf69 | Leo & Mia",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "cc6817937b6c8b25",
+    "distance": 26,
+    "note": "frame at 7.9 s"
+   },
+   "was_due": "2026-12-25T03:00:00.000Z",
+   "parked_at": "2026-12-21T19:05:14Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "owner 2026-12-19: old style, off the schedule"
   }
  }
 }
