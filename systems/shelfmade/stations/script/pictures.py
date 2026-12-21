@@ -50,7 +50,7 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          # Unicode name won); everyday words get the everyday picture
          'hand': '\u270B', 'hands': '\u270B',
          'cup': '☕', 'cups': '☕', 'tea': '☕', 'coffee': '☕', 'mug': '☕', 'drink': '🥤', 'glass': '🥛', 'phone': '📱',
-         # 2026-12-21 2:10 PM CT, round 2e run 50883669468: 'control your reactions' drew PASSPORT CONTROL (the label matched
+         # 2026-12-21 1:55 PM CT, round 2e run 50883669468: 'control your reactions' drew PASSPORT CONTROL (the label matched
          # one word of a longer Unicode name) and Rome drew a fairy-tale castle
          'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f'}
 # Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
@@ -536,6 +536,14 @@ def _pic_id(it):
     if it.get('kind') != 'icon': return ''
     # 2026-12-21 1:45 PM CT (round 2c, run 50873386038): a canvas PHONE and the phone emoji were both in one Short; the
     # repeat check saw 'canvas:phone' and the emoji as different pictures. A canvas drawing counts as its word's emoji.
+    # round 2e: the renderer draws a canvas name as ITS emoji (canvas_whiteboard.CR_EMOJI) and turns a second copy into a
+    # sticky note ("Book" note in run 50883669468), so the repeat check must see the same emoji the renderer will.
+    try:
+        import canvas_whiteboard as _cw
+        _c = [a for a in _cw.CR_EMOJI.get(str(it.get('name') or ''), '') if a != '\ufe0f']
+        if _c: return _FAM.get(_c[0], _c[0])
+    except Exception:
+        pass
     nm = str(it.get('name') or '').lower().replace('_', ' ').split()
     for w in reversed(nm):
         c = ALIAS.get(w) or _concrete().get(w) or _concrete().get(w.rstrip('s'))
