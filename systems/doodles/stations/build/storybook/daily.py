@@ -400,9 +400,6 @@ def pack(out, video):
     print('PACK', z, '%.1f s' % dur, title)
 
 
-if __name__ == '__main__':
-    {'write': write, 'check': check, 'pack': pack}[sys.argv[1]](*sys.argv[2:])
-
 
 # 2026-12-21 (donut video 20261221-9ba6): every acting still is drawn fresh from the master picture, so a prop named with
 # its colour once ("a big open pink box") and later only as "the open box" came back BROWN from a14 on. A prop that was
@@ -421,3 +418,7 @@ def prop_lock(act, seen):
         if _re.search(r'\b%s\b' % noun, low) and not _re.search(r'\b%s\s+(?:[a-z]+\s+){0,2}?%s\b' % (col, noun), low):
             add.append('the %s is %s, the same %s as before' % (noun, col, noun))
     return (' Props keep their colours: ' + '; '.join(add) + '.') if add else ''
+
+
+if __name__ == '__main__':
+    {'write': write, 'check': check, 'pack': pack}[sys.argv[1]](*sys.argv[2:])
