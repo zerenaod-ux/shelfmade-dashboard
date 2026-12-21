@@ -177,6 +177,7 @@ def grammar(script, ask, changed, log):
                       'Fix punctuation and grammar ONLY in this Title Case title (add a missing comma or apostrophe). Keep every word. '
                       'Answer JSON {"title": "..."}.\nTITLE: ' + core.strip())
             new = str((got or {}).get('title') or '').strip()
+            if new and re.search(r',\s+(and|or)\b', new) and not re.search(r',\s+(and|or)\b', core): new = ''   # "Labor Six Hours, and Gain Freedom" (50707676149)
             if new and new != core.strip() and _accept(core, new):
                 old = script['title']; script['title'] = head + ': ' + new + ((' ' + emo[0].strip()) if emo else '')
                 changed.append({'check': 'grammar', 'room': 0, 'was': old, 'now': script['title'], 'by': 'model'})
@@ -203,6 +204,9 @@ EMOJI = {'anchor': '⚓', 'door': '🚪', 'key': '🔑', 'candle': '🕯️', 'c
          'run': '🏃', 'walk': '🚶', 'friend': '🤝', 'team': '🤝', 'goal': '🎯', 'plan': '🗒️', 'habit': '🔁', 'step': '👣',
          # 2026-12-20 ~8 PM CT: series test 50706756699 drew a BUILDING for "Brick wall" and a BAG for "Bin" (no icon for either)
          'wall': '🧱', 'brick': '🧱', 'bin': '🗑️', 'trash': '🗑️', 'garbage': '🗑️', 'rubbish': '🗑️', 'armor': '🛡️', 'armour': '🛡️',
+         'office': '🏢', 'desk': '🖥️', 'coffee': '☕', 'hour': '⏰', 'hours': '⏰', 'family': '👪', 'hug': '🤗', 'free': '🕊️',
+         'freedom': '🕊️', 'wheel': '⚙️', 'gear': '⚙️', 'daylight': '☀️', 'rat': '🐀', 'race': '🏁', 'cold': '🥶', 'work': '💼',
+         'urgency': '⏰', 'deadline': '⏰', 'grind': '⚙️', 'tired': '😴', 'sleep': '😴', 'night': '🌙', 'day': '☀️', 'life': '🌱',
          'boss': '👔', 'empire': '🏛️', 'ruler': '👑', 'prison': '⛓️', 'cell': '⛓️', 'letter': '✉️', 'text': '💬', 'message': '💬'}
 
 
@@ -263,6 +267,25 @@ def circular(hook):
     return len(cw) != len(set(cw))
 
 
+def clean_hook(script, changed):
+    """2026-12-20 ~7:45 PM CT: a spoken first line must not carry an emoji, a '(Part k/3)' tag or the title pasted in with its
+    colon ("...hear More: labor six hours and gain freedom ⏰." in 50707676149). Then the writer's own line comes back if the lab
+    kept it, else the emoji and tag are stripped."""
+    try: s0 = script['panels'][0]['sentences'][0]
+    except (KeyError, IndexError, TypeError): return
+    old = str(s0.get('say') or ''); t = str(script.get('title', ''))
+    head = t.split(':', 1)[0].strip() if ':' in t else ''
+    bad = bool(re.search(r'[^\w\s\'\-,.!?$%:;()"]', old)) or '(Part' in old or (head and (head + ':').lower() in old.lower() and not old.lower().startswith(head.lower() + ':'))
+    if not bad: return
+    writer = str((script.get('opening_lab') or {}).get('writer_line') or '')
+    if writer and not re.search(r'[^\w\s\'\-,.!?$%:;()"]', writer) and '(Part' not in writer:
+        new = writer
+    else:
+        new = re.sub(r'\s+', ' ', re.sub(r'\(Part \d+/\d+\)', '', re.sub(r'[^\w\s\'\-,.!?$%:;()"]', '', old))).strip()
+    if new and new != old:
+        s0['say'] = new; changed.append({'check': 'hook clean', 'was': old, 'now': new})
+
+
 def fix_hook(script, ask, changed, log):
     try:
         s0 = script['panels'][0]['sentences'][0]
@@ -304,6 +327,8 @@ TRANSITION_START = re.compile(r"^(now\s+)?(step|walk|come|follow|let'?s|lets|ope
 def transition(say):
     s = str(say or '').strip()
     if any(ch.isdigit() for ch in s): return False
+    if len(s.split()) <= 7 and re.search(r'\b(door|doors|room|hallway|gate|corridor)\b', s, re.I) and TRANSITION_START.search(s):
+        return True   # "Open the heavy wooden door." (50707676149): adjectives are not teaching
     if not (TRANSITION_START.search(s) or re.search(r'\b(this|the|next|secret) (door|room)\b', s, re.I)): return False
     left = [w for w in content(s) if w.lower() not in TRANSITION_WORDS]
     return len(left) < 2
@@ -348,11 +373,25 @@ def match_labels(script, changed):
         for s in ss:
             it = s.get('item')
             if not isinstance(it, dict) or it.get('kind') != 'icon' or not it.get('label'): continue
-            if _supported(it['label'], room): continue
+            drawn = str(it.get('name') or '')
+            drawn_word = '' if drawn.startswith('emoji:') else drawn.replace('_', ' ')
+            label_ok = _supported(it['label'], room)
+            # 2026-12-20 ~7:45 PM CT (50707676149): a JAR labelled "Stone cold", a BAG labelled "Produce enough", a SHIELD labelled
+            # "Live free": the label was in the room but the drawing was not. A named drawing must itself be the label or be
+            # said in the room; else the label's own picture (EMOJI) is drawn, else a picture of a word of the line, else none.
+            draw_ok = not drawn_word or _supported(drawn_word, it['label'] + ' ' + room)
+            if label_ok and draw_ok: continue
+            if label_ok:
+                lw = [w.lower() for w in words(it['label'])]
+                ch = next((EMOJI.get(w) or EMOJI.get(w.rstrip('s')) for w in reversed(lw) if EMOJI.get(w) or EMOJI.get(w.rstrip('s'))), None)
+                if ch:
+                    changed.append({'check': 'drawing', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'emoji:' + ch})
+                    it['name'] = 'emoji:' + ch; continue
             pick = next((w for w in content(s.get('say')) if EMOJI.get(w.lower()) or EMOJI.get(w.lower().rstrip('s'))), None)
-            if not pick:
-                changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'note': 'no supported picture; drawing dropped'})
-                s.pop('item', None); continue
+            if not pick:   # no picture that the words support: the label is written as a sticky note instead of a wrong drawing
+                txt = it['label'] if label_ok else (content(s.get('say')) or [it['label']])[-1]
+                changed.append({'check': 'label', 'room': i + 1, 'label': it['label'], 'was': drawn, 'now': 'note: ' + str(txt).title()})
+                s['item'] = {'kind': 'text', 'text': str(txt).title()[:14], 'anchor': it.get('anchor')}; continue
             ch = EMOJI.get(pick.lower()) or EMOJI.get(pick.lower().rstrip('s'))
             changed.append({'check': 'label', 'room': i + 1, 'was': it['label'], 'now': pick.title(), 'icon': 'emoji:' + ch})
             it['label'] = pick.title(); it['name'] = 'emoji:' + ch
@@ -379,6 +418,8 @@ def title_case(title):
 
 def check(script, ask=None):
     changed, log = [], []
+    try: clean_hook(script, changed)
+    except Exception as e: log.append('hook clean: ' + str(e)[:120])
     try: fix_hook(script, ask, changed, log)
     except Exception as e: log.append('hook: ' + str(e)[:120])
     try: cut_transitions(script, changed)

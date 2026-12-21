@@ -116,3 +116,25 @@ def test_label_unsupported_by_room_is_replaced():
 def test_wall_and_bin_get_their_own_icon():
     import quality as q
     assert q.EMOJI['wall'] == '🧱' and q.EMOJI['bin'] == '🗑️'
+
+
+def test_hook_with_emoji_or_pasted_title_gets_writer_line_back():
+    import quality as q
+    s = {'title': 'More: Labor Six Hours and Gain Freedom ⏰', 'opening_lab': {'writer_line': 'More said work takes six hours.'},
+         'panels': [{'title': 'A', 'sentences': [{'say': 'Stop for ten seconds and hear More: labor six hours and gain freedom ⏰.'},
+                                                 {'say': 'Picture your office desk.'}, {'say': 'The clock crawls past nine.'}]}]}
+    assert q.check(s, None)['panels'][0]['sentences'][0]['say'] == 'More said work takes six hours.'
+
+
+def test_drawing_must_match_label_jar_for_stone_cold():
+    import quality as q
+    s = {'title': 'X: Y', 'panels': [{'title': 'Office', 'sentences': [
+        {'say': 'Your coffee goes completely stone cold.', 'item': {'kind': 'icon', 'name': 'jar', 'label': 'stone cold'}},
+        {'say': 'Watch the clock crawl.'}, {'say': 'Then leave at six.'}]}]}
+    it = q.check(s, None)['panels'][0]['sentences'][0]['item']
+    assert it['name'] != 'jar'
+
+
+def test_short_door_line_is_a_transition():
+    import quality as q
+    assert q.transition('Open the heavy wooden door.')

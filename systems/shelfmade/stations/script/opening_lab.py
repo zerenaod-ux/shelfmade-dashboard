@@ -83,7 +83,7 @@ def invented(line, script):
 # below; anything else is its first two words. The patterns of the picked openings are saved in data/wb-history.json
 # ('opening_pattern' on the build's entry) so the next build sees them. If EVERY candidate repeats, the best one is
 # still used (keep posting) and the record says so.
-IMPERATIVE = ('stop', 'never', "don't", 'dont', 'quit', 'forget', 'imagine', 'try', 'picture', 'look')
+IMPERATIVE = ('stop', 'never', "don't", 'dont', 'quit', 'forget', 'imagine', 'try', 'picture', 'look', 'remember')
 
 
 def pattern(line, script=None):
@@ -113,6 +113,10 @@ def claim_of(title):
 
 def fallbacks(script):
     t = str(script.get('title', '')); cl = claim_of(t)
+    # 2026-12-20 ~7:45 PM CT: series test 50707676149 spoke "Stop for ten seconds and hear More: labor six hours and gain freedom ⏰."
+    # (emoji, the series tag and the title's capitals inside a spoken line). The claim is cleaned before it is spoken.
+    cl = re.sub(r'\(Part \d+/\d+\)', '', re.sub(r'[^\w\s\'\-,.!?$%]', '', cl or '')).strip(' ,.')
+    cl = cl[:1].lower() + cl[1:] if cl else cl
     # 2026-12-20: the title's own head ("Lao Tzu: ..."), not its last word: build 50680838653 spoke "Why did Tzu believe".
     head = t.split(':', 1)[0].strip() if ':' in t else ''
     au = head if author_of(t) and 0 < len(head.split()) <= 4 else author_of(t).title()
@@ -120,7 +124,7 @@ def fallbacks(script):
     return [
         'Why did %s believe %s?' % (au, cl),                       # question
         'Most people miss what %s saw: %s.' % (au, cl),             # most-people
-        'Stop for ten seconds and hear %s: %s.' % (au, cl),        # command
+        'Remember this one thing %s knew: %s.' % (au, cl),          # command
         'You were never told this about %s: %s.' % (au, cl),        # you-think
         'Here is the hard truth from %s: %s.' % (au, cl),           # 'here is'
     ]
