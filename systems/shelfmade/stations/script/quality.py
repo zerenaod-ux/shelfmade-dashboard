@@ -34,7 +34,7 @@ def words(t):
 
 
 def stem(w):
-    w = w.lower().strip("'")
+    w = re.sub(r"'s$", '', w.lower().strip("'"))
     for suf in ('ing', 'ness', 'ment', 'ers', 'er', 'ed', 'es', 's', 'ly'):
         if len(w) > len(suf) + 3 and w.endswith(suf): return w[:-len(suf)]
     return w
@@ -63,8 +63,9 @@ def _best_noun(p, avoid):
     that is not a common verb, longest on a tie."""
     for s in p.get('sentences') or []:
         it = s.get('item') if isinstance(s.get('item'), dict) else {}
-        for w in content(it.get('label')) + content(it.get('text')):
-            if w.lower() not in avoid and w.lower() not in VERBS and len(w) > 3: return w
+        lab = content(it.get('label'))
+        if lab and len(lab) <= 2 and len(' '.join(lab)) <= 20 and not any(w.lower() in avoid or w.lower() in VERBS for w in lab):
+            return ' '.join(lab)   # a drawing's whole label ("Wooden Ship"), never its first word alone ("The Wooden", run 50703206766)
     count = {}
     for w in _room_words(p):
         lw = w.lower()

@@ -48,3 +48,15 @@ def test_model_failure_logs_local_rules():
     def boom(a, b): raise RuntimeError('429')
     s = q.check(_s(), boom)
     assert 'GRAMMAR RAN ON LOCAL RULES ONLY' in s['quality']['log']
+
+
+def test_label_kept_whole_and_possessive_matches():
+    s = {'title': 'Marcus Aurelius: Power', 'panels': [
+        {'title': "The Captain's Deck", 'sentences': [{'say': 'Picture a captain steering a wooden ship.', 'item': {'label': 'Wooden Ship'}},
+                                                     {'say': 'Waves crash every night.', 'item': {'label': 'Big Storm'}}]},
+        {'title': 'The Engine Room', 'sentences': [{'say': 'Only your thoughts belong to you.', 'item': {'label': 'Wooden Ship'}},
+                                                   {'say': 'Your mind is yours.', 'item': {'label': 'Your Mind'}}]}]}
+    q.check(s)
+    assert s['panels'][0]['title'] == "The Captain's Deck"
+    assert s['panels'][1]['title'] in ('The Wooden Ship', 'The Mind')
+    assert s['panels'][1]['title'] != 'The Wooden'
