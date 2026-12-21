@@ -1,0 +1,44 @@
+name: judge-calibrate
+# QUALITY JUDGE CALIBRATION (2026-12-21, owner "good idea"; studio-private PLATFORM.md). Daily after analytics.yml (13:30 UTC).
+# Compares the judge's scores with real YouTube numbers per channel and writes data/judge/calibration.json.
+# Read-only on every channel: it changes no video and no rule. The gate in systems/shared/judge_calibration.py stays
+# REPORT ONLY for a channel until it reaches rank correlation >= 0.5 on >= 20 Shorts.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 15 * * *'
+permissions:
+  contents: write
+concurrency: {group: judge-calibrate, cancel-in-progress: false}
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Judge scores already kept (lab branches)
+        run: |
+          mkdir -p lab
+          git fetch -q --depth 1 origin sys-shelfmade-lab && git show FETCH_HEAD:first-viewer.jsonl > lab/first-viewer.jsonl 2>/dev/null || true
+          git fetch -q --depth 1 origin sys-howitticks-lab && F=$(git ls-tree --name-only FETCH_HEAD lab/first-viewer/ | sort | tail -1) && [ -n "$F" ] && git show "FETCH_HEAD:$F" > lab/ht-rank.json || true
+          wc -l lab/* || true
+      - name: Calibrate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          python systems/shared/judge_calibration.py run data/judge/calibration.json | tee out.txt
+          { echo '```'; grep '^JUDGE CALIBRATION' out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save
+        run: |
+          rm -rf lab
+          git config user.name 'judge-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add data/judge && git commit -qm "judge calibration $(date -u +%FT%RZ)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 7; done
