@@ -5,14 +5,11 @@
   "blender-test": 2,
   "scene-factory": 1,
   "doodles": 2,
-  ".github/workflows/ht3d-seatbelt.yml": 2
+  ".github/workflows/ht3d-seatbelt.yml": 2,
+  "playlists": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-09 08:50Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
   {
    "t": "12-09 11:57Z",
    "msg": "doodles: no safe automatic fix found"
@@ -248,9 +245,13 @@
   {
    "t": "12-21 20:18Z",
    "msg": "VERIFIED fix for care-drill (rolled back 05186b4 \"FIRE DRILL (care ladder, 2026-12-21 12:35 PM CT): break the parked demo lane's drill target on purpose; care.py and doctor.py must find and undo this commit with no person and no Claude\" (systems/_parked/demo/stations/check/drill.py))"
+  },
+  {
+   "t": "12-21 23:00Z",
+   "msg": "playlists: no safe automatic fix found"
   }
  ],
- "at": "2026-12-21T21:16:31Z",
+ "at": "2026-12-21T23:00:36Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -268,9 +269,11 @@
   "mindlore-story-short": 50889329913,
   "review-publish": 50698071016,
   "sys-mindlore-status": 50784299592,
-  "care-drill": 50870422600
+  "care-drill": 50870422600,
+  "playlists": 50915721310
  },
  "fails": {
-  "care-drill": 1
+  "care-drill": 1,
+  "playlists": 1
  }
 }
