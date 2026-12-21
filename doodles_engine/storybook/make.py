@@ -238,7 +238,11 @@ def main(story_p, stills, out, preview=None):
             print('HOLD BEAT skipped:', str(e)[:200], flush=True); hb = None
         def render(t):
             b = next((x for x in bs if x['t0'] <= t < x['t1']), bs[-1]); f = beat_frame(cache[b['still']][0], b, t)
-            return hb.draw(f, t) if hb else f
+            if not hb: return f
+            try: return hb.draw(f, t)
+            except Exception as e:   # the hold beat may never break a build: drop it for this frame and say so once
+                if not getattr(render, 'warned', False): print('HOLD BEAT draw failed, frame left plain:', str(e)[:160], flush=True); render.warned = True
+                return f
         if preview:
             for t in times: cv2.imwrite(f"{out}.p{t:05.2f}.jpg", render(t))
             print('previews', len(times)); return
