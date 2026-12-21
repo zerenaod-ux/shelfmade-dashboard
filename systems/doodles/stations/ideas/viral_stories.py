@@ -10,7 +10,12 @@ Same format and rules as the hand-written bank (systems/doodles/stations/build/s
 a twist; every line is something ONE still can show; every lasting change (open drawers, scattered apples, the donut box,
 an open window) is repeated in every later picture. Written full length (about 22 lines, 115 to 125 words, the same as the
 expanded bank stories), so no MORE beats are needed. daily.py uses these first while viral_bank.viral_leads() is true.
-Add more at the end; never reorder (history is kept by id)."""
+Add more at the end; never reorder (history is kept by id).
+
+ACT RULE (learned 2026-12-21 from v-keys builds 2d88 and d18b): never name either character's clothes in an act.
+daily.py already appends "Leo keeps wearing ... and Mia keeps wearing ..." to every act; naming a jacket again in a line
+where Mia acts made the image editor put Mia in Leo's jacket twice. One clear action per act; a reveal names who holds
+what, where, and that it is clearly visible."""
 import sys
 from pathlib import Path
 
@@ -37,15 +42,15 @@ STORIES = [
        ('He checked the sink. And the trash.', 'Leo leans deep into the open trash bin with only his legs and back showing. ' + D + ' Mia sips coffee, unimpressed.', 'pull'),
        ('He checked under the fruit bowl.', 'Leo lifts the empty fruit bowl and squints under it. ' + D + ' Mia sips coffee.', 'still'),
        ('Then inside an apple. Somehow.', 'Leo holds a red apple up to one eye, inspecting it like a detective. ' + D + ' Mia covers her face with her free hand.', 'pushleo'),
-       ('Mia opened the fridge.', 'The tall white fridge behind them now stands WIDE OPEN, its door swung out and its lit shelves showing butter and eggs. Mia, in her black turtleneck, holds the fridge door handle with one hand and her coffee mug with the other. Leo, in his brown jacket, turns to look. ' + D, 'pull'),
-       ('There they were. Next to the butter.', 'The tall white fridge behind them stands wide open with lit shelves. Mia, in her black turtleneck, holds up a ring of car keys in her raised hand, eyebrows raised. Leo, in his brown jacket, stares at the keys with his jaw dropped. ' + D, 'still'),
-       ('Leo had never been so happy to be wrong.', 'Leo, in his brown jacket, hugs the car keys to his chest with happy tears in his eyes. Mia raises her coffee mug in a small toast. The fridge behind them stands wide open. ' + D, 'faces'),
+       ('Mia opened the fridge.', 'The tall white fridge behind them now stands WIDE OPEN, its door swung out and its lit shelves showing butter and eggs. Mia holds the fridge door handle with one hand and her coffee mug with the other. Leo turns to look. ' + D, 'pull'),
+       ('There they were. Next to the butter.', 'Mia holds a ring of silver car keys high above her head in her raised right hand, triumphant. Leo stares up at the keys with his jaw dropped and empty hands. The fridge behind them stands wide open. ' + D, 'still'),
+       ('Leo had never been so happy to be wrong.', 'Leo hugs the car keys to his chest with happy tears in his eyes. Mia raises her coffee mug in a small toast. The fridge behind them stands wide open. ' + D, 'faces'),
        ('Cold keys. Very cold.', 'Leo holds the car keys at arm\'s length, the keys white with frost, and hugs himself with his other arm, shivering. Mia smirks, holding her mug. The fridge behind them stands wide open. ' + D, 'pushleo'),
        ('Then Leo had a thought.', 'Leo frowns at the frosty keys in his hand, one finger raised, thinking hard. Mia sips coffee. The fridge behind them stands wide open. ' + D, 'still'),
        ('If the keys were in the fridge...', 'Leo and Mia both turn their heads to look back at the wide open fridge behind them. ' + D, 'pull'),
-       ('...where was the milk?', 'The wide open fridge behind them has one completely EMPTY lit shelf in the middle. Leo and Mia stare at the empty shelf, worried. ' + D, 'still'),
-       ('Mia pointed at his jacket.', 'The top of a white milk carton sticks out of Leo\'s brown jacket pocket. Mia points at it with one finger, eyebrows raised. Leo looks down at his own pocket, surprised. The fridge behind them stands wide open. ' + D, 'pushmia'),
-       ('A whole carton of milk.', 'Leo pulls a white milk carton out of his brown jacket pocket, wide-eyed, the car keys in his other hand. Mia covers her mouth, laughing, holding her mug. The fridge behind them stands wide open. ' + D, 'push'),
+       ('...where was the milk?', 'Inside the wide open fridge behind them, the middle shelf is completely EMPTY and brightly lit, nothing on it. Leo and Mia both look back at that empty shelf, worried. ' + D, 'still'),
+       ('Mia pointed at his jacket.', 'A white milk carton sticks halfway out of Leo\'s jacket pocket, big and clearly visible. Mia points at the milk carton with one finger, eyebrows raised. Leo looks down at it, surprised. The fridge behind them stands wide open. ' + D, 'pushmia'),
+       ('A whole carton of milk.', 'Leo pulls a white milk carton out of his jacket pocket, wide-eyed, the car keys in his other hand. Mia covers her mouth, laughing, holding her mug. The fridge behind them stands wide open. ' + D, 'push'),
        ('Warm milk. Very warm.', 'Leo holds the milk carton at arm\'s length with a disgusted face, the car keys in his other hand. Mia laughs, holding her mug. The fridge behind them stands wide open. ' + D, 'faces'),
        ('And now he was even later.', 'Both stand side by side facing the camera with flat faces: Leo holds the milk carton and the car keys, Mia holds her mug. The fridge door is open. ' + D, 'pull')]),
 
