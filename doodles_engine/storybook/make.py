@@ -228,8 +228,17 @@ def main(story_p, stills, out, preview=None):
         for k, v in cache.items():
             fl, fr = faces(v[0]); face_of[k] = (fl or mf[0], fr or mf[1])
         bs = beats(shots, face_of)
+        hb = None   # HOLD BEAT (2026-12-20): systems/doodles/stations/build/hold.py; switch in systems/doodles/rules.yml
+        try:
+            sys.path.insert(0, str(HERE.parent.parent / 'systems' / 'doodles' / 'stations' / 'build'))
+            import hold as _hold
+            if _hold.on(): hb = _hold.Beat(shots, W, H); print('HOLD BEAT on', hb.info(), flush=True)
+            else: print('HOLD BEAT off', flush=True)
+        except Exception as e:
+            print('HOLD BEAT skipped:', str(e)[:200], flush=True); hb = None
         def render(t):
-            b = next((x for x in bs if x['t0'] <= t < x['t1']), bs[-1]); return beat_frame(cache[b['still']][0], b, t)
+            b = next((x for x in bs if x['t0'] <= t < x['t1']), bs[-1]); f = beat_frame(cache[b['still']][0], b, t)
+            return hb.draw(f, t) if hb else f
         if preview:
             for t in times: cv2.imwrite(f"{out}.p{t:05.2f}.jpg", render(t))
             print('previews', len(times)); return
@@ -239,7 +248,7 @@ def main(story_p, stills, out, preview=None):
         for t in times: ff.stdin.write(render(t).tobytes())
         ff.stdin.close(); ff.wait()
         print(f'OK {out} {total:.1f} s, {len(shots)} shots, {len(bs)} beats (punch pace)')
-        Path(out).with_suffix('.shots.json').write_text(json.dumps({'shots': shots, 'beats': bs}, indent=1, default=float))
+        Path(out).with_suffix('.shots.json').write_text(json.dumps({'shots': shots, 'beats': bs, 'hold': hb.info() if hb else {'hold_beat': False}}, indent=1, default=float))
         return
     if preview:
         for t in times:

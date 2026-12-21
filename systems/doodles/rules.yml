@@ -34,3 +34,10 @@ cover_last_n: 20
 title_last_n: 10
 title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
 title_like: 0.5            # nor share half or more of its topic words with one
+
+# HOLD BEAT (studio idea A4, experiment 1 for Doodles, 2026-12-20). Leaving-point map (run 50688266567, 5 Shorts, YouTube
+# audienceWatchRatio / start): 97% still watching at 3 s, 5% at 95%, all 15 big falls at 5.3-9.2 s. A storybook tag
+# "Wait for it..." with one dot per shot to come shows 4.8-9.6 s and pops "THERE IT IS!" when the punchline shot starts
+# (stations/build/hold.py). Values: on, off, run_parity (on for builds with an ODD GitHub run id). Decided by
+# stations/learn/experiment.py on avgPercent, 5 Shorts per arm with 48 h of data.
+hold_beat: run_parity

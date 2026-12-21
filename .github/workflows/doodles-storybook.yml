@@ -12,6 +12,7 @@ on:
     inputs:
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
       test: {description: '1 = test only: the story is not used up, release doodles-sbtest-<id>, no review card, nothing posts', default: '0'}
+      hold: {description: 'HOLD BEAT (systems/doodles/stations/build/hold.py): 1 = on, 0 = off, empty = systems/doodles/rules.yml hold_beat (run_parity)', default: ''}
 permissions:
   contents: write
   actions: read   # the 'once' job reads today's runs
@@ -53,7 +54,7 @@ jobs:
         with: {python-version: '3.11'}
       - run: |
           command -v ffmpeg >/dev/null || { timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
-          pip install --quiet numpy "opencv-python-headless>=4.8,<5" soundfile kokoro-onnx==0.6.1 kaggle six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode
+          pip install --quiet numpy pillow "opencv-python-headless>=4.8,<5" soundfile kokoro-onnx==0.6.1 kaggle six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode
       - name: Write today's story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -63,6 +64,7 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          DOODLES_HOLD_BEAT: ${{ inputs.hold }}
         run: |
           python systems/doodles/stations/build/build.py write work | tee write.log
           echo "SB_ID=$(grep '^SB_ID=' write.log | cut -d= -f2)" >> $GITHUB_ENV
@@ -87,6 +89,8 @@ jobs:
           QMIN: ${{ inputs.queue_min || '90' }}
         run: python systems/doodles/stations/build/build.py fix work stills "$SB_ID" "$QMIN"
       - name: Render
+        env:
+          DOODLES_HOLD_BEAT: ${{ inputs.hold }}   # 2026-12-20 hold beat switch; empty = rules.yml
         run: |
           # 2026-12-20 4:50 PM CT: own lane, Phase 1 step A. Every engine step goes through the Doodles build station
           # (systems/doodles/stations/build/build.py); same commands, same exit codes (tests in systems/doodles/tests).

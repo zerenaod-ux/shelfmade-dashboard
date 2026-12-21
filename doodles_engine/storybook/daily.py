@@ -293,7 +293,12 @@ def write(out):
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 1.0, 'pace': 'punch',
             'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story, 'opening_lab': lab}
     (out / 'story.json').write_text(json.dumps(full, indent=1))
-    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {})})
+    _arm = {}
+    try:   # HOLD BEAT arm (2026-12-20, A4 experiment 1): the same switch make.py uses, recorded for stations/learn/experiment.py
+        sys.path.insert(0, str(ROOT / 'systems' / 'doodles' / 'stations' / 'build')); import hold as _hold
+        _arm = {'hold': bool(_hold.on()), 'run': _hold.run_id()}
+    except Exception: pass
+    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {}), **_arm})
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(hist, indent=1))
     print('STORY', sid, '|', story['title'], '|', place, '|', kind, '|', len(shots), 'shots,', len(jobs), 'stills')
     print('SB_ID=' + sid)
