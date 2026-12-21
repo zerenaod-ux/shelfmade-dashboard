@@ -321,6 +321,32 @@
    },
    "lufs_before": -14.2,
    "lufs_after": -14.2
+  },
+  "gh739-youtube": {
+   "video": "eBaSmZB5KbI",
+   "due": "2026-12-31T18:00:00.000Z",
+   "title": "Ruskin: Your Wallet Exposes Your Morals \ud83d\udcb8",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "faadca81367ea150",
+    "distance": 16,
+    "note": "frame at 4.0 s"
+   },
+   "lufs_before": -14.4,
+   "lufs_after": -14.4
+  },
+  "gh740-youtube": {
+   "video": "b-BrIS60J9g",
+   "due": "2027-01-01T03:00:00.000Z",
+   "title": "Boethius: Philosophy, Is the Ultimate Prison Escape. \ud83d\udd13",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "f0dac2787bc60c4b",
+    "distance": 22,
+    "note": "frame at 18.5 s"
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3
   }
  },
  "parked": {
