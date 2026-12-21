@@ -10,13 +10,13 @@ import pictures as P
 def _short():
     return {'title': 'Hawkins: Success Is Built', 'panels': [
         {'title': 'The Sales Floor', 'sentences': [
-            {'say': 'Hawkins said every sale follows the same rules.', 'item': {'kind': 'icon', 'name': 'emoji:📏', 'label': 'Rules'}},
-            {'say': 'Most people walk through a fog of doubt.', 'item': {'kind': 'text', 'text': 'Fog'}}]},
+            {'say': 'Hawkins said every sale follows the same rules.', 'item': {'kind': 'icon', 'name': 'emoji:📏', 'label': 'Rules', 'anchor': 'rules'}},
+            {'say': 'Most people walk through a fog of doubt.', 'item': {'kind': 'text', 'text': 'Fog', 'anchor': 'fog'}}]},
         {'title': 'The Long Hall', 'sentences': [
-            {'say': 'He set clear targets every single morning.', 'item': {'kind': 'text', 'text': 'Targets'}},
-            {'say': 'The loop of habit builds the result.', 'item': {'kind': 'text', 'text': 'Loop'}}]},
+            {'say': 'He set clear targets every single morning.', 'item': {'kind': 'text', 'text': 'Targets', 'anchor': 'targets'}},
+            {'say': 'The loop of habit builds the result.', 'item': {'kind': 'text', 'text': 'Loop', 'anchor': 'loop'}}]},
         {'title': 'The Workshop', 'sentences': [
-            {'say': 'Repeat the work until it feels easy.', 'item': {'kind': 'icon', 'name': 'emoji:🏋️', 'label': 'Repeats'}}]}]}
+            {'say': 'Repeat the work until it feels easy.', 'item': {'kind': 'icon', 'name': 'emoji:🏋️', 'label': 'Repeats', 'anchor': 'repeat'}}]}]}
 
 
 def _items(s):
@@ -71,3 +71,15 @@ def test_model_failure_keeps_the_local_rules():
     s = P.apply(_short(), ask=ask)
     assert s['quality']['pictures']['sticky_notes'] <= 1
     assert any('judge' in l for l in s['quality']['pictures']['log'])
+
+
+def test_every_item_keeps_an_anchor_said_in_its_line():
+    """wb_build.make_spec needs item['anchor'] (run 50831299970 failed on KeyError 'anchor')."""
+    def ask(system, prompt):
+        return {'items': [{'n': 2, 'ok': False, 'reason': 'note', 'object': 'umbrella', 'label': 'doubt'},
+                          {'n': 4, 'ok': False, 'reason': 'note', 'object': 'gear', 'label': 'habit'}]}
+    s = P.apply(_short(), ask=ask)
+    for p in s['panels']:
+        for x in p['sentences']:
+            a = x['item'].get('anchor')
+            assert a is not None

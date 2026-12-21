@@ -72,8 +72,16 @@ def _name(ch, vocab):
     return next((w for w, e in vocab.items() if str(e).replace('\ufe0f', '') == ch and len(w) > 2), ch)
 
 
-def _set(it, ch, label):
-    it.clear(); it.update(kind='icon', name='emoji:' + ch, label=str(label).strip().title()[:14])
+def _set(it, ch, label, say=''):
+    """Turn the item into a drawing, KEEPING every other key: wb_build.make_spec times each picture by item['anchor']
+    (2026-12-21 9:55 AM CT: the first version cleared the item, test run 50831299970 failed 3 tries on KeyError 'anchor')."""
+    lab = str(label).strip().title()[:14]
+    old_anchor = it.get('anchor')
+    for k in ('text', '_card'): it.pop(k, None)
+    it.update(kind='icon', name='emoji:' + ch, label=lab)
+    lw = [w.lower() for w in re.findall(r"[A-Za-z']+", str(say))]
+    if old_anchor is None or (str(label).lower() in lw and str(old_anchor).lower() not in lw):
+        it['anchor'] = str(label).lower() if str(label).lower() in lw else (old_anchor if old_anchor is not None else (lw[-1] if lw else lab))
 
 
 def pun_fix(script, done):
@@ -110,8 +118,10 @@ def judge(script, ask, done, log):
     system = ('You check pictures in a whiteboard explainer video. A viewer must instantly link each picture to the meaning of '
               'its line. A picture chosen because it shares spelling with a word (a ruler for "rules", a weightlifter for '
               '"repeats") is WRONG. A sticky note with a word is a last resort.')
-    base = ('For each numbered picture answer ok true/false and a short reason. For every picture that is not ok, and for every '
-            'STICKY NOTE, give "object": ONE concrete object from ALLOWED that shows what the line means (a thing you can draw, '
+    base = ('For each numbered picture answer ok true/false and a short reason. Say ok=true unless the picture is clearly '
+            'unrelated to its line or is a pun; do not replace a picture that already fits. For every picture that is not ok, and for every '
+            'STICKY NOTE, give "object": ONE concrete object from ALLOWED that shows what the line means (a thing you can draw; '
+            'prefer a thing the line itself names, such as a backpack for a hiker; never a person for a person, never a trap or weapon unless the line says so), '
             'not a feeling or an idea), and "label": one or two words taken from the line itself. Never repeat an object. '
             'Answer JSON {"items": [{"n": 1, "ok": true, "reason": "", "object": "", "label": ""}, ...]} with one entry per '
             'picture.\nALLOWED: ' + ', '.join(words) + '\nPICTURES:\n' + '\n'.join(rows))
@@ -146,7 +156,7 @@ def judge(script, ask, done, log):
             used.discard(mine); used.add(ch.replace('\ufe0f', ''))
             done.append({'room': i + 1, 'why': ('sticky' if sticky else 'mismatch') + ': ' + str(e.get('reason') or '')[:80],
                          'was': ('note: ' + str(it.get('text'))) if sticky else mine, 'now': ch, 'object': e.get('object'), 'label': label})
-            _set(it, ch, label)
+            _set(it, ch, label, s.get('say') or '')
             want.pop(n, None)
         if not bad or not want: return
         feedback = '\nYOUR LAST ANSWER WAS REFUSED FOR: ' + '; '.join(bad) + '. Answer again for those numbers only.'
@@ -166,7 +176,7 @@ def cap_sticky(script, done):
             done.append({'room': i + 1, 'why': 'sticky kept: nothing drawable in this room', 'note': it.get('text')}); continue
         used.add(pick[1].replace('\ufe0f', ''))
         done.append({'room': i + 1, 'why': 'sticky cap', 'was': 'note: ' + str(it.get('text')), 'now': pick[1], 'label': pick[0]})
-        _set(it, pick[1], it.get('text') or pick[0])
+        _set(it, pick[1], it.get('text') or pick[0], s.get('say') or '')
 
 
 def apply(script, ask=None):
