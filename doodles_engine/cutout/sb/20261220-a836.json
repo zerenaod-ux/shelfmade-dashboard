@@ -1,0 +1,268 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A city rooftop at golden sunset with the skyline behind. Leo and Mia stand side by side facing the camera, waist-up. Mia holds a phone up at arm's length, back of the phone to the camera. Leo (left: a young adult man in his twenties, curly dark hair, wearing brown leather jacket) and Mia (right: a young adult woman in her twenties, short dark bob, wearing black turtleneck), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 491,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia points happily at the golden sunset behind them, the phone in her other hand. Leo nods. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the phone up smiling. Leo has his eyes shut in a goofy blink. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the phone up again with a determined smile. Leo stands ready with a stiff grin. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the phone up, her smile tight. Leo sneezes with his eyes squeezed and nose scrunched. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the phone up with a strained smile. Leo yawns with his mouth wide open. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo bares his teeth wide at the phone like a mirror. Mia holds the phone up, one eye twitching. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo's curly hair is blown over his eyes by the wind. Mia holds the phone up with narrowed eyes. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo crosses his eyes and sticks out his tongue at the phone. Mia holds the phone up, her smile gone. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo grins mischievously. Mia lowers the phone slightly and glares at him. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the phone up with a strict face and three fingers raised on her free hand. Leo stands straight like a soldier. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans far out to one side with a silly grin. Mia holds the phone up with three fingers raised, glaring at him. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The sun sits low and orange-red on the skyline behind them. Mia glances back at it with a worried face, phone up. Leo fixes his hair. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo smiles perfectly at the phone with his eyes open. Mia holds the phone up, relieved. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the phone up very still with her cheeks puffed, holding her breath. Leo smiles perfectly, frozen. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia taps the phone with her thumb, tongue out in focus. Leo smiles perfectly at the phone. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The sky behind them is now dark blue night with city lights. Leo still smiles perfectly. Mia holds the phone with a deflated face. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Leo points at the dark sky with a hopeful smile. Mia holds the phone with a flat face. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Mia holds the phone down at her side and stares ahead with a flat face. Leo smiles hopefully. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Leo gives a big thumbs-up and a grin. Mia stares at him, unamused, holding the phone. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Mia stares at Leo with a flat face, holding the phone. Leo keeps his thumbs-up, slowly losing his grin. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Leo holds his thumbs-up half lowered with a nervous smile. Mia stares at him with a flat face, holding the phone. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Mia smiles at her phone screen alone, the phone's back to the camera. Leo pouts with crossed arms. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Leo holds his own phone up at arm's length with a big grin, back of the phone to the camera. Mia smiles at her own phone, ignoring him. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  },
+  {
+   "name": "a24",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, a bright white flash from Leo's phone lights his face; his eyes are squeezed shut. Mia looks over, startled. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 55,
+   "seeds": 1
+  },
+  {
+   "name": "a25",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. In the night, Leo shows his phone to Mia proudly (screen facing her, not the camera), still squinting. Mia laughs with her eyes closed. Leo keeps wearing brown leather jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 56,
+   "seeds": 1
+  }
+ ]
+}
