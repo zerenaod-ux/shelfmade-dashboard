@@ -6,7 +6,7 @@ first checks the key belongs to How It Ticks (UCXjX-Qu_SeFJN-oV4C2JjSQ). State: 
                               ce_publisher.py, read from a checkout in ./ce) get the next free slots, 12:30 and 16:30 Chicago,
                               2 a day, up to 6 booked ahead; each is uploaded private with its publish time.
 Videos come from content-engine data/scenes/videos.json (the same file the review app plays)."""
-import json, os, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -133,6 +133,16 @@ def schedule_long(access, state, now):
             if t > now + datetime.timedelta(minutes=30) and z[:10] not in days: due = z; break
         if not due: break
         title = (v.get('title') or item.get('title') or '').strip()
+        # 2026-12-21 12:30 AM CT: two owner rules the full-video path did not check (found on ce-long-20261220-1405, approved
+        # in Bella with the same title as the full video posted Dec 20). HOLD, never upload, when either fails:
+        #   ALWAYS ANDREW (owner 2026-12-20 6:23 PM CT): the file must be marked voice 'andrew' in videos.json.
+        #   VARIETY (owner 2026-12-20, strict): the title's first 3 words must differ from every full video already booked.
+        if v.get('voice') != 'andrew':
+            print('HOLD FULL %s: voice is %s, not Andrew; remake it (ce-compilation replaces=%s)' % (item['tag'], v.get('voice') or 'unmarked', item['tag'])); continue
+        _op = lambda t: ' '.join(re.findall(r"[a-z0-9']+", re.sub(r'[^\x00-\x7f]+', '', t).lower())[:3])
+        _clash = [r.get('title') for k, r in state['done'].items() if k.startswith('ce-long-') and r.get('title') and _op(r['title']) == _op(title)]
+        if _clash:
+            print('HOLD FULL %s: title "%s" repeats the opening of "%s" (variety rule)' % (item['tag'], title, _clash[0])); continue
         desc = (v.get('description') or title) + '\n\n#howitticks #explained #science #howthingswork'
         res = upload(access, v['video'], title, due, desc)
         if v.get('thumbnail') and res.get('id'): set_thumbnail(access, res['id'], v['thumbnail'])
