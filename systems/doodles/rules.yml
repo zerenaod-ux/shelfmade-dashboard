@@ -41,3 +41,7 @@ title_like: 0.5            # nor share half or more of its topic words with one
 # (stations/build/hold.py). Values: on, off, run_parity (on for builds with an ODD GitHub run id). Decided by
 # stations/learn/experiment.py on avgPercent, 5 Shorts per arm with 48 h of data.
 hold_beat: run_parity
+
+# B2 SERIES WITH A HOOK (2026-12-20 11:30 PM CT, stations/script/series.py): three parts in one place, one running problem,
+# "Part N is next on Leo and Mia." after the punchline. OFF until a writer test scores 10/10 (doodles/HANDBOOK.md, B2).
+series: off

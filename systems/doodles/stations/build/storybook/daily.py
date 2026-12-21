@@ -229,6 +229,15 @@ def write(out):
                     print('IDEAS viral pattern idea', vid['id'], '| pattern', vid['pattern'], '|', place, '|', kind, flush=True)
         else: print('IDEAS own views lead (every storybook family has %d+ videos)' % _vb.OWN_VIEWS_AFTER, flush=True)
     except Exception as _e: print('IDEAS viral bank off:', str(_e)[:100], flush=True)
+    sp = None
+    try:   # 2026-12-20 B2 SERIES (systems/doodles/stations/script/series.py). OFF unless rules.yml series: on or DD_SERIES=1
+        sys.path.insert(0, str(ROOT / 'systems' / 'doodles' / 'stations' / 'script')); import series as _series
+        if _series.on():
+            sp = _series.next_part(hist['days'], today, place)
+            if sp:
+                place, nxt, vrec = sp['id'], None, {}; recent += _series.writer_note(sp)
+                print('SERIES part %d of %d | %s | problem: %s' % (sp['part'], sp['of'], sp['id'], sp.get('problem') or 'writer names it'), flush=True)
+    except Exception as _e: print('SERIES off:', str(_e)[:100], flush=True); sp = None
     story, why, cands = None, [], []
     if nxt:
         hk = getattr(smod, 'HOOKS', {}).get(nxt['id'])
@@ -262,6 +271,8 @@ def write(out):
             story = cands[max(0, min(len(cands) - 1, int(j.get('best', 1)) - 1))]; print('JUDGE picked', story['title'], '|', str(j.get('why', ''))[:150])
         except Exception as e: print('judge skipped:', str(e)[:100])
     who = ("Leo (left: a young adult man in his twenties, curly dark hair, wearing %s) and Mia (right: a young adult woman in her twenties, short dark bob, wearing %s), the same faces as the reference" % (leo, mia))
+    if sp:   # B2: the spoken pointer to the next part, and the running problem for parts 2 and 3
+        sp['problem'] = sp.get('problem') or str(story.get('problem') or kind)[:80]
     jobs = [{'name': 'master', 'kind': 'scene', 'prompt': story['master'] + ' ' + who + '. Vertical picture.', 'w': 1088, 'h': 1920, 'seed': rnd.randint(1, 999), 'seeds': 1}]
     if story.get('close'):
         jobs.append({'name': 'close', 'kind': 'plate', 'prompt': story['close'] + ' Vertical picture.', 'w': 1088, 'h': 1920, 'seed': 5, 'seeds': 1})
@@ -301,6 +312,7 @@ def write(out):
     hook = str(story.get('hook') or '').strip() or 'Wait for the ending.'
     shots[-1]['frame'] = 'both'
     shots.insert(0, {'still': shots[-1]['still'], 'say': hook, 'cam': 'faces', 'frame': 'both', 'hold': 0.15})
+    if sp: _series.finish(shots, sp)   # B2: 'Part N is next on Leo and Mia.' after the punchline
     prefix = json.loads((ROOT / 'doodles_engine' / 'cutout' / 'stills_jobs8.json').read_text())['prefix']
     prefix['scene'] = ("Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; "
                        "Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes "
@@ -316,6 +328,7 @@ def write(out):
         try: return gemini_json(system, prompt)
         except Exception: return llm.json_call(system, prompt, temperature=0.4)
     story['title'] = fit_title(story['title'], story, _ask_t)
+    if sp: story['title'] = _series.mark(story['title'], sp)   # B2: added after the title fit, so the word limit never cuts it
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 1.0, 'pace': 'punch',
             'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story, 'opening_lab': lab}
     (out / 'story.json').write_text(json.dumps(full, indent=1))
@@ -324,7 +337,7 @@ def write(out):
         sys.path.insert(0, str(ROOT / 'systems' / 'doodles' / 'stations' / 'build')); import hold as _hold
         _arm = {'hold': bool(_hold.on()), 'run': _hold.run_id()}
     except Exception: pass
-    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {}), **vrec, **_arm})
+    hist['days'].append({**{k: full[k] for k in ('id', 'title', 'idea', 'place', 'kind', 'leo', 'mia')}, **({'bank': nxt['id']} if nxt else {}), **vrec, **_arm, **({'series': sp} if sp else {})})
     HIST.parent.mkdir(parents=True, exist_ok=True); HIST.write_text(json.dumps(hist, indent=1))
     print('STORY', sid, '|', story['title'], '|', place, '|', kind, '|', len(shots), 'shots,', len(jobs), 'stills')
     print('SB_ID=' + sid)

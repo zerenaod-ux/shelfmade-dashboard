@@ -495,6 +495,8 @@ def _social_retitle(tag, new):
     Buffer), so a corrected title can never stay broken on the other platforms (gh723 did). A failure here is reported,
     never fatal: YouTube is already right."""
     try:
+        _root = str(Path(__file__).resolve().parent.parent)
+        if _root not in sys.path: sys.path.insert(0, _root)   # run as tools/yt_direct.py, the repo root is not on the path (first run 50731695246)
         from systems.shared.buffer_retitle import retitle_social
         retitle_social(BRAND, tag, new)
     except Exception as e:
