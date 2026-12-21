@@ -1,7 +1,10 @@
 """2026-12-20: no near-empty frame at a page flip or a dive (test mltest-creative-20261221-0047 had one at about 15 s)."""
-import sys
+import sys, unittest
 from pathlib import Path
-import numpy as np
+try:
+    import numpy as np, cv2, cairocffi  # noqa: F401  (render.py draws with them)
+except ImportError as e:   # 2026-12-21: sys-mindlore-status has no drawing libraries; this import turned it red 4 runs in a row (e.g. 50784299592)
+    raise unittest.SkipTest('drawing libraries not installed here: %s' % e)
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from mindlore_creative import render as r
 
