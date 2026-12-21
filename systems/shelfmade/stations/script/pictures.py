@@ -96,6 +96,21 @@ def pun_fix(script, done):
                 it['name'] = 'emoji:' + new
 
 
+FACES = set(chr(c) for c in range(0x1F600, 0x1F650)) | {'\U0001F92F', '\U0001F975', '\U0001F976', '\U0001F971'}
+
+
+def _named_in_line(it, say, vocab):
+    lw = {w.lower().rstrip('s') for w in re.findall(r"[A-Za-z']+", str(say))}
+    ch = _emoji_of(it).replace('\ufe0f', '')
+    names = {_name(ch or it.get('name'), vocab).lower().rstrip('s')}
+    try:   # the emoji's own Unicode name: RED APPLE, WOLF FACE
+        import unicodedata
+        names |= {w.lower().rstrip('s') for w in unicodedata.name(ch[:1]).split() if len(w) > 2 and w not in ('FACE', 'WITH', 'SIGN')}
+    except Exception:
+        pass
+    return bool(names & lw)
+
+
 def _ok(word, vocab, used, abstract):
     w = str(word or '').strip().lower()
     if not w: return None, 'empty'
@@ -103,6 +118,7 @@ def _ok(word, vocab, used, abstract):
     ch = vocab.get(w) or vocab.get(w.rstrip('s'))
     if not ch: return None, "'%s' is not in the picture list" % w
     if ch.replace('\ufe0f', '') in used: return None, "'%s' is already used in this Short" % w
+    if ch.replace('\ufe0f', '')[:1] in FACES: return None, "'%s' is a face; pick an object, not a feeling" % w
     return ch, ''
 
 
@@ -110,7 +126,7 @@ def judge(script, ask, done, log):
     Q = _Q()
     vocab = _vocab(); slots = _slots(script)
     if not ask or not slots: return
-    words = sorted(w for w in vocab if len(w) > 2 and w not in Q.ABSTRACT)
+    words = sorted(w for w in vocab if len(w) > 2 and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
     rows = []
     for k, (i, j, p, s, it) in enumerate(slots):
         pic = ('STICKY NOTE "%s"' % it.get('text')) if it.get('kind') == 'text' else _name(_emoji_of(it) or it.get('name'), vocab)
@@ -144,6 +160,10 @@ def judge(script, ask, done, log):
             sticky = it.get('kind') == 'text'
             if e.get('ok') and not sticky: continue
             if round_ == 2 and n not in want: continue
+            if not sticky and _named_in_line(it, s.get('say') or '', vocab):
+                # 2026-12-21 10:15 AM CT, test run 50840256586: the judge swapped an APPLE under "red apple" for a tree and a
+                # WOLF under "lonely wolf" for a scared face. A picture the line itself names is never replaced.
+                continue
             want[n] = e
             mine = (_emoji_of(it) or '').replace('\ufe0f', '')
             ch, why = _ok(e.get('object'), vocab, used - {mine}, Q.ABSTRACT)

@@ -83,3 +83,19 @@ def test_every_item_keeps_an_anchor_said_in_its_line():
         for x in p['sentences']:
             a = x['item'].get('anchor')
             assert a is not None
+
+
+def test_a_picture_the_line_names_is_never_replaced_and_no_faces():
+    """Test run 50840256586: an APPLE under 'red apple' became a tree, a WOLF under 'lonely wolf' became a scared face."""
+    sh = {'title': 'Hobbes: Life', 'panels': [{'title': 'The Wolf Pit', 'sentences': [
+        {'say': 'Every man is a lonely wolf.', 'item': {'kind': 'icon', 'name': 'emoji:🐺', 'label': 'Lonely Wolf', 'anchor': 'wolf'}},
+        {'say': 'He holds a red apple.', 'item': {'kind': 'icon', 'name': 'emoji:🍎', 'label': 'Red Apple', 'anchor': 'apple'}},
+        {'say': 'Nobody keeps watch at night.', 'item': {'kind': 'text', 'text': 'Watch', 'anchor': 'watch'}}]}]}
+    def ask(system, prompt):
+        return {'items': [{'n': 1, 'ok': False, 'reason': 'x', 'object': 'fear', 'label': 'wolf'},
+                          {'n': 2, 'ok': False, 'reason': 'x', 'object': 'tree', 'label': 'apple'},
+                          {'n': 3, 'ok': False, 'reason': 'x', 'object': 'fear', 'label': 'watch'}]}
+    s = P.apply(sh, ask=ask)
+    it = [x['item'] for x in s['panels'][0]['sentences']]
+    assert it[0]['name'] == 'emoji:🐺' and it[1]['name'] == 'emoji:🍎'
+    assert not (it[2].get('kind') == 'icon' and it[2]['name'][6:7] in P.FACES)
