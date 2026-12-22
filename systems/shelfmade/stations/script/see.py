@@ -95,7 +95,7 @@ CURATED = {
     # body, people
     'eye': '👁️', 'eyes': '👀', 'ear': '👂', 'ears': '👂', 'hand': '✋', 'hands': '🤲', 'open hands': '🤲', 'empty hands': '🤲', 'palms': '🤲', 'fist': '✊', 'heart': '❤️',
     'brain': '🧠', 'mind': '🧠', 'muscle': '💪', 'muscles': '💪', 'arm': '💪', 'bone': '🦴', 'tooth': '🦷', 'footprints': '👣', 'footsteps': '👣', 'feet': '👣', 'body': '🧍',
-    'voice': '🗣️', 'people': '👥', 'crowd': '👥', 'friends': '👫', 'runner': '🏃', 'baby': '👶', 'king': None, 'boss': None, 'person': None, 'someone': None,
+    'voice': '🗣️', 'people': '👥', 'crowd': None, 'guard': None, 'guards': None, 'friends': '👫', 'runner': '🏃', 'baby': '👶', 'king': None, 'boss': None, 'person': None, 'someone': None,
     'everyone': None, 'others': None, 'team': None, 'neighbor': None, 'friend': None, 'child': None, 'student': None,
     # games, arms
     'chess piece': '♟️', 'chess pawn': '♟️', 'pawn': '♟️', 'chess board': '♟️', 'chessboard': '♟️', 'chess': '♟️', 'dice': '🎲', 'puzzle': '🧩', 'puzzle piece': '🧩',
@@ -282,13 +282,20 @@ def _verby(word, say):
     return False
 
 
-def choose(entry, say, used_room, abstract=()):
-    """One model entry -> (picture id, label word) or (None, None): the first of its things that passes every local
-    check and has a picture. Every check here is local and can only REFUSE."""
+def choices(entry, say, used_room, abstract=()):
+    """Every thing of one model entry that passes the local checks and has a picture, in the model's order:
+    [(picture id, label word)]. Every check here is local and can only REFUSE."""
+    out = []
     for t in things_of(entry):
         pic, word = _choose_one(t, say, used_room, abstract)
-        if pic: return pic, word
-    return None, None
+        if pic and pic not in [p_ for p_, _w in out]: out.append((pic, word))
+    return out
+
+
+def choose(entry, say, used_room, abstract=()):
+    """One model entry -> (picture id, label word) or (None, None): the first of choices()."""
+    got = choices(entry, say, used_room, abstract)
+    return got[0] if got else (None, None)
 
 
 def _choose_one(entry, say, used_room, abstract=()):
@@ -441,6 +448,8 @@ def apply(script, ask=None, symbols=True):
         if pic:
             _thing = next((t.get('thing') for t in things_of(e) if _norm(t.get('word')) == word), None)
             _picture(it, pic, word, thing=_thing or word, key=key_of(e, say, author)); room.add(pic); drawn += 1
+            if e is not None:   # the line's other honest pictures, for the frame judge: a dropped picture becomes the next one, not words
+                it['_alts'] = [[p_, w_] for p_, w_ in choices(e, say, room - {pic}, Q.ABSTRACT) if p_ != pic]
             rec['draws'] = pic + ' "' + word + '"'
         else:
             key = key_of(e, say, author)

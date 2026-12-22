@@ -107,6 +107,14 @@ def apply(script, looker=look, renderer=render):
                 if it.get('name') != 'emoji:📖' and author:
                     see._picture(it, 'emoji:📖', 'book', author.split()[-1]); was['now'] = 'the book'; dropped.append(was)
                 continue
+            # 2026-12-22 test build 51062118564 (Plato): the crowd picture was dropped and the line became the words "Glowing
+            # magnifying glass" although a magnifying glass has a picture. Now the line's next honest picture is drawn
+            # (it passed the same local checks; it is not judged again), and only then the words.
+            _in_room = {x['item'].get('name') for x in script['panels'][i]['sentences'] if isinstance(x.get('item'), dict)}
+            alt = next(((p_, w_) for p_, w_ in (it.get('_alts') or []) if (p_.split(':', 1)[1] if p_.startswith('hand:') else p_) not in _in_room), None)
+            if alt:
+                see._picture(it, alt[0], alt[1], thing=alt[1], key=it.get('_key'))
+                was['now'] = 'next picture %s "%s"' % (alt[0], alt[1]); dropped.append(was); continue
             see._words_item(it, it.get('_key') or see.local_key(s.get('say', ''), author))
             was['now'] = 'words "%s"' % it.get('text'); dropped.append(was)
     return script

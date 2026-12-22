@@ -180,6 +180,23 @@ def test_the_frame_judge_turns_a_failed_drawing_into_words_and_keeps_the_opening
     assert items(quiet) == items(s) and quiet['quality']['frame_judge']['skipped'] == 'no vision model answered'
 
 
+def test_a_dropped_picture_becomes_the_lines_next_picture_before_it_becomes_words():
+    # test build 51062118564 (Plato, 2026-12-22): the judge dropped the crowd and the line showed the WORDS "Glowing
+    # magnifying glass" although a magnifying glass has a picture
+    lines = [['Would Plato show you why Socrates picked a cup over silence?'], ['An angry judge hands you a heavy gavel and a bright lamp today.']]
+    ans = {'lines': [{'i': 1, 'things': [{'thing': 'cup', 'word': 'cup', 'kind': 'object'}], 'key': 'over silence'},
+                     {'i': 2, 'things': [{'thing': 'gavel', 'word': 'gavel', 'kind': 'tool'}, {'thing': 'lamp', 'word': 'lamp', 'kind': 'object'}], 'key': 'angry judge'}]}
+    s = see.apply({'title': 'Plato: The Cup', 'panels': [{'title': 'Room %d' % (k + 1), 'sentences': [{'say': x, 'item': {'kind': 'text', 'text': 'x', 'anchor': 'x'}} for x in p_]}
+                                                         for k, p_ in enumerate(lines)]}, lambda a, b: ans)
+    it = [x['item'] for p_ in s['panels'] for x in p_['sentences']]
+    assert it[1]['name'] == 'line:gavel' and it[1]['_alts'] == [['line:lamp', 'lamp']], it[1]
+    looker = lambda images, prompt, log: {'pictures': [{'n': 1, 'looks_like': 'a cup', 'ok': True}, {'n': 2, 'looks_like': 'a mallet', 'ok': False}]}
+    out = frame_judge.apply(copy.deepcopy(s), looker=looker, renderer=lambda sc, d: _fake_rooms(sc, d))
+    it = [x['item'] for p_ in out['panels'] for x in p_['sentences']]
+    assert it[1]['kind'] == 'icon' and it[1]['name'] == 'line:lamp' and it[1]['label'] == 'Lamp', it[1]
+    assert 'next picture' in out['quality']['frame_judge']['dropped'][0]['now']
+
+
 def _fake_rooms(sc, d):
     out = []
     for k in range(len(sc['panels'])):
