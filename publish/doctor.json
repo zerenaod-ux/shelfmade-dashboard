@@ -7,27 +7,10 @@
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
   "ht-learn": 2,
-  "sys-shelfmade-status": 1
+  "sys-shelfmade-status": 2
  },
- "pending": [
-  {
-   "wf": "sys-shelfmade-status",
-   "commit": "7d701a0776dbde33844c30148c90e810e6102e75",
-   "what": "AI patch in canvas_whiteboard.py: The CI environment is missing the 'numpy' (and likely 'cv2') package, so we can automatically install it at runtime if it is missing.",
-   "at": "2026-12-22T15:02:30Z",
-   "ts": 1797951746.8541536,
-   "log": "rs_pip)\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5299703Z ----------------------------------------------------------------------\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5300096Z Traceback (most recent call last):\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5300802Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/systems/shelfmade/tests/test_shelfmade_label_layout.py\", line 12, in setUp\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5301836Z     import canvas_whiteboard as cw\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5302433Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/canvas_whiteboard.py\", line 15, in <module>\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5302997Z     import numpy as np, cv2\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5303386Z ModuleNotFoundError: No module named 'numpy'\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5303620Z \nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5303797Z ----------------------------------------------------------------------\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5304156Z Ran 42 tests in 0.033s\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5304371Z \nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5304485Z FAILED (errors=3, skipped=5)\nstatus\tTests of the ShelfMade system\t2026-12-22T14:40:44.5438147Z ##[error]Process completed with exit code 1."
-  }
- ],
+ "pending": [],
  "log": [
-  {
-   "t": "12-12 06:06Z",
-   "msg": "publisher-mindlore: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-12 06:11Z",
-   "msg": "publisher-mindlore: no safe automatic fix found"
-  },
   {
    "t": "12-13 01:05Z",
    "msg": "retitle: no safe automatic fix found"
@@ -259,9 +242,17 @@
   {
    "t": "12-22 15:02Z",
    "msg": "sys-shelfmade-status: AI patch in canvas_whiteboard.py: The CI environment is missing the 'numpy' (and likely 'cv2') package, so we can automatically install it at runtime if it is missing. -> re-run started"
+  },
+  {
+   "t": "12-22 15:48Z",
+   "msg": "FIX FAILED for sys-shelfmade-status, undoing (AI patch in canvas_whiteboard.py: The CI environment is missing the 'numpy' (and likely 'cv2') package, so we can automatically install it at runtime if it is missing.)"
+  },
+  {
+   "t": "12-22 15:48Z",
+   "msg": "sys-shelfmade-status: no safe automatic fix found"
   }
  ],
- "at": "2026-12-22T15:02:36Z",
+ "at": "2026-12-22T15:48:19Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -286,11 +277,11 @@
   "playlists": 50915721310,
   "ht-learn": 51000662830,
   "yt-mindlore-shorts": 50994107298,
-  "sys-shelfmade-status": 51084826762
+  "sys-shelfmade-status": 51090065051
  },
  "fails": {
   "care-drill": 1,
   "ht-learn": 2,
-  "sys-shelfmade-status": 2
+  "sys-shelfmade-status": 3
  }
 }
