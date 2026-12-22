@@ -309,15 +309,25 @@ def build_item(panel_idx, slot, it):
     elif kind in ('text', 'number'):
         lay = text_layer(str(it['text']), 2.3 if kind == 'text' else 3.0, 3 if kind == 'text' else 4)
         h, w = lay.shape
-        if w > MAXW:
+        _free = bool(it.get('_plain')) and CREATIVE and VERT   # plain words get their own, wider limit just below
+        if w > MAXW and not _free:
             f = MAXW / w; lay = cv2.resize(lay, (MAXW, max(10, int(h * f))), interpolation=cv2.INTER_AREA); h, w = lay.shape
         if (it.get('_plain') or (kind == 'number' and it.get('_locked'))) and CREATIVE and VERT:
             # plain words (and a number box) stay inside the frame and out of Pip's corner (he stands bottom right from about x 555)
             _lx, _ly = cx - (panel_idx % COLS) * W, cy - (panel_idx // COLS) * H
-            _room = int(max(150, 2 * min(_lx - 40, (545 if _ly >= 900 else W - 40) - _lx)))
+            # 2026-12-22 6:50 AM CT: the words SLIDE sideways to fit before they shrink. Centred on a slot near the edge they
+            # were squeezed to about half size ("Test each thought" beside a full-size "Trusty tool" on one Short).
+            _lo, _hi = 44, (545 if _ly >= 900 else W - 44)
+            if it.get('_plain'):   # and they stay on their own side, so they never run under the picture in the other column
+                if _lx < W / 2: _hi = min(_hi, int(0.52 * W))
+                else: _lo = int(0.40 * W)
+            _room = int(min(_hi - _lo, 0.55 * W if it.get('_plain') else MAXW))
             if w > _room:
                 f = _room / w; lay = cv2.resize(lay, (_room, max(10, int(h * f))), interpolation=cv2.INTER_AREA); h, w = lay.shape
-        x, y = cx - w / 2, cy - h / 2
+            _x0 = cx - _lx
+            x, y = _x0 + min(max(_lx - w / 2, _lo), _hi - w), cy - h / 2
+        else:
+            x, y = cx - w / 2, cy - h / 2
         col = it.get('color', 'r' if kind == 'number' else 'k')
         if it.get('_plain'):
             # 2026-12-22 round 4: a line with no sure picture shows its own key words, written by the pen and underlined in

@@ -201,7 +201,7 @@ def test_replay_of_the_14_round3_shorts_draws_no_wrong_picture():
     answers = json.loads(f.read_text())['answers']
     tot, _ = sm_see_replay.run('recorded', answers=answers, show=False)
     assert tot['WRONG'] == 0 and tot['note'] == 0, tot
-    assert tot['right'] + tot['book'] >= 70, tot                               # and it still draws: not a board of words only
+    assert tot['right'] + tot['book'] >= 78, tot                               # and it still draws: not a board of words only
 
 
 def test_replay_without_any_model_draws_no_wrong_picture():

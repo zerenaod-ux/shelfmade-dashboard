@@ -1,65 +1,73 @@
 {
-"what": "Model answers of the live replay sm-see-replay run 51058414582 (2026-12-22, gemini-3.5-flash-lite through systems/shared/ai.py) for the 14 round-3 test Shorts: what see.py's one call per Short returned. Recorded so the test can replay the picture step without a model.",
+"what": "Model answers of the live replay sm-see-replay run 51059488896 (2026-12-22 6:41 AM CT, gemini-3.5-flash-lite through systems/shared/ai.py, up to 3 things per line) for the 14 round-3 test Shorts: what see.py's one call per Short returned. Recorded so the test can replay the picture step without a model. Replaces the answers of run 51058414582 (one thing per line: 69 right, 21 missed).",
 "answers": {
 "51025544329-short1": {
 "title_thing": "castle",
-"title_word": null,
+"title_word": "castle",
 "lines": [
 {
 "i": 1,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "Ignoring Machiavelli"
+"things": [],
+"key": "walk all over you"
 },
 {
 "i": 2,
+"things": [
+{
 "thing": "job",
 "word": "job",
-"kind": "place",
+"kind": "place"
+}
+],
 "key": "chaotic problems"
 },
 {
 "i": 3,
+"things": [
+{
 "thing": "board",
 "word": "board",
-"kind": "object",
+"kind": "object"
+}
+],
 "key": "tough moves"
 },
 {
 "i": 4,
+"things": [
+{
 "thing": "iron",
 "word": "iron",
-"kind": "object",
+"kind": "tool"
+}
+],
 "key": "iron strength"
 },
 {
 "i": 5,
-"thing": "peace",
-"word": null,
-"kind": null,
-"key": "Protect your peace"
+"things": [],
+"key": "invites betrayal"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "sand",
 "word": "sand",
-"kind": "nature",
-"key": "line in the sand"
+"kind": "nature"
+}
+],
+"key": "firm line"
 },
 {
 "i": 7,
-"thing": "boundaries",
-"word": "boundaries",
-"kind": "object",
+"things": [],
 "key": "personal boundaries"
 },
 {
 "i": 8,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "Machiavelli proved"
+"things": [],
+"key": "feared than loved"
 }
 ]
 },
@@ -69,178 +77,266 @@
 "lines": [
 {
 "i": 1,
-"thing": "pile of stuff",
+"things": [
+{
+"thing": "pile",
+"word": "pile",
+"kind": "object"
+},
+{
+"thing": "stuff",
 "word": "stuff",
-"kind": "object",
+"kind": "object"
+}
+],
 "key": "pile of stuff"
 },
 {
 "i": 2,
+"things": [
+{
 "thing": "backpack",
 "word": "backpack",
-"kind": "clothing",
+"kind": "object"
+}
+],
 "key": "heavy backpack"
 },
 {
 "i": 3,
+"things": [
+{
 "thing": "things",
 "word": "things",
-"kind": "object",
-"key": "work for things"
+"kind": "object"
+}
+],
+"kind": "object"
 },
 {
 "i": 4,
+"things": [
+{
 "thing": "pond",
 "word": "pond",
-"kind": "nature",
-"key": "small pond"
+"kind": "nature"
+},
+{
+"thing": "woods",
+"word": "woods",
+"kind": "nature"
+}
+],
+"key": "pond in the woods"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "cabin",
 "word": "cabin",
-"kind": "building",
+"kind": "building"
+}
+],
 "key": "tiny cabin"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "room",
 "word": "room",
-"kind": "building",
+"kind": "building"
+}
+],
 "key": "student's room"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "roof",
 "word": "roof",
-"kind": "building",
+"kind": "building"
+}
+],
 "key": "paying for a roof"
 },
 {
 "i": 8,
+"things": [
+{
+"thing": "pine trees",
+"word": "trees",
+"kind": "plant"
+},
+{
 "thing": "axe",
 "word": "axe",
-"kind": "tool",
-"kind_fixed": true,
-"key": "borrowed axe"
+"kind": "tool"
+}
+],
+"key": "pine trees with a borrowed axe"
 },
 {
 "i": 9,
-"thing": null,
-"word": null,
-"kind": null,
+"things": [],
 "key": "own your own time"
 },
 {
 "i": 10,
+"things": [
+{
+"thing": "backpack",
+"word": "backpack",
+"kind": "object"
+},
+{
 "thing": "grass",
 "word": "grass",
-"kind": "nature",
-"key": "on the grass"
+"kind": "nature"
+}
+],
+"key": "drop that heavy backpack"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "woods",
 "word": "woods",
-"kind": "nature",
-"key": "green woods"
+"kind": "nature"
+}
+],
+"key": "walking through the quiet, green woods"
 },
 {
 "i": 12,
-"thing": "life",
-"word": null,
-"kind": null,
-"key": "life to the essentials"
+"things": [],
+"key": "go outside"
 }
 ]
 },
 "51030126610-short1": {
 "title_thing": "wolf",
-"title_word": null,
+"title_word": "🐺",
 "lines": [
 {
 "i": 1,
-"thing": null,
-"word": null,
-"kind": null,
+"things": [],
 "key": "fear beats love"
 },
 {
 "i": 2,
-"thing": "deadline",
-"word": "deadline",
-"kind": "object",
-"key": "enforcing a deadline"
+"things": [
+{
+"thing": "friends",
+"word": "friends",
+"kind": "person"
+}
+],
+"key": "pleasing your friends"
 },
 {
 "i": 3,
+"things": [
+{
+"thing": "boss",
+"word": "boss",
+"kind": "person"
+},
+{
 "thing": "project",
 "word": "project",
-"kind": "object",
-"key": "ruins the project"
+"kind": "object"
+}
+],
+"key": "nice boss usually ruins"
 },
 {
 "i": 4,
-"thing": "duke",
+"things": [
+{
+"thing": "Duke",
 "word": "Duke",
-"kind": "person",
-"key": "Duke Cesare Borgia"
+"kind": "person"
+}
+],
+"key": "decisive force"
 },
 {
 "i": 5,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "please everyone"
+"things": [],
+"key": "without losing your"
 },
 {
 "i": 6,
-"thing": "punishment",
-"word": "punishment",
-"kind": "object",
-"key": "harsh punishment"
+"things": [],
+"key": "forget kindness quicker"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "team",
 "word": "team",
-"kind": "person",
-"key": "Your team respects boundaries"
+"kind": "person"
+}
+],
+"key": "respects boundaries way"
 },
 {
 "i": 8,
+"things": [
+{
+"thing": "Prince",
+"word": "Prince",
+"kind": "person"
+},
+{
 "thing": "province",
 "word": "province",
-"kind": "place",
-"key": "entire province"
+"kind": "place"
+}
+],
+"key": "secure his entire"
 },
 {
 "i": 9,
-"thing": "rules",
-"word": "rules",
-"kind": "object",
-"key": "enforce your strict rules"
+"things": [],
+"key": "Drop the hesitation"
 },
 {
 "i": 10,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "chasing cheap approval"
+"things": [],
+"key": "see immediate respect"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "key",
 "word": "key",
-"kind": "tool",
+"kind": "tool"
+},
+{
+"thing": "hands",
+"word": "hands",
+"kind": "body"
+}
+],
 "key": "heavy iron key"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "work",
 "word": "work",
-"kind": "place",
-"key": "leave work today"
+"kind": "place"
+}
+],
+"key": "one hard boundary"
 }
 ]
 },
@@ -250,177 +346,311 @@
 "lines": [
 {
 "i": 1,
+"things": [
+{
 "thing": "life",
 "word": "life",
-"kind": "object",
+"kind": "object"
+},
+{
+"thing": "trap",
+"word": "trap",
+"kind": "object"
+}
+],
 "key": "busy life"
 },
 {
 "i": 2,
+"things": [
+{
 "thing": "stuff",
 "word": "stuff",
-"kind": "object",
-"key": "useless stuff"
+"kind": "object"
+}
+],
+"key": "heavy load"
 },
 {
 "i": 3,
+"things": [
+{
 "thing": "subscription",
 "word": "subscription",
-"kind": "object",
+"kind": "object"
+}
+],
 "key": "expensive subscription"
 },
 {
 "i": 4,
+"things": [
+{
 "thing": "cabin",
 "word": "cabin",
-"kind": "building",
+"kind": "building"
+}
+],
 "key": "tiny cabin"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "wood boards",
 "word": "boards",
-"kind": "object",
-"key": "wood boards"
+"kind": "object"
+},
+{
+"thing": "money",
+"word": "money",
+"kind": "object"
+}
+],
+"key": "little money"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "rent",
 "word": "rent",
-"kind": "object",
+"kind": "object"
+},
+{
+"thing": "life",
+"word": "life",
+"kind": "object"
+}
+],
 "key": "high rent"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "shelter",
 "word": "shelter",
-"kind": "building",
-"key": "pay for shelter"
+"kind": "building"
+}
+],
+"key": "few weeks"
 },
 {
 "i": 8,
+"things": [
+{
 "thing": "list",
 "word": "list",
-"kind": "object",
+"kind": "object"
+},
+{
+"thing": "expenses",
+"word": "expenses",
+"kind": "object"
+}
+],
 "key": "strict list"
 },
 {
 "i": 9,
-"thing": "wealth",
-"word": "wealth",
-"kind": "object",
+"things": [
+{
+"thing": "life",
+"word": "life",
+"kind": "object"
+}
+],
 "key": "True wealth"
 },
 {
 "i": 10,
+"things": [
+{
 "thing": "burden",
 "word": "burden",
-"kind": "object",
+"kind": "object"
+},
+{
+"thing": "debt",
+"word": "debt",
+"kind": "object"
+}
+],
 "key": "heavy burden"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "walk",
 "word": "walk",
-"kind": "object",
+"kind": "object"
+}
+],
 "key": "long walk"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "lives",
 "word": "lives",
-"kind": "object",
+"kind": "object"
+}
+],
 "key": "strip our lives"
 }
 ]
 },
 "51034215346-short1": {
-"title_thing": "cage",
-"title_word": "cage",
+"title_thing": "wings",
+"title_word": "wings",
 "lines": [
 {
 "i": 1,
+"things": [
+{
 "thing": "cage",
 "word": "cage",
-"kind": "object",
-"key": "cage into wings"
+"kind": "building"
+},
+{
+"thing": "wings",
+"word": "wings",
+"kind": "body"
+}
+],
+"key": "thinking turns your cage into wings"
 },
 {
 "i": 2,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "harsh headwinds"
+"things": [],
+"key": "harsh headwinds make you feel completely stuck"
 },
 {
 "i": 3,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "strong opposition"
+"things": [],
+"key": "strong opposition to climb higher"
 },
 {
 "i": 4,
+"things": [
+{
 "thing": "sailboat",
 "word": "sailboat",
-"kind": "vehicle",
-"key": "wooden sailboat"
+"kind": "vehicle"
+}
+],
+"key": "sailboat steers against fierce gusts"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "rocks",
 "word": "rocks",
-"kind": "nature",
-"key": "granite rocks"
+"kind": "nature"
+},
+{
+"thing": "water",
+"word": "water",
+"kind": "nature"
+},
+{
+"thing": "power",
+"word": "power",
+"kind": "device"
+}
+],
+"key": "granite rocks redirect water"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "wall",
 "word": "wall",
-"kind": "building",
-"key": "toughest wall"
+"kind": "building"
+}
+],
+"key": "toughest wall is just raw building material"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "obstacles",
 "word": "obstacles",
-"kind": "object",
-"key": "scary obstacles"
+"kind": "object"
+}
+],
+"key": "turns scary obstacles into pure momentum"
 },
 {
 "i": 8,
-"thing": "tool",
+"things": [
+{
+"thing": "iron tool",
 "word": "tool",
-"kind": "tool",
-"key": "iron tool"
+"kind": "tool"
+},
+{
+"thing": "surface",
+"word": "surface",
+"kind": "object"
+}
+],
+"key": "sharp iron tool shapes a hard surface"
 },
 {
 "i": 9,
+"things": [
+{
 "thing": "storm",
 "word": "storm",
-"kind": "nature",
-"key": "tough storm"
+"kind": "nature"
+}
+],
+"key": "steering your life through every tough storm"
 },
 {
 "i": 10,
+"things": [
+{
 "thing": "limitation",
 "word": "limitation",
-"kind": "object",
-"key": "big limitation"
+"kind": "object"
+}
+],
+"key": "big limitation will you tackle"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "constraint",
 "word": "constraint",
-"kind": "object",
-"key": "every constraint"
+"kind": "object"
+},
+{
+"thing": "freedom",
+"word": "freedom",
+"kind": "object"
+}
+],
+"key": "turning every constraint into freedom"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "obstacle",
 "word": "obstacle",
-"kind": "object",
-"key": "biggest obstacle"
+"kind": "object"
+}
+],
+"key": "Write down your biggest obstacle"
 }
 ]
 },
@@ -430,87 +660,111 @@
 "lines": [
 {
 "i": 1,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "greatest inner peace"
+"things": [],
+"key": "Throwing away nice compliments"
 },
 {
 "i": 2,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "feel happy"
+"things": [],
+"key": "chase online likes"
 },
 {
 "i": 3,
-"thing": "runner",
-"word": "runner",
-"kind": "person",
-"key": "true runner"
+"things": [
+{
+"thing": "stadium",
+"word": "stadium",
+"kind": "building"
+}
+],
+"key": "ignores stadium noise"
 },
 {
 "i": 4,
-"thing": "book",
+"things": [
+{
+"thing": "Book",
 "word": "Book",
-"kind": "object",
-"key": "Book one"
+"kind": "object"
+}
+],
+"key": "Book one warns"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "mind",
 "word": "mind",
-"kind": "body",
+"kind": "body"
+}
+],
 "key": "trapped your mind"
 },
 {
 "i": 6,
-"thing": null,
-"word": null,
-"kind": null,
+"things": [],
 "key": "external validation"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "character",
 "word": "character",
-"kind": "object",
-"key": "inner character"
+"kind": "body"
+}
+],
+"key": "quiet inner character"
 },
 {
 "i": 8,
+"things": [
+{
 "thing": "text",
 "word": "text",
-"kind": "object",
-"key": "classic text"
+"kind": "object"
+}
+],
+"key": "classic text shows"
 },
 {
 "i": 9,
+"things": [
+{
 "thing": "character",
 "word": "character",
-"kind": "object",
+"kind": "body"
+}
+],
 "key": "protects your character"
 },
 {
 "i": 10,
+"things": [
+{
 "thing": "heart",
 "word": "heart",
-"kind": "body",
-"key": "quiet heart"
+"kind": "body"
+}
+],
+"key": "ruin your quiet heart"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "notifications",
 "word": "notifications",
-"kind": "object",
+"kind": "device"
+}
+],
 "key": "public notifications"
 },
 {
 "i": 12,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "true inner peace"
+"things": [],
+"key": "Ignoring public praise"
 }
 ]
 },
@@ -520,539 +774,788 @@
 "lines": [
 {
 "i": 1,
+"things": [
+{
 "thing": "table",
 "word": "table",
-"kind": "furniture",
+"kind": "furniture"
+}
+],
 "key": "real table"
 },
 {
 "i": 2,
+"things": [
+{
 "thing": "wood",
 "word": "wood",
-"kind": "nature",
-"key": "brown wood"
+"kind": "nature"
+}
+],
+"key": "smooth brown wood"
 },
 {
 "i": 3,
-"thing": "surface",
-"word": "surface",
-"kind": "object",
-"key": "the surface"
+"things": [],
+"key": "light patterns"
 },
 {
 "i": 4,
+"things": [
+{
 "thing": "object",
 "word": "object",
-"kind": "object",
-"key": "physical object"
+"kind": "object"
+}
+],
+"key": "true physical object"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "eyes",
 "word": "eyes",
-"kind": "body",
-"key": "Your eyes"
+"kind": "body"
+}
+],
+"key": "Your eyes catch bouncing light"
 },
 {
 "i": 6,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "same angle"
+"things": [],
+"key": "exact same angle"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "lamps",
 "word": "lamps",
-"kind": "object",
-"key": "yellow lamps"
+"kind": "device"
+},
+{
+"thing": "sun",
+"word": "sun",
+"kind": "nature"
+}
+],
+"key": "changing yellow lamps"
 },
 {
 "i": 8,
+"things": [
+{
 "thing": "matter",
 "word": "matter",
-"kind": "nature",
-"key": "real matter"
+"kind": "object"
+}
+],
+"key": "real matter remains"
 },
 {
 "i": 9,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "every sensation"
+"things": [],
+"key": "every single sensation"
 },
 {
 "i": 10,
+"things": [
+{
 "thing": "colors",
 "word": "colors",
-"kind": "object",
-"key": "the colors"
+"kind": "object"
+},
+{
+"thing": "matter",
+"word": "matter",
+"kind": "object"
+}
+],
+"key": "past the colors"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "eyes",
 "word": "eyes",
-"kind": "body",
-"key": "your eyes"
+"kind": "body"
+}
+],
+"key": "Doubt your eyes"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "table",
 "word": "table",
-"kind": "furniture",
+"kind": "furniture"
+}
+],
 "key": "simple table"
 }
 ]
 },
 "51037569285-short2": {
-"title_thing": null,
-"title_word": null,
+"title_thing": "ocean wave",
+"title_word": "wave",
 "lines": [
 {
 "i": 1,
+"things": [
+{
 "thing": "sunset",
 "word": "sunset",
-"kind": "nature",
-"key": "deep feeling of a sunset"
+"kind": "nature"
+}
+],
+"key": "explain the deep feeling"
 },
 {
 "i": 2,
-"thing": "bot",
-"word": "bot",
-"kind": "device",
-"key": "feel like a bot"
+"things": [
+{
+"thing": "data",
+"word": "data",
+"kind": "object"
+}
+],
+"key": "sorting dry data"
 },
 {
 "i": 3,
+"things": [
+{
 "thing": "receipts",
 "word": "receipts",
+"kind": "object"
+}
+],
 "kind": "object",
 "key": "pile of dusty receipts"
 },
 {
 "i": 4,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "killed his inner joy"
+"things": [],
+"key": "logic killed his inner joy"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "flashlight",
 "word": "flashlight",
-"kind": "tool",
+"kind": "tool"
+}
+],
 "key": "small, dim flashlight"
 },
 {
 "i": 6,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "things we can touch"
+"things": [],
+"key": "shows things we can touch"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "world",
 "word": "world",
-"kind": "nature",
+"kind": "place"
+}
+],
 "key": "miss the whole world"
 },
 {
 "i": 8,
+"things": [
+{
 "thing": "animals",
 "word": "animals",
-"kind": "animal",
-"key": "share our understanding with animals"
+"kind": "animal"
+}
+],
+"key": "understanding with animals"
 },
 {
 "i": 9,
+"things": [
+{
 "thing": "sun",
 "word": "sun",
-"kind": "nature",
-"key": "Reason is the sun"
+"kind": "nature"
+},
+{
+"thing": "soul",
+"word": "soul",
+"kind": "body"
+}
+],
+"key": "sun that lights the soul"
 },
 {
 "i": 10,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "truths that math can't ever prove"
+"things": [
+{
+"thing": "truths",
+"word": "truths",
+"kind": "object"
+}
+],
+"key": "reveals truths"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "flashlight",
 "word": "flashlight",
-"kind": "tool",
+"kind": "tool"
+}
+],
 "key": "small handheld flashlight"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "ruler",
 "word": "ruler",
-"kind": "tool",
+"kind": "tool"
+}
+],
 "key": "Put down your ruler"
 }
 ]
 },
 "51041233435-short1": {
-"title_thing": "goal",
-"title_word": "Goal",
-"kind": null,
-"lines": [
-{
-"i": 1,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "life energy slowly leak"
-},
-{
-"i": 2,
-"thing": "computer screen",
-"word": "screen",
-"kind": "device",
-"key": "open tabs"
-},
-{
-"i": 3,
-"thing": "balloon",
-"word": "balloon",
-"kind": "object",
-"key": "punctured balloon"
-},
-{
-"i": 4,
-"thing": "stories",
-"word": "stories",
-"kind": "object",
-"key": "gathered stories"
-},
-{
-"i": 5,
-"thing": "magnifying lens",
-"word": "lens",
-"kind": "tool",
-"key": "glass magnifying lens"
-},
-{
-"i": 6,
-"thing": "fire",
-"word": "fire",
-"kind": "nature",
-"key": "blazing hot fire"
-},
-{
-"i": 7,
-"thing": "thoughts",
-"word": "thoughts",
-"kind": null,
-"key": "scattered thoughts"
-},
-{
-"i": 8,
-"thing": "people",
-"word": "people",
-"kind": "person",
-"key": "ordinary people"
-},
-{
-"i": 9,
-"thing": "vision",
-"word": "vision",
-"kind": null,
-"key": "clear vision"
-},
-{
-"i": 10,
-"thing": "mind",
-"word": "mind",
-"kind": "body",
-"key": "wandering mind"
-},
-{
-"i": 11,
-"thing": "goal",
-"word": "goal",
-"kind": null,
-"key": "biggest life goal"
-},
-{
-"i": 12,
-"thing": "distractions",
-"word": "distractions",
-"kind": null,
-"key": "Put away distractions"
-}
-]
-},
-"51041233435-short2": {
-"title_thing": "log",
-"title_word": "log",
-"lines": [
-{
-"i": 1,
-"thing": "dollars",
-"word": "dollars",
-"kind": "object",
-"key": "twenty-eight dollars"
-},
-{
-"i": 2,
-"thing": "hiking bag",
-"word": "bag",
-"kind": "object",
-"key": "massive hiking bag"
-},
-{
-"i": 3,
-"thing": "stuff",
-"word": "stuff",
-"kind": "object",
-"key": "daily stuff"
-},
-{
-"i": 4,
-"thing": "house",
-"word": "house",
-"kind": "building",
-"key": "tiny wooden house"
-},
-{
-"i": 5,
-"thing": "cash",
-"word": "cash",
-"kind": "object",
-"key": "all your cash"
-},
-{
-"i": 6,
-"thing": "shelter",
-"word": "shelter",
-"kind": "building",
-"key": "his shelter"
-},
-{
-"i": 7,
-"thing": "apartment",
-"word": "apartment",
-"kind": "building",
-"key": "Your apartment"
-},
-{
-"i": 8,
-"thing": "beans",
-"word": "beans",
-"kind": "food",
-"key": "his own beans"
-},
-{
-"i": 9,
-"thing": "mountain",
-"word": "mountain",
-"kind": "nature",
-"key": "mountain of monthly bills"
-},
-{
-"i": 10,
-"thing": "weight",
-"word": "weight",
-"kind": "object",
-"key": "every extra weight"
-},
-{
-"i": 11,
-"thing": "phone",
-"word": "phone",
-"kind": "device",
-"key": "overloaded phone"
-},
-{
-"i": 12,
-"thing": "bag",
-"word": "bag",
-"kind": "object",
-"key": "one bag"
-}
-]
-},
-"51044865104-short1": {
-"title_thing": "light bulb",
+"title_thing": null,
 "title_word": null,
 "lines": [
 {
 "i": 1,
+"things": [],
+"key": "life energy slowly leak away"
+},
+{
+"i": 2,
+"things": [
+{
+"thing": "computer screen",
+"word": "screen",
+"kind": "device"
+},
+{
+"thing": "tabs",
+"word": "tabs",
+"kind": "object"
+}
+],
+"key": "dozen open tabs"
+},
+{
+"i": 3,
+"things": [
+{
+"thing": "balloon",
+"word": "balloon",
+"kind": "object"
+}
+],
+"key": "air from a punctured balloon"
+},
+{
+"i": 4,
+"things": [],
+"key": "determined achievers throughout history"
+},
+{
+"i": 5,
+"things": [
+{
+"thing": "magnifying lens",
+"word": "lens",
+"kind": "tool"
+}
+],
+"key": "sunlight passing clean through"
+},
+{
+"i": 6,
+"things": [
+{
+"thing": "fire",
+"word": "fire",
+"kind": "nature"
+}
+],
+"key": "blazing hot fire instantly"
+},
+{
+"i": 7,
+"things": [],
+"key": "scattered thoughts waste all"
+},
+{
+"i": 8,
+"things": [
+{
+"thing": "ordinary people",
+"word": "people",
+"kind": "person"
+}
+],
+"key": "ordinary people overcoming massive"
+},
+{
+"i": 9,
+"things": [],
+"key": "clear vision of your"
+},
+{
+"i": 10,
+"things": [],
+"key": "wandering mind drifts"
+},
+{
+"i": 11,
+"things": [],
+"key": "single biggest life goal"
+},
+{
+"i": 12,
+"things": [],
+"key": "start working on what"
+}
+]
+},
+"51041233435-short2": {
+"title_thing": "wood",
+"title_word": "wood",
+"lines": [
+{
+"i": 1,
+"things": [],
+"key": "buy total freedom"
+},
+{
+"i": 2,
+"things": [
+{
+"thing": "hiking bag",
+"word": "bag",
+"kind": "object"
+},
+{
+"thing": "boots",
+"word": "boots",
+"kind": "clothing"
+}
+],
+"key": "carrying a massive hiking bag"
+},
+{
+"i": 3,
+"things": [
+{
+"thing": "stuff",
+"word": "stuff",
+"kind": "object"
+}
+],
+"key": "daily stuff just weighs"
+},
+{
+"i": 4,
+"things": [
+{
+"thing": "house",
+"word": "house",
+"kind": "building"
+},
+{
+"thing": "Walden Pond",
+"word": "Pond",
+"kind": "place"
+}
+],
+"key": "built a tiny wooden house"
+},
+{
+"i": 5,
+"things": [
+{
+"thing": "cash",
+"word": "cash",
+"kind": "object"
+}
+],
+"key": "spend all your cash"
+},
+{
+"i": 6,
+"things": [
+{
+"thing": "shelter",
+"word": "shelter",
+"kind": "building"
+}
+],
+"key": "twenty eight dollars"
+},
+{
+"i": 7,
+"things": [
+{
+"thing": "apartment",
+"word": "apartment",
+"kind": "building"
+},
+{
+"thing": "boxes",
+"word": "boxes",
+"kind": "object"
+}
+],
+"key": "apartment overflows with boxes"
+},
+{
+"i": 8,
+"things": [
+{
+"thing": "beans",
+"word": "beans",
+"kind": "food"
+},
+{
+"thing": "forest trees",
+"word": "forest",
+"kind": "nature"
+}
+],
+"key": "grew his own beans"
+},
+{
+"i": 9,
+"things": [
+{
+"thing": "mountain",
+"word": "mountain",
+"kind": "nature"
+}
+],
+"key": "trapped beneath a mountain"
+},
+{
+"i": 10,
+"things": [],
+"key": "found true freedom"
+},
+{
+"i": 11,
+"things": [
+{
+"thing": "phone",
+"word": "phone",
+"kind": "device"
+}
+],
+"key": "overloaded phone keeps pinging"
+},
+{
+"i": 12,
+"things": [
+{
+"thing": "bag",
+"word": "bag",
+"kind": "object"
+}
+],
+"key": "Throw away one bag"
+}
+]
+},
+"51044865104-short1": {
+"title_thing": null,
+"title_word": null,
+"lines": [
+{
+"i": 1,
+"things": [
+{
 "thing": "tool",
 "word": "tool",
-"kind": "tool",
+"kind": "tool"
+}
+],
 "key": "useful tool"
 },
 {
 "i": 2,
+"things": [
+{
 "thing": "hammer",
 "word": "hammer",
-"kind": "tool",
+"kind": "tool"
+},
+{
+"thing": "nail",
+"word": "nail",
+"kind": "object"
+}
+],
 "key": "wooden hammer"
 },
 {
 "i": 3,
+"things": [
+{
 "thing": "tool",
 "word": "tool",
-"kind": "tool",
+"kind": "tool"
+}
+],
 "key": "trusty tool"
 },
 {
 "i": 4,
+"things": [
+{
 "thing": "light switch",
 "word": "switch",
-"kind": "object",
+"kind": "device"
+},
+{
+"thing": "workbench",
+"word": "workbench",
+"kind": "furniture"
+}
+],
 "key": "light switch"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "gear parts",
 "word": "parts",
-"kind": "object",
-"key": "gear parts"
+"kind": "object"
+}
+],
+"key": "heavy gear parts"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "car",
 "word": "car",
-"kind": "vehicle",
+"kind": "vehicle"
+}
+],
 "key": "car breaks down"
 },
 {
 "i": 7,
-"thing": "thought",
-"word": "thought",
-"kind": "object",
-"key": "each thought"
+"things": [],
+"key": "test each thought"
 },
 {
 "i": 8,
-"thing": "shelves",
+"things": [
+{
+"thing": "light switch",
+"word": "switch",
+"kind": "device"
+},
+{
+"thing": "metal shelves",
 "word": "shelves",
-"kind": "furniture",
+"kind": "furniture"
+}
+],
 "key": "metal shelves"
 },
 {
 "i": 9,
-"thing": "words",
-"word": "words",
-"kind": "object",
+"things": [],
 "key": "abstract words"
 },
 {
 "i": 10,
-"thing": "belief",
-"word": "belief",
-"kind": "object",
-"key": "single belief"
+"things": [
+{
+"thing": "cash",
+"word": "cash",
+"kind": "object"
+}
+],
+"key": "earns cash"
 },
 {
 "i": 11,
-"thing": "reality",
-"word": "reality",
-"kind": "place",
+"things": [],
 "key": "harsh reality"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "light switch",
 "word": "switch",
-"kind": "object",
-"key": "light switch"
+"kind": "device"
+}
+],
+"key": "true ideas"
 }
 ]
 },
 "51044865104-short2": {
-"title_thing": "property",
-"title_word": "Property",
-"kind": "object",
+"title_thing": null,
+"title_word": null,
 "lines": [
 {
 "i": 1,
+"things": [
+{
 "thing": "body",
 "word": "body",
-"kind": "body",
-"key": "physical body"
+"kind": "body"
+}
+],
+"key": "claim your physical body"
 },
 {
 "i": 2,
+"things": [
+{
 "thing": "apple",
 "word": "apple",
-"kind": "food",
-"key": "wild apple"
+"kind": "food"
+},
+{
+"thing": "tree",
+"word": "tree",
+"kind": "plant"
+}
+],
+"key": "holding a wild apple"
 },
 {
 "i": 3,
+"things": [
+{
 "thing": "fruit",
 "word": "fruit",
-"kind": "food",
-"key": "That fruit"
+"kind": "food"
+},
+{
+"thing": "nature",
+"word": "nature",
+"kind": "nature"
+}
+],
+"key": "fruit grew freely"
 },
 {
 "i": 4,
+"things": [
+{
+"thing": "nature",
+"word": "nature",
+"kind": "nature"
+},
+{
 "thing": "land",
 "word": "land",
-"kind": "nature",
-"key": "over land"
+"kind": "place"
+}
+],
+"key": "Mixing your labor"
 },
 {
 "i": 5,
-"thing": "wooden fence",
+"things": [
+{
+"thing": "fence",
 "word": "fence",
-"kind": "object",
-"key": "wooden fence"
+"kind": "object"
+}
+],
+"key": "building a wooden fence"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "neighbor",
 "word": "neighbor",
-"kind": "person",
-"key": "no neighbor"
+"kind": "person"
+}
+],
+"key": "no neighbor can ever cross"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "objects",
 "word": "objects",
-"kind": "object",
-"key": "physical objects"
+"kind": "object"
+}
+],
+"key": "identity onto physical objects"
 },
 {
 "i": 8,
+"things": [
+{
 "thing": "wages",
 "word": "wages",
-"kind": "object",
-"key": "earn wages"
+"kind": "object"
+}
+],
+"key": "earning wages"
 },
 {
 "i": 9,
-"thing": "golden coin",
+"things": [
+{
+"thing": "coin",
 "word": "coin",
-"kind": "object",
-"key": "golden coin"
+"kind": "object"
+}
+],
+"key": "precious golden coin"
 },
 {
 "i": 10,
-"thing": "hours",
-"word": "hours",
-"kind": "object",
-"key": "waking hours"
+"things": [],
+"key": "waste your finite waking hours"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "temple",
 "word": "temple",
-"kind": "building",
-"key": "physical temple"
+"kind": "building"
+}
+],
+"key": "physical temple belongs to you"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "apple",
 "word": "apple",
-"kind": "food",
-"key": "wooden apple"
+"kind": "food"
+}
+],
+"key": "wooden apple today"
 }
 ]
 },
@@ -1062,177 +1565,255 @@
 "lines": [
 {
 "i": 1,
-"thing": null,
-"word": null,
-"kind": null,
+"things": [],
 "key": "grand plans"
 },
 {
 "i": 2,
+"things": [
+{
+"thing": "hill",
+"word": "hill",
+"kind": "place"
+},
+{
 "thing": "backpack",
 "word": "backpack",
-"kind": "clothing",
+"kind": "clothing"
+}
+],
 "key": "heavy backpack"
 },
 {
 "i": 3,
+"things": [
+{
+"thing": "bag",
+"word": "bag",
+"kind": "object"
+},
+{
 "thing": "bricks",
 "word": "bricks",
-"kind": "object",
+"kind": "object"
+},
+{
+"thing": "home",
+"word": "home",
+"kind": "building"
+}
+],
 "key": "stuffed with bricks"
 },
 {
 "i": 4,
-"thing": "rules",
-"word": "rules",
-"kind": "object",
-"key": "heavy rules"
+"things": [
+{
+"thing": "steps",
+"word": "steps",
+"kind": "body"
+}
+],
+"key": "ego slow your steps"
 },
 {
 "i": 5,
-"thing": "ambitions",
-"word": "ambitions",
-"kind": "object",
-"key": "personal ambitions"
+"things": [
+{
+"thing": "peace",
+"word": "peace",
+"kind": "object"
+}
+],
+"key": "daily peace"
 },
 {
 "i": 6,
+"things": [
+{
 "thing": "phone",
 "word": "phone",
-"kind": "device",
+"kind": "device"
+}
+],
 "key": "check your phone"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "stone",
 "word": "stone",
-"kind": "nature",
-"key": "another stone"
+"kind": "nature"
+},
+{
+"thing": "shoulders",
+"word": "shoulders",
+"kind": "body"
+}
+],
+"key": "stone to your aching shoulders"
 },
 {
 "i": 8,
-"thing": "stress",
-"word": "stress",
-"kind": "object",
-"key": "daily stress"
+"things": [
+{
+"thing": "energy",
+"word": "energy",
+"kind": "object"
+}
+],
+"key": "physical energy"
 },
 {
 "i": 9,
+"things": [
+{
 "thing": "backpack",
 "word": "backpack",
-"kind": "clothing",
+"kind": "clothing"
+}
+],
 "key": "heavy backpack"
 },
 {
 "i": 10,
-"thing": "ambition",
-"word": "ambition",
-"kind": "object",
-"key": "selfish ambition"
+"things": [],
+"key": "avoid the blindness"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "hands",
 "word": "hands",
-"kind": "body",
+"kind": "body"
+}
+],
 "key": "empty hands"
 },
 {
 "i": 12,
+"things": [
+{
 "thing": "backpack",
 "word": "backpack",
-"kind": "clothing",
+"kind": "clothing"
+},
+{
+"thing": "floor",
+"word": "floor",
+"kind": "object"
+}
+],
 "key": "heavy backpack"
 }
 ]
 },
 "51050044824-short2": {
-"title_thing": "heart",
-"title_word": "Heart",
+"title_thing": null,
+"title_word": null,
 "lines": [
 {
 "i": 1,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "imitating everyone"
+"things": [],
+"key": "stop imitating everyone"
 },
 {
 "i": 2,
-"thing": null,
-"word": null,
-"kind": null,
+"things": [],
 "key": "follow trends"
 },
 {
 "i": 3,
-"thing": "voice",
-"word": "voice",
-"kind": "body",
-"key": "inner voice"
+"things": [
+{
+"thing": "people",
+"word": "people",
+"kind": "person"
+}
+],
+"key": "trust your own inner voice"
 },
 {
 "i": 4,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "personal power"
+"things": [],
+"key": "true personal power"
 },
 {
 "i": 5,
+"things": [
+{
 "thing": "social media",
-"word": "media",
-"kind": "device",
-"key": "social media feeds"
+"word": "social",
+"kind": "device"
+}
+],
+"key": "stare at social media feeds"
 },
 {
 "i": 6,
-"thing": "spark",
-"word": "spark",
-"kind": "nature",
-"key": "creative spark"
+"things": [],
+"key": "steals your unique creative spark"
 },
 {
 "i": 7,
+"things": [
+{
 "thing": "jailer",
 "word": "jailer",
-"kind": "person",
+"kind": "person"
+}
+],
 "key": "conformity is a jailer"
 },
 {
 "i": 8,
-"thing": null,
-"word": null,
-"kind": null,
-"key": "original lives"
+"things": [],
+"key": "lived original lives"
 },
 {
 "i": 9,
+"things": [
+{
 "thing": "mind",
 "word": "mind",
-"kind": "body",
-"key": "own mind"
+"kind": "body"
+}
+],
+"key": "mind holds the answers"
 },
 {
 "i": 10,
+"things": [
+{
 "thing": "masks",
 "word": "masks",
-"kind": "clothing",
-"key": "fake masks"
+"kind": "clothing"
+},
+{
+"thing": "face",
+"word": "face",
+"kind": "body"
+}
+],
+"key": "reveal your true authentic face"
 },
 {
 "i": 11,
+"things": [
+{
 "thing": "compass",
 "word": "compass",
-"kind": "tool",
-"key": "inner compass"
+"kind": "tool"
+}
+],
+"key": "Trust your inner compass"
 },
 {
 "i": 12,
-"thing": "habit",
-"word": "habit",
-"kind": null,
-"key": "copied habit"
+"things": [],
+"key": "Drop one copied habit"
 }
 ]
 }

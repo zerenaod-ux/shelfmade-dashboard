@@ -319,15 +319,52 @@ def local_key(say, author=''):
     return ws[k]
 
 
+# words a cut key may not end on or run through: they join two ideas ("headwinds MAKE you", "text SHOWS silence")
+KEY_BREAK = set("""your my our their his her its you we they one each every make makes made show shows warn warns remain remains
+drift drifts turn turns belong belongs usually ever never just away really actually right way more most than then once comes
+gives lets letting feel see sees onto into without within""".split())
+
+
+def _trim_key(kw, stop):
+    """A key the model made too long, cut to words that stand together in it: the first run of 2 or 3 words with no small
+    word between them, else the whole key when it is short, else its longest run. Never new words: only a cut."""
+    stop = set(stop) | KEY_BREAK
+    runs, cur = [], []
+    for w in kw:
+        if w.lower() in stop:
+            if cur: runs.append(cur)
+            cur = []
+        else:
+            cur.append(w)
+    if cur: runs.append(cur)
+    for r in runs:
+        if len(r) >= 2 and len(' '.join(r[:3])) <= 24: return r[:3]
+        if len(r) >= 2 and len(' '.join(r[:2])) <= 24: return r[:2]
+    kw = list(kw)
+    while kw and kw[-1].lower() in stop: kw.pop()
+    while kw and kw[0].lower() in stop: kw.pop(0)
+    if kw and len(kw) <= 4 and len(' '.join(kw)) <= 24: return kw
+    return max(runs, key=lambda r: len(r[0]))[:1] if runs else []
+
+
 def key_of(entry, say, author=''):
-    """The words written on the board for a line with no picture: the model's key when it is really a run of 1 to 3 words
-    of the line (and not just the author's name), else local_key()."""
+    """The words written on the board for a line with no picture: the model's key when it is really a run of words of the
+    line (and not just the author's name), cut to 1 to 3 words that stand together when the model made it longer (it did on
+    58 of 164 lines in replay 51059488896, 2026-12-22, and the old rule then threw the key away), else local_key()."""
     k = str((entry or {}).get('key') or '').strip(' .,!?;:"')
-    low = [w.lower() for w in re.findall(r"[A-Za-z’'-]+", str(say or ''))]
+    orig = re.findall(r"[A-Za-z’'-]+", str(say or ''))
+    low = [w.lower() for w in orig]
     kw = [w.lower() for w in re.findall(r"[A-Za-z’'-]+", k)]
-    ok = 1 <= len(kw) <= 3 and any(low[a:a + len(kw)] == kw for a in range(len(low) - len(kw) + 1))
-    if ok and len(k) <= 20 and not all(w in {x.lower() for x in str(author).split()} for w in kw) and any(w not in _Q().STOP for w in kw):
-        return k
+    at = next((a for a in range(len(low) - len(kw) + 1) if low[a:a + len(kw)] == kw), None) if kw else None
+    if at is None: return local_key(say, author)
+    words = orig[at:at + len(kw)]
+    stop = _Q().STOP
+    if len(words) > 3 or len(' '.join(words)) > 24 or words[-1].lower() in KEY_BREAK or words[0].lower() in KEY_BREAK:
+        words = _trim_key(words, stop)
+    names = {x.lower() for x in str(author).split()}
+    if words and not all(w.lower() in names for w in words) and any(w.lower() not in stop for w in words):
+        if len(words) == 1 and ' ' in local_key(say, author): return local_key(say, author)   # two words read better than one
+        return ' '.join(words)
     return local_key(say, author)
 
 
@@ -346,7 +383,7 @@ def _picture(it, pic, word, label=None, thing=None, key=None):
 def _words_item(it, key):
     it.clear()
     first = re.findall(r"[A-Za-z’']+", key)
-    it.update(kind='text', text=_cap(key)[:20], anchor=(first[0].lower() if first else ''), color='k', _plain=True)
+    it.update(kind='text', text=_cap(key)[:24], anchor=(first[0].lower() if first else ''), color='k', _plain=True)
 
 
 def _author(script):
