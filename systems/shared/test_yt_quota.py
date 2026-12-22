@@ -119,7 +119,7 @@ def test_the_label_job_uses_the_budget_before_every_paid_call():
     assert src.count("Q.spend('ai-label', 'videos.update', bulk=True)") == 3   # both passes and the probe
 
 
-# ---- 2026-12-21 9:50 PM CT: reads, URL classification, the remaining callers ----
+# ---- 2026-12-21 9:40 PM CT: reads, URL classification, the remaining callers ----
 
 def test_reads_are_filed_apart_and_come_out_of_the_allowance(tmp_path):
     q = fresh(tmp_path)
