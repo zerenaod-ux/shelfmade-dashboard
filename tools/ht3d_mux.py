@@ -81,12 +81,14 @@ def main(film, voice, timeline, out):
     if not badge and os.environ.get('HT3D_TOPIC'):
         sp = Path(__file__).resolve().parents[1] / 'scripts' / 'ht3d' / (os.environ['HT3D_TOPIC'] + '.json')
         if sp.is_file(): badge = json.loads(sp.read_text()).get('badge', '')
+        # 2026-12-22 OPENING RULE: every film carries its title. The films written after Dec 15 had no badge in their script and went up bare.
+        if not badge: badge = (os.environ['HT3D_TOPIC'].replace('_', ' ').title() + ' Secret')
     if not CAPTIONS and badge:
-        # owner 2026-12-14: a short fancy title (3-4 words) at the top, the whole video; it fades in over 0.4 s
+        # owner 2026-12-14: a short fancy title (3-4 words) at the top, the whole video. 2026-12-22: on from the first frame (it used to fade in over 0.4 s)
         png = str(Path(tempfile.mkdtemp()) / 'badge.png')
         subprocess.run([sys.executable, str(Path(__file__).with_name('ht3d_badge.py')), badge, png], check=True)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', film, '-loop', '1', '-i', png, '-i', voice, '-filter_complex',
-                        '[1:v]format=rgba,fade=in:st=0:d=0.4:alpha=1[b];[0:v][b]overlay=(W-w)/2:70:shortest=1[v]',
+                        '[1:v]format=rgba[b];[0:v][b]overlay=(W-w)/2:70:shortest=1[v]',
                         '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
         print('MUXED with title badge:', badge, out); return

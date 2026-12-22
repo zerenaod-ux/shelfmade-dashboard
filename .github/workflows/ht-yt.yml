@@ -9,6 +9,7 @@ on:
       swap: {description: 'tag|url: replace a scheduled video with a rebuilt file, old one parked not deleted', default: ''}
       park: {description: 'pending = set every old copy in to_park Private through the API, read back, move to parked (nothing deleted)', default: ''}
       replace: {description: 'tag|url;tag|url: upload re-voiced files into the same slots (old ones must then be parked in Studio)', default: ''}
+      why: {description: 'with replace: opening = same film again with its planned opening (data/howitticks/openings.json); the old copy is parked in the same run', default: ''}
 permissions: {contents: write}
 concurrency: {group: ht-yt, cancel-in-progress: false}
 jobs:
@@ -26,7 +27,7 @@ jobs:
         # 2026-12-22 3:05 AM CT: apt stalled 24 min in run 51013192036 and held every HT booking behind it (the job limit is 40 min).
         # Each apt call now has its own time limit and the step has one too; the step may fail, the upload still runs.
         timeout-minutes: 8
-        run: timeout 180 pip install -q pillow numpy; command -v ffmpeg >/dev/null || { (timeout 120 sudo apt-get update -qq || true) && timeout 240 sudo apt-get install -y -qq ffmpeg; }
+        run: timeout 180 pip install -q pillow numpy opencv-python-headless; command -v ffmpeg >/dev/null || { (timeout 120 sudo apt-get update -qq || true) && timeout 240 sudo apt-get install -y -qq ffmpeg; }
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -35,7 +36,10 @@ jobs:
           HT_SWAP: ${{ inputs.swap }}
           HT_REPLACE: ${{ inputs.replace }}
           HT_PARK: ${{ inputs.park }}
-        run: python tools/yt_ht.py
+          HT_REPLACE_WHY: ${{ inputs.why }}
+        run: |
+          python tools/yt_ht.py
+          if [ "$HT_REPLACE_WHY" = opening ]; then HT_REPLACE= HT_PARK=pending python tools/yt_ht.py; fi
       - if: always()
         run: |
           git config user.name 'ht-yt-bot'; git config user.email 'bot@users.noreply.github.com'

@@ -64,7 +64,7 @@ def _cap():
     return upload_cap
 
 
-def upload(access, url, title, publish_at=None, description=None):
+def upload(access, url, title, publish_at=None, description=None, tag=None):
     _cap().check('howitticks')   # 2026-12-20: CapReached at the daily cap; main() ends green, the rest waits for tomorrow
     status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}
     meta = {'snippet': {'title': title[:100], 'description': description or (title + DESC), 'categoryId': '27', 'defaultLanguage': 'en'},
@@ -95,6 +95,12 @@ def upload(access, url, title, publish_at=None, description=None):
             except RuntimeError as e:
                 if k == len(tries) - 1: raise
                 print('VIDEO fetch failed, trying the next address:', str(e)[:120], flush=True)
+        # 2026-12-22 OPENING RULE (tools/ht3d_opening.py, owner's yes 5:21 PM CT): the machine is big and clear in frame 1. Shorts only.
+        if description is None:
+            try:
+                sys.path.insert(0, str(Path(__file__).resolve().parent)); import ht3d_opening
+                p = Path(ht3d_opening.ready(p, tag))
+            except Exception as e: print('   opening rule skipped:', str(e)[:120])
         size = p.stat().st_size
         try:
             with http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', json.dumps(meta).encode(),
@@ -241,7 +247,7 @@ def schedule(access, state, now):
             print('HOLD SHORT %s: voice is %s, not Andrew; re-voice it (ht3d-revoice) first' % (item['tag'], _voice or 'unmarked')); continue
         due = free.pop(0); url = P.video_url(item['tag']) or vids.get(item['tag'], {}).get('video')
         try:
-            res = upload(access, url, title, due)
+            res = upload(access, url, title, due, tag=item['tag'])
         except Exception as e:
             if type(e).__name__ != 'RulesRefused': raise
             free.insert(0, due); print('HOLD SHORT %s (YouTube rules): %s' % (item['tag'], e)); continue
@@ -319,14 +325,19 @@ def replace(access, state, pairs):
         # 2026-12-20 1:52 PM CT owner: How It Ticks back to the Andrew voice. A booking already on Andrew is skipped;
         # a Bella booking (quiet or loud) is replaced once more. HT_REPLACE_VOICE names the voice of the new files.
         nv = os.environ.get('HT_REPLACE_VOICE', 'andrew')
-        if rec.get('voice') == nv or (nv == 'bella' and rec.get('sound') == 'loud'):
+        # 2026-12-22: 'opening' = the same film goes up again with its planned opening (data/howitticks/openings.json), once
+        why = os.environ.get('HT_REPLACE_WHY', '')
+        if why == 'opening':
+            if rec.get('opening') == 'fixed': print('REPLACE skipped, opening already fixed:', tag); continue
+        elif rec.get('voice') == nv or (nv == 'bella' and rec.get('sound') == 'loud'):
             print('REPLACE skipped, already on the', nv, 'file:', tag); continue
-        res = upload(access, url, rec['title'], rec['due']); new_id = res.get('id')
+        res = upload(access, url, rec['title'], rec['due'], tag=tag); new_id = res.get('id')
         if not new_id: print('REPLACE FAILED, no id returned, old booking untouched:', tag); continue
         old = rec['video']
         if not state.get('to_park'): state['to_park'] = {}   # 2026-12-20: a hand edit left an empty list here; list[old] = ... would crash AFTER the upload
         state['to_park'][old] = {'tag': tag, 'title': rec['title'], 'was_due': rec['due'], 'why': 'replaced by ' + new_id + ' (%s voice, -14 LUFS file)' % nv}
-        state['done'][tag] = dict(rec, video=new_id, swapped_from=old, voice=nv, sound='loud')
+        state['done'][tag] = dict(rec, video=new_id, swapped_from=old, voice=nv, sound='loud', **({'opening': 'fixed'} if why == 'opening' else {}))
+        if why == 'opening': state['to_park'][old]['why'] = 'replaced by ' + new_id + ' (same film, clear opening)'
         STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('REPLACED', tag, 'new', new_id, 'at', rec['due'], '| old', old, 'must be parked in Studio')
 
@@ -378,7 +389,7 @@ def main():
     for pair in [x for x in os.environ.get('HT_NOW', '').split(';') if '|' in x]:
         tag, title = pair.split('|', 1)
         if tag in state['done']: print('already on YouTube:', tag); continue
-        res = upload(access, vids[tag]['video'], title)
+        res = upload(access, vids[tag]['video'], title, tag=tag)
         state['done'][tag] = {'video': res.get('id'), 'public': 'now', 'by': 'youtube-api'}
         STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('UP NOW', tag, 'https://youtube.com/shorts/' + str(res.get('id')))
