@@ -7,7 +7,7 @@ name: test-all
 on:
   push:
     branches: [master]
-    paths: ['**.py', 'tests/**', '.github/workflows/test-all.yml']
+    paths: ['**.py', 'tests/**', '.github/workflows/**']
   schedule:
     - cron: '47 10 * * *'
   workflow_dispatch: {}
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       # ffmpeg: 8 tests call it (voice gate, pacing, scene direction ...); the runner image has none (run 50973765534).
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg >/dev/null && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
       # cairocffi: the MindLore drawing tests. cryptography: the backup and recovery tests. Both were missing in the first run (50972132553).
       - run: pip install --quiet pytest numpy pillow opencv-python-headless imageio-ffmpeg soundfile requests cairocffi cryptography
       - name: Whole suite

@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: System packages
-        run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu fonts-liberation
+        run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu fonts-liberation && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
       - name: Python packages
         run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu

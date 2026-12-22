@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: test -f "scripts/ht3d/${{ inputs.topic }}.json" && test -f "motion_modal/scenes/${{ inputs.topic }}.py"
-      - run: sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install --quiet modal kokoro-onnx==0.6.1 edge-tts==7.4.2 soundfile pillow numpy
+      - run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 ) && pip install --quiet modal kokoro-onnx==0.6.1 edge-tts==7.4.2 soundfile pillow numpy
       - run: python tools/ht3d_voice.py "scripts/ht3d/${{ inputs.topic }}.json" work work
       - env:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}

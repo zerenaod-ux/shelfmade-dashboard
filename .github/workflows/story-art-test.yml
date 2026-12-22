@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-dejavu
+      - run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg fonts-dejavu && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
       - run: pip install --quiet pillow numpy edge-tts requests six python-slugify python-dateutil tqdm urllib3 certifi bleach protobuf text-unidecode kaggle
       - name: Build samples
         env:

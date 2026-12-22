@@ -29,7 +29,7 @@ jobs:
           python-version: '3.11'
       - name: variety guard tools (cover frame per Buffer post, 2026-12-20)
         continue-on-error: true
-        run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg; }
+        run: timeout 180 pip install -q pillow numpy; command -v ffmpeg >/dev/null || { ( for t in 1 2; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 ); }
       - name: Plan or publish MindLore Shorts
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN_MINDLORE }}

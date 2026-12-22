@@ -11,6 +11,9 @@ that restarts itself), after kick.py. One pass:
                   3-hour timer). The doctor does the rest of the ladder (playbook, roll back, free-AI patch with tests,
                   verify, undo, card for the owner).
   2b. QUOTA WAIT  the failed log shows a used-up daily quota (quotaExceeded): no re-run, no doctor. It waits for the reset.
+  2c. INSTALL     the failed log ends on a runner package install that failed or stalled (APT INSTALL FAILED, or the failed
+                  step is the apt step itself): re-run once like any failure; if it fails the same way again, no doctor
+                  and no card. It is the runner's network, not our code; the next timed run tries again.
   4. EMPTY SLOT   a lane's status shows fewer than 2 YouTube posts today or tomorrow: start that lane's booking job
                   (it refills gaps from approved stock), at most once every 3 hours per lane.
   5. LOG          one line per action in data/autopilot/care-log.jsonl (workflow names, run ids, what was done; nothing
@@ -94,6 +97,34 @@ def quota_failure(text):
     return any(m in (text or '') for m in QUOTA_MARKS)
 
 
+# 2026-12-22 3:16 AM CT: a runner's apt install stalled twice that night (HT render part 7, run 50961154453; ht-yt run
+# 51013192036). Nothing in our code can fix a runner that cannot reach its package mirror, so the doctor must not patch
+# code or open a card for it. Every install step now prints APT INSTALL FAILED when all its tries fail
+# (tests/test_workflow_installs.py keeps the pattern). An install failure is recognised two ways:
+#   - the log's last APT INSTALL FAILED is directly followed by the step's exit error, or
+#   - every failed step of the run is the apt step itself (its name holds "apt-get": the older render steps print no words).
+# "apt try 1 failed or stalled" alone is NOT enough: a job can pass its install on try 2 and fail later for a real reason.
+INSTALL_MARK = 'APT INSTALL FAILED'
+
+
+def install_failure(text, step_names=()):
+    names = [n for n in (step_names or ()) if n]
+    if names and all('apt-get' in n for n in names):
+        return True
+    text = text or ''
+    i = text.rfind(INSTALL_MARK)
+    return i >= 0 and '##[error]Process completed with exit code' in text[i:i + 600]
+
+
+def failed_steps(rid):
+    """Names of the failed steps of one run's failed jobs ([] when it cannot be read)."""
+    out = []
+    for j in api('actions/runs/%s/jobs' % rid).get('jobs', []):
+        if j.get('conclusion') in ('failure', 'timed_out'):
+            out += [st.get('name', '') for st in j.get('steps', []) if st.get('conclusion') in ('failure', 'timed_out')]
+    return out
+
+
 def failed_log(rid):
     """Log text of the failed jobs of one run ('' when it cannot be read)."""
     out = []
@@ -164,6 +195,9 @@ def stuck_and_failed(s, acts, now, skip):
             code, out = sh('gh', 'run', 'rerun', rid, '--failed', '-R', REPO)
             s['reran'][rid] = now.isoformat()
             log(acts, 'rerun', name, r['id'], 'failed: re-ran its failed jobs once (%s)' % ('ok' if code == 0 else out.strip()[:80]))
+        elif rid not in s['doctored'] and install_failure(failed_log(rid), failed_steps(rid)):
+            s['doctored'][rid] = now.isoformat()
+            log(acts, 'install-wait', name, r['id'], 'failed again on a runner package install (not our code): no doctor and no card, the next timed run tries again')
         elif rid not in s['doctored']:
             code, out = sh('gh', 'workflow', 'run', 'doctor.yml', '-R', REPO)
             s['doctored'][rid] = now.isoformat()

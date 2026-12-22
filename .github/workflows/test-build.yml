@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
-        run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg
+        run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
       - name: Machine info
         run: |
           nproc; free -h; df -h / | tail -1; ffmpeg -version | head -1

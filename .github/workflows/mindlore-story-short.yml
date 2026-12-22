@@ -45,7 +45,7 @@ jobs:
           python-version: '3.11'
       - name: System packages
         run: |
-          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-noto-color-emoji libcairo2 fontconfig
+          ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-noto-color-emoji libcairo2 fontconfig && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
           mkdir -p ~/.local/share/fonts && cp tools/fonts/FredokaOne-Regular.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
       - name: Python packages
         run: pip install --quiet pillow numpy edge-tts requests cairocffi opencv-python-headless

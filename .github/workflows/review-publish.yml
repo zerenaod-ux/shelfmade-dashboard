@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: ffmpeg
-        run: command -v ffprobe >/dev/null || ( (sudo apt-get update -qq || true) && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+        run: command -v ffprobe >/dev/null || ( ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 ))
       - name: Open review issues for new videos
         env:
           GH_TOKEN: ${{ github.token }}

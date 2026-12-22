@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: System packages
-        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-liberation fonts-dejavu || ( (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu)
+        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-liberation fonts-dejavu || ( ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 ))
       - name: Python packages
         run: pip install --quiet numpy scipy pillow opencv-python-headless six python-slugify python-dateutil requests tqdm urllib3 certifi bleach protobuf text-unidecode kaggle
       - name: Make the Doodles full video (Kaggle GPU + CPU render + stitch)

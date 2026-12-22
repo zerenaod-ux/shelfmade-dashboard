@@ -30,7 +30,7 @@ jobs:
         with: {python-version: '3.11'}
       - name: Variety guard tools (2026-12-20, covers must differ)
         continue-on-error: true
-        run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg; }
+        run: timeout 180 pip install -q pillow numpy; command -v ffmpeg >/dev/null || { ( for t in 1 2; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 ); }
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

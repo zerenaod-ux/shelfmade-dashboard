@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg
+      - run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
       - run: pip install -q edge-tts
       - run: python mindlore_creative/voice_edge.py mindlore_creative/lines.json out
       - name: Save the voices as a test release

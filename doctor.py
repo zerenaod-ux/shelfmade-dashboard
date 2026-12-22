@@ -26,6 +26,8 @@ PROTECTED = re.compile(r'(^\.github/|^data/|^publish/|keys\.json$|privacy|PRIVAC
 PLAYBOOK = [  # (regex, why) -> nothing to change in code; it heals itself
     (r'quotaExceeded|exceeded your (daily )?quota|rate.?limit|429', 'API quota/rate limit: resets by itself'),
     (r'Temporary failure in name resolution|Connection (reset|timed out)|502 Bad Gateway|503 Service', 'Network blip: next run retries'),
+    # 2026-12-22: a runner's apt install stalled twice in one night; every install step now ends with these words when all its tries fail
+    (r'APT INSTALL FAILED|E: Failed to fetch|E: Unable to locate package|Could not get lock /var/lib/(dpkg|apt)', 'Runner package install failed or stalled: not our code, next run retries'),
 ]
 
 def sh(*a, check=False):
