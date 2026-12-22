@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A cozy living room in the evening. Leo and Mia sit side by side on a sofa facing the camera, with a window behind the sofa. Mia reads an open book. An empty drinking glass stands on a small table beside Mia. A black spider the size of a cookie, clearly visible, sits on the sofa armrest next to Leo. Leo (left: a young adult man in his twenties, curly dark hair, wearing blue pajamas) and Mia (right: a young adult woman in her twenties, short dark bob, wearing teal sweater and jeans), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 777,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stares at the small black spider on the armrest next to him, frozen with huge eyes. Mia reads her book calmly. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo presses both hands over his own mouth, eyes huge, staring at the spider on the armrest. Mia turns a page. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest. Mia reads calmly. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stands frozen on the sofa cushions, staring down at the spider on the armrest. The spider sits still. Mia turns a page. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stands on the sofa holding a sofa pillow up like a shield, terrified. Mia reads calmly. The spider sits on the armrest. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo whispers toward Mia from behind his pillow shield with desperate eyes, standing on the sofa. Mia lowers her book a little. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia sits reading her book again, calm, the empty glass back on the small table and the window open. Leo still stands on the sofa holding his pillow, staring at her. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits beside Mia holding the pillow and bows his head to her with deep respect. Mia shrugs with a small proud smile, reading. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. A round red ladybug with black spots, the size of a coin and clearly visible, sits on the open page of Mia's book. Mia stares at it, frozen. Leo has not noticed. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia stares at the tiny red ladybug on her open book with huge eyes and her mouth open in silent horror. Leo glances over. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia throws her book into the air and screams with her mouth wide open and her hands up. Leo leans back, startled. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the empty glass with a calm, heroic face. Mia stands on the sofa hugging her pillow, terrified. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
