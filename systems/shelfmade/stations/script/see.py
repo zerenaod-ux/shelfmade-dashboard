@@ -56,7 +56,7 @@ CURATED = {
     'magnifying glass': '🔍', 'magnifier': '🔍', 'lens': '🔍', 'magnifying lens': '🔍', 'binoculars': 'line:binoculars',
     'nail': None, 'pick': None, 'board': None, 'iron': None,
     # paper, money
-    'book': '📖', 'books': '📚', 'scroll': '📜', 'letter': '✉️', 'envelope': '✉️', 'newspaper': '📰', 'notebook': '📓', 'ledger': '📒', 'list': '📝',
+    'book': '📖', 'books': '📚', 'scroll': '📜', 'letter': '✉️', 'envelope': '✉️', 'newspaper': '📰', 'notebook': 'line:notebook', 'ledger': '📒', 'list': '📝',
     'checklist': '📝', 'note': '📝', 'page': '📄', 'paper': '📄', 'pen': '🖊️', 'pencil': '✏️', 'calendar': '📅', 'receipt': '🧾', 'receipts': '🧾', 'bill': '🧾', 'bills': '🧾', 'invoice': '🧾',
     'money': '💵', 'cash': '💵', 'dollar': '💵', 'dollars': '💵', 'banknote': '💵', 'coin': '🪙', 'coins': '🪙', 'gold coin': '🪙', 'golden coin': '🪙',
     'money bag': '💰', 'wallet': 'hand:wallet', 'purse': '👛', 'credit card': '💳', 'card': None, 'piggy bank': None, 'jar': 'hand:jar',
@@ -82,7 +82,7 @@ CURATED = {
     'bike': '🚲', 'bicycle': '🚲', 'truck': '🚚', 'tractor': '🚜', 'wheel': 'line:wheel', 'road': 'line:road', 'bridge': 'hand:bridge', 'balloon': '🎈',
     # buildings
     'castle': '🏰', 'church': '⛪', 'school': '🏫', 'hospital': '🏥', 'factory': '🏭', 'bank': '🏦', 'stadium': 'line:building-stadium', 'tower': 'line:tower',
-    'temple': None, 'city': None, 'town': None, 'village': None, 'prison': None, 'jail': None, 'office': None, 'apartment': None, 'shop': None, 'store': None,
+    'temple': None, 'city': None, 'town': None, 'village': None, 'prison': 'hand:cell', 'jail': 'hand:cell', 'cell': 'hand:cell', 'prison cell': 'hand:cell', 'jail cell': 'hand:cell', 'office': None, 'apartment': None, 'shop': None, 'store': None,
     # animals
     'dove': '🕊️', 'bird': '🐦', 'eagle': '🦅', 'owl': '🦉', 'wings': '🪽', 'wing': '🪽', 'feather': '🪶', 'butterfly': '🦋', 'bee': '🐝', 'ant': '🐜', 'spider': '🕷️',
     'web': '🕸️', 'spider web': '🕸️', 'lion': '🦁', 'wolf': '🐺', 'fox': '🦊', 'horse': '🐎', 'dog': '🐕', 'cat': '🐈', 'fish': '🐟', 'snake': '🐍', 'elephant': '🐘',
@@ -110,7 +110,7 @@ SYMBOLS = {'peace': '🕊️', 'goal': '🎯', 'goals': '🎯', 'idea': '💡', 
 # 'time' is NOT a symbol word: the first replay drew an hourglass for "every time your mind drifts" (an idiom, not the idea).
 
 # Words with two everyday physical meanings: the picture is used only when the model's kind is one of these.
-AMBIG = {'bat': {'animal'}, 'mouse': {'animal'}, 'seal': {'animal'}, 'ring': {'object', 'clothing'}, 'watch': {'device', 'object', 'clothing'},
+AMBIG = {'cell': {'place', 'building'}, 'bat': {'animal'}, 'mouse': {'animal'}, 'seal': {'animal'}, 'ring': {'object', 'clothing'}, 'watch': {'device', 'object', 'clothing'},
          'plane': {'vehicle'}, 'bank': {'building'}, 'rock': {'nature', 'object'}, 'stone': {'nature', 'object'}, 'plant': {'plant', 'nature'}, 'web': {'nature', 'animal', 'object'},
          'star': {'nature'}, 'stars': {'nature'}, 'wave': {'nature'}, 'waves': {'nature'}, 'train': {'vehicle'}, 'bear': {'animal'}, 'fish': {'animal', 'food'},
          'ship': {'vehicle'}, 'bill': {'object'}, 'bills': {'object'}, 'note': {'object'}, 'letter': {'object'}, 'page': {'object'}, 'paper': {'object'}, 'target': {'object'},

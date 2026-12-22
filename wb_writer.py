@@ -53,6 +53,20 @@ def short_label(s, n=14):
     return cut if cut and cut != s[:n + 1] else s[:n]
 
 
+def _pictures_meaning():
+    """True when the picture step is the meaning-first one (round 4): the workflow input WB_PICTURES, else rules.yml."""
+    v = os.environ.get('WB_PICTURES')
+    if not v:
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'systems', 'shelfmade'))
+            import rules as _r
+            v = _r.load().get('pictures', 'meaning')
+        except Exception:
+            v = 'meaning'
+    return str(v).lower() != 'words'
+
+
 def clean_panel(p, max_items=5):
     """Return a safe panel or raise ValueError."""
     if not isinstance(p, dict) or not isinstance(p.get('sentences'), list) or not p['sentences']:
@@ -183,6 +197,14 @@ def write_chapter(topic, out, i, llm, previous_say='', short=False):
                   'with exactly 2 panels. Each panel has exactly 3 sentences of 8-12 words (about 30 words) and EVERY sentence has an item (never null). ') + hook +
                  'Never start with "Did you know". The last sentence closes the loop: it answers the hook and echoes its words, so the video replays smoothly.' + (' HOOK OPEN: the video starts on the FIRST item being drawn with no title card, so the first item must picture the everyday moment of the hook '
                  'concretely (a person, an object or a place from the hook, e.g. a baker, a phone, a clock), never an abstract symbol such as a brain, bulb, heart or check.' if os.environ.get('WB_HOOK_OPEN') == '1' else ''))
+        if _pictures_meaning():
+            # 2026-12-22 drawings round 4: the board draws only a thing a line NAMES (stations/script/see.py). Test build
+            # 51059493500 short2 (Schopenhauer) had a whole room with no nameable thing (craving, hunger, boredom, desire):
+            # four lines of words and no picture. So the lines themselves must carry the things.
+            shape += (' NAMED THINGS: the drawing for a sentence shows exactly one ordinary physical object that the sentence NAMES with its own word '
+                      '(a phone, a wheel, a coin, a ladder, a door, a candle), in its literal sense. So in EVERY panel at least 3 of the sentences must name such an object '
+                      'that the idea is explained through (not "craving creates pain" but "craving is a cup with a hole in it"). Use a DIFFERENT object in each sentence. '
+                      'Never use an object word only as a figure of speech for something else you cannot see.')
     else:
         shape = ('with 3 panels. Each panel has exactly 5 sentences (about 55-70 words) and EVERY sentence has an item (never null): '
                  'the pen draws what each sentence says, so there is never talking without drawing.')

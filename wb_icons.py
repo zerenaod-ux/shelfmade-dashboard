@@ -93,6 +93,10 @@ ICONS['table'] = I([('k', rect(6, 30, 88, 12)), ('k', rect(14, 42, 9, 50)), ('k'
                    [('br', rect(6, 30, 88, 12)), ('br', rect(14, 42, 9, 50)), ('br', rect(77, 42, 9, 50))])
 ICONS['cage'] = I([('k', circ(50, 44, 34, 24, 180, 360)), ('k', [(16, 44), (16, 86), (84, 86), (84, 44)]), ('k', [(10, 86), (90, 86)]), ('k', circ(50, 6, 4, 10))]
                   + [('k', [(x, 44 - (34 ** 2 - (x - 50) ** 2) ** 0.5), (x, 86)]) for x in (28, 39, 50, 61, 72)], [('y', [(10, 86), (90, 86), (90, 92), (10, 92)])])
+# 2026-12-22 round 4: a prison cell is a wall of bars with a locked door. Test build 51059493500 short2 opened on the
+# plain book because "locking you in a cell" had no honest picture (the birdcage above is not a cell).
+ICONS['cell'] = I([('k', rect(8, 8, 84, 84))] + [('k', [(x, 8), (x, 92)]) for x in (22, 36, 50, 64, 78)] + [('k', [(8, 50), (92, 50)]), ('k', rect(42, 42, 16, 16))],
+                  [('w', rect(8, 8, 84, 84)), ('y', rect(42, 42, 16, 16))])
 ICONS['light_switch'] = I([('k', rect(24, 8, 52, 84)), ('k', rect(40, 30, 20, 40)), ('k', [(40, 50), (60, 50)]), ('k', circ(50, 18, 2.5, 8)), ('k', circ(50, 82, 2.5, 8))],
                           [('w', rect(24, 8, 52, 84)), ('y', rect(40, 30, 20, 20))])
 ICONS['shelves'] = I([('k', rect(12, 6, 76, 88)), ('k', [(12, 36), (88, 36)]), ('k', [(12, 64), (88, 64)]), ('k', rect(20, 14, 8, 22)), ('k', rect(30, 18, 8, 18)),
