@@ -356,15 +356,27 @@ def rewrite(story_p, stills, report_p, story=None, rep=None):
         if not str(r.get('final', '')).startswith('reused'): continue
         i = next((n for n, x in enumerate(shots) if x['say'] == r['say']), 0)
         if i == 0 or i == len(shots) - 1: continue
-        try:
-            t = ask_text(REWRITE_ASK.format(n=i + 1, say=r['say'], lines='\n'.join('%d. %s' % (n + 1, x['say']) for n, x in enumerate(shots)),
-                                            pics='\n'.join('%s = %s' % (g, v.get('insert') if 'close-up' in str(v['final']) else v.get('act')) for g, v in good.items())))
-            j = json.loads(re.search(r'\{.*\}', t, re.S).group(0)); st, say = str(j.get('still', '')).strip(), str(j.get('say', '')).strip()
-        except Exception: continue
-        if st not in good or not 2 <= len(say.split()) <= 11 or say.lower() in [x['say'].lower() for x in shots]: continue
-        if st in (shots[i - 1]['still'], shots[i + 1]['still']): continue
-        g = good[st]; v = ask(Path(stills) / (st + '.png'), say, g.get('insert') if 'close-up' in str(g['final']) else g.get('act'))
-        if not v['ok'] or v.get('skipped'): continue
+        near = {shots[i - 1]['still'], shots[i + 1]['still']}; usable = {g: v for g, v in good.items() if g not in near}
+        what = lambda v: v.get('insert') if 'close-up' in str(v['final']) else v.get('act')
+        q = REWRITE_ASK.format(n=i + 1, say=r['say'], lines='\n'.join('%d. %s' % (n + 1, x['say']) for n, x in enumerate(shots)),
+                               pics='\n'.join('%s = %s' % (g, what(v)) for g, v in usable.items()))
+        st = say = why = ''
+        for _try in range(3):        # a refused answer goes back with its reason (first live run, 51187792203: 0 of 3 rewritten and no word why)
+            why = ''
+            try:
+                t = ask_text(q); j = json.loads(re.search(r'\{.*\}', t, re.S).group(0)); st, say = str(j.get('still', '')).strip(), str(j.get('say', '')).strip()
+            except Exception: why = 'no answer from the free text model'; continue
+            if st not in usable: why = 'picture %r is not one of the pictures' % st
+            elif not 2 <= len(say.split()) <= 11: why = 'the line must be 2 to 9 words'
+            elif say.lower() in [x['say'].lower() for x in shots]: why = 'that line is already in the story'
+            else:
+                v = ask(Path(stills) / (st + '.png'), say, what(good[st]))
+                if v.get('skipped'): why = 'picture check not available'; break
+                if not v['ok']: why = 'picture %s does not show it: %s' % (st, v.get('missing', ''))
+            if not why: break
+            q += '\nYour answer %s "%s" was refused: %s. Give a different one.' % (st, say, why)
+        if why: print('LINE KEPT: %r, no rewrite (%s)' % (r['say'], why), flush=True); continue
+        g = good[st]
         x = shots[i]; x['say_before'] = x['say']; x['say'] = say; x['still'] = st; x.pop('frame', None)
         if 'close-up' in str(g['final']): x['frame'] = 'full'
         r['final'] = 'rewritten to fit %s' % st; r['say_new'] = say; done[k] = (r['say'], say, st)
