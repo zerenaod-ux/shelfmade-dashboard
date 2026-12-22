@@ -83,6 +83,18 @@ def mat(name, col, rough=.5, metal=0., coat=0., emit=0., bump=0., glass=0., alph
     if bump:
         tx = n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value = 900; bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump
         m.node_tree.links.new(tx.outputs['Fac'], bp.inputs['Height']); m.node_tree.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    elif LOOK_V2 and alpha >= 1 and not glass and not emit and not os.environ.get('HT3D_PLAIN_SURFACES'):
+        # 2026-12-22 (owner: "I miss the details of the 3D"). Every solid surface was one flat value, so a close-up showed
+        # nothing new. Now each has a fine grain: its shine varies a little across the surface and it has a very light
+        # texture, which is what a close shot of real paint, plastic or metal shows.
+        try:
+            tx = n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value = 70; tx.inputs['Detail'].default_value = 8
+            mr = n.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = max(.02, rough - .09); mr.inputs['To Max'].default_value = min(1., rough + .09)
+            m.node_tree.links.new(tx.outputs['Fac'], mr.inputs['Value']); m.node_tree.links.new(mr.outputs['Result'], b.inputs['Roughness'])
+            t2 = n.new('ShaderNodeTexNoise'); t2.inputs['Scale'].default_value = 420; bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .035
+            m.node_tree.links.new(t2.outputs['Fac'], bp.inputs['Height']); m.node_tree.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+        except Exception as e:
+            print('surface grain not added to', name, e)
     return m
 
 
@@ -191,7 +203,7 @@ def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), r
         key, rim, power = (1., .86, .70), hi, power * 1.25
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs['Color'].default_value = ((*(min(1., .06 + c * 1.5) for c in back), 1) if v2 else (*back, 1))
-    w.node_tree.nodes['Background'].inputs['Strength'].default_value = (1. if v2 else .6)
+    w.node_tree.nodes['Background'].inputs['Strength'].default_value = (.7 if v2 else .6)   # .7, not 1.0: at 1.0 the pull starter check (2026-12-22) lost its shadows and read hazy
     F = mat('floor', floor, .55, coat=.15)
     bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, 0, 0)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(F)
     bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, size * 1.6, size * 1.5), rotation=(math.radians(90), 0, 0))
