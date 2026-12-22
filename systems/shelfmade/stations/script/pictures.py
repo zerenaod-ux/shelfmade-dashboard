@@ -55,7 +55,8 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          'tool': '\U0001F527', 'tools': '\U0001F527', 'map': '\U0001F5FA\ufe0f', 'maps': '\U0001F5FA\ufe0f', 'blueprint': '\U0001F4D0', 'blueprints': '\U0001F4D0',   # run 50888876495: FORK AND KNIFE for 'a sharp tool', a target for 'the only map'
          'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f',
          # round 3, run 51025544329 (2026-12-22): 'tough moves on the board' drew a film CLAPPER BOARD
-         'board': '\u265F\ufe0f', 'chessboard': '\u265F\ufe0f', 'chess': '\u265F\ufe0f'}
+         'board': '\u265F\ufe0f', 'chessboard': '\u265F\ufe0f', 'chess': '\u265F\ufe0f',
+         'wing': '\U0001F54A\ufe0f', 'wings': '\U0001F54A\ufe0f'}   # run 51034215346: 'cage into wings' is a bird, not money with wings
 # Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
 # never a picture for that word.
 NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5', '\U0001F198'}   # + SOS button for 'helps' (run 50885571450)
@@ -92,7 +93,9 @@ def _unicode_objects():
             key = ' '.join(ws)
             full.setdefault(key, ch)
             core = [w for w in ws if w not in SKIP_NAME]
-            if core: out.setdefault(core[-1], ch)
+            # round 3 (run 51034215346): a note 'Wings' became MONEY WITH WINGS on the opening frame. The last word of a
+            # "... WITH ..." name is an extra, not the thing: only the full name maps to such a picture.
+            if core and 'with' not in ws: out.setdefault(core[-1], ch)
     out.update(full)   # an exact name wins: 'horse' is HORSE, not CAROUSEL HORSE
     return out
 
@@ -789,11 +792,10 @@ def _names_picture(label, it, say, vocab):
 
 
 def _local_label(it, lab, say, vocab, abstract):
-    """With no model: the word of the line that names this very picture. Only when the label now is not a usable word at
-    all (not in the line, abstract, an adverb) does it fall to a concrete thing the line names, then a content word that
-    is not used as a verb. A label like 'Walk' under a walking person, or 'Breathe' under wind, is left alone: a local
-    rule cannot tell that it is worse than 'Pixels' (the last word of that line)."""
-    Q = _Q()
+    """With no usable model answer. In order: the word of the line that names this very picture; the label now when it is
+    a usable word of the line ('Walk' under a walking person stays: a local rule cannot tell it is worse than 'Pixels',
+    the last word of that line); a concrete thing the line names. Never 'the last word of the line': run 51034215346 put
+    'Souls' under a hut and 'Pride' under a shield that way."""
     ch = (_emoji_of(it) or '').replace('\ufe0f', '')
     for w in _words(say):
         c = _lookup(w.lower(), vocab)
@@ -801,23 +803,39 @@ def _local_label(it, lab, say, vocab, abstract):
     if lab and _label_ok(lab, say, abstract, verbs=False): return ''
     for w, c in _line_things(say, vocab, abstract):
         if _label_ok(w, say, abstract): return w
-    for w in reversed(Q.content(say)):
-        if _label_ok(w, say, abstract): return w
     return ''
 
 
 def label_fix(script, ask, done, log):
-    """Every label names what is drawn, in words of its own line. A label that already names its picture is left alone.
-    For the rest the model proposes one label (a noun, or adjective + noun, copied from the line); each answer is checked
-    locally (words of the line, not abstract, not an adverb, not the line's verb). A refused or missing answer falls to
-    the careful local pick, which may keep the label."""
+    """Every label names what is drawn. In order, with no model: a label that names its picture stays; a label whose last
+    word names the picture keeps that word ('wooden shield' under a shield -> 'Shield', also when the line never says
+    shield: it is true to the picture); a word of the line that names the picture wins. Only for the rest the model
+    proposes one label copied from the line (a noun, or adjective + noun); each answer is checked locally (words of the
+    line, not abstract, not an adverb, not the line's verb) and a refused answer is logged."""
     Q = _Q(); vocab = _vocab(); slots = _slots(script)
     todo = []
+
+    def _put(i, s, it, lab, new, why):
+        it['label'] = new.strip().title()[:14]
+        lw = [w.lower() for w in _words(s.get('say') or '')]
+        head = new.split()[-1].lower()
+        if head in lw: it['anchor'] = head
+        done.append({'room': i + 1, 'why': why, 'was': lab, 'label': it['label']})
+
     for k, (i, j, p, s, it) in enumerate(slots):
         if it.get('kind') != 'icon': continue
         lab = str(it.get('label') or '').strip(); say = s.get('say') or ''
         if lab and (not re.search(r"[A-Za-z]", lab) or re.search(r"\d", lab)): continue      # '$2,000', '12 days' stay
         if lab and _label_ok(lab, say, Q.ABSTRACT) and _names_picture(lab, it, say, vocab): continue
+        ch = (_emoji_of(it) or '').replace('\ufe0f', '')
+        line_word = next((w for w in _words(say) if ch and (_lookup(w.lower(), vocab) or '').replace('\ufe0f', '') == ch and _label_ok(w, say, Q.ABSTRACT)), '')
+        if line_word:
+            if line_word.lower() != lab.lower(): _put(i, s, it, lab, line_word, 'label is the word of the line that names the picture')
+            continue
+        if lab and _names_picture(lab, it, say, vocab):
+            head = _words(lab)[-1]
+            if head.lower() != lab.lower(): _put(i, s, it, lab, head, 'label names the picture')
+            continue
         todo.append((k, i, s, it, lab))
     if not todo: return
     answers = {}
@@ -826,11 +844,11 @@ def label_fix(script, ask, done, log):
                 for n, (k, i, s, it, lab) in enumerate(todo)]
         try:
             got = ask('You write the one or two word label under a picture in a whiteboard explainer video.',
-                      'For each numbered line give "label": ONE or TWO words copied exactly from the line that NAME the thing '
-                      'the picture shows, or the key thing of the line: a noun, or an adjective plus a noun ("Borrowed Coat", '
-                      '"Quiet Reflection", "Map"). Never the verb of the line ("Lists", "Step", "Build"), never an adverb, at '
-                      'most 14 letters. If the label now already does this, repeat it. '
-                      'Answer JSON {"items": [{"n": 1, "label": ""}]}.\nLINES:\n' + '\n'.join(rows))
+                      'For each numbered line give "label": ONE or TWO words copied exactly from the line that NAME what the '
+                      'picture stands for in that line: a noun, or an adjective plus a noun ("Borrowed Coat", "Headwinds", '
+                      '"Opposition", "Map"). Never the verb of the line ("Lists", "Step", "Build", "Tackle"), never an adverb or '
+                      'a bare describing word ("Stuck", "Strong"), at most 14 letters. If the label now already does this, '
+                      'repeat it. Answer JSON {"items": [{"n": 1, "label": ""}]}.\nLINES:\n' + '\n'.join(rows))
             for e in (got.get('items') if isinstance(got, dict) else []) or []:
                 try: n = int(e.get('n')) - 1
                 except Exception: continue
@@ -839,15 +857,13 @@ def label_fix(script, ask, done, log):
             log.append('pictures labels: ' + str(e)[:120])
     for n, (k, i, s, it, lab) in enumerate(todo):
         say = s.get('say') or ''
-        new = answers.get(n) or ''
+        got_ = answers.get(n) or ''; new = got_
         if new and not _label_ok(new, say, Q.ABSTRACT) and _label_ok(new.split()[-1], say, Q.ABSTRACT): new = new.split()[-1]   # 'Quiet Reflection' is over 14 letters: the noun alone
-        if not _label_ok(new, say, Q.ABSTRACT): new = _local_label(it, lab, say, vocab, Q.ABSTRACT)
+        if not _label_ok(new, say, Q.ABSTRACT):
+            if got_: log.append('label refused: "%s" for "%s"' % (got_[:20], say[:50]))
+            new = _local_label(it, lab, say, vocab, Q.ABSTRACT)
         if not new or new.lower() == lab.lower(): continue
-        it['label'] = new.strip().title()[:14]
-        lw = [w.lower() for w in _words(say)]
-        head = new.split()[-1].lower()
-        if head in lw: it['anchor'] = head
-        done.append({'room': i + 1, 'why': 'label names a thing of the line', 'was': lab, 'label': it['label']})
+        _put(i, s, it, lab, new, 'label names a thing of the line')
 
 
 def last_note(script, ask, done, log):

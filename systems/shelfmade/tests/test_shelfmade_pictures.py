@@ -264,9 +264,7 @@ def test_the_models_label_is_used_only_when_it_names_a_thing_of_the_line():
     s = P.apply(_emerson(), ask=ask)
     labs = [i.get('label') for i in _items(s)]
     assert 'Too Big' not in labs and 'Sizes' in labs # 'big' alone says nothing: refused, the old label stays
-    assert 'Reflection' in labs                      # 'Quiet Reflection' is over 14 letters, so the noun alone
     assert 'Calm Mind' not in labs                   # not in the line: refused
-    assert 'Lists' not in labs
 
 
 def test_wood_for_a_wooden_box_becomes_the_box_with_no_model():
@@ -347,3 +345,18 @@ def test_verb_forms_and_filler_words_do_not_draw_pictures():
     assert _items(s)[0].get('name', '').replace('\ufe0f', '') != 'emoji:👎'
     assert P._body_named('😨', 'Would Machiavelli say that fear beats love every single time?')
     assert not P._body_named('👎', 'Thoreau reminds us to strip our lives right down.')
+
+
+def test_a_long_label_keeps_its_noun_and_a_label_that_names_the_picture_keeps_that_word():
+    """Run 51034215346: 'wooden shield' under a shield became 'Pride' (the last word of the line), 'quiet shelter' under a
+    hut became 'Souls'. The word that names the picture stays, also when the line never says it."""
+    sh = {'title': 'T', 'panels': [{'title': 'The Quiet Sanctuary', 'sentences': [
+        {'say': 'Humility protects your character from foolish pride.', 'item': {'kind': 'icon', 'name': 'emoji:🛡️', 'label': 'wooden shield', 'anchor': 'pride'}},
+        {'say': 'The book lists quiet reflection as the antidote to daily stress.', 'item': {'kind': 'icon', 'name': 'emoji:🕯️', 'label': 'Lists', 'anchor': 'lists'}}]}]}
+    def ask(system, prompt):
+        if 'label now' in prompt: return {'items': [{'n': 1, 'label': 'Quiet Reflection'}]}
+        return {}
+    s = P.apply(sh, ask=ask)
+    labs = [i.get('label') for i in _items(s)]
+    assert labs[0] == 'Shield' and labs[1] == 'Reflection'
+    assert not [c for c in s['quality']['pictures']['log'] if 'label refused' in c]
