@@ -6,15 +6,10 @@
   "scene-factory": 1,
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "ht-learn": 2,
-  "sys-shelfmade-status": 2
+  "ht3d-film-cpu garage_door": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-13 01:05Z",
-   "msg": "retitle: no safe automatic fix found"
-  },
   {
    "t": "12-13 03:49Z",
    "msg": "retitle: no safe automatic fix found"
@@ -250,9 +245,13 @@
   {
    "t": "12-22 15:48Z",
    "msg": "sys-shelfmade-status: no safe automatic fix found"
+  },
+  {
+   "t": "12-22 19:36Z",
+   "msg": "ht3d-film-cpu garage_door: hand-started run failed; reported, no code change"
   }
  ],
- "at": "2026-12-22T15:48:19Z",
+ "at": "2026-12-22T19:36:48Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -277,11 +276,11 @@
   "playlists": 50915721310,
   "ht-learn": 51000662830,
   "yt-mindlore-shorts": 50994107298,
-  "sys-shelfmade-status": 51090065051
+  "sys-shelfmade-status": 51090065051,
+  "ht3d-film-cpu garage_door": 51129959352
  },
  "fails": {
   "care-drill": 1,
-  "ht-learn": 2,
-  "sys-shelfmade-status": 3
+  "ht3d-film-cpu garage_door": 1
  }
 }
