@@ -30,7 +30,7 @@ def access(rt):
 def yt(tok, path, body=None):
     req = urllib.request.Request('https://www.googleapis.com/youtube/v3/' + path, json.dumps(body).encode() if body else None, {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
     out = json.load(urllib.request.urlopen(req, timeout=60))
-    if not body:   # 2026-12-21 9:50 PM CT: list calls (1 unit) go in the quota ledger as reads; paid calls are recorded where they are made
+    if not body:   # 2026-12-21 9:40 PM CT: list calls (1 unit) go in the quota ledger as reads; paid calls are recorded where they are made
         try:
             from systems.shared import yt_quota as _Qr; _Qr.spend('flywheel', 'list')
         except Exception: pass

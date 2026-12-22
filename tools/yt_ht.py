@@ -19,7 +19,7 @@ DESC = '\n\n#howitticks #explained #science #howthingswork #Shorts'
 def http(url, data=None, headers=None, method=None, timeout=300):
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, data, headers or {}, method=method), timeout=timeout)
-        if data is None and method in (None, 'GET') and '/youtube/v3/' in url: _q('list')   # 2026-12-21 9:50 PM CT: list calls (1 unit) go in the quota ledger as reads; paid calls are recorded where they are made
+        if data is None and method in (None, 'GET') and '/youtube/v3/' in url: _q('list')   # 2026-12-21 9:40 PM CT: list calls (1 unit) go in the quota ledger as reads; paid calls are recorded where they are made
         return r
     except urllib.error.HTTPError as e: raise RuntimeError('HTTP %s %s' % (e.code, e.read(300).decode('utf-8', 'replace')))
 

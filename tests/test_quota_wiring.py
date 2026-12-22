@@ -1,4 +1,4 @@
-"""The four scripts wired to the quota budget on 2026-12-21 9:50 PM CT (systems/shared/yt_quota.py). No network.
+"""The four scripts wired to the quota budget on 2026-12-21 9:40 PM CT (systems/shared/yt_quota.py). No network.
 Run: python -m pytest tests/test_quota_wiring.py -q"""
 import importlib, io, json, os, sys, types
 from pathlib import Path

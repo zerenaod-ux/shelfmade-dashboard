@@ -33,7 +33,7 @@ def http(url, data=None, headers=None, method=None):
     req = urllib.request.Request(url, data, headers or {}, method=method)
     try:
         r = urllib.request.urlopen(req, timeout=300)
-        if data is None and method in (None, 'GET') and '/youtube/v3/' in url:   # 2026-12-21 9:50 PM CT: list calls (1 unit) go in the ledger as reads
+        if data is None and method in (None, 'GET') and '/youtube/v3/' in url:   # 2026-12-21 9:40 PM CT: list calls (1 unit) go in the ledger as reads
             try:
                 from systems.shared import yt_quota; yt_quota.seen('reads-' + Path(sys.argv[0] or 'job').stem, url, method, False, reads_only=True)
             except Exception: pass

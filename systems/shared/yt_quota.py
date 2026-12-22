@@ -21,8 +21,8 @@ commentThreads.insert 50; captions.insert 400. The same page lists search.list a
 limit of 100 calls a day each. Default allocation 10,000 units a day; whether this project has the default was NOT
 checked (the Google Cloud console is the owner's login).
 
-READS (2026-12-21 9:50 PM CT). On 2026-12-21 about 2,400 units were spent that no log shows; UNLOGGED keeps that much
-aside. It is an allowance, not a measurement. Since 9:50 PM CT the main callers also record their list calls (1 unit each)
+READS (2026-12-21 9:40 PM CT). On 2026-12-21 about 2,400 units were spent that no log shows; UNLOGGED keeps that much
+aside. It is an allowance, not a measurement. Since 9:40 PM CT the main callers also record their list calls (1 unit each)
 through seen(): files named read.<job>.<units>.<run>.json. Recorded reads are taken OUT of the allowance, down to
 UNLOGGED_FLOOR, so the estimate never drops below the old one; it only rises when reads pass UNLOGGED - UNLOGGED_FLOOR.
 Still not recorded: search calls (own limit), the stats and research jobs, and calls that FAILED (YouTube may charge those).
