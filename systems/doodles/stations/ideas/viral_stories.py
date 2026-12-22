@@ -57,7 +57,9 @@ STORIES = [
     # Pattern P2 "can't decide on a simple choice" (source: 10.3M-view kids animation Short)
     # 2026-12-21: punchline acts spell out the plain donut (no frosting, no sprinkles) and whose hands hold the box: two builds
     # drew Leo with the PINK donut on 'Plain.' and Leo holding the box on "Mia's arms started to shake".
-    S('v-donut', 'Ten Minutes to Choose One Donut \U0001F369 | Leo & Mia', 'a bakery shop window', 'mustard-yellow hoodie and jeans', 'pink cardigan',
+    # 2026-12-22: the title was 'Ten Minutes to Choose One Donut'. It broke the How/Why title rule, so the review job
+    # rewrote it WITHOUT the story and wrote 'How she takes forever to choose' (card 748): wrong person, lower case.
+    S('v-donut', 'Why One Donut Took Him Ten Minutes \U0001F369 | Leo & Mia', 'a bakery shop window', 'mustard-yellow hoodie and jeans', 'pink cardigan',
       'A cozy bakery with warm light. Leo and Mia stand side by side facing the camera, waist-up, behind a low glass display case full of colorful donuts: '
       'pink frosted, chocolate, rainbow sprinkles and plain glazed. Mia holds a small purse.',
       'One donut. How hard can it be?\nWhat donut do you ALWAYS pick?\n#AnimationDoodles #LeoAndMia #Shorts #Donuts #Relatable',
@@ -70,7 +72,7 @@ STORIES = [
        ('Mia said, "Pick one."', 'Mia points firmly down at the glass case with a flat face. Leo holds his head in both hands.', 'pushmia'),
        ('He could not.', 'Leo squeezes his eyes shut and pulls at his curly hair with both hands. Mia sighs.', 'still'),
        ('Five minutes passed.', 'Leo rests his chin on top of the glass case, staring at the donuts. Mia leans on the case with her chin in her hand, bored.', 'pull'),
-       ('He closed his eyes and pointed. Then peeked.', 'Leo points at the glass case with his eyes squeezed shut, one eye peeking open. Mia shakes her head slowly.', 'pushleo'),
+       ('He closed his eyes and pointed. Then peeked.', 'Leo points one straight arm down at the donuts in the glass case, his face turned away, one eye squeezed shut and the other eye peeking open. Mia shakes her head slowly.', 'pushleo'),
        ('He made a list.', 'Leo scribbles on a small notepad with a pencil, thinking hard. Mia stares at the ceiling.', 'pushleo'),
        ('Pros. Cons. Sprinkles.', 'Leo holds up the small notepad covered in scribbles and arrows with a very serious face. Mia rubs her forehead.', 'faces'),
        ('Ten minutes. Mia had seen enough.', 'Mia stands with her hands on her hips and a determined face. Leo looks at her over his notepad.', 'pushmia'),
@@ -80,11 +82,13 @@ STORIES = [
        ('He sniffed the chocolate one. Twice.', 'Leo sniffs a chocolate donut in the open box with his eyes closed. Mia holds the box with a tight, patient smile.', 'faces'),
        ('Again.', 'Leo still squints over the open donut box, now on tiptoe. Mia\'s smile freezes, holding the box.', 'still'),
        ('Mia\'s arms started to shake.', 'Mia alone holds the heavy open pink donut box in both of her own hands, her arms shaking, a strained face. Leo holds nothing: his empty hand only hovers over the donuts, undecided.', 'pushmia'),
-       ('Finally, he chose.', 'Leo lifts one donut out of the open box with great ceremony, eyes closed, proud. Mia holds the box, relieved.', 'push'),
+       # 2026-12-22 (build 20261222-6f59): this act said only "lifts one donut", the picture showed a CHOCOLATE donut, and the
+       # next line is "Plain." The hand now stays inside the box, so no donut is shown before the reveal.
+       ('Finally, he chose.', 'Leo reaches one hand deep into the open pink box with great ceremony, eyes closed, proud; his hand is inside the box and holds nothing yet. Mia holds the open pink box, relieved.', 'push'),
        ('Plain. The same one as always.', 'Leo holds up a plain golden-brown glazed donut with no frosting and no sprinkles and beams. Mia stares at it with her jaw dropped, holding the open pink box of colorful donuts.', 'pushleo'),
        ('Mia took the sprinkles one.', 'Mia bites a pink-frosted donut covered in rainbow sprinkles, very satisfied, holding the open pink box. Leo happily bites a plain golden-brown glazed donut with no frosting and no sprinkles.', 'faces'),
-       ('Leo stopped chewing.', 'Leo freezes mid-chew and stares at Mia\'s pink sprinkle donut with longing eyes; in his own hand he holds his bitten a plain golden-brown glazed donut with no frosting and no sprinkles. Mia chews happily, holding the pink box.', 'pushleo'),
-       ('"Next time," he said. "Sprinkles."', 'Leo raises one finger with a serious promise face, holding his bitten a plain golden-brown glazed donut with no frosting and no sprinkles. Mia rolls her eyes, smiling, holding the open pink box.', 'faces'),
+       ('Leo stopped chewing.', 'Leo freezes mid-chew and stares at Mia\'s pink sprinkle donut with longing eyes; in his own hand he holds his bitten plain golden-brown glazed donut with no frosting and no sprinkles. Mia chews happily, holding the pink box.', 'pushleo'),
+       ('"Next time," he said. "Sprinkles."', 'Leo raises one finger with a serious promise face, holding his bitten plain golden-brown glazed donut with no frosting and no sprinkles. Mia rolls her eyes, smiling, holding the open pink box.', 'faces'),
        ('He has said that for six years.', 'Both stand side by side facing the camera: Leo smiles holding a plain golden-brown glazed donut with no frosting and no sprinkles, Mia gives the camera a flat knowing look, holding the open pink box. No words or letters anywhere in the picture.', 'pull')]),
 
     # Pattern P3 "the calm friend in the middle of chaos", with a role swap twist (source: 8.1M-view Short)
@@ -120,7 +124,7 @@ STORIES = [
 # are written full length, so no extra beat is added.
 HOOKS = {
     'v-keys': ('Why is Leo holding warm milk?', 'He Found His Keys. Then Checked His Pocket \U0001F511 | Leo & Mia'),
-    'v-donut': ('Ten minutes. One donut. Guess which.', 'Ten Minutes to Choose One Donut \U0001F369 | Leo & Mia'),
+    'v-donut': ('Ten minutes. One donut. Guess which.', 'Why One Donut Took Him Ten Minutes \U0001F369 | Leo & Mia'),
     'v-spider': ('Who is scared now?', 'Mia Fears Nothing. Almost Nothing \U0001F577\uFE0F | Leo & Mia'),
 }
 MORE = {}

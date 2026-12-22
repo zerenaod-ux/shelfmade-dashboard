@@ -23,15 +23,26 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}', ID: '${{ inputs.sb_id }}'}
         run: |
           mkdir -p work stills && cd work && gh release download "doodles-sb-$ID" -p story.json -p stills.zip && unzip -oq stills.zip -d ../stills && ls ../stills
-      - env:
+      - name: Picture check and remake (the live Doodles build station)
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
           GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           ID: ${{ inputs.sb_id }}
           QMIN: ${{ inputs.queue_min }}
-        run: bash doodles_engine/storybook/picture_fix.sh work stills "$ID" "$QMIN"
+        run: |
+          # 2026-12-22: this job still ran the PARKED engine copy (doodles_engine/storybook/picture_fix.sh). It now runs
+          # the live station, and first puts every shot back on its own still, so earlier fallbacks are checked again.
+          python systems/doodles/stations/build/storybook/picture_check.py reset work/story.json
+          python systems/doodles/stations/build/build.py fix work stills "$ID" "$QMIN"
+      - name: Render the fixed story (test video, never posts)
+        run: |
+          command -v ffmpeg >/dev/null || { for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && break; test $t = 3 && { echo "APT INSTALL FAILED"; exit 1; }; sleep 10; done; }
+          timeout 600 pip install --quiet pillow "opencv-python-headless>=4.8,<5" soundfile kokoro-onnx==0.6.1
+          python systems/doodles/stations/build/build.py render work/story.json stills work/final.mp4
       - env: {GH_TOKEN: '${{ github.token }}', ID: '${{ inputs.sb_id }}'}
         run: |
           cd stills && zip -q ../stills.zip *.png && cd ..
-          gh release create "doodles-sbfix-$ID-${{ github.run_id }}" stills.zip work/story.json work/pics.json --prerelease --title "Doodles storybook $ID picture fix" --notes "Picture check and remake. Review only, nothing posts."
+          gh release create "doodles-sbfix-$ID-${{ github.run_id }}" work/final.mp4 stills.zip work/story.json work/pics.json work/pics.log --prerelease --title "Doodles storybook $ID picture fix (TEST)" --notes "Picture check and remake of an existing build, rendered as a test video. Review only, nothing posts."

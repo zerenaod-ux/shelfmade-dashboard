@@ -132,6 +132,52 @@ def fit_title(title, story, ask=None):
     return n2 + tag
 
 
+def _who(story):
+    """Whose story it is, from the narrator lines: 'leo', 'mia' or '' (both, or not clear)."""
+    says = [str(x.get('say', '')).strip() for x in story.get('shots', [])]
+    leo = sum(1 for t in says if re.match(r'(Leo|He)\b', t)); mia = sum(1 for t in says if re.match(r'(Mia|She)\b', t))
+    return 'leo' if leo >= 2 * max(mia, 1) else ('mia' if mia >= 2 * max(leo, 1) else '')
+
+
+def title_fits_story(title, story):
+    """Title Case, and a title that says only 'she/her' is not put on Leo's story (nor 'he/his/him' on Mia's)."""
+    head = str(title or '').split('|')[0]
+    words = re.findall(r"[A-Za-z']+", head)
+    if any(len(w) >= 4 and w[0].islower() for w in words) or (words and words[0][0].islower()): return False
+    low = [w.lower() for w in words]; he = any(w in ('he', 'his', 'him') for w in low); she = any(w in ('she', 'her', 'hers') for w in low)
+    who = _who(story)
+    return not ((who == 'leo' and she and not he) or (who == 'mia' and he and not she))
+
+
+def rule_title(title, story, ask=None):
+    """HOW/WHY TITLE AT BUILD TIME (2026-12-22). The owner's title rule (title_rule.py: starts with How or Why, 4 to 8
+    words, one emoji at the end) was only applied by the review job, which sees the caption, NOT the story. Build
+    20261222-6f59 was written as 'Ten Minutes to Choose One Donut'; the review job turned it into 'How she takes forever
+    to choose' (card 748): the wrong person (it is Leo's story) and lower case. Now the title is made to follow the rule
+    HERE, with the narrator lines in front of the writer, and it must be Title Case and name the right person. A title
+    that already follows the rule is kept. If no writer answers, the title stays as it is and the review job's rewrite
+    remains the last net, as before."""
+    try:
+        if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
+        import title_rule
+    except Exception: return title
+    if title_rule.ok(title, 'doodles') and title_fits_story(title, story): return title
+    lo, hi = title_limits(); head = str(title or '').split('|')[0].strip()
+    lines = ' / '.join(str(x.get('say', '')) for x in story.get('shots', []))[:1200]
+    for _ in range(2 if ask else 0):
+        try:
+            j = ask('You write YouTube Shorts titles.', 'Rewrite this title so it follows the rule exactly.\nRULE: %s\nAlso: %d to %d words, Title Case '
+                    '(Every Main Word Starts With A Capital), keep the emoji of the current title, tease the joke without giving the ending away. '
+                    'Leo is a man (he, his) and Mia is a woman (she, her): the title must be about the right one.\n'
+                    'Current title: "%s"\nThe story, line by line: %s\nJSON: {"title": ""}' % (title_rule.RULE, lo, hi, head, lines))
+            n = re.sub(r'\s+', ' ', str((j or {}).get('title', ''))).strip().strip('"').split('|')[0].strip() + title_rule.SERIES
+            if title_rule.ok(n, 'doodles') and lo <= title_words(n) <= hi and title_fits_story(n, story):
+                print('TITLE RULE', repr(head), '->', repr(n), flush=True); return n
+            print('title rule: answer refused:', repr(n), flush=True)
+        except Exception as e: print('title rule:', str(e)[:80], flush=True)
+    return title
+
+
 def retry_note(s, why):
     """2026-12-21 4:20 AM CT: a rejected draft goes back to the writer WITH its faults, to be edited, not thrown away.
     Before this, all 8 tries sent the same prompt, so a writer that broke a rule once broke it again (Doodles series tests
@@ -358,6 +404,7 @@ def write(out):
         try: return gemini_json(system, prompt)
         except Exception: return llm.json_call(system, prompt, temperature=0.4)
     story['title'] = fit_title(story['title'], story, _ask_t)
+    story['title'] = rule_title(story['title'], story, _ask_t)   # 2026-12-22: How/Why rule with the story in view (see rule_title)
     if sp: story['title'] = _series.mark(story['title'], sp)   # B2: added after the title fit, so the word limit never cuts it
     full = {'id': sid, 'title': story['title'], 'idea': story.get('idea', ''), 'caption': story.get('caption', ''), 'voice': 'af_heart', 'speed': 1.0, 'pace': 'punch',
             'place': place, 'kind': kind, 'leo': leo, 'mia': mia, 'shots': shots, 'raw': story, 'opening_lab': lab}

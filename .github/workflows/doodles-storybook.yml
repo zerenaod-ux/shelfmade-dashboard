@@ -94,6 +94,7 @@ jobs:
           GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           QMIN: ${{ inputs.queue_min || '90' }}
+          GH_TOKEN: ${{ github.token }}   # 2026-12-22: picture_fix.sh keeps the remake's source pictures on a release
         run: python systems/doodles/stations/build/build.py fix work stills "$SB_ID" "$QMIN"
       - name: Render
         env:
@@ -122,6 +123,15 @@ jobs:
           # stock keeper (sys-doodles-status, run after every build) starts a new one, inside the day limit.
           if grep -q '^FAIL | length' work/rule-check.txt; then echo "::error::length outside 40 to 60 s, no review card"; exit 1; fi
           if grep -q '^FAIL | has sound' work/rule-check.txt; then echo "::error::no sound, no review card"; exit 1; fi
+          # 2026-12-22: the picture check's own count goes into rule-check.txt and the job summary, so a review starts
+          # from it (run 51018620872: 7 of 24 lines showed a reused picture, 3 of them in the ending, and nothing said
+          # so outside the log). REPORT ONLY: it does not stop the card; the reviewer scores the video.
+          P=$(grep '^PICTURES:' work/pics.log 2>/dev/null | tail -1)
+          if [ -n "$P" ]; then
+            if echo "$P" | grep -q 'ENDING reused'; then T=WARN; else T=INFO; fi
+            echo "$T | pictures | ${P#PICTURES: }" | tee -a work/rule-check.txt
+            echo "$T | pictures | ${P#PICTURES: }" >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit 0
       - name: Release (opens the Doodles review card)
         env:

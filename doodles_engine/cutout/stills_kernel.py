@@ -31,8 +31,15 @@ for jb in J['jobs']:
             if not os.path.exists(sp): print('skip', jb['name'], 'no', jb['src_out'], flush=True); continue
             src = Image.open(sp).convert('RGB')
         elif jb.get('src'):   # edit another approved still (e.g. a pose) instead of the reference frame
-            sp = '/kaggle/working/' + os.path.basename(jb['src'])
-            if not os.path.exists(sp): urllib.request.urlretrieve(RAW + jb['src'], sp)
+            # 2026-12-22: a full https address is downloaded as it is (the storybook remake draws a failed picture from
+            # an earlier picture that passed, kept on a release, see picture_check.py jobs()); a repo path as before.
+            full = str(jb['src']).startswith('https://')
+            sp = '/kaggle/working/' + (('src%08x_' % (abs(hash(jb['src'])) % (16 ** 8))) if full else '') + os.path.basename(jb['src'])
+            try:
+                if not os.path.exists(sp): urllib.request.urlretrieve(jb['src'] if full else RAW + jb['src'], sp)
+            except Exception as e:
+                if not full: raise
+                print('skip', jb['name'], 'source not reachable:', str(e)[:80], flush=True); continue
             src = Image.open(sp).convert('RGB')
         img = p(image=[src], prompt=J['prefix'][jb['kind']] + jb['prompt'], width=int(jb['w']), height=int(jb['h']),
                 num_inference_steps=4, guidance_scale=1.0, generator=torch.Generator('cpu').manual_seed(int(jb.get('seed', 11)) + 101 * s)).images[0]

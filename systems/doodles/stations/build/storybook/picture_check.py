@@ -13,8 +13,10 @@ usage:
         -> Kaggle jobs that remake ONLY the failed stills (3 seeds each, edited from the master picture, with the missing
            point spelled out), for doodles_engine/cutout/stills_kernel.py
   python picture_check.py pick STORY.json STILLS_DIR REPORT.json NEW_DIR -> checks the remade seeds, copies the first
-           one that passes over the old still; a still that still fails falls back to the picture of the line before it
-           (never a picture that contradicts its line)."""
+           one that passes over the old still; a still that still fails falls back to the nearest EARLIER picture that
+           passed (never a picture that contradicts its line, and never a picture that itself failed).
+  python picture_check.py reset STORY.json -> puts every shot back on its own still (undoes earlier fallbacks), so an
+           existing build can be checked and remade again (doodles-sb-fix.yml)."""
 import base64, json, os, re, shutil, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
@@ -120,43 +122,157 @@ def check(story_p, stills, report_p):
     return bad
 
 
-def jobs(story_p, report_p, master_repo_path, out_p):
+# 2026-12-22 (donut remake 20261222-6f59, run 51018620872, self-review 6/10): 13 of 24 stills failed the first check and
+# only 6 of the 13 remakes passed. Every remake was drawn from the OPENING picture, which has no box and no donut in
+# anyone's hands, so "Mia holds the open pink box, Leo bites the plain donut" had to be invented from nothing each time.
+# Now a failed still is ALSO drawn from the nearest earlier picture that passed (it already holds the box and the props),
+# 2 extra seeds named a21p_0, a21p_1. The pictures drawn from the opening picture are still tried first.
+PREV_SEEDS = 2
+
+
+def picture_order(story):
+    """Stills in STORY order. The first shot is the flash-forward: it shows the LAST picture at the very start (daily.py
+    PUNCH PACE), so it is left out when its still comes again later; otherwise the last picture would count as the first
+    one and could only ever fall back to the opening picture."""
+    shots = story['shots']; order = [x['still'] for x in shots]
+    return order[1:] if len(order) > 1 and order[0] in order[1:] else order
+
+PREV_REACH = 4      # a passing picture at most this many pictures back may be the source
+
+
+def passing_before(order, rep, still, reach=PREV_REACH):
+    """The nearest earlier acting still that passed its own check (ok, really looked at), at most `reach` pictures back."""
+    seen = []
+    for x in order:
+        if x not in seen: seen.append(x)
+    if still not in seen: return None
+    i = seen.index(still)
+    for k in range(i - 1, max(-1, i - 1 - reach), -1):
+        r = rep.get(seen[k])
+        if r and r.get('ok') and not r.get('skipped'): return seen[k]
+    return None
+
+
+def jobs(story_p, report_p, master_repo_path, out_p, src_base=''):
+    """src_base: an https address (ending in /) under which the passing stills can be downloaded as <still>.png; empty =
+    remakes are drawn from the opening picture only (the behaviour before 2026-12-22)."""
     story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text())
     base = json.loads((Path(__file__).resolve().parents[5] / 'doodles_engine' / 'cutout' / 'sb' / ('%s.json' % story['id'])).read_text())
     by = {j['name']: j for j in base['jobs']}
-    js = []
+    order = picture_order(story)
+    js, sources = [], []
     for still, r in rep.items():
         if r['ok']: continue
         j = dict(by[still.rsplit('_', 1)[0]])
         j.pop('src_out', None); j['src'] = master_repo_path; j['seeds'] = 3; j['seed'] = int(j.get('seed', 31)) + 500
         j['prompt'] = j['prompt'] + ' MOST IMPORTANT, it must be clearly visible: %s. (Last try was wrong: %s.)' % (r['say'].strip(), r['missing'])
         js.append(j)
+        prev = passing_before(order, rep, still) if src_base else None
+        if prev:
+            j2 = dict(j); j2['name'] = j['name'] + 'p'; j2['src'] = src_base + prev + '.png'; j2['seeds'] = PREV_SEEDS; j2['seed'] = int(j['seed']) + 250
+            js.append(j2)
+            if prev not in sources: sources.append(prev)
     Path(out_p).write_text(json.dumps({'prefix': base['prefix'], 'jobs': js}, indent=1))
+    Path(str(out_p) + '.sources').write_text('\n'.join(sources) + ('\n' if sources else ''))
     print('remake jobs:', ' '.join(j['name'] for j in js))
+    if sources: print('remake sources (earlier pictures that passed):', ' '.join(sources))
     return js
+
+
+def sources(story_p, report_p):
+    """Prints the passing stills the remake would draw from, one per line (picture_fix.sh uploads exactly these)."""
+    story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text())
+    order = picture_order(story); out = []
+    for still, r in rep.items():
+        if r['ok']: continue
+        prev = passing_before(order, rep, still)
+        if prev and prev not in out: out.append(prev)
+    print('\n'.join(out))
+    return out
+
+
+def candidates(name, new_dir):
+    """Remade pictures for one still, in the order they are tried: from the opening picture first, then from the earlier
+    passing picture (the 'p' jobs, see jobs())."""
+    return [Path(new_dir) / f'{name}_{s}.png' for s in range(3)] + [Path(new_dir) / f'{name}p_{s}.png' for s in range(PREV_SEEDS)]
 
 
 def pick(story_p, stills, report_p, new_dir):
     story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text())
-    order = [x['still'] for x in story['shots']]
+    order = picture_order(story)
     fixed = {}
     for still, r in rep.items():
         if r['ok']: continue
         name = still.rsplit('_', 1)[0]
-        for s in range(3):
-            p = Path(new_dir) / f'{name}_{s}.png'
+        for p in candidates(name, new_dir):
             v = ask(p, r['say'], r['act']) if p.is_file() else {'ok': False}
             if v['ok'] and not v.get('skipped'):   # 2026-12-21: a skipped check is not a pass (a24 'fixed' to another pink donut)
-                shutil.copy(p, Path(stills) / f'{still}.png'); fixed[still] = f'seed {s}'; break
-        if still not in fixed:   # still wrong: show the previous line's picture instead of a contradicting one
-            i = order.index(still); prev = next((order[k] for k in range(i - 1, -1, -1) if order[k] != still), 'master_0')
-            for x in story['shots']:
-                if x['still'] == still: x['still'] = prev
-            fixed[still] = 'fell back to ' + prev
+                shutil.copy(p, Path(stills) / f'{still}.png'); fixed[still] = 'remade (%s)' % p.stem; break
+    # 2026-12-22: the fallback used to take the still of the line before it BY ITS OLD NAME, even when that still had
+    # failed too. Run 51018620872: a22 "fell back to a21_0" and a23 "fell back to a22_0", both failed pictures, so
+    # "Leo stopped chewing." showed Leo eating the PINK donut. A still may only fall back to a picture that passed the
+    # check or was remade and passed; if there is none before it, the opening picture.
+    good = {k for k, v in rep.items() if v['ok'] and not v.get('skipped')} | set(fixed)
+    unchecked = {k for k, v in rep.items() if v.get('skipped')}
+    reused = {}
+    for still, r in rep.items():
+        if r['ok'] or still in fixed: continue
+        i = order.index(still)
+        prev = next((order[k] for k in range(i - 1, -1, -1) if order[k] != still and (order[k] in good or order[k] in unchecked or not order[k].startswith('a'))), 'master_0')
+        for x in story['shots']:
+            if x['still'] == still: x['still'] = prev
+        reused[still] = prev
+    for k, v in rep.items():
+        v['final'] = fixed.get(k) or (('reused ' + reused[k]) if k in reused else ('not checked' if v.get('skipped') else 'ok'))
     Path(story_p).write_text(json.dumps(story, indent=1))
-    print('PICTURE FIX:', fixed)
+    Path(report_p).write_text(json.dumps(rep, indent=1))
+    print('PICTURE FIX:', {**fixed, **{k: 'fell back to ' + v for k, v in reused.items()}})
+    summary(story, rep)
+
+
+ENDING_SHOTS = 5     # the last pictures carry the twist, the punchline and the opening flash-forward
+
+
+def summary(story, rep):
+    """One plain line for the build log and the release: how many pictures show their line, and which lines got a
+    reused picture. A reused picture in the ending is named apart, because the joke lives there."""
+    order = picture_order(story)
+    raw_n = len((story.get('raw') or {}).get('shots') or [])
+    ok = [k for k, v in rep.items() if v.get('final') == 'ok']; rem = [k for k, v in rep.items() if str(v.get('final', '')).startswith('remade')]
+    reu = [k for k, v in rep.items() if str(v.get('final', '')).startswith('reused')]; unc = [k for k, v in rep.items() if v.get('final') == 'not checked']
+    end = [k for k in reu if raw_n and int(re.match(r'a(\d+)_', k).group(1)) >= raw_n - ENDING_SHOTS]
+    line = 'PICTURES: %d of %d show their line (%d first try, %d remade); %d lines reuse an earlier picture%s%s%s' % (
+        len(ok) + len(rem), len(rep), len(ok), len(rem), len(reu), (': ' + ' '.join(reu)) if reu else '',
+        ('; ENDING reused: ' + ' '.join(end)) if end else '', ('; not checked: %d' % len(unc)) if unc else '')
+    print(line, flush=True)
+    return {'line': line, 'ok': len(ok), 'remade': len(rem), 'reused': reu, 'ending_reused': end, 'not_checked': len(unc)}
+
+
+def reset(story_p):
+    """Every shot back on its own still (a<NN>_0 for an acting line, the opening picture otherwise), undoing earlier
+    fallbacks, so the whole story can be checked again. The opening flash-forward and an 'extra' beat follow the shot they
+    were built from (daily.py: the hook shows the last picture; the extra beat shows the picture before the last)."""
+    story = json.loads(Path(story_p).read_text()); raw = (story.get('raw') or {})
+    rs = raw.get('shots') or []
+    own = ['a%02d_0' % i if (x.get('pic') == 'act' and x.get('act')) else 'master_0' for i, x in enumerate(rs)]
+    says = [str(x.get('say', '')).strip() for x in rs]
+    n = 0
+    for x in story['shots']:
+        if x['say'] in says:
+            w = own[says.index(x['say'])]
+            if x['still'] != w: x['still'] = w; n += 1
+    if own:
+        hook = story['shots'][0]
+        if hook['say'] not in says and hook['still'] != own[-1]: hook['still'] = own[-1]; n += 1
+        extra = str(raw.get('extra') or '').strip()
+        for x in story['shots']:
+            if extra and x['say'] == extra and len(own) > 1 and x['still'] != own[-2]: x['still'] = own[-2]; n += 1
+    Path(story_p).write_text(json.dumps(story, indent=1))
+    print('RESET: %d shots put back on their own still' % n)
+    return n
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    {'check': lambda: check(*a[1:4]), 'jobs': lambda: jobs(*a[1:5]), 'pick': lambda: pick(*a[1:5])}[a[0]]()
+    {'check': lambda: check(*a[1:4]), 'jobs': lambda: jobs(*a[1:6]), 'pick': lambda: pick(*a[1:5]), 'sources': lambda: sources(*a[1:3]),
+     'reset': lambda: reset(a[1])}[a[0]]()
