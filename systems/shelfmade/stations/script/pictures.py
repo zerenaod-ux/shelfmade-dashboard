@@ -564,6 +564,9 @@ def cap_sticky(script, done, ask=None, log=None):
         # labelled 'Table', and a note 'Daily' became a QUESTION MARK. Only a word of the note's own line may draw it, the
         # label is that word, and a shape or a gesture is never picked.
         for w in line:
+            # run 51044865104: a note 'True' under "true ideas just pay off" became MOBILE PHONE OFF. A filler word or the
+            # line's verb never draws the picture.
+            if w.lower() in WEAK_LABEL or w.lower().endswith('ly') or _verb_like(w, s.get('say') or ''): continue
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
             if ch and not _weak_pic(ch): pick = (w, ch); break
         if not pick:
@@ -887,6 +890,9 @@ def label_fix(script, ask, done, log):
             head = _words(lab)[-1]
             if head.lower() != lab.lower(): _put(i, s, it, lab, head, 'label names the picture')
             continue
+        # run 51044865104: 'Morning' under a sun became 'Harsh Reality' (the model's pick). A label that is already a
+        # usable word of its line stays; only a label that is not (the verb, an adverb, a word the line never says) is asked.
+        if lab and _label_ok(lab, say, Q.ABSTRACT): continue
         todo.append((k, i, s, it, lab))
     if not todo: return
     answers = {}

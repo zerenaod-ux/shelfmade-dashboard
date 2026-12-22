@@ -401,3 +401,18 @@ def test_a_second_bag_takes_another_bag_not_a_sticky_note():
     s = P.apply(sh, ask=None)
     a, b = [i['name'].replace('\ufe0f', '') for i in _items(s)]
     assert a != b and all(n.startswith('emoji:') for n in (a, b))
+
+
+def test_a_usable_label_is_not_sent_to_the_model_and_off_draws_nothing():
+    """Run 51044865104: 'Morning' under a sun became 'Harsh Reality'; a note 'True' under 'pay off' became MOBILE PHONE OFF."""
+    sh = {'title': 'James: Truth', 'panels': [{'title': 'The Notes', 'sentences': [
+        {'say': 'Test your beliefs against harsh reality every single morning.', 'item': {'kind': 'icon', 'name': 'emoji:☀️', 'label': 'Morning', 'anchor': 'morning'}},
+        {'say': 'A glowing idea proves true ideas just pay off.', 'item': {'kind': 'text', 'text': 'True', 'anchor': 'true'}},
+        {'say': 'It all just pays off.', 'item': {'kind': 'text', 'text': 'Truly', 'anchor': 'off'}}]}]}
+    def ask(system, prompt):
+        if 'label now' in prompt: return {'items': [{'n': 1, 'label': 'Harsh Reality'}]}
+        return {}
+    s = P.apply(sh, ask=ask)
+    it = _items(s)
+    assert it[0]['label'] == 'Morning'
+    assert all(i.get('name', '').replace('\ufe0f', '') != 'emoji:📴' for i in it)
