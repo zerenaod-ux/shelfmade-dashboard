@@ -1,12 +1,12 @@
 {
- "at": "2026-12-22T15:01Z",
+ "at": "2026-12-22T15:25Z",
  "actions": [
   {
-   "at": "2026-12-22T15:01Z",
-   "kind": "doctor",
+   "at": "2026-12-22T15:25Z",
+   "kind": "rerun",
    "workflow": "sys-shelfmade-status",
-   "run": 51084826762,
-   "what": "failed again after the re-run: doctor started (ok)"
+   "run": 51090065051,
+   "what": "failed: re-ran its failed jobs once (ok)"
   }
  ],
  "plain": "1 things handled"
