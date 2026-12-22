@@ -147,6 +147,58 @@ def check(story_p, stills, report_p):
 PREV_SEEDS = 2
 
 
+# 2026-12-22 1:40 PM CT (owner's yes by voice, 1:34 PM CT: "Start it"). The spider Short gh749 (story 20261222-f9cf, my frame
+# review 4 of 10) never shows the spider, and seven lines in a row show ONE picture: every remake of "A spider. On his
+# armrest." failed, so each failed line fell back to the same neighbour. The picture model is good at two people on a
+# sofa and bad at the small prop that carries the joke. Film answer: when the picture WITH the characters fails, cut to
+# an INSERT, a close-up of the one object the line is about, with nobody in it. That is an easy picture to draw, it shows
+# the thing the line names, and it breaks the row of copies. Tried LAST, after every remake with the characters.
+INSERT_SEEDS = 2
+INSERT_PREFIX = ("An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the "
+                 "reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no "
+                 "written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. "
+                 "Show ONLY this: ")
+INSERT_ASK = ("A short cartoon story has this narrator line: {say!r}. The picture was meant to show: {act!r}. If ONE physical object "
+              "(or animal, or thing in the room) is what this line is about, describe a close-up picture of only that object, with "
+              "no people, hands or faces in it, in one plain sentence of at most 22 words: what it is, its colour, and what it "
+              "sits on or in. The object must be something a viewer needs to SEE to follow the line (the spider, the glass with "
+              "the spider inside, the open window, the plain donut on a napkin). If the line is about what a person does or feels "
+              "and no single object tells it, answer none. Answer JSON only: {{\"insert\": \"the sentence, or none\"}}")
+
+
+def ask_text(prompt, timeout=25):
+    """One short text answer from the free Gemini keys, or '' when none answers (the caller then simply has no insert)."""
+    keys = [k for k in (os.environ.get(n, '').strip() for n in ('GEMINI_API_KEY', 'GEMINI_API_KEY2', 'GEMINI_API_KEY3')) if k]
+    body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                       'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
+    for model in MODELS:
+        for ki, key in enumerate(keys):
+            if (ki, model) in _dead or _cool.get((ki, model), 0) > time.time(): continue
+            try:
+                req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body,
+                                             {'Content-Type': 'application/json', 'x-goog-api-key': key})
+                d = json.load(urllib.request.urlopen(req, timeout=timeout))
+                return ''.join(x.get('text', '') for x in d['candidates'][0]['content']['parts'] if not x.get('thought'))
+            except urllib.error.HTTPError as e:
+                if e.code == 404: _dead.update((k, model) for k in range(len(keys))); break
+                _cool[(ki, model)] = time.time() + (65 if e.code == 429 else 30)
+            except Exception:
+                _cool[(ki, model)] = time.time() + 30
+    return ''
+
+
+def insert_idea(say, act):
+    """The close-up that could stand in for a failed picture, or '' when the line is not about one object."""
+    try:
+        t = ask_text(INSERT_ASK.format(say=say, act=act))
+        v = str(json.loads(re.search(r'\{.*\}', t, re.S).group(0)).get('insert', '')).strip()
+    except Exception:
+        return ''
+    v = re.sub(r'[\u201c\u201d"]', '', v).strip()
+    if not v or v.lower().strip('. ') in ('none', 'no', 'null') or len(v.split()) < 3 or len(v.split()) > 40: return ''
+    return v
+
+
 def picture_order(story):
     """Stills in STORY order. The first shot is the flash-forward: it shows the LAST picture at the very start (daily.py
     PUNCH PACE), so it is left out when its still comes again later; otherwise the last picture would count as the first
@@ -189,7 +241,19 @@ def jobs(story_p, report_p, master_repo_path, out_p, src_base=''):
             j2 = dict(j); j2['name'] = j['name'] + 'p'; j2['src'] = src_base + prev + '.png'; j2['seeds'] = PREV_SEEDS; j2['seed'] = int(j['seed']) + 250
             js.append(j2)
             if prev not in sources: sources.append(prev)
-    Path(out_p).write_text(json.dumps({'prefix': base['prefix'], 'jobs': js}, indent=1))
+    inserts = []
+    for still, r in rep.items():      # one close-up job for each failed picture whose line is about one object
+        if r['ok']: continue
+        idea = insert_idea(r['say'], r.get('act') or '')
+        if not idea: continue
+        j = by[still.rsplit('_', 1)[0]]
+        js.append({'name': j['name'] + 'i', 'kind': 'insert', 'prompt': idea, 'src': master_repo_path, 'w': j['w'], 'h': j['h'],
+                   'seed': int(j.get('seed', 31)) + 900, 'seeds': INSERT_SEEDS})
+        r['insert'] = idea; inserts.append(still)
+    if inserts:
+        Path(report_p).write_text(json.dumps(rep, indent=1))
+        print('insert close-ups (tried last):', '; '.join('%s = %s' % (k, rep[k]['insert']) for k in inserts))
+    Path(out_p).write_text(json.dumps({'prefix': {**base['prefix'], 'insert': INSERT_PREFIX}, 'jobs': js}, indent=1))
     Path(str(out_p) + '.sources').write_text('\n'.join(sources) + ('\n' if sources else ''))
     print('remake jobs:', ' '.join(j['name'] for j in js))
     if sources: print('remake sources (earlier pictures that passed):', ' '.join(sources))
@@ -225,6 +289,11 @@ def pick(story_p, stills, report_p, new_dir):
             v = ask(p, r['say'], r['act']) if p.is_file() else {'ok': False}
             if v['ok'] and not v.get('skipped'):   # 2026-12-21: a skipped check is not a pass (a24 'fixed' to another pink donut)
                 shutil.copy(p, Path(stills) / f'{still}.png'); fixed[still] = 'remade (%s)' % p.stem; break
+        if still not in fixed and r.get('insert'):     # 2026-12-22: the close-up of the object, with nobody in it
+            for p in [Path(new_dir) / f'{name}i_{k}.png' for k in range(INSERT_SEEDS)]:
+                v = ask(p, r['say'], 'A close-up with NO people in it, on purpose: ' + r['insert']) if p.is_file() else {'ok': False}
+                if v['ok'] and not v.get('skipped'):
+                    shutil.copy(p, Path(stills) / f'{still}.png'); fixed[still] = 'remade as a close-up (%s)' % p.stem; break
     # 2026-12-22: the fallback used to take the still of the line before it BY ITS OLD NAME, even when that still had
     # failed too. Run 51018620872: a22 "fell back to a21_0" and a23 "fell back to a22_0", both failed pictures, so
     # "Leo stopped chewing." showed Leo eating the PINK donut. A still may only fall back to a picture that passed the
@@ -261,6 +330,8 @@ def summary(story, rep):
     line = 'PICTURES: %d of %d show their line (%d first try, %d remade); %d lines reuse an earlier picture%s%s%s' % (
         len(ok) + len(rem), len(rep), len(ok), len(rem), len(reu), (': ' + ' '.join(reu)) if reu else '',
         ('; ENDING reused: ' + ' '.join(end)) if end else '', ('; not checked: %d' % len(unc)) if unc else '')
+    ins = [k for k in rem if 'close-up' in str(rep[k].get('final'))]
+    if ins: line += '; %d of the remade are close-ups of the object with nobody in it: %s' % (len(ins), ' '.join(ins))
     print(line, flush=True)
     return {'line': line, 'ok': len(ok), 'remade': len(rem), 'reused': reu, 'ending_reused': end, 'not_checked': len(unc)}
 
