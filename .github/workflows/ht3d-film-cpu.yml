@@ -30,6 +30,12 @@ jobs:
       # fully rendered once per 12 hours unless started with again=yes. Both stop the job here, before any machine time.
       - name: Gate, no people and no hands in the scene
         run: python tools/ht3d_gate.py scan "motion_modal/scenes/${{ inputs.topic }}.py"
+      # 2026-12-22 (owner: "it should be always creative, and it should be always different"). tools/ht3d_variety.py: the
+      # ending must be a whole sentence, no "which is why" / "that's why", not shaped like the last 10 films, and the film
+      # needs a visual idea the last 5 films did not use. A look check of a few frames (the frames input) is not stopped.
+      - name: Gate, a different ending and a different visual idea
+        if: inputs.frames == ''
+        run: python tools/ht3d_variety.py check "${{ inputs.topic }}"
       - name: Gate, one render for all fixes
         if: inputs.frames == ''
         env: {GH_TOKEN: '${{ github.token }}'}
@@ -58,7 +64,9 @@ jobs:
     needs: voice
     if: inputs.frames == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    outputs:
+      exposure: ${{ steps.frames.outputs.exposure }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -76,12 +84,27 @@ jobs:
           export FRAMES=$(python3 -c "n=$N; print(','.join(str(max(1, int(n * k / 8.0)) if k else 3) for k in range(8)))")
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; fi
           echo "look frames $FRAMES of $N"
+          if [ -n "${{ inputs.exposure }}" ]; then export EXPOSURE="${{ inputs.exposure }}"; fi
           ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
-          grep -E 'RENDER_SECONDS|Error|Traceback' blender-look.log || true
+          grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA PLAN|CAMERA CHECK' blender-look.log || true
           ls fr/*.png | wc -l
-      - name: Gate, brightness and no people on the real frames
+          # 2026-12-22: the exposure is SET from these measured frames, not guessed. If the average is more than 8 away
+          # from the target (tools/ht3d_gate.py BRIGHT_TARGET), the same frames are rendered again with the new exposure,
+          # and every render job then uses it. An exposure given by hand (the exposure input) is kept as it is.
+          E="${EXPOSURE:-0}"
+          if [ -z "${{ inputs.exposure }}" ]; then
+            E=$(python3 tools/ht3d_gate.py expose fr 0)
+            if [ "$E" != "0.0" ] && [ "$E" != "0" ]; then
+              echo "rendering the test frames again at $E stops"; export EXPOSURE="$E"
+              ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
+              grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA CHECK' blender-look.log || true
+            fi
+          fi
+          echo "exposure=$E" >> "$GITHUB_OUTPUT"; echo "exposure for the film: $E stops"
+        id: frames
+      - name: Gate, brightness, colour, camera and no people on the real frames
         env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
-        run: python tools/ht3d_gate.py look fr "scripts/ht3d/${{ inputs.topic }}.json" | tee -a "$GITHUB_STEP_SUMMARY"; test "${PIPESTATUS[0]}" = "0"
+        run: python tools/ht3d_gate.py look fr "scripts/ht3d/${{ inputs.topic }}.json" blender-look.log | tee -a "$GITHUB_STEP_SUMMARY"; test "${PIPESTATUS[0]}" = "0"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: look-frames, path: fr/, retention-days: 3, if-no-files-found: warn}
@@ -211,6 +234,14 @@ jobs:
           test -f work/motion.json && echo "motion.json ok" || echo "no motion.json: sound falls back to picture motion"
           python tools/ht3d_mux.py work/film.mp4 work/voice.wav work/timeline.json "${{ inputs.topic }}-3d.mp4"
           zip -q -j blender-logs.zip blog/*.log 2>/dev/null || true   # 2026-12-18: the full-film release referenced this zip but only the look-check step built it
+          # 2026-12-22: write this film into the variety ledger, so the NEXT film is checked against it. A failed push
+          # is retried; it never fails the film (the release below is what matters).
+          if [ "${{ github.ref }}" = "refs/heads/master" ]; then   # only films rendered from master count; a test branch never writes to master
+            python tools/ht3d_variety.py record "${{ inputs.topic }}" || true
+            git config user.name 'ht3d-bot'; git config user.email 'bot@users.noreply.github.com'
+            git add data/howitticks/variety-ledger.json && git commit -qm "HT variety ledger: ${{ inputs.topic }}" || true
+            for t in 1 2 3; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep 5; done || echo "::warning::variety ledger not saved for ${{ inputs.topic }}"
+          fi
           gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) $(ls blender-logs.zip 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
 
   next:

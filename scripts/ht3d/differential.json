@@ -29,11 +29,11 @@
   },
   {
    "action": "diff",
-   "say": "Straight, it pushes both the same. In a turn, it rolls, so one wheel turns faster. The other slows down by the same amount. That's the differential."
+   "say": "Straight, it pushes both the same. In a turn, it rolls, so one wheel turns faster. The other slows down by the same amount. Meet the differential."
   },
   {
    "action": "loop",
-   "say": "One push, split two ways. Which is why"
+   "say": "One push, split two ways, on every corner you take."
   }
  ],
  "keywords": [
@@ -53,5 +53,9 @@
   "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
   "words_before": 159,
   "words_after": 167
- }
+ },
+ "ending_before_2026_12_22": "One push, split two ways. Which is why",
+ "ending_type": "payoff_image",
+ "visual_idea": "macro_flyby",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

@@ -29,11 +29,11 @@
   },
   {
    "action": "move",
-   "say": "It moves with one finger, then just stays. The springs carry the weight. Your finger only steers. That's a balanced arm."
+   "say": "It moves with one finger, then just stays. The springs carry the weight. Your finger only steers. Its name: the balanced arm."
   },
   {
    "action": "loop",
-   "say": "It's not holding tight. It's perfectly balanced. Which is why"
+   "say": "It's not holding tight. It's perfectly balanced. Nudge it anywhere, and the springs agree."
   }
  ],
  "keywords": [
@@ -44,5 +44,9 @@
  ],
  "description": "A balanced-arm lamp such as the Anglepoise uses springs to counter the weight of the lamp head and arms. The springs are arranged so their pull roughly cancels gravity across the arm's range of positions, so the lamp stays where it is put with little friction needed and moves with a light touch. Built from zero: arms, hinges, head, springs.\n\nSources:\nWikipedia, Balanced-arm lamp: https://en.wikipedia.org/wiki/Balanced-arm_lamp\nWikipedia, Anglepoise lamp: https://en.wikipedia.org/wiki/Anglepoise_lamp\n\n#HowItTicks #desklamp #springs #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 102 -> 162 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 30 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 102 -> 162 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 30 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "ending_before_2026_12_22": "It's not holding tight. It's perfectly balanced. Which is why",
+ "ending_type": "twist_back",
+ "visual_idea": "macro_flyby",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

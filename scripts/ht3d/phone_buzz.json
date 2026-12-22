@@ -33,7 +33,7 @@
   },
   {
    "action": "loop",
-   "say": "Balanced spins quiet. Lopsided spins buzz. Which is why"
+   "say": "Balanced spins quiet. Lopsided spins buzz. A flaw, built in on purpose."
   }
  ],
  "keywords": [
@@ -44,5 +44,9 @@
  ],
  "description": "Many phones and game controllers vibrate using an eccentric rotating mass motor: a small DC motor with an off-centre weight on its shaft. As it spins, the unbalanced weight pulls the motor and the device back and forth on every turn, producing vibration. Many newer phones use a linear resonant actuator instead, which shakes a mass back and forth on a spring. Built from zero: motor, off-centre weight, spin.\n\nSources:\nSamMobile, How do phone vibration motors work: https://www.sammobile.com/news/how-do-phone-vibration-motors-work/\nWikipedia, Vibrating alert: https://en.wikipedia.org/wiki/Vibrating_alert\n\n#HowItTicks #phone #vibration #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 100 -> 156 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 29 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 100 -> 156 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 29 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "ending_before_2026_12_22": "Balanced spins quiet. Lopsided spins buzz. Which is why",
+ "ending_type": "contrast",
+ "visual_idea": "top_down",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }
