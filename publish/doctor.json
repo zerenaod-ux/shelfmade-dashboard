@@ -6,18 +6,10 @@
   "scene-factory": 1,
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "playlists": 1
+  "ht-yt": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-09 16:33Z",
-   "msg": "mindlore-story-short: no safe automatic fix found"
-  },
-  {
-   "t": "12-09 18:29Z",
-   "msg": "mindlore-story-short: no safe automatic fix found"
-  },
   {
    "t": "12-11 00:55Z",
    "msg": "doodles: no safe automatic fix found"
@@ -249,9 +241,17 @@
   {
    "t": "12-22 02:51Z",
    "msg": "playlists: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-22 03:16Z",
+   "msg": "ht-learn: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-22 03:17Z",
+   "msg": "ht-yt: no safe automatic fix found"
   }
  ],
- "at": "2026-12-22T02:51:08Z",
+ "at": "2026-12-22T03:17:44Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -265,15 +265,17 @@
  ],
  "seen": {
   "shelfmade-whiteboard": 50674792947,
-  "ht-yt": 50674675533,
+  "ht-yt": 50957785235,
   "mindlore-story-short": 50889329913,
   "review-publish": 50698071016,
   "sys-mindlore-status": 50784299592,
   "care-drill": 50870422600,
-  "playlists": 50915721310
+  "playlists": 50915721310,
+  "ht-learn": 50958295609
  },
  "fails": {
   "care-drill": 1,
-  "playlists": 1
+  "ht-learn": 1,
+  "ht-yt": 1
  }
 }
