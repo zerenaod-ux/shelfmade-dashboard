@@ -149,6 +149,14 @@ SYSTEM = ('You choose what a whiteboard artist draws while each sentence of a sh
           'Answer with JSON only: {"title_thing":...,"title_word":...,"lines":[{"i":1,"things":[{"thing":"...","word":"...","kind":"..."}],"key":"..."}]}')
 
 
+# 2026-12-22 round 4, test build 51065809519: "kitchen table" drew nothing although a table has a drawing. A word in front
+# that only says WHERE the thing stands or what it is MADE of does not change what the thing is. Any other noun in front
+# still stops the search ("trash bag" is not a bag, "light switch" is not a switch).
+WHERE_OR_STUFF = set("""kitchen bedroom bathroom office garden hallway living dining classroom school church street desk pocket hand
+wall floor ceiling window roof front back wooden wood metal iron steel stone glass paper plastic leather brass copper silver
+gold golden clay brick concrete cotton wool silk rubber cardboard marble""".split())
+
+
 def things_of(entry):
     """The model's things for one line, most important first. Accepts the first shape too (one thing, word, kind on the entry)."""
     if not isinstance(entry, dict): return []
@@ -239,7 +247,7 @@ def lookup(thing):
     cat = catalogue()
     ws = _norm(thing).split()
     for a in range(len(ws)):
-        if a > 0 and ws[a - 1] not in ADJ: break
+        if a > 0 and ws[a - 1] not in ADJ and ws[a - 1] not in WHERE_OR_STUFF: break
         ph = ' '.join(ws[a:])
         for cand in (ph, ' '.join(ws[a:-1] + [_singular(ws[-1])]) if ws[a:] else ph):
             if cand in cat:
@@ -494,3 +502,142 @@ def _opening(script, title_entry, author):
     if author and drawable('emoji:📖'):
         return 'emoji:📖', 'book', author.split()[-1]
     return None, None, None
+
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# COVERAGE (2026-12-22 7:26 AM CT, round 4). "No picture beats a wrong one" is right for one line, but test build
+# 51065809519 short1 (James) showed the other side: 9 of its 12 lines named nothing the set can draw (a dark room, a
+# heater, a quiet song, background noise) and the board was mostly words. Zero wrong pictures and still not a whiteboard
+# video. So two things, both before the voice is made:
+#   menu()    the writer is shown names the set CAN draw and asked to explain through them (wb_writer.py).
+#   repair()  a room with fewer pictures than its floor gets its words-only lines rewritten ONCE by the writer, each
+#             around one object from the menu. A rewrite is used only when the local checks then really find the
+#             picture; otherwise the line stays exactly as it was. The first and the last sentence are never rewritten
+#             (the hook and the closing loop have their own checks).
+
+MENU_SKIP = set("""book person people man woman boy girl baby child hand hands face eye eyes foot feet leg arm nose mouth ear tooth
+skull bone coffin gun pistol knife bomb cigarette syringe pill pills toilet poo zzz friends gust ears fist palms dollar runner
+notification muscle wings swords die tabs browser grave prison""".split())
+
+
+def menu(n=110, seed='', used=()):
+    """Up to n one-word names of ordinary things the set can draw, one name per picture. Only names a person chose: the
+    hand-written table, the hand drawings and the line drawings that were looked at on the contact sheet. The raw emoji
+    names are left out of the menu (the first list held "bald", "foggy", "gust", "khanda"); they still work in lookup().
+    The same seed gives the same list (a build can be replayed); different Shorts get different lists."""
+    import hashlib, random
+    cat = catalogue(); used = set(used)
+    names, seen = [], set()
+    for name, pic in cat.items():
+        if not pic or ' ' in name or len(name) < 3 or name in MENU_SKIP or name in AMBIG or pic in used or pic in seen: continue
+        if name in SYMBOLS or not name.isalpha() or not drawable(pic): continue
+        if not (name in CURATED or pic.startswith(('hand:', 'line:'))): continue
+        seen.add(pic); names.append(name)
+    rnd = random.Random(int(hashlib.sha256(str(seed).encode()).hexdigest()[:12], 16))
+    rnd.shuffle(names)
+    return sorted(names[:n])
+
+
+def floor_for(lines_in_room):
+    """Pictures a room needs: 3 of 4 (and of 5), 2 of 3, 1 of 2. A number box counts as a picture."""
+    return 3 if lines_in_room >= 4 else max(1, lines_in_room - 1)
+
+
+REWRITE_SYSTEM = ('You rewrite single sentences of a short whiteboard video so that an artist can draw each one. '
+                  'Keep what the sentence says and its place in the argument, keep the tone of the sentences around it, and keep it 8 to 12 words. '
+                  'Each rewritten sentence must NAME exactly one object from the list you are given, with that exact word, as a real physical object '
+                  'the idea is shown through (not "craving creates pain" but "craving is a cup with a hole in it"). '
+                  'Use a different object for each sentence, and never an object another sentence of the video already names. '
+                  'No numbers, no new facts, no new people, no question marks. '
+                  'Answer with JSON only: {"lines":[{"i":<sentence number>,"say":"<the new sentence>","word":"<the object word, copied from the list>"}]}')
+
+
+def _noun_use(word, say):
+    """Stricter than _verby, for a REWRITTEN line only: the object word must stand as a noun, that is right after an
+    article, a possessive, a number word or a describing word ("a single candle", "your phone", "an open window"), or be
+    a plural. "hammer out what you feel" has the word but not the object (found by the first test of repair)."""
+    ws = [_norm(x) for x in re.findall(r"[A-Za-z’']+", str(say or ''))]
+    for k, w in enumerate(ws):
+        if w != word: continue
+        if k > 0 and ws[k - 1] in ADJ: return True
+        if _singular(w) != w: return True
+    return False
+
+
+def _is_picture(it):
+    return isinstance(it, dict) and not it.get('_plain')
+
+
+def repair(script, ask=None, seed=''):
+    """Rewrite words-only lines of rooms under their picture floor (see the note above). ask(system, user) -> dict.
+    Changes nothing when ask is None, fails, or no rewrite passes the checks. Reports in quality.pictures.coverage."""
+    panels = script.get('panels') or []
+    rows = [(i, j, p, s) for i, p in enumerate(panels) for j, s in enumerate(p.get('sentences') or [])]
+    q = script.setdefault('quality', {}).setdefault('pictures', {})
+    rep = {'floors': [], 'asked': [], 'rewritten': [], 'refused': []}
+    q['coverage'] = rep
+    if not rows: return script
+    last = len(rows) - 1
+    want = []
+    for i, p in enumerate(panels):
+        sents = p.get('sentences') or []
+        have = sum(1 for s in sents if _is_picture(s.get('item')))
+        need = floor_for(len(sents))
+        rep['floors'].append({'room': i + 1, 'pictures': have, 'floor': need})
+        if have >= need: continue
+        cand = [n for n, (ri, _j, _p, s) in enumerate(rows) if ri == i and not _is_picture(s.get('item')) and n not in (0, last)]
+        want += cand[:need - have]
+    if not want or not ask: return script
+    used_pics = set()
+    used_words = set()
+    for (_i, _j, _p, s) in rows:
+        it = s.get('item') or {}
+        if it.get('kind') == 'icon':
+            nm = str(it.get('name') or '')
+            used_pics.add(nm if nm.startswith('emoji:') else nm if nm.startswith('line:') else 'hand:' + nm)
+        used_words |= {_singular(w) for w in _norm(s.get('say')).split()}
+    names = [m for m in menu(110, seed or script.get('title', ''), used_pics) if _singular(m) not in used_words]
+    user = ('Video title: %s\nAll sentences, for context:\n%s\n\nRewrite ONLY these sentence numbers: %s\nObjects you may use: %s'
+            % (script.get('title', ''), '\n'.join('%d. %s' % (n + 1, r[3].get('say', '')) for n, r in enumerate(rows)),
+               ', '.join(str(n + 1) for n in want), ', '.join(names)))
+    rep['asked'] = [n + 1 for n in want]
+    try:
+        got = ask(REWRITE_SYSTEM, user)
+        new = {int(e['i']): e for e in (got or {}).get('lines', []) if isinstance(e, dict) and str(e.get('i', '')).isdigit()}
+    except Exception as e:
+        rep['refused'].append('no answer: ' + str(e)[:80]); return script
+    Q = _Q()
+    taken = set(used_pics)
+    for n in want:
+        e = new.get(n + 1); i, j, p, s = rows[n]
+        old = str(s.get('say') or '')
+        if not e: rep['refused'].append('%d: no rewrite' % (n + 1)); continue
+        say, word = ' '.join(str(e.get('say') or '').split()), _norm(e.get('word'))
+        nw = len(re.findall(r"[A-Za-z’'-]+", say))
+        why = None
+        if not (6 <= nw <= 14): why = 'length %d words' % nw
+        elif re.search(r'\d', say) or '?' in say: why = 'a number or a question'
+        elif not word or not _in_line(word, say): why = 'the object word is not in the sentence'
+        elif word in Q.ABSTRACT or _verby(word, say) or not _noun_use(word, say): why = 'the word is used as a verb or names an idea'
+        else:
+            pic, name = lookup(word)
+            if not pic or not drawable(pic): why = 'no picture for "%s"' % word
+            elif _norm(name) in AMBIG or word in AMBIG: why = '"%s" has two meanings' % word
+            elif pic in taken: why = 'picture already used in this video'
+        if why:
+            rep['refused'].append('%d: %s' % (n + 1, why)); continue
+        if say[-1:] not in '.!': say += '.'
+        s['say_before_pictures'] = old
+        s['say'] = say
+        it = s.get('item')
+        if not isinstance(it, dict): it = {}; s['item'] = it
+        _picture(it, pic, word, thing=name, key='')
+        taken.add(pic)
+        rep['rewritten'].append({'line': n + 1, 'room': i + 1, 'was': old, 'now': say, 'draws': pic + ' "' + word + '"'})
+    q['pictures'] = sum(1 for r in rows if _is_picture(r[3].get('item')))
+    q['words'] = len(rows) - q['pictures']
+    rep['after'] = [{'room': i + 1, 'pictures': sum(1 for s in (p.get('sentences') or []) if _is_picture(s.get('item'))),
+                     'floor': floor_for(len(p.get('sentences') or []))} for i, p in enumerate(panels)]
+    return script
+

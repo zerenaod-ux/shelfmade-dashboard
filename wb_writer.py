@@ -205,6 +205,18 @@ def write_chapter(topic, out, i, llm, previous_say='', short=False):
                       '(a phone, a wheel, a coin, a ladder, a door, a candle), in its literal sense. So in EVERY panel at least 3 of the sentences must name such an object '
                       'that the idea is explained through (not "craving creates pain" but "craving is a cup with a hole in it"). Use a DIFFERENT object in each sentence. '
                       'Never use an object word only as a figure of speech for something else you cannot see.')
+            # 2026-12-22 7:30 AM CT, test build 51065809519: the lines did name things (a heater, a dark room, a quiet song, reins,
+            # a cliff) but 9 of 12 had no drawing in the set, so the board was mostly words. The writer now sees what CAN be drawn.
+            try:
+                import sys as _sy
+                _sy.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'systems', 'shelfmade', 'stations', 'script'))
+                import see as _see
+                _menu = _see.menu(90, seed=str(topic) + '|' + str(i))
+                if _menu:
+                    shape += (' The artist can draw these objects, so choose the objects for your sentences from this list wherever one fits '
+                              '(any other object may be shown as plain words only): ' + ', '.join(_menu) + '.')
+            except Exception as _me:
+                print('picture menu skipped:', str(_me)[:100], flush=True)
     else:
         shape = ('with 3 panels. Each panel has exactly 5 sentences (about 55-70 words) and EVERY sentence has an item (never null): '
                  'the pen draws what each sentence says, so there is never talking without drawing.')

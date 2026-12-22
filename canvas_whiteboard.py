@@ -320,8 +320,24 @@ def build_item(panel_idx, slot, it):
             _lo, _hi = 44, (545 if _ly >= 900 else W - 44)
             if it.get('_plain'):   # and they stay on their own side, so they never run under the picture in the other column
                 if _lx < W / 2: _hi = min(_hi, int(0.52 * W))
-                else: _lo = int(0.40 * W)
+                else: _lo = int(0.34 * W if _ly >= 900 else 0.40 * W)   # beside Pip the place is narrow: start a little further left (2026-12-22)
             _room = int(min(_hi - _lo, 0.55 * W if it.get('_plain') else MAXW))
+            if it.get('_plain'):
+                # 2026-12-22 7:45 AM CT, test build 51062118564 short1: "Glowing magnifying glass" beside Pip was shrunk to about
+                # half the size of the other words on the board. Now every plain-words line is written at ONE size (scale 1.6,
+                # close to what a two-word key was shrunk to before), and a line too long for its place goes on TWO lines
+                # (split at the space nearest the middle) before it is ever made smaller.
+                _t = str(it['text']).strip()
+                lay = text_layer(_t, 1.6, 3); h, w = lay.shape
+                if w > _room and ' ' in _t:
+                    _sp = [k for k, c_ in enumerate(_t) if c_ == ' ']
+                    _cut = min(_sp, key=lambda k: abs(k - len(_t) / 2))
+                    _a, _b = text_layer(_t[:_cut], 1.6, 3), text_layer(_t[_cut + 1:], 1.6, 3)
+                    _w2 = max(_a.shape[1], _b.shape[1]); _gap = 8
+                    lay = np.full((_a.shape[0] + _gap + _b.shape[0], _w2), 255, _a.dtype)
+                    lay[:_a.shape[0], (_w2 - _a.shape[1]) // 2:(_w2 - _a.shape[1]) // 2 + _a.shape[1]] = _a
+                    lay[_a.shape[0] + _gap:, (_w2 - _b.shape[1]) // 2:(_w2 - _b.shape[1]) // 2 + _b.shape[1]] = _b
+                    h, w = lay.shape
             if w > _room:
                 f = _room / w; lay = cv2.resize(lay, (_room, max(10, int(h * f))), interpolation=cv2.INTER_AREA); h, w = lay.shape
             _x0 = cx - _lx

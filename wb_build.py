@@ -340,6 +340,11 @@ def main(argv):
                     else:
                         import see
                         script = see.apply(script, lab_ask.make('see', 0.1, 3500), symbols=str(_pr.get('picture_symbols', 'on')).lower() != 'off')
+                        # 2026-12-22 coverage: a room under its picture floor gets its words-only lines rewritten once around a
+                        # drawable object (see.repair; rules.yml picture_coverage). Before the frame judge and before the voice.
+                        if str(_pr.get('picture_coverage', 'on')).lower() != 'off':
+                            script = see.repair(script, lab_ask.make('see-rewrite', 0.6, 1500), seed=str(script.get('topic') or script.get('title') or ''))
+                            print('COVERAGE', json.dumps(script['quality']['pictures'].get('coverage'), ensure_ascii=False), flush=True)
                         if str(_pr.get('frame_judge', 'on')).lower() != 'off':
                             _env = {k: os.environ.get(k) for k in ('WB_FAKE_VOICE', 'WB_HOOK_OPEN', 'WB_CREATIVE')}
                             _glob = (globals().get('GAP'), globals().get('VOICE0'))

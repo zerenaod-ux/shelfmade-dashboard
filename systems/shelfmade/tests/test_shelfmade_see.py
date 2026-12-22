@@ -224,3 +224,85 @@ def test_replay_of_the_14_round3_shorts_draws_no_wrong_picture():
 def test_replay_without_any_model_draws_no_wrong_picture():
     tot, _ = sm_see_replay.run('recorded', answers={}, show=False)
     assert tot['WRONG'] == 0 and tot['note'] == 0, tot
+
+
+# ---- coverage (2026-12-22, test build 51065809519: 9 of 12 lines of the James Short were words, with 0 wrong pictures) ----
+
+JAMES = ['Can a simple vision give James proof of real knowledge?',
+         'Picture standing in a quiet, dark room right now.',
+         'You suddenly feel the surprising warmth of a heater.',
+         'William James wrote about these hidden inner experiences.']
+
+
+def _james():
+    s = script('James: Are Visions Real Knowledge? ⚡', JAMES)
+    return see.apply(s, model([(None, None, None, 'real knowledge'), ('dark room', 'room', 'place', 'dark room'),
+                               ('heater', 'heater', 'device', 'warmth of a heater'), (None, None, None, 'inner experiences')]))
+
+
+def test_a_place_or_material_word_in_front_is_still_the_thing():
+    assert see.lookup('kitchen table') == ('hand:table', 'table')
+    assert see.lookup('a small pocket notebook')[0] == 'line:notebook'
+    assert see.lookup('trash bag') == (None, None) and see.lookup('light switch')[0] == 'hand:light_switch'
+
+
+def test_the_menu_is_drawable_one_word_names_and_the_same_for_the_same_seed():
+    m = see.menu(90, 'seed-a')
+    assert m == see.menu(90, 'seed-a') and m != see.menu(90, 'seed-b') and 60 <= len(m) <= 90
+    for name in m:
+        pic, _n = see.lookup(name)
+        assert pic and ' ' not in name and name not in see.MENU_SKIP and name not in see.AMBIG, name
+    assert not {'bald', 'foggy', 'gust', 'khanda', 'friends'} & set(see.menu(400, 'x'))
+
+
+def test_a_room_under_its_floor_gets_its_words_lines_rewritten_around_a_drawable_object():
+    s = _james()
+    assert sum(1 for it in items(s) if not it.get('_plain')) == 1            # only the opening book
+    asked = {}
+    def writer(system, user):
+        asked['user'] = user
+        return {'lines': [{'i': 2, 'say': 'Picture a single candle burning in a quiet room.', 'word': 'candle'},
+                          {'i': 3, 'say': 'A sudden warmth reaches you like an open window.', 'word': 'window'}]}
+    s = see.repair(s, writer, seed='t')
+    it = items(s)
+    assert it[1]['name'] == 'emoji:🕯️' and it[1]['label'] == 'Candle' and it[2]['name'] == 'emoji:🪟'
+    assert s['panels'][0]['sentences'][1]['say'].startswith('Picture a single candle')
+    assert s['panels'][0]['sentences'][1]['say_before_pictures'] == JAMES[1]
+    cov = s['quality']['pictures']['coverage']
+    assert cov['asked'] == [2, 3] and len(cov['rewritten']) == 2 and cov['after'][0]['pictures'] == 3
+    assert 'Rewrite ONLY these sentence numbers: 2, 3' in asked['user'] and 'Objects you may use: ' in asked['user']
+    assert 'book' not in asked['user'].split('Objects you may use: ')[1].split(', ')      # already drawn in this video
+
+
+def test_the_hook_and_the_last_line_are_never_rewritten_and_a_bad_rewrite_changes_nothing():
+    s = _james()
+    def writer(system, user):
+        return {'lines': [{'i': 1, 'say': 'A lamp shows James the truth.', 'word': 'lamp'},                 # the hook: not asked, ignored
+                          {'i': 2, 'say': 'Sit in a room and hammer out what you feel today.', 'word': 'hammer'},   # used as a verb
+                          {'i': 3, 'say': 'Warmth is like a heater.', 'word': 'heater'},                            # too short, and no picture
+                          {'i': 4, 'say': 'James kept a small lamp beside his private notes.', 'word': 'lamp'}]}    # the last line: not asked
+    before = [x['say'] for x in s['panels'][0]['sentences']]
+    s = see.repair(s, writer, seed='t')
+    assert [x['say'] for x in s['panels'][0]['sentences']] == before
+    cov = s['quality']['pictures']['coverage']
+    assert cov['asked'] == [2, 3] and cov['rewritten'] == [] and len(cov['refused']) == 2
+
+
+def test_a_picture_already_in_the_video_is_not_used_twice_by_a_rewrite_and_no_writer_means_no_change():
+    s = _james()
+    s = see.repair(s, lambda a, b: {'lines': [{'i': 2, 'say': 'Picture one candle burning in a quiet room tonight.', 'word': 'candle'},
+                                              {'i': 3, 'say': 'Another candle warms your cold hands right now.', 'word': 'candle'}]}, seed='t')
+    cov = s['quality']['pictures']['coverage']
+    assert len(cov['rewritten']) == 1 and 'already used' in cov['refused'][0]
+    s2 = _james(); before = json.dumps(s2['panels'])
+    assert json.dumps(see.repair(s2, None)['panels']) == before
+    def broken(a, b): raise RuntimeError('429')
+    assert json.dumps(see.repair(s2, broken)['panels']) == before
+
+
+def test_a_room_at_its_floor_is_left_alone():
+    s = script('T', ['A candle burns on the desk tonight.', 'A ladder leans on the old wall.', 'A key opens the small door.', 'Nothing here names a thing at all.'])
+    s = see.apply(s, model([('candle', 'candle', 'object', 'candle'), ('ladder', 'ladder', 'object', 'ladder'), ('key', 'key', 'object', 'key'), (None, None, None, 'thing')]))
+    called = []
+    s = see.repair(s, lambda a, b: called.append(1) or {'lines': []})
+    assert not called and s['quality']['pictures']['coverage']['asked'] == []

@@ -94,3 +94,4 @@ fallback_revoice: on
 pictures: words              # 2026-12-22 6:30 AM CT: still the old path while round 4 is proven on test builds (workflow input pictures=meaning). Flipped to meaning once two test Shorts in a row are 10/10.
 picture_symbols: on          # a line with no physical thing may show one of 12 fixed symbols (dove for peace, target for goal: see.py SYMBOLS); off = words only
 frame_judge: on              # stations/script/frame_judge.py: a vision model looks at the rendered board of each room and may only REMOVE a picture
+picture_coverage: on         # 2026-12-22: a room with fewer pictures than its floor (3 of 4 lines, 2 of 3) gets its words-only lines rewritten once around a drawable object (see.repair); off = the lines stay as written
