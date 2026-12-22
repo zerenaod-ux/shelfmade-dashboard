@@ -148,21 +148,21 @@
    "sound": "loud"
   },
   "ce-20261214-1826": {
-   "video": "R5Zn2BK3r3E",
+   "video": "We1EwF7hoFk",
    "due": "2026-12-25T18:30:00.000Z",
    "title": "Why a Heavy Door Never Slams Shut \u2699",
    "by": "youtube-api",
-   "swapped_from": "IshrGwc__ZM",
-   "voice": "bella",
+   "swapped_from": "R5Zn2BK3r3E",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-20261214-1840": {
-   "video": "bh5u-Sazt5k",
+   "video": "zw2oUr733QA",
    "due": "2026-12-25T22:30:00.000Z",
    "title": "Why a Water Tower Needs No Pump \u2699",
    "by": "youtube-api",
-   "swapped_from": "U5B2_M4CMTs",
-   "voice": "bella",
+   "swapped_from": "bh5u-Sazt5k",
+   "voice": "andrew",
    "sound": "loud"
   },
   "ce-20261216-1020-pressurecooker": {
@@ -381,5 +381,18 @@
    "parked_by": "api"
   }
  },
- "to_park": {}
+ "to_park": {
+  "R5Zn2BK3r3E": {
+   "tag": "ce-20261214-1826",
+   "title": "Why a Heavy Door Never Slams Shut \u2699",
+   "was_due": "2026-12-25T18:30:00.000Z",
+   "why": "replaced by We1EwF7hoFk (andrew voice, -14 LUFS file)"
+  },
+  "bh5u-Sazt5k": {
+   "tag": "ce-20261214-1840",
+   "title": "Why a Water Tower Needs No Pump \u2699",
+   "was_due": "2026-12-25T22:30:00.000Z",
+   "why": "replaced by zw2oUr733QA (andrew voice, -14 LUFS file)"
+  }
+ }
 }
