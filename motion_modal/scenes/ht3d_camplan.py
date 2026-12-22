@@ -1,0 +1,76 @@
+"""How It Ticks 3D camera plan, version 2 (2026-12-22). Pure numbers, no Blender import, so it can be tested anywhere.
+
+WHY (owner, 2026-12-22 5:50 AM CT, after reviewing garage door, differential and pull starter): "I miss the details of
+the 3D and the zoom in, zoom out clearly ... It should be always creative, and it should be always different."
+Until now every beat was three hard cuts (wide, a fixed closer shot, wide) and each shot drifted only a few centimetres.
+Nothing ever travelled IN to the part or back OUT to the whole machine, and every film moved the same way.
+
+Now, for every film that uses ht3d_build.move_cam:
+  * the KEY beat (the beat that names the part) has a real push-in on its middle shot and a real pull-back on its last
+  * the LAST beat ends on a pull-back to the whole machine
+  * every closer shot creeps in instead of sitting still
+  * each film has one VISUAL IDEA from IDEAS, and tools/ht3d_variety.py stops the same idea within 6 films
+Numbers are factors on what the scene's own shot gives: dist multiplies the camera's distance to the point it looks
+at, lens multiplies the lens. "Size on screen" = lens / distance.
+"""
+IDEAS = ('hero_orbit', 'macro_flyby', 'top_down', 'slow_motion', 'rack_focus', 'start_macro')   # done by the camera, for any scene
+SCENE_IDEAS = ('xray', 'cutaway', 'exploded', 'trace_line', 'scale_comparison')                # built inside a scene; the scene must really have it
+PUSH_MIN, PULL_MIN = 1.8, 1.4    # the gate's lines: the key push-in and the final pull-back, as size-on-screen ratios
+
+
+def ss(x):
+    x = max(0., min(1., x)); return x * x * (3 - 2 * x)
+
+
+def seed_of(topic):
+    return sum((i + 1) * ord(c) for i, c in enumerate(str(topic or 'x')))
+
+
+def factors(bi, n, si, cuts, v, u, key, idea, seed=0):
+    """One camera sample. bi = beat number of n, si = shot number inside the beat of `cuts`, v = how far through that
+    shot (0 to 1), u = how far through the beat, key = the key beat's number. Returns a dict of factors."""
+    f = {'dist': 1., 'lens': 1., 'orbit': 0., 'side': 0., 'top': 0., 'fstop': None}
+    sign = 1 if seed % 2 else -1
+    depth = (.80, .83, .86)[seed % 3]                 # how far the key push goes; differs a little from film to film
+    last = bi == n - 1
+    if si % 2 and cuts > 1: f['dist'] *= 1 - .10 * ss(v)            # every closer shot creeps in
+    if bi == key and cuts >= 3:
+        if si == 1:        # PUSH IN: starts at the wide shot's framing and travels in, past the old fixed close-up
+            f['dist'] = 1.39 + (depth - 1.39) * ss(v); f['lens'] = .80 + (1.06 - .80) * ss(v)
+        elif si == 2:      # PULL BACK: starts close on the part and travels out to the wide shot
+            f['dist'] = .62 + (1. - .62) * ss(v); f['lens'] = 1.30 + (1. - 1.30) * ss(v)
+    if last and si == cuts - 1:   # the film ends by pulling back to the whole machine, over its whole last shot
+        w = ss(v)
+        f['dist'] *= 1 + .60 * w; f['lens'] *= 1 - .06 * w
+    if idea == 'hero_orbit' and last: f['orbit'] = sign * 60. * ss((u - .25) / .75)
+    if idea == 'macro_flyby' and bi == key and si == 0:
+        f['dist'] *= .55; f['lens'] *= 1.15; f['side'] = sign * (-.30 + .60 * ss(v))
+    if idea == 'top_down' and bi == min(2, max(0, n - 2)) and si == 0: f['top'] = 1 - ss(v)   # starts looking straight down, tilts to the shot
+    if idea == 'rack_focus':
+        if bi == key: f['fstop'] = 2.0
+        elif si % 2: f['fstop'] = 3.5
+    if idea == 'start_macro' and bi == 0 and si == 0:
+        f['dist'] *= .40 + (1. - .40) * ss(v); f['lens'] *= 1.30 + (1. - 1.30) * ss(v)
+    return f
+
+
+def warp(t, t0, t1, idea):
+    """slow_motion: scene time inside the key beat's middle third runs at 40% speed, then catches up before the beat
+    ends, so the voice and every later beat stay in step. Any other idea: time is untouched."""
+    if idea != 'slow_motion' or t1 <= t0 or t <= t0 or t >= t1: return t
+    a, b = t0 + (t1 - t0) / 3., t0 + (t1 - t0) * 2. / 3.
+    if t <= a: return t
+    if t <= b: return a + (t - a) * .4
+    slow_end = a + (b - a) * .4
+    return slow_end + (t - b) * (t1 - slow_end) / (t1 - b)
+
+
+def size_ratio(key, n, cuts, idea, seed=0, steps=40):
+    """What the gate reads: (push-in ratio in the key beat, pull-back ratio at the end), from the factors alone."""
+    def size(bi, si, v, u):
+        f = factors(bi, n, si, cuts, v, u, key, idea, seed); base = (1.25 / .72) if (si % 2 and cuts > 1) else 1.
+        return base * f['lens'] / f['dist']
+    push = [size(key, 1, k / steps, (1 + k / steps) / cuts) for k in range(steps + 1)] if cuts >= 3 else [1.]
+    li = cuts - 1
+    pull = [size(n - 1, li, k / steps, (li + k / steps) / cuts) for k in range(steps + 1)]
+    return max(push) / min(push), max(pull) / min(pull)
