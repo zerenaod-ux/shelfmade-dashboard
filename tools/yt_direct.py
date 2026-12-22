@@ -488,6 +488,49 @@ def swap_louder(access, state, tags):
     print('SWAP DONE: %d replaced' % n)
 
 
+def remake(access, state, pairs):
+    """REMAKE (2026-12-22, owner voice 1:33 PM CT: the booked slot keeps the best version of the video).
+    pairs = [(post id, release tag)]: the release holds a REBUILT final.mp4 of the SAME story (doodles-sb-fix puts it there
+    as a loose file). For each booking still more than 20 minutes away: the rebuilt file goes up with the SAME title and
+    text into the SAME publish time; only when YouTube returns the new video is the old one moved to the holding date
+    (parked, private, NOT deleted). Safe to run twice (from_release = that release means done).
+    Not done here: the Instagram and TikTok copies (Buffer) keep the file they were booked with."""
+    import subprocess
+    done = state.setdefault('done', {}); parked = state.setdefault('parked', {})
+    ap = {i.get('id'): i for i in json.loads(APPROVED.read_text())['items'] if i.get('platform') == 'youtube'}
+    now = datetime.datetime.now(datetime.timezone.utc); stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    edge = (now + datetime.timedelta(minutes=20)).strftime('%Y-%m-%dT%H:%M:%S'); n = 0
+    for tag, rel in pairs:
+        rec = done.get(tag); item = ap.get(tag)
+        if not rec or (rec.get('due') or '') <= edge: print('  SKIP %s: not booked ahead here' % tag); continue
+        if rec.get('from_release') == rel: print('  KEEP %s: already the rebuild from %s (%s)' % (tag, rel, rec.get('video'))); continue
+        if not item: print('  SKIP %s: not on the approved list' % tag); continue
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run(['gh', 'release', 'download', rel, '-D', tmp, '-p', 'final.mp4'], capture_output=True, text=True)
+            f = Path(tmp) / 'final.mp4'
+            if r.returncode or not f.is_file(): print('  SKIP %s: release %s not readable %s' % (tag, rel, r.stderr[-200:])); continue
+            title = rec.get('title') or item['title']; desc = item.get('text') or title
+            if DESC_TAIL.split()[0].lower() not in desc.lower(): desc += DESC_TAIL
+            res = upload(access, f.resolve().as_uri(), title, desc, rec['due'])
+        if not res.get('id'): print('  FAILED %s: no new video returned, the old one stays' % tag); continue
+        oldvid = rec['video']
+        done[tag] = {'video': res['id'], 'due': rec['due'], 'title': title, 'by': 'youtube-api', 'from_release': rel,
+                     'lufs_before': LAST_LUFS[0], 'lufs_after': LAST_LUFS[1], 'replaces': oldvid, 'swapped_at': stamp}
+        key = '%s@%s' % (tag, oldvid)
+        parked[key] = dict(rec, was_due=rec.get('due'), parked_at=stamp, holding_publishAt=HOLD, hold_confirmed=False,
+                           why='%s: replaced by the rebuilt upload %s from release %s (pictures remade to match their lines)' % (stamp[:10], res['id'], rel))
+        parked[key].pop('due', None); STATE.write_text(json.dumps(state, indent=1) + '\n')
+        ok = _hold(access, oldvid); parked[key]['hold_confirmed'] = ok; STATE.write_text(json.dumps(state, indent=1) + '\n')
+        n += 1
+        print('  %s %s  new %s %r  old %s %s' % ('REMADE' if ok else 'REMADE BUT OLD ONE STILL ON ITS SLOT', tag, res['id'], title,
+              oldvid, 'parked' if ok else 'NOT parked'))
+    print('REMAKE DONE: %d replaced' % n)
+
+
+def _pairs(v):
+    return [tuple(y.strip() for y in x.split('=', 1)) for x in v.split(',') if '=' in x]
+
+
 def revoice(access, state, pairs):
     """REVOICE (2026-12-20, owner 1:51 PM CT: ShelfMade back to the Andrew voice, "even the ones scheduled").
     pairs = [(post id, release tag)]: the release holds a NEW build of the same book idea in the Andrew voice (a booked
@@ -648,6 +691,8 @@ def main():
         covers(token(), state, os.environ['COVERS']); return
     if os.environ.get('RETITLE', '').strip():
         retitle(token(), state, [x for x in os.environ['RETITLE'].split('|') if x.strip()]); return
+    if os.environ.get('REMAKE', '').strip():
+        remake(token(), state, _pairs(os.environ['REMAKE'])); return
     if os.environ.get('REVOICE', '').strip():
         revoice(token(), state, [tuple(y.strip() for y in x.split('=', 1)) for x in os.environ['REVOICE'].split(',') if '=' in x]); return
     if os.environ.get('SWAP', '').strip():
