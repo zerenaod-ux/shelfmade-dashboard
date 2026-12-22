@@ -5,11 +5,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ht3d_build import *  # noqa: F401,F403
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
-studio(sc, floor=(.2, .32, .15), back=(.05, .06, .07), size=.8, power=1.)
-COVER = xray('cover', (.9, .3, .2), .16); STEEL = brushed('steel', (.72, .72, .75), .22)
+# 2026-12-22 remake: the first film measured brightness 90 (target 115), a brown-red see-through cover over a red deck
+# on a green floor: muddy, and the parts inside were hard to see. Now a clear, lightly blue cover, a yellow mower deck
+# and a dark blue-grey floor, so the rope, spring and pawls inside are what the eye lands on.
+# The old colours: floor (.2, .32, .15), cover (.9, .3, .2) at .16, deck (.75, .1, .08).
+studio(sc, floor=(.10, .12, .16), back=(.05, .06, .07), size=.8, power=1.)
+COVER = xray('cover', (.80, .90, 1.), .14); STEEL = brushed('steel', (.72, .72, .75), .22)
 PUL = xray('pulley', (.25, .25, .3), .4); ROPE = mat('rope', (.95, .85, .2), .7); SPRM = mat('spring', (.35, .35, .38), .3, .9)
 ENG = mat('engine', (.15, .15, .17), .4, .5, coat=.3); PAWL = mat('pawl', (1., .6, .1), .3, .5, emit=2.); GRIP = mat('grip', (.05, .05, .05), .5)
-box('deck', (0, .1, .02), (.6, .4, .04), mat('deck', (.75, .1, .08), .35, .5, coat=.6), .01, 0)
+box('deck', (0, .1, .02), (.6, .4, .04), mat('deck', (.95, .70, .06), .35, .3, coat=.7), .01, 0)
 
 C = Vector((0, 0, .16))
 box('engine_block', (0, .1, .1), (.2, .12, .14), ENG, .01, 0)

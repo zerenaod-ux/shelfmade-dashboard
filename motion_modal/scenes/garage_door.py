@@ -5,10 +5,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ht3d_build import *  # noqa: F401,F403
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
-studio(sc, floor=(.35, .35, .36), back=(.08, .09, .1), size=4., power=1.)
-WALL = mat('wall', (.8, .78, .74), .85, bump=.2); DOOR = mat('door', (.92, .92, .94), .35, .1, coat=.6)
+# 2026-12-22 remake (owner: brightness and picture "not impressive"; the first film measured saturation 9 of 255: a white
+# door on a cream wall over a grey floor). New colours: a deep blue wall, a red lacquered door, a dark polished floor
+# and a brass-coloured spring, so the spring (the part the film is about) is the brightest thing in the frame.
+# The old colours: wall (.8, .78, .74), door (.92, .92, .94), floor (.35, .35, .36), spring (.06, .06, .07).
+studio(sc, floor=(.10, .11, .13), back=(.04, .11, .26), size=4., power=1.)
+WALL = mat('wall', (.07, .17, .30), .8, bump=.2); DOOR = mat('door', (.78, .13, .07), .3, .1, coat=.8)
 STEEL = brushed('steel', (.7, .7, .72), .25); BLACK = mat('black', (.05, .05, .05), .4)
-SPRM = mat('spring_black', (.06, .06, .07), .3, .8, coat=.5); RED = mat('red', (1., .2, .1), .4, emit=2.); GRN = mat('green', (.2, 1., .35), .4, emit=2.)
+SPRM = mat('spring_brass', (.95, .68, .22), .28, 1., coat=.4); RED = mat('red', (1., .2, .1), .4, emit=2.); GRN = mat('green', (.2, 1., .35), .4, emit=2.)
 OUT = mat('outside', (.6, .78, 1.), .5, emit=1.5)
 W, H = 2.4, 2.12                                  # door opening
 box('wall_l', (-W / 2 - .5, -.06, 1.4), (1., .12, 2.8), WALL, .01, 0); box('wall_r', (W / 2 + .5, -.06, 1.4), (1., .12, 2.8), WALL, .01, 0)
