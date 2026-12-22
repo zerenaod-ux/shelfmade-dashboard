@@ -20,3 +20,5 @@
 {"at": "2026-12-22T14:40Z", "kind": "rerun", "workflow": "sys-shelfmade-status", "run": 51084826762, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-22T15:01Z", "kind": "doctor", "workflow": "sys-shelfmade-status", "run": 51084826762, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-22T15:25Z", "kind": "rerun", "workflow": "sys-shelfmade-status", "run": 51090065051, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-22T15:47Z", "kind": "stuck", "workflow": "ht3d-film-cpu differential", "run": 51060404526, "what": "running 184 min, normal is at most 180: cancelled, re-run next pass (ok)"}
+{"at": "2026-12-22T15:47Z", "kind": "doctor", "workflow": "sys-shelfmade-status", "run": 51090065051, "what": "failed again after the re-run: doctor started (ok)"}
