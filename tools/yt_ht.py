@@ -91,7 +91,7 @@ def fix_openings(access, state, vids):
 
 
 def upload(access, url, title, publish_at=None, description=None, tag=None):
-    url = newer_file(tag, url) if tag else url
+    old_url, url = url, (newer_file(tag, url) if tag else url)
     _cap().check('howitticks')   # 2026-12-20: CapReached at the daily cap; main() ends green, the rest waits for tomorrow
     status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}
     meta = {'snippet': {'title': title[:100], 'description': description or (title + DESC), 'categoryId': '27', 'defaultLanguage': 'en'},
@@ -114,12 +114,13 @@ def upload(access, url, title, publish_at=None, description=None, tag=None):
             name = url.split('/videos/', 1)[1]
             tries += ['https://zerenaod-ux.github.io/content-engine/videos/' + name,
                       'https://raw.githubusercontent.com/zerenaod-ux/content-engine/gh-pages/videos/' + name]
+        if old_url != url: tries.append(old_url)      # the newer render could not be read: post the file we had, never stop
         for k, u in enumerate(tries):
             try:
                 with http(u, headers={'User-Agent': 'ht-yt'}, timeout=600) as r, p.open('wb') as f: f.write(r.read())
                 if k: print('VIDEO from fallback', u, flush=True)
                 break
-            except RuntimeError as e:
+            except (RuntimeError, OSError) as e:
                 if k == len(tries) - 1: raise
                 print('VIDEO fetch failed, trying the next address:', str(e)[:120], flush=True)
         # 2026-12-22 OPENING RULE (tools/ht3d_opening.py, owner's yes 5:21 PM CT): the machine is big and clear in frame 1. Shorts only.
