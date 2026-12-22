@@ -6,22 +6,21 @@
   "scene-factory": 1,
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "ht-yt": 1
+  "ht-yt": 2,
+  "yt-mindlore-shorts": 1,
+  "ht-learn": 1
  },
- "pending": [],
+ "pending": [
+  {
+   "wf": "yt-mindlore-shorts",
+   "commit": "3e5c625651db89c18b9da391ac8ef241fbc04fc1",
+   "what": "rolled back dee8b0b \"Quota wiring notes: clock-read time (9:40 PM CT, not 9:50)\" (flywheel.py, playlists.py, systems/shared/test_yt_quota.py, systems/shared/yt_quota.py, tests/test_quota_wiring.py, tools/yt_direct.py, tools/yt_ht.py, tools/yt_rules_audit.py, yt_publish.py)",
+   "at": "2026-12-22T06:50:12Z",
+   "ts": 1797922195.887256,
+   "log": "     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5887041Z   File \"/home/runner/work/shelfmade-dashboard/shelfmade-dashboard/tools/yt_direct.py\", line 74, in http\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5887629Z     raise RuntimeError('HTTP %s %s' % (e.code, e.read(400).decode('utf-8', 'replace')))\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5887966Z RuntimeError: HTTP 403 {\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5888160Z   \"error\": {\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5888336Z     \"code\": 403,\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5888790Z     \"message\": \"The request cannot be completed because you have exceeded your \\u003ca href=\\\"/youtube/data/getting-started#quota\\\"\\u003equota\\u003c/a\\u003e.\",\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5889274Z     \"errors\": [\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5889453Z       {\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5889886Z         \"message\": \"The request cannot be completed because you have exceeded your \\u003ca href=\\\"/youtube/data/getting-started#quota\\\"\\u003equota\\u003c/a\\u003e.\",\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5890578Z         \"domain\": \"y\nbook\tRun python3 tools/yt_direct.py\t2026-12-22T06:28:12.5984681Z ##[error]Process completed with exit code 1."
+  }
+ ],
  "log": [
-  {
-   "t": "12-11 00:55Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
-  {
-   "t": "12-11 03:02Z",
-   "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-11 08:31Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
   {
    "t": "12-12 01:02Z",
    "msg": "publisher-mindlore: no safe automatic fix found"
@@ -249,9 +248,21 @@
   {
    "t": "12-22 03:17Z",
    "msg": "ht-yt: no safe automatic fix found"
+  },
+  {
+   "t": "12-22 06:50Z",
+   "msg": "yt-mindlore-shorts: rolled back dee8b0b \"Quota wiring notes: clock-read time (9:40 PM CT, not 9:50)\" (flywheel.py, playlists.py, systems/shared/test_yt_quota.py, systems/shared/yt_quota.py, tests/test_quota_wiring.py, tools/yt_direct.py, tools/yt_ht.py, tools/yt_rules_audit.py, yt_publish.py) -> re-run started"
+  },
+  {
+   "t": "12-22 06:50Z",
+   "msg": "ht-learn: no safe automatic fix found"
+  },
+  {
+   "t": "12-22 06:51Z",
+   "msg": "ht-yt: no safe automatic fix found"
   }
  ],
- "at": "2026-12-22T03:17:44Z",
+ "at": "2026-12-22T06:51:31Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -261,6 +272,9 @@
   },
   {
    "sha": "05186b486d6e9538596caee206cef6bd812d8e29"
+  },
+  {
+   "sha": "dee8b0b22590bb703f595dad7d4d22a5367e02d7"
   }
  ],
  "seen": {
@@ -271,11 +285,13 @@
   "sys-mindlore-status": 50784299592,
   "care-drill": 50870422600,
   "playlists": 50915721310,
-  "ht-learn": 50958295609
+  "ht-learn": 50958295609,
+  "yt-mindlore-shorts": 50987127372
  },
  "fails": {
   "care-drill": 1,
   "ht-learn": 1,
-  "ht-yt": 1
+  "ht-yt": 1,
+  "yt-mindlore-shorts": 1
  }
 }
