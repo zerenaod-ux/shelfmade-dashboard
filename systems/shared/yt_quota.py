@@ -1,4 +1,4 @@
-"""YouTube Data API daily budget, shared by every job that writes to YouTube (2026-12-21 9:40 PM CT).
+"""YouTube Data API daily budget, shared by every job that writes to YouTube (2026-12-21 9:10 PM CT).
 
 WHY: on 2026-12-21 the project's daily YouTube quota ran out between 22:26 and 22:34 UTC (first failure: playlists run
 50915721310). Counted from the run logs of that quota day, the AI disclosure labelling (tools/yt_rules_audit.py, new that
