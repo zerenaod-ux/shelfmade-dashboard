@@ -56,7 +56,8 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f',
          # round 3, run 51025544329 (2026-12-22): 'tough moves on the board' drew a film CLAPPER BOARD
          'board': '\u265F\ufe0f', 'chessboard': '\u265F\ufe0f', 'chess': '\u265F\ufe0f',
-         'wing': '\U0001F54A\ufe0f', 'wings': '\U0001F54A\ufe0f'}   # run 51034215346: 'cage into wings' is a bird, not money with wings
+         'wing': '\U0001F54A\ufe0f', 'wings': '\U0001F54A\ufe0f',
+         'lens': '\U0001F50D', 'lenses': '\U0001F50D', 'magnifier': '\U0001F50D', 'magnifying': '\U0001F50D'}   # run 51034215346: 'cage into wings' is a bird, not money with wings
 # Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
 # never a picture for that word.
 NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5', '\U0001F198'}   # + SOS button for 'helps' (run 50885571450)
@@ -304,7 +305,9 @@ def _ok(word, vocab, used, abstract):
 
 STEM_ALIAS = {'tool': '🔧', 'tools': '🔧', 'jail': '⛓️', 'lightbulb': '💡', 'lightbulbs': '💡', 'lightning': '⚡',
               # round 3, run 51037569285: 'a small, dim flashlight' kept a RUNNER (for 'act'); a sunset kept a name note
-              'flashlight': '🔦', 'flashlights': '🔦', 'torch': '🔦', 'sunset': '🌇', 'sunsets': '🌇', 'sunrise': '🌅'}
+              'flashlight': '🔦', 'flashlights': '🔦', 'torch': '🔦', 'sunset': '🌇', 'sunsets': '🌇', 'sunrise': '🌅',
+              # run 51041233435: 'a clear glass magnifying lens' drew a GLASS OF MILK
+              'lens': '🔍', 'lenses': '🔍', 'magnifier': '🔍'}
 
 
 def _lookup(w, vocab):
@@ -583,6 +586,9 @@ def named_first(script, done):
         room_used = {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots if x[0] == i}
         for w in reversed(lab):
             if w in WEAK_LABEL or w.endswith('ly'): continue   # round 3 (run 51030126610): a note 'Down' became a THUMBS DOWN
+            # run 51041233435: a clock labelled 'check' under "Check in with yourself" became a CHECK MARK. A label word the
+            # line uses as its verb names no object.
+            if _verb_like(w, s.get('say') or ''): continue
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
             if not ch and w not in Q.ABSTRACT:   # 2026-12-21: 'Doorway' -> door; never a picture the Short already shows (two stars in run 50850750868)
                 c2 = _lookup(w, vocab)
@@ -640,6 +646,14 @@ def dedupe(script, done):
             pick = _other(s0.get('say') or '')
             if pick: target = (i0, s0, it0); seen[pid] = k
         if not pick:
+            # run 51041233435: two backpacks ('extra weight', 'one bag of clutter'); the renderer turns a second copy into a
+            # sticky note ("Bag"). With nothing else to draw, the later copy takes another picture of the SAME family (a
+            # shopping bag for the second bag), which the renderer draws as a picture.
+            exact = {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots}
+            alt = next((m for f in FAMILY if pid in f for m in sorted(f) if m not in exact and not _weak_pic(m)), None)
+            if alt and _emoji_of(it):
+                done.append({'room': i + 1, 'why': 'repeat: another picture of the same kind', 'was': pid, 'now': alt})
+                _set(it, alt, it.get('label') or '', s.get('say') or ''); continue
             done.append({'room': i + 1, 'why': 'repeat kept: nothing else drawable in its line', 'picture': pid}); continue
         _np = _FAM.get(pick[1].replace('\ufe0f', ''), pick[1].replace('\ufe0f', '')); used.add(_np); seen[_np] = k
         done.append({'room': target[0] + 1, 'why': 'repeat', 'was': pid, 'now': pick[1], 'label': pick[0]})

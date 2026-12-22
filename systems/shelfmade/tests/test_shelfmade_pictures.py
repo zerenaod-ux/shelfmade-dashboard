@@ -380,3 +380,24 @@ def test_a_note_with_only_the_author_name_is_drawn():
     assert it[0]['kind'] == 'icon' and it[0]['name'].replace('\ufe0f', '') == 'emoji:🌇'
     assert it[1]['kind'] == 'icon' and it[1]['name'] == 'emoji:' + P.PERSON and it[1]['label'] == 'Coleridge'
     assert seen.get('hint') and it[2]['name'].replace('\ufe0f', '') == 'emoji:🔦'
+
+
+def test_a_verb_label_names_no_object_and_a_lens_is_not_a_glass_of_milk():
+    """Run 51041233435: a clock labelled 'check' became a CHECK MARK; 'a clear glass magnifying lens' drew a glass of milk."""
+    sh = {'title': 'Marden: One Goal', 'panels': [{'title': 'The Lens Room', 'sentences': [
+        {'say': 'Check in with yourself every time your wandering mind drifts.', 'item': {'kind': 'icon', 'name': 'clock', 'label': 'check', 'anchor': 'drifts'}},
+        {'say': 'Picture sunlight passing clean through a clear glass magnifying lens.', 'item': {'kind': 'text', 'text': 'Lens', 'anchor': 'lens'}}]}]}
+    s = P.apply(sh, ask=None)
+    it = _items(s)
+    assert it[0]['name'] == 'clock'
+    assert it[1]['kind'] == 'icon' and it[1]['name'].replace('\ufe0f', '') == 'emoji:🔍'
+
+
+def test_a_second_bag_takes_another_bag_not_a_sticky_note():
+    """Run 51041233435: two backpacks; the renderer drew the second as a sticky note 'Bag'."""
+    sh = {'title': 'Thoreau: Less', 'panels': [{'title': 'The Overloaded Phone', 'sentences': [
+        {'say': 'He found true freedom by dropping every extra weight.', 'item': {'kind': 'icon', 'name': 'emoji:🎒', 'label': 'Weight', 'anchor': 'weight'}},
+        {'say': 'Throw away one bag of unused clutter right now.', 'item': {'kind': 'icon', 'name': 'emoji:🎒', 'label': 'Bag', 'anchor': 'bag'}}]}]}
+    s = P.apply(sh, ask=None)
+    a, b = [i['name'].replace('\ufe0f', '') for i in _items(s)]
+    assert a != b and all(n.startswith('emoji:') for n in (a, b))
