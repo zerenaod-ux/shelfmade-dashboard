@@ -29,6 +29,8 @@ on:
       # 2026-12-20 10:20 PM CT: added (ShelfMade had it, Doodles did not) to correct broken booked titles, first use gh723 and gh707.
       # 2026-12-22: replace a booked Short with a rebuilt file of the same story (doodles-sb-fix release), same slot, old one parked.
       remake: {description: 'gh749-dd-youtube=<doodles-sbfix release tag>,... : put the rebuilt final.mp4 in the same slot (old upload parked, nothing deleted)', default: ''}
+      # 2026-12-22: put a better cut of the same story into a booked slot, on YouTube, Instagram and TikTok; the old video stays, private
+      replace: {description: 'gh749-dd=<release tag with final.mp4 and POST_THIS.txt>', default: ''}
       retitle: {description: 'correct a booked title on YouTube: gh723-dd=New Title (several: split with |; the Leo and Mia series name is added automatically). Read back from YouTube', default: ''}
 permissions: {contents: write}
 concurrency: {group: yt-doodles-shorts, cancel-in-progress: false}
@@ -60,9 +62,12 @@ jobs:
           # 2026-12-20 10:50 PM CT: a retitle also fixes Instagram and TikTok (systems/shared/buffer_retitle.py)
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN_DOODLES }}
           VERIFY: ${{ inputs.verify || '0' }}
+          REPLACE: ${{ inputs.replace || '' }}
+          GH_TOKEN: ${{ github.token }}
+          CLOUDINARY_JSON_DOODLES: ${{ secrets.CLOUDINARY_JSON_DOODLES }}
           BRAND: doodles
         # 2026-12-20 10:30 PM CT: own lane step 3, the job calls the Doodles publish station (shared booker unchanged, BRAND forced doodles).
-        run: python3 systems/doodles/stations/publish/book.py
+        run: if [ -n "$REPLACE" ]; then python3 systems/doodles/stations/publish/replace.py; else python3 systems/doodles/stations/publish/book.py; fi
       - name: Save state
         if: always()
         run: |

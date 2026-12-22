@@ -23,7 +23,8 @@ from pathlib import Path
 ASK = ("You check pictures for a short cartoon story. Narrator line at this moment: {say!r}. The picture was meant to show: "
        "{act!r}. Look at the picture. Does it clearly show the KEY point of the narrator line and of the intended picture: who "
        "does what, WHO HOLDS the important prop, the KIND and colour of the important object (for example a plain glazed donut "
-       "versus a pink sprinkle one, a pink box versus a brown one), and the emotion? Ignore background details and clothes. "
+       "versus a pink sprinkle one, a pink box versus a brown one), and the emotion? Ignore background details. "
+       "{cast}"
        "Fail if the key point is missing, if the prop is in the wrong person's hands, or if the object is the wrong kind or "
        "colour (for example the line says he picked the plain one but he holds a chocolate or pink one). "
        "Fail if the narrator line names a specific object to look at (for example 'the pink one', 'the spider') and that "
@@ -47,6 +48,19 @@ def remake_prompt(prompt, act, missing):
     return (prompt + ' MOST IMPORTANT, it must be clearly visible: %s. (Last try was wrong: %s.) Do not swap what Leo and '
             'Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.'
             % (clean(act), clean(missing)))
+
+
+# 2026-12-22 (spider Short 20261222-f9cf, run 51150929232, my frame review): "Mia climbed the sofa." passed with LEO standing on
+# the sofa in MIA's green sweater, because the question said to ignore clothes. The checker is now told who is who.
+CAST = ['']
+
+
+def set_cast(story):
+    leo, mia = str(story.get('leo') or '').strip(), str(story.get('mia') or '').strip()
+    CAST[0] = '' if not (leo and mia) else (
+        'Leo is the man with curly hair and wears %s. Mia is the woman with a straight dark bob and wears %s. Fail if the WRONG one '
+        'of them does the action in the narrator line, if either wears the other one\'s clothes, or if there is an extra person, head or '
+        'limb. A close-up with nobody in it is fine. ' % (leo, mia))
 
 
 def _jpeg(path, side=640):
@@ -79,7 +93,7 @@ def ask(path, say, act, _sleep=time.sleep, _now=time.time):
     if not keys: return {'ok': True, 'missing': '', 'skipped': 'no GEMINI_API_KEY'}
     if not _t0: _t0.append(_now())
     body = json.dumps({'contents': [{'role': 'user', 'parts': [{'inline_data': {'mime_type': 'image/jpeg', 'data': _jpeg(path)}},
-                                                                  {'text': ASK.format(say=say, act=act)}]}],
+                                                                  {'text': ASK.format(say=say, act=act, cast=CAST[0])}]}],
                        'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
     last = ''
     for _round in range(4):
@@ -124,7 +138,7 @@ def acts(story):
 
 
 def check(story_p, stills, report_p):
-    story = json.loads(Path(story_p).read_text()); rep = {}
+    story = json.loads(Path(story_p).read_text()); rep = {}; set_cast(story)
     for still, a in acts(story).items():
         p = Path(stills) / f'{still}.png'
         if not p.is_file(): continue
@@ -280,7 +294,7 @@ def candidates(name, new_dir):
 
 def pick(story_p, stills, report_p, new_dir):
     story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text())
-    order = picture_order(story)
+    order = picture_order(story); set_cast(story)
     fixed = {}
     for still, r in rep.items():
         if r['ok']: continue
@@ -308,12 +322,56 @@ def pick(story_p, stills, report_p, new_dir):
         for x in story['shots']:
             if x['still'] == still: x['still'] = prev
         reused[still] = prev
+    # 2026-12-22: a close-up has no faces, so the camera keeps the whole object in view (make.py FULL), also where a line reuses it
+    for x in story['shots']:
+        if fixed.get(x['still'], '').startswith('remade as a close-up'): x['frame'] = 'full'
     for k, v in rep.items():
         v['final'] = fixed.get(k) or (('reused ' + reused[k]) if k in reused else ('not checked' if v.get('skipped') else 'ok'))
     Path(story_p).write_text(json.dumps(story, indent=1))
+    rewrite(story_p, stills, report_p, story, rep)
     Path(report_p).write_text(json.dumps(rep, indent=1))
     print('PICTURE FIX:', {**fixed, **{k: 'fell back to ' + v for k, v in reused.items()}})
     summary(story, rep)
+
+
+# 2026-12-22 (owner, voice 4:25 PM CT: did you fix it by hand, or will the system handle the next ones?). When no picture could be
+# made for a line, the line used to be spoken over its neighbour's picture. By hand I did what an editor does: pick a picture
+# that exists and change the few words so they fit ("Mia climbed the sofa." became "Mia grabbed the pillow. For protection.").
+# Now the system does the same, and the new line must pass the same picture check, or the old line and fallback stay.
+REWRITE_ASK = ("You edit a short, funny cartoon story told by a narrator. There is no picture for line {n}: {say!r}. The whole story, line by "
+               "line:\n{lines}\nPictures that exist (id = what it shows):\n{pics}\nChoose ONE picture and write a replacement for line {n} "
+               "that is TRUE for that picture, keeps the story and the joke working with the lines before and after it, is at most 9 "
+               "words, in the same simple style, and repeats no other line. Prefer a picture that is not used right before or after "
+               "line {n}. If nothing works, answer none. Answer JSON only: {{\"still\": \"id or none\", \"say\": \"the new line\"}}")
+
+
+def rewrite(story_p, stills, report_p, story=None, rep=None):
+    """Give each line that reuses a neighbour's picture a picture of its own and words that fit it. Returns what changed.
+    Never the first shot (the hook) and never the last line (the punchline)."""
+    own = story is None
+    if own: story = json.loads(Path(story_p).read_text()); rep = json.loads(Path(report_p).read_text()); set_cast(story)
+    good = {k: v for k, v in rep.items() if (v.get('final') == 'ok' or str(v.get('final', '')).startswith('remade')) and not v.get('skipped')}
+    shots = story['shots']; done = {}
+    for k, r in rep.items():
+        if not str(r.get('final', '')).startswith('reused'): continue
+        i = next((n for n, x in enumerate(shots) if x['say'] == r['say']), 0)
+        if i == 0 or i == len(shots) - 1: continue
+        try:
+            t = ask_text(REWRITE_ASK.format(n=i + 1, say=r['say'], lines='\n'.join('%d. %s' % (n + 1, x['say']) for n, x in enumerate(shots)),
+                                            pics='\n'.join('%s = %s' % (g, v.get('insert') if 'close-up' in str(v['final']) else v.get('act')) for g, v in good.items())))
+            j = json.loads(re.search(r'\{.*\}', t, re.S).group(0)); st, say = str(j.get('still', '')).strip(), str(j.get('say', '')).strip()
+        except Exception: continue
+        if st not in good or not 2 <= len(say.split()) <= 11 or say.lower() in [x['say'].lower() for x in shots]: continue
+        if st in (shots[i - 1]['still'], shots[i + 1]['still']): continue
+        g = good[st]; v = ask(Path(stills) / (st + '.png'), say, g.get('insert') if 'close-up' in str(g['final']) else g.get('act'))
+        if not v['ok'] or v.get('skipped'): continue
+        x = shots[i]; x['say_before'] = x['say']; x['say'] = say; x['still'] = st; x.pop('frame', None)
+        if 'close-up' in str(g['final']): x['frame'] = 'full'
+        r['final'] = 'rewritten to fit %s' % st; r['say_new'] = say; done[k] = (r['say'], say, st)
+        print('LINE REWRITTEN: %r -> %r (picture %s)' % done[k], flush=True)
+    if own:
+        Path(story_p).write_text(json.dumps(story, indent=1)); Path(report_p).write_text(json.dumps(rep, indent=1)); summary(story, rep)
+    return done
 
 
 ENDING_SHOTS = 5     # the last pictures carry the twist, the punchline and the opening flash-forward
@@ -332,6 +390,8 @@ def summary(story, rep):
         ('; ENDING reused: ' + ' '.join(end)) if end else '', ('; not checked: %d' % len(unc)) if unc else '')
     ins = [k for k in rem if 'close-up' in str(rep[k].get('final'))]
     if ins: line += '; %d of the remade are close-ups of the object with nobody in it: %s' % (len(ins), ' '.join(ins))
+    rew = [k for k, v in rep.items() if str(v.get('final', '')).startswith('rewritten')]
+    if rew: line += '; %d lines rewritten to fit a picture that exists: %s' % (len(rew), ' '.join(rew))
     print(line, flush=True)
     return {'line': line, 'ok': len(ok), 'remade': len(rem), 'reused': reu, 'ending_reused': end, 'not_checked': len(unc)}
 
@@ -346,6 +406,8 @@ def reset(story_p):
     says = [str(x.get('say', '')).strip() for x in rs]
     n = 0
     for x in story['shots']:
+        x.pop('frame', None) if x.get('frame') == 'full' else None
+        if x.get('say_before'): x['say'] = x.pop('say_before')       # undo a rewritten line, it is judged again
         if x['say'] in says:
             w = own[says.index(x['say'])]
             if x['still'] != w: x['still'] = w; n += 1
@@ -363,4 +425,4 @@ def reset(story_p):
 if __name__ == '__main__':
     a = sys.argv[1:]
     {'check': lambda: check(*a[1:4]), 'jobs': lambda: jobs(*a[1:6]), 'pick': lambda: pick(*a[1:5]), 'sources': lambda: sources(*a[1:3]),
-     'reset': lambda: reset(a[1])}[a[0]]()
+     'reset': lambda: reset(a[1]), 'rewrite': lambda: rewrite(*a[1:4])}[a[0]]()

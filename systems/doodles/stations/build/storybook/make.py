@@ -140,6 +140,11 @@ def framing(kind, fl, fr):
         span = abs(fr[0] - fl[0]) + (fl[2] + fr[2]) / 2
         z = min(1.7, max(1.1, 0.86 * W / span))
         return z, (fl[0] + fr[0]) / 2, (fl[1] + fr[1]) / 2 + 0.16 * H / z
+    # FULL (2026-12-22): a close-up of an object has no faces, so aiming at faces zoomed past the object (spider Short
+    # 20261222-f9cf: the spider and the ladybug were cut off at the edge). 'full' keeps the whole picture in view. A shot may
+    # also name its own spot: "frame": [zoom, x, y] with x and y as 0..1 of the picture, for a small prop at the edge.
+    if kind == 'full': return 1.05, W / 2, H / 2
+    if isinstance(kind, (list, tuple)): return float(kind[0]), kind[1] * W, kind[2] * H
     return 1.06, W / 2, (fl[1] + fr[1]) / 2 + 0.30 * H / 1.06
 
 
@@ -161,7 +166,9 @@ def beats(shots, face_of):
     for i, s in enumerate(shots):
         d = s['t1'] - s['t0']; n = max(1, math.ceil(d / BEAT - 1e-6))
         order = HINT.get(s.get('cam', 'push'), HINT['push'])
-        if s.get('frame'): order = [s['frame']] + [o for o in order if o != s['frame']]
+        if s.get('frame') == 'full': order = ['full']                    # nobody in the picture: never cut to a face
+        elif isinstance(s.get('frame'), list): order = [s['frame']] if not isinstance(s['frame'][0], (list, str)) else list(s['frame'])
+        elif s.get('frame'): order = [s['frame']] + [o for o in order if o != s['frame']]
         if order[0] == prev and n == 1 and len(order) > 1 and s['still'] == shots[i - 1]['still']: order = order[1:] + order[:1]
         fl, fr = face_of[s['still']]
         for k in range(n):

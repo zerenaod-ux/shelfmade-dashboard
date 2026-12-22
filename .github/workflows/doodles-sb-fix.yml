@@ -6,11 +6,34 @@ on:
     inputs:
       sb_id: {description: 'story id, e.g. 20261215-a11e', required: true}
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
+      recheck: {description: 'a doodles-sbfix-... release: ask the picture check again and try the line rewrite on it, no Kaggle, no video (minutes)', default: ''}
 permissions:
   contents: write
-concurrency: {group: doodles-storybook, cancel-in-progress: false}
+concurrency: {group: "${{ inputs.recheck != '' && 'doodles-recheck' || 'doodles-storybook' }}", cancel-in-progress: false}
 jobs:
+  recheck:   # 2026-12-22: proves a change to the checker on pictures that already exist
+    if: inputs.recheck != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet numpy opencv-python-headless
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GH_TOKEN: ${{ github.token }}
+          REL: ${{ inputs.recheck }}
+        run: |
+          case "$REL" in doodles-sbfix-*) ;; *) echo "not a doodles-sbfix release"; exit 1;; esac
+          mkdir -p r/st && gh release download "$REL" -D r -p story.json -p pics.json -p stills.zip && unzip -oq r/stills.zip -d r/st
+          P=systems/doodles/stations/build/storybook/picture_check.py
+          python $P check r/story.json r/st r/again.json
+          python $P rewrite r/story.json r/st r/pics.json
   fix:
+    if: inputs.recheck == ''
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

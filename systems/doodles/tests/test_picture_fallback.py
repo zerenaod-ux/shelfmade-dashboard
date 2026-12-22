@@ -140,5 +140,5 @@ def test_judge_question_fails_drawn_text_and_a_missing_named_object():
     import importlib.util, pathlib
     p = pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'build' / 'storybook' / 'picture_check.py'
     spec = importlib.util.spec_from_file_location('pc_ask', p); pc = importlib.util.module_from_spec(spec); spec.loader.exec_module(pc)
-    q = pc.ASK.format(say='Leo looked at the pink one.', act='Leo leans over the case.')
+    q = pc.ASK.format(say='Leo looked at the pink one.', act='Leo leans over the case.', cast='')
     assert 'speech bubble' in q and 'cannot be seen anywhere' in q

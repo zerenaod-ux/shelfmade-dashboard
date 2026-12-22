@@ -34,6 +34,7 @@ def test_the_close_up_is_tried_last_and_only_when_the_line_has_one(tmp_path, mon
     story = json.loads(sp.read_text()); by = {x['say']: x['still'] for x in story['shots']}
     assert by['Plain.'] == 'a03_0' and (st / 'a03_0.png').read_bytes() == b'a03i_1'      # the close-up took the line's own still
     assert by['Mia took sprinkles.'] == 'a03_0'                        # a04 failed: falls back to the nearest picture that passed
+    assert {x['still']: x.get('frame') for x in story['shots']}['a03_0'] == 'full' and all(x.get('frame') == 'full' for x in story['shots'] if x['still'] == 'a03_0')
     out = json.loads(rp.read_text())
     assert out['a03_0']['final'] == 'remade as a close-up (a03i_1)' and out['a04_0']['final'] == 'reused a03_0'
 
@@ -64,3 +65,40 @@ def test_jobs_adds_one_close_up_job_per_failed_line_that_has_an_object(tmp_path,
     assert 'NO people at all' in made['prefix']['insert'] and 'variant' in made['prefix']
     assert json.loads(rp.read_text())[names[0] + '_0']['insert'].startswith('A small black spider')
     assert 'insert' not in json.loads(rp.read_text())[names[1] + '_0']
+
+
+def test_the_camera_keeps_a_close_up_whole_and_never_aims_at_a_face():
+    import make
+    shots = [{'still': 'x', 'cam': 'pushleo', 'frame': 'full', 't0': 0, 't1': 4}, {'still': 'x', 'cam': 'push', 'frame': [2.0, .2, .7], 't0': 4, 't1': 5},
+             {'still': 'x', 'cam': 'push', 'frame': [[1.9, .25, .66], 'leo'], 't0': 5, 't1': 7}, {'still': 'y', 'cam': 'push', 't0': 7, 't1': 8}]
+    b = make.beats(shots, {'x': (None, None), 'y': (None, None)})
+    assert [x['kind'] for x in b[:3]] == ['full'] * 3 and all((x['z'], x['cx'], x['cy']) == (1.05, make.W / 2, make.H / 2) for x in b[:3])
+    assert (b[3]['z'], b[3]['cx'], b[3]['cy']) == (2.0, .2 * make.W, .7 * make.H)
+    assert b[4]['z'] == 1.9 and b[5]['kind'] == 'leo' and b[6]['kind'] == 'both'      # shots without 'frame' are unchanged
+
+
+def test_the_checker_is_told_who_is_who():
+    pc.set_cast({'leo': 'blue pajamas', 'mia': 'teal sweater and jeans'})
+    q = pc.ASK.format(say='Mia climbed the sofa.', act='x', cast=pc.CAST[0])
+    assert 'Leo is the man' in q and 'blue pajamas' in q and 'teal sweater' in q and 'WRONG one' in q and 'details and clothes' not in q
+    pc.set_cast({}); assert pc.CAST[0] == ''
+
+
+def _rw(tmp_path, answer, passes, monkeypatch):
+    shots = [{'still': 'a03_0', 'say': 'Hook.'}, {'still': 'a01_0', 'say': 'One.'}, {'still': 'a01_0', 'say': 'Mia climbed the sofa.'},
+             {'still': 'a02_0', 'say': 'Two.'}, {'still': 'a03_0', 'say': 'End.'}]
+    rep = {'a01_0': {'say': 'One.', 'act': 'one', 'final': 'ok'}, 'a09_0': {'say': 'Mia climbed the sofa.', 'act': 'c', 'final': 'reused a01_0'},
+           'a02_0': {'say': 'Two.', 'act': 'two', 'final': 'remade as a close-up (a02i_0)', 'insert': 'a bug'}, 'a03_0': {'say': 'End.', 'act': 'hugs pillow', 'final': 'ok'}}
+    sp, rp = tmp_path / 's.json', tmp_path / 'r.json'; sp.write_text(json.dumps({'shots': shots})); rp.write_text(json.dumps(rep))
+    monkeypatch.setattr(pc, 'ask_text', lambda p, timeout=25: answer); monkeypatch.setattr(pc, 'ask', lambda p, say, act: {'ok': passes})
+    pc.rewrite(str(sp), str(tmp_path), str(rp)); return json.loads(sp.read_text())['shots'][2], json.loads(rp.read_text())['a09_0']
+
+
+def test_a_line_without_a_picture_is_rewritten_to_fit_one_that_exists(tmp_path, monkeypatch):
+    good = '{"still": "a03_0", "say": "Mia grabbed the pillow."}'
+    x, r = _rw(tmp_path, good, True, monkeypatch)
+    assert (x['say'], x['still'], x['say_before']) == ('Mia grabbed the pillow.', 'a03_0', 'Mia climbed the sofa.') and r['final'] == 'rewritten to fit a03_0'
+    for ans, ok in ((good, False), ('{"still": "none", "say": ""}', True), ('', True), ('{"still": "a99_0", "say": "Mia ran away."}', True),
+                    ('{"still": "a02_0", "say": "A tiny bug."}', True), ('{"still": "a03_0", "say": "Two."}', True)):
+        x, r = _rw(tmp_path, ans, ok, monkeypatch)
+        assert x['say'] == 'Mia climbed the sofa.' and x['still'] == 'a01_0' and r['final'] == 'reused a01_0'
