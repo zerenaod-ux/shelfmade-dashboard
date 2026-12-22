@@ -48,6 +48,7 @@ def test_named_first_then_judge_with_refusal_reasons():
     def ask(system, prompt):
         if 'INSTANTLY' in prompt:   # the verify question (2026-12-21): a door for a hall is accepted
             return {'items': [{'n': 1, 'yes': True, 'reason': ''}]}
+        if _round3(prompt): return {}   # 2026-12-22: the round-3 questions are tested on their own below
         calls.append(prompt)
         if len(calls) == 1:
             return {'items': [{'n': 5, 'ok': False, 'reason': 'note', 'object': 'idea', 'label': 'hall'}]}
@@ -147,6 +148,7 @@ def test_a_refused_pick_goes_back_to_the_judge_with_the_reason():
     def ask(system, prompt):
         if 'INSTANTLY' in prompt:
             return {'items': [{'n': 1, 'yes': 'box' not in prompt, 'reason': 'a box says nothing about worries'}]}
+        if _round3(prompt): return {}
         calls.append(prompt)
         obj = 'box' if len(calls) == 1 else 'backpack'
         return {'items': [{'n': 1, 'ok': False, 'reason': 'x', 'object': obj, 'label': 'worries'}]}
@@ -219,3 +221,99 @@ def test_everyday_words_get_everyday_pictures():
     """Run 50859131362: 'a hot cup of tea' drew a sake bottle; 'tea' drew bubble tea."""
     v = P._vocab()
     assert v['cup'] == '☕' and v['tea'] == '☕'
+
+
+# ---------------------------------------------------------------- round 3 (2026-12-22) ------------------------------------
+def _round3(prompt):
+    return '"fit"' in prompt or 'label now' in prompt or 'sticky note with a word' in prompt
+
+
+def _emerson():
+    """Test run 50888876495 (Dec 21): labels 'Sizes', 'Lists', 'Step', 'Build'; a memo for 'the book lists quiet reflection'."""
+    return {'title': 'Emerson: Imitation', 'panels': [{'title': 'The Big Wardrobe', 'sentences': [
+        {'say': "You're wearing ideas that are three sizes too big for your real life.", 'item': {'kind': 'icon', 'name': 'emoji:🧥', 'label': 'Sizes', 'anchor': 'sizes'}},
+        {'say': 'The book lists quiet reflection as the antidote to daily stress.', 'item': {'kind': 'icon', 'name': 'emoji:📝', 'label': 'Lists', 'anchor': 'lists'}},
+        {'say': 'Step outside without that giant borrowed weight pulling down your tired shoulders.', 'item': {'kind': 'icon', 'name': 'emoji:👣', 'label': 'Step', 'anchor': 'step'}},
+        {'say': 'He keeps his letters in a wooden box by the door.', 'item': {'kind': 'icon', 'name': 'emoji:🪵', 'label': 'Wooden', 'anchor': 'wooden'}}]}]}
+
+
+def test_with_no_model_a_label_changes_only_to_the_word_that_names_its_picture():
+    """A local rule cannot rank 'Breathe' against 'Pixels', so without a model a usable label stays; a label that names
+    nothing in its line, or the picture's own name in the line, is fixed."""
+    sh = {'title': 'T', 'panels': [{'title': 'The Air', 'sentences': [
+        {'say': 'Breathe fresh air instead of staring at tiny blue pixels.', 'item': {'kind': 'icon', 'name': 'emoji:💨', 'label': 'Breathe', 'anchor': 'breathe'}},
+        {'say': 'Your own mind holds the only map worth following.', 'item': {'kind': 'icon', 'name': 'emoji:🗺️', 'label': 'Holds', 'anchor': 'holds'}},
+        {'say': 'He keeps a small candle on the desk.', 'item': {'kind': 'icon', 'name': 'emoji:🕯️', 'label': 'Hope', 'anchor': 'candle'}}]}]}
+    s = P.apply(sh, ask=None)
+    labs = [i.get('label') for i in _items(s)]
+    assert labs[0] == 'Breathe' and labs[1] == 'Map' and labs[2] == 'Candle'
+
+
+def test_the_models_label_is_used_only_when_it_names_a_thing_of_the_line():
+    def ask(system, prompt):
+        if 'label now' in prompt:
+            rows = [l for l in prompt.split('LINES:')[1].strip().splitlines()]
+            out = []
+            for r in rows:
+                n = int(r.split('.')[0])
+                if 'three sizes' in r: out.append({'n': n, 'label': 'Too Big'})
+                elif 'quiet reflection' in r: out.append({'n': n, 'label': 'Quiet Reflection'})
+                elif 'borrowed weight' in r: out.append({'n': n, 'label': 'Calm Mind'})
+            return {'items': out}
+        return {}
+    s = P.apply(_emerson(), ask=ask)
+    labs = [i.get('label') for i in _items(s)]
+    assert 'Too Big' not in labs and 'Sizes' in labs # 'big' alone says nothing: refused, the old label stays
+    assert 'Reflection' in labs                      # 'Quiet Reflection' is over 14 letters, so the noun alone
+    assert 'Calm Mind' not in labs                   # not in the line: refused
+    assert 'Lists' not in labs
+
+
+def test_wood_for_a_wooden_box_becomes_the_box_with_no_model():
+    s = P.apply(_emerson(), ask=None)
+    it = _items(s)[3]
+    assert it['name'].replace('\ufe0f', '') == 'emoji:📦' and it['label'] == 'Box'
+
+
+def test_a_related_only_picture_gets_the_thing_and_is_verified():
+    seen = []
+    def ask(system, prompt):
+        if '"fit"' in prompt:
+            seen.append('related')
+            return {'items': [{'n': 2, 'fit': 'related', 'object': 'candle', 'label': 'quiet reflection', 'reason': 'a memo is the act of listing'},
+                              {'n': 3, 'fit': 'related', 'object': 'backpack', 'label': 'borrowed weight', 'reason': 'feet are not the weight'}]}
+        if 'INSTANTLY' in prompt:
+            seen.append('verify')
+            return {'items': [{'n': 1, 'yes': False, 'reason': 'a candle is not reflection'}, {'n': 2, 'yes': True}]}
+        return {}
+    s = P.apply(_emerson(), ask=ask)
+    it = _items(s)
+    assert it[1]['name'] == 'emoji:📝'                         # refused by the second question: the old picture stays
+    assert it[2]['name'].replace('\ufe0f', '') == 'emoji:🎒'   # verified: drawn
+    assert seen[:2] == ['related', 'verify']
+
+
+def test_an_unverified_related_pick_is_never_drawn():
+    def ask(system, prompt):
+        if '"fit"' in prompt: return {'items': [{'n': 3, 'fit': 'related', 'object': 'backpack', 'label': 'weight'}]}
+        if 'INSTANTLY' in prompt: raise RuntimeError('boom')
+        return {}
+    s = P.apply(_emerson(), ask=ask)
+    assert _items(s)[2]['name'] == 'emoji:👣'
+
+
+def test_the_last_note_is_drawn_only_when_the_check_says_yes():
+    sh = {'title': 'T', 'panels': [{'title': 'The Quiet Room', 'sentences': [
+        {'say': 'Silence gives your crowded mind some room.', 'item': {'kind': 'text', 'text': 'Silence', 'anchor': 'silence'}}]}]}
+    def yes(system, prompt):
+        if 'sticky note with a word' in prompt: return {'items': [{'n': 1, 'object': 'bell', 'label': 'silence'}]}
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': True}]}
+        return {}
+    def no(system, prompt):
+        if 'sticky note with a word' in prompt: return {'items': [{'n': 1, 'object': 'bell', 'label': 'silence'}]}
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': False, 'reason': 'a bell is noise'}]}
+        return {}
+    import copy
+    a = P.apply(copy.deepcopy(sh), ask=yes); b = P.apply(copy.deepcopy(sh), ask=no)
+    assert _items(a)[0]['kind'] == 'icon'
+    assert _items(b)[0]['kind'] == 'text' or _items(b)[0]['name'] != 'emoji:🔔'

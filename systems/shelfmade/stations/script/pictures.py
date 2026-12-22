@@ -53,7 +53,9 @@ ALIAS = {'heartbeat': '💓', 'heartbeats': '💓', 'screen': '💻', 'screens':
          # 2026-12-21 1:55 PM CT, round 2e run 50883669468: 'control your reactions' drew PASSPORT CONTROL (the label matched
          # one word of a longer Unicode name) and Rome drew a fairy-tale castle
          'tool': '\U0001F527', 'tools': '\U0001F527', 'map': '\U0001F5FA\ufe0f', 'maps': '\U0001F5FA\ufe0f', 'blueprint': '\U0001F4D0', 'blueprints': '\U0001F4D0',   # run 50888876495: FORK AND KNIFE for 'a sharp tool', a target for 'the only map'
-         'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f'}
+         'control': '\U0001F39B\ufe0f', 'controls': '\U0001F39B\ufe0f', 'rome': '\U0001F3DB\ufe0f', 'roman': '\U0001F3DB\ufe0f',
+         # round 3, run 51025544329 (2026-12-22): 'tough moves on the board' drew a film CLAPPER BOARD
+         'board': '\u265F\ufe0f', 'chessboard': '\u265F\ufe0f', 'chess': '\u265F\ufe0f'}
 # Emoji whose Unicode name only SHARES a word with an everyday label (passport control, customs, baggage claim, left luggage):
 # never a picture for that word.
 NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5', '\U0001F198'}   # + SOS button for 'helps' (run 50885571450)
@@ -606,6 +608,262 @@ def dedupe(script, done):
         _set(target[2], pick[1], pick[0], target[1].get('say') or '')
 
 
+# ---------------------------------------------------------------- round 3 (2026-12-22, from run 50888876495) ------------
+# 1. A picture that is only RELATED to its line (wood for "a wooden box", a meditating person for "protect your peace", a
+#    memo for "the book lists quiet reflection") passed the judge, which asked "is it unrelated?". related() asks the
+#    sharper question: is the picture the THING the line is about? A related-only picture gets the thing itself.
+# 2. Labels followed the writer: "Lists", "Step", "Build", "Sizes" are the line's verb or a side word, not what is drawn.
+#    label_fix() makes every label a thing word of its own line (never the verb, an adverb or an abstract word).
+# 3. The one kept sticky note also goes to the model once: a note stays only when no object passes the checks.
+MATERIAL = {'wooden': 'wood', 'golden': 'gold', 'woolen': 'wool', 'silken': 'silk', 'leaden': 'lead', 'stony': 'stone',
+            'icy': 'ice', 'fiery': 'fire', 'sandy': 'sand', 'glassy': 'glass', 'rocky': 'rock', 'iron': 'iron',
+            'stone': 'stone', 'paper': 'paper', 'glass': 'glass', 'gold': 'gold', 'silver': 'silver', 'wood': 'wood',
+            'steel': 'steel', 'brick': 'brick'}
+VERB_BEFORE = set('you we they he she it who that which to and then can will must should could would may might do does did '
+                  "don't doesn't didn't never always just let lets please i".split())
+DET_AFTER = set('your the a an my his her their this that these those our its it them him you me us up down off out away '
+                'through into over back'.split())
+WEAK_LABEL = set('true truly now today else before after just then long around again away back very more most much many some '
+                 'any every all still even only also there here always never often soon later about big small good bad new '
+                 'old real own same other another such'.split())
+
+
+def _words(say):
+    return re.findall(r"[A-Za-z']+", str(say or ''))
+
+
+def _verb_like(word, say):
+    """Is this word used as a verb (or an opener) in the line? Local and careful: the first word of a line or clause
+    (after a comma), a word right after a subject or helper word, or a word right before your/the/a."""
+    ws = [w.lower() for w in _words(say)]
+    w = str(word or '').lower()
+    raw = str(say or '').lower()
+    for k, x in enumerate(ws):
+        if x != w: continue
+        if k == 0: return True
+        if ws[k - 1] in VERB_BEFORE: return True
+        if k + 1 < len(ws) and ws[k + 1] in DET_AFTER and ws[k - 1] not in ('a', 'an', 'the', 'your', 'my', 'his', 'her', 'their', 'our', 'this', 'that'): return True
+        if re.search(r"[,;:]\s+" + re.escape(w) + r"\b", raw): return True
+        # 'The book lists quiet reflection', 'Your mind holds the map': determiner, one noun, then an -s word that is not last
+        if k == 2 and w.endswith('s') and ws[0] in ('the', 'a', 'an', 'this', 'that', 'your', 'my', 'his', 'her', 'our', 'their') and k + 1 < len(ws): return True
+    return False
+
+
+def head_noun(script, done):
+    """Local, no model: a picture drawn for a MATERIAL or describing word that stands right before a thing the line names
+    ('a wooden box' drawn as wood) becomes that thing."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    used = {_pic_id(x[4]) for x in slots}
+    for i, j, p, s, it in slots:
+        if it.get('kind') != 'icon': continue
+        say = s.get('say') or ''; ws = _words(say)
+        mine = _pic_id(it)
+        for k in range(len(ws) - 1):
+            a, b = ws[k].lower(), ws[k + 1].lower()
+            mat = MATERIAL.get(a)
+            if not mat: continue
+            mch = _lookup(mat, vocab) or _lookup(a, vocab)
+            if not mch or _FAM.get(mch.replace('\ufe0f', ''), mch.replace('\ufe0f', '')) != mine: continue
+            ch = _lookup(b, _concrete()) or Q.EMOJI.get(b) or Q.EMOJI.get(b.rstrip('s')) or ALIAS.get(b)   # quality.EMOJI holds our own things (box, jar, bin)
+            if not ch or b in Q.ABSTRACT or _weak_pic(ch): continue
+            pid = _FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', ''))
+            if pid in used or ch.replace('\ufe0f', '')[:1] in FACES: continue
+            used.add(pid)
+            done.append({'room': i + 1, 'why': 'material word, the line names the thing', 'was': mine, 'now': ch, 'label': b})
+            _set(it, ch, b, say); break
+
+
+def related(script, ask, done, log):
+    """One model call: for every picture its line does not name, is it the thing the line is ABOUT, or only related to it?
+    A related-only or unrelated picture gets ONE proposed object, checked like the judge's picks (in the list, not
+    abstract, not a face or gesture, not used) and verified by a second question before it is drawn."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    if not ask or not slots: return
+    # a bare person is asked about even when the line says 'someone' (run 51025544329: a person for 'draw a firm line in the sand')
+    cand = [(k, x) for k, x in enumerate(slots) if x[4].get('kind') == 'icon'
+            and (not _named_in_line(x[4], x[3].get('say') or '', vocab) or (_emoji_of(x[4]) or '').replace('\ufe0f', '') == PERSON)]
+    if not cand: return
+    words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
+    rows = ['%d. room "%s" | line: %s | picture: %s' % (n + 1, x[2].get('title') or '', x[3].get('say') or '',
+                                                         _name(_emoji_of(x[4]) or x[4].get('name'), vocab)) for n, (k, x) in enumerate(cand)]
+    system = ('You check pictures in a whiteboard explainer video. Be strict and concrete. A picture must show the thing its '
+              'line is ABOUT, the picture a person would draw first after hearing the line.')
+    user = ('For each numbered picture answer "fit": "same" when the picture is the thing or scene the line is about, '
+            '"related" when it only shows something near the idea (the material instead of the thing: wood for "a wooden box"; '
+            'a tool for the act: a memo for "the book lists quiet reflection"; a generic person for an idea: a meditating '
+            'person for "protect your peace"; a fork and knife for "a sharp tool"; a target for "the only map"), '
+            'or "unrelated". For "related" and "unrelated" give "object": ONE concrete object from ALLOWED that the line '
+            'names or plainly means (a box, a shield, a wrench, a map), never a face, a hand gesture or a bare person, and '
+            '"label": one or two words copied from the line that name that object. If nothing in ALLOWED is better than the '
+            'picture, answer "same". Never give the same object twice. '
+            'Answer JSON {"items": [{"n": 1, "fit": "same", "object": "", "label": "", "reason": ""}]} with one entry per picture.'
+            '\nALLOWED: ' + ', '.join(words) + '\nPICTURES:\n' + '\n'.join(rows))
+    try:
+        got = ask(system, user)
+    except Exception as e:
+        log.append('pictures related: ' + str(e)[:120]); return
+    items = got.get('items') if isinstance(got, dict) else None
+    if not isinstance(items, list): log.append('pictures related: no items'); return
+    used = set()
+    for x in slots:
+        pid = _pic_id(x[4])
+        if pid and not pid.startswith('canvas:'): used |= next((f for f in FAMILY if pid in f), {pid})
+    props = []; taken = set()
+    for e in items:
+        try: n = int(e.get('n')) - 1
+        except Exception: continue
+        if not (0 <= n < len(cand)) or str(e.get('fit') or '').lower() not in ('related', 'unrelated'): continue
+        k, (i, j, p, s, it) = cand[n]
+        say = s.get('say') or ''; mine = _pic_id(it)
+        named = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)
+                 if _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used | taken | {mine}]
+        obj = str(e.get('object') or '').strip().lower()
+        if named and obj not in {w for w, _ in named}:
+            obj, ch, by_line = named[0][0], named[0][1], True
+        else:
+            ch, why = _ok(obj, vocab, used - {mine}, Q.ABSTRACT)
+            by_line = obj in {w for w, _ in named}
+            if not ch: log.append('related refused %s: %s' % (obj, why)); continue
+        pid = _FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', ''))
+        if pid in taken or pid == mine or _weak_pic(ch): continue
+        taken.add(pid)
+        label = obj if by_line else str(e.get('label') or '').strip()
+        props.append((i, it, mine, ch, obj, label, say, e, by_line))
+    check = [x for x in props if not x[8]]
+    verdict = _verify(ask, [(x[6], x[4], _name(_emoji_of(x[1]) or x[1].get('name'), vocab)) for x in check], log)
+    refused = {id(check[k][1]) for k, (ok, r) in verdict.items() if not ok}
+    if check and not verdict: refused = {id(x[1]) for x in check}   # no answer to the check: nothing unverified is drawn
+    for (i, it, mine, ch, obj, label, say, e, by_line) in props:
+        if id(it) in refused:
+            log.append('related: "%s" refused by the check for room %d' % (obj, i + 1)); continue
+        done.append({'room': i + 1, 'why': 'related only: ' + str(e.get('reason') or '')[:80] + (' (named in the line)' if by_line else ''),
+                     'was': mine, 'now': ch, 'object': obj, 'label': label or obj})
+        _set(it, ch, label or obj, say)
+
+
+def _label_ok(label, say, abstract, verbs=True):
+    lab = [w.lower() for w in _words(label)]
+    if not lab or len(lab) > 2 or len(' '.join(lab)) > 14: return False
+    line = [w.lower() for w in _words(say)]
+    stems = {w.rstrip('s') for w in line} | set(line)
+    for w in lab:
+        if w not in stems and w.rstrip('s') not in stems: return False
+    head = lab[-1]
+    if head in abstract or head in WEAK_LABEL or head.endswith('ly') or len(head) < 3: return False
+    if verbs and _verb_like(head, say): return False
+    return True
+
+
+def _names_picture(label, it, say, vocab):
+    """Does the label's last word name this very picture (Map under a map, Station under a station)?"""
+    ch = (_emoji_of(it) or '').replace('\ufe0f', '')
+    lab = _words(label)
+    if not ch or not lab: return False
+    c = _lookup(lab[-1].lower(), vocab)
+    return bool(c and c.replace('\ufe0f', '') == ch)
+
+
+def _local_label(it, lab, say, vocab, abstract):
+    """With no model: the word of the line that names this very picture. Only when the label now is not a usable word at
+    all (not in the line, abstract, an adverb) does it fall to a concrete thing the line names, then a content word that
+    is not used as a verb. A label like 'Walk' under a walking person, or 'Breathe' under wind, is left alone: a local
+    rule cannot tell that it is worse than 'Pixels' (the last word of that line)."""
+    Q = _Q()
+    ch = (_emoji_of(it) or '').replace('\ufe0f', '')
+    for w in _words(say):
+        c = _lookup(w.lower(), vocab)
+        if ch and c and c.replace('\ufe0f', '') == ch and _label_ok(w, say, abstract): return w
+    if lab and _label_ok(lab, say, abstract, verbs=False): return ''
+    for w, c in _line_things(say, vocab, abstract):
+        if _label_ok(w, say, abstract): return w
+    for w in reversed(Q.content(say)):
+        if _label_ok(w, say, abstract): return w
+    return ''
+
+
+def label_fix(script, ask, done, log):
+    """Every label names what is drawn, in words of its own line. A label that already names its picture is left alone.
+    For the rest the model proposes one label (a noun, or adjective + noun, copied from the line); each answer is checked
+    locally (words of the line, not abstract, not an adverb, not the line's verb). A refused or missing answer falls to
+    the careful local pick, which may keep the label."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    todo = []
+    for k, (i, j, p, s, it) in enumerate(slots):
+        if it.get('kind') != 'icon': continue
+        lab = str(it.get('label') or '').strip(); say = s.get('say') or ''
+        if lab and (not re.search(r"[A-Za-z]", lab) or re.search(r"\d", lab)): continue      # '$2,000', '12 days' stay
+        if lab and _label_ok(lab, say, Q.ABSTRACT) and _names_picture(lab, it, say, vocab): continue
+        todo.append((k, i, s, it, lab))
+    if not todo: return
+    answers = {}
+    if ask:
+        rows = ['%d. line: %s | picture: %s | label now: %s' % (n + 1, s.get('say') or '', _name(_emoji_of(it) or it.get('name'), vocab), lab or '(none)')
+                for n, (k, i, s, it, lab) in enumerate(todo)]
+        try:
+            got = ask('You write the one or two word label under a picture in a whiteboard explainer video.',
+                      'For each numbered line give "label": ONE or TWO words copied exactly from the line that NAME the thing '
+                      'the picture shows, or the key thing of the line: a noun, or an adjective plus a noun ("Borrowed Coat", '
+                      '"Quiet Reflection", "Map"). Never the verb of the line ("Lists", "Step", "Build"), never an adverb, at '
+                      'most 14 letters. If the label now already does this, repeat it. '
+                      'Answer JSON {"items": [{"n": 1, "label": ""}]}.\nLINES:\n' + '\n'.join(rows))
+            for e in (got.get('items') if isinstance(got, dict) else []) or []:
+                try: n = int(e.get('n')) - 1
+                except Exception: continue
+                if 0 <= n < len(todo): answers[n] = str(e.get('label') or '').strip()
+        except Exception as e:
+            log.append('pictures labels: ' + str(e)[:120])
+    for n, (k, i, s, it, lab) in enumerate(todo):
+        say = s.get('say') or ''
+        new = answers.get(n) or ''
+        if new and not _label_ok(new, say, Q.ABSTRACT) and _label_ok(new.split()[-1], say, Q.ABSTRACT): new = new.split()[-1]   # 'Quiet Reflection' is over 14 letters: the noun alone
+        if not _label_ok(new, say, Q.ABSTRACT): new = _local_label(it, lab, say, vocab, Q.ABSTRACT)
+        if not new or new.lower() == lab.lower(): continue
+        it['label'] = new.strip().title()[:14]
+        lw = [w.lower() for w in _words(say)]
+        head = new.split()[-1].lower()
+        if head in lw: it['anchor'] = head
+        done.append({'room': i + 1, 'why': 'label names a thing of the line', 'was': lab, 'label': it['label']})
+
+
+def last_note(script, ask, done, log):
+    """The one kept sticky note gets one focused question too; it stays a note only when no object passes the checks
+    (in the list, not abstract, not a face, not used) AND the second question."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    notes = [x for x in slots if x[4].get('kind') == 'text']
+    if not ask or not notes: return
+    used = set()
+    for x in slots:
+        pid = _pic_id(x[4])
+        if pid and not pid.startswith('canvas:'): used |= next((f for f in FAMILY if pid in f), {pid})
+    words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
+    rows = ['%d. room "%s" | line: %s | note: %s' % (n + 1, p.get('title') or '', s.get('say') or '', it.get('text')) for n, (i, j, p, s, it) in enumerate(notes)]
+    try:
+        got = ask('You pick one drawable object for a line of a whiteboard explainer video.',
+                  'Each line now shows only a sticky note with a word. For each numbered line give "object": ONE concrete '
+                  'object from ALLOWED that a viewer instantly links to what the line means (prefer a thing the line names; no '
+                  'faces, no hand gestures, no puns), and "label": one or two words copied from the line that name it. If no '
+                  'object truly fits, give "object": "". Answer JSON {"items": [{"n": 1, "object": "", "label": ""}]}.'
+                  '\nALLOWED: ' + ', '.join(words) + '\nLINES:\n' + '\n'.join(rows))
+    except Exception as e:
+        log.append('pictures last note: ' + str(e)[:120]); return
+    props = []
+    for e in (got.get('items') if isinstance(got, dict) else []) or []:
+        try: n = int(e.get('n')) - 1
+        except Exception: continue
+        if not (0 <= n < len(notes)) or not str(e.get('object') or '').strip(): continue
+        i, j, p, s, it = notes[n]
+        ch, why = _ok(e.get('object'), vocab, used, Q.ABSTRACT)
+        if not ch or _weak_pic(ch): log.append('last note refused %s: %s' % (e.get('object'), why or 'weak picture')); continue
+        used.add(_FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', '')))
+        props.append((i, s, it, ch, str(e.get('object')), str(e.get('label') or '').strip()))
+    verdict = _verify(ask, [(x[1].get('say') or '', x[4], 'sticky note "%s"' % x[2].get('text')) for x in props], log)
+    for k, (i, s, it, ch, obj, label) in enumerate(props):
+        if not verdict.get(k, (False, ''))[0]:
+            log.append('last note: "%s" refused by the check for room %d' % (obj, i + 1)); continue
+        done.append({'room': i + 1, 'why': 'last note drawn', 'was': 'note: ' + str(it.get('text')), 'now': ch, 'object': obj})
+        _set(it, ch, label or it.get('text') or obj, s.get('say') or '')
+
+
 def _patient(ask, log):
     """round 2f (run 50885571450): 'no free model answered' (per-minute limits) left the judge and the cap without a model
     and six sticky notes stayed. Wait 70 s and ask again, up to 2 more times; the build keeps going either way."""
@@ -633,8 +891,18 @@ def apply(script, ask=None):
     except Exception as e: log.append('judge: ' + str(e)[:120])
     try: cap_sticky(script, done, ask, log)
     except Exception as e: log.append('cap: ' + str(e)[:120])
+    # round 3 (2026-12-22): the thing itself for a material word, the related-only check, the last note, then no repeats
+    # (after every swap), and last the labels (they name what is finally drawn).
+    try: head_noun(script, done)
+    except Exception as e: log.append('head noun: ' + str(e)[:120])
+    try: related(script, ask, done, log)
+    except Exception as e: log.append('related: ' + str(e)[:120])
+    try: last_note(script, ask, done, log)
+    except Exception as e: log.append('last note: ' + str(e)[:120])
     try: dedupe(script, done)
     except Exception as e: log.append('dedupe: ' + str(e)[:120])
+    try: label_fix(script, ask, done, log)
+    except Exception as e: log.append('labels: ' + str(e)[:120])
     notes = sum(1 for *_, it in _slots(script) if it.get('kind') == 'text')
     q = script.setdefault('quality', {})
     q['pictures'] = {'changed': done, 'log': log, 'sticky_notes': notes, 'pictures': len(_slots(script))}
