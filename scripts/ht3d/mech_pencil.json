@@ -29,11 +29,11 @@
   },
   {
    "action": "rubber",
-   "say": "A rubber grip at the tip holds the lead still, while a spring pulls the jaws back to bite higher up. That's the clutch."
+   "say": "A rubber grip at the tip holds the lead still, while a spring pulls the jaws back to bite higher up. It's called the clutch."
   },
   {
    "action": "loop",
-   "say": "Each click feeds a little more lead. It never slips back. It only climbs down. Which is why"
+   "say": "Each click feeds a little more lead. It never slips back. It only climbs down, one click at a time."
   }
  ],
  "keywords": [
@@ -59,5 +59,9 @@
   "old_first_line": "How does a skinny metal tube stop pencil lead from sliding up?",
   "new_first_line": "Press hard, and this thin lead never slides back in. Start with a skinny metal tube.",
   "why": "owner 6:23 PM CT Dec 20: every How It Ticks film opens like our viral Shorts, saying the surprising thing at once, never a question opener; leaving map Dec 20: viewers left during question hooks (gate arm at 12%, power window at 10%, audienceWatchRatio)"
- }
+ },
+ "ending_before_2026_12_22": "Each click feeds a little more lead. It never slips back. It only climbs down. Which is why",
+ "ending_type": "payoff_image",
+ "visual_idea": "hero_orbit",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

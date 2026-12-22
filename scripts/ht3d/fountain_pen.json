@@ -29,11 +29,11 @@
   },
   {
    "action": "write",
-   "say": "Smooth line, no blob. Tiny gaps pull the ink along with no pump at all. That's capillary action."
+   "say": "Smooth line, no blob. Tiny gaps pull the ink along with no pump at all. The trick is called capillary action."
   },
   {
    "action": "loop",
-   "say": "Ink out, air in, one tiny drop at a time. Which is why"
+   "say": "Ink out, air in, one tiny drop at a time. Block the air, and the ink stops cold."
   }
  ],
  "keywords": [
@@ -44,5 +44,9 @@
  ],
  "description": "A fountain pen's feed sits under the nib and has thin channels that move ink to the nib slit by capillary action. As ink leaves, air enters the reservoir through an air channel to replace it, so ink only flows when the paper draws it from the slit; surface tension keeps it from simply pouring out. Built from zero: reservoir, nib, slit, air channel, feed.\n\nSources:\nExplain that Stuff, How fountain pens work: https://www.explainthatstuff.com/how-fountain-pens-work.html\nWikipedia, Fountain pen: https://en.wikipedia.org/wiki/Fountain_pen\n\n#HowItTicks #fountainpen #capillary #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "ending_before_2026_12_22": "Ink out, air in, one tiny drop at a time. Which is why",
+ "ending_type": "consequence",
+ "visual_idea": "start_macro",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

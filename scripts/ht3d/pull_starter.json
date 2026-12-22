@@ -29,11 +29,11 @@
   },
   {
    "action": "free",
-   "say": "Engine runs, the hooks fall back, and the pulley sits still. The engine spins on its own. That's a recoil starter."
+   "say": "Engine runs, the hooks fall back, and the pulley sits still. The engine spins on its own. Its name: the recoil starter."
   },
   {
    "action": "loop",
-   "say": "Pull to grab, let go to rewind. Which is why"
+   "say": "Pull to grab. Let go, and one spring reels it home."
   }
  ],
  "keywords": [
@@ -53,5 +53,9 @@
   "compare": "After 48 h of data, compare this film's stayed-to-watch and its steepest drop with the pre-rewrite films (gate arm, power window, deadbolt). Rewritten films carry this field; films without it are the old opening.",
   "words_before": 158,
   "words_after": 168
- }
+ },
+ "ending_before_2026_12_22": "Pull to grab, let go to rewind. Which is why",
+ "ending_type": "twist_back",
+ "visual_idea": "xray",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

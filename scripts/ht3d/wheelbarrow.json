@@ -29,11 +29,11 @@
   },
   {
    "action": "roll",
-   "say": "Then it just rolls. That's a second-class lever."
+   "say": "Then it just rolls. Engineers call that a second-class lever."
   },
   {
    "action": "loop",
-   "say": "Pivot at the front, load in the middle, you at the end. Which is why"
+   "say": "Pivot at the front, load in the middle, you at the end. Move the load closer to the wheel, and it gets lighter still."
   }
  ],
  "keywords": [
@@ -44,5 +44,9 @@
  ],
  "description": "A wheelbarrow is a second-class lever: the wheel axle is the fulcrum, the load sits between the wheel and the handles, and you lift at the handle ends. Because your hands are much farther from the axle than the load is, you only lift a fraction of the weight, and the wheel carries the rest. Built from zero: tub, wheel, long handles.\n\nSources:\nWikipedia, Wheelbarrow: https://en.wikipedia.org/wiki/Wheelbarrow\nWikipedia, Lever (classes of levers): https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #wheelbarrow #lever #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 119 -> 156 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions."
+ "note_2026_12_19": "Lines lengthened 119 -> 156 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
+ "ending_before_2026_12_22": "Pivot at the front, load in the middle, you at the end. Which is why",
+ "ending_type": "notice_next_time",
+ "visual_idea": "slow_motion",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

@@ -54,6 +54,19 @@ def main(dry=False):
                and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since
                and (r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '') in counted)
     left = max(0, DAILY - made)
+    # 2026-12-22 (owner: endings and pictures must always differ). The render job refuses a film that breaks
+    # tools/ht3d_variety.py. So that one such script can never hold the whole queue, the films are tried in queue order
+    # and a film that would be refused is passed over here, with the reason printed; it is still in the queue.
+    try:
+        sys.path.insert(0, str(ROOT / 'tools')); import ht3d_variety as V
+        led, keep = V.load_ledger(), []
+        for t, title in pending:
+            bad = V.problems(t, V.load_script(t), led)
+            if bad: print('passed over (variety rules):', t, '|', bad[0]); continue
+            keep.append((t, title)); led = [r for r in led if r.get('topic') != t] + [V.facts(t, V.load_script(t))]
+        pending = keep
+    except Exception as e:
+        print('variety pre-check not run:', str(e)[:100])
     if not left:
         print('already %d 3D films in the last 24 h (limit %d a day)' % (made, DAILY)); return 0
     if pending:

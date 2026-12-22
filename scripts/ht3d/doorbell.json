@@ -29,11 +29,11 @@
   },
   {
    "action": "dong",
-   "say": "The spring flings the rod back the other way into the second bar. Dong. That's a solenoid."
+   "say": "The spring flings the rod back the other way into the second bar. Dong. Meet the solenoid."
   },
   {
    "action": "loop",
-   "say": "Press for one note. Let go for the other. Which is why"
+   "say": "Press for one note. Let go for the other. A two-note song, played by a spring."
   }
  ],
  "keywords": [
@@ -44,5 +44,9 @@
  ],
  "description": "A classic doorbell chime has a solenoid: a coil of wire that becomes an electromagnet when the button closes the circuit. The magnet pulls a steel plunger so it strikes the first tone bar (ding). When you release the button, the current stops and a spring pushes the plunger back to strike the second tone bar (dong). Built from zero: tone bars, coil, plunger, spring.\n\nSources:\nHowStuffWorks, How Doorbells Work: https://home.howstuffworks.com/home-improvement/repair/doorbell3.htm\nExplain that Stuff, How do electric doorbells work: https://www.explainthatstuff.com/how-electric-doorbells-work.html\n\n#HowItTicks #doorbell #electromagnet #howthingswork #engineering #science",
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
- "note_2026_12_19": "Lines lengthened 120 -> 157 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 35 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions."
+ "note_2026_12_19": "Lines lengthened 120 -> 157 words. The new voice (owner 2026-12-19) speaks about 3.45 words a second, so the old script would run 35 s, under the 40 to 60 s rule. Added one everyday comparison per part and named the parts, the way the owner's stapler reference talks. No new actions.",
+ "ending_before_2026_12_22": "Press for one note. Let go for the other. Which is why",
+ "ending_type": "payoff_image",
+ "visual_idea": "rack_focus",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

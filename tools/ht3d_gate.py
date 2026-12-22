@@ -3,9 +3,13 @@ written, not deployed?"). Three checks that run INSIDE the render job, so they d
 
   scan <scene.py>                 before anything renders: the scene must not BUILD a person or a hand
                                   (owner 2026-12-15: "don't put a person"). Reads the names the scene gives its parts.
-  look <frames dir> <script.json> after a few test frames on the real renderer, before the full render:
+  look <frames dir> <script.json> [render log]   after a few test frames on the real renderer, before the full render:
                                   brightness (average luma, 0 to 255) must reach the line; a vision model is asked
                                   whether any person, hand or face is visible. A full render starts only if this passes.
+                                  Since 2026-12-22, for films under the new rules: brightness line 115 after the
+                                  exposure is set, colour must not be washed out, and the camera must really push in
+                                  on the key part and pull back at the end (read from the render log).
+  expose <frames dir> [stops]     prints the exposure the film should render with, from the measured test frames.
   repeat <topic>                  one full render of a topic per 12 hours unless asked again on purpose
                                   ("put every fix into one render": a film costs 3 h 14 min at 12 jobs).
 
@@ -19,6 +23,14 @@ PEOPLE = r"(?:hand[LR]?|hands|finger\w*|thumb|palm|wrist|forearm|torso|person|hu
 HELPERS = r"\b(?:person|human|figure|dummy|rider)\s*\("              # calls that build a whole figure (ht3d_common.person)
 ALLOWED_BEFORE = ('hour_', 'minute_', 'second_', 'clock_', 'watch_')   # the hands of a clock are parts of a machine
 DARK_STOP = 50          # every film: average luma under this stops the render (old dark-studio films measure about 71)
+# 2026-12-22 (owner after garage door, differential, pull starter: brightness and picture "not impressive"). Those three
+# measured 141, 103 and 90 (average luma of the film, ffmpeg signalstats YAVG, 0 to 255). The target of 115 was only
+# printed on the review card; the stop line was 50, so 90 passed. For every film under the new rules (a script with
+# visual_idea) the look check now SETS the exposure from the measured frames and the line is enforced.
+BRIGHT_TARGET = 130     # what the look check steers the 8 test frames to
+BRIGHT_LINE = 115       # new-rule films: under this after the exposure is set, the render does not start
+SAT_LINE = 14           # new-rule films: average colour saturation (signalstats SATAVG, 0 to 255) of the test frames; garage door measured 9, differential 4
+PUSH_MIN, PULL_MIN = 1.8, 1.4   # camera: the key push-in and the final pull-back, as size-on-screen ratios (ht3d_camplan.py)
 
 
 def scan(scene):
@@ -43,6 +55,46 @@ def luma(png):
                          capture_output=True, text=True).stdout
     v = [float(l.split('=')[1]) for l in out.splitlines() if 'YAVG=' in l]
     return v[0] if v else None
+
+
+def sat(png):
+    out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(png), '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-', '-f', 'null', '-'],
+                         capture_output=True, text=True).stdout
+    v = [float(l.split('=')[1]) for l in out.splitlines() if 'SATAVG=' in l]
+    return v[0] if v else None
+
+
+def stops_for(avg, target=BRIGHT_TARGET):
+    """Exposure change, in stops, that should bring an average luma of `avg` to the target. 0 when it is already within
+    8 of it. The tone curve flattens bright values, so a stop moves the average by less than double: hence the 1.25."""
+    import math
+    if not avg or abs(avg - target) <= 8: return 0.
+    return round(max(-1.2, min(1.8, math.log2(target / max(avg, 1.)) * 1.25)), 2)
+
+
+def expose(frames_dir, current='0'):
+    """Prints ONE number: the exposure (stops) the film should render with, from the test frames already in the folder
+    (rendered at `current` stops). The look job renders the frames again with it before the gate judges them."""
+    vals = [luma(f) for f in sorted(Path(frames_dir).glob('*.png'))]; vals = [v for v in vals if v is not None]
+    try: cur = float(current or 0)
+    except ValueError: cur = 0.
+    if not vals: print(cur); return True
+    avg = sum(vals) / len(vals)
+    print(round(cur + stops_for(avg), 2))
+    sys.stderr.write('EXPOSE average %.0f at %.2f stops, target %d -> %.2f stops\n' % (avg, cur, BRIGHT_TARGET, cur + stops_for(avg)))
+    return True
+
+
+def camera_check(log):
+    """Reads the line the scene prints (ht3d_build.move_cam): CAMERA CHECK ... push_in=x2.14 pull_back=x1.70. Returns
+    (ok or None when the line is not there, text)."""
+    try: txt = Path(log).read_text(errors='replace')
+    except OSError: return None, 'no render log'
+    m = re.search(r'CAMERA CHECK idea=(\S+) key_beat=(\S+) push_in=x([\d.]+) pull_back=x([\d.]+)', txt)
+    if not m: return None, 'the scene printed no CAMERA CHECK line'
+    push, pull = float(m.group(3)), float(m.group(4))
+    return (push >= PUSH_MIN and pull >= PULL_MIN), 'idea %s, push-in x%.2f on beat %s (line x%.1f), final pull-back x%.2f (line x%.1f)' % (
+        m.group(1), push, m.group(2), PUSH_MIN, pull, PULL_MIN)
 
 
 def people_in(frames):
@@ -77,16 +129,26 @@ def people_in(frames):
     return None, 'vision model unavailable: ' + last
 
 
-def look(frames_dir, script):
+def look(frames_dir, script, log=''):
     frames = sorted(Path(frames_dir).glob('*.png'))
     if not frames: print('LOOK FAILED: no test frames were rendered'); return False
     sc = json.loads(Path(script).read_text())
-    need = float(sc.get('look_min_brightness', DARK_STOP))        # a scene in the new showcase style sets its own, higher line
+    new_rules = bool(sc.get('visual_idea')) and not sc.get('style_test')    # films written under the 2026-12-22 rules
+    need = float(sc.get('look_min_brightness', BRIGHT_LINE if new_rules else DARK_STOP))   # a scene may set its own line
     vals = [(f.name, luma(f)) for f in frames]; vals = [(n, v) for n, v in vals if v is not None]
     avg = sum(v for _, v in vals) / len(vals)
     print('LOOK brightness (average luma, 0 to 255): ' + ', '.join('%s %.0f' % (n, v) for n, v in vals) + ' | average %.0f, line %.0f' % (avg, need))
     ok = avg >= need
     if not ok: print('RULE BROKEN brightness: average %.0f is under the line %.0f' % (avg, need))
+    sv = [x for x in (sat(f) for f in frames) if x is not None]
+    if sv:
+        savg = sum(sv) / len(sv)
+        print('LOOK colour (average saturation, 0 to 255): %.0f, line %d%s' % (savg, SAT_LINE, '' if new_rules else ' (not enforced for this film)'))
+        if new_rules and savg < SAT_LINE: print('RULE BROKEN colour: the picture is washed out, saturation %.0f is under %d' % (savg, SAT_LINE)); ok = False
+    if log:
+        cok, why = camera_check(log)
+        print('LOOK camera:', {True: 'ok', False: 'TOO FLAT', None: 'not checked'}[cok], '|', why)
+        if new_rules and cok is not True: print('RULE BROKEN camera: every film needs a clear push-in on the key part and a pull-back to the whole machine'); ok = False
     ppl, why = people_in(frames)
     print('LOOK people check:', {True: 'PEOPLE SEEN', False: 'none seen', None: 'not checked'}[ppl], '|', why)
     if ppl: print('RULE BROKEN no people, no hands:', why); ok = False
@@ -112,4 +174,4 @@ def repeat(topic, again=''):
 
 if __name__ == '__main__':
     cmd, args = sys.argv[1], sys.argv[2:]
-    sys.exit(0 if {'scan': scan, 'look': look, 'repeat': repeat}[cmd](*args) else 1)
+    sys.exit(0 if {'scan': scan, 'look': look, 'repeat': repeat, 'expose': expose}[cmd](*args) else 1)

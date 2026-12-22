@@ -29,11 +29,11 @@
   },
   {
    "action": "stopper",
-   "say": "Then you plug the top so the steam can't escape. That's a vacuum flask."
+   "say": "Then you plug the top so the steam can't escape. Meet the vacuum flask."
   },
   {
    "action": "loop",
-   "say": "Heat has nowhere to go. Which is why"
+   "say": "Heat has nowhere to go. Hours later, the coffee still steams."
   }
  ],
  "keywords": [
@@ -54,5 +54,9 @@
   "words_before": 166,
   "words_after": 178
  },
- "note_2026_12_21": "12:10 AM CT Dec 21: trimmed 178 -> 167 spoken words to meet rules.yml script_words_max 170 (measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s films). Shortened beats 2 and 4, meaning kept; opener unchanged. hook_rewrite.words_after below is the count before this trim."
+ "note_2026_12_21": "12:10 AM CT Dec 21: trimmed 178 -> 167 spoken words to meet rules.yml script_words_max 170 (measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s films). Shortened beats 2 and 4, meaning kept; opener unchanged. hook_rewrite.words_after below is the count before this trim.",
+ "ending_before_2026_12_22": "Heat has nowhere to go. Which is why",
+ "ending_type": "payoff_image",
+ "visual_idea": "top_down",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

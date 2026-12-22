@@ -29,11 +29,11 @@
   },
   {
    "action": "lock",
-   "say": "Now pushing the blade just pushes on the strip. It can't fold. The strip takes the push along its length. That's a liner lock."
+   "say": "Now pushing the blade just pushes on the strip. It can't fold. The strip takes the push along its length. It's called a liner lock."
   },
   {
    "action": "loop",
-   "say": "To close it, you push the strip aside with your thumb. Which is why"
+   "say": "Only a sideways nudge on that strip lets the blade fold."
   }
  ],
  "keywords": [
@@ -54,5 +54,9 @@
   "words_before": 161,
   "words_after": 172
  },
- "note_2026_12_21": "12:10 AM CT Dec 21: trimmed 172 -> 170 spoken words to meet rules.yml script_words_max 170 (measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s films). Cut \"a little\" in beat 5; opener unchanged. hook_rewrite.words_after below is the count before this trim."
+ "note_2026_12_21": "12:10 AM CT Dec 21: trimmed 172 -> 170 spoken words to meet rules.yml script_words_max 170 (measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s films). Cut \"a little\" in beat 5; opener unchanged. hook_rewrite.words_after below is the count before this trim.",
+ "ending_before_2026_12_22": "To close it, you push the strip aside with your thumb. Which is why",
+ "ending_type": "consequence",
+ "visual_idea": "rack_focus",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

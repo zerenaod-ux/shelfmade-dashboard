@@ -29,11 +29,11 @@
   },
   {
    "action": "tug",
-   "say": "Give it a quick tug, the tube spins fast, the latch gets flung out of the way, and it rolls up. That's the ratchet."
+   "say": "Give it a quick tug, the tube spins fast, the latch gets flung out of the way, and it rolls up. Engineers call it a ratchet."
   },
   {
    "action": "loop",
-   "say": "Slow means stop. Fast means go. Which is why"
+   "say": "Slow means stop. Fast means go. One tiny latch can tell a pull from a tug."
   }
  ],
  "keywords": [
@@ -59,5 +59,9 @@
   "old_first_line": "Why does a blind stop where you leave it? Fabric on a tube, pulled down.",
   "new_first_line": "Let go of this blind anywhere, and it stays put. Start with fabric on a tube, pulled down.",
   "why": "owner 6:23 PM CT Dec 20: every How It Ticks film opens like our viral Shorts, saying the surprising thing at once, never a question opener; leaving map Dec 20: viewers left during question hooks (gate arm at 12%, power window at 10%, audienceWatchRatio)"
- }
+ },
+ "ending_before_2026_12_22": "Slow means stop. Fast means go. Which is why",
+ "ending_type": "contrast",
+ "visual_idea": "hero_orbit",
+ "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }
