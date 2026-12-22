@@ -194,10 +194,38 @@ def slot_center(panel_idx, slot):
         n = max(slot + 1, min(5, CR_COUNT.get(panel_idx, 5)))
         y = 345 + (1020 - 345) * (slot / (n - 1) if n > 1 else 0.0)   # round 11: 1050 -> 1020 so the lowest label never touches the edge
         x = 185 if slot % 2 == 0 else (530 if y <= 800 else (425 if y < 950 else 370))
+        # 2026-12-22 (ShelfMade drawings round 3, runs 51025544329 and 51030126610): in a room of 4 or 5 pictures the lower
+        # right picture sat ON the label of the picture before it ("Subscriptio" cut by the house, "Few Week" by the list,
+        # "Distractio" by the next picture). The left column moves 20 px left from its second picture on, and the lowest
+        # right picture moves right to 415 (its right edge 540 still clears Pip, who starts at about 555). label_room()
+        # then narrows any label that would still reach a neighbour.
+        if n >= 4:
+            if slot % 2 == 0 and slot >= 2: x = 165
+            elif slot % 2 == 1 and y >= 950: x = 415
         return px + x, py + int(y)
     c, r = slot % SC, slot // SC
     x0, y0, cw, ch, dx, dy = GEOM
     return px + x0 + cw * c + dx, py + y0 + ch * r + dy
+
+
+def label_room(panel_idx, slot, S):
+    """Widest label (pixels) that fits under this slot's picture without touching another picture of the same room
+    (creative portrait layout). A label is centred under its picture; a neighbour whose picture box crosses the label's
+    height limits it. Never below 150 px, so a long word is drawn smaller, not cut."""
+    room = GEOM[2] - 20
+    if not (CREATIVE and VERT) or slot >= 5: return room
+    n = min(5, CR_COUNT.get(panel_idx, 5))
+    cx, cy = slot_center(panel_idx, slot)
+    ly0, ly1 = cy + 55 * S + 6, cy + 55 * S + 6 + 62
+    for o in range(n):
+        if o == slot: continue
+        ox, oy = slot_center(panel_idx, o)
+        if oy + 55 * S < ly0 or oy - 50 * S > ly1: continue      # that picture is above or below the label line
+        if ox > cx: room = min(room, 2 * ((ox - 50 * S) - 12 - cx))
+        else: room = min(room, 2 * (cx - (ox + 50 * S) - 12))
+    lx, ly = cx - (panel_idx % COLS) * W, cy - (panel_idx // COLS) * H
+    if ly >= 900 and lx > W / 2: room = min(room, 2 * (545 - lx))   # Pip stands at the bottom right, from about x 555
+    return int(max(150, room))
 
 
 def text_layer(text, scale, thick):
@@ -246,8 +274,9 @@ def build_item(panel_idx, slot, it):
             for h_ in wb_creative.hatch(cx + 18 * S, cy + 47 * S, 62 * S, 7): parts.append(('s', (150, 150, 162), h_, 3))
         if it.get('label'):
             lay = text_layer(str(it['label']), 1.5, 2)
-            if lay.shape[1] > GEOM[2] - 20:
-                f = (GEOM[2] - 20) / lay.shape[1]; lay = cv2.resize(lay, (GEOM[2] - 20, max(8, int(lay.shape[0] * f))), interpolation=cv2.INTER_AREA)
+            _room = label_room(panel_idx, slot, S)   # 2026-12-22: never into a neighbour picture
+            if lay.shape[1] > _room:
+                f = _room / lay.shape[1]; lay = cv2.resize(lay, (_room, max(8, int(lay.shape[0] * f))), interpolation=cv2.INTER_AREA)
             parts.append(('t', it.get('lcolor', 'k'), lay, cx - lay.shape[1] / 2, cy + 55 * S + 6))
     elif kind in ('text', 'number'):
         lay = text_layer(str(it['text']), 2.3 if kind == 'text' else 3.0, 3 if kind == 'text' else 4)
