@@ -416,3 +416,14 @@ def test_a_usable_label_is_not_sent_to_the_model_and_off_draws_nothing():
     it = _items(s)
     assert it[0]['label'] == 'Morning'
     assert all(i.get('name', '').replace('\ufe0f', '') != 'emoji:📴' for i in it)
+
+
+def test_cross_as_a_verb_and_wooden_as_a_describing_word_draw_nothing():
+    """Run 51044865104: an ORTHODOX CROSS for 'no neighbor can ever cross', WOOD for 'one wooden apple'."""
+    v = P._vocab(); Q = P._Q()
+    assert P._verb_like('cross', 'That sweat creates a boundary no neighbor can ever cross.')
+    assert not [w for w, c in P._line_things('Build your own future starting with one wooden apple today.', v, Q.ABSTRACT) if w == 'wooden']
+    sh = {'title': 'Locke: Property', 'panels': [{'title': 'The Wood', 'sentences': [
+        {'say': 'That sweat creates a boundary no neighbor can ever cross.', 'item': {'kind': 'text', 'text': 'Cross', 'anchor': 'cross'}}]}]}
+    s = P.apply(sh, ask=None)
+    assert _items(s)[0].get('name', '').replace('\ufe0f', '') != 'emoji:☦'

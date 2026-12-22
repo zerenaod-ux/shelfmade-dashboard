@@ -359,6 +359,8 @@ def _line_things(say, vocab, abstract):
         # round 3 (run 51030126610): "picking between friends and a deadline" drew a PICK. An -ing or -ed word is a thing
         # only when the picture list holds that exact word (ring, king, bed), never by its first letters.
         if (lw.endswith('ing') or lw.endswith('ed')) and lw not in _concrete() and lw not in STEM_ALIAS: continue
+        # run 51044865104: 'one wooden apple' drew WOOD. A material word right before another word describes that word.
+        if lw in ('wooden', 'golden', 'woolen', 'stony', 'icy', 'fiery', 'sandy', 'glassy', 'rocky') and k + 1 < len(words): continue
         ch = _lookup(lw, _concrete())
         if ch and ch.replace('\ufe0f', '')[:1] not in FACES and (lw, ch) not in out: out.append((lw, ch))
     return out
@@ -675,7 +677,7 @@ MATERIAL = {'wooden': 'wood', 'golden': 'gold', 'woolen': 'wool', 'silken': 'sil
             'stone': 'stone', 'paper': 'paper', 'glass': 'glass', 'gold': 'gold', 'silver': 'silver', 'wood': 'wood',
             'steel': 'steel', 'brick': 'brick'}
 VERB_BEFORE = set('you we they he she it who that which to and then can will must should could would may might do does did '
-                  "don't doesn't didn't never always just let lets please i".split())
+                  "don't doesn't didn't never always just let lets please i ever not cannot can't won't".split())   # 'ever': run 51044865104, an ORTHODOX CROSS for "no neighbor can ever cross"
 DET_AFTER = set('your the a an my his her their this that these those our its it them him you me us up down off out away '
                 'through into over back'.split())
 WEAK_LABEL = set('true truly now today else before after just then long around again away back very more most much many some '
