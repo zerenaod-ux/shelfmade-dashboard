@@ -70,6 +70,33 @@ each `systems/<brand>/rules.yml`), and a title that opens like, or repeats the t
 Any new upload path MUST call it, and its history (data/variety/<brand>.json) must be committed by the job.
 Never turn it off or lower its settings without the owner's word.
 
+## How It Ticks: every film bright, moving and different (owner, 2026-12-22 5:50 AM CT)
+
+What happened: the owner reviewed garage door, differential and pull starter and found the picture "not impressive",
+the ending "this is why" in all three "boring", and missed "the details of the 3D and the zoom in, zoom out clearly":
+"It should be always creative, and it should be always different." Measured on those films (ffmpeg signalstats, 0 to
+255): brightness 141, 103 and 90 against a target of 115 that was only printed on the card (the stop line was 50), and
+colour saturation 9, 4 and 23. 18 of 45 scripts ended on the unfinished loop line "Which is why"; he had already asked
+about it on 2026-12-19 and nothing was changed then.
+
+Now ENFORCED in `ht3d-film-cpu.yml` (numbers live in `systems/howitticks/rules.yml`):
+  1. ENDINGS AND IDEAS: `tools/ht3d_variety.py check <topic>` runs before a full render. A whole last sentence, no
+     "which is why" / "that's why", not shaped like the last 10 films, an `ending_type` that changes, and a
+     `visual_idea` the last 5 films did not use. The render job writes each film into
+     `data/howitticks/variety-ledger.json`. Never edit that ledger by hand.
+  2. LOOK: `motion_modal/scenes/ht3d_common.py` LOOK v2 (coloured backdrop per film, warm key, coloured rim, strip
+     lights, surface grain). The look job measures 8 real frames, SETS the exposure (`tools/ht3d_gate.py expose`), renders
+     them again and only then judges: brightness line 115, colour line 12. Never set brightness by eye or on a local preview.
+  3. CAMERA: `motion_modal/scenes/ht3d_camplan.py` gives every film a real push-in on the key part and a pull-back to the
+     whole machine, plus its visual idea. The scene prints `CAMERA CHECK ...` and the gate reads it.
+  4. `tools/ht3d_daily.py` passes over a film a gate refused, so one script cannot hold the queue.
+
+When you write a new script: give it `ending_type` and `visual_idea`, and run
+`python tools/ht3d_variety.py queue <topics in render order>` before pushing. When you write a new scene: pick colours
+that are not grey on grey, and name the part's beat in the script's `keywords` so the camera knows where to push in.
+The old look and camera are parked behind `HT3D_LOOK=v1`; the old endings are kept in each script as
+`ending_before_2026_12_22`.
+
 ## How It Ticks: always Andrew, never a question opener (owner, 2026-12-20 6:23 PM CT)
 
 Every How It Ticks film, Short or long, is voiced by Andrew and opens by saying the surprising thing, never with a

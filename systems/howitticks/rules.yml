@@ -18,7 +18,27 @@ script_words_min: 140               # NOT enforced by the old path. cards.py mar
 script_words_max: 170               # ENFORCED since 2026-12-21 12:15 AM CT: tools/ht3d_voice.py refuses a longer script (exempt: style_test, stage_*, length_exempt). Measured 2026-12-19: 145 to 162 words gave 44.8 to 49.9 s
 brightness_metric: average luma 0 to 255
 brightness_stop_below: 50           # content-engine publish/ht3d_cpu_deliver.py DARK_STOP; tools/ht3d_gate.py DARK_STOP
-brightness_target_new_films: 115    # ht3d_cpu_deliver.py BRIGHT_TARGET, reported on the review card, not a stop
+brightness_target_new_films: 115    # ht3d_cpu_deliver.py BRIGHT_TARGET, reported on the review card, not a stop. SUPERSEDED for the render by the four lines below (2026-12-22)
+
+# LOOK, CAMERA AND ENDINGS (owner 2026-12-22 5:50 AM CT, after garage door, differential and pull starter: brightness and
+# picture "not impressive", the ending "this is why" in all three "boring", "I miss the details of the 3D and the zoom in,
+# zoom out clearly", "it should be always creative, and it should be always different"). Measured on those three films
+# that morning (ffmpeg signalstats, 0 to 255): brightness 141, 103, 90; colour saturation 9, 4, 23. 18 of 45 scripts ended
+# on the unfinished line "Which is why". All ENFORCED inside the render job ht3d-film-cpu.yml:
+look_exposure_set_from_frames: 130  # tools/ht3d_gate.py BRIGHT_TARGET: the look job measures 8 real frames and sets the film's exposure to reach this
+look_brightness_line: 115           # tools/ht3d_gate.py BRIGHT_LINE: under this after the exposure is set, the render does not start (was 50)
+look_colour_line: 12                # tools/ht3d_gate.py SAT_LINE: average saturation of the test frames; a washed-out film does not render
+camera_push_in_min: 1.8             # tools/ht3d_gate.py PUSH_MIN: the key part's shot must grow at least this much on screen (motion_modal/scenes/ht3d_camplan.py)
+camera_pull_back_min: 1.4           # tools/ht3d_gate.py PULL_MIN: the last shot must pull back at least this much, to the whole machine
+ending_whole_sentence: true         # tools/ht3d_variety.py rule 1: no unfinished loop line
+ending_banned: which is why, that's why, this is why, that is why, here's why, that's how, this is how   # rule 2, in the last two sentences
+ending_differs_from_last: 10        # rule 3: the last sentence does not start with the same two words as any of the last 10 films
+ending_types: payoff_image, number, consequence, twist_back, notice_next_time, contrast   # rule 4: named in the script, never the same as the film before, at most 4 in 10
+naming_line_thats_a_max_in_10: 3    # rule 5: "That's a ..." as the line that names the part
+visual_idea_differs_from_last: 5    # rule 6: any 6 films in a row use 6 different visual ideas
+visual_ideas_camera: hero_orbit, macro_flyby, top_down, slow_motion, rack_focus, start_macro   # done by the camera for any scene (ht3d_camplan.py)
+visual_ideas_scene: xray, cutaway, exploded, trace_line, scale_comparison                      # only when the scene really builds it
+variety_ledger: data/howitticks/variety-ledger.json   # written by the render job after each film from master; read by tools/ht3d_variety.py and tools/ht3d_daily.py
 review: owner_approves_in_app_before_booking
 never: pause_posting, delete_video_or_version
 first_viewer_min_score: 7           # idea A3, 2026-12-20. stations/check/first_viewer.py. REPORT ONLY until its scores are compared with real "stayed to watch" percent
