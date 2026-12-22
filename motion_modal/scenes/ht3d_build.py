@@ -4,6 +4,8 @@ funny fails, a camera shot per beat, no subtitles, a loop ending). A film module
 keyed by beat name. Every value is a function of time, so any frame range renders on its own."""
 import os
 import math
+import ht3d_common                 # 2026-12-22: read TOPIC and SCRIPT where setup() put them (a star import copies them too early)
+import ht3d_camplan as camplan     # 2026-12-22: the camera plan's numbers, kept apart so they can be tested without Blender
 from ht3d_common import *  # noqa: F401,F403
 
 
@@ -110,6 +112,9 @@ def wobble(t, t0, dur=1.2, amt=.06, f=9.):
     e = t - t0; return amt * math.sin(e * f * 2 * math.pi) * (1 - e / dur)
 
 
+_CAM = {}; _CHECKED = False
+
+
 def film_camera(sc, fstop=6.):
     return camera(sc, fstop)
 
@@ -120,6 +125,18 @@ def beat_plan(at, order, end):
     for b in order:
         plan += [(at(b, 0), b), (at(b, 1), b)]
     plan.append((end + 1, order[-1]))
+    # 2026-12-22: remember the beats for the camera plan (cam_v2) and pick this film's key beat and visual idea.
+    # Key beat = the beat that names the part (the script's keyword beat), else the middle beat.
+    try:
+        kw = [k.get('beat') for k in (ht3d_common.SCRIPT.get('keywords') or []) if k.get('beat') in order]
+        key = order.index(kw[0]) if kw else len(order) // 2
+        idea = os.environ.get('VISUAL_IDEA') or ht3d_common.SCRIPT.get('visual_idea') or None
+        _CAM.update(at=at, order=list(order), end=end, key=key, idea=idea, seed=camplan.seed_of(ht3d_common.TOPIC))
+        if idea == 'slow_motion':
+            ht3d_common.TIME_WARP = lambda t, a=at(order[key], 0), b=at(order[key], 1): camplan.warp(t, a, b, 'slow_motion')
+        print('CAMERA PLAN v2: key beat %s, visual idea %s, seed %d' % (order[key], idea, _CAM['seed']), flush=True)
+    except Exception as e:
+        print('CAMERA PLAN v2 not set (old camera is used):', e, flush=True); _CAM.clear()
     # 2026-12-17. Print the beat and sub-shot table into the render log. The timeline only exists inside the
     # render, so checking a specific cut meant guessing which frame numbers to render - and I guessed wrong,
     # spending two CPU renders on a window that straddled a beat boundary instead of a sub-shot one. With this
@@ -134,9 +151,58 @@ def beat_plan(at, order, end):
     return plan
 
 
-def move_cam(cam, tgt, plan, shots, t):
+def _beat_of(t):
+    """(beat number, how far through the beat, shot number in the beat, how far through that shot) at time t."""
+    at, order, end = _CAM['at'], _CAM['order'], _CAM['end']
+    bi = len(order) - 1
+    for i, b in enumerate(order):
+        if t < at(b, 1): bi = i; break
+    t0 = at(order[bi], 0); t1 = at(order[bi], 1)
+    u = max(0., min(1., (t - t0) / max(t1 - t0, 1e-6)))
+    si = min(int(u * CUTS_PER_BEAT), CUTS_PER_BEAT - 1)
+    return bi, u, si, u * CUTS_PER_BEAT - si
+
+
+def cam_v2(plan, shots, t):
+    """The scene's own shot, then the 2026-12-22 camera plan on top (ht3d_camplan.py): a real push-in and pull-back
+    on the key beat, a pull-back to the whole machine at the end, and this film's visual idea."""
     pos, look, lens = plan_camera(plan, shots, t)
+    if not (LOOK_V2 and _CAM): return pos, look, lens, None
+    bi, u, si, v = _beat_of(t)
+    f = camplan.factors(bi, len(_CAM['order']), si, CUTS_PER_BEAT, v, u, _CAM['key'], _CAM['idea'], _CAM['seed'])
+    d = pos - look; D = d.length
+    if f['top']:                                   # look straight down on the machine, then tilt back to the shot
+        d = d.lerp(Vector((0, -.12 * D, D)), f['top'])
+    if f['orbit']: d = Matrix.Rotation(math.radians(f['orbit']), 3, 'Z') @ d
+    d = d * f['dist']
+    if f['side']:                                  # slide sideways along the part
+        right = d.cross(Vector((0, 0, 1)))
+        if right.length > 1e-6: d = d + right.normalized() * (f['side'] * d.length)
+    if look.z + d.z < .02: d.z = .02 - look.z      # never under the floor
+    return look + d, look, lens * f['lens'], f['fstop']
+
+
+def move_cam(cam, tgt, plan, shots, t):
+    global _CHECKED
+    if LOOK_V2 and _CAM and not _CHECKED:          # once per render: say what the camera will do, for the gate and the log
+        _CHECKED = True
+        try:
+            end = _CAM['end']; n = max(2, int(end * 8)); size = []
+            for k in range(n + 1):
+                tt = end * k / n; p, l, ln, _ = cam_v2(plan, shots, tt); size.append((tt, ln / max((p - l).length, 1e-6), _beat_of(tt)))
+            kb = _CAM['key']; lb = len(_CAM['order']) - 1
+            ks = [z for tt, z, b in size if b[0] == kb and b[2] == 1] or [1.]
+            ls = [z for tt, z, b in size if b[0] == lb and b[2] == CUTS_PER_BEAT - 1] or [1.]
+            print('CAMERA CHECK idea=%s key_beat=%s push_in=x%.2f pull_back=x%.2f widest_to_closest=x%.2f' % (
+                _CAM['idea'], _CAM['order'][kb], max(ks) / min(ks), max(ls) / min(ls), max(z for _, z, _b in size) / min(z for _, z, _b in size)), flush=True)
+        except Exception as e:
+            print('CAMERA CHECK not computed:', e, flush=True)
+    pos, look, lens, fstop = cam_v2(plan, shots, t)
     d = (pos - look).length; cam.location = pos + breathe(t, d); tgt.location = look; cam.data.lens = lens
+    if fstop:
+        if 'fstop0' not in _CAM: _CAM['fstop0'] = cam.data.dof.aperture_fstop
+        cam.data.dof.aperture_fstop = fstop
+    elif 'fstop0' in _CAM: cam.data.dof.aperture_fstop = _CAM['fstop0']
 
 
 # 2026-12-17. Overridable so the old and new pacing can be rendered from the same commit and compared

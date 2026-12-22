@@ -10,6 +10,7 @@ on:
       chunks: {description: 'parallel CPU jobs. Capped at 12 since 2026-12-19: GitHub free allows 20 jobs at once for the WHOLE account, all repos together; 18 here left 2 for every other system for 2 hours', default: '12'}
       frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
       cuts: {description: 'camera cuts per beat (1 = the old one-dolly-per-beat pacing, 3 = current)', default: ''}
+      exposure: {description: 'optional, stops: brighten (+) or darken (-) every frame. Empty = the look check measures 8 frames and sets it (2026-12-22)', default: ''}
       again: {description: 'yes = render this topic again although it was fully rendered in the last 12 hours (rule: put every fix into ONE render)', default: ''}
       next: {description: 'optional: topics to render after this one, comma list (a chain keeps at most one film per chain running)', default: ''}
 jobs:
@@ -123,6 +124,7 @@ jobs:
         run: |
           N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; [ "$C" -gt 12 ] && C=12; [ "$C" -lt 1 ] && C=1; I=${{ matrix.i }}   # same cap as the plan step: with the raw input a run asked for more than 12 would have skipped frames (found 2026-12-19, never hit: every run since the cap sent 12)
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; echo "pacing override: $CUTS_PER_BEAT cuts per beat"; fi
+          if [ -n "${{ inputs.exposure }}" ]; then export EXPOSURE="${{ inputs.exposure }}"; elif [ -n "${{ needs.look.outputs.exposure }}" ]; then export EXPOSURE="${{ needs.look.outputs.exposure }}"; fi; echo "exposure: ${EXPOSURE:-0} stops"
           if [ -n "${{ inputs.frames }}" ]; then export FRAMES="${{ inputs.frames }}"; F0=1;
           else STEP=$(( (N + C - 1) / C )); F0=$(( I * STEP + 1 )); F1=$(( F0 + STEP - 1 )); [ $F1 -gt $N ] && F1=$N; export F0 F1; fi
           echo "frames $F0-${F1:-list} of $N  (nproc $(nproc))"
@@ -134,7 +136,7 @@ jobs:
           T=$(date +%s); ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-$I.log 2>&1 || true
           # the beat rows are indented and end in "sub-shot cuts at frames [...]" (ht3d_build.py ~line 132),
           # so they are matched on that phrase, not on a leading word. Checked against the print before dispatching.
-          grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback|BEAT TABLE|sub-shot cuts at frames' blender-$I.log || true
+          grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback|BEAT TABLE|sub-shot cuts at frames|LOOK v2|CAMERA PLAN|CAMERA CHECK' blender-$I.log || true
           S=$(( $(date +%s) - T )); K=$(ls fr/*.png | wc -l); echo "CPU_SECONDS $S FRAMES $K PER_FRAME $(( S / (K>0?K:1) ))"
           test "$K" -gt 0
           mkdir -p part

@@ -4,9 +4,32 @@ objects, its motion and its camera plan. Rules learned on the seatbelt film are 
 - parent inverses are set only after view_layer.update();
 - every value is a function of time, so any frame range renders on its own (the film is split across GPUs);
 - no subtitles or title text here (the owner's rule); the motion carries the story.
-Env: TIMELINE, OUT, F0, F1, FRAMES (comma list, for quick checks), SAMPLES, SCALE (%), DEVICE (GPU or CPU)."""
-import bpy, json, math, os, time
+Env: TIMELINE, OUT, F0, F1, FRAMES (comma list, for quick checks), SAMPLES, SCALE (%), DEVICE (GPU or CPU),
+EXPOSURE (stops, set by the look check), HT3D_LOOK=v1 (the look and camera before 2026-12-22)."""
+import bpy, json, math, os, sys, time
 from mathutils import Vector, Quaternion, Matrix
+
+
+LOOK_V2 = os.environ.get('HT3D_LOOK', 'v2') != 'v1'
+TOPIC, SCRIPT = '', {}
+TIME_WARP = None       # set by ht3d_build.beat_plan for the slow_motion visual idea; render() and record_motion() both use it
+# one backdrop colour per film, picked by the topic's name, so no two films in a row sit in the same room
+ACCENTS = ((.03, .17, .24), (.24, .09, .04), (.10, .07, .24), (.03, .18, .11), (.25, .17, .03), (.20, .04, .13), (.04, .11, .26), (.22, .06, .05))
+
+
+def _load_script():
+    """The scene file is named after its topic; its script sits in scripts/ht3d/<topic>.json. Never fails."""
+    try:
+        scene = next((a for a in sys.argv if a.endswith('.py') and os.path.basename(a) != 'ht3d_common.py'), '')
+        topic = os.environ.get('HT3D_TOPIC') or os.path.splitext(os.path.basename(scene))[0]
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'ht3d', topic + '.json')
+        return topic, (json.load(open(path)) if os.path.isfile(path) else {})
+    except Exception as e:
+        print('script not read:', e); return '', {}
+
+
+def scene_time(t):
+    return TIME_WARP(t) if TIME_WARP else t
 
 
 def setup():
@@ -17,6 +40,20 @@ def setup():
     sc.render.fps = tl.get('fps', 24); sc.render.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SAMPLES', '40'))
     sc.cycles.use_denoising = True; sc.cycles.max_bounces = 8; sc.render.use_persistent_data = True
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+    # 2026-12-22 LOOK v2 (owner, after garage door, differential and pull starter: "the quality of the brightness, the
+    # visualization are not impressive"). Measured on those three real films (ffmpeg signalstats, 0 to 255): average
+    # brightness 141, 103 and 90 against a target of 115 that was only reported, never enforced, and average colour
+    # saturation 9, 4 and 23: grey machines on a near-black backdrop. v2: a punchier tone curve here, a coloured and lit
+    # backdrop plus reflection lights in studio(), and an exposure the look check sets from MEASURED frames (EXPOSURE,
+    # in stops). HT3D_LOOK=v1 gives the old look back; nothing was deleted.
+    global TOPIC, SCRIPT
+    TOPIC, SCRIPT = _load_script()
+    if LOOK_V2:
+        try: sc.view_settings.look = 'AgX - Punchy'
+        except TypeError: pass
+        try: sc.view_settings.exposure = float(os.environ.get('EXPOSURE') or SCRIPT.get('exposure') or 0)
+        except (TypeError, ValueError): pass
+        print('LOOK v2 topic', TOPIC, 'exposure', round(sc.view_settings.exposure, 2), 'look', sc.view_settings.look, flush=True)
     if os.environ.get('DEVICE', 'GPU') == 'GPU':
         prefs = bpy.context.preferences.addons['cycles'].preferences
         for kind in ('OPTIX', 'CUDA'):
@@ -99,7 +136,7 @@ def render(sc, tl, update):
     if os.environ.get('MOTION_ONLY'):   # 2026-12-14 owner: each part makes ITS OWN sound. No pictures: record how every part moves.
         return record_motion(sc, tl, update, fps, end, out)
     for f in frames:
-        update((f - 1) / fps); sc.frame_set(f); sc.render.filepath = os.path.join(out, 'f_%05d.png' % f)
+        update(scene_time((f - 1) / fps)); sc.frame_set(f); sc.render.filepath = os.path.join(out, 'f_%05d.png' % f)
         bpy.ops.render.render(write_still=True)
     print('RENDER_SECONDS', round(time.time() - t0, 1), 'FRAMES', len(frames), flush=True)
 
@@ -128,7 +165,7 @@ def record_motion(sc, tl, update, fps, end, out):
     objs = [o for o in sc.objects if o.type in ('MESH', 'EMPTY', 'CURVE') and not any(w in o.name.lower() for w in skip)]
     n = int(end * fps); rec = {o.name: [] for o in objs}
     for f in range(1, n + 1):
-        update((f - 1) / fps); sc.frame_set(f); bpy.context.view_layer.update()
+        update(scene_time((f - 1) / fps)); sc.frame_set(f); bpy.context.view_layer.update()
         for o in objs:
             m = o.matrix_basis; e = m.to_euler()   # its OWN motion: a tooth riding on a gear stays still here
             rec[o.name].append([round(v, 5) for v in (*m.translation, e.x, e.y, e.z)])
@@ -143,8 +180,14 @@ def record_motion(sc, tl, update, fps, end, out):
 # ---------- 2026-12-14 second batch: softer studio, see-through parts, slow motion, moving cameras ----------
 def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), rim=(.55, .7, 1.), size=6., power=1.):
     """Soft product-film studio: a seamless floor and backdrop, a big soft key, a cool rim and a low fill."""
+    v2 = LOOK_V2 and not SCRIPT.get('look_v1')
+    if v2 and max(back) < .12:      # a near-black backdrop: give this film its own colour instead
+        from ht3d_camplan import seed_of
+        back = ACCENTS[seed_of(TOPIC) % len(ACCENTS)]
+    if v2: key, power = tuple(min(1., c * 1.02) for c in key), power * 1.25
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-    w.node_tree.nodes['Background'].inputs['Color'].default_value = (*back, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = .6
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = ((.20, .22, .26, 1) if v2 else (*back, 1))
+    w.node_tree.nodes['Background'].inputs['Strength'].default_value = (1. if v2 else .6)
     F = mat('floor', floor, .55, coat=.15)
     bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, 0, 0)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(F)
     bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, size * 1.6, size * 1.5), rotation=(math.radians(90), 0, 0))
@@ -156,6 +199,18 @@ def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), r
         bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.object; L.name = nm
         L.data.energy = e * power * (size / 6) ** 2; L.data.color = col; L.data.size = sz
         c = L.constraints.new('TRACK_TO'); c.target = fl; out.append(L)
+    if v2:
+        # a pool of light on the backdrop, so the machine stands in front of a glow, not a flat dark wall
+        bpy.ops.object.light_add(type='AREA', location=(0, size * 1.05, size * .55), rotation=(math.radians(90), 0, 0)); g = bpy.context.object
+        g.name = 'glow'; g.data.energy = 1500 * power * (size / 6) ** 2; g.data.size = size * 1.6
+        g.data.color = tuple(min(1., .35 + c * 2.6) for c in back); out.append(g)
+        # two tall strip lights, left and right in front: they are what shows up as the bright lines on metal and glass
+        aim = bpy.data.objects.new('strip_aim', None); sc.collection.objects.link(aim); aim.location = (0, 0, size * .22)
+        for nm, x in (('strip_l', -size * .75), ('strip_r', size * .75)):
+            bpy.ops.object.light_add(type='AREA', location=(x, -size * .55, size * .45)); L = bpy.context.object; L.name = nm
+            L.data.shape = 'RECTANGLE'; L.data.size = size * .12; L.data.size_y = size * 1.1
+            L.data.energy = 260 * power * (size / 6) ** 2; L.data.color = (1., .97, .94)
+            L.constraints.new('TRACK_TO').target = aim; out.append(L)
     return out
 
 
