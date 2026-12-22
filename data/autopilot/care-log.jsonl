@@ -6,3 +6,5 @@
 {"at": "2026-12-22T02:55Z", "kind": "rerun", "workflow": "ht-yt", "run": 50957785235, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-22T03:16Z", "kind": "doctor", "workflow": "ht-learn", "run": 50958295609, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-22T03:16Z", "kind": "doctor", "workflow": "ht-yt", "run": 50957785235, "what": "failed again after the re-run: doctor started (ok)"}
+{"at": "2026-12-22T06:27Z", "kind": "rerun", "workflow": "yt-mindlore-shorts", "run": 50987127372, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-22T06:27Z", "kind": "rerun", "workflow": "yt-doodles-shorts", "run": 50987122536, "what": "failed: re-ran its failed jobs once (ok)"}
