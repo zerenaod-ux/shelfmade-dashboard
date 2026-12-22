@@ -92,20 +92,17 @@
    }
   },
   "gh749-dd-youtube": {
-   "video": "ENurrN4_yaI",
+   "video": "Arn2Yj4G-o8",
    "due": "2026-12-25T03:00:00.000Z",
-   "title": "Why Spiders Terrify Her So Much \ud83d\udd77\ufe0f | Leo & Mia",
+   "title": "Why the Brave One Screamed \ud83d\udc1e | Leo & Mia",
    "by": "youtube-api",
-   "from_release": "doodles-sbfix-20261222-f9cf-51150929232",
-   "lufs_before": null,
-   "lufs_after": null,
-   "replaces": "_q4In_w_w7s",
-   "swapped_at": "2026-12-22T22:27:49Z",
+   "from_release": "doodles-sbcut-20261222-f9cf-51193349680",
+   "replaces": "ENurrN4_yaI",
+   "swapped_at": "2026-12-22T23:10:03Z",
    "cover": {
-    "hash": "efb72136c04dd924",
-    "distance": 22,
-    "note": "frame at 34.2 s",
-    "youtube_shows_distance": 26
+    "hash": "e50d23d0da9e89f1",
+    "distance": 26,
+    "note": "frame at 15.3 s"
    }
   }
  },
@@ -145,6 +142,27 @@
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "hold_confirmed": true,
    "why": "2026-12-22: replaced by the rebuilt upload ENurrN4_yaI from release doodles-sbfix-20261222-f9cf-51150929232 (pictures remade to match their lines)"
+  },
+  "gh749-dd-youtube@ENurrN4_yaI": {
+   "video": "ENurrN4_yaI",
+   "title": "Why Spiders Terrify Her So Much \ud83d\udd77\ufe0f | Leo & Mia",
+   "by": "youtube-api",
+   "from_release": "doodles-sbfix-20261222-f9cf-51150929232",
+   "lufs_before": null,
+   "lufs_after": null,
+   "replaces": "_q4In_w_w7s",
+   "swapped_at": "2026-12-22T22:27:49Z",
+   "cover": {
+    "hash": "efb72136c04dd924",
+    "distance": 22,
+    "note": "frame at 34.2 s",
+    "youtube_shows_distance": 26
+   },
+   "was_due": "2026-12-25T03:00:00.000Z",
+   "parked_at": "2026-12-22T23:10:03Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "replaced by a better cut of the same story: Arn2Yj4G-o8 (doodles-sbcut-20261222-f9cf-51193349680)"
   }
  }
 }
