@@ -1,14 +1,14 @@
 {
- "at": "2026-12-22T17:40Z",
+ "at": "2026-12-22T20:51Z",
  "providers": {
-  "GEMINI_API_KEY": "ok gemini-3.5-flash-lite (1.2 s)",
-  "GEMINI_API_KEY2": "ok gemini-3.5-flash-lite (51.6 s)",
-  "GEMINI_API_KEY3": "ok gemini-3.5-flash-lite (13.0 s)",
-  "GROQ_API_KEY": "ok qwen/qwen3.8-27b (0.6 s)",
+  "GEMINI_API_KEY": "ok gemini-3.5-flash-lite (1.5 s)",
+  "GEMINI_API_KEY2": "ok gemini-3.5-flash-lite (1.3 s)",
+  "GEMINI_API_KEY3": "ok gemini-3.6-flash (18.6 s)",
+  "GROQ_API_KEY": "ok qwen/qwen3.8-27b (0.5 s)",
   "CEREBRAS_API_KEY": "no key",
   "OPENROUTER_API_KEY": "cooling",
   "MISTRAL_API_KEY": "no key",
   "KEYLESS_LLM7": "error no answer",
-  "KEYLESS_OVH": "ok Meta-Llama-3_3-70B-Instruct (1.8 s)"
+  "KEYLESS_OVH": "ok Meta-Llama-3_3-70B-Instruct (1.6 s)"
  }
 }
