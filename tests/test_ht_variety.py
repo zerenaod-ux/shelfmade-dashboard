@@ -126,7 +126,7 @@ def test_gate_exposure_and_camera_line(tmp_path):
 
 
 def test_wide_shots_stand_closer_and_the_opening_travels_in():
-    """2026-12-22 12:30 PM CT: wide shots were small parts on an empty floor (differential remake, first 10 seconds)."""
+    """2026-12-22 12:26 PM CT: wide shots were small parts on an empty floor (differential remake, first 10 seconds)."""
     old = C.factors(3, 7, 0, 3, .5, .1, 2, 'hero_orbit', wide=False)['dist']
     new = C.factors(3, 7, 0, 3, .5, .1, 2, 'hero_orbit', wide=True)['dist']
     assert abs(new / old - C.WIDE_TIGHT) < 1e-9
