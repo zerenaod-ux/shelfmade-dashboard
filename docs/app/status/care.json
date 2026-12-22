@@ -1,20 +1,5 @@
 {
- "at": "2026-12-22T03:16Z",
- "actions": [
-  {
-   "at": "2026-12-22T03:16Z",
-   "kind": "doctor",
-   "workflow": "ht-learn",
-   "run": 50958295609,
-   "what": "failed again after the re-run: doctor started (ok)"
-  },
-  {
-   "at": "2026-12-22T03:16Z",
-   "kind": "doctor",
-   "workflow": "ht-yt",
-   "run": 50957785235,
-   "what": "failed again after the re-run: doctor started (ok)"
-  }
- ],
- "plain": "2 things handled"
+ "at": "2026-12-22T03:37Z",
+ "actions": [],
+ "plain": "all quiet"
 }
