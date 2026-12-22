@@ -1,15 +1,17 @@
 {
- "when_utc": "2026-12-22T19:42:34Z",
+ "when_utc": "2026-12-22T22:29:44Z",
  "python": "3.11",
- "ok": true,
+ "ok": false,
  "tests": 1045,
- "passed": 1030,
+ "passed": 1029,
  "skipped": 0,
  "known_red": 15,
- "new_red": [],
+ "new_red": [
+  "tests/test_ht_variety.py::test_ht_variety::test_every_film_still_to_render_passes_in_queue_order_today"
+ ],
  "stale_list": [],
  "wrote_real_files": [],
  "not_run": [],
- "run": "51151003644",
- "commit": "d230ad3"
+ "run": "51186307047",
+ "commit": "0b5777d"
 }
