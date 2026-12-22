@@ -6,7 +6,7 @@ CAP = int(os.environ.get('PLAYLIST_ADDS', '60'))
 API = 'https://www.googleapis.com/youtube/v3/'
 
 
-# 2026-12-21 8:58 PM CT: YouTube's own "reason" is read from the error, in full. Before, the error was cut at 150 characters,
+# 2026-12-21 8:52 PM CT: YouTube's own "reason" is read from the error, in full. Before, the error was cut at 150 characters,
 # so run 50915721310 (all three channels HTTP 403) showed only "The request cannot be comp" and nobody could tell a used-up
 # daily quota from a lost permission. A used-up quota is not a fault of this job: it waits for the next quota day (midnight
 # Pacific) and says so, without an alert. Every other 403 still fails loudly.

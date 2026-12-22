@@ -83,7 +83,7 @@ def by_human(r):
     return not actor.endswith('[bot]')
 
 
-# 2026-12-21 9:05 PM CT: a run that failed because a DAILY QUOTA is used up cannot be fixed by a re-run or by the doctor: the
+# 2026-12-21 8:53 PM CT: a run that failed because a DAILY QUOTA is used up cannot be fixed by a re-run or by the doctor: the
 # quota comes back by itself (YouTube: midnight Pacific). Seen on playlists run 50915721310: care re-ran it, it failed again,
 # the doctor found no fix and opened card 744 for the owner, who could do nothing either. Now care reads the failed log first
 # and, for a quota failure, logs "waits for the reset" and starts neither.
