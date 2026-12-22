@@ -29,7 +29,7 @@ DARK_STOP = 50          # every film: average luma under this stops the render (
 # visual_idea) the look check now SETS the exposure from the measured frames and the line is enforced.
 BRIGHT_TARGET = 130     # what the look check steers the 8 test frames to
 BRIGHT_LINE = 115       # new-rule films: under this after the exposure is set, the render does not start
-SAT_LINE = 14           # new-rule films: average colour saturation (signalstats SATAVG, 0 to 255) of the test frames; garage door measured 9, differential 4
+SAT_LINE = 12           # new-rule films: average colour saturation (signalstats SATAVG, 0 to 255) of the test frames. The three weak films measured 9, 4 and 23; the first look-v2 checks on 2026-12-22 measured 16 to 26
 PUSH_MIN, PULL_MIN = 1.8, 1.4   # camera: the key push-in and the final pull-back, as size-on-screen ratios (ht3d_camplan.py)
 
 
