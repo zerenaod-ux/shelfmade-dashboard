@@ -28,7 +28,7 @@ class NoDoubleYouTube(unittest.TestCase):
             (b / 'publish' / 'approved.json').write_text(json.dumps({'items': items}))
             (b / 'data/shelfmade/yt-api-state.json').write_text(json.dumps({'done': {'booked': {'due': due[1]}, **{'o%d' % n: {'due': d} for n, d in enumerate(due)}}}))
             out = []
-            # 2026-12-21 10:40 PM CT: this test read the LIVE posting-slots.json. On Dec 20 that file got
+            # 2026-12-21 about 10:20 PM CT: this test read the LIVE posting-slots.json. On Dec 20 that file got
             # "youtube_direct_only" and "new_style_only" for ShelfMade, so the planner (rightly) planned no YouTube row at
             # all and the test went red without any code being wrong. It now carries its own settings, so it tests the
             # Buffer path it was written for, whatever the live config says. The direct-only case has its own test below.

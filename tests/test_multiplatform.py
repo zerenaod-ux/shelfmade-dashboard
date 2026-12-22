@@ -8,7 +8,7 @@ class PublishingTests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name)
   self.db=patch.object(m,'DB',self.base/'test.sqlite');self.db.start()
   self.old=patch.object(publishing,'DB',self.base/'old.sqlite');self.old.start()
-  # 2026-12-21 10:50 PM CT: payload() asked posting_slots.next_due(..., reserve=True) with the LIVE posting-slots.json,
+  # 2026-12-21 about 10:20 PM CT: payload() asked posting_slots.next_due(..., reserve=True) with the LIVE posting-slots.json,
   # so every run of this file wrote a real slot into posting-slots-used.json (a test using up a real posting time) and
   # the "share now" check went red once slots were switched on. The slot source is now a stand-in: no slot by default.
   self.mocks=[patch.object(m.buffer_api,'reserve_publish',return_value='test-reservation'),patch.object(m.buffer_api,'release_publish'),patch.object(m,'validate_channels'),patch.object(m.posting_slots,'next_due',return_value=None)]

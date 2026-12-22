@@ -2,7 +2,7 @@
 
 Tests kept for the record, not run. Nothing is deleted. Each line says why it was parked and what replaced it.
 
-- `eyes_blink_both_2026-11-26.py` (was `tests/test_eyes_blink_both.py`), parked 2026-12-21 10:55 PM CT.
+- `eyes_blink_both_2026-11-26.py` (was `tests/test_eyes_blink_both.py`), parked 2026-12-21 about 10:20 PM CT.
   It checks the rule of 2026-11-26: when one eye cannot be measured, copy the other eye's mask so both blink.
   On 2026-12-09 that rule was REVERSED on purpose ("Doodles: stable eyes, clean blinks"): if either eye is
   unreadable, neither eye is touched. `doodles_engine/eyes.py` no longer has `_eye_mask`, so this test could

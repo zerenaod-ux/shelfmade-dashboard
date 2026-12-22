@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ONE command for the whole test suite, the same everywhere:   python3 tools/test_all.py
 
-Why this exists (2026-12-21, about 11 PM CT). Two helpers ran "the full suite" that evening and counted 32 and 123
+Why this exists (2026-12-21, about 10:20 PM CT). Two helpers ran "the full suite" that evening and counted 32 and 123
 failing tests. Neither number was the truth, and nobody could say which tests were really red:
   - `python -m unittest discover -s tests` gave 32 (7 failures + 25 errors).
   - one `pytest tests systems` process gave 123 to 138: the systems each have modules with the same names (status,

@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cinematic_pipeline as cp,cinematic_content as cc,cinematic_subtitles as cs,full_jobs,youtube_api,publishing
 class Tests(unittest.TestCase):
  def test_range(self):
-  # 2026-12-21 11:25 PM CT: this test assumed a 480 s maximum, but validate_duration reads the LIVE
+  # 2026-12-21 about 10:20 PM CT: this test assumed a 480 s maximum, but validate_duration reads the LIVE
   # cinematic-settings.json, where the maximum is now 560 s, so 480.1 s stopped being refused and the test went red.
   # The test now sets its own limits and checks the rule: inside the limits passes, outside is refused.
   limits=dict(cp.settings(),full_video_min_seconds=300,full_video_max_seconds=480)
