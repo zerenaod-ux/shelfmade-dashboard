@@ -1724,7 +1724,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false,SCAN_NEWS=null,SCAN_NOPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1753,8 +1753,8 @@ function loadScanner(){
       var h=null;t2.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')h=o}catch(e){}});
       try{SCAN_DAYHEAT=h?JSON.parse(h.message):null}catch(e){SCAN_DAYHEAT=null}
       // 2026-12-15 owner: Scanner V3 grades (test). V3 on the Mac sends them to <topic>-v3, 5 to 10 AM CT only (ntfy limit is shared with V2).
-      fetch('https://ntfy.sh/'+topic+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t3){
-        var rows={},day=null;t3.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var m=JSON.parse(o.message);if(!m.v3)return;
+      loadNewsRings(topic).then(function(){return fetch('https://ntfy.sh/'+topic+'-v3/json?poll=1&since=18h')}).then(function(r){return r.text()}).then(function(t3){
+        var rows={},day=null;t3.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var m=JSON.parse(o.message);if(!m.v3)return;if(m.news)newsAdd(m.day,m.news);
           if(day&&m.day!==day&&m.day>day)rows={};if(!day||m.day>=day){day=m.day;(m.rows||[]).forEach(function(x){rows[x.s+' '+x.t]=x})}}catch(e){}});
         SCAN_V3={day:day,rows:Object.keys(rows).map(function(k){return rows[k]})};renderScanner(host,d)}).catch(function(){SCAN_V3=null;renderScanner(host,d)})
       }).catch(function(){renderScanner(host,d)});
@@ -1768,6 +1768,26 @@ function loadScanner(){
 // stays below, unchanged. Heads-up rows are left out on purpose: they are not alarms and do not ring.
 var V3LAB={quietpop:'Quiet wake-up near the day high',up13:'Up 13%+',newhigh:'New high of day',headsup:'Heads-up first',sweetclimb:'Climb setup',down:'Down on the day',openburst:'Opening-minute burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'};
 var V3BAD={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
+// 2026-12-22 owner: early company news, before the stock moves. Rings carry their own row (title + text), so one message does
+// both jobs; the quiet rows come in the list messages. Today only, newest first.
+function newsAdd(day,list){var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});if(day!==et)return;SCAN_NEWS=SCAN_NEWS||{};
+  (list||[]).forEach(function(x){var k=x.s+' '+String(x.t).slice(0,5);if(!SCAN_NEWS[k]||SCAN_NEWS[k].st!=='ring')SCAN_NEWS[k]=x})}
+function loadNewsRings(topic){SCAN_NEWS=null;
+  return fetch('https://ntfy.sh/'+topic+'-v3ring/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
+    t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var h=/^V3 EARLY NEWS: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(!h||h[1]==='TEST')return;
+      var ln=String(o.message).split('\n'),p=/\$([\d.]+)/.exec(ln[0]),mv=/([+-][\d.]+)% since/.exec(ln[0]);
+      newsAdd(new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),[{s:h[1],t:h[2]+':00',h:ln.slice(1).join(' '),p:p?+p[1]:null,mv:mv?+mv[1]:null,st:'ring',why:''}])}catch(e){}})}).catch(function(){})}
+function renderNews(host,d){
+  var N=Object.keys(SCAN_NEWS||{}).map(function(k){return SCAN_NEWS[k]}).sort(function(a,b){return a.t<b.t?1:-1}),rang=N.filter(function(x){return x.st==='ring'});
+  var W={ring:'GET READY',red:'Warning',moving:'Already moving',late:'Seen late',routine:'Routine',repeat:'More news',closed:'After hours'};
+  var c=el('div','card hu-card'+(rang.length?' hu-card-good':'')),hd=el('div','hu-head');hd.appendChild(el('b','','\uD83D\uDCF0 Early news'));hd.appendChild(el('span','hu-count',String(rang.length)));
+  if(N.length>rang.length){var tg=el('button','chip',SCAN_NOPEN?'\u25BE Only alerts':'\u25B8 All '+N.length);tg.type='button';tg.onclick=function(){SCAN_NOPEN=!SCAN_NOPEN;renderScanner(host,d)};hd.appendChild(tg)}
+  c.appendChild(hd);c.appendChild(el('p','sc-rule','Company news on low-priced stocks, often before the move. Get ready, not a buy. GET READY ones ring.'));
+  var show=SCAN_NOPEN?N:rang;if(!show.length)c.appendChild(el('p','muted','No early news alert yet today.'));
+  show.forEach(function(x){var r=el('div','hu-row'+(x.st==='ring'?' hu-good':'')),lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.p!=null)lf.appendChild(el('span','hu-px','$'+(+(+x.p).toFixed(4))));r.appendChild(lf);
+    var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));md.appendChild(el('span','sc-tag'+(x.st==='red'?'':' sc-ok'),(x.st==='red'?'! '+(x.why||'warning'):(W[x.st]||'News'))));if(x.mv!=null)md.appendChild(el('span','sc-tag',(x.mv>0?'+':'')+x.mv+'% since the news'));md.appendChild(el('div','',x.h));r.appendChild(md);
+    var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';r.appendChild(ch);c.appendChild(r)});
+  host.appendChild(c)}
 function renderFocus(host){
   var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
   var isToday=SCAN_V3&&SCAN_V3.day===etToday;
@@ -1836,6 +1856,7 @@ function renderV3(host,d){var c=el('div','card hu-card'+((SCAN_V3TAB==='S'||SCAN
     host.appendChild(c)}
 function renderScanner(host,d){
   host.textContent='';
+  renderNews(host,d);   // 2026-12-22: news comes before the alarms
   renderFocus(host);   // 2026-12-17: first thing on the screen, before the tiles and every other section
   var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=15&&d.state==='scanning';
   var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
