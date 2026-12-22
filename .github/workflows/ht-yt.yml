@@ -23,7 +23,7 @@ jobs:
         with: {python-version: '3.11'}
       - name: Variety guard tools (2026-12-20, covers must differ)
         continue-on-error: true
-        # 2026-12-22 2:10 AM CT: apt stalled 24 min in run 51013192036 and held every HT booking behind it (the job limit is 40 min).
+        # 2026-12-22 3:05 AM CT: apt stalled 24 min in run 51013192036 and held every HT booking behind it (the job limit is 40 min).
         # Each apt call now has its own time limit and the step has one too; the step may fail, the upload still runs.
         timeout-minutes: 8
         run: pip install -q pillow numpy; command -v ffmpeg >/dev/null || { (timeout 120 sudo apt-get update -qq || true) && timeout 240 sudo apt-get install -y -qq ffmpeg; }
