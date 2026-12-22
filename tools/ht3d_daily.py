@@ -54,6 +54,22 @@ def main(dry=False):
                and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since
                and (r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '') in counted)
     left = max(0, DAILY - made)
+    # 2026-12-22: a film whose last full render run FAILED (a gate refused it: variety, brightness, colour, camera, people)
+    # is passed over for 3 days, so the queue moves on to the next film instead of trying the same one twice a day
+    # forever. The run's title names its topic (run-name in ht3d-film-cpu.yml). It is printed, and it stays in the queue.
+    try:
+        import datetime as _dt
+        cut = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=3)).strftime('%Y-%m-%dT%H:%M:%S')
+        last = {}
+        for r in sorted(json.loads(gh('api', f'repos/{REPO}/actions/workflows/ht3d-film-cpu.yml/runs?per_page=60&branch=master'))['workflow_runs'], key=lambda r: r['created_at']):
+            t = (r.get('display_title') or '').replace('ht3d-film-cpu', '').strip()
+            if t and '(look check)' not in t and r.get('status') == 'completed' and r['created_at'] >= cut: last[t] = r.get('conclusion')
+        failed = {t for t, c in last.items() if c == 'failure'}
+        for t, _ in pending:
+            if t in failed: print('passed over (its last render run failed, look at that run):', t)
+        pending = [(t, x) for t, x in pending if t not in failed]
+    except Exception as e:
+        print('failed-run check not run:', str(e)[:100])
     # 2026-12-22 (owner: endings and pictures must always differ). The render job refuses a film that breaks
     # tools/ht3d_variety.py. So that one such script can never hold the whole queue, the films are tried in queue order
     # and a film that would be refused is passed over here, with the reason printed; it is still in the queue.

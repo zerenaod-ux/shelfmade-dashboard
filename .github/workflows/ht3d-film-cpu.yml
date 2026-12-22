@@ -1,4 +1,7 @@
 name: ht3d-film-cpu
+# 2026-12-22: the run's title names the topic and says when it is only a look check, so tools/ht3d_daily.py can tell which
+# film a failed run belonged to (a film refused by a gate is passed over instead of blocking the queue).
+run-name: "ht3d-film-cpu ${{ inputs.topic }}${{ inputs.frames != '' && ' (look check)' || '' }}"
 # How It Ticks 3D on FREE GitHub CPU runners (owner yes 2026-12-14 4:55 PM CT; Modal credit ran out).
 # Same scenes, same Blender 4.2.3, same Cycles samples, resolution and denoiser (OpenImageDenoise) as the Modal L4 path.
 # voice (Kokoro) -> N parallel CPU jobs, each renders a frame range -> motion pass -> join + sound + title badge -> release.
@@ -164,7 +167,7 @@ jobs:
           test "$K" -gt 0
           mkdir -p part
           if [ -n "${{ inputs.frames }}" ]; then cp fr/*.png part/; else
-          ffmpeg -y -v error -framerate 24 -start_number $F0 -i fr/f_%05d.png -c:v libx264 -preset veryfast -pix_fmt yuv420p -crf 16 part/$(printf %05d $F0).mp4; fi
+          ffmpeg -y -v error -framerate 24 -start_number $F0 -i fr/f_%05d.png -vf "unsharp=5:5:0.45:5:5:0.0" -c:v libx264 -preset veryfast -pix_fmt yuv420p -crf 16 part/$(printf %05d $F0).mp4; fi   # 2026-12-22: a light sharpen on the brightness only, so edges and the new surface grain survive the phone's compression
       - uses: actions/upload-artifact@v4
         with: {name: 'part-${{ matrix.i }}', path: part/, retention-days: 3}
       - uses: actions/upload-artifact@v4   # 2026-12-18: Blender's FULL log, so the beat table can actually be read
