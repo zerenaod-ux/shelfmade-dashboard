@@ -1,24 +1,15 @@
 {
- "when_utc": "2026-12-22T04:39:47Z",
+ "when_utc": "2026-12-22T04:42:33Z",
  "python": "3.11",
- "ok": false,
+ "ok": true,
  "tests": 944,
- "passed": 920,
- "skipped": 1,
+ "passed": 929,
+ "skipped": 0,
  "known_red": 15,
- "new_red": [
-  "systems/shared/test_voice_gate.py::T::test_bella_refused_andrew_passes",
-  "tests/test_doodles_pacing.py::PacingTests::test_modest_speed_repair_preserves_originals_and_aligns_before_lipsync",
-  "tests/test_generation_blockers.py::Tests::test_budget_does_not_relax_reuse_or_relevance",
-  "tests/test_generation_blockers.py::Tests::test_pages_expand_when_first_page_contains_only_used_clips",
-  "tests/test_generation_blockers.py::Tests::test_rich_matching_search_fills_exhausted_queries",
-  "tests/test_ht3d_identity.py::test_ht3d_identity::test_adds_layer",
-  "tests/test_scene_direction.py::Tests::test_acquisition_uses_same_beat_counts_as_editing",
-  "tests/test_short_readiness.py::Tests::test_optional_music_preserves_existing_narration_only_shorts"
- ],
+ "new_red": [],
  "stale_list": [],
  "wrote_real_files": [],
  "not_run": [],
- "run": "50973765534",
- "commit": "e0bd25c"
+ "run": "50974114776",
+ "commit": "01db30f"
 }
