@@ -66,7 +66,7 @@ CURATED = {
     'phone': '📱', 'smartphone': '📱', 'mobile phone': '📱', 'cell phone': '📱', 'cellphone': '📱', 'laptop': '💻', 'computer': '💻', 'screen': '💻', 'computer screen': '💻',
     'tv': '📺', 'television': '📺', 'tabs': 'line:tabs', 'browser tabs': 'line:tabs', 'open tabs': 'line:tabs', 'tab': None, 'bell': '🔔', 'notification': '🔔', 'notifications': '🔔',
     'alarm': '⏰', 'alarm clock': '⏰', 'clock': '⏰', 'watch': '⌚', 'stopwatch': '⏱️', 'hourglass': '⏳', 'camera': '📷', 'microphone': '🎤', 'headphones': '🎧',
-    'megaphone': '📣', 'battery': '🔋', 'plug': '🔌', 'robot': '🤖',
+    'megaphone': '📣', 'battery': '🔋', 'plug': '🔌', 'robot': '🤖', 'bot': '🤖',
     # nature
     'mountain': '⛰️', 'hill': '⛰️', 'peak': '⛰️', 'rock': '🪨', 'rocks': '🪨', 'stone': '🪨', 'stones': '🪨', 'boulder': '🪨', 'granite': '🪨', 'pebble': '🪨',
     'brick': '🧱', 'bricks': '🧱', 'wood': '🪵', 'log': '🪵', 'logs': '🪵', 'timber': '🪵', 'plank': '🪵', 'planks': '🪵',
@@ -136,17 +136,25 @@ ADJ = set('a an the my your his her their our this that these those one two thre
 
 SYSTEM = ('You choose what a whiteboard artist draws while each sentence of a short video is spoken. '
           'For EVERY numbered sentence return one entry. '
-          '"thing": ONE physical thing that the sentence ITSELF names with a noun: an object, tool, animal, plant, food, piece of clothing, body part, '
-          'place, building or vehicle that a camera could photograph. Give its plain everyday name in 1 to 3 words (for example "backpack", '
-          '"light switch", "chess board", "browser tabs", "magnifying glass"). If the sentence names several things, choose the one the sentence is most about. '
-          'Use null when the sentence names no physical thing. NEVER choose a picture for a verb, a describing word, a feeling, an idea, a quality or an amount of time: '
+          '"things": the physical things that the sentence ITSELF names with a noun, most important first, at most 3: objects, tools, animals, plants, food, '
+          'clothing, body parts, places, buildings or vehicles that a camera could photograph. For each give "thing" = its plain everyday name in 1 to 3 words '
+          '(for example "backpack", "light switch", "chess board", "browser tabs", "magnifying glass"), "word" = the exact noun copied from the sentence that names it '
+          '(one word), and "kind" = one of object, tool, furniture, device, vehicle, building, place, nature, plant, animal, food, clothing, body, person. '
+          'Use an empty list when the sentence names no physical thing. NEVER list a verb, a describing word, a feeling, an idea, a quality, a rule, a plan or an amount of time: '
           '"open tabs" is about TABS, not an open lock; "leave it on the floor" names a floor, not a broom; "pick one belief" names nothing; '
-          '"no neighbor can cross" names nothing; "pay off" names nothing; a person\'s name is not a thing. Never a symbol that only stands for an idea. '
-          '"word": the exact noun, copied from the sentence, that names the thing (one word, or null). '
-          '"kind": one of object, tool, furniture, device, vehicle, building, place, nature, plant, animal, food, clothing, body, person (or null). '
+          '"no neighbor can cross" names nothing; "pay off" names nothing; a deadline, a punishment, a belief or an ambition is not a thing; a person\'s name is not a thing. '
+          'Never a symbol that only stands for an idea. '
           '"key": the 1 to 3 words, copied from the sentence in the same order and next to each other, that carry its point (never only a person\'s name). '
           'Also return "title_thing" and "title_word" for the video title in the same way (null when the title names no physical thing). '
-          'Answer with JSON only: {"title_thing":...,"title_word":...,"lines":[{"i":1,"thing":...,"word":...,"kind":...,"key":"..."}]}')
+          'Answer with JSON only: {"title_thing":...,"title_word":...,"lines":[{"i":1,"things":[{"thing":"...","word":"...","kind":"..."}],"key":"..."}]}')
+
+
+def things_of(entry):
+    """The model's things for one line, most important first. Accepts the first shape too (one thing, word, kind on the entry)."""
+    if not isinstance(entry, dict): return []
+    out = [t for t in (entry.get('things') or []) if isinstance(t, dict)][:3]
+    if not out and entry.get('thing') and entry.get('word'): out = [{'thing': entry.get('thing'), 'word': entry.get('word'), 'kind': entry.get('kind')}]
+    return out
 
 
 def _Q():
@@ -257,22 +265,33 @@ def _related(word, thing):
 VERB_BEFORE = set("you we they he she it i to can will must should could would may might don't doesn't didn't never always just let lets please ever not cannot can't won't".split())
 
 
+FIRST_VERB_NEXT = set('your the a an my his her their our this that these those one every each all any some in on up down off out away it them him me us yourself no not never to with for from into over through'.split())
+
+
 def _verby(word, say):
     """Is the word plainly used as a verb here? The model already said it is a noun; this local check only refuses the
-    clear cases: the first word of the line or of a clause, or right after a subject or helper word ('you PICK', 'can
-    ever CROSS', 'to WATCH'). It is narrower than pictures._verb_like on purpose ('stuffed with BRICKS you refuse' is a noun)."""
+    clear cases: the first word of the line when a command follows ('PICK the', 'LOCK your', 'CHECK in'), the first word of
+    a clause, or right after a subject or helper word ('you PICK', 'can ever CROSS', 'to WATCH'). It is narrower than pictures._verb_like on purpose ('stuffed with BRICKS you refuse' is a noun)."""
     ws = [x.lower() for x in re.findall(r"[A-Za-z’']+", str(say or ''))]
     w = str(word or '').lower()
     for k, x in enumerate(ws):
         if x != w: continue
-        if k == 0 or ws[k - 1] in VERB_BEFORE: return True
+        if k == 0 and (len(ws) == 1 or ws[1] in FIRST_VERB_NEXT): return True      # 'Pick the', 'Lock your', 'Check in'; not 'Mind bends', 'People forget'
+        if k > 0 and ws[k - 1] in VERB_BEFORE: return True
         if re.search(r"[,;:]\s+" + re.escape(w) + r"\b", str(say or '').lower()): return True
     return False
 
 
 def choose(entry, say, used_room, abstract=()):
-    """One model entry -> (picture id, label word) or (None, None). Every check here is local and can only REFUSE."""
-    if not isinstance(entry, dict): return None, None
+    """One model entry -> (picture id, label word) or (None, None): the first of its things that passes every local
+    check and has a picture. Every check here is local and can only REFUSE."""
+    for t in things_of(entry):
+        pic, word = _choose_one(t, say, used_room, abstract)
+        if pic: return pic, word
+    return None, None
+
+
+def _choose_one(entry, say, used_room, abstract=()):
     word, thing, kind = entry.get('word'), entry.get('thing'), str(entry.get('kind') or '').lower()
     if not word or not thing or not _in_line(word, say): return None, None
     w = _norm(word)
@@ -283,7 +302,7 @@ def choose(entry, say, used_room, abstract=()):
         if not pic or not drawable(pic): continue
         allowed = AMBIG.get(_norm(name)) or AMBIG.get(w)
         if allowed and kind not in allowed: continue
-        if pic in used_room: return None, None                 # the same picture twice in one room: write the words
+        if pic in used_room: continue                          # the same picture twice in one room: not again
         return pic, w
     return None, None
 
@@ -375,7 +394,7 @@ def apply(script, ask=None, symbols=True):
             pic, word = choose(e, say, room, Q.ABSTRACT)
         elif by != 'model':
             pic, word = _writer_named(it, say, room)
-        if not pic and symbols and (e is None or not e.get('thing')):
+        if not pic and symbols:
             pic, word = _symbol(say, room)
         if not pic and n == 0:
             pic, word, lab = _opening(script, ans.get('title'), author)
@@ -383,12 +402,13 @@ def apply(script, ask=None, symbols=True):
                 _picture(it, pic, word or 'book', lab, thing=('an open book' if pic == 'emoji:📖' else word), key=key_of(e, say, author)); room.add(pic); drawn += 1
                 rec['draws'] = pic + ' (opening: ' + str(lab) + ')'; lines.append(rec); continue
         if pic:
-            _picture(it, pic, word, thing=(e or {}).get('thing') or word, key=key_of(e, say, author)); room.add(pic); drawn += 1
+            _thing = next((t.get('thing') for t in things_of(e) if _norm(t.get('word')) == word), None)
+            _picture(it, pic, word, thing=_thing or word, key=key_of(e, say, author)); room.add(pic); drawn += 1
             rec['draws'] = pic + ' "' + word + '"'
         else:
             key = key_of(e, say, author)
             _words_item(it, key); rec['draws'] = 'words "' + key + '"'
-            if e and e.get('thing'): rec['no_picture_for'] = str(e.get('thing'))[:40]
+            if things_of(e): rec['no_picture_for'] = ', '.join(str(t.get('thing'))[:24] for t in things_of(e))
         lines.append(rec)
     q = script.setdefault('quality', {})
     q['pictures'] = {'mode': 'meaning', 'by': by, 'pictures': drawn, 'words': len(rows) - drawn, 'lines': lines, 'log': log,
