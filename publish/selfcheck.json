@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T20:02:36+00:00",
+ "at": "2026-12-22T20:27:30+00:00",
  "level": "warn",
  "checks": [
   {
@@ -20,12 +20,12 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 4 h ago"
+   "text": "ok=True, checked 5 h ago"
   },
   {
    "name": "Approved videos reach the queue",
    "ok": false,
-   "text": "approved but NOT queued: #730 Review: Nietzsche: Break Free From Endle; #729 Review: Hawkins: Follow This Blueprint f; #728 Review DOODLES: Why Choosing One Donut T; #706 Review ML: STYLE TEST Why Nobody Noticed"
+   "text": "approved but NOT queued: #730 Review: Nietzsche: Break Free From Endle; #729 Review: Hawkins: Follow This Blueprint f; #728 Review DOODLES: Why Choosing One Donut T"
   },
   {
    "name": "Free-tier room",
@@ -59,8 +59,8 @@
   },
   {
    "name": "Playlist flywheel",
-   "ok": false,
-   "text": "problem: shelfmade HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The; mindlore HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The; doodles HTTP 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The | auto-fix started"
+   "ok": true,
+   "text": "ok (shelfmade: added 0 video(s); mindlore: added 0 video(s); doodles: added 0 video(s))"
   },
   {
    "name": "Retitle campaign",
