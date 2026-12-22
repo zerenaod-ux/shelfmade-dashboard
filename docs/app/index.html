@@ -1767,6 +1767,7 @@ function loadScanner(){
       loadNewsRings(topic).then(function(){return fetch('https://ntfy.sh/'+topic+'-v3/json?poll=1&since=18h')}).then(function(r){return r.text()}).then(function(t3){
         var rows={},day=null;t3.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var m=JSON.parse(o.message);if(!m.v3)return;if(m.news)newsAdd(m.day,m.news);
           if(day&&m.day!==day&&m.day>day)rows={};if(!day||m.day>=day){day=m.day;(m.rows||[]).forEach(function(x){rows[x.s+' '+x.t]=x})}}catch(e){}});
+        if(SCAN_RINGS.length){var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});if(day!==et){day=et;rows={}}SCAN_RINGS.forEach(function(x){var k=x.s+' '+x.t;if(!rows[k])rows[k]=x})}
         SCAN_V3={day:day,rows:Object.keys(rows).map(function(k){return rows[k]})};renderScanner(host,d)}).catch(function(){SCAN_V3=null;renderScanner(host,d)})
       }).catch(function(){renderScanner(host,d)});
   }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
@@ -1783,9 +1784,14 @@ var V3BAD={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
 // both jobs; the quiet rows come in the list messages. Today only, newest first.
 function newsAdd(day,list){var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});if(day!==et)return;SCAN_NEWS=SCAN_NEWS||{};
   (list||[]).forEach(function(x){var k=x.s+' '+String(x.t).slice(0,5);if(!SCAN_NEWS[k]||SCAN_NEWS[k].st!=='ring')SCAN_NEWS[k]=x})}
-function loadNewsRings(topic){SCAN_NEWS=null;SCAN_POPS=[];
+// 2026-12-22: EARLY and STRONG rings carry their own row too, so the list does not wait for the quiet update (every 45 minutes).
+var SCAN_RINGS=[];
+function ringRow(o){var h=/^V3 (EARLY|STRONG)( \([^)]*\))?( \+ RUNNER)?: ([A-Z.]+)$/.exec(o.title||''),b=/^([A-Z.]+) (\d\d:\d\d:\d\d) ET alarm: ([^]*?)\. /.exec(o.message||'');if(!h||!b||h[4]==='TEST'||h[4]!==b[1])return null;
+  var up=/up (-?[\d.]+)%/.exec(b[3]),m=[];[['quiet wake-up','quietpop'],['new high','newhigh'],['heads-up first','headsup'],['climb setup','sweetclimb'],['2+ red flags','flags2']].forEach(function(p){if(b[3].indexOf(p[0])>=0)m.push(p[1])});
+  return {s:b[1],t:b[2],g:h[1][0],up:up?+up[1]:null,hi:null,m:m,e:false,run:!!h[3]}}
+function loadNewsRings(topic){SCAN_NEWS=null;SCAN_POPS=[];SCAN_RINGS=[];
   return fetch('https://ntfy.sh/'+topic+'-v3ring/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
-    t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var q=/^V3 QUIET POP: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(q){if(q[1]!=='TEST'&&new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}))SCAN_POPS.push({s:q[1],t:q[2]+':00',m:String(o.message)});return}var h=/^V3 EARLY NEWS: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(!h||h[1]==='TEST')return;
+    t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var rr=ringRow(o);if(rr){if(new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}))SCAN_RINGS.push(rr);return}var q=/^V3 QUIET POP: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(q){if(q[1]!=='TEST'&&new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}))SCAN_POPS.push({s:q[1],t:q[2]+':00',m:String(o.message)});return}var h=/^V3 EARLY NEWS: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(!h||h[1]==='TEST')return;
       var ln=String(o.message).split('\n'),p=/\$([\d.]+)/.exec(ln[0]),mv=/([+-][\d.]+)% since/.exec(ln[0]);
       newsAdd(new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),[{s:h[1],t:h[2]+':00',h:ln.slice(1).join(' '),p:p?+p[1]:null,mv:mv?+mv[1]:null,st:'ring',why:''}])}catch(e){}})}).catch(function(){})}
 function renderNews(host,d){
@@ -1796,7 +1802,7 @@ function renderNews(host,d){
   if(!S.length)host.appendChild(el('p','sv-none',SCAN_NF==='red'?'No warnings today.':SCAN_NF==='ring'?'No news alert has rung today.':'No company news yet today. News starts at 3 AM your time.'));
   S.forEach(function(x){var r=el('div','sv-al '+(x.st==='ring'?'k-news':'k-off')),h=el('div','sv-top');h.appendChild(svSym(x.s));if(x.p!=null)h.appendChild(el('span','sv-px','$'+(+(+x.p).toFixed(4))));h.appendChild(svTime(x.t));r.appendChild(h);
     r.appendChild(el('p','sv-h',x.h));var m=el('p','sv-why'+(x.st==='red'?' sv-warn':''),x.st==='red'?'Warning: '+(x.why||'read it first'):(W[x.st]||''));if(x.mv!=null)m.appendChild(document.createTextNode((x.st==='red'||W[x.st]?', ':'')+(x.mv>0?'+':'')+x.mv+'% since the news'));r.appendChild(m);host.appendChild(r)});
-  if(N.length)host.appendChild(el('p','sv-note','Company news on stocks from $0.01 to $5. This list refreshes about every 30 minutes; alerts come right away.'))}
+  if(N.length)host.appendChild(el('p','sv-note','Company news on stocks from $0.01 to $5. This list refreshes about every 45 minutes; alerts come right away.'))}
 function svSym(s){var a=el('a','sv-sym',s);a.href='https://www.moomoo.com/stock/'+encodeURIComponent(s)+'-US';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',s+', open the chart');return a}
 function svTime(t){var p=ctTime(t).split(' \u00b7 '),b=el('span','sv-t',(p[1]||t).replace(' CT',''));b.appendChild(el('small','',String(t).slice(0,5)+' ET'));return b}
 // 2026-12-22: every alert that rings, in one list, newest first. Same feeds and the same rows as the three cards it replaces.
