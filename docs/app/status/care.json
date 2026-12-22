@@ -1,20 +1,13 @@
 {
- "at": "2026-12-22T15:47Z",
+ "at": "2026-12-22T16:10Z",
  "actions": [
   {
-   "at": "2026-12-22T15:47Z",
-   "kind": "stuck",
+   "at": "2026-12-22T16:10Z",
+   "kind": "rerun-stuck",
    "workflow": "ht3d-film-cpu differential",
-   "run": 51060404526,
-   "what": "running 184 min, normal is at most 180: cancelled, re-run next pass (ok)"
-  },
-  {
-   "at": "2026-12-22T15:47Z",
-   "kind": "doctor",
-   "workflow": "sys-shelfmade-status",
-   "run": 51090065051,
-   "what": "failed again after the re-run: doctor started (ok)"
+   "run": "51060404526",
+   "what": "re-run after the stuck cancel (ok)"
   }
  ],
- "plain": "2 things handled"
+ "plain": "1 things handled"
 }
