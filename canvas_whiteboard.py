@@ -12,12 +12,6 @@ Spec (JSON-able dict):
  Items fill slots 0..5 of a panel (3 columns x 2 rows) in order; arrow/cross refer to earlier slot numbers.
 """
 import math, re, subprocess, sys, json
-try:
-    import numpy as np, cv2
-except ModuleNotFoundError:
-    import subprocess
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "opencv-python"])
-    import numpy as np, cv2
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 from wb_icons import ICONS, LT, circ
