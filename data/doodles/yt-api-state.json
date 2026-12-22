@@ -92,15 +92,15 @@
    }
   },
   "gh749-dd-youtube": {
-   "video": "_q4In_w_w7s",
+   "video": "ENurrN4_yaI",
    "due": "2026-12-25T03:00:00.000Z",
    "title": "Why Spiders Terrify Her So Much \ud83d\udd77\ufe0f | Leo & Mia",
    "by": "youtube-api",
-   "cover": {
-    "hash": "f41e098dc4f66a4b",
-    "distance": 26,
-    "note": "frame at 30.5 s"
-   }
+   "from_release": "doodles-sbfix-20261222-f9cf-51150929232",
+   "lufs_before": null,
+   "lufs_after": null,
+   "replaces": "_q4In_w_w7s",
+   "swapped_at": "2026-12-22T22:27:49Z"
   }
  },
  "held_repeat": {
@@ -124,6 +124,21 @@
    "parked_at": "2026-12-21T19:05:14Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "owner 2026-12-19: old style, off the schedule"
+  },
+  "gh749-dd-youtube@_q4In_w_w7s": {
+   "video": "_q4In_w_w7s",
+   "title": "Why Spiders Terrify Her So Much \ud83d\udd77\ufe0f | Leo & Mia",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "f41e098dc4f66a4b",
+    "distance": 26,
+    "note": "frame at 30.5 s"
+   },
+   "was_due": "2026-12-25T03:00:00.000Z",
+   "parked_at": "2026-12-22T22:27:49Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "hold_confirmed": true,
+   "why": "2026-12-22: replaced by the rebuilt upload ENurrN4_yaI from release doodles-sbfix-20261222-f9cf-51150929232 (pictures remade to match their lines)"
   }
  }
 }
