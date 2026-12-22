@@ -139,13 +139,14 @@
    "sound": "loud"
   },
   "ce-20261216-1005-spraycan": {
-   "video": "TO7fwN5kb6Y",
+   "video": "Sp-Hn2Ipil8",
    "due": "2026-12-24T22:30:00.000Z",
    "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
    "by": "youtube-api",
-   "swapped_from": "pOLEIsX30bI",
+   "swapped_from": "TO7fwN5kb6Y",
    "voice": "andrew",
-   "sound": "loud"
+   "sound": "loud",
+   "opening": "fixed"
   },
   "ce-20261214-1826": {
    "video": "We1EwF7hoFk",
@@ -157,13 +158,14 @@
    "sound": "loud"
   },
   "ce-20261214-1840": {
-   "video": "zw2oUr733QA",
+   "video": "CYys1eLtkdU",
    "due": "2026-12-25T22:30:00.000Z",
    "title": "Why a Water Tower Needs No Pump \u2699",
    "by": "youtube-api",
-   "swapped_from": "bh5u-Sazt5k",
+   "swapped_from": "zw2oUr733QA",
    "voice": "andrew",
-   "sound": "loud"
+   "sound": "loud",
+   "opening": "fixed"
   },
   "ce-20261216-1020-pressurecooker": {
    "video": "yRr-bI0xP-g",
@@ -199,18 +201,24 @@
    "voice_why": "backfilled 2026-12-21: remake run 50740334093 in Andrew, pitch measured 116.8 to 124.0 Hz"
   },
   "ce-20261216-1010-fridgedoor": {
-   "video": "4JeGPNNxqLg",
+   "video": "u0D4Zd7JBHE",
    "due": "2026-12-26T18:30:00.000Z",
    "title": "Why a Fridge Door Pulls Itself Shut \u2699",
    "by": "youtube-api",
-   "voice": "andrew"
+   "voice": "andrew",
+   "swapped_from": "4JeGPNNxqLg",
+   "sound": "loud",
+   "opening": "fixed"
   },
   "ce-20261216-1015-spinningtop": {
-   "video": "-DPx-al5QSI",
+   "video": "LTe9shyb5P4",
    "due": "2026-12-26T22:30:00.000Z",
    "title": "Why a Spinning Top Refuses to Fall \u2699",
    "by": "youtube-api",
-   "voice": "andrew"
+   "voice": "andrew",
+   "swapped_from": "-DPx-al5QSI",
+   "sound": "loud",
+   "opening": "fixed"
   },
   "ce-20261216-1075-pullstarter": {
    "video": "zlXXfOiXVUg",
@@ -414,6 +422,38 @@
    "title": "Why a Water Tower Needs No Pump \u2699",
    "was_due": "2026-12-25T22:30:00.000Z",
    "why": "replaced by zw2oUr733QA (andrew voice, -14 LUFS file)",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "parked_by": "api"
+  },
+  "ce-20261214-1840@zw2oUr733QA": {
+   "tag": "ce-20261214-1840",
+   "title": "Why a Water Tower Needs No Pump \u2699",
+   "was_due": "2026-12-25T22:30:00.000Z",
+   "why": "replaced by CYys1eLtkdU (same film, clear opening)",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "parked_by": "api"
+  },
+  "ce-20261216-1005-spraycan@TO7fwN5kb6Y": {
+   "tag": "ce-20261216-1005-spraycan",
+   "title": "Why a Spray Can Sprays When Nearly Empty \u2699",
+   "was_due": "2026-12-24T22:30:00.000Z",
+   "why": "replaced by Sp-Hn2Ipil8 (same film, clear opening)",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "parked_by": "api"
+  },
+  "ce-20261216-1010-fridgedoor@4JeGPNNxqLg": {
+   "tag": "ce-20261216-1010-fridgedoor",
+   "title": "Why a Fridge Door Pulls Itself Shut \u2699",
+   "was_due": "2026-12-26T18:30:00.000Z",
+   "why": "replaced by u0D4Zd7JBHE (same film, clear opening)",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "parked_by": "api"
+  },
+  "ce-20261216-1015-spinningtop@-DPx-al5QSI": {
+   "tag": "ce-20261216-1015-spinningtop",
+   "title": "Why a Spinning Top Refuses to Fall \u2699",
+   "was_due": "2026-12-26T22:30:00.000Z",
+   "why": "replaced by LTe9shyb5P4 (same film, clear opening)",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "parked_by": "api"
   }
