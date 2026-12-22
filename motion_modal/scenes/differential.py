@@ -5,7 +5,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ht3d_build import *  # noqa: F401,F403
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
-studio(sc, floor=(.3, .3, .32), back=(.05, .055, .065), size=2.2, power=1.)
+# 2026-12-22 remake: the first film measured brightness 103 (target 115) and saturation 4 of 255, all grey. A dark blue
+# polished floor under the steel and gold gears; the backdrop colour and the coloured rim light come from studio().
+# The old floor: (.3, .3, .32).
+studio(sc, floor=(.06, .09, .15), back=(.05, .055, .065), size=2.2, power=1.)
 STEEL = brushed('steel', (.72, .72, .75), .22); RINGM = mat('ring_gear', (.9, .65, .25), .25, 1.); SIDE = brushed('side', (.55, .7, .9), .2)
 SPIDER = mat('spider', (.95, .3, .1), .3, .8, coat=.3); TIRE = mat('tire', (.04, .04, .045), .6, bump=.4); RIM = brushed('rim', (.8, .8, .82), .2)
 PATHM = mat('path', (.95, .8, .2), .4, emit=1.5); SMOKE = mat('smoke', (.85, .85, .85), .6, alpha=.4); CARR = xray('carrier', (.8, .85, .95), .18)

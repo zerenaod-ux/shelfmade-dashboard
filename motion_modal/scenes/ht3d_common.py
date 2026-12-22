@@ -184,9 +184,13 @@ def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), r
     if v2 and max(back) < .12:      # a near-black backdrop: give this film its own colour instead
         from ht3d_camplan import seed_of
         back = ACCENTS[seed_of(TOPIC) % len(ACCENTS)]
-    if v2: key, power = tuple(min(1., c * 1.02) for c in key), power * 1.25
+    if v2:
+        # coloured light is what puts colour on a white or grey machine: a warm key from the front, and a rim in this
+        # film's own colour from behind (first look check 2026-12-22, garage door: white door, grey wall, saturation 11)
+        hi = tuple(min(1., .25 + c * 3.2) for c in back)
+        key, rim, power = (1., .86, .70), hi, power * 1.25
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-    w.node_tree.nodes['Background'].inputs['Color'].default_value = ((.20, .22, .26, 1) if v2 else (*back, 1))
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = ((*(min(1., .06 + c * 1.5) for c in back), 1) if v2 else (*back, 1))
     w.node_tree.nodes['Background'].inputs['Strength'].default_value = (1. if v2 else .6)
     F = mat('floor', floor, .55, coat=.15)
     bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, 0, 0)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(F)
@@ -194,7 +198,7 @@ def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), r
     bk = bpy.context.object; bk.name = 'backdrop'; bk.data.materials.append(mat('backdrop', back, .8))
     out = []
     for nm, loc, e, col, sz in (('key', (-size * .8, -size * .9, size * 1.1), 900, key, size * .7),
-                                ('rim', (size * .9, size * .8, size * .9), 700, rim, size * .5),
+                                ('rim', (size * .9, size * .8, size * .9), 700 * (1.7 if v2 else 1.), rim, size * .5),
                                 ('fill', (size * .9, -size, size * .3), 160, (1, 1, 1), size)):
         bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.object; L.name = nm
         L.data.energy = e * power * (size / 6) ** 2; L.data.color = col; L.data.size = sz
