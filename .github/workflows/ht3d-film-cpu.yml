@@ -258,5 +258,6 @@ jobs:
         run: |
           FIRST="${NEXT%%,*}"; REST="${NEXT#*,}"; [ "$REST" = "$NEXT" ] && REST=""
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/ht3d-film-cpu.yml/dispatches" -f ref="${{ github.ref_name }}" \
-            -f "inputs[topic]=$FIRST" -f "inputs[samples]=${{ inputs.samples }}" -f "inputs[chunks]=${{ inputs.chunks }}" -f "inputs[next]=$REST"
+            -f "inputs[topic]=$FIRST" -f "inputs[samples]=${{ inputs.samples }}" -f "inputs[chunks]=${{ inputs.chunks }}" -f "inputs[next]=$REST" \
+            -f "inputs[again]=${{ inputs.again }}"   # 2026-12-22 11:59 AM CT: a chain of remakes keeps again=yes (garage door then pull starter, both rendered under 12 h before)
           echo "started $FIRST, then: ${REST:-nothing}"
