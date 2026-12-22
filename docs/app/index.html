@@ -372,6 +372,17 @@ body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([dat
 .more-links a:first-of-type{border-top:0}
 #h-trust a.btnline{display:inline-block;margin-top:12px}
 .more-links a span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+/* Scanner tab, 2026-12-22 */
+.sv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:12px 0;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);position:sticky;top:8px;z-index:3;backdrop-filter:blur(16px)}
+.sv-seg button{font:700 14px/1.1 var(--head);color:var(--mut);background:none;border:0;border-radius:12px;min-height:44px;padding:0 2px}.sv-seg button[aria-selected=true]{background:#2b3652;color:var(--ink)}
+.sv-pg[hidden]{display:none}.sv-f{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;padding:2px 0 6px;scrollbar-width:none}.sv-f::-webkit-scrollbar{display:none}
+.sv-f button{flex:none;font-size:14px;font-weight:600;color:var(--mut);background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 9px}.sv-f button[aria-pressed=true]{color:var(--ink);background:#ffffff14;border-color:#ffffff55}
+.sv-al{--k:#8f9ab5;border-left:4px solid var(--k);border-bottom:1px solid var(--line);padding:13px 0 13px 13px}.k-pop{--k:#5fd0bb}.k-news{--k:#f4bd62}.k-early{--k:#86bff5}.k-strong{--k:#c9aef3}.k-off{--k:#ffffff24}
+.sv-new{background:linear-gradient(90deg,color-mix(in srgb,var(--k) 22%,transparent),transparent 80%)}
+.sv-top{display:flex;align-items:baseline;gap:10px}.sv-sym{font:800 24px/1.35 var(--head);color:var(--ink);text-decoration:none;min-height:32px;min-width:44px}.sv-px{font-size:16px;color:var(--mut)}
+.sv-t{margin-left:auto;font-size:16px;font-weight:600;text-align:right;white-space:nowrap}.sv-t small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.sv-k{margin:2px 0 0;font-size:15px;font-weight:700;color:var(--k)}.sv-ago{color:var(--ink)}.sv-h{margin:4px 0 0;font-size:16px;line-height:1.4}.sv-why{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:var(--mut)}.sv-warn{color:var(--bad)}
+.sv-none{padding:26px 4px;color:var(--mut);font-size:16px;margin:0}.sv-note{font-size:13.5px;color:var(--mut);margin:12px 4px}.sv-more{width:100%;min-height:46px;margin-top:12px;font-size:15px;font-weight:700;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:14px}
 .sc-legend{margin:10px 0}.sc-legend summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:15px;min-height:28px}
 .sc-legend p{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}.sc-legend p b{color:var(--ok)}
 
@@ -1724,7 +1735,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false,SCAN_NEWS=null,SCAN_POPS=[],SCAN_NOPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false,SCAN_NEWS=null,SCAN_POPS=[],SCAN_NOPEN=false,SCAN_ROOT=null,SCAN_D=null,SCAN_AF='all',SCAN_NF='all',SCAN_ALL=false,SCAN_PG=(function(){try{var p=localStorage.getItem('scanpg');return ['alerts','news','v2','review'].indexOf(p)<0?'alerts':p}catch(e){return 'alerts'}})();   // 2026-12-17: collapsed by default; the first-look card above carries what matters
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1778,16 +1789,29 @@ function loadNewsRings(topic){SCAN_NEWS=null;SCAN_POPS=[];
       var ln=String(o.message).split('\n'),p=/\$([\d.]+)/.exec(ln[0]),mv=/([+-][\d.]+)% since/.exec(ln[0]);
       newsAdd(new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),[{s:h[1],t:h[2]+':00',h:ln.slice(1).join(' '),p:p?+p[1]:null,mv:mv?+mv[1]:null,st:'ring',why:''}])}catch(e){}})}).catch(function(){})}
 function renderNews(host,d){
-  var N=Object.keys(SCAN_NEWS||{}).map(function(k){return SCAN_NEWS[k]}).sort(function(a,b){return a.t<b.t?1:-1}),rang=N.filter(function(x){return x.st==='ring'});
-  var W={ring:'GET READY',red:'Warning',moving:'Already moving',late:'Seen late',routine:'Routine',repeat:'More news',closed:'After hours'};
-  var c=el('div','card hu-card'+(rang.length?' hu-card-good':'')),hd=el('div','hu-head');hd.appendChild(el('b','','\uD83D\uDCF0 Early news'));hd.appendChild(el('span','hu-count',String(rang.length)));
-  if(N.length>rang.length){var tg=el('button','chip',SCAN_NOPEN?'\u25BE Only alerts':'\u25B8 All '+N.length);tg.type='button';tg.onclick=function(){SCAN_NOPEN=!SCAN_NOPEN;renderScanner(host,d)};hd.appendChild(tg)}
-  c.appendChild(hd);c.appendChild(el('p','sc-rule','Company news on low-priced stocks, often before the move. Get ready, not a buy. GET READY ones ring.'));
-  var show=SCAN_NOPEN?N:rang;if(!show.length)c.appendChild(el('p','muted','No early news alert yet today.'));
-  show.forEach(function(x){var r=el('div','hu-row'+(x.st==='ring'?' hu-good':'')),lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.p!=null)lf.appendChild(el('span','hu-px','$'+(+(+x.p).toFixed(4))));r.appendChild(lf);
-    var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));md.appendChild(el('span','sc-tag'+(x.st==='red'?'':' sc-ok'),(x.st==='red'?'! '+(x.why||'warning'):(W[x.st]||'News'))));if(x.mv!=null)md.appendChild(el('span','sc-tag',(x.mv>0?'+':'')+x.mv+'% since the news'));md.appendChild(el('div','',x.h));r.appendChild(md);
-    var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';r.appendChild(ch);c.appendChild(r)});
-  host.appendChild(c)}
+  var N=Object.keys(SCAN_NEWS||{}).map(function(k){return SCAN_NEWS[k]}).sort(function(a,b){return a.t<b.t?1:-1}),cnt=function(k){return N.filter(function(x){return x.st===k}).length};
+  var W={ring:'Rang: get ready',moving:'Already moving',late:'Seen late',routine:'Routine',repeat:'More news',closed:'After hours'};
+  var f=el('div','sv-f');[['all','All '+N.length],['ring','Rang '+cnt('ring')],['red','Warnings '+cnt('red')]].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',String(SCAN_NF===p[0]));b.onclick=function(){SCAN_NF=p[0];renderScanner(SCAN_ROOT,d)};f.appendChild(b)});host.appendChild(f);
+  var S=N.filter(function(x){return SCAN_NF==='all'||x.st===SCAN_NF});
+  if(!S.length)host.appendChild(el('p','sv-none',SCAN_NF==='red'?'No warnings today.':SCAN_NF==='ring'?'No news alert has rung today.':'No company news yet today. News starts at 3 AM your time.'));
+  S.forEach(function(x){var r=el('div','sv-al '+(x.st==='ring'?'k-news':'k-off')),h=el('div','sv-top');h.appendChild(svSym(x.s));if(x.p!=null)h.appendChild(el('span','sv-px','$'+(+(+x.p).toFixed(4))));h.appendChild(svTime(x.t));r.appendChild(h);
+    r.appendChild(el('p','sv-h',x.h));var m=el('p','sv-why'+(x.st==='red'?' sv-warn':''),x.st==='red'?'Warning: '+(x.why||'read it first'):(W[x.st]||''));if(x.mv!=null)m.appendChild(document.createTextNode((x.st==='red'||W[x.st]?', ':'')+(x.mv>0?'+':'')+x.mv+'% since the news'));r.appendChild(m);host.appendChild(r)});
+  if(N.length)host.appendChild(el('p','sv-note','Company news on stocks from $0.01 to $5. This list refreshes about every 30 minutes; alerts come right away.'))}
+function svSym(s){var a=el('a','sv-sym',s);a.href='https://www.moomoo.com/stock/'+encodeURIComponent(s)+'-US';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',s+', open the chart');return a}
+function svTime(t){var p=ctTime(t).split(' \u00b7 '),b=el('span','sv-t',(p[1]||t).replace(' CT',''));b.appendChild(el('small','',String(t).slice(0,5)+' ET'));return b}
+// 2026-12-22: every alert that rings, in one list, newest first. Same feeds and the same rows as the three cards it replaces.
+function renderAlerts(host){var day=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),A=[],NM={pop:'Quiet pop',news:'Early news',early:'Early',strong:'Strong'};
+  SCAN_POPS.forEach(function(x){var p=/\$([\d.]+), popped ([\d.]+)%/.exec(x.m),w=/WARNING: ([^.]+)\./.exec(x.m),n=/News: ([^]*)$/.exec(x.m),v=/([\d+]+)x volume/.exec(x.m);A.push({k:'pop',s:x.s,t:x.t,p:p&&p[1],y:'Quiet for 30 min, then popped'+(p?' '+p[2]+'%':'')+(v?' on '+v[1]+'x volume':''),w:w&&w[1],h:n&&n[1]})});
+  Object.keys(SCAN_NEWS||{}).forEach(function(k){var x=SCAN_NEWS[k];if(x.st==='ring')A.push({k:'news',s:x.s,t:x.t,p:x.p,h:x.h,y:x.mv!=null?(x.mv>0?'+':'')+x.mv+'% since the news when it rang':''})});
+  ((SCAN_V3&&SCAN_V3.day===day&&SCAN_V3.rows)||[]).forEach(function(x){if(x.e||(x.g!=='E'&&x.g!=='S'))return;var m=x.m||[],bad=m.filter(function(k){return V3BAD[k]}).map(function(k){return V3LAB[k]||k}),y=[];if(x.up!=null)y.push((x.up>0?'+':'')+x.up+'% today');m.forEach(function(k){if(!V3BAD[k]&&k!=='up13')y.push((V3LAB[k]||k).toLowerCase())});if(x.run)y.push('big run profile');if(x.hi!=null&&x.hi>=5)y.push('clears the day high by '+x.hi+'%');A.push({k:x.g==='E'?'early':'strong',s:x.s,t:x.t,y:y.join(', '),w:bad.join(', ')})});
+  A.sort(function(a,b){return a.t<b.t?1:-1});var cnt=function(k){return A.filter(function(a){return a.k===k}).length};
+  var f=el('div','sv-f');[['all','All '+A.length],['pop','Quiet pop '+cnt('pop')],['news','News '+cnt('news')],['early','Early '+cnt('early')],['strong','Strong '+cnt('strong')]].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',String(SCAN_AF===p[0]));b.onclick=function(){SCAN_AF=p[0];SCAN_ALL=false;renderScanner(SCAN_ROOT,SCAN_D)};f.appendChild(b)});host.appendChild(f);
+  var S=A.filter(function(a){return SCAN_AF==='all'||a.k===SCAN_AF}),n=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York'}),sec=function(t){var p=String(t).split(':');return +p[0]*3600+ +p[1]*60+(+p[2]||0)};
+  if(!S.length)host.appendChild(el('p','sv-none',SCAN_AF==='all'?'Nothing has rung yet today. Alerts start at 3 AM your time.':'No '+NM[SCAN_AF]+' alert yet today.'));
+  S.slice(0,SCAN_ALL?999:12).forEach(function(a){var ago=Math.round((sec(n)-sec(a.t))/60),nw=ago>=0&&ago<10,r=el('div','sv-al k-'+a.k+(nw?' sv-new':'')),h=el('div','sv-top');h.appendChild(svSym(a.s));if(a.p)h.appendChild(el('span','sv-px','$'+(+(+a.p).toFixed(4))));h.appendChild(svTime(a.t));r.appendChild(h);
+    var k=el('p','sv-k',NM[a.k]);if(nw)k.appendChild(el('span','sv-ago',ago<1?' just now':' '+ago+' min ago'));r.appendChild(k);if(a.h)r.appendChild(el('p','sv-h',a.h));if(a.y)r.appendChild(el('p','sv-why',a.y));if(a.w)r.appendChild(el('p','sv-why sv-warn','Caution: '+a.w));host.appendChild(r)});
+  if(S.length>12){var m=el('button','sv-more',SCAN_ALL?'Show the newest 12':'Show all '+S.length);m.type='button';m.onclick=function(){SCAN_ALL=!SCAN_ALL;renderScanner(SCAN_ROOT,SCAN_D)};host.appendChild(m)}
+  if(S.length)host.appendChild(el('p','sv-note','Tap a stock to open its chart. Get ready, not a sure thing: set your stop.'))}
 // 2026-12-22 owner: quiet chart that starts to move. Each ring carries its own row, so the list costs no extra message.
 function renderPops(host){var P=SCAN_POPS.slice().sort(function(a,b){return a.t<b.t?1:-1}),c=el('div','card hu-card'+(P.length?' hu-card-good':'')),hd=el('div','hu-head');
   hd.appendChild(el('b','','\uD83D\uDCC8 Quiet pop'));hd.appendChild(el('span','hu-count',String(P.length)));c.appendChild(hd);
@@ -1850,12 +1874,12 @@ function renderFocus(host){
 function renderV3(host,d){var c=el('div','card hu-card'+((SCAN_V3TAB==='S'||SCAN_V3TAB==='E')?' hu-card-good':''));var hd=el('div','hu-head');hd.appendChild(el('b','','\u2605 Scanner V3 grades (test)'));
     var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),isToday=SCAN_V3&&SCAN_V3.day===etToday;   // 2026-12-16 owner saw yesterday's grades: show today only
     var rows=(isToday&&SCAN_V3.rows)||[],cnt=function(g){return rows.filter(function(x){return x.g===g}).length};
-    hd.appendChild(el('span','hu-count',String(cnt('E')+cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(host,d)};hd.appendChild(tg);c.appendChild(hd);
+    hd.appendChild(el('span','hu-count',String(cnt('E')+cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(SCAN_ROOT,d)};hd.appendChild(tg);c.appendChild(hd);
     if(SCAN_V3OPEN){
       c.appendChild(el('p','sc-rule','EARLY = quiet wake-up, before the run (a burst, not down on the day, within 3% of the day high). STRONG = late confirm: the stock already ran, quick +10%, do not hold. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
       // 2026-12-21: a grade letter this card does not know (E was new today) must never hide rows again: it gets an Other tab. H = heads-up rows, shown on the V3 page only.
       var V3KNOWN={E:1,S:1,C:1,W:1,H:1},nOther=rows.filter(function(x){return !V3KNOWN[x.g]}).length;
-      var tb=el('p','');[['E','Early'],['S','Strong (late confirm)'],['C','Check'],['W','Weak']].concat(nOther?[['O','Other']]:[]).forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+(p[0]==='O'?nOther:cnt(p[0])));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(host,d)};tb.appendChild(b)});c.appendChild(tb);
+      var tb=el('p','');[['E','Early'],['S','Strong (late confirm)'],['C','Check'],['W','Weak']].concat(nOther?[['O','Other']]:[]).forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+(p[0]==='O'?nOther:cnt(p[0])));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(SCAN_ROOT,d)};tb.appendChild(b)});c.appendChild(tb);
       var L=V3LAB,bad=V3BAD;
       var shown=rows.filter(function(x){return SCAN_V3TAB==='O'?!V3KNOWN[x.g]:x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
       if(!shown.length)c.appendChild(el('p','muted',isToday?'None in this group today.':('No V3 grades yet today'+(SCAN_V3&&SCAN_V3.day?' (last ones were from '+SCAN_V3.day.slice(5).replace('-','/')+')':'')+'. They arrive from 3 AM CT while V3 runs on the Mac.')));
@@ -1866,9 +1890,15 @@ function renderV3(host,d){var c=el('div','card hu-card'+((SCAN_V3TAB==='S'||SCAN
     host.appendChild(c)}
 function renderScanner(host,d){
   host.textContent='';
-  renderNews(host,d);   // 2026-12-22: news comes before the alarms
-  renderPops(host);
-  renderFocus(host);   // 2026-12-17: first thing on the screen, before the tiles and every other section
+  // 2026-12-22 owner: "organize the UI, beautiful and easy to read". One long page became four short ones. Every card is still here.
+  SCAN_ROOT=host;SCAN_D=d;var pg={},seg=el('div','sv-seg');seg.setAttribute('role','tablist');host.appendChild(seg);var top=el('div','');host.appendChild(top);
+  [['alerts','Alerts'],['news','News'],['v2','V2 alarms'],['review','Review']].forEach(function(x){pg[x[0]]=el('div','sv-pg');pg[x[0]].hidden=SCAN_PG!==x[0];host.appendChild(pg[x[0]]);
+    var b=el('button','',x[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(SCAN_PG===x[0]));b.onclick=function(){SCAN_PG=x[0];try{localStorage.setItem('scanpg',x[0])}catch(e){}Object.keys(pg).forEach(function(k){pg[k].hidden=k!==SCAN_PG});[].forEach.call(seg.children,function(c){c.setAttribute('aria-selected',String(c===b))});window.scrollTo(0,0)};seg.appendChild(b)});
+  host=pg.alerts;
+  renderAlerts(host);
+  renderNews(pg.news,d);
+  host=pg.v2;
+  // renderFocus and renderPops (the cards before Dec 22) are kept below, unused: renderAlerts shows the same stocks in one list
   var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=15&&d.state==='scanning';
   var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
   function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
@@ -1878,9 +1908,11 @@ function renderScanner(host,d){
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
   host.appendChild(el('p','sc-rule','Above: Scanner V2 status. V2 finds the alarms; V3 grades them (Early, Strong, Check, Weak).'));
+  host=pg.alerts;
   var lg0=el('details','card sc-legend');lg0.appendChild(el('summary','','What the words mean'));
-  [['Early','quiet stock waking up, graded before the run. Rings. Look at these first.'],['Strong','late confirm: the stock already ran. Rings. A quick +10%, do not hold.'],['Check','weaker than Strong. Read the tags before you act.'],['Weak','the weakest grade. Usually a skip.'],['Heads-up','step 1: early sign, not confirmed. Soft ring. Get ready.'],['Alarm','step 2: money and price confirm the move. Loud ring.'],['Fits rule','the alarm matches the test rule being measured.']].forEach(function(p){var q=el('p','');q.appendChild(el('b','',p[0]+': '));q.appendChild(document.createTextNode(p[1]));lg0.appendChild(q)});
+  [['Quiet pop','a flat, quiet chart that just started to move on heavy volume. Rings. In a two-week test 61 of 246 reached +10% first, 49 fell 8% first, the rest did neither.'],['Early news','fresh company news, before the stock has moved much. Rings. Get ready, not a buy.'],['Early','a first burst near the day high, under 13% on the day. Rings.'],['Strong','late confirm: the stock already ran. Rings. A quick +10%, do not hold.'],['Check','weaker than Strong. Read the tags before you act.'],['Weak','the weakest grade. Usually a skip.'],['Heads-up','step 1: early sign, not confirmed. Soft ring. Get ready.'],['Alarm','step 2: money and price confirm the move. Loud ring.'],['Fits rule','the alarm matches the test rule being measured.']].forEach(function(p){var q=el('p','');q.appendChild(el('b','',p[0]+': '));q.appendChild(document.createTextNode(p[1]));lg0.appendChild(q)});
   lg0.appendChild(el('p','sc-rule','Better odds, not a sure thing. Always set your stop.'));host.appendChild(lg0);
+  host=top;
   // 2026-12-17 owner: "The Mac is already awake. Why the last update 116 minutes ago?" He was right. The tile
   // used to blame the Mac, but a stale feed usually means the free notification service hit its shared daily
   // limit, not that the Mac stopped. Measured that day: V2 alone sent 210 messages and flagged itself blocked.
@@ -1890,10 +1922,12 @@ function renderScanner(host,d){
     wb.appendChild(el('p','','Most likely the free notification service used up today\u2019s messages, which V2 and V3 share. It resets overnight. The scanner itself keeps running and keeps recording on the Mac, so nothing is lost: only the updates to this phone stop.'));
     wb.appendChild(el('p','sc-rule','If the Mac really is asleep or off, this looks the same. Check the Mac only if it has been stale since before the market opened.'));
     host.appendChild(wb)}
+  host=pg.v2;
   if(d){var nw=new Date(),sent=new Date(d.at*1000);function hm(x){var h=x.getHours();return (h%12||12)+':'+String(x.getMinutes()).padStart(2,'0')+':'+String(x.getSeconds()).padStart(2,'0')}
     host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (every 5 to 8 minutes; alarms ring right away)'))}
-  renderV3(host,d);
+  renderV3(pg.alerts,d);pg.alerts.appendChild(lg0);
   if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 5 to 8 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
+  host=pg.review;
   if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
     var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
   renderTrades(host);
@@ -1902,7 +1936,7 @@ function renderScanner(host,d){
   (function(){
     var hd=el('h3','sc-h','Full day review');hd.style.cssText='display:flex;align-items:center;gap:8px';
     var ab=el('button','chip',(SCAN_DOPEN?'▾':'▸')+(SCAN_DAY?' '+SCAN_DAY.day.slice(5).replace('-','/'):''));ab.type='button';ab.style.marginLeft='auto';hd.appendChild(ab);host.appendChild(hd);
-    ab.onclick=function(){SCAN_DOPEN=!SCAN_DOPEN;if(SCAN_DOPEN&&!SCAN_DAY){fetch('./scanner/latest.json?'+Date.now()).then(function(r){return r.json()}).then(function(l){return fetch('./scanner/day-'+l.day+'.json?'+Date.now())}).then(function(r){return r.json()}).then(function(j){SCAN_DAY=j;renderScanner(host,d)}).catch(function(){SCAN_DAY={day:'',alarms:[],heads:[],err:1};renderScanner(host,d)})}else renderScanner(host,d)};
+    ab.onclick=function(){SCAN_DOPEN=!SCAN_DOPEN;if(SCAN_DOPEN&&!SCAN_DAY){fetch('./scanner/latest.json?'+Date.now()).then(function(r){return r.json()}).then(function(l){return fetch('./scanner/day-'+l.day+'.json?'+Date.now())}).then(function(r){return r.json()}).then(function(j){SCAN_DAY=j;renderScanner(SCAN_ROOT,d)}).catch(function(){SCAN_DAY={day:'',alarms:[],heads:[],err:1};renderScanner(SCAN_ROOT,d)})}else renderScanner(SCAN_ROOT,d)};
     if(!SCAN_DOPEN)return;
     var box=el('div','card');host.appendChild(box);
     if(!SCAN_DAY){box.appendChild(el('p','muted','Loading…'));return}
@@ -1910,10 +1944,10 @@ function renderScanner(host,d){
     var list=SCAN_DAY[SCAN_DKIND]||[];
     function grp(x){return x.x==='w'?'w':(x.x==='l'?'l':'o')}
     var kinds=el('div','sc-tags');[['alarms','② Alarms ('+SCAN_DAY.alarms.length+')'],['heads','① Heads-ups ('+SCAN_DAY.heads.length+')']].forEach(function(k){
-      var b=el('button','chip'+(SCAN_DKIND===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DKIND=k[0];renderScanner(host,d)};kinds.appendChild(b)});box.appendChild(kinds);
+      var b=el('button','chip'+(SCAN_DKIND===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DKIND=k[0];renderScanner(SCAN_ROOT,d)};kinds.appendChild(b)});box.appendChild(kinds);
     var cnt={w:0,l:0,o:0};list.forEach(function(x){cnt[grp(x)]++});
     var tabs=el('div','sc-tags');[['w','Winners '+cnt.w],['l','Failures '+cnt.l],['o','Neither '+cnt.o]].forEach(function(k){
-      var b=el('button','chip'+(SCAN_DTAB===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DTAB=k[0];renderScanner(host,d)};tabs.appendChild(b)});box.appendChild(tabs);
+      var b=el('button','chip'+(SCAN_DTAB===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DTAB=k[0];renderScanner(SCAN_ROOT,d)};tabs.appendChild(b)});box.appendChild(tabs);
     box.appendChild(el('p','sc-rule',{w:'Winner = reached +10% before its stop.',l:'Failure = hit its stop before +10%.',o:'Neither = no +10% and no stop by the close.'}[SCAN_DTAB]+' Times are yours (CT). Best and worst are from the alert price.'));
     var shown=list.filter(function(x){return grp(x)===SCAN_DTAB});
     if(SCAN_DTAB==='w')shown.sort(function(a,b){return (b.up||0)-(a.up||0)});
@@ -1927,6 +1961,7 @@ function renderScanner(host,d){
       var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';c.style.marginLeft='auto';r.appendChild(c);
       box.appendChild(r);if(x.f){var fl=el('p','sc-flag','⚠ '+x.f);fl.style.margin='-6px 0 6px';box.appendChild(fl)}});
   })();
+  host=pg.v2;
   // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
   var dh=(SCAN_DAYHEAT&&SCAN_DAYHEAT.items)||[];
   // 2026-12-14 owner: two clear steps. 1 Heads-up = get ready. 2 Alarm = move confirmed.
@@ -1954,7 +1989,7 @@ function renderScanner(host,d){
       g1.appendChild(el('p','sc-rule','The ones to trade. Best so far: the alarm came within about a minute, before 10:00 ET (Dec 15: YAAS +142%, KYNB +34%, PTIV +28%).'));
       if(!became.length)g1.appendChild(el('p','muted','None yet today.'));became.slice().reverse().forEach(function(x){row(x,g1,true)});host.appendChild(g1);
       var g2=el('div','card hu-card');var t2=el('div','hu-head');t2.appendChild(el('b','','\u25CB Heads-up only \u00b7 no alarm'));t2.appendChild(el('span','hu-count hu-count-mut',String(only.length)));
-      var ar2=el('button','chip',SCAN_HOPEN?'\u25BE Hide':'\u25B8 Show');ar2.type='button';ar2.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};t2.appendChild(ar2);g2.appendChild(t2);
+      var ar2=el('button','chip',SCAN_HOPEN?'\u25BE Hide':'\u25B8 Show');ar2.type='button';ar2.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(SCAN_ROOT,d)};t2.appendChild(ar2);g2.appendChild(t2);
       g2.appendChild(el('p','sc-rule','Watch only. Dec 15 test (15% stop, 30% target): 0 wins, 6 losses, 26 flat out of 32.'));
       if(SCAN_HOPEN)only.slice().reverse().forEach(function(x){row(x,g2,false)});host.appendChild(g2)}
   }
@@ -1984,7 +2019,7 @@ function renderScanner(host,d){
       var b=el('button','chip'+(SCAN_F===f[0]?' sc-on':''),f[1]);b.type='button';
       b.onclick=function(){SCAN_F=f[0];fl.querySelectorAll('button').forEach(function(x){x.classList.remove('sc-on')});b.classList.add('sc-on');q.oninput()};fl.appendChild(b)});
     q.oninput=function(){SCAN_Q=q.value.trim().toUpperCase();var shown=0;
-      host.querySelectorAll('[data-sym]').forEach(function(c){var ok=(!SCAN_Q||c.getAttribute('data-sym').indexOf(SCAN_Q)===0)&&(SCAN_F==='all'||(SCAN_F==='fit'&&c.getAttribute('data-fit')==='1')||(SCAN_F==='win'&&c.getAttribute('data-win')==='1'));
+      pg.v2.querySelectorAll('[data-sym]').forEach(function(c){var ok=(!SCAN_Q||c.getAttribute('data-sym').indexOf(SCAN_Q)===0)&&(SCAN_F==='all'||(SCAN_F==='fit'&&c.getAttribute('data-fit')==='1')||(SCAN_F==='win'&&c.getAttribute('data-win')==='1'));
         c.style.display=ok?'':'none';if(ok)shown++});
       none.style.display=shown?'none':''};
     host.appendChild(q);host.appendChild(fl);host.appendChild(none);setTimeout(function(){q.oninput()},0)}
@@ -2006,6 +2041,7 @@ function renderScanner(host,d){
     var lg=el('button','chip','Log trade');lg.type='button';lg.onclick=function(){tradeForm(c,a,lg)};
     act.appendChild(ch);act.appendChild(lg);c.appendChild(act);
     host.appendChild(c)});
+  host=pg.review;
   // Test rule record across days (2026-12-11)
   var sc=(d.score||[]).filter(function(r){return r.fit>0});
   if((d.score||[]).length){host.appendChild(el('h3','sc-h','Test rule record'));var rr=el('div','card');
@@ -2014,6 +2050,7 @@ function renderScanner(host,d){
     big.appendChild(el('span','muted','  fitting alarms hit +10% first, over '+d.score.length+(d.score.length==1?' day':' days')));rr.appendChild(big);
     d.score.slice().reverse().forEach(function(r){rr.appendChild(el('p','muted',r.day.slice(5)+' · rule '+r.fit_hit+'/'+r.fit+' · all alarms '+r.hit+' hit, '+r.stop+' stopped'))});
     host.appendChild(rr)}
+  host=pg.v2;
   if((d.missed||[]).length){host.appendChild(el('h3','sc-h','Missed movers'));var m=el('div','card');m.appendChild(el('p','sc-rule','Big moves today with no alarm. The scanner studies these to improve.'));
     d.missed.forEach(function(x){m.appendChild(el('p','muted',x.s+' · up '+x.g+'% · seen '+x.t+' ET'))});host.appendChild(m)}
   // Done for today (2026-12-11): one tap quiets the rings until tomorrow; alarms still arrive silently
@@ -2027,7 +2064,8 @@ function renderScanner(host,d){
       .catch(function(){mb.disabled=false;mb.textContent='Try again'})};
   mrow.appendChild(mb);mute.appendChild(mrow);
   mute.appendChild(el('p','sc-rule','The scanner picks this up within a minute. Rings come back by themselves tomorrow.'));
-  host.insertBefore(mute,host.children[1]||null);
+  pg.alerts.appendChild(mute);
+  host=pg.review;
   host.appendChild(el('h3','sc-h','Settings'));var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
   rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings loud for every alarm from $0.01 to $5, and gives a softer ring when a stock starts heating up'+(d.ring?', '+ctOnly(d.ring)+' your time':'')+'. Bankruptcy and delisting alarms stay quiet. The evening recap comes too.'));
   var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
