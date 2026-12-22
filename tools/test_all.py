@@ -87,6 +87,8 @@ def run_group(name, paths, timeout):
                 elif tc.find('skipped') is not None: res.setdefault(tid, 'skip')
                 else: res.setdefault(tid, 'pass')
         tail = (r.stdout.strip().splitlines() or [''])[-1]
+        why = [l[1:].strip()[:200] for l in r.stdout.splitlines() if l.startswith('E  ')]
+        tail += ''.join('\n      | ' + w for w in list(dict.fromkeys(why))[:6])   # the first reasons, so a red CI run explains itself
         if r.returncode not in (0, 1, 5) or (r.returncode != 5 and not res):   # 5 = no tests collected
             res[name + '::<did not run>'] = 'fail'
         return res, tail
