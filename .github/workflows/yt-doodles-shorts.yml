@@ -63,7 +63,6 @@ jobs:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN_DOODLES }}
           VERIFY: ${{ inputs.verify || '0' }}
           REPLACE: ${{ inputs.replace || '' }}
-          GH_TOKEN: ${{ github.token }}
           CLOUDINARY_JSON_DOODLES: ${{ secrets.CLOUDINARY_JSON_DOODLES }}
           BRAND: doodles
         # 2026-12-20 10:30 PM CT: own lane step 3, the job calls the Doodles publish station (shared booker unchanged, BRAND forced doodles).
