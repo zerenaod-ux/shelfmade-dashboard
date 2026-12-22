@@ -14,3 +14,4 @@
 {"at": "2026-12-22T07:32Z", "kind": "rerun", "workflow": "ht-learn", "run": 51000662830, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-22T07:32Z", "kind": "doctor", "workflow": "ht-yt", "run": 50997308034, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-22T07:32Z", "kind": "doctor", "workflow": "yt-mindlore-shorts", "run": 50994107298, "what": "failed again after the re-run: doctor started (ok)"}
+{"at": "2026-12-22T07:53Z", "kind": "doctor", "workflow": "ht-learn", "run": 51000662830, "what": "failed again after the re-run: doctor started (ok)"}
