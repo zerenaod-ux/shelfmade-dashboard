@@ -7,9 +7,10 @@ on:
       sb_id: {description: 'story id, e.g. 20261215-a11e', required: true}
       queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
       recheck: {description: 'a doodles-sbfix-... release: ask the picture check again and try the line rewrite on it, no Kaggle, no video (minutes)', default: ''}
+      recut: {description: 'a doodles-sbfix-... release: render its pictures again with the edited story systems/doodles/cuts/<sb_id>.json. Release doodles-sbcut-<id>-<run>; then yt-doodles-shorts replace', default: ''}
 permissions:
   contents: write
-concurrency: {group: "${{ inputs.recheck != '' && 'doodles-recheck' || 'doodles-storybook' }}", cancel-in-progress: false}
+concurrency: {group: "${{ (inputs.recheck != '' || inputs.recut != '') && 'doodles-recheck' || 'doodles-storybook' }}", cancel-in-progress: false}
 jobs:
   recheck:   # 2026-12-22: proves a change to the checker on pictures that already exist
     if: inputs.recheck != ''
@@ -32,8 +33,26 @@ jobs:
           P=systems/doodles/stations/build/storybook/picture_check.py
           python $P check r/story.json r/st r/again.json
           python $P rewrite r/story.json r/st r/pics.json
+  recut:   # 2026-12-22 (owner's yes, voice 5:04 PM CT): an edit of an existing build, no new pictures, no Kaggle. Nothing posts.
+    if: inputs.recut != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env: {GH_TOKEN: '${{ github.token }}', ID: '${{ inputs.sb_id }}', REL: '${{ inputs.recut }}'}
+        run: |
+          case "$ID$REL" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+          command -v ffmpeg >/dev/null || { for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && break; test $t = 3 && { echo "APT INSTALL FAILED"; exit 1; }; sleep 10; done; }
+          timeout 600 pip install --quiet pillow "opencv-python-headless>=4.8,<5" soundfile kokoro-onnx==0.6.1
+          mkdir -p r/st && gh release download "$REL" -D r -p stills.zip && unzip -oq r/stills.zip -d r/st
+          cp "systems/doodles/cuts/$ID.json" r/story.json
+          python systems/doodles/stations/build/build.py render r/story.json r/st r/final.mp4
+          python -c "import json; s = json.load(open('r/story.json')); open('r/POST_THIS.txt', 'w').write(s['title'] + '\n\n' + s['caption'] + '\n')"
+          gh release create "doodles-sbcut-$ID-${{ github.run_id }}" r/final.mp4 r/story.json r/POST_THIS.txt --prerelease --title "Doodles storybook $ID edited cut" --notes "Edited cut of $REL. Review only until yt-doodles-shorts replace books it."
   fix:
-    if: inputs.recheck == ''
+    if: inputs.recheck == '' && inputs.recut == ''
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
