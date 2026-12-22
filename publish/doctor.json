@@ -6,16 +6,10 @@
   "scene-factory": 1,
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
-  "ht-yt": 2,
-  "yt-mindlore-shorts": 1,
   "ht-learn": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-12 05:49Z",
-   "msg": "autopilot: no safe automatic fix found"
-  },
   {
    "t": "12-12 05:49Z",
    "msg": "publisher-mindlore: API quota/rate limit: resets by itself (no change needed)"
@@ -251,9 +245,13 @@
   {
    "t": "12-22 07:53Z",
    "msg": "yt-mindlore-shorts: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-22 10:44Z",
+   "msg": "sys-shelfmade-status: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-22T07:53:43Z",
+ "at": "2026-12-22T10:44:34Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -277,12 +275,12 @@
   "care-drill": 50870422600,
   "playlists": 50915721310,
   "ht-learn": 51000662830,
-  "yt-mindlore-shorts": 50994107298
+  "yt-mindlore-shorts": 50994107298,
+  "sys-shelfmade-status": 51035822412
  },
  "fails": {
   "care-drill": 1,
   "ht-learn": 2,
-  "ht-yt": 2,
-  "yt-mindlore-shorts": 2
+  "sys-shelfmade-status": 1
  }
 }
