@@ -2,6 +2,9 @@ name: playlists
 on:
   schedule:
     - cron: '10 15 * * *'
+    # 2026-12-21: a second run soon after YouTube's quota day starts (midnight Pacific = 08:00 UTC), so a day lost to a
+    # used-up quota (run 50915721310) is caught up within hours. The job only adds what is missing, so twice a day is safe.
+    - cron: '40 8 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +39,7 @@ jobs:
           if [ "$OUTCOME" = "failure" ]; then
             BODY="Playlist update failed ($(date -u +%F)):\n\n$(cat alert.md 2>/dev/null)"
             if [ -z "$N" ]; then gh issue create --title "ALERT: playlist problem" --body "$(printf "$BODY")"; else gh issue comment "$N" --body "$(printf "$BODY")"; fi
+          elif [ -s wait.md ]; then echo "quota wait: an open alert stays open until a full run works"
           elif [ -n "$N" ]; then gh issue close "$N" --comment "Works again."; fi
       - name: Fail when collection failed
         if: steps.chk.outcome == 'failure'

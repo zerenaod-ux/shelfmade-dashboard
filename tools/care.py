@@ -10,6 +10,7 @@ that restarts itself), after kick.py. One pass:
   3. DOCTOR       the newest run failed again after that re-run: start doctor.yml at once (it no longer waits for its
                   3-hour timer). The doctor does the rest of the ladder (playbook, roll back, free-AI patch with tests,
                   verify, undo, card for the owner).
+  2b. QUOTA WAIT  the failed log shows a used-up daily quota (quotaExceeded): no re-run, no doctor. It waits for the reset.
   4. EMPTY SLOT   a lane's status shows fewer than 2 YouTube posts today or tomorrow: start that lane's booking job
                   (it refills gaps from approved stock), at most once every 3 hours per lane.
   5. LOG          one line per action in data/autopilot/care-log.jsonl (workflow names, run ids, what was done; nothing
@@ -82,6 +83,28 @@ def by_human(r):
     return not actor.endswith('[bot]')
 
 
+# 2026-12-21 9:05 PM CT: a run that failed because a DAILY QUOTA is used up cannot be fixed by a re-run or by the doctor: the
+# quota comes back by itself (YouTube: midnight Pacific). Seen on playlists run 50915721310: care re-ran it, it failed again,
+# the doctor found no fix and opened card 744 for the owner, who could do nothing either. Now care reads the failed log first
+# and, for a quota failure, logs "waits for the reset" and starts neither.
+QUOTA_MARKS = ('quotaExceeded', 'dailyLimitExceeded', 'exceeded your quota', 'QUOTA WAIT')
+
+
+def quota_failure(text):
+    return any(m in (text or '') for m in QUOTA_MARKS)
+
+
+def failed_log(rid):
+    """Log text of the failed jobs of one run ('' when it cannot be read)."""
+    out = []
+    for j in api('actions/runs/%s/jobs' % rid).get('jobs', []):
+        if j.get('conclusion') in ('failure', 'timed_out'):
+            code, txt = sh('gh', 'api', 'repos/%s/actions/jobs/%s/logs' % (REPO, j['id']), timeout=60)
+            if code == 0:
+                out.append(txt[-200000:])
+    return '\n'.join(out)
+
+
 def doctor_skip():
     try:
         src = (ROOT / 'doctor.py').read_text()
@@ -133,6 +156,10 @@ def stuck_and_failed(s, acts, now, skip):
         if (now - t(r['updated_at'])).total_seconds() > 6 * 3600:
             continue
         rid = str(r['id'])
+        if rid not in s['reran'] and rid not in s['doctored'] and quota_failure(failed_log(rid)):
+            s['reran'][rid] = now.isoformat(); s['doctored'][rid] = now.isoformat()
+            log(acts, 'quota-wait', name, r['id'], 'failed on a used-up daily quota: no re-run and no doctor, it waits for the reset')
+            continue
         if r.get('run_attempt', 1) == 1 and rid not in s['reran']:
             code, out = sh('gh', 'run', 'rerun', rid, '--failed', '-R', REPO)
             s['reran'][rid] = now.isoformat()

@@ -6,6 +6,27 @@ CAP = int(os.environ.get('PLAYLIST_ADDS', '60'))
 API = 'https://www.googleapis.com/youtube/v3/'
 
 
+# 2026-12-21 8:58 PM CT: YouTube's own "reason" is read from the error, in full. Before, the error was cut at 150 characters,
+# so run 50915721310 (all three channels HTTP 403) showed only "The request cannot be comp" and nobody could tell a used-up
+# daily quota from a lost permission. A used-up quota is not a fault of this job: it waits for the next quota day (midnight
+# Pacific) and says so, without an alert. Every other 403 still fails loudly.
+QUOTA_REASONS = {'quotaExceeded', 'dailyLimitExceeded', 'rateLimitExceeded', 'userRateLimitExceeded'}
+
+
+class QuotaOut(Exception):
+    pass
+
+
+def reason(raw):
+    """(reason, message) from a YouTube error body; ('', '') when it is not the usual JSON."""
+    try:
+        e = json.loads(raw).get('error', {})
+        errs = e.get('errors') or [{}]
+        return str(errs[0].get('reason') or ''), re.sub(r'<[^>]+>', '', str(e.get('message') or ''))
+    except (ValueError, AttributeError, IndexError):
+        return '', ''
+
+
 def call(tok, path, body=None):
     req = urllib.request.Request(API + path, json.dumps(body).encode() if body is not None else None,
                                  {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
@@ -16,7 +37,11 @@ def call(tok, path, body=None):
         except urllib.error.HTTPError as e:
             if e.code == 404 and n < 3 and 'playlistId' in path or e.code in (500, 503) and n < 3:
                 import time; time.sleep(5); continue   # a just-created playlist needs a moment before YouTube finds it
-            raise RuntimeError('%s -> HTTP %s %s' % (path.split('&')[0][:60], e.code, e.read()[:150].decode('utf8', 'ignore')))
+            raw = e.read().decode('utf8', 'ignore')
+            why, msg = reason(raw)
+            if e.code == 403 and why in QUOTA_REASONS:
+                raise QuotaOut('%s -> HTTP 403 %s: %s' % (path.split('&')[0][:60], why, msg[:160]))
+            raise RuntimeError('%s -> HTTP %s %s: %s' % (path.split('&')[0][:60], e.code, why or 'no reason given', (msg or raw)[:200]))
 
 
 def pages(tok, path):
@@ -80,6 +105,8 @@ def run(b, budget):
             try:
                 call(tok, 'playlistItems?part=snippet', {'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': v}}})
                 added += 1; budget -= 1
+            except QuotaOut:
+                raise
             except Exception as e:
                 print(b, 'skip', v, str(e)[:100])
     for (who, n), parts in series.items():
@@ -95,6 +122,8 @@ def run(b, budget):
                 if v in inpl or budget <= 0: continue
                 call(tok, 'playlistItems?part=snippet', {'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': v}}})
                 added += 1; budget -= 1
+        except QuotaOut:
+            raise
         except Exception as e:
             print(b, 'series playlist skip', title, str(e)[:100])
     print(b, 'added', added, 'videos')
@@ -102,12 +131,19 @@ def run(b, budget):
 
 
 if __name__ == '__main__':
-    bad, budget = [], CAP
+    bad, waits, budget = [], [], CAP
     for b in ('mindlore', 'shelfmade', 'doodles'):
         try:
             budget = run(b, budget)
+        except QuotaOut as e:
+            waits.append('%s: %s' % (b, e))
         except Exception as e:
-            bad.append('%s: %s' % (b, str(e)[:120]))
+            bad.append('%s: %s' % (b, str(e)[:300]))
     open('alert.md', 'w').write('\n'.join('- ' + x for x in bad))
+    open('wait.md', 'w').write('\n'.join('- ' + x for x in waits))   # the workflow keeps an open alert open while this is not empty
+    for w in waits:
+        print('QUOTA WAIT', w, flush=True)
+    if waits:
+        print('::notice::YouTube daily quota is used up for %d channel(s). Playlists catch up on the next run after midnight Pacific. Nothing is lost: the job only adds what is missing.' % len(waits))
     if bad:
         print('PROBLEMS', bad); sys.exit(1)
