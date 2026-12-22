@@ -2,13 +2,14 @@
  "prefix": {
   "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
   "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
-  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
  },
  "jobs": [
   {
    "name": "a21",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. (Last try was wrong: the narrator line names the spider ('zero survivors of the tiny bug'), but the bug cannot be seen anywhere in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. (Last try was wrong: Props are in the wrong hands (boy hugs pillow, girl holds glass), faces are smiling instead of flat, and the glass is not empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 552,
@@ -18,37 +19,57 @@
   {
    "name": "a21p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. (Last try was wrong: the narrator line names the spider ('zero survivors of the tiny bug'), but the bug cannot be seen anywhere in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both sit side by side on the sofa staring straight ahead with flat faces: Mia hugs a pillow, Leo holds the empty glass. The window is open. (Last try was wrong: Props are in the wrong hands (boy hugs pillow, girl holds glass), faces are smiling instead of flat, and the glass is not empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 802,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a19_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a19_0.png"
   },
   {
-   "name": "a02",
+   "name": "a03",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Leo presses both hands over his own mouth, eyes huge, staring at the spider on the armrest. Mia turns a page. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses both hands over his own mouth, eyes huge, staring at the spider on the armrest. Mia turns a page. (Last try was wrong: the spider on the armrest is not visible in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest. Mia reads calmly. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest. Mia reads calmly. (Last try was wrong: the intended picture specifies Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest, but in the image Leo is not standing on the cushions, he is standing on t.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
-   "seed": 533,
+   "seed": 534,
    "seeds": 3,
    "src": "sb/fix/20261222-f9cf/master_0.png"
   },
   {
-   "name": "a02p",
+   "name": "a03p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Leo presses both hands over his own mouth, eyes huge, staring at the spider on the armrest. Mia turns a page. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses both hands over his own mouth, eyes huge, staring at the spider on the armrest. Mia turns a page. (Last try was wrong: the spider on the armrest is not visible in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest. Mia reads calmly. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest. Mia reads calmly. (Last try was wrong: the intended picture specifies Leo stands on the sofa cushions with shaking knees, pointing down at the spider on the armrest, but in the image Leo is not standing on the cushions, he is standing on t.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
-   "seed": 783,
+   "seed": 784,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a01_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a02_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stands on the sofa holding a sofa pillow up like a shield, terrified. Mia reads calmly. The spider sits on the armrest. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands on the sofa holding a sofa pillow up like a shield, terrified. Mia reads calmly. The spider sits on the armrest. (Last try was wrong: the spider is missing from the armrest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261222-f9cf/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo stands on the sofa holding a sofa pillow up like a shield, terrified. Mia reads calmly. The spider sits on the armrest. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands on the sofa holding a sofa pillow up like a shield, terrified. Mia reads calmly. The spider sits on the armrest. (Last try was wrong: the spider is missing from the armrest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a04_0.png"
   },
   {
    "name": "a07",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. (Last try was wrong: Mia is not reading a book, and Leo is not hiding behind a pillow shaking.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. (Last try was wrong: Mia is not reading a book; Leo is not hiding behind the pillow shaking, but sitting smiling beside her.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 538,
@@ -58,17 +79,17 @@
   {
    "name": "a07p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. (Last try was wrong: Mia is not reading a book, and Leo is not hiding behind a pillow shaking.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia keeps reading her book with a calm face. Leo hides behind the pillow, standing on the sofa, shaking. (Last try was wrong: Mia is not reading a book; Leo is not hiding behind the pillow shaking, but sitting smiling beside her.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 788,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a06_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a06_0.png"
   },
   {
    "name": "a08",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. (Last try was wrong: Leo is holding the empty glass instead of Mia holding it while reading her book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. (Last try was wrong: Leo holds the glass instead of Mia holding the empty drinking glass, and Mia holds a book instead of an empty glass.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 539,
@@ -78,17 +99,17 @@
   {
    "name": "a08p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. (Last try was wrong: Leo is holding the empty glass instead of Mia holding it while reading her book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the empty drinking glass in one hand and her book in the other, eyes still on the book. Leo peeks over his pillow, standing on the sofa. (Last try was wrong: Leo holds the glass instead of Mia holding the empty drinking glass, and Mia holds a book instead of an empty glass.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 789,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a06_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a06_0.png"
   },
   {
    "name": "a09",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. (Last try was wrong: Leo holds the glass with the spider, not Mia. Mia holds a book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. (Last try was wrong: Leo holds the jar with the spider, whereas the intended picture states Mia holds the glass.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 540,
@@ -98,17 +119,17 @@
   {
    "name": "a09p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. (Last try was wrong: Leo holds the glass with the spider, not Mia. Mia holds a book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass upside down on the armrest with the small black spider inside it, eyes still on her book. Leo peeks over his pillow, amazed. (Last try was wrong: Leo holds the jar with the spider, whereas the intended picture states Mia holds the glass.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 790,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a06_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a06_0.png"
   },
   {
    "name": "a10",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. (Last try was wrong: The picture does not show Mia holding a glass out of the open window, nor Leo peeking over his pillow with his jaw dropped. Instead, it shows them sitting on a couch reading a book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. (Last try was wrong: Mia is reading a book on the sofa instead of holding a glass out of the window to release the spider, and Leo is sitting calmly next to her instead of peeking from the top of the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 541,
@@ -118,27 +139,17 @@
   {
    "name": "a10p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. (Last try was wrong: The picture does not show Mia holding a glass out of the open window, nor Leo peeking over his pillow with his jaw dropped. Instead, it shows them sitting on a couch reading a book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the glass out of the open window behind the sofa, calm. Leo peeks over his pillow from the top of the sofa, jaw dropped. (Last try was wrong: Mia is reading a book on the sofa instead of holding a glass out of the window to release the spider, and Leo is sitting calmly next to her instead of peeking from the top of the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 791,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a06_0.png"
-  },
-  {
-   "name": "a11",
-   "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia sits reading her book again, calm, the empty glass back on the small table and the window open. Leo still stands on the sofa holding his pillow, staring at her. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia sits reading her book again, calm, the empty glass back on the small table and the window open. Leo still stands on the sofa holding his pillow, staring at her. (Last try was wrong: Leo is sitting down instead of standing on the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
-   "w": 1088,
-   "h": 1920,
-   "seed": 542,
-   "seeds": 3,
-   "src": "sb/fix/20261222-f9cf/master_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a06_0.png"
   },
   {
    "name": "a13",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. (Last try was wrong: The intended picture specifies that Mia holds her book and flips her hair, while Leo holds the pillow. In the image, Mia is holding a pillow and Leo is touching his hair.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. (Last try was wrong: Mia is holding a pillow instead of a book, and Leo is holding his ear instead of a pillow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 544,
@@ -148,17 +159,17 @@
   {
    "name": "a13p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. (Last try was wrong: The intended picture specifies that Mia holds her book and flips her hair, while Leo holds the pillow. In the image, Mia is holding a pillow and Leo is touching his hair.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia flips her hair with a proud smile, holding her book. Leo nods admiringly, holding the pillow. The window is open. (Last try was wrong: Mia is holding a pillow instead of a book, and Leo is holding his ear instead of a pillow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 794,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a12_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a12_0.png"
   },
   {
    "name": "a17",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. (Last try was wrong: Mia is standing on the sofa instead of sitting like the narrator line or intended description implies, and there's a spider instead of pointing down at her book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. (Last try was wrong: Mia's book is on the sofa cushion instead of the floor, and she is pointing at the floor where a spider is instead of pointing at the book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 548,
@@ -168,17 +179,17 @@
   {
    "name": "a17p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. (Last try was wrong: Mia is standing on the sofa instead of sitting like the narrator line or intended description implies, and there's a spider instead of pointing down at her book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia stands on the sofa cushions with shaking knees, hugging a pillow, pointing down at her book on the floor. Leo sits calmly looking up at her. The window is open. (Last try was wrong: Mia's book is on the sofa cushion instead of the floor, and she is pointing at the floor where a spider is instead of pointing at the book.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 798,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a16_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a16_0.png"
   },
   {
    "name": "a18",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. (Last try was wrong: The narrator line mentions a ladybug, but the ladybug cannot be seen in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. (Last try was wrong: The narrator line mentions 'the ladybug', but the ladybug is not visible/shown in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 549,
@@ -188,17 +199,17 @@
   {
    "name": "a18p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. (Last try was wrong: The narrator line mentions a ladybug, but the ladybug cannot be seen in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits calmly as a slow, smug smile spreads across his face. Mia stands on the sofa hugging a pillow, shaking. The window is open. (Last try was wrong: The narrator line mentions 'the ladybug', but the ladybug is not visible/shown in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 799,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a16_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a16_0.png"
   },
   {
    "name": "a20",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. (Last try was wrong: Leo is not winking at the camera and holding an empty glass, and Mia is not peeking out from behind her pillow on the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. (Last try was wrong: Leo is not winking at the camera and holding an empty glass, and Mia is not peeking from behind a pillow on the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 551,
@@ -208,12 +219,92 @@
   {
    "name": "a20p",
    "kind": "variant",
-   "prompt": "Keep the same place, camera and light. Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. (Last try was wrong: Leo is not winking at the camera and holding an empty glass, and Mia is not peeking out from behind her pillow on the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "prompt": "Keep the same place, camera and light. Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. Leo keeps wearing blue pajamas and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo winks at the camera holding the empty glass, very cool. Mia peeks out from behind her pillow, standing on the sofa. The window is open. (Last try was wrong: Leo is not winking at the camera and holding an empty glass, and Mia is not peeking from behind a pillow on the sofa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
    "w": 1088,
    "h": 1920,
    "seed": 801,
    "seeds": 2,
-   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797965687/a19_0.png"
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261222-f9cf-1797971160/a19_0.png"
+  },
+  {
+   "name": "a21i",
+   "kind": "insert",
+   "prompt": "A clear empty glass sits on a wooden coffee table.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 952,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A small black spider sitting on the fabric armrest of the sofa.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A small black spider sits on the brown fabric armrest of a sofa.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A small black spider is trapped inside an inverted clear drinking glass sitting on a brown fabric armrest.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A small black spider inside a clear glass cup sitting on a wide wooden windowsill.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "An open window with a white frame sits in the brick wall.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A fluffy white pillow rests on a brown fabric sofa cushion.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A small red ladybug with black spots sits on the wooden windowsill.",
+   "src": "sb/fix/20261222-f9cf/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
   }
  ]
 }
