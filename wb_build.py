@@ -328,9 +328,30 @@ def main(argv):
                 script = quality.check(script, lab_ask.make('grammar', 0.1, 1500))
                 # 2026-12-21 9:30 AM CT DRAWINGS: every picture matches its room's line, at most one sticky note per Short
                 # (systems/shelfmade/stations/script/pictures.py; the Dec 21 read-back found Fog/Targets/Hall/Loop as notes, a ruler for Rules)
+                # 2026-12-22 DRAWINGS ROUND 4: the picture is chosen from the MEANING of the line (stations/script/see.py),
+                # looked up by name in an honest picture set, and a line with no sure picture shows its own words. Then a
+                # model looks at the rendered board (frame_judge.py) and may only remove a picture. The words-first path of
+                # rounds 1 to 3 (pictures.py) is parked: systems/shelfmade/rules.yml `pictures: words` brings it back.
                 try:
-                    import pictures
-                    script = pictures.apply(script, lab_ask.make('pictures', 0.2, 2500))
+                    _pr = _sr.load()
+                    if str(os.environ.get('WB_PICTURES') or _pr.get('pictures', 'meaning')).lower() == 'words':   # WB_PICTURES: the workflow input, for test builds
+                        import pictures
+                        script = pictures.apply(script, lab_ask.make('pictures', 0.2, 2500))
+                    else:
+                        import see
+                        script = see.apply(script, lab_ask.make('see', 0.1, 3500), symbols=str(_pr.get('picture_symbols', 'on')).lower() != 'off')
+                        if str(_pr.get('frame_judge', 'on')).lower() != 'off':
+                            _env = {k: os.environ.get(k) for k in ('WB_FAKE_VOICE', 'WB_HOOK_OPEN', 'WB_CREATIVE')}
+                            _glob = (globals().get('GAP'), globals().get('VOICE0'))
+                            try:
+                                import frame_judge
+                                script = frame_judge.apply(script)
+                            finally:
+                                for _k, _v in _env.items():
+                                    if _v is None: os.environ.pop(_k, None)
+                                    else: os.environ[_k] = _v
+                                globals()['GAP'], globals()['VOICE0'] = _glob
+                            print('FRAME JUDGE', json.dumps(script['quality'].get('frame_judge'), ensure_ascii=False), flush=True)
                     print('PICTURES', json.dumps(script['quality'].get('pictures'), ensure_ascii=False), flush=True)
                 except Exception as _pe:
                     print('PICTURES skipped:', str(_pe)[:160], flush=True)

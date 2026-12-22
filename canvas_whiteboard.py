@@ -245,12 +245,40 @@ def fit_font(words, sized, room, start=54, least=30):
     return sized(least)
 
 
+_LINE = None
+
+
+def line_icon(name):
+    """A Tabler line drawing as a whiteboard icon (ink strokes in the 100x100 box), or None. The strokes were flattened by
+    systems/shelfmade/picture_set/build_set.py; the biggest closed outline gets a soft wash so it sits with the colour pictures."""
+    global _LINE
+    if _LINE is None:
+        try:
+            import json as _json
+            from pathlib import Path as _Path
+            _LINE = _json.loads((_Path(__file__).resolve().parent / 'systems' / 'shelfmade' / 'picture_set' / 'line_icons.json').read_text())['icons']
+        except Exception:
+            _LINE = {}
+    d = _LINE.get(name)
+    if not d: return None
+    strokes = [('k', [(float(x), float(y)) for x, y in st]) for st in d['strokes']]
+    fills = []
+    closed = [pts for _, pts in strokes if len(pts) > 3 and math.dist(pts[0], pts[-1]) < 3.0]
+    if closed:
+        def area(pts): return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2.0
+        big = max(closed, key=area)
+        if area(big) > 900: fills.append(((250, 232, 180), big))
+    return {'strokes': strokes, 'fills': fills}
+
+
 def build_item(panel_idx, slot, it):
     """Return {'parts': [...], 'fills': [...], 'kind':...}; parts are ('s', colour, pts) or ('t', colour, layer, x, y)."""
     kind = it['kind']; cx, cy = slot_center(panel_idx, slot)
     parts, fills = [], []
     if kind == 'icon':
         ic = ICONS.get(it['name'])
+        if ic is None and str(it['name']).startswith('line:'):   # 2026-12-22 round 4: a line drawing from systems/shelfmade/picture_set (Tabler Icons, MIT)
+            ic = line_icon(str(it['name'])[5:])
         if ic is None and str(it['name']).startswith('emoji:'):
             try:
                 import wb_emoji; ic = wb_emoji.icon(it['name'][6:])
@@ -283,9 +311,19 @@ def build_item(panel_idx, slot, it):
         h, w = lay.shape
         if w > MAXW:
             f = MAXW / w; lay = cv2.resize(lay, (MAXW, max(10, int(h * f))), interpolation=cv2.INTER_AREA); h, w = lay.shape
+        if (it.get('_plain') or (kind == 'number' and it.get('_locked'))) and CREATIVE and VERT:
+            # plain words (and a number box) stay inside the frame and out of Pip's corner (he stands bottom right from about x 555)
+            _lx, _ly = cx - (panel_idx % COLS) * W, cy - (panel_idx // COLS) * H
+            _room = int(max(150, 2 * min(_lx - 40, (545 if _ly >= 900 else W - 40) - _lx)))
+            if w > _room:
+                f = _room / w; lay = cv2.resize(lay, (_room, max(10, int(h * f))), interpolation=cv2.INTER_AREA); h, w = lay.shape
         x, y = cx - w / 2, cy - h / 2
         col = it.get('color', 'r' if kind == 'number' else 'k')
-        if CREATIVE and it.get('_card'):   # round 10: a word with no picture sits on a tilted sticky note, not bare on the wall
+        if it.get('_plain'):
+            # 2026-12-22 round 4: a line with no sure picture shows its own key words, written by the pen and underlined in
+            # the room's colour. Not a sticky note and not a guessed picture (systems/shelfmade/stations/script/see.py).
+            pass
+        elif CREATIVE and it.get('_card'):   # round 10: a word with no picture sits on a tilted sticky note, not bare on the wall
             m = 26; a_ = math.radians(-4)
             pts = [(-w / 2 - m, -h / 2 - m), (w / 2 + m, -h / 2 - m), (w / 2 + m, h / 2 + m), (-w / 2 - m, h / 2 + m)]
             rot = [(cx + px_ * math.cos(a_) - py_ * math.sin(a_), cy + px_ * math.sin(a_) + py_ * math.cos(a_)) for px_, py_ in pts]
@@ -294,6 +332,9 @@ def build_item(panel_idx, slot, it):
         if kind == 'number':
             parts.append(('s', 'r', [(x - 8, y - 4), (x + w + 8, y - 4), (x + w + 8, y + h + 4), (x - 8, y + h + 4), (x - 8, y - 4)], 4))
         parts.append(('t', col, lay, x, y))
+        if it.get('_plain'):   # the underline, drawn after the words
+            uy = y + h + 14
+            parts.append(('s', 'a', [(x - 6 + (w + 12) * q / 12.0, uy + 3 * math.sin(q * 1.1)) for q in range(13)], 6))
     elif kind == 'arrow':
         a = slot_center(panel_idx, it['frm']); b = slot_center(panel_idx, it['to'])
         d = math.dist(a, b) or 1; ux, uy = (b[0] - a[0]) / d, (b[1] - a[1]) / d
@@ -375,6 +416,10 @@ class Renderer:
             for pi_, p in enumerate(panels):
                 CR_COUNT[pi_] = len(p.get('items', [])[:5])
                 for it in p.get('items', []):
+                    if it.get('_locked') or it.get('_plain'):
+                        # 2026-12-22 round 4: the picture step (see.py) already decided this item from the MEANING of its
+                        # line. No swap to an alternate, no word turned into a picture, no sticky note, no new label here.
+                        continue
                     if it.get('kind') == 'text':   # round 10: a lone word becomes a picture when one fits, else a sticky note
                         ch = cr_word_emoji(it.get('text'))
                         if ch and seen.get(ch, 0) == 0:

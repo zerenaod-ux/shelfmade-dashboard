@@ -1,0 +1,30 @@
+name: sm-see-replay
+# ShelfMade drawings round 4 (2026-12-22): replay the picture step (systems/shelfmade/stations/script/see.py) with the LIVE
+# free models on the 14 round-3 test Shorts and count wrong pictures. Builds no video, posts nothing, saves nothing.
+# Started by hand only. The log prints every line, the totals, and the model answers as JSON.
+on:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Emoji font (the build's own; see.py checks each emoji can be drawn)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: ( for t in 1 2; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq fonts-noto-color-emoji >/dev/null && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
+      - run: timeout 180 pip install --quiet numpy opencv-python-headless pillow
+      - name: Replay with the live models
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python tools/sm_see_replay.py --model

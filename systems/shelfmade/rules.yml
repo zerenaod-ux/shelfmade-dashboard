@@ -83,3 +83,14 @@ quality: on                     # 2026-12-20 ~7 PM CT: every Short: room titles 
 # the new video with checks-ok; autopilot approves it on its normal hold. Off: fallback_revoice: off.
 # PROVEN 2026-12-20 8:45 PM CT: dry run 50715112879 on release shorts-wb-50701885400-short1 rebuilt it in Andrew from its script.json, voice gate 120 Hz.
 fallback_revoice: on
+
+# DRAWINGS ROUND 4 (2026-12-22): how the picture of each line is chosen. wb_build.py reads these three lines.
+# meaning = stations/script/see.py: one model call names the ONE physical thing each line itself names (or nothing); the
+#   thing is looked up by NAME in systems/shelfmade/picture_set (emoji by plain name, Tabler line drawings, hand drawings);
+#   a line with no sure picture shows its own key words, underlined; the opening is always a real picture.
+# words = the parked path of rounds 1 to 3 (stations/script/pictures.py), kept, not deleted.
+# Why: metric "pictures that are not the thing the line names", hand-labelled on the 14 round-3 test Shorts (164 lines,
+# tests/fixtures/round3_lines.json): round 3 as built drew 97 such pictures (of 153) and 9 sticky notes (2026-12-22).
+pictures: words              # 2026-12-22 6:30 AM CT: still the old path while round 4 is proven on test builds (workflow input pictures=meaning). Flipped to meaning once two test Shorts in a row are 10/10.
+picture_symbols: on          # a line with no physical thing may show one of 12 fixed symbols (dove for peace, target for goal: see.py SYMBOLS); off = words only
+frame_judge: on              # stations/script/frame_judge.py: a vision model looks at the rendered board of each room and may only REMOVE a picture

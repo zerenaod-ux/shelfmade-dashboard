@@ -1,0 +1,430 @@
+"""SEE: every picture is plainly the thing the line says, or the line gets no picture (ShelfMade drawings round 4, 2026-12-22).
+
+WHY THIS REPLACED pictures.py AS THE LIVE PATH. Rounds 1 to 3 picked a picture from the WORDS of a line and then patched
+the misses one rule at a time. Seven test runs in round 3 each found NEW wrong pictures (an open padlock for "open tabs",
+a broom for "floor", a glass of milk for a lens, wood and then a computer for a table, a sticky note as the opening
+picture). Read-back of those 14 Shorts (the fixture tests/fixtures/round3_lines.json, 164 lines, each hand-labelled with the
+things a picture for it may plainly show): of the 153 pictures round 3 drew, 97 were NOT a thing their line names (puns,
+related-only pictures and symbols for ideas), and 9 lines were sticky notes (tools/sm_see_replay.py, 2026-12-22).
+Patching was not converging, so the approach changed:
+
+  1. MEANING FIRST. One model call per Short names, for every line, the ONE physical thing the line itself names with a
+     noun (or nothing), the exact word that names it, and what kind of thing it is. Verbs, describing words, feelings and
+     ideas never draw.
+  2. AN HONEST PICTURE SET. The thing is looked up BY NAME in a set where every name is the everyday name of what the
+     picture shows (picture_set/: emoji by their plain names, line drawings from Tabler Icons, a few hand drawings). No
+     match on a part of a longer name ("board" is not CLAPPER BOARD, "open" is not OPEN LOCK, "glass" is not GLASS OF MILK).
+     A thing with no picture gets NO picture.
+  3. A CONFIDENCE FLOOR. A line with no sure picture shows its own key words, written by the pen and underlined. No sticky
+     note, no guess. The opening picture is always a real picture (the hook's thing, else the title's thing, else the
+     author's book with the author's name).
+  4. A LOCK. What this step decides is final: the renderer no longer swaps pictures or turns words into pictures for
+     these items (canvas_whiteboard.py reads '_locked' and '_plain').
+The rendered frame is judged afterwards by frame_judge.py (a model that LOOKS at the finished board).
+
+pictures.py stays in the repo and still runs when systems/shelfmade/rules.yml says `pictures: words` (the old path, parked).
+Nothing is dropped: every sentence keeps an item, so every line still has something drawn while it is spoken.
+"""
+import importlib.util, json, re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SET = HERE.parents[1] / 'picture_set'
+
+KINDS = ('object', 'tool', 'furniture', 'device', 'vehicle', 'building', 'place', 'nature', 'plant', 'animal', 'food', 'clothing', 'body', 'person')
+
+# The everyday name of a thing -> its picture. Written by hand and read line by line (round 4). 'hand:' is a drawing in
+# wb_icons.py, 'line:' a Tabler line drawing in picture_set/line_icons.json, anything else is an emoji.
+# None means: we know this word and it has NO honest picture (so no other source may supply one).
+CURATED = {
+    # bags, boxes
+    'backpack': '🎒', 'rucksack': '🎒', 'hiking bag': '🎒', 'school bag': '🎒', 'hiking backpack': '🎒', 'knapsack': '🎒',
+    'briefcase': '💼', 'suitcase': '🧳', 'luggage': '🧳', 'box': '📦', 'cardboard box': '📦', 'package': '📦', 'parcel': '📦', 'crate': '📦',
+    'bag': None, 'pack': None, 'load': None, 'stuff': None, 'thing': None, 'clutter': None, 'pile': None,
+    # home
+    'house': '🏠', 'home': '🏠', 'cabin': '🏠', 'log cabin': '🏠', 'cottage': '🏠', 'hut': '🛖', 'shack': '🛖', 'shelter': None, 'roof': None, 'room': None,
+    'door': '🚪', 'window': '🪟', 'mirror': '🪞', 'table': 'hand:table', 'chair': '🪑', 'desk': 'line:desk', 'bed': '🛏️', 'sofa': '🛋️', 'couch': '🛋️',
+    'shelf': 'hand:shelves', 'shelves': 'hand:shelves', 'bookshelf': 'hand:shelves', 'bookcase': 'hand:shelves',
+    'light switch': 'hand:light_switch', 'switch': None, 'lamp': 'line:lamp', 'candle': '🕯️', 'flashlight': '🔦', 'torch': '🔦',
+    'light bulb': '💡', 'lightbulb': '💡', 'bulb': '💡', 'light': None, 'floor': None, 'wall': '🧱', 'brick wall': '🧱', 'fence': 'line:fence',
+    'stairs': 'line:stairs', 'staircase': 'line:stairs', 'ladder': '🪜', 'broom': '🧹', 'bucket': '🪣', 'trash can': 'line:trash', 'bin': 'line:trash',
+    'key': '🔑', 'lock': '🔒', 'padlock': '🔒', 'chain': '⛓️', 'chains': '⛓️', 'cage': 'hand:cage', 'birdcage': 'hand:cage', 'trap': '🪤', 'mousetrap': '🪤', 'mouse trap': '🪤',
+    # tools
+    'hammer': '🔨', 'wrench': '🔧', 'tool': '🔧', 'tools': '🧰', 'toolbox': '🧰', 'axe': '🪓', 'saw': '🪚', 'screwdriver': '🪛', 'shovel': 'line:shovel',
+    'gear': '⚙️', 'gears': '⚙️', 'cog': '⚙️', 'engine': 'line:engine', 'magnet': '🧲', 'hook': '🪝', 'rope': '🪢', 'knot': '🪢', 'scissors': '✂️',
+    'scale': '⚖️', 'scales': '⚖️', 'balance': '⚖️', 'ruler': '📏', 'compass': '🧭', 'map': '🗺️', 'globe': '🌍', 'telescope': '🔭', 'microscope': '🔬',
+    'magnifying glass': '🔍', 'magnifier': '🔍', 'lens': '🔍', 'magnifying lens': '🔍', 'binoculars': 'line:binoculars',
+    'nail': None, 'pick': None, 'board': None, 'iron': None,
+    # paper, money
+    'book': '📖', 'books': '📚', 'scroll': '📜', 'letter': '✉️', 'envelope': '✉️', 'newspaper': '📰', 'notebook': '📓', 'ledger': '📒', 'list': '📝',
+    'checklist': '📝', 'note': '📝', 'page': '📄', 'paper': '📄', 'pen': '🖊️', 'pencil': '✏️', 'calendar': '📅', 'receipt': '🧾', 'receipts': '🧾', 'bill': '🧾', 'bills': '🧾', 'invoice': '🧾',
+    'money': '💵', 'cash': '💵', 'dollar': '💵', 'dollars': '💵', 'banknote': '💵', 'coin': '🪙', 'coins': '🪙', 'gold coin': '🪙', 'golden coin': '🪙',
+    'money bag': '💰', 'wallet': 'hand:wallet', 'purse': '👛', 'credit card': '💳', 'card': None, 'piggy bank': None, 'jar': 'hand:jar',
+    'treasure': 'line:treasure-chest', 'treasure chest': 'line:treasure-chest', 'gem': '💎', 'diamond': '💎', 'jewel': '💎', 'ring': '💍', 'crown': '👑',
+    'medal': '🏅', 'trophy': '🏆', 'target': '🎯', 'bullseye': '🎯', 'dart': '🎯',
+    # devices
+    'phone': '📱', 'smartphone': '📱', 'mobile phone': '📱', 'cell phone': '📱', 'cellphone': '📱', 'laptop': '💻', 'computer': '💻', 'screen': '💻', 'computer screen': '💻',
+    'tv': '📺', 'television': '📺', 'tabs': 'line:tabs', 'browser tabs': 'line:tabs', 'open tabs': 'line:tabs', 'tab': None, 'bell': '🔔', 'notification': '🔔', 'notifications': '🔔',
+    'alarm': '⏰', 'alarm clock': '⏰', 'clock': '⏰', 'watch': '⌚', 'stopwatch': '⏱️', 'hourglass': '⏳', 'camera': '📷', 'microphone': '🎤', 'headphones': '🎧',
+    'megaphone': '📣', 'battery': '🔋', 'plug': '🔌', 'robot': '🤖',
+    # nature
+    'mountain': '⛰️', 'hill': '⛰️', 'peak': '⛰️', 'rock': '🪨', 'rocks': '🪨', 'stone': '🪨', 'stones': '🪨', 'boulder': '🪨', 'granite': '🪨', 'pebble': '🪨',
+    'brick': '🧱', 'bricks': '🧱', 'wood': '🪵', 'log': '🪵', 'logs': '🪵', 'timber': '🪵', 'plank': '🪵', 'planks': '🪵',
+    'tree': '🌳', 'trees': '🌳', 'forest': '🌲', 'woods': '🌲', 'pine': '🌲', 'pine tree': '🌲', 'pine trees': '🌲', 'seed': '🌱', 'seeds': '🌱', 'seedling': '🌱', 'sprout': '🌱',
+    'plant': '🪴', 'flower': '🌸', 'leaf': '🍃', 'leaves': '🍃', 'lotus': '🪷', 'cactus': '🌵', 'grass': None, 'garden': None, 'field': None, 'pond': None, 'sand': None,
+    'sun': '☀️', 'sunset': '🌅', 'sunrise': '🌅', 'moon': '🌙', 'star': '⭐', 'stars': '✨', 'cloud': '☁️', 'storm': '⛈️', 'storm cloud': '⛈️', 'lightning': '⚡',
+    'rain': 'line:cloud-rain', 'wind': 'line:wind', 'gust': 'line:wind', 'gusts': 'line:wind', 'headwind': 'line:wind', 'headwinds': 'line:wind', 'fog': 'line:cloud-fog', 'tornado': 'line:tornado',
+    'snow': '❄️', 'snowflake': '❄️', 'ice': '🧊', 'fire': '🔥', 'flame': '🔥', 'flames': '🔥', 'spark': '✨', 'sparks': '✨',
+    'water': '💧', 'drop': '💧', 'ocean': '🌊', 'sea': '🌊', 'wave': '🌊', 'waves': '🌊', 'river': None, 'lake': None,
+    'world': '🌍', 'earth': '🌍', 'planet': '🪐', 'rainbow': '🌈',
+    # travel
+    'sailboat': '⛵', 'boat': '⛵', 'ship': '🚢', 'anchor': '⚓', 'car': '🚗', 'bus': '🚌', 'train': '🚆', 'plane': '✈️', 'airplane': '✈️', 'rocket': '🚀',
+    'bike': '🚲', 'bicycle': '🚲', 'truck': '🚚', 'tractor': '🚜', 'wheel': 'line:wheel', 'road': 'line:road', 'bridge': 'hand:bridge', 'balloon': '🎈',
+    # buildings
+    'castle': '🏰', 'church': '⛪', 'school': '🏫', 'hospital': '🏥', 'factory': '🏭', 'bank': '🏦', 'stadium': 'line:building-stadium', 'tower': 'line:tower',
+    'temple': None, 'city': None, 'town': None, 'village': None, 'prison': None, 'jail': None, 'office': None, 'apartment': None, 'shop': None, 'store': None,
+    # animals
+    'dove': '🕊️', 'bird': '🐦', 'eagle': '🦅', 'owl': '🦉', 'wings': '🪽', 'wing': '🪽', 'feather': '🪶', 'butterfly': '🦋', 'bee': '🐝', 'ant': '🐜', 'spider': '🕷️',
+    'web': '🕸️', 'spider web': '🕸️', 'lion': '🦁', 'wolf': '🐺', 'fox': '🦊', 'horse': '🐎', 'dog': '🐕', 'cat': '🐈', 'fish': '🐟', 'snake': '🐍', 'elephant': '🐘',
+    'sheep': '🐑', 'turtle': '🐢', 'rabbit': '🐇', 'mouse': '🐁', 'monkey': '🐒', 'bear': '🐻', 'cow': '🐄', 'pig': '🐖', 'nest': '🪹',
+    # food
+    'apple': '🍎', 'bread': '🍞', 'candy': '🍬', 'beans': '🫘', 'egg': '🥚', 'cake': '🍰', 'coffee': '☕', 'tea': '☕', 'cup': '☕', 'mug': '☕', 'cup of tea': '☕', 'cup of coffee': '☕',
+    'glass': None, 'drinking glass': 'line:glass', 'glass of water': 'line:glass', 'bottle': 'line:bottle', 'bowl': '🥣', 'knife': '🔪', 'spoon': '🥄', 'salt': '🧂', 'honey': '🍯',
+    # clothes
+    'boot': '🥾', 'boots': '🥾', 'hiking boots': '🥾', 'shoe': '👞', 'shoes': '👞', 'shirt': '👕', 'coat': '🧥', 'glasses': '👓', 'hat': '🎩', 'mask': '🎭', 'masks': '🎭', 'umbrella': '☂️',
+    # body, people
+    'eye': '👁️', 'eyes': '👀', 'ear': '👂', 'ears': '👂', 'hand': '✋', 'hands': '🤲', 'open hands': '🤲', 'empty hands': '🤲', 'palms': '🤲', 'fist': '✊', 'heart': '❤️',
+    'brain': '🧠', 'mind': '🧠', 'muscle': '💪', 'muscles': '💪', 'arm': '💪', 'bone': '🦴', 'tooth': '🦷', 'footprints': '👣', 'footsteps': '👣', 'feet': '👣', 'body': '🧍',
+    'voice': '🗣️', 'people': '👥', 'crowd': '👥', 'friends': '👫', 'runner': '🏃', 'baby': '👶', 'king': None, 'boss': None, 'person': None, 'someone': None,
+    'everyone': None, 'others': None, 'team': None, 'neighbor': None, 'friend': None, 'child': None, 'student': None,
+    # games, arms
+    'chess piece': '♟️', 'chess pawn': '♟️', 'pawn': '♟️', 'chess board': '♟️', 'chessboard': '♟️', 'chess': '♟️', 'dice': '🎲', 'puzzle': '🧩', 'puzzle piece': '🧩',
+    'shield': '🛡️', 'sword': 'line:sword', 'swords': '⚔️', 'bow': None, 'arrow': None, 'gift': '🎁', 'flag': '🚩', 'thread': '🧵', 'needle': '🪡', 'pill': '💊', 'pills': '💊',
+    'thermometer': 'line:thermometer', 'trash': None, 'garbage': None,
+}
+
+# An idea with a picture everybody reads the same way. Used ONLY when the line names no physical thing, and only when
+# rules.yml has picture_symbols: on. Kept short on purpose; every other idea gets its words.
+SYMBOLS = {'peace': '🕊️', 'goal': '🎯', 'goals': '🎯', 'idea': '💡', 'ideas': '💡', 'love': '❤️', 'justice': '⚖️', 'death': '💀',
+           'victory': '🏆', 'danger': '⚠️', 'war': '⚔️', 'music': '🎵'}
+# 'time' is NOT a symbol word: the first replay drew an hourglass for "every time your mind drifts" (an idiom, not the idea).
+
+# Words with two everyday physical meanings: the picture is used only when the model's kind is one of these.
+AMBIG = {'bat': {'animal'}, 'mouse': {'animal'}, 'seal': {'animal'}, 'ring': {'object', 'clothing'}, 'watch': {'device', 'object', 'clothing'},
+         'plane': {'vehicle'}, 'bank': {'building'}, 'rock': {'nature', 'object'}, 'stone': {'nature', 'object'}, 'plant': {'plant', 'nature'}, 'web': {'nature', 'animal', 'object'},
+         'star': {'nature'}, 'stars': {'nature'}, 'wave': {'nature'}, 'waves': {'nature'}, 'train': {'vehicle'}, 'bear': {'animal'}, 'fish': {'animal', 'food'},
+         'ship': {'vehicle'}, 'bill': {'object'}, 'bills': {'object'}, 'note': {'object'}, 'letter': {'object'}, 'page': {'object'}, 'paper': {'object'}, 'target': {'object'},
+         'mask': {'object', 'clothing'}, 'masks': {'object', 'clothing'}, 'tower': {'building'}, 'road': {'place'}, 'bridge': {'building', 'place'}, 'hook': {'object', 'tool'},
+         'trap': {'object', 'tool'}, 'scale': {'tool', 'object'}, 'scales': {'tool', 'object'}, 'balance': {'tool', 'object'}, 'saw': {'tool'}, 'spark': {'nature'}, 'sparks': {'nature'},
+         'fire': {'nature'}, 'drop': {'nature'}, 'water': {'nature'}, 'wind': {'nature'}, 'storm': {'nature'}, 'mind': {'body'}, 'heart': {'body'}, 'voice': {'body', 'person'},
+         'body': {'body', 'person'}, 'hand': {'body'}, 'hands': {'body'}, 'eye': {'body'}, 'eyes': {'body'}, 'world': {'place', 'nature'}, 'earth': {'place', 'nature'},
+         'screen': {'device'}, 'bell': {'object', 'device'}, 'alarm': {'device', 'object'}, 'clock': {'device', 'object'}, 'key': {'object', 'tool'}, 'lock': {'object', 'tool'},
+         'chain': {'object'}, 'chains': {'object'}, 'gear': {'object', 'tool'}, 'gears': {'object', 'tool'}, 'tool': {'tool', 'object'}, 'tools': {'tool', 'object'},
+         'book': {'object'}, 'list': {'object'}, 'box': {'object'}, 'house': {'building'}, 'home': {'building'}, 'school': {'building'}, 'coat': {'clothing'},
+         'cup': {'object', 'food'}, 'bowl': {'object', 'food'}, 'ruler': {'tool', 'object'}, 'compass': {'tool', 'object'}, 'map': {'object'}, 'flag': {'object'},
+         'crown': {'object', 'clothing'}, 'shield': {'object', 'tool'}, 'gift': {'object'}, 'money': {'object'}, 'cash': {'object'}, 'coin': {'object'}, 'coins': {'object'}}
+
+# Words that may be dropped in front of a thing's name without changing what it is ('a heavy wooden hammer' is a hammer).
+ADJ = set('a an the my your his her their our this that these those one two three few some any every each own old new big small tiny little large huge massive heavy light '
+          'giant tall short long wide narrow thick thin sharp dull blunt hard soft rough smooth cold hot warm cool dry wet clean dirty dusty shiny bright dim dark glowing '
+          'red blue green yellow brown black white grey gray golden gold silver iron steel metal wooden wood stone glass plastic paper leather '
+          'quiet loud silent busy empty full open closed broken cracked rusty trusty simple plain real true fake cheap expensive precious rare common '
+          'single whole entire fresh raw wild free strong weak fierce gentle calm steep deep shallow high low round square flat solid punctured stuffed overloaded '
+          'borrowed stolen lost hidden secret magic lucky favourite favorite personal private public daily morning evening tough clear fine good bad best worst '
+          'first last next same other another extra spare basic mere humble proud sturdy fragile ancient modern classic '
+          'granite marble oak clay copper bronze brass silk wool cotton concrete rubber tin velvet ivory crystal'.split())
+
+SYSTEM = ('You choose what a whiteboard artist draws while each sentence of a short video is spoken. '
+          'For EVERY numbered sentence return one entry. '
+          '"thing": ONE physical thing that the sentence ITSELF names with a noun: an object, tool, animal, plant, food, piece of clothing, body part, '
+          'place, building or vehicle that a camera could photograph. Give its plain everyday name in 1 to 3 words (for example "backpack", '
+          '"light switch", "chess board", "browser tabs", "magnifying glass"). If the sentence names several things, choose the one the sentence is most about. '
+          'Use null when the sentence names no physical thing. NEVER choose a picture for a verb, a describing word, a feeling, an idea, a quality or an amount of time: '
+          '"open tabs" is about TABS, not an open lock; "leave it on the floor" names a floor, not a broom; "pick one belief" names nothing; '
+          '"no neighbor can cross" names nothing; "pay off" names nothing; a person\'s name is not a thing. Never a symbol that only stands for an idea. '
+          '"word": the exact noun, copied from the sentence, that names the thing (one word, or null). '
+          '"kind": one of object, tool, furniture, device, vehicle, building, place, nature, plant, animal, food, clothing, body, person (or null). '
+          '"key": the 1 to 3 words, copied from the sentence in the same order and next to each other, that carry its point (never only a person\'s name). '
+          'Also return "title_thing" and "title_word" for the video title in the same way (null when the title names no physical thing). '
+          'Answer with JSON only: {"title_thing":...,"title_word":...,"lines":[{"i":1,"thing":...,"word":...,"kind":...,"key":"..."}]}')
+
+
+def _Q():
+    global _QMOD
+    try: return _QMOD
+    except NameError: pass
+    spec = importlib.util.spec_from_file_location('shelfmade_quality', HERE / 'quality.py')
+    _QMOD = importlib.util.module_from_spec(spec); spec.loader.exec_module(_QMOD)
+    return _QMOD
+
+
+def _P():
+    """pictures.py (the parked words-first path): only its small local helpers are reused here."""
+    global _PMOD
+    try: return _PMOD
+    except NameError: pass
+    spec = importlib.util.spec_from_file_location('shelfmade_pictures_old', HERE / 'pictures.py')
+    _PMOD = importlib.util.module_from_spec(spec); spec.loader.exec_module(_PMOD)
+    return _PMOD
+
+
+_CAT = None
+
+
+def catalogue():
+    """thing name -> picture id ('emoji:X', 'hand:name', 'line:name'), or None for a word we know has no honest picture.
+    First source wins: the hand-written table, emoji by their plain names, the line drawings by their listed names."""
+    global _CAT
+    if _CAT is not None: return _CAT
+    cat = {}
+    for k, v in CURATED.items():
+        cat[k] = None if v is None else (v if v.startswith(('hand:', 'line:')) else 'emoji:' + v)
+    try:
+        for name, ch in json.loads((SET / 'emoji_names.json').read_text())['names'].items():
+            cat.setdefault(name, 'emoji:' + ch)
+    except Exception:
+        pass
+    try:
+        for name, d in json.loads((SET / 'line_icons.json').read_text())['icons'].items():
+            for t in d['things']: cat.setdefault(t, 'line:' + name)
+    except Exception:
+        pass
+    _CAT = cat
+    return cat
+
+
+def drawable(pic):
+    """Can the build really draw this picture? (An emoji the build's font lacks, or a missing drawing, is not a picture.)"""
+    try:
+        if pic.startswith('emoji:'):
+            import wb_emoji
+            if not wb_emoji.available(): return True     # no emoji font on this machine (a test runner): cannot check, the build will
+            ic = wb_emoji.icon(pic[6:]); return bool(ic['strokes'] or ic['fills'])
+        if pic.startswith('hand:'):
+            import wb_icons
+            return pic[5:] in wb_icons.ICONS
+        if pic.startswith('line:'):
+            return pic[5:] in json.loads((SET / 'line_icons.json').read_text())['icons']
+    except Exception:
+        return False
+    return False
+
+
+def _norm(s):
+    s = re.sub(r"[’']s\b", '', str(s or '').lower())
+    return ' '.join(re.findall(r"[a-z]+", s))
+
+
+def _singular(w):
+    irr = {'leaves': 'leaf', 'knives': 'knife', 'wolves': 'wolf', 'shelves': 'shelf', 'feet': 'foot', 'teeth': 'tooth', 'mice': 'mouse', 'men': 'man', 'women': 'woman', 'children': 'child', 'people': 'people'}
+    if w in irr: return irr[w]
+    if len(w) > 4 and w.endswith('ies'): return w[:-3] + 'y'
+    if len(w) > 4 and w.endswith(('ches', 'shes', 'sses', 'xes')): return w[:-2]
+    if len(w) > 3 and w.endswith('s') and not w.endswith('ss'): return w[:-1]
+    return w
+
+
+def lookup(thing):
+    """The picture for a thing's name, by NAME only. Leading describing words may be dropped ('a heavy wooden hammer' ->
+    'hammer'); a leading NOUN may not ('light switch' is not a 'switch', 'trash bag' is not a 'bag'). Returns
+    (picture id, matched name) or (None, None). A name listed with no picture stops the search."""
+    cat = catalogue()
+    ws = _norm(thing).split()
+    for a in range(len(ws)):
+        if a > 0 and ws[a - 1] not in ADJ: break
+        ph = ' '.join(ws[a:])
+        for cand in (ph, ' '.join(ws[a:-1] + [_singular(ws[-1])]) if ws[a:] else ph):
+            if cand in cat:
+                return (cat[cand], cand) if cat[cand] else (None, cand)
+    return None, None
+
+
+def _in_line(word, say):
+    w = _norm(word)
+    return bool(w) and w in [_norm(x) for x in re.findall(r"[A-Za-z’']+", str(say or ''))]
+
+
+def _related(word, thing):
+    """Does the model's thing name the SAME thing as the word it copied from the line? ('tabs' and 'browser tabs' yes;
+    'floor' and 'broom' no.) Same word, same singular, or the same picture."""
+    w, t = _norm(word), _norm(thing).split()
+    if not w or not t: return False
+    if w in t or _singular(w) in [_singular(x) for x in t]: return True
+    a, _ = lookup(word); b, _ = lookup(thing)
+    return bool(a) and a == b
+
+
+VERB_BEFORE = set("you we they he she it i to can will must should could would may might don't doesn't didn't never always just let lets please ever not cannot can't won't".split())
+
+
+def _verby(word, say):
+    """Is the word plainly used as a verb here? The model already said it is a noun; this local check only refuses the
+    clear cases: the first word of the line or of a clause, or right after a subject or helper word ('you PICK', 'can
+    ever CROSS', 'to WATCH'). It is narrower than pictures._verb_like on purpose ('stuffed with BRICKS you refuse' is a noun)."""
+    ws = [x.lower() for x in re.findall(r"[A-Za-z’']+", str(say or ''))]
+    w = str(word or '').lower()
+    for k, x in enumerate(ws):
+        if x != w: continue
+        if k == 0 or ws[k - 1] in VERB_BEFORE: return True
+        if re.search(r"[,;:]\s+" + re.escape(w) + r"\b", str(say or '').lower()): return True
+    return False
+
+
+def choose(entry, say, used_room, abstract=()):
+    """One model entry -> (picture id, label word) or (None, None). Every check here is local and can only REFUSE."""
+    if not isinstance(entry, dict): return None, None
+    word, thing, kind = entry.get('word'), entry.get('thing'), str(entry.get('kind') or '').lower()
+    if not word or not thing or not _in_line(word, say): return None, None
+    w = _norm(word)
+    if w in abstract or _verby(w, say): return None, None
+    if kind == 'person' and lookup(word)[0] is None: return None, None
+    for cand in ([thing] if _related(word, thing) else []) + [word]:
+        pic, name = lookup(cand)
+        if not pic or not drawable(pic): continue
+        allowed = AMBIG.get(_norm(name)) or AMBIG.get(w)
+        if allowed and kind not in allowed: continue
+        if pic in used_room: return None, None                 # the same picture twice in one room: write the words
+        return pic, w
+    return None, None
+
+
+def local_key(say, author=''):
+    """Key words for a line the model gave none for: its last two content words when they stand together, else the last."""
+    Q = _Q()
+    ws = re.findall(r"[A-Za-z’'-]+", str(say or ''))
+    skip = {x.lower() for x in str(author or '').split()}
+    good = [k for k, w in enumerate(ws) if w.lower() not in Q.STOP and len(w) > 2 and w.lower() not in skip and not w.lower().endswith('ly')]
+    if not good: return (ws[-1] if ws else '')
+    k = good[-1]
+    if k - 1 in good and len(ws[k - 1]) + len(ws[k]) <= 17: return ws[k - 1] + ' ' + ws[k]
+    return ws[k]
+
+
+def key_of(entry, say, author=''):
+    """The words written on the board for a line with no picture: the model's key when it is really a run of 1 to 3 words
+    of the line (and not just the author's name), else local_key()."""
+    k = str((entry or {}).get('key') or '').strip(' .,!?;:"')
+    low = [w.lower() for w in re.findall(r"[A-Za-z’'-]+", str(say or ''))]
+    kw = [w.lower() for w in re.findall(r"[A-Za-z’'-]+", k)]
+    ok = 1 <= len(kw) <= 3 and any(low[a:a + len(kw)] == kw for a in range(len(low) - len(kw) + 1))
+    if ok and len(k) <= 20 and not all(w in {x.lower() for x in str(author).split()} for w in kw) and any(w not in _Q().STOP for w in kw):
+        return k
+    return local_key(say, author)
+
+
+def _cap(s):
+    s = str(s).strip()
+    return s[:1].upper() + s[1:]
+
+
+def _picture(it, pic, word, label=None, thing=None, key=None):
+    it.clear()
+    name = pic if pic.startswith('emoji:') else pic.split(':', 1)[1] if pic.startswith('hand:') else pic
+    it.update(kind='icon', name=name, label=_cap(label or word)[:14], anchor=_norm(word).split()[0] if _norm(word) else '', _locked=True,
+              _thing=str(thing or word), _key=str(key or ''))
+
+
+def _words_item(it, key):
+    it.clear()
+    first = re.findall(r"[A-Za-z’']+", key)
+    it.update(kind='text', text=_cap(key)[:20], anchor=(first[0].lower() if first else ''), color='k', _plain=True)
+
+
+def _author(script):
+    t = str(script.get('title') or '')
+    return t.split(':', 1)[0].strip() if ':' in t else ''
+
+
+def _has_number(it, say):
+    if not isinstance(it, dict) or it.get('kind') != 'number': return False
+    digits = re.findall(r'\d+', str(it.get('text') or ''))
+    words = 'one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand million'.split()
+    low = str(say).lower()
+    return bool(digits) and (any(d in low for d in digits) or any(w in low for w in words))
+
+
+def apply(script, ask=None, symbols=True):
+    """Decide every item of the script. ask(system, user) -> dict is the model (None or a failure = the local rule only:
+    a writer's picture stays only when the line names it by its exact name; everything else becomes the line's words)."""
+    Q = _Q(); log = []; lines = []
+    author = _author(script)
+    rows = [(i, j, p, s) for i, p in enumerate(script.get('panels') or []) for j, s in enumerate(p.get('sentences') or [])]
+    ans, by = {}, 'local rules'
+    if ask and rows:
+        try:
+            user = 'Video title: %s\nSentences:\n%s' % (script.get('title', ''), '\n'.join('%d. %s' % (n + 1, r[3].get('say', '')) for n, r in enumerate(rows)))
+            got = ask(SYSTEM, user)
+            if isinstance(got, dict) and isinstance(got.get('lines'), list):
+                ans = {int(e['i']): e for e in got['lines'] if isinstance(e, dict) and str(e.get('i', '')).isdigit()}
+                ans['title'] = {'thing': got.get('title_thing'), 'word': got.get('title_word'), 'kind': 'object'}
+                by = 'model'
+        except Exception as e:
+            log.append('see: no model answer (%s); local rule only' % str(e)[:100])
+    used = {}                                    # room -> pictures drawn in it
+    drawn = 0
+    for n, (i, j, p, s) in enumerate(rows):
+        say = str(s.get('say') or ''); it = s.get('item')
+        if not isinstance(it, dict): it = {}; s['item'] = it
+        room = used.setdefault(i, set())
+        e = ans.get(n + 1)
+        rec = {'room': i + 1, 'line': say[:80]}
+        if _has_number(it, say) and n > 0:              # the first line always gets a real picture, never a number box
+            it['_locked'] = True; rec['draws'] = 'number ' + str(it.get('text')); lines.append(rec); continue
+        pic, word = (None, None)
+        if e is not None:
+            pic, word = choose(e, say, room, Q.ABSTRACT)
+        elif by != 'model':
+            pic, word = _writer_named(it, say, room)
+        if not pic and symbols and (e is None or not e.get('thing')):
+            pic, word = _symbol(say, room)
+        if not pic and n == 0:
+            pic, word, lab = _opening(script, ans.get('title'), author)
+            if pic:
+                _picture(it, pic, word or 'book', lab, thing=('an open book' if pic == 'emoji:📖' else word), key=key_of(e, say, author)); room.add(pic); drawn += 1
+                rec['draws'] = pic + ' (opening: ' + str(lab) + ')'; lines.append(rec); continue
+        if pic:
+            _picture(it, pic, word, thing=(e or {}).get('thing') or word, key=key_of(e, say, author)); room.add(pic); drawn += 1
+            rec['draws'] = pic + ' "' + word + '"'
+        else:
+            key = key_of(e, say, author)
+            _words_item(it, key); rec['draws'] = 'words "' + key + '"'
+            if e and e.get('thing'): rec['no_picture_for'] = str(e.get('thing'))[:40]
+        lines.append(rec)
+    q = script.setdefault('quality', {})
+    q['pictures'] = {'mode': 'meaning', 'by': by, 'pictures': drawn, 'words': len(rows) - drawn, 'lines': lines, 'log': log,
+                     'sticky_notes': 0}
+    return script
+
+
+def _writer_named(it, say, room):
+    """No model: the writer's own picture stays only when the line names it by its exact catalogue name, as a noun."""
+    if not isinstance(it, dict) or it.get('kind') != 'icon': return None, None
+    name = str(it.get('name') or '')
+    mine = name if name.startswith('emoji:') else 'hand:' + name
+    for w in re.findall(r"[A-Za-z’']+", say):
+        pic, nm = lookup(w)
+        if pic and (pic == mine or pic.replace('\ufe0f', '') == mine.replace('\ufe0f', '')) and not _P()._verb_like(w.lower(), say) and not _verby(w.lower(), say) and _norm(nm) not in AMBIG and drawable(pic) and pic not in room:
+            return pic, w.lower()
+    return None, None
+
+
+def _symbol(say, room):
+    for w in re.findall(r"[A-Za-z]+", say):
+        ch = SYMBOLS.get(w.lower())
+        if ch and ('emoji:' + ch) not in room and not _verby(w.lower(), say) and drawable('emoji:' + ch):
+            return 'emoji:' + ch, w.lower()
+    return None, None
+
+
+def _opening(script, title_entry, author):
+    """The first picture of the Short is always a real picture: the title's own thing, else the author's book."""
+    t = str(script.get('title') or '')
+    if isinstance(title_entry, dict) and title_entry.get('word') and title_entry.get('thing') and _in_line(title_entry['word'], t):
+        w = _norm(title_entry['word'])
+        for cand in ([title_entry['thing']] if _related(title_entry['word'], title_entry['thing']) else []) + [title_entry['word']]:
+            pic, name = lookup(cand)
+            if pic and drawable(pic) and _norm(name) not in AMBIG and w not in AMBIG:
+                return pic, w, w
+    if author and drawable('emoji:📖'):
+        return 'emoji:📖', 'book', author.split()[-1]
+    return None, None, None

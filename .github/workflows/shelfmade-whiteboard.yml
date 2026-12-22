@@ -16,6 +16,9 @@ on:
       test:
         description: 'true = test run: release is NOT picked up for review/posting'
         default: 'false'
+      pictures:
+        description: 'meaning or words: how each line gets its picture (drawings round 4, 2026-12-22). Empty = systems/shelfmade/rules.yml pictures'
+        default: ''
       hook:
         description: 'true = hook-open Shorts (no title card, voice at 0 s, 40-60 s). Works only with test=true until Naod approves'
         default: 'false'
@@ -117,6 +120,7 @@ jobs:
           FORCED: ${{ github.event.inputs.topics }}
           WB_HOLD_BEAT: ${{ inputs.hold }}   # 2026-12-20 experiment 2; empty = the rule in systems/shelfmade/rules.yml
           WB_STRONG_OPEN: ${{ inputs.strong }}   # 2026-12-20 strong open; empty = the rule in systems/shelfmade/rules.yml
+          WB_PICTURES: ${{ inputs.pictures }}   # 2026-12-22 drawings round 4: empty = the rule in systems/shelfmade/rules.yml
           WB_BOOKS: '1'   # vidIQ 2026-12-09: back to classic books (every top ShelfMade video was a classic book)
           JOB: ${{ matrix.job }}
           WB_SECOND_LIFE: ${{ matrix.job == 'second' && '1' || '0' }}   # 2026-12-20 idea B6
