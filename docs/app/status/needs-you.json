@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T04:39:58Z",
+ "at": "2026-12-22T07:31:35Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -54,6 +54,14 @@
    "card": 179,
    "repo": "content-engine",
    "since": "2026-12-22T03:33:48Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ht-learn",
+   "title": "Repair",
+   "card": 747,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-22T06:50:22Z"
   }
  ],
  "auto_waiting": {},
