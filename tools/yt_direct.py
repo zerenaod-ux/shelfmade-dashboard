@@ -137,6 +137,17 @@ class VoiceRefused(Exception):
     pass
 
 
+def _q(method, n=1):
+    """2026-12-21 QUOTA LEDGER (systems/shared/yt_quota.py): record a paid YouTube call. Posting is recorded, never refused."""
+    try:
+        import sys as _s; _r = str(Path(__file__).resolve().parents[1])
+        if _r not in _s.path: _s.path.insert(0, _r)
+        from systems.shared import yt_quota
+        yt_quota.spend('shorts-' + BRAND, method, n)
+    except Exception as _e:
+        print('   quota ledger skipped:', str(_e)[:100])
+
+
 def upload(access, url, title, description, publish_at):
     _cap().check(BRAND)   # 2026-12-20: raises CapReached at the daily cap; main() then ends green, the rest waits for tomorrow
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'categoryId': '27', 'defaultLanguage': 'en'},
@@ -176,7 +187,7 @@ def upload(access, url, title, description, publish_at):
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4',
                                                   'Content-Length': str(size)}, 'PUT', 1800) as r:
             res = json.load(r)
-        if res.get('id'): _cap().count(BRAND)
+        if res.get('id'): _cap().count(BRAND); _q('videos.insert')
         # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py, owner: covers must never look alike): set a cover
         # picked to differ from this channel's last covers. Never stops posting.
         if res.get('id'):
@@ -362,6 +373,7 @@ def park(access, state, tags):
         with http('https://www.googleapis.com/youtube/v3/videos?part=status', body,
                   dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r:
             json.load(r)
+        _q('videos.update')
         # 2026-12-19: the second run set the holding date correctly on all ten, but an IMMEDIATE read-back returned
         # publishAt None and every one was marked FAILED. A separate verify run a minute later showed all ten at the
         # holding date. YouTube's read after a write lags by a few seconds, so read back patiently before judging.
@@ -394,6 +406,7 @@ def _hold(access, vid):
     with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': vid, 'status': new}).encode(),
               dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r:
         json.load(r)
+    _q('videos.update')
     for _try in range(6):
         _t.sleep(4)
         with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r:
@@ -540,6 +553,7 @@ def retitle(access, state, pairs):
         with http('https://www.googleapis.com/youtube/v3/videos?part=snippet', json.dumps(body).encode(),
                   {'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json'}, 'PUT') as r:
             json.load(r)
+        _q('videos.update')
         import time
         for _try in range(6):   # the first run read the OLD title back right after a successful write (run of 2026-12-20): YouTube answers late
             time.sleep(10)

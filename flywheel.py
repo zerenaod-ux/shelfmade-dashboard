@@ -78,8 +78,11 @@ def main():
                     print('created playlist', brand, k, ks['id'])
                 for vid in ids:
                     try:
+                        # 2026-12-21 quota budget (systems/shared/yt_quota.py): 50 units an add, inside this job's daily share
+                        from systems.shared import yt_quota as _Q
+                        if not _Q.bulk('flywheel', 'playlistItems.insert'): break
                         yt(tok, 'playlistItems?part=snippet', {'snippet': {'playlistId': ks['id'], 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}})
-                        ks['added'].append(vid); n += 1
+                        ks['added'].append(vid); n += 1; _Q.spend('flywheel', 'playlistItems.insert', bulk=True)
                     except urllib.error.HTTPError as e:
                         msg = e.read()[:150].decode('utf8', 'ignore')
                         if e.code == 409 or 'duplicate' in msg.lower():

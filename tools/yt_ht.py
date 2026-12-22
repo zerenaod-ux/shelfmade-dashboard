@@ -30,6 +30,17 @@ def token():
     return a
 
 
+def _q(method, n=1):
+    """2026-12-21 QUOTA LEDGER (systems/shared/yt_quota.py): record a paid YouTube call. Posting is recorded, never refused."""
+    try:
+        import sys as _s; _r = str(Path(__file__).resolve().parents[1])
+        if _r not in _s.path: _s.path.insert(0, _r)
+        from systems.shared import yt_quota
+        yt_quota.spend('howitticks', method, n)
+    except Exception as _e:
+        print('   quota ledger skipped:', str(_e)[:100])
+
+
 def _cap():
     """systems/shared/upload_cap.py: How It Ticks uploads today (YouTube allows about 10 a day; hit at 20:08 UTC Dec 20)."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -79,7 +90,7 @@ def upload(access, url, title, publish_at=None, description=None):
             raise
         with p.open('rb') as f, http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT', 1800) as r:
             res = json.load(r)
-        if res.get('id'): _cap().count('howitticks')
+        if res.get('id'): _cap().count('howitticks'); _q('videos.insert')
         # 2026-12-20 VARIETY GUARD (systems/shared/variety_guard.py): a cover picked to differ from this channel's last covers.
         if res.get('id'):
             try:
@@ -111,7 +122,7 @@ def set_thumbnail(access, video_id, url):
             print('variety check of the designed thumbnail skipped:', str(e)[:120])
         with http('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + video_id, img,
                   {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/jpeg'}, 'POST') as r: json.load(r)
-        print('thumbnail set', video_id)
+        _q('thumbnails.set'); print('thumbnail set', video_id)
     except Exception as e:
         print('thumbnail not set:', str(e)[:200])
 
@@ -255,6 +266,7 @@ def swap(access, state, tag, new_url):
     body = json.dumps({'id': old, 'status': {'privacyStatus': 'private', 'publishAt': HOLD, 'selfDeclaredMadeForKids': False,
                                              'containsSyntheticMedia': True}}).encode()
     with http('https://www.googleapis.com/youtube/v3/videos?part=status', body, dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: json.load(r)
+    _q('videos.update')
     back = {}
     for _ in range(8):   # YouTube's read after a write lags a few seconds (seen on MindLore the same morning)
         time.sleep(4)
@@ -320,6 +332,7 @@ def park_pending(access, state):
         if st.get('privacyStatus') == 'private' and st.get('publishAt'): new['publishAt'] = HOLD   # still scheduled: move it far out
         body = json.dumps({'id': old, 'status': new}).encode()
         with http('https://www.googleapis.com/youtube/v3/videos?part=status', body, dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: json.load(r)
+        _q('videos.update')
         back = {}
         for _ in range(8):
             time.sleep(4)

@@ -221,6 +221,9 @@ def set_cover(brand, access, video_id, video_path, http, cfg=None):
                  {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/jpeg'}, 'POST')
         try: r.close()
         except Exception: pass
+        try:   # 2026-12-21 quota ledger: a cover is 50 units; recorded as posting, never refused
+            from systems.shared import yt_quota; yt_quota.spend('covers-' + brand, 'thumbnails.set')
+        except Exception: pass
         record(brand, video_id, cover_hash=h); _owner_action(brand, None)
         print('   cover: %s, distance %d to the last %d covers (needs %d)%s' % (note, d, cfg['cover_last_n'], cfg['cover_min_distance'],
                                                                               '' if d >= cfg['cover_min_distance'] else ' - BEST FOUND, STILL CLOSE'))

@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from systems.shared import youtube_rules as R
+from systems.shared import yt_quota as Q   # 2026-12-21: the daily budget; MAX_PUTS was per RUN and three runs spent 6,650 units in one day
 
 TOKENS = {'mindlore': ('YT_REFRESH_TOKEN_MINDLORE', 'UC0HKWwSPFOSG12--0dtp5Zw'), 'shelfmade': ('YT_REFRESH_TOKEN_SHELFMADE', 'UCI4dLh_Uz4HrNq7NOetzbxQ'),
           'doodles': ('YT_REFRESH_TOKEN_DOODLES', 'UCETrxRe0L8j8_fWRERAP-7w'), 'howitticks': ('YT_REFRESH_TOKEN_HOWITTICKS', 'UCXjX-Qu_SeFJN-oV4C2JjSQ')}
@@ -45,6 +46,7 @@ def probe(access, vid):
     new['containsSyntheticMedia'] = True
     with http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps({'id': vid, 'status': new}).encode(),
               dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: print('PUT answer:', json.dumps(json.load(r).get('status')))
+    Q.spend('ai-label', 'videos.update', bulk=True)
     with http('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + vid, headers=hdr) as r: print('READ BACK:', json.dumps(json.load(r)['items'][0]['status']))
 
 
@@ -95,14 +97,15 @@ def main():
     for _id, _b in _up.items():
         if _id in _ours and _id not in seen and (_b.get('published') or '') >= _since:
             seen[_id] = {'title': _b.get('title'), 'set': 'at upload', 'by': 'api upload (flag sent with the file)'}
-    fixed = 0; puts = 0
+    fixed = 0; puts = 0; waited = False
     MAX_PUTS = int(os.environ.get('MAX_PUTS', '15'))   # 50 quota units each; 15 a channel a day keeps the shared API quota for uploads
     for row in rows:
         st = row['status']
         row['problems'] = [p for p in row['problems'] if 'containsSyntheticMedia' not in p]   # unreadable, handled by the PUT below
         sched = row['privacy'] == 'private' and bool(row['publishAt'])
         need = sched and (row['id'] not in seen or any(p.startswith('R1') for p in row['problems']))   # only videos not yet public
-        if not (FIX and need) or puts >= MAX_PUTS: continue
+        if not (FIX and need) or puts >= MAX_PUTS or waited: continue
+        if not Q.bulk('ai-label', 'videos.update'): waited = True; continue   # the day's share is used: stop politely, go on tomorrow
         puts += 1
         new = {k: st[k] for k in ('privacyStatus', 'publishAt', 'license', 'embeddable', 'publicStatsViewable') if k in st}
         new['selfDeclaredMadeForKids'] = R.KIDS.get(BRAND, False); new['containsSyntheticMedia'] = True
@@ -111,6 +114,7 @@ def main():
                       dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: ans = json.load(r).get('status', {})
         except RuntimeError as e:
             print('FIX FAILED', row['id'], str(e)[:120]); continue
+        Q.spend('ai-label', 'videos.update', bulk=True)
         ok = ans.get('containsSyntheticMedia') is True and bool(ans.get('selfDeclaredMadeForKids')) == R.KIDS.get(BRAND, False)
         if ok:
             seen[row['id']] = {'title': row['title'], 'set': now.strftime('%Y-%m-%dT%H:%MZ'), 'answer_ai': True, 'answer_kids': ans.get('selfDeclaredMadeForKids')}
@@ -120,7 +124,8 @@ def main():
     todo = sorted([b for b in backlog if b['id'] not in seen], key=lambda b: b['published'], reverse=True)
     done_b = 0
     for bk in todo:
-        if not FIX or puts >= MAX_PUTS: break
+        if not FIX or puts >= MAX_PUTS or waited: break
+        if not Q.bulk('ai-label', 'videos.update'): waited = True; break
         puts += 1; st = bk['status']
         new = {k: st[k] for k in ('privacyStatus', 'license', 'embeddable', 'publicStatsViewable') if k in st}   # public: no publishAt
         new['selfDeclaredMadeForKids'] = R.KIDS.get(BRAND, False); new['containsSyntheticMedia'] = True
@@ -129,6 +134,7 @@ def main():
                       dict(hdr, **{'Content-Type': 'application/json'}), method='PUT') as r: ans = json.load(r).get('status', {})
         except RuntimeError as e:
             print('BACKLOG FAILED', bk['id'], str(e)[:120]); continue
+        Q.spend('ai-label', 'videos.update', bulk=True)
         ok = ans.get('containsSyntheticMedia') is True and ans.get('privacyStatus') == 'public'
         if ok:
             seen[bk['id']] = {'title': bk['title'], 'set': now.strftime('%Y-%m-%dT%H:%MZ'), 'answer_ai': True, 'answer_kids': ans.get('selfDeclaredMadeForKids'), 'public': True}; done_b += 1

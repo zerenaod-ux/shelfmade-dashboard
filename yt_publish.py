@@ -78,7 +78,11 @@ def upload(access, path, title, desc, publish_at):
         session = r.headers['Location']
     with Path(path).open('rb') as f:
         with http(session, f, {'Authorization': 'Bearer ' + access, 'Content-Type': 'video/mp4', 'Content-Length': str(size)}, 'PUT') as r:
-            return json.load(r)
+            _res = json.load(r)
+    try:   # 2026-12-21 quota ledger (systems/shared/yt_quota.py): posting is recorded, never refused
+        from systems.shared import yt_quota; yt_quota.spend('full-videos', 'videos.insert')
+    except Exception: pass
+    return _res
 
 
 def main():
@@ -160,6 +164,9 @@ def main():
             try:
                 http('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=%s&uploadType=media' % res['id'], thumb.read_bytes(),
                      {'Authorization': 'Bearer ' + access, 'Content-Type': 'image/png' if thumb.suffix == '.png' else 'image/jpeg'}).close()
+                try:
+                    from systems.shared import yt_quota; yt_quota.spend('full-videos', 'thumbnails.set')
+                except Exception: pass
                 print('thumbnail set')
             except Exception as e:
                 print('thumbnail skipped:', str(e)[:120])

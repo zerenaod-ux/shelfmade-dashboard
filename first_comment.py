@@ -83,7 +83,11 @@ def main():
                 if not rt:
                     status['brands'][brand] = 'no token'; break
                 try:
+                    # 2026-12-21 quota budget (systems/shared/yt_quota.py): 50 units a comment, inside this job's daily share
+                    from systems.shared import yt_quota as _Q
+                    if not _Q.bulk('first-comment', 'commentThreads.insert'): break
                     post(access(rt), v['id'], msg)
+                    _Q.spend('first-comment', 'commentThreads.insert', bulk=True)
                     done.setdefault(brand, {})[v['id']] = NOW.isoformat()[:16]; n += 1; print('POSTED', brand, v['id'])
                 except urllib.error.HTTPError as e:
                     status['brands'][brand] = 'HTTP %s %s' % (e.code, e.read()[:120].decode('utf8', 'ignore')); print(brand, status['brands'][brand]); break

@@ -37,6 +37,7 @@ jobs:
         run: |
           git config user.name 'ht-yt-bot'; git config user.email 'bot@users.noreply.github.com'
           rm -rf ce; git add -f data/howitticks/yt-api-state.json 2>/dev/null;
+          git add -f data/quota 2>/dev/null || true   # 2026-12-21 quota ledger (systems/shared/yt_quota.py)
           git add -f data/variety 2>/dev/null || true; git add -f data/uploads 2>/dev/null || true; git diff --cached --quiet && exit 0
           git commit -qm "ht yt: state"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done

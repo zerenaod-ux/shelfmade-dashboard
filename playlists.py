@@ -4,6 +4,20 @@ import json, os, re, sys, urllib.request, urllib.parse, urllib.error
 CID, SEC = os.environ.get('YT_CLIENT_ID', ''), os.environ.get('YT_CLIENT_SECRET', '')
 CAP = int(os.environ.get('PLAYLIST_ADDS', '60'))
 API = 'https://www.googleapis.com/youtube/v3/'
+# 2026-12-21 QUOTA BUDGET (systems/shared/yt_quota.py): every add (50 units) asks the shared daily budget first. CAP=60 adds
+# was 3,000 units in one run with nothing counted across jobs. A refused add waits for the next quota day.
+try:
+    from systems.shared import yt_quota as Q
+except Exception:   # the budget must never stop the job from starting
+    Q = None
+
+
+def _may(method='playlistItems.insert'):
+    return Q is None or Q.bulk('playlists', method)
+
+
+def _spent(method='playlistItems.insert'):
+    if Q is not None: Q.spend('playlists', method, bulk=True)
 
 
 # 2026-12-21 8:52 PM CT: YouTube's own "reason" is read from the error, in full. Before, the error was cut at 150 characters,
@@ -95,16 +109,18 @@ def run(b, budget):
             continue
         fresh = title not in have
         if fresh:
-            have[title] = call(tok, 'playlists?part=snippet,status', {'snippet': {'title': title, 'description': '%s: %s' % (name, kind)}, 'status': {'privacyStatus': 'public'}})['id']
+            if not _may('playlists.insert'): budget = 0; continue
+            have[title] = call(tok, 'playlists?part=snippet,status', {'snippet': {'title': title, 'description': '%s: %s' % (name, kind)}, 'status': {'privacyStatus': 'public'}})['id']; _spent('playlists.insert')
             print(b, 'created playlist', title)
         pid = have[title]
         inpl = set() if fresh else {i['contentDetails']['videoId'] for i in pages(tok, 'playlistItems?part=contentDetails&maxResults=50&playlistId=' + pid)}
         for v in want:
             if v in inpl or budget <= 0:
                 continue
+            if not _may(): budget = 0; continue
             try:
                 call(tok, 'playlistItems?part=snippet', {'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': v}}})
-                added += 1; budget -= 1
+                added += 1; budget -= 1; _spent()
             except QuotaOut:
                 raise
             except Exception as e:
@@ -120,8 +136,9 @@ def run(b, budget):
             inpl = set() if fresh else {i['contentDetails']['videoId'] for i in pages(tok, 'playlistItems?part=contentDetails&maxResults=50&playlistId=' + pid)}
             for k, v in sorted(parts):
                 if v in inpl or budget <= 0: continue
+                if not _may(): budget = 0; continue
                 call(tok, 'playlistItems?part=snippet', {'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': v}}})
-                added += 1; budget -= 1
+                added += 1; budget -= 1; _spent()
         except QuotaOut:
             raise
         except Exception as e:

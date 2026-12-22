@@ -7,7 +7,7 @@ on:
     - cron: '40 8 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write   # 2026-12-21: was read. The job now saves its quota ledger entries (data/quota), nothing else.
   issues: write
 concurrency:
   group: playlists
@@ -30,6 +30,14 @@ jobs:
           YT_REFRESH_TOKEN_SHELFMADE: ${{ secrets.YT_REFRESH_TOKEN_SHELFMADE }}
           YT_REFRESH_TOKEN_DOODLES: ${{ secrets.YT_REFRESH_TOKEN_DOODLES }}
         run: python playlists.py
+      - name: Save the quota ledger (2026-12-21, systems/shared/yt_quota.py)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name 'playlists-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add -f data/quota 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git commit -qm "playlists: quota ledger"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
       - name: Phone alert issue
         env:
           GH_TOKEN: ${{ github.token }}
