@@ -27,6 +27,19 @@ through seen(): files named read.<job>.<units>.<run>.json. Recorded reads are ta
 UNLOGGED_FLOOR, so the estimate never drops below the old one; it only rises when reads pass UNLOGGED - UNLOGGED_FLOOR.
 Still not recorded: search calls (own limit), the stats and research jobs, and calls that FAILED (YouTube may charge those).
 
+OWN BUCKETS AND REFUSED CALLS (2026-12-22 4:25 AM CT; the cost page above, read again 2026-12-22 10:18 UTC, same stored
+copy of 2026-12-21 11:46 UTC, page last updated 2026-12-03). The page says: "The search.list and videos.insert methods have
+their own quota buckets", each "100 quota per day. Each call costs 1 quota", and "All API requests, including invalid
+requests, incur a quota cost of at least one point". Two things were wrong here until now:
+  * An upload was filed as 1 unit of the 10,000. It is 1 call of its OWN bucket of 100 a day. Uploads are now files named
+    up.<job>.<calls>.<run>.json (search calls: search.<job>...), shown as their own count and left out of the 10,000.
+  * A call YouTube REFUSED was not recorded at all. HT run 51017878876 (Dec 22) made 2 uploads and 2 thumbnails.set calls
+    that came back 403 (channel not verified); its ledger showed 2 units, all of them the uploads. A refused call is now
+    recorded by failed(): 1 unit each, the least the page promises. What YouTube really charges for a refused call (1, or
+    the method's full price) is NOT known; the file keeps the count per method and "refused_at_most" so the worst case
+    can be read.
+Also: captions.list costs 50, not 1 (no job here calls it today).
+
 GEARY TOWN keeps a COPY of this file and its own ledger in its own repo (owner rule: no system depends on another at run
 time). The status page adds both ledgers. Bulk jobs here do not see Geary's spend at run time; it sits inside UNLOGGED.
 """
@@ -48,7 +61,10 @@ BULK_CAP = int(os.environ.get('YT_QUOTA_BULK', '4000'))              # all bulk 
 FLAG_AT = 0.80
 
 COST = {'videos.update': 50, 'thumbnails.set': 50, 'playlistItems.insert': 50, 'playlists.insert': 50,
-        'commentThreads.insert': 50, 'captions.insert': 400, 'videos.insert': 1, 'list': 1}
+        'commentThreads.insert': 50, 'captions.insert': 400, 'captions.list': 50, 'videos.insert': 1, 'search.list': 1,
+        'list': 1, 'refused': 1}
+OWN = {'videos.insert': 'up', 'search.list': 'search'}   # methods with their own bucket: counted in calls, not in LIMIT
+OWN_LIMIT = int(os.environ.get('YT_QUOTA_OWN_LIMIT', '100'))    # calls a day in each own bucket
 
 # Bulk jobs and their daily share in units. A bulk job not named here gets OTHER_SHARE.
 SHARE = {'ai-label': 3000,      # 60 label changes a day over all channels (was meant as 15 per channel a day)
@@ -59,7 +75,7 @@ OTHER_SHARE = 250
 
 _RUN = '%s-%s' % (os.environ.get('GITHUB_RUN_ID', 'local'), secrets.token_hex(3))
 _mine = {}   # (kind, job) -> {'units': n, 'calls': {method: n}, 'path': Path}
-_NAME = re.compile(r'(post|bulk|read)\.([a-z0-9-]+)\.(\d+)\.[A-Za-z0-9-]+\.json')
+_NAME = re.compile(r'(post|bulk|read|up|search)\.([a-z0-9-]+)\.(\d+)\.[A-Za-z0-9-]+\.json')
 
 
 def day(now=None):
@@ -74,7 +90,7 @@ def _safe(job):
 
 def read(d=None):
     """{'post': {job: units}, 'bulk': {job: units}, 'read': {job: units}} for one quota day, from the file names."""
-    out = {'post': {}, 'bulk': {}, 'read': {}}
+    out = {'post': {}, 'bulk': {}, 'read': {}, 'up': {}, 'search': {}}
     folder = ROOT / (d or day())
     if not folder.is_dir(): return out
     for p in folder.glob('*.json'):
@@ -87,26 +103,32 @@ def _sum(r):
     post, bulk, reads = sum(r['post'].values()), sum(r['bulk'].values()), sum(r.get('read', {}).values())
     kept = max(UNLOGGED - reads, UNLOGGED_FLOOR)   # what is still assumed unrecorded
     return {'post': post, 'bulk': bulk, 'reads': reads, 'unlogged': kept, 'recorded': post + bulk + reads,
-            'estimate': post + bulk + reads + kept, 'limit': LIMIT, 'jobs': r}
+            'estimate': post + bulk + reads + kept, 'limit': LIMIT, 'jobs': r,
+            'uploads': sum(r.get('up', {}).values()), 'searches': sum(r.get('search', {}).values()), 'own_limit': OWN_LIMIT}
 
 
 def totals(d=None):
     return _sum(read(d))
 
 
-def spend(job, method, n=1, bulk=False):
+def spend(job, method, n=1, bulk=False, refused=None):
     """Record n successful calls. Never raises and never refuses: recording must not break a post.
-    A list call ('list') is filed as a read, whoever made it: reads have their own allowance (see READS above)."""
+    A list call ('list') is filed as a read, whoever made it: reads have their own allowance (see READS above).
+    An upload or a search is filed in its own bucket (see OWN BUCKETS above). refused: the method YouTube refused, set by failed()."""
     try:
         units = COST.get(method, 1) * int(n)
         if units <= 0: return 0
-        key = ('read' if method == 'list' else 'bulk' if bulk else 'post', _safe(job))
+        key = (OWN.get(method) or ('read' if method == 'list' else 'bulk' if bulk else 'post'), _safe(job))
         rec = _mine.setdefault(key, {'units': 0, 'calls': {}, 'path': None, 'day': day()})
-        rec['units'] += units; rec['calls'][method] = rec['calls'].get(method, 0) + int(n)
+        name = 'refused:' + refused if refused else method
+        rec['units'] += units; rec['calls'][name] = rec['calls'].get(name, 0) + int(n)
+        if refused: rec['refused_at_most'] = rec.get('refused_at_most', 0) + COST.get(refused, 1) * int(n)
         folder = ROOT / rec['day']; folder.mkdir(parents=True, exist_ok=True)
         new = folder / ('%s.%s.%d.%s.json' % (key[0], key[1], rec['units'], _RUN))
-        new.write_text(json.dumps({'job': key[1], 'kind': key[0], 'units': rec['units'], 'calls': rec['calls'], 'run': _RUN,
-                                   'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}, indent=1) + '\n')
+        body = {'job': key[1], 'kind': key[0], 'units': rec['units'], 'calls': rec['calls'], 'run': _RUN,
+                'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+        if rec.get('refused_at_most'): body['refused_at_most'] = rec['refused_at_most']
+        new.write_text(json.dumps(body, indent=1) + '\n')
         if rec['path'] and rec['path'] != new:
             try: rec['path'].unlink()
             except OSError: pass
@@ -145,8 +167,8 @@ def method_of(url, http_method=None, has_body=False):
     path = u.split('?', 1)[0]
     if '/upload/youtube/v3/videos' in path: return 'videos.insert' if m == 'POST' and 'upload_id=' not in u else None
     if path.endswith('/thumbnails/set'): return 'thumbnails.set'
-    if path.endswith('/captions'): return 'captions.insert' if m == 'POST' else 'list' if m == 'GET' else None
-    if m == 'GET': return 'list'
+    if path.endswith('/captions'): return 'captions.insert' if m == 'POST' else 'captions.list' if m == 'GET' else None
+    if m == 'GET': return 'search.list' if path.rstrip('/').endswith('/search') else 'list'
     if '/upload/' in path: return None
     last = path.rstrip('/').rsplit('/', 1)[-1]
     if m == 'PUT' and last == 'videos': return 'videos.update'
@@ -166,6 +188,18 @@ def seen(job, url, http_method=None, has_body=False, reads_only=False, bulk=Fals
     return 0
 
 
+def failed(job, url, http_method=None, has_body=False, bulk=False):
+    """Record one call YouTube REFUSED (any HTTP error from the Data API): 1 unit, the least the cost page promises
+    ("All API requests, including invalid requests, incur a quota cost of at least one point"). Put it in the except branch
+    of a script's http helper. Never raises. The bytes of an upload session and non-YouTube calls are not counted."""
+    try:
+        m = method_of(url, http_method, has_body)
+        if m: return spend(job, 'refused', bulk=bulk, refused=m)
+    except Exception as e:
+        print('   quota ledger skipped:', str(e)[:120])
+    return 0
+
+
 def status_line(names_and_units=None, d=None):
     """One line for STATUS-NOW.md, and whether it is a flag. names_and_units: file names of the day folder (the status page
     reads them with one directory listing); None reads the local folder."""
@@ -173,7 +207,7 @@ def status_line(names_and_units=None, d=None):
     if names_and_units is None:
         t = totals(d)
     else:
-        r = {'post': {}, 'bulk': {}, 'read': {}}
+        r = {'post': {}, 'bulk': {}, 'read': {}, 'up': {}, 'search': {}}
         for name in names_and_units:
             m = _NAME.fullmatch(name)
             if m: r[m.group(1)][m.group(2)] = r[m.group(1)].get(m.group(2), 0) + int(m.group(3))
@@ -183,7 +217,8 @@ def status_line(names_and_units=None, d=None):
     line = ('YouTube API quota, day %s (Pacific): %d units recorded (posting %d, bulk jobs %d, reads %d) + %d kept for unrecorded reads '
             '= about %.0f%% of %d.%s' % (d, t['recorded'], t['post'], t['bulk'], t['reads'], t['unlogged'], pct, t['limit'],
                                         ' Biggest: ' + ', '.join('%s %d' % (j, u) for u, j in top) + '.' if top else ''))
-    return line, pct >= FLAG_AT * 100
+    line += ' Uploads %d of %d (own bucket).' % (t['uploads'], t['own_limit'])
+    return line, pct >= FLAG_AT * 100 or t['uploads'] >= FLAG_AT * t['own_limit']
 
 
 if __name__ == '__main__':

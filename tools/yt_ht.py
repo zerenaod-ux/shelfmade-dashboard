@@ -21,7 +21,9 @@ def http(url, data=None, headers=None, method=None, timeout=300):
         r = urllib.request.urlopen(urllib.request.Request(url, data, headers or {}, method=method), timeout=timeout)
         if data is None and method in (None, 'GET') and '/youtube/v3/' in url: _q('list')   # 2026-12-21 9:40 PM CT: list calls (1 unit) go in the quota ledger as reads; paid calls are recorded where they are made
         return r
-    except urllib.error.HTTPError as e: raise RuntimeError('HTTP %s %s' % (e.code, e.read(300).decode('utf-8', 'replace')))
+    except urllib.error.HTTPError as e:
+        _qf(url, method, data is not None)   # 2026-12-22: a call YouTube refuses is charged too (at least 1 unit); it goes in the ledger
+        raise RuntimeError('HTTP %s %s' % (e.code, e.read(300).decode('utf-8', 'replace')))
 
 
 def token():
@@ -40,6 +42,17 @@ def _q(method, n=1):
         if _r not in _s.path: _s.path.insert(0, _r)
         from systems.shared import yt_quota
         yt_quota.spend('howitticks', method, n)
+    except Exception as _e:
+        print('   quota ledger skipped:', str(_e)[:100])
+
+
+def _qf(url, method, has_body):
+    """2026-12-22 QUOTA LEDGER: record a call YouTube REFUSED (yt_quota.failed, 1 unit). Never raises, never stops a post."""
+    try:
+        import sys as _s; _r = str(Path(__file__).resolve().parents[1])
+        if _r not in _s.path: _s.path.insert(0, _r)
+        from systems.shared import yt_quota
+        yt_quota.failed('howitticks', url, method, has_body)
     except Exception as _e:
         print('   quota ledger skipped:', str(_e)[:100])
 

@@ -1,0 +1,12 @@
+{
+ "job": "howitticks",
+ "kind": "post",
+ "units": 2,
+ "calls": {
+  "refused:thumbnails.set": 2
+ },
+ "refused_at_most": 100,
+ "run": "51017878876-correction",
+ "at": "2026-12-22T09:06:24Z",
+ "correction": "ADDED BY HAND 2026-12-22 4:22 AM CT, not written by the run. HT replace run 51017878876 made 2 thumbnails.set calls that YouTube refused with 403 (channel not verified; its log shows both). The ledger did not record refused calls until this day. The cost page says every request, invalid ones included, costs at least 1 unit, so 2 units are recorded; the real charge may be up to 100."
+}

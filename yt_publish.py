@@ -39,6 +39,9 @@ def http(url, data=None, headers=None, method=None):
             except Exception: pass
         return r
     except urllib.error.HTTPError as e:
+        try:   # 2026-12-22: a call YouTube refuses is charged too (at least 1 unit); it goes in the ledger, never stops the post
+            from systems.shared import yt_quota; yt_quota.failed(Path(sys.argv[0] or 'job').stem.replace('_', '-'), url, method, data is not None)
+        except Exception: pass
         raise RuntimeError('HTTP %s %s' % (e.code, e.read(300).decode('utf-8', 'replace')))
 
 

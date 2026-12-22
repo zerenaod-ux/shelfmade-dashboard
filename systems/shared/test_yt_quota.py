@@ -1,3 +1,4 @@
+import json
 """Tests for the shared YouTube quota budget (systems/shared/yt_quota.py, 2026-12-21).
 Run: python -m pytest systems/shared/test_yt_quota.py -q"""
 import datetime, importlib, os, sys
@@ -26,10 +27,12 @@ def test_spend_is_recorded_once_per_run_and_the_name_carries_the_units(tmp_path)
     q = fresh(tmp_path)
     q.spend('shorts-shelfmade', 'videos.insert'); q.spend('shorts-shelfmade', 'thumbnails.set'); q.spend('ai-label', 'videos.update', 3, bulk=True)
     names = sorted(p.name for p in (tmp_path / q.day()).glob('*.json'))
-    assert len(names) == 2                                   # one file per (kind, job) of this run, rewritten, never two
-    assert names[0].startswith('bulk.ai-label.150.') and names[1].startswith('post.shorts-shelfmade.51.')
+    # 2026-12-22: an upload is 1 call of its OWN bucket of 100 a day, not 1 unit of the 10,000 (until then this test
+    # expected post.shorts-shelfmade.51 and a recorded total of 201)
+    assert len(names) == 3                                   # one file per (kind, job) of this run, rewritten, never two
+    assert names[0].startswith('bulk.ai-label.150.') and names[1].startswith('post.shorts-shelfmade.50.') and names[2].startswith('up.shorts-shelfmade.1.')
     t = q.totals()
-    assert (t['post'], t['bulk'], t['recorded']) == (51, 150, 201)
+    assert (t['post'], t['bulk'], t['recorded'], t['uploads']) == (50, 150, 200, 1)
 
 
 def test_the_day_of_dec_21_would_have_been_stopped(tmp_path):
@@ -173,3 +176,52 @@ def test_retitle_is_a_bulk_job_with_its_own_share(tmp_path):
     assert not q.bulk('retitle', 'videos.update')                 # 8 a day, then QUOTA WAIT
     q.spend('retitle-revert', 'videos.update')                    # a revert is posting: recorded, never asked
     assert q.totals()['post'] == 50
+
+
+# ---- 2026-12-22: own buckets and refused calls (HT run 51017878876: 2 uploads, 2 thumbnails.set refused with 403) ----
+UP = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status'
+THUMB = 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=We1EwF7hoFk'
+
+
+def test_dec_22_ht_replace_run_is_counted_truthfully(tmp_path):
+    q = fresh(tmp_path)
+    for _ in range(2):
+        q.spend('howitticks', 'videos.insert')                      # the upload went through
+        assert q.failed('howitticks', THUMB, 'POST', True) == 1     # the cover was refused: at least 1 unit
+    names = sorted(p.name for p in (tmp_path / q.day()).glob('*.json'))
+    assert [n.rsplit('.', 2)[0] for n in names] == ['post.howitticks.2', 'up.howitticks.2']
+    body = json.loads((tmp_path / q.day() / names[0]).read_text())
+    assert body['calls'] == {'refused:thumbnails.set': 2} and body['refused_at_most'] == 100
+    t = q.totals()
+    assert (t['post'], t['uploads'], t['recorded']) == (2, 2, 2)    # uploads are not part of the 10,000
+
+
+def test_failed_counts_only_youtube_data_api_calls(tmp_path):
+    q = fresh(tmp_path)
+    assert q.failed('x', 'https://oauth2.googleapis.com/token', 'POST', True) == 0
+    assert q.failed('x', UP + '&upload_id=abc', 'PUT', True) == 0                      # the bytes of an upload session
+    assert q.failed('x', 'https://github.com/a/b/releases/download/t/f.mp4') == 0
+    assert q.failed('x', 'https://www.googleapis.com/youtube/v3/videos?part=status', 'PUT', True) == 1
+    assert q.failed('x', 'https://www.googleapis.com/youtube/v3/videos?part=id&id=a') == 1   # a refused read is charged too
+    assert q.failed('ai-label', 'https://www.googleapis.com/youtube/v3/videos?part=status', 'PUT', True, bulk=True) == 1
+    t = q.totals()
+    assert (t['post'], t['bulk'], t['reads']) == (2, 1, 0)
+
+
+def test_methods_with_their_own_price_or_bucket(tmp_path):
+    q = fresh(tmp_path)
+    assert q.method_of('https://www.googleapis.com/youtube/v3/search?part=id&q=x') == 'search.list'
+    assert q.method_of('https://www.googleapis.com/youtube/v3/captions?videoId=a') == 'captions.list' and q.COST['captions.list'] == 50
+    assert q.method_of(UP, 'POST', True) == 'videos.insert'
+    q.seen('radar', 'https://www.googleapis.com/youtube/v3/search?part=id&q=x'); q.seen('x', UP, 'POST', True)
+    t = q.totals()
+    assert (t['searches'], t['uploads'], t['recorded']) == (1, 1, 0)
+
+
+def test_status_line_shows_uploads_and_flags_a_full_upload_bucket(tmp_path):
+    q = fresh(tmp_path)
+    line, flag = q.status_line(['up.howitticks.2.r-a.json', 'post.howitticks.100.r-b.json', 'post.howitticks.2.r-c.json'], '2026-12-22')
+    assert 'posting 102' in line and 'Uploads 2 of 100 (own bucket)' in line and not flag
+    assert q.status_line(['up.a.80.r-a.json'], '2026-12-22')[1]
+    q.spend('a', 'videos.insert', 5)
+    assert q.allow('ai-label', 'videos.update')[0]      # uploads never use up the bulk jobs' room

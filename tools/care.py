@@ -3,8 +3,11 @@ handle it better ... manage problems by itself, without waiting"). It runs insid
 that restarts itself), after kick.py. One pass:
 
   1. STUCK RUN    a run in progress far past its own normal length (the longest of its last 10 good runs x 1.5, at least
-                  45 min) is cancelled; on a later pass the cancelled run is re-run once (same inputs). Seen 2026-12-21:
+                  45 min) is cancelled; on a later pass its unfinished jobs are re-run once (same inputs). Seen 2026-12-21:
                   Doodles test run 50824083563 sat in its Picture check step for 2 hours.
+                  SPLIT JOBS (2026-12-22 4:25 AM CT): a run whose work is split into parts ("render (9)") is cancelled
+                  only when it is past that limit AND one job still running is itself past twice the longest such job
+                  of the last 5 good runs. See slow_job() for the numbers.
   2. RERUN ONCE   the newest run of a workflow failed (started by a timer, a push or a bot, not by a person) and it is its
                   first attempt: re-run its failed jobs once.
   3. DOCTOR       the newest run failed again after that re-run: start doctor.yml at once (it no longer waits for its
@@ -67,7 +70,7 @@ def load_state():
         s = json.loads(STATE.read_text())
     except (OSError, ValueError):
         s = {}
-    for k in ('cancelled', 'reran', 'doctored', 'booked'):
+    for k in ('cancelled', 'reran', 'doctored', 'booked', 'slow'):
         s.setdefault(k, {})
     return s
 
@@ -152,6 +155,53 @@ def normal_minutes(wf_id):
     return max(d) if d else None
 
 
+# 2026-12-22 4:25 AM CT: SPLIT JOBS. The whole-run rule alone could cancel a slow but healthy HT 3D render, and the re-run
+# then repeated every part. Measured on ht3d-film-cpu: the last 10 good runs took 34 to 210 min, so the whole-run limit is
+# 316 min. Run 50961154453 (Dec 22) was healthy and reached 282 min: its 11 good parts took 83 to 267 min (part 9: 267).
+# A film whose slowest part needs 35 min more would have been cancelled at 316 min and all 12 parts rendered again (about
+# 30 machine hours). Parts of the last 5 good runs took 51 to 169 min (60 parts), so one part is stuck past 338 min.
+# The extra check only ever SAVES a run from the cancel; it never cancels a run the whole-run rule would have kept.
+SPLIT_FACTOR, MIN_JOB_STUCK, NO_JOB_HISTORY = 2.0, 45, 360
+
+
+def base_name(job_name):
+    """'render (9)' -> ('render', True); 'upload' -> ('upload', False)."""
+    m = re.match(r'^(.*\S)\s*\([^()]*\)$', job_name or '')
+    return (m.group(1), True) if m else (job_name or '', False)
+
+
+def job_minutes(j, now=None):
+    if not j.get('started_at'): return None
+    end = j.get('completed_at') if j.get('status') == 'completed' else None
+    if j.get('status') == 'completed' and not end: return None
+    return ((t(end) if end else now) - t(j['started_at'])).total_seconds() / 60
+
+
+def slow_job(jobs, history, now):
+    """Pure, tested. jobs: the run's jobs now. history: {base job name: [minutes of that job, every part, last 5 good runs]}.
+    Returns (is_split_run, why). why is None while no running job is past its own limit: the run is slow, not stuck."""
+    split = any(base_name(j.get('name'))[1] for j in jobs)
+    if not split: return False, None
+    for j in jobs:
+        if j.get('status') != 'in_progress': continue
+        m = job_minutes(j, now)
+        if m is None or m <= MIN_JOB_STUCK: continue
+        past = history.get(base_name(j.get('name'))[0]) or []
+        limit = max(MIN_JOB_STUCK, SPLIT_FACTOR * max(past)) if past else NO_JOB_HISTORY
+        if m > limit:
+            return True, 'job "%s" running %d min, its limit is %d' % (j.get('name'), m, limit)
+    return True, None
+
+
+def job_history(wf_id):
+    out = {}
+    for r in api('actions/workflows/%s/runs?status=success&per_page=5' % wf_id).get('workflow_runs', []):
+        for j in api('actions/runs/%s/jobs?per_page=100' % r['id']).get('jobs', []):
+            m = job_minutes(j)
+            if m is not None and j.get('conclusion') == 'success': out.setdefault(base_name(j.get('name'))[0], []).append(m)
+    return out
+
+
 def stuck_and_failed(s, acts, now, skip):
     runs = api('actions/runs?per_page=100').get('workflow_runs', [])
     newest = {}
@@ -168,6 +218,13 @@ def stuck_and_failed(s, acts, now, skip):
             limit = max(45, (norm or 0) * 1.5) if norm else 360
             if by_human(r): limit = max(limit * 2, 180)   # a hand-started test gets twice the room (it may be a long proof run)
             if age > limit:
+                jobs = api('actions/runs/%s/jobs?per_page=100' % r['id']).get('jobs', [])
+                split, why = slow_job(jobs, job_history(r['workflow_id']) if any(base_name(j.get('name'))[1] for j in jobs) else {}, now)
+                if split and not why:
+                    if str(r['id']) not in s.setdefault('slow', {}):
+                        s['slow'][str(r['id'])] = {'wf': r['name'], 'at': now.isoformat()}
+                        log(acts, 'slow-not-stuck', r['name'], r['id'], 'running %d min, past the whole-run limit of %d, but no part is past its own limit: left alone' % (age, limit))
+                    continue
                 code, out = sh('gh', 'run', 'cancel', str(r['id']), '-R', REPO)
                 s['cancelled'][str(r['id'])] = {'wf': r['name'], 'at': now.isoformat(), 'age': round(age), 'limit': round(limit), 'rerun': False}
                 log(acts, 'stuck', r['name'], r['id'], 'running %d min, normal is at most %d: cancelled, re-run next pass (%s)' % (age, limit, 'ok' if code == 0 else out.strip()[:80]))
@@ -177,7 +234,9 @@ def stuck_and_failed(s, acts, now, skip):
             continue
         r = api('actions/runs/%s' % rid)
         if r.get('status') == 'completed':
-            code, out = sh('gh', 'run', 'rerun', rid, '-R', REPO)
+            # 2026-12-22: only the jobs that did not finish (--failed re-runs failed and cancelled jobs and what waits on
+            # them); a plain re-run repeated every finished part of a split job.
+            code, out = sh('gh', 'run', 'rerun', rid, '--failed', '-R', REPO)
             c['rerun'] = True
             log(acts, 'rerun-stuck', c['wf'], rid, 're-run after the stuck cancel (%s)' % ('ok' if code == 0 else out.strip()[:80]))
     # 2) and 3) failed newest runs
@@ -223,7 +282,7 @@ def empty_slots(s, acts, now):
 
 
 def trim(s, now):
-    for k in ('cancelled', 'reran', 'doctored'):
+    for k in ('cancelled', 'reran', 'doctored', 'slow'):
         s[k] = {a: b for a, b in s[k].items() if (now - t(b['at'] if isinstance(b, dict) else b)).total_seconds() < 3 * 86400}
 
 

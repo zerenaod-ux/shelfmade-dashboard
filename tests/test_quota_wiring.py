@@ -70,3 +70,30 @@ def test_yt_publish_http_records_reads_only(tmp_path, monkeypatch):
     Y.quota('mindlore-schedule', 'videos.update')
     t = q.totals()
     assert t['reads'] == 1 and t['jobs']['post'] == {'mindlore-schedule': 50}
+
+
+# ---- 2026-12-22: the upload paths record a call YouTube REFUSES (HT run 51017878876: 2 covers refused with 403) ----
+def _refuse(req, timeout=0):
+    import urllib.error
+    raise urllib.error.HTTPError(req.full_url, 403, 'Forbidden', {}, io.BytesIO(b'{"error": {"message": "no permission to set thumbnails"}}'))
+
+
+THUMB = 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=abc'
+
+
+def test_ht_upload_path_records_a_refused_cover_and_still_raises(tmp_path, monkeypatch):
+    q = _q(tmp_path)
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import yt_ht
+    monkeypatch.setattr(yt_ht.urllib.request, 'urlopen', _refuse)
+    for url, data, method in ((THUMB, b'img', 'POST'), ('https://oauth2.googleapis.com/token', b'x', None), ('https://example.com/a.jpg', None, None)):
+        try: yt_ht.http(url, data, method=method); raise AssertionError('must raise')
+        except RuntimeError as e: assert 'HTTP 403' in str(e)
+    t = q.totals()
+    assert t['jobs']['post'] == {'howitticks': 1} and t['uploads'] == 0    # only the YouTube call is charged, 1 unit
+
+
+def test_every_upload_path_calls_failed_in_its_http_helper():
+    for rel in ('tools/yt_ht.py', 'tools/yt_direct.py', 'yt_publish.py'):
+        src = (ROOT / rel).read_text()
+        assert 'yt_quota.failed(' in src, rel
