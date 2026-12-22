@@ -124,7 +124,9 @@ STORIES = [
 # are written full length, so no extra beat is added.
 HOOKS = {
     'v-keys': ('Why is Leo holding warm milk?', 'He Found His Keys. Then Checked His Pocket \U0001F511 | Leo & Mia'),
-    'v-donut': ('Ten minutes. One donut. Guess which.', 'Why One Donut Took Him Ten Minutes \U0001F369 | Leo & Mia'),
+    # 2026-12-22: the tease was 'Ten minutes. One donut. Guess which.' It plays over the LAST picture, where Leo already
+    # holds the plain donut, so the picture answered the question before the story began. The line now points AT it.
+    'v-donut': ('Ten minutes. For this donut.', 'Why One Donut Took Him Ten Minutes \U0001F369 | Leo & Mia'),
     'v-spider': ('Who is scared now?', 'Mia Fears Nothing. Almost Nothing \U0001F577\uFE0F | Leo & Mia'),
 }
 MORE = {}

@@ -26,10 +26,27 @@ ASK = ("You check pictures for a short cartoon story. Narrator line at this mome
        "versus a pink sprinkle one, a pink box versus a brown one), and the emotion? Ignore background details and clothes. "
        "Fail if the key point is missing, if the prop is in the wrong person's hands, or if the object is the wrong kind or "
        "colour (for example the line says he picked the plain one but he holds a chocolate or pink one). "
+       "Fail if the narrator line names a specific object to look at (for example 'the pink one', 'the spider') and that "
+       "object cannot be seen anywhere in the picture. Fail if words, letters, a caption, subtitles or a speech bubble are "
+       "drawn into the picture (scribbles on a notepad, a list or a sign that the intended picture asks for are fine). "
        "Answer JSON only: {{\"ok\": true or false, \"missing\": \"short: what is missing or wrong, empty if ok\"}}")
 # 2026-12-21 (donut video 20261221-9ba6): the old question said "ignore clothes colours" and only asked for the key point;
 # the punchline picture showed Leo with a PINK donut on "Plain. The same one as always." and Leo holding the box on
 # "Mia's arms started to shake", and every still was passed. Prop holder, kind and colour are now part of the check.
+# 2026-12-22 (donut remake test, doodles-sb-fix run 51052919363, my frame review 6.5 of 10): two more gaps. (1) The remade
+# a23p_1 came back with the garbled words "Next Sprinkime." DRAWN INTO the picture and the check passed it; the remake
+# prompt had quoted the narrator's line, speech marks included, so the image model drew it as text (see remake_prompt).
+# (2) "Leo looked at the pink one." passed with no donut anywhere in the frame. Both are now reasons to fail.
+
+
+def remake_prompt(prompt, act, missing):
+    """The prompt for a remade picture. It repeats the INTENDED PICTURE (the act), never the narrator's line: a quoted
+    line ('"Next time," he said. "Sprinkles."') was drawn into the picture as garbled text on Dec 22. Speech marks are
+    stripped from the judge's reason for the same cause."""
+    clean = lambda t: re.sub(r'[\u201c\u201d"]', '', str(t or '')).strip().rstrip('.')
+    return (prompt + ' MOST IMPORTANT, it must be clearly visible: %s. (Last try was wrong: %s.) Do not swap what Leo and '
+            'Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.'
+            % (clean(act), clean(missing)))
 
 
 def _jpeg(path, side=640):
@@ -165,7 +182,7 @@ def jobs(story_p, report_p, master_repo_path, out_p, src_base=''):
         if r['ok']: continue
         j = dict(by[still.rsplit('_', 1)[0]])
         j.pop('src_out', None); j['src'] = master_repo_path; j['seeds'] = 3; j['seed'] = int(j.get('seed', 31)) + 500
-        j['prompt'] = j['prompt'] + ' MOST IMPORTANT, it must be clearly visible: %s. (Last try was wrong: %s.)' % (r['say'].strip(), r['missing'])
+        j['prompt'] = remake_prompt(j['prompt'], r.get('act') or r['say'], r['missing'])
         js.append(j)
         prev = passing_before(order, rep, still) if src_base else None
         if prev:

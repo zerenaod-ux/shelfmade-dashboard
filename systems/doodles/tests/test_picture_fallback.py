@@ -122,3 +122,23 @@ def test_last_picture_failing_reuses_the_one_before_it_not_the_opening_picture(t
     pc.pick(str(sp), str(st), str(rp), str(new))
     shots = json.loads(sp.read_text())['shots']
     assert shots[-1]['still'] == 'a06_0' and shots[0]['still'] == 'a06_0'          # the ending and the flash-forward stay the same picture
+
+
+# 2026-12-22 (doodles-sb-fix run 51052919363): the remade a23p_1 had the garbled words "Next Sprinkime." drawn into it.
+def test_remake_prompt_never_quotes_the_narrator_line():
+    import importlib.util, pathlib
+    p = pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'build' / 'storybook' / 'picture_check.py'
+    spec = importlib.util.spec_from_file_location('pc_remake', p); pc = importlib.util.module_from_spec(spec); spec.loader.exec_module(pc)
+    out = pc.remake_prompt('Keep the same place.', 'Leo raises one finger, holding his plain donut. Mia rolls her eyes.',
+                           'the donut "hangs" on his hoodie string')
+    assert 'Sprinkles' not in out and '"' not in out and '\u201c' not in out
+    assert 'Leo raises one finger, holding his plain donut' in out
+    assert 'No written words' in out and 'Do not swap' in out
+
+
+def test_judge_question_fails_drawn_text_and_a_missing_named_object():
+    import importlib.util, pathlib
+    p = pathlib.Path(__file__).resolve().parents[1] / 'stations' / 'build' / 'storybook' / 'picture_check.py'
+    spec = importlib.util.spec_from_file_location('pc_ask', p); pc = importlib.util.module_from_spec(spec); spec.loader.exec_module(pc)
+    q = pc.ASK.format(say='Leo looked at the pink one.', act='Leo leans over the case.')
+    assert 'speech bubble' in q and 'cannot be seen anywhere' in q
