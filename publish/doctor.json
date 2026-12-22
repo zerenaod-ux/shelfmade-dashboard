@@ -13,10 +13,6 @@
  "pending": [],
  "log": [
   {
-   "t": "12-12 02:39Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
-  {
    "t": "12-12 05:49Z",
    "msg": "autopilot: no safe automatic fix found"
   },
@@ -251,9 +247,13 @@
   {
    "t": "12-22 07:33Z",
    "msg": "ht-learn: no safe automatic fix found"
+  },
+  {
+   "t": "12-22 07:53Z",
+   "msg": "yt-mindlore-shorts: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-22T07:33:02Z",
+ "at": "2026-12-22T07:53:43Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -276,12 +276,12 @@
   "sys-mindlore-status": 50784299592,
   "care-drill": 50870422600,
   "playlists": 50915721310,
-  "ht-learn": 50958295609,
+  "ht-learn": 51000662830,
   "yt-mindlore-shorts": 50994107298
  },
  "fails": {
   "care-drill": 1,
-  "ht-learn": 1,
+  "ht-learn": 2,
   "ht-yt": 2,
   "yt-mindlore-shorts": 2
  }
