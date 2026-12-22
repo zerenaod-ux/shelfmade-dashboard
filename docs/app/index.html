@@ -374,6 +374,149 @@ body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([dat
 .more-links a span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 .sc-legend{margin:10px 0}.sc-legend summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:15px;min-height:28px}
 .sc-legend p{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}.sc-legend p b{color:var(--ok)}
+
+/* ===== 2026-12-21 round 2: one visual identity. Styling and layout only; no data call, key or review write changed. =====
+   Idea: a night control room. The Home ring is the one bold thing (one piece per system, coloured by status);
+   everything around it stays quiet. Each channel keeps one colour everywhere (--sh --ml --dd --hi --gt --ed).
+   Status always has words next to its colour. Type scale 12 / 13 / 14.5 / 16.5 / 20 / 26 / 34. Radii 28 hero, 22 card,
+   16 inner, 99 pill. Tap targets 44 px or more. Motion answers a tap, plus the ring drawing once; none with reduced motion. */
+:root{--mut:#9ba6c0;--surf:#0f1626;--r-hero:28px;--r-card:22px;--r-in:16px;--st-ok:#4ade9a;--st-fix:#6cb6f0;--st-you:#f5b94e;--st-bad:#ff8a80;--st-off:#8a93a6;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--mut:#9ba6c0}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+/* header: one compact row. The mark, the page name, two round buttons. */
+header{padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,#0a0f1df5,#0a0f1dd9)}
+.top{min-height:46px}
+.brand{font-size:0;gap:0}.brand i{display:none}
+.brand:before{width:30px;height:30px;border-radius:10px;box-shadow:0 0 22px -4px #7f8cff99,0 1px 0 #ffffff55 inset}
+.ibtn{width:46px;height:46px;transition:transform .15s var(--ease),background .15s}.ibtn:active{transform:scale(.92)}
+.ttl{margin:-46px auto 0;min-height:46px;padding:0 108px 0 42px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;pointer-events:none}
+h1{font:800 22px/1.1 var(--head);letter-spacing:-.4px}
+.sub{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#st-sub{top:calc(env(safe-area-inset-top) + 74px)}
+@media(min-width:900px){#st-sub{top:calc(env(safe-area-inset-top) + 74px)}}
+/* quiet section names, sentence case */
+.lab,.hm-h,.home-next small,.fx-ttl,.fx-ttl b{text-transform:none;letter-spacing:0}
+.lab{font:700 13px var(--head);color:var(--mut);margin-bottom:10px}
+.hm-h{font:800 16.5px var(--head);color:var(--ink);margin:26px 6px 8px;display:flex;align-items:center;gap:8px}
+.home-next small{font-size:12px;font-weight:700;color:#c9d0e4}
+.card{border-radius:var(--r-card)}
+.note{font-size:12.5px;line-height:1.5}
+/* the tab you open eases in */
+section.tab.on{animation:tabin .24s var(--ease) both}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---- Home hero: the ring ---- */
+.hm-hero{display:flex;align-items:center;gap:18px;border-radius:var(--r-hero);padding:20px 18px;margin:6px 0 14px;border:1px solid #ffffff1a;background:radial-gradient(90% 130% at 0% 50%,#8f9bff1f,transparent 60%),linear-gradient(180deg,#ffffff0a,#ffffff03),var(--surf);box-shadow:0 26px 50px -30px #000,0 1px 0 #ffffff12 inset}
+.hm-hero.good{background:radial-gradient(90% 130% at 0% 50%,#4ade9a2e,transparent 62%),linear-gradient(180deg,#ffffff0a,#ffffff03),var(--surf);border-color:#4ade9a33}
+.hm-hero.warn{background:radial-gradient(90% 130% at 0% 50%,#f5b94e2b,transparent 62%),linear-gradient(180deg,#ffffff0a,#ffffff03),var(--surf);border-color:#f5b94e33}
+.hm-ring{position:relative;flex:0 0 116px;width:116px;height:116px}
+.hm-ring svg{width:100%;height:100%;display:block;overflow:visible}
+.hm-hero.good .hm-ring svg{filter:drop-shadow(0 0 9px #4ade9a40)}.hm-hero.warn .hm-ring svg{filter:drop-shadow(0 0 9px #f5b94e38)}
+.rg-track{fill:none;stroke:#ffffff14;stroke-width:9}
+.rg-seg{fill:none;stroke-width:9;stroke-linecap:round;animation:rgin .5s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rgin{from{opacity:0;stroke-width:1}to{opacity:1;stroke-width:9}}
+.rg-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hm-hero .rg-mid b{display:block;font:800 36px/1 var(--head);letter-spacing:-1px;color:#ffd58a}
+.hm-hero .rg-mid small{display:block;font:700 11.5px/1.2 var(--head);color:#ffd58a;margin-top:3px}
+.rg-tick{display:block;width:30px;height:16px;border-left:5px solid #6df0c0;border-bottom:5px solid #6df0c0;border-radius:2px;transform:translateY(-4px) rotate(-45deg)}
+.rg-wait{display:block;width:26px;height:26px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#c9d2ee;animation:rfspin .9s linear infinite}
+.hm-say{flex:1;min-width:0}
+.hm-hero .hm-say b{display:block;font:800 26px/1.12 var(--head);letter-spacing:-.6px;color:var(--ink)}
+.hm-hero.good .hm-say b{color:#8ff5cf}.hm-hero.warn .hm-say b{color:#ffd58a}
+.hm-hero .hm-say span{display:block;color:#c3cbe0;margin-top:6px;font-size:14.5px;line-height:1.4}
+.hm-hero .hm-cap{display:block;color:var(--mut);margin-top:8px;font-size:12px;line-height:1.35}
+/* ---- Needs you ---- */
+#h-needs{padding:16px 14px 12px}
+.nd-lab{display:flex;align-items:center;gap:8px;font:800 16.5px var(--head);color:var(--ink);margin:0 2px 4px}
+.nd-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--st-you);color:#231803;font:800 13px var(--head)}
+.nd-n-soft{background:#ffffff1a;color:var(--ink)}
+.nd-item{position:relative;border:1px solid #f5b94e33;border-radius:var(--r-in);padding:14px 14px 14px 18px;margin:10px 0;background:linear-gradient(90deg,#f5b94e12,transparent 55%),#ffffff05;overflow:hidden}
+.nd-item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--st-you)}
+.nd-item.nd-soft{border-color:var(--line);background:#ffffff05}.nd-item.nd-soft:before{background:#ffffff2e}
+.nd-top{gap:8px;margin-bottom:8px}
+.nd-sys{display:inline-flex;align-items:center;gap:7px;font:800 12px var(--head);letter-spacing:0;padding:4px 10px 4px 8px;border-radius:99px;background:color-mix(in srgb,var(--c,#aab4d0) 16%,transparent);color:color-mix(in srgb,var(--c,#aab4d0) 62%,#fff)}
+.nd-sys:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#aab4d0)}
+.nd-why{font:800 12px var(--head);padding:4px 10px;border-radius:99px;background:#ffffff14;color:#d3d9ea}
+.nd-kind{font-size:12.5px;color:var(--mut)}
+.nd-head{font-size:16px;font-weight:650;line-height:1.38}
+.nd-by{color:#ffd58a}
+.nd-act{min-height:46px;margin-top:12px;padding:0 16px 0 18px;gap:10px;border-radius:14px;font:800 14.5px var(--head);background:linear-gradient(135deg,#f5b94e,#ffd98a);color:#1a1205;box-shadow:0 12px 24px -14px #f5b94e;transition:transform .15s var(--ease)}
+.nd-act:after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg);margin-left:2px}
+.nd-act:active{transform:scale(.97)}
+.nd-soft .nd-act{background:#ffffff10;color:var(--ink);box-shadow:none;border:1px solid #ffffff24}
+.nd-empty{display:flex;align-items:center;gap:14px;padding:12px 6px 10px}
+.nd-tick{flex:0 0 40px;height:40px;border-radius:50%;background:#4ade9a22;position:relative}
+.nd-tick:after{content:"";position:absolute;left:12px;top:12px;width:15px;height:8px;border-left:3px solid #6df0c0;border-bottom:3px solid #6df0c0;transform:rotate(-45deg)}
+.nd-empty b{display:block;font:800 16.5px var(--head)}.nd-empty span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.nd-later{padding:6px 14px}
+#h-needs>.muted{margin:8px 4px 2px;font-size:12.5px}
+/* every fold: 44 px, one drawn chevron */
+details>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary:after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:auto;opacity:.65;transition:transform .2s var(--ease)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+details.bn-fold>summary:after,details.ok-fold>summary:after{content:"";color:inherit}
+.nd-item details summary{min-height:44px;padding:0;font-size:14px;color:#d3d9ea}
+.hm-fold{border-radius:var(--r-card)}
+.hm-fold>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:2px;padding:14px 4px}
+.hm-fold>summary b{grid-column:1}.hm-fold>summary small{grid-column:1}
+.hm-fold>summary b:after,.hm-fold[open]>summary b:after{content:none}
+.hm-fold>summary:after{grid-column:2;grid-row:1 / span 2;margin:0 6px 0 0}
+#ch-more .card{border:0;box-shadow:none;background:none;padding:4px 2px 14px;margin:0;border-top:1px solid var(--line);border-radius:0}
+/* ---- Your systems ---- */
+.hm-sys{padding:4px 8px 8px}
+.sy-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto 14px;column-gap:12px;row-gap:3px;align-items:center;padding:12px 6px;min-height:68px;border-radius:14px;transition:background .15s,transform .15s var(--ease)}
+.sy-row:active{background:#ffffff0d;transform:scale(.985)}
+.sy-dot,.sy-ok .sy-dot,.sy-fix .sy-dot,.sy-you .sy-dot,.sy-bad .sy-dot{flex:0 0 40px;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font:800 17px var(--head);color:color-mix(in srgb,var(--c,#9aa7c7) 55%,#fff);background:linear-gradient(145deg,color-mix(in srgb,var(--c,#9aa7c7) 34%,#0f1626),color-mix(in srgb,var(--c,#9aa7c7) 12%,#0f1626));border:1px solid color-mix(in srgb,var(--c,#9aa7c7) 45%,transparent);box-shadow:0 8px 18px -12px var(--c,#9aa7c7)}
+.sy-dot:empty{background:linear-gradient(145deg,#2a3350,#161d30) center/22px no-repeat,linear-gradient(145deg,#2a3350,#161d30);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d2ee' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13h3.5l2.25-6 4 11 2.5-7 1.5 2H21'/%3E%3C/svg%3E"),linear-gradient(145deg,#2a3350,#161d30);background-size:22px,auto;background-position:center;background-repeat:no-repeat}
+.sy-mid{display:contents}.sy-row .sy-dot{grid-column:1;grid-row:1 / span 2;align-self:start}.sy-row .sy-name{grid-column:2;grid-row:1;font:800 16.5px var(--head);min-width:0}.sy-row .sy-tag{grid-column:3;grid-row:1}.sy-row .sy-go{grid-column:4;grid-row:1 / span 2;margin:0}.sy-row .sy-sub{grid-column:2 / span 2;grid-row:2;margin:0}
+.sy-sub{font-size:13px;color:var(--mut);line-height:1.38}
+.sy-tag{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--head);padding:6px 10px 6px 9px;background:#ffffff12;color:#d3d9ea}
+.sy-tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--st-off)}
+.sy-ok .sy-tag:before{background:var(--st-ok);box-shadow:0 0 8px var(--st-ok)}.sy-fix .sy-tag:before{background:var(--st-fix);box-shadow:0 0 8px var(--st-fix)}.sy-you .sy-tag:before{background:var(--st-you);box-shadow:0 0 8px var(--st-you)}.sy-bad .sy-tag:before{background:var(--st-bad);box-shadow:0 0 8px var(--st-bad)}
+.sy-ok .sy-tag{background:#4ade9a1f;color:#8ff5cf}.sy-fix .sy-tag{background:#6cb6f024;color:#a9d8ff}.sy-you .sy-tag{background:#f5b94e24;color:#ffd58a}.sy-bad .sy-tag{background:#ff8a8024;color:#ffb3ac}
+.sy-go{width:8px;height:8px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 0 2px;font-size:0}
+.sy-key{gap:8px 14px;padding:12px 6px 6px;font-size:12.5px}
+.hm-sys>.muted{margin:6px 6px 4px;font-size:12.5px}
+/* ---- Channels: All is a short grid of tiles ---- */
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.ch-tile{appearance:none;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;min-height:138px;padding:14px;border-radius:var(--r-card);border:1px solid color-mix(in srgb,var(--c) 34%,transparent);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 62%),linear-gradient(180deg,#ffffff08,#ffffff02),var(--surf);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 20px 36px -26px color-mix(in srgb,var(--c) 70%,#000),0 1px 0 #ffffff10 inset;transition:transform .15s var(--ease)}
+.ch-tile:active{transform:scale(.97)}
+.ch-top{display:flex;align-items:center;gap:10px;min-width:0;width:100%}
+.ch-name{font:800 16px/1.15 var(--head);min-width:0;overflow-wrap:anywhere}
+.ch-sub{font-size:12.5px;line-height:1.35;color:#c3cbe0;margin-top:auto}
+.ch-tile .sy-tag{white-space:normal}
+body[data-sys=all] #h-chans,body[data-sys=all] #c-list,body[data-sys=all] .ch-one{display:none}
+#sys-switch button{min-height:46px}#sys-switch{scroll-padding-inline:14px}
+.tile span{display:block;line-height:1.3;margin-top:4px}
+/* ---- buttons and chips: 44 px or more, readable text ---- */
+.btnline{min-height:46px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btnline.pri{background:linear-gradient(135deg,#a3adff,#6fd8ff);color:#07101a;box-shadow:0 12px 26px -14px #6fa8ff}
+.chip{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+.sc-legend summary{min-height:44px}.brand{color:transparent}
+#st-sub button{min-height:44px}
+#st-sub{background:#0f1728f5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#st-hero .hero{border-radius:var(--r-hero);padding:20px 18px}#st-hero .hero b{font-size:26px;letter-spacing:-.6px}#st-hero .hero span{color:#c3cbe0;font-size:14.5px;line-height:1.4}
+.sheet a{min-height:48px}
+.vid,.job{min-height:44px;align-items:center}.pub-entry a,.rv a,.card p>a,.prob a{display:inline-flex;align-items:center;min-height:44px}
+.more-links a{min-height:56px}
+/* ---- loading and empty states ---- */
+.skel{border-radius:var(--r-card)}
+/* scanner cards: readable tags, tidy title row (styling only) */
+.fx-ttl{flex-wrap:wrap;gap:4px 10px;font-size:13.5px}.fx-ttl b{white-space:nowrap;font-size:14px;color:var(--ink)}.fx-tag.fx-prime-tag,.hu-count{color:#06231a}.hu-count-mut{color:var(--ink)}#sc-body .tiles+.muted,#sc-body .tiles+p{margin-top:12px}
+.skl-row{height:52px;border-radius:14px;margin:8px 0}.skl-tile{height:138px;margin:0}
+.msg{margin:14px 0;padding:26px 18px;border:1px dashed #ffffff26;border-radius:var(--r-card);background:#ffffff05;color:#c3cbe0;font-size:14.5px;line-height:1.45}
+/* ---- bottom bar ---- */
+nav{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:28px;background:#0b1120f0;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid #ffffff1c;box-shadow:0 22px 50px -16px #000,0 1px 0 #ffffff14 inset}
+nav button{min-height:56px;gap:4px;padding:7px 2px 6px;border-radius:22px;font:700 11.5px var(--head);color:#a3adc6;transition:color .2s,background .2s,transform .15s var(--ease)}
+nav button svg{width:24px;height:24px;stroke-width:1.9;transition:transform .25s var(--ease)}
+nav button:active{transform:scale(.94)}
+nav button.on{color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 34%,transparent),color-mix(in srgb,var(--acc2) 14%,transparent));box-shadow:inset 0 0 0 1px #ffffff1f,0 10px 22px -14px var(--acc)}
+nav button.on svg{stroke:var(--acc2);transform:translateY(-1px)}
+nav .cnt{top:3px;right:calc(50% - 26px);min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;background:#ffb44a;color:#231803;font:800 11.5px var(--head);box-shadow:0 0 0 2px #0b1120}
+nav .cnt[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){section.tab.on,.rg-seg{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -394,10 +537,11 @@ body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([dat
 
   <!-- HOME (2026-12-21 reorganized: is everything OK, and what needs me?) -->
   <section class="tab on" id="t-home">
-    <div id="hm-hero" class="hm-hero"><b>Checking…</b><span>Reading the latest status.</span></div>
+    <div id="hm-hero" class="hm-hero" aria-live="polite"><div class="hm-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="rg-track" cx="60" cy="60" r="48"/></svg><div class="rg-mid"><i class="rg-wait"></i></div></div><div class="hm-say"><b>Checking</b><span>Reading the latest status.</span></div></div>
     <div id="h-needs" class="card" aria-live="polite"><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
     <p class="hm-h">Your systems</p>
-    <div id="hm-sys" class="card hm-sys"><div class="skel"></div></div>
+    <div id="hm-sys" class="card hm-sys"><div class="skel skl-row"></div><div class="skel skl-row"></div><div class="skel skl-row"></div><div class="skel skl-row"></div></div>
+    <div id="h-later" hidden></div>
     <details class="hm-fold" id="hm-today"><summary><b>Today in detail</b><small>Posting plan, rules, keys, weekly digest</small></summary><div id="h-today"></div></details>
     <p class="note" id="home-note">Tap a system to open its page. Numbers are real data from YouTube and Buffer.</p>
   </section>
@@ -425,13 +569,14 @@ body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([dat
       <div class="tile"><b id="k-views">–</b><span>Views, all channels</span></div>
       <div class="tile"><b id="k-health">–</b><span>Self-check</span></div>
     </div>
+    <div id="ch-grid" class="ch-grid ch-all" aria-label="All channels"><div class="skel skl-tile"></div><div class="skel skl-tile"></div><div class="skel skl-tile"></div><div class="skel skl-tile"></div></div>
     <div id="h-chans"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-    <p class="hm-h ch-all">YouTube details</p>
+    <p class="hm-h ch-one">YouTube details</p>
     <div id="c-list"><div class="skel"></div><div class="skel"></div></div>
-    <p class="hm-h ch-all">Goals and results, all channels</p>
+    <details class="hm-fold ch-all" id="ch-more"><summary><b>Goals and results, all channels</b><small>How far to earning, first 24 hours, growth</small></summary>
     <div id="h-goals" class="card"><p class="lab">How far to earning on YouTube</p><p class="muted">Loading…</p></div>
     <div id="h-score" class="card"><p class="lab">First 24 hours</p><p class="muted">Loading…</p></div>
-    <div class="card" id="c-growth"></div>
+    <div class="card" id="c-growth"></div></details>
     <p class="note">Numbers are real data from YouTube and Buffer. n/a means the source does not give that number.</p>
   </section>
 
@@ -466,12 +611,12 @@ body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([dat
   </section>
 </main>
 
-<nav id="nav">
-  <button type="button" data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home<span class="cnt" id="n-need" hidden>0</span></button>
-  <button type="button" data-tab="review"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Review<span class="cnt" id="n-wait" hidden>0</span></button>
-  <button type="button" data-tab="channels"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Channels</button>
-  <button type="button" data-tab="scanner"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/><path d="M3 21h18"/></svg>Scanner</button>
-  <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+<nav id="nav" aria-label="Main">
+  <button type="button" data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-3.75v-5.25h-5.5v5.25H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span class="nv-l">Home</span><span class="cnt" id="n-need" hidden>0</span></button>
+  <button type="button" data-tab="review"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M10.25 9.25v5.5l4.5-2.75z"/></svg><span class="nv-l">Review</span><span class="cnt" id="n-wait" hidden>0</span></button>
+  <button type="button" data-tab="channels"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span class="nv-l">Channels</span></button>
+  <button type="button" data-tab="scanner"><svg viewBox="0 0 24 24"><path d="M3 13h3.5l2.25-6 4 11 2.5-7 1.5 2H21"/></svg><span class="nv-l">Scanner</span></button>
+  <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="nv-l">More</span></button>
 </nav>
 
 <div class="sheet" id="sheet">
@@ -550,12 +695,13 @@ function setTab(name){
   document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+name)});
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name)});
   var titles={home:'Home',review:'Review',health:'More',channels:'Channels',scanner:'Scanner'};$('ttl').textContent=titles[name];
-  $('sub').textContent={home:hello(),review:'Watch, then approve or skip',channels:'Tap a channel',scanner:'Runs on the Mac',health:'Status and settings'}[name]||'';
+  $('sub').textContent={home:hello(),review:'Watch, then approve or skip',channels:'Tap a channel to open it',scanner:'Runs on the Mac',health:'Status and settings'}[name]||'';
+  if(typeof applySys==='function')applySys();   // round 2: a channel's colour world shows only inside Channels
   window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+name)}catch(e){}
   if(!cache[name]) loadTab(name);
 }
-document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'))}});
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){var t=b.getAttribute('data-tab');if(t==='channels'){try{localStorage.setItem('studio-sys','all')}catch(e){}}setTab(t)}});   // round 2: the Channels button always opens the grid of all channels
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-go'))}});
 
 /* ---------- Settings sheet (key) ---------- */
@@ -784,7 +930,7 @@ function showQueue(b){
     var good=bad===0&&leave!=='No';
     var card=document.createElement('div');card.className='hero '+(good?'good':'warn');
     var big=document.createElement('b');big.textContent=good?'All good':'Needs a look';card.appendChild(big);
-    var sub=document.createElement('span');sub.textContent=good?'Everything is running.':(bad?bad+' check'+(bad>1?'s':'')+' need a look. ':'')+(leave==='No'?'Not ready to leave the app alone yet.':'');card.appendChild(sub);
+    var sub=document.createElement('span');sub.textContent=good?'Everything is running.':(bad?bad+' check'+(bad>1?'s':'')+(bad>1?' need':' needs')+' a look. ':'')+(leave==='No'?'Not ready to leave the app alone yet.':'');card.appendChild(sub);
     h.appendChild(card);
   }
   var mo=new MutationObserver(function(){clearTimeout(organize._t);organize._t=setTimeout(organize,250)});
@@ -795,7 +941,7 @@ function showQueue(b){
 /* ---------- System worlds: tap a system and the whole app takes its colour ---------- */
 function applySys(){
   var v='all';try{v=localStorage.getItem('studio-sys')||'all'}catch(e){}
-  document.body.setAttribute('data-sys',v);
+  document.body.setAttribute('data-sys',currentTab()==='channels'?v:'all');
   document.querySelectorAll('#sys-switch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sys')===v)});
   document.querySelectorAll('#c-list>[data-sys]').forEach(function(c){c.hidden=v!=='all'&&c.getAttribute('data-sys')!==v});
   var on=document.querySelector('#sys-switch button.on');if(on&&on.scrollIntoView&&currentTab()==='channels')try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
@@ -877,45 +1023,81 @@ function loadNeeds(){
   function fail(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'));hero(null)}
   jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).then(function(n){
     if(!n){fail();return}
-    var items=n.items||[],now=Date.now();
-    box.textContent='';box.appendChild(el('p','lab','Needs you'+(items.length?' · '+items.length:'')));
-    if(!items.length)box.appendChild(el('p','nd-ok','✔ Nothing needs you right now.'));
-    items.forEach(function(x){
-      var r=el('div','nd-item'),top=el('div','nd-top');top.appendChild(el('span','nd-sys',x.system==='Platform'?'All systems':x.system));
+    var all=n.items||[],now=Date.now(),sp=splitNeeds(all),items=sp.must,later=sp.later;
+    box.textContent='';var hd=el('p','lab nd-lab','Needs you');if(items.length)hd.appendChild(el('span','nd-n',String(items.length)));box.appendChild(hd);
+    if(!items.length){var okp=el('div','nd-empty');okp.appendChild(el('i','nd-tick'));var okt=el('div','');okt.appendChild(el('b','','Nothing needs you right now'));okt.appendChild(el('span','','The systems are looking after themselves.'));okp.appendChild(okt);box.appendChild(okp)}
+    function item(x,soft){
+      var r=el('div','nd-item'+(soft?' nd-soft':'')),top=el('div','nd-top');var chip=el('span','nd-sys',x.system==='Platform'?'All systems':x.system);var cc=sysColor(x.system);if(cc)chip.style.setProperty('--c',cc);top.appendChild(chip);
+      if(soft)top.appendChild(el('span','nd-why',soft));
       if(x.title)top.appendChild(el('span','nd-kind',kind(x.title)));r.appendChild(top);
       var h=head(x.what);r.appendChild(el('p','nd-head',h));
       if(x.by)r.appendChild(el('p','nd-by','Decide by '+md(x.by)+(x.by_why?' ('+x.by_why+')':'')));
       else if(x.fills)r.appendChild(el('p','nd-by','Approving it fills the open slot on '+md(x.fills)));
       if(h!==String(x.what||'')){var d=el('details','');d.appendChild(el('summary','','Show the steps'));d.appendChild(el('p','',x.what));r.appendChild(d)}
       var web=/\b((?:[a-z0-9-]+\.)+(?:com|org|io)\/[A-Za-z0-9\/_-]+)/.exec(x.what||'');
-      if(x.card){var bt=el('button','nd-act','Open Review ›');bt.type='button';bt.onclick=function(){setTab('review')};r.appendChild(bt)}
-      else if(web){var a=el('a','nd-act','Open '+web[1]+' ↗');a.href='https://'+web[1];a.target='_blank';a.rel='noopener';r.appendChild(a)}
-      box.appendChild(r)});
+      if(x.card){var bt=el('button','nd-act','Open Review');bt.type='button';bt.onclick=function(){setTab('review')};r.appendChild(bt)}
+      else if(web){var a=el('a','nd-act','Open '+web[1]);a.href='https://'+web[1];a.target='_blank';a.rel='noopener';r.appendChild(a)}
+      return r}
+    items.forEach(function(x){box.appendChild(item(x,''))});
+    var lb=$('h-later');if(lb){lb.textContent='';lb.hidden=!later.length;if(later.length){var lh=el('p','hm-h','Optional, when you have time');lh.appendChild(el('span','nd-n nd-n-soft',String(later.length)));lb.appendChild(lh);var lc=el('div','card nd-later');later.forEach(function(x){lc.appendChild(item(x,ON_HOLD.test(x.system||'')?'On hold':'Optional'))});lb.appendChild(lc)}}
     var auto=0;Object.keys(n.auto_waiting||{}).forEach(function(k){auto+=n.auto_waiting[k]});
     if(auto)box.appendChild(el('p','muted',auto+' more video'+(auto>1?'s are':' is')+' in the 3-hour hold. Autopilot approves '+(auto>1?'them':'it')+' by itself; nothing for you.'));
     var age=now-Date.parse(n.at);
     box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')));
     $('sub').textContent=currentTab()==='home'?'Checked '+ago(age)+' ago':$('sub').textContent;
     var nn=$('n-need');if(nn){nn.textContent=items.length;nn.hidden=!items.length}
-    hero(n)
+    hero({items:items,later:later})
   }).catch(fail);
 }
 /* 2026-12-21 Home answers two questions. The big line (hero) says whether anything needs the owner; "Your systems" gives one
    line per system: six channels and the scanners. Read-only, from files the app already read elsewhere:
    needs-you.json, morning.json, each system's status.json (branch sys-<system>), the booking lists, eri/status.json and the
    scanner feed. A system whose status cannot be read, or is over 12 hours old, is shown grey and never counted as fine. */
-var HOME={needs:null,rows:null};
+var HOME={needs:null,rows:null,all:null};
+/* 2026-12-21 round 2 (display only, needs-you.json is read exactly as before): the Needs you count holds only what truly
+   waits for the owner. Two kinds are shown lower, under "Optional, when you have time", and are not counted:
+   - an item whose own words say it is optional (the word "optional" in its text, or optional:true if the job ever sets it);
+   - an item of a system the owner put on hold. Eri-Doodles: owner, Dec 21 2026, "skip those ... until I say".
+     To count Eri-Doodles again, remove it from ON_HOLD. */
+var ON_HOLD=/^eri/i;
+function splitNeeds(items){var must=[],later=[];(items||[]).forEach(function(x){((x&&x.optional===true)||/\boptional\b/i.test((x&&x.what)||'')||ON_HOLD.test((x&&x.system)||'')?later:must).push(x)});return {must:must,later:later}}
+function sysColor(name){var m={shelfmade:/^shelfmade/i,mindlore:/^mindlore/i,doodles:/^(animation ?)?doodles/i,howitticks:/^how it ticks/i,gearytown:/^geary/i,eridoodles:/^eri/i},c='';BR.forEach(function(b){if(m[b.k]&&m[b.k].test(name||''))c=b.c});return c}
+var ST_COL={ok:'#4ade9a',fix:'#6cb6f0',you:'#f5b94e',bad:'#ff8a80',off:'#5b6479'};
 function hero(n){
   if(arguments.length)HOME.needs=n;
-  var h=$('hm-hero');if(!h)return;var nd=HOME.needs,rows=HOME.rows;
+  var h=$('hm-hero');if(!h)return;var nd=HOME.needs,rows=HOME.rows,all=HOME.all;
   var k=nd?(nd.items||[]).length:null,fix=0,dark=0,ok=0;
-  (rows||[]).forEach(function(r){if(r.st==='fix'||r.st==='bad')fix++;else if(r.st==='off')dark++;else ok++});
-  h.className='hm-hero '+(k===0&&!fix?'good':'warn');h.textContent='';
-  h.appendChild(el('b','',k==null?'Could not read the list':k===0?(fix?'Nothing needs you':'All good'):k+' thing'+(k>1?'s need':' needs')+' you'));
+  (rows||[]).forEach(function(r){if(r.st==='fix'||r.st==='bad')fix++;else if(r.st==='off'){if(!r.rest)dark++}else ok++});
+  var good=k===0&&!fix;h.className='hm-hero '+(k==null?'':good?'good':'warn');h.textContent='';
+  // The ring: one piece per system, in the same order as the list below, coloured by its status.
+  var NS='http://www.w3.org/2000/svg',ring=el('div','hm-ring'),svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 120 120');
+  var segs=all||[],n=segs.length||7,R=48,C=2*Math.PI*R,gap=n>1?14:0,len=C/n-gap;
+  for(var i=0;i<n;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',60);c.setAttribute('cy',60);c.setAttribute('r',R);c.setAttribute('class','rg-seg'+(segs[i]?' rg-'+segs[i].st:' rg-none'));
+    c.setAttribute('stroke',segs[i]?ST_COL[segs[i].st]||ST_COL.off:'#ffffff1f');c.setAttribute('stroke-dasharray',len.toFixed(2)+' '+(C-len).toFixed(2));c.setAttribute('transform','rotate('+(-90+(360/n)*i+(gap/C*180))+' 60 60)');c.style.setProperty('--i',i);svg.appendChild(c)}
+  ring.appendChild(svg);var mid=el('div','rg-mid');
+  if(k==null)mid.appendChild(el('i','rg-wait'));else if(k===0)mid.appendChild(el('i','rg-tick'));else{mid.appendChild(el('b','',String(k)));mid.appendChild(el('small','',k>1?'need you':'needs you'))}
+  ring.appendChild(mid);ring.setAttribute('role','img');ring.setAttribute('aria-label',segs.length?segs.map(function(x){return x.n+': '+x.tag}).join('. '):'Systems status');h.appendChild(ring);
+  var say=el('div','hm-say');
+  say.appendChild(el('b','',k==null?'Could not read the list':k===0?(fix?'Nothing needs you':'All good'):k+' thing'+(k>1?'s need':' needs')+' you'));
   var t=[];if(k)t.push('The list is right below.');
-  if(rows){if(fix)t.push(fix+' system'+(fix>1?'s are':' is')+' being fixed by the repair job.');else t.push(k===0?'Every system that reports is running.':'Everything else is running.');
+  if(rows){if(fix)t.push(fix+' system'+(fix>1?'s are':' is')+' being fixed by the repair job.');else if(ok)t.push(k===0?'Every system that reports is running.':'Everything else is running.');
     if(dark)t.push(dark+' could not be read just now.')}
-  h.appendChild(el('span','',t.join(' ')));
+  if(k==null)t.push('Check the connection, then tap Refresh.');
+  say.appendChild(el('span','',t.join(' ')));
+  if(segs.length)say.appendChild(el('small','hm-cap','One piece per system, in the order of the list below.'));
+  h.appendChild(say);
+}
+/* 2026-12-21 round 2: Channels > All is a short grid, one tile per channel, built from the same rows as "Your systems".
+   A tile opens that channel's page (the same cards as before). */
+function channelGrid(){
+  var g=$('ch-grid');if(!g||!HOME.all)return;g.textContent='';
+  HOME.all.filter(function(x){return x.k!=='scanner'}).forEach(function(x){
+    var b=el('button','ch-tile sy-'+x.st);b.type='button';b.style.setProperty('--c',x.c);
+    var top=el('span','ch-top');top.appendChild(el('span','sy-dot',x.n.charAt(0)));top.appendChild(el('span','ch-name',x.n));b.appendChild(top);
+    b.appendChild(el('span','sy-tag',x.tag));
+    var nx=/Next post ([^.]+)\./.exec(x.sub||'');b.appendChild(el('span','ch-sub',nx?'Next post '+nx[1]:/Nothing booked/.test(x.sub||'')?'Nothing booked right now':(x.sub||'').trim()));
+    b.onclick=function(){try{localStorage.setItem('studio-sys',x.k)}catch(e){}applySys();window.scrollTo(0,0)};
+    g.appendChild(b)});
 }
 function loadSystems(){
   var box=$('hm-sys');if(!box)return;
@@ -931,7 +1113,7 @@ function loadSystems(){
     Promise.all(live.map(function(b){return jget(base+'sys-'+b.k+'/status.json')})),
     Promise.all(live.map(function(b){return Promise.all(stateFiles(b))})),feedP,jget(RAW+'docs/app/status/care.json')]).then(function(r){
     var ny=r[0],m=r[1],eri=r[2],care=r[6],rows=[];
-    function needs(k){return ((ny&&ny.items)||[]).filter(function(x){return NEED[k].test(x.system||'')}).length}
+    function needs(k){return splitNeeds((ny&&ny.items)||[]).must.filter(function(x){return NEED[k].test(x.system||'')}).length}
     BR.forEach(function(b){
       var row={k:b.k,n:SHORT[b.k]||b.n,c:b.c,st:'ok',tag:'Posting on time',sub:''},i=live.indexOf(b);
       if(i>=0){var d=r[3][i],nx=nextDue(r[4][i]),h=d&&d.read_at?(now-Date.parse(d.read_at))/36e5:null,rb=(d&&d.rule_breaks)||[];
@@ -944,7 +1126,7 @@ function loadSystems(){
         else{var fut=(g.booked||[]).map(function(t){return Date.parse(t)}).filter(function(t){return t>now}).sort(function(a,b){return a-b});
           if(!g.ok){row.st='fix';row.tag='Being fixed';row.sub=(g.failed||[]).length+' job failed at the last check. '}
           row.sub+=fut.length?'Next post '+when(fut[0])+'.':'Nothing booked right now.'}}
-      else{row.st='off';row.tag='Not posting yet';var ep=(eri&&eri.episodes)||[];
+      else{row.st='off';row.rest=true;row.tag='Not posting yet';var ep=(eri&&eri.episodes)||[];
         row.sub=eri?ep.length+' episode'+(ep.length===1?'':'s')+' in work. No channel yet, so nothing posts.':'Its status could not be read just now.'}
       var nd=needs(b.k);if(nd){row.sub=(row.st==='ok'?'Posting on time. ':row.st==='fix'?'Being fixed. ':'')+row.sub;row.st='you';row.tag='Needs you'+(nd>1?' · '+nd:'')}
       rows.push(row)});
@@ -959,14 +1141,14 @@ function loadSystems(){
       if(fd.error){sc.st='bad';sc.tag='Problem';sc.sub=String(fd.error).slice(0,110)}}
     rows.push(sc);
     box.textContent='';
-    rows.forEach(function(x){var b=el('button','sy-row sy-'+x.st);b.type='button';b.appendChild(el('span','sy-dot'));
+    rows.forEach(function(x){var b=el('button','sy-row sy-'+x.st);b.type='button';b.style.setProperty('--c',x.c);b.appendChild(el('span','sy-dot',x.k==='scanner'?'':x.n.charAt(0)));
       var mid=el('span','sy-mid');mid.appendChild(el('span','sy-name',x.n));if(x.sub)mid.appendChild(el('span','sy-sub',x.sub.trim()));b.appendChild(mid);
-      b.appendChild(el('span','sy-tag',x.tag));b.appendChild(el('span','sy-go','›'));
+      b.appendChild(el('span','sy-tag',x.tag));b.appendChild(el('span','sy-go',''));
       b.onclick=function(){if(x.k==='scanner'){setTab('scanner');return}try{localStorage.setItem('studio-sys',x.k)}catch(e){}applySys();setTab('channels')};
       box.appendChild(b)});
     var key=el('div','sy-key');[['#4ade9a','Running'],['#6cb6f0','Being fixed by itself'],['#f5b94e','Needs you'],['#8a93a6','Not running or no report']].forEach(function(p){var s1=el('span','');var i=el('i','');i.style.background=p[0];s1.appendChild(i);s1.appendChild(document.createTextNode(p[1]));key.appendChild(s1)});box.appendChild(key);
     if(care&&care.plain)box.appendChild(el('p','muted','Repair job: '+care.plain+(care.at?' ('+ago(now-Date.parse(care.at))+' ago)':'')+'.'));
-    HOME.rows=rows.filter(function(x){return x.k!=='scanner'||x.st!=='off'});hero();
+    HOME.rows=rows.filter(function(x){return x.k!=='scanner'||x.st!=='off'});HOME.all=rows;hero();channelGrid();
   }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The systems could not be read right now. Tap Refresh.'))});
 }
 /* 2026-12-20 E1 TRUST LEVELS: per channel, how much the owner sees (publish/trust.json, systems/shared/trust.py). Read-only here;
@@ -1037,8 +1219,8 @@ function loadToday(){
       r.appendChild(el('b','',ok?'✔':'●'));var t=el('span','',txt);r.appendChild(t);
       if(go){var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab(go)};r.appendChild(b)}c.appendChild(r)}
     var n=rows.length,parts=Object.keys(by).map(function(k){return by[k]+' '+k});
-    if(ny){var it=ny.items||[],au=0;Object.keys(ny.auto_waiting||{}).forEach(function(k){au+=ny.auto_waiting[k]});
-      var tx=it.length?it.length+' thing'+(it.length>1?'s need':' needs')+' you: '+it.map(function(x){return x.system+' ('+(x.title||x.what)+')'}).join(', ')+'. See Needs you above.':'Nothing needs you.';
+    if(ny){var sp2=splitNeeds(ny.items||[]),it=sp2.must,au=0;Object.keys(ny.auto_waiting||{}).forEach(function(k){au+=ny.auto_waiting[k]});
+      var tx=it.length?it.length+' thing'+(it.length>1?'s need':' needs')+' you: '+it.map(function(x){return x.system+' ('+(x.title||x.what)+')'}).join(', ')+'. See Needs you above.':'Nothing needs you.';if(sp2.later.length)tx+=' '+sp2.later.length+' optional or on hold, listed lower on Home.';
       if(au)tx+=' '+au+' video'+(au>1?'s':'')+' in the 3-hour hold; autopilot approves them.';
       line(!it.length,tx,null)}
     else if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
@@ -1080,7 +1262,7 @@ function loadToday(){
         if(rec.length){var top=rec.reduce(function(a,v){return (v.views_now||0)>(a.views_now||0)?v:a});best.push(b.n+' '+nf(top.views_now||0))}
         var z=vs.filter(function(v){return v.age_h>=12&&v.age_h<=72&&!(v.views_now>0)}).length;if(z)zero.push(z+' '+b.n)});
       function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));
-        var bt=el('button','chip','Open');bt.type='button';bt.style.marginLeft='auto';bt.onclick=function(){try{localStorage.setItem('studio-sys','all')}catch(e){}applySys();setTab('channels');setTimeout(function(){var h=$('h-score');if(h)h.scrollIntoView({behavior:'smooth'})},600)};r.appendChild(bt);ch.appendChild(r)}
+        var bt=el('button','chip','Open');bt.type='button';bt.style.marginLeft='auto';bt.onclick=function(){try{localStorage.setItem('studio-sys','all')}catch(e){}applySys();setTab('channels');var cm=$('ch-more');if(cm)cm.open=true;setTimeout(function(){var h=$('h-score');if(h)h.scrollIntoView({behavior:'smooth'})},600)};r.appendChild(bt);ch.appendChild(r)}
       if(best.length)row(true,'Channels, best YouTube video of the last 2 days: '+best.join(' · ')+'.');
       if(zero.length)row(false,'Still 0 views after 12 hours (last 3 days): '+zero.join(', ')+'. Worth a look in YouTube Studio.');
     }).catch(function(){});
@@ -1483,7 +1665,7 @@ function loadJobs(host,now){
 
 /* ---------- Channels ---------- */
 function loadChannels(){
-  updateReviewCounts();loadBrands();
+  updateReviewCounts();loadBrands();if(HOME.all)channelGrid();else loadSystems();
   var list=$('c-list');list.textContent='';list.appendChild(el('div','skel'));
   var an={};
   Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
