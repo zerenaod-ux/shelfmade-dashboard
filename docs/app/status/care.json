@@ -1,20 +1,13 @@
 {
- "at": "2026-12-22T22:38Z",
+ "at": "2026-12-22T23:00Z",
  "actions": [
   {
-   "at": "2026-12-22T22:38Z",
-   "kind": "rerun-stuck",
-   "workflow": "ht3d-film-cpu garage_door",
-   "run": "51140244960",
-   "what": "re-run after the stuck cancel (run 51140244960 cannot be rerun; This workflow run cannot be retried)"
-  },
-  {
-   "at": "2026-12-22T22:38Z",
-   "kind": "rerun",
+   "at": "2026-12-22T23:00Z",
+   "kind": "doctor",
    "workflow": ".github/workflows/yt-doodles-shorts.yml",
    "run": 51187631747,
-   "what": "failed: re-ran its failed jobs once (run 51187631747 cannot be rerun; This workflow run cannot be retried)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
- "plain": "2 things handled"
+ "plain": "1 things handled"
 }
