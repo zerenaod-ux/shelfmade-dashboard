@@ -135,6 +135,15 @@
    "names_it": true,
    "visual_idea": null,
    "at": "before 2026-12-22 (seeded from the delivered order in content-engine ht3d-cpu-queue.json)"
+  },
+  {
+   "topic": "garage_door",
+   "last": "Take it away, and no one hand moves this door again.",
+   "key": "take it",
+   "ending_type": "consequence",
+   "names_it": false,
+   "visual_idea": "trace_line",
+   "at": "2026-12-22T22:18:51Z"
   }
  ]
 }
