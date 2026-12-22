@@ -61,6 +61,7 @@ def main():
   if not current or current['status']['privacyStatus']!='private' or current['status'].get('publishAt'):raise ValueError('Video state changed after preflight; refusing overwrite')
   st=current['status'];body={'id':row['id'],'status':{'privacyStatus':'private','publishAt':row['publishAt'],'selfDeclaredMadeForKids':st.get('selfDeclaredMadeForKids',False)}}
   with Y.http('https://www.googleapis.com/youtube/v3/videos?part=status',json.dumps(body).encode(),{'Authorization':'Bearer '+access,'Content-Type':'application/json'},'PUT') as r:json.load(r)
+  Y.quota('mindlore-schedule','videos.update')   # 2026-12-21 quota ledger: booking is POSTING, recorded, never refused
   for attempt in range(6):
    actual=read(access,[row['id']])[row['id']]['status']
    if same_instant(actual.get('publishAt'),row['publishAt']) and actual['privacyStatus']=='private':break

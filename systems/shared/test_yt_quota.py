@@ -90,7 +90,7 @@ def test_other_runs_are_counted_from_their_file_names(tmp_path):
 def test_status_line_and_the_80_percent_flag(tmp_path):
     q = fresh(tmp_path)
     line, flag = q.status_line(['post.shorts-shelfmade.400.1-a.json', 'bulk.ai-label.3000.2-b.json'], '2026-12-22')
-    assert '3400 units recorded (posting 400, bulk jobs 3000)' in line and 'about 59% of 10000' in line and not flag
+    assert '3400 units recorded (posting 400, bulk jobs 3000, reads 0)' in line and 'about 59% of 10000' in line and not flag
     line, flag = q.status_line(['post.shorts-shelfmade.2600.1-a.json', 'bulk.ai-label.3000.2-b.json'], '2026-12-22')
     assert 'about 81%' in line and flag
 
@@ -117,3 +117,59 @@ def test_the_label_job_uses_the_budget_before_every_paid_call():
     src = (Path(__file__).resolve().parents[2] / 'tools' / 'yt_rules_audit.py').read_text()
     assert src.count("Q.bulk('ai-label', 'videos.update')") == 2         # scheduled pass and public backlog pass
     assert src.count("Q.spend('ai-label', 'videos.update', bulk=True)") == 3   # both passes and the probe
+
+
+# ---- 2026-12-21 9:50 PM CT: reads, URL classification, the remaining callers ----
+
+def test_reads_are_filed_apart_and_come_out_of_the_allowance(tmp_path):
+    q = fresh(tmp_path)
+    q.spend('shorts-shelfmade', 'list', 300); q.spend('ai-label', 'list', 100, bulk=True)   # a read is a read, whoever makes it
+    t = q.totals()
+    assert t['reads'] == 400 and t['post'] == 0 and t['bulk'] == 0
+    assert t['unlogged'] == 2100 and t['estimate'] == 2500        # same estimate as before reads were recorded
+    q.spend('shorts-shelfmade', 'list', 2500)
+    t = q.totals()
+    assert t['unlogged'] == 500 and t['estimate'] == 2900 + 500   # past the allowance the estimate RISES, it never falls
+    assert 'reads 2900' in q.status_line()[0]
+
+
+def test_reads_do_not_eat_the_posting_reserve_or_a_bulk_share(tmp_path):
+    q = fresh(tmp_path)
+    q.spend('playlists', 'list', 900, bulk=True)
+    assert q.allow('playlists', 'playlistItems.insert')[0]        # 900 reads are not 900 units of the playlists share
+    assert q.totals()['jobs']['bulk'] == {}
+
+
+def test_method_of_knows_what_each_call_costs():
+    from systems.shared import yt_quota as q
+    V = 'https://www.googleapis.com/youtube/v3/'
+    U = 'https://www.googleapis.com/upload/youtube/v3/'
+    assert q.method_of(V + 'videos?part=status&id=x') == 'list'
+    assert q.method_of(V + 'videos?part=status', 'PUT', True) == 'videos.update'
+    assert q.method_of(U + 'videos?uploadType=resumable&part=snippet,status', None, True) == 'videos.insert'
+    assert q.method_of(U + 'videos?uploadType=resumable&upload_id=abc', 'PUT', True) is None      # the file bytes of an upload
+    assert q.method_of(U + 'thumbnails/set?videoId=x&uploadType=media', None, True) == 'thumbnails.set'
+    assert q.method_of(U + 'captions?uploadType=multipart&part=snippet', None, True) == 'captions.insert'
+    assert q.method_of(V + 'playlistItems?part=snippet', None, True) == 'playlistItems.insert'
+    assert q.method_of('https://oauth2.googleapis.com/token', None, True) is None
+    assert q.method_of('https://example.github.io/a.mp4') is None
+    assert q.method_of(V + 'videos?id=x', 'DELETE') is None
+
+
+def test_seen_records_and_reads_only_skips_paid_calls(tmp_path):
+    q = fresh(tmp_path)
+    V = 'https://www.googleapis.com/youtube/v3/'
+    q.seen('geary', V + 'videos?part=status', 'PUT', True)
+    q.seen('geary', V + 'channels?part=id&mine=true')
+    q.seen('reads-x', V + 'videos?part=status', 'PUT', True, reads_only=True)    # already recorded by hand elsewhere
+    t = q.totals()
+    assert t['post'] == 50 and t['reads'] == 1 and t['jobs']['post'] == {'geary': 50}
+
+
+def test_retitle_is_a_bulk_job_with_its_own_share(tmp_path):
+    q = fresh(tmp_path)
+    for _ in range(8):
+        assert q.bulk('retitle', 'videos.update'); q.spend('retitle', 'videos.update', bulk=True)
+    assert not q.bulk('retitle', 'videos.update')                 # 8 a day, then QUOTA WAIT
+    q.spend('retitle-revert', 'videos.update')                    # a revert is posting: recorded, never asked
+    assert q.totals()['post'] == 50

@@ -5,6 +5,17 @@ from pathlib import Path
 B = Path(__file__).resolve().parent
 PROP, LOG = B / 'data/growth/title_proposals.json', B / 'data/growth/title_log.json'
 CID, SEC = os.environ.get('YT_CLIENT_ID', ''), os.environ.get('YT_CLIENT_SECRET', '')
+# 2026-12-21 QUOTA LEDGER (systems/shared/yt_quota.py). This script applies titles the OWNER approved on a card, so it is
+# POSTING: recorded, never refused. retitle.py borrows call() and set_title() and sets QJOB/QBULK to its own (bulk) job.
+QJOB, QBULK = 'title-apply', False
+
+
+def _q(url, method, body):
+    try:
+        from systems.shared import yt_quota
+        yt_quota.seen(QJOB, url, method, body is not None, bulk=QBULK)
+    except Exception as e:
+        print('   quota ledger skipped:', str(e)[:100])
 
 
 def jl(p, d):
@@ -22,9 +33,11 @@ def access(rt):
 def call(tok, url, body=None, method='GET'):
     req = urllib.request.Request(url, json.dumps(body).encode() if body else None, {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}, method=method)
     try:
-        return json.load(urllib.request.urlopen(req, timeout=60))
+        out = json.load(urllib.request.urlopen(req, timeout=60))
     except urllib.error.HTTPError as e:
         raise RuntimeError('HTTP %s %s' % (e.code, e.read()[:300].decode('utf8', 'ignore')))
+    _q(url, method, body)
+    return out
 
 
 def set_title(tok, vid, title):

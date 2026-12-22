@@ -21,8 +21,14 @@ commentThreads.insert 50; captions.insert 400. The same page lists search.list a
 limit of 100 calls a day each. Default allocation 10,000 units a day; whether this project has the default was NOT
 checked (the Google Cloud console is the owner's login).
 
-READS ARE NOT RECORDED (1 unit each, many callers). On 2026-12-21 about 2,400 units were spent that no log shows; UNLOGGED
-keeps that much aside. It is an allowance, not a measurement.
+READS (2026-12-21 9:50 PM CT). On 2026-12-21 about 2,400 units were spent that no log shows; UNLOGGED keeps that much
+aside. It is an allowance, not a measurement. Since 9:50 PM CT the main callers also record their list calls (1 unit each)
+through seen(): files named read.<job>.<units>.<run>.json. Recorded reads are taken OUT of the allowance, down to
+UNLOGGED_FLOOR, so the estimate never drops below the old one; it only rises when reads pass UNLOGGED - UNLOGGED_FLOOR.
+Still not recorded: search calls (own limit), the stats and research jobs, and calls that FAILED (YouTube may charge those).
+
+GEARY TOWN keeps a COPY of this file and its own ledger in its own repo (owner rule: no system depends on another at run
+time). The status page adds both ledgers. Bulk jobs here do not see Geary's spend at run time; it sits inside UNLOGGED.
 """
 import datetime, json, os, re, secrets
 from pathlib import Path
@@ -36,6 +42,7 @@ except Exception:   # no tz data on the machine: Pacific standard time, an hour 
 ROOT = Path(os.environ.get('YT_QUOTA_DIR') or Path(__file__).resolve().parents[2] / 'data' / 'quota')
 LIMIT = int(os.environ.get('YT_QUOTA_LIMIT', '10000'))
 UNLOGGED = int(os.environ.get('YT_QUOTA_UNLOGGED', '2500'))          # reads and anything no job records
+UNLOGGED_FLOOR = int(os.environ.get('YT_QUOTA_UNLOGGED_FLOOR', '500'))   # never assume less than this is unrecorded
 POSTING_RESERVE = int(os.environ.get('YT_QUOTA_POSTING', '2500'))    # kept for posting until posting has used it
 BULK_CAP = int(os.environ.get('YT_QUOTA_BULK', '4000'))              # all bulk jobs together, per quota day
 FLAG_AT = 0.80
@@ -46,11 +53,13 @@ COST = {'videos.update': 50, 'thumbnails.set': 50, 'playlistItems.insert': 50, '
 # Bulk jobs and their daily share in units. A bulk job not named here gets OTHER_SHARE.
 SHARE = {'ai-label': 3000,      # 60 label changes a day over all channels (was meant as 15 per channel a day)
          'playlists': 1000,     # 20 playlist adds a day; a normal day adds 9 to 12 new videos
-         'flywheel': 250, 'first-comment': 250}
+         'flywheel': 250, 'first-comment': 250,
+         'retitle': 400}        # 8 title changes a day (retitle.py campaign: old published videos, twice a day, 4 a run)
 OTHER_SHARE = 250
 
 _RUN = '%s-%s' % (os.environ.get('GITHUB_RUN_ID', 'local'), secrets.token_hex(3))
 _mine = {}   # (kind, job) -> {'units': n, 'calls': {method: n}, 'path': Path}
+_NAME = re.compile(r'(post|bulk|read)\.([a-z0-9-]+)\.(\d+)\.[A-Za-z0-9-]+\.json')
 
 
 def day(now=None):
@@ -64,28 +73,34 @@ def _safe(job):
 
 
 def read(d=None):
-    """{'post': {job: units}, 'bulk': {job: units}} for one quota day, from the file names."""
-    out = {'post': {}, 'bulk': {}}
+    """{'post': {job: units}, 'bulk': {job: units}, 'read': {job: units}} for one quota day, from the file names."""
+    out = {'post': {}, 'bulk': {}, 'read': {}}
     folder = ROOT / (d or day())
     if not folder.is_dir(): return out
     for p in folder.glob('*.json'):
-        m = re.fullmatch(r'(post|bulk)\.([a-z0-9-]+)\.(\d+)\.[A-Za-z0-9-]+\.json', p.name)
+        m = _NAME.fullmatch(p.name)
         if m: out[m.group(1)][m.group(2)] = out[m.group(1)].get(m.group(2), 0) + int(m.group(3))
     return out
 
 
+def _sum(r):
+    post, bulk, reads = sum(r['post'].values()), sum(r['bulk'].values()), sum(r.get('read', {}).values())
+    kept = max(UNLOGGED - reads, UNLOGGED_FLOOR)   # what is still assumed unrecorded
+    return {'post': post, 'bulk': bulk, 'reads': reads, 'unlogged': kept, 'recorded': post + bulk + reads,
+            'estimate': post + bulk + reads + kept, 'limit': LIMIT, 'jobs': r}
+
+
 def totals(d=None):
-    r = read(d)
-    post, bulk = sum(r['post'].values()), sum(r['bulk'].values())
-    return {'post': post, 'bulk': bulk, 'recorded': post + bulk, 'estimate': post + bulk + UNLOGGED, 'limit': LIMIT, 'jobs': r}
+    return _sum(read(d))
 
 
 def spend(job, method, n=1, bulk=False):
-    """Record n successful calls. Never raises and never refuses: recording must not break a post."""
+    """Record n successful calls. Never raises and never refuses: recording must not break a post.
+    A list call ('list') is filed as a read, whoever made it: reads have their own allowance (see READS above)."""
     try:
         units = COST.get(method, 1) * int(n)
         if units <= 0: return 0
-        key = ('bulk' if bulk else 'post', _safe(job))
+        key = ('read' if method == 'list' else 'bulk' if bulk else 'post', _safe(job))
         rec = _mine.setdefault(key, {'units': 0, 'calls': {}, 'path': None, 'day': day()})
         rec['units'] += units; rec['calls'][method] = rec['calls'].get(method, 0) + int(n)
         folder = ROOT / rec['day']; folder.mkdir(parents=True, exist_ok=True)
@@ -110,8 +125,8 @@ def allow(job, method, n=1):
     if t['bulk'] + units > BULK_CAP:
         return False, 'bulk jobs have used %d of their %d units for quota day %s' % (t['bulk'], BULK_CAP, day())
     kept = max(0, POSTING_RESERVE - t['post'])
-    if t['recorded'] + units > LIMIT - UNLOGGED - kept:
-        return False, '%d units recorded; %d are kept for posting and %d for reads (limit %d)' % (t['recorded'], kept, UNLOGGED, LIMIT)
+    if t['recorded'] + units > LIMIT - t['unlogged'] - kept:
+        return False, '%d units recorded; %d are kept for posting and %d for unrecorded reads (limit %d)' % (t['recorded'], kept, t['unlogged'], LIMIT)
     return True, ''
 
 
@@ -122,6 +137,35 @@ def bulk(job, method, n=1):
     return ok
 
 
+def method_of(url, http_method=None, has_body=False):
+    """Which paid YouTube method one HTTP call is, or None when it costs nothing we count (token calls, the bytes of a
+    resumable upload, downloads, anything that is not the YouTube Data API)."""
+    u = str(url); m = (http_method or ('POST' if has_body else 'GET')).upper()
+    if 'googleapis.com' not in u or '/youtube/v3/' not in u: return None
+    path = u.split('?', 1)[0]
+    if '/upload/youtube/v3/videos' in path: return 'videos.insert' if m == 'POST' and 'upload_id=' not in u else None
+    if path.endswith('/thumbnails/set'): return 'thumbnails.set'
+    if path.endswith('/captions'): return 'captions.insert' if m == 'POST' else 'list' if m == 'GET' else None
+    if m == 'GET': return 'list'
+    if '/upload/' in path: return None
+    last = path.rstrip('/').rsplit('/', 1)[-1]
+    if m == 'PUT' and last == 'videos': return 'videos.update'
+    if m == 'POST' and last in ('playlistItems', 'playlists', 'commentThreads'): return last + '.insert'
+    return None
+
+
+def seen(job, url, http_method=None, has_body=False, reads_only=False, bulk=False):
+    """Record one SUCCESSFUL HTTP call, worked out from its URL. Put it in a script's own http helper.
+    reads_only=True records list calls only: for scripts whose paid calls are already recorded by hand (no double count).
+    Never raises."""
+    try:
+        m = method_of(url, http_method, has_body)
+        if m and (m == 'list' or not reads_only): return spend(job, m, bulk=bulk)
+    except Exception as e:
+        print('   quota ledger skipped:', str(e)[:120])
+    return 0
+
+
 def status_line(names_and_units=None, d=None):
     """One line for STATUS-NOW.md, and whether it is a flag. names_and_units: file names of the day folder (the status page
     reads them with one directory listing); None reads the local folder."""
@@ -129,16 +173,15 @@ def status_line(names_and_units=None, d=None):
     if names_and_units is None:
         t = totals(d)
     else:
-        r = {'post': {}, 'bulk': {}}
+        r = {'post': {}, 'bulk': {}, 'read': {}}
         for name in names_and_units:
-            m = re.fullmatch(r'(post|bulk)\.([a-z0-9-]+)\.(\d+)\.[A-Za-z0-9-]+\.json', name)
+            m = _NAME.fullmatch(name)
             if m: r[m.group(1)][m.group(2)] = r[m.group(1)].get(m.group(2), 0) + int(m.group(3))
-        post, bk = sum(r['post'].values()), sum(r['bulk'].values())
-        t = {'post': post, 'bulk': bk, 'recorded': post + bk, 'estimate': post + bk + UNLOGGED, 'limit': LIMIT, 'jobs': r}
+        t = _sum(r)
     pct = 100.0 * t['estimate'] / t['limit']
     top = sorted([(u, j) for k in ('post', 'bulk') for j, u in t['jobs'][k].items()], reverse=True)[:3]
-    line = ('YouTube API quota, day %s (Pacific): %d units recorded (posting %d, bulk jobs %d) + %d kept for unrecorded reads '
-            '= about %.0f%% of %d.%s' % (d, t['recorded'], t['post'], t['bulk'], UNLOGGED, pct, t['limit'],
+    line = ('YouTube API quota, day %s (Pacific): %d units recorded (posting %d, bulk jobs %d, reads %d) + %d kept for unrecorded reads '
+            '= about %.0f%% of %d.%s' % (d, t['recorded'], t['post'], t['bulk'], t['reads'], t['unlogged'], pct, t['limit'],
                                         ' Biggest: ' + ', '.join('%s %d' % (j, u) for u, j in top) + '.' if top else ''))
     return line, pct >= FLAG_AT * 100
 

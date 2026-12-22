@@ -29,3 +29,4 @@ for v in sorted(rows, key=lambda v: v['snippet']['publishedAt']):
         body = {'id': v['id'], 'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': st.get('selfDeclaredMadeForKids', False)}}
         with Y.http('https://www.googleapis.com/youtube/v3/videos?part=status', json.dumps(body).encode(), {**h, 'Content-Type': 'application/json'}, 'PUT') as r:
             print('UNSCHEDULED', v['id'], r.status)
+        Y.quota('yt-audit', 'videos.update')   # 2026-12-21 quota ledger: an owner-run schedule change is POSTING, recorded, never refused

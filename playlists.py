@@ -47,7 +47,9 @@ def call(tok, path, body=None):
     for n in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+                out = json.load(r)
+            if body is None and Q: Q.spend('playlists', 'list')   # 2026-12-21 9:50 PM CT: list calls (1 unit) go in the quota ledger as reads; paid calls are recorded where they are made
+            return out
         except urllib.error.HTTPError as e:
             if e.code == 404 and n < 3 and 'playlistId' in path or e.code in (500, 503) and n < 3:
                 import time; time.sleep(5); continue   # a just-created playlist needs a moment before YouTube finds it

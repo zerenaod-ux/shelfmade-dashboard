@@ -9,6 +9,13 @@ import title_apply as ta
 B = Path(__file__).resolve().parent
 LOG = ta.LOG
 LIVE = os.environ.get('RETITLE_LIVE') == '1'
+# 2026-12-21 QUOTA BUDGET (systems/shared/yt_quota.py). The campaign renames OLD published videos and can always wait a day,
+# so it is a BULK job: it asks the shared budget before every title change (50 units; share 'retitle' = 8 changes a day)
+# and stops with QUOTA WAIT when refused. A REVERT undoes our own change, so it is recorded as posting and never refused.
+try:
+    from systems.shared import yt_quota as Q
+except Exception:
+    Q = None
 BRANDS = ('shelfmade', 'mindlore')   # SMARTER v2 (judge compares old vs new, question titles only) so MindLore is back on. Doodles stays out: its titles are the series identity.
 VOICE = {'shelfmade': 'ShelfMade: classic books and their big ideas, calm and curious.', 'mindlore': 'MindLore: everyday psychology from real research, kind and curious.'}
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿]')
@@ -108,6 +115,7 @@ def write_titles(brand, items, kind='short'):
 
 
 def revert_all(only=None, ids=None):
+    ta.QJOB, ta.QBULK = 'retitle-revert', False
     log = ta.jl(LOG, [])
     toks = {}
     for e in log:
@@ -133,6 +141,7 @@ def main():
     pend = {e['id'] for e in log if e.get('revert_error') and not e.get('reverted')}
     if pend:   # self-heal: reverts that failed earlier (for example YouTube daily quota) are retried first
         print('retrying %d failed revert(s)' % len(pend)); revert_all(None, pend); log = ta.jl(LOG, [])
+    ta.QJOB, ta.QBULK = 'retitle', True
     quota = [False]
     pending = {}
     done = {e['id'] for e in log if not e.get('reverted') and (e.get('source') != 'auto-skip' or e.get('v') == 2)}
@@ -175,6 +184,8 @@ def main():
                     log.append({'id': it['id'], 'brand': brand, 'old': it['title'], 'new': it['title'], 'date': datetime.date.today().isoformat(), 'source': 'auto-skip', 'v': 2}); continue
                 print('  %s -> %s' % (it['title'][:60], t))
                 if LIVE:
+                    if Q and not Q.bulk('retitle', 'videos.update'):
+                        quota[0] = True; break   # not logged as done: the same video is tried again on the next quota day
                     try:
                         old = ta.set_title(tok, it['id'], t)
                         log.append({'id': it['id'], 'brand': brand, 'old': old, 'new': t, 'date': datetime.date.today().isoformat(), 'source': 'auto'})

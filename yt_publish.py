@@ -21,10 +21,23 @@ def load(p, d):
         return d
 
 
+def quota(job, method, n=1):
+    """2026-12-21 quota ledger (systems/shared/yt_quota.py): record a paid call of a POSTING job. Never refuses, never raises."""
+    try:
+        from systems.shared import yt_quota; yt_quota.spend(job, method, n)
+    except Exception as e:
+        print('   quota ledger skipped:', str(e)[:100])
+
+
 def http(url, data=None, headers=None, method=None):
     req = urllib.request.Request(url, data, headers or {}, method=method)
     try:
-        return urllib.request.urlopen(req, timeout=300)
+        r = urllib.request.urlopen(req, timeout=300)
+        if data is None and method in (None, 'GET') and '/youtube/v3/' in url:   # 2026-12-21 9:50 PM CT: list calls (1 unit) go in the ledger as reads
+            try:
+                from systems.shared import yt_quota; yt_quota.seen('reads-' + Path(sys.argv[0] or 'job').stem, url, method, False, reads_only=True)
+            except Exception: pass
+        return r
     except urllib.error.HTTPError as e:
         raise RuntimeError('HTTP %s %s' % (e.code, e.read(300).decode('utf-8', 'replace')))
 
