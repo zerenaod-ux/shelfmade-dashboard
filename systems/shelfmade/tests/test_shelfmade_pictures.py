@@ -284,7 +284,9 @@ def test_a_related_only_picture_gets_the_thing_and_is_verified():
                               {'n': 3, 'fit': 'related', 'object': 'backpack', 'label': 'borrowed weight', 'reason': 'feet are not the weight'}]}
         if 'INSTANTLY' in prompt:
             seen.append('verify')
-            return {'items': [{'n': 1, 'yes': False, 'reason': 'a candle is not reflection'}, {'n': 2, 'yes': True}]}
+            if 'candle' in prompt and 'backpack' in prompt:
+                return {'items': [{'n': 1, 'yes': False, 'reason': 'a candle is not reflection'}, {'n': 2, 'yes': True}]}
+            return {'items': [{'n': 1, 'yes': False, 'reason': 'still no'}]}
         return {}
     s = P.apply(_emerson(), ask=ask)
     it = _items(s)
@@ -317,3 +319,31 @@ def test_the_last_note_is_drawn_only_when_the_check_says_yes():
     a = P.apply(copy.deepcopy(sh), ask=yes); b = P.apply(copy.deepcopy(sh), ask=no)
     assert _items(a)[0]['kind'] == 'icon'
     assert _items(b)[0]['kind'] == 'text' or _items(b)[0]['name'] != 'emoji:🔔'
+
+
+def test_a_pun_on_a_word_of_the_line_is_replaced_but_a_real_thing_stays():
+    """Run 51030126610 (Dec 22): a PICK for 'picking between', an APPLE for 'rent eats your whole life'. A real apple under
+    'red apple' is 'same' and stays even if the model calls it related."""
+    sh = {'title': 'T', 'panels': [{'title': 'The Boss', 'sentences': [
+        {'say': 'He is always picking a fight over the iron key.', 'item': {'kind': 'icon', 'name': 'emoji:⛏', 'label': 'Picking', 'anchor': 'picking'}},
+        {'say': 'She holds a red apple.', 'item': {'kind': 'icon', 'name': 'emoji:🍎', 'label': 'Red Apple', 'anchor': 'apple'}}]}]}
+    def ask(system, prompt):
+        if '"fit"' in prompt:
+            return {'items': [{'n': 1, 'fit': 'pun', 'object': 'key', 'label': 'iron key', 'reason': 'a pick axe is not picking a fight'},
+                              {'n': 2, 'fit': 'related', 'object': 'tree', 'label': 'apple', 'reason': 'x'}]}
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': True}, {'n': 2, 'yes': True}]}
+        return {}
+    s = P.apply(sh, ask=ask)
+    it = _items(s)
+    assert it[0]['name'].replace('\ufe0f', '') == 'emoji:🔑' and it[1]['name'] == 'emoji:🍎'
+
+
+def test_verb_forms_and_filler_words_do_not_draw_pictures():
+    v = P._vocab(); Q = P._Q()
+    assert not [w for w, c in P._line_things("You're picking between pleasing your friends and enforcing a deadline.", v, Q.ABSTRACT) if w == 'picking']
+    sh = {'title': 'T', 'panels': [{'title': 'The Simple Life', 'sentences': [
+        {'say': 'Thoreau reminds us to strip our lives right down.', 'item': {'kind': 'text', 'text': 'Down', 'anchor': 'down'}}]}]}
+    s = P.apply(sh, ask=None)
+    assert _items(s)[0].get('name', '').replace('\ufe0f', '') != 'emoji:👎'
+    assert P._body_named('😨', 'Would Machiavelli say that fear beats love every single time?')
+    assert not P._body_named('👎', 'Thoreau reminds us to strip our lives right down.')

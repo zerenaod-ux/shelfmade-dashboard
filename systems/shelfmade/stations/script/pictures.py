@@ -233,10 +233,12 @@ def _body_named(ch, say):
     import unicodedata
     # round 2d (run 50881530470): "under your warm hands" drew CLAPPING hands. A line that names a hand gets one open hand.
     if ch.replace('\ufe0f', '')[:1] == '\u270B' and re.search(r"\bhands?\b", str(say), re.I): return True
-    try: nm = [w.lower() for w in unicodedata.name(ch.replace('\ufe0f', '')[:1]).split() if len(w) > 3 and w not in ('FACE', 'WITH', 'SIGN', 'HAND', 'HANDS')]
+    # round 3 (run 51030126610): a THUMBS DOWN was 'named' by "strip our lives right down"; direction and size words of a
+    # gesture's name do not name it. A FEARFUL FACE under "fear beats love" IS named: the first four letters decide.
+    try: nm = [w.lower() for w in unicodedata.name(ch.replace('\ufe0f', '')[:1]).split() if len(w) > 3 and w not in ('FACE', 'WITH', 'SIGN', 'HAND', 'HANDS', 'DOWN', 'LEFT', 'RIGHT', 'OVER', 'BACK', 'OPEN', 'RAISED', 'INDEX', 'POINTING', 'BACKHAND', 'WHITE', 'BLACK', 'LARGE', 'SMALL', 'SLIGHTLY')]
     except Exception: return False
     lw = [w.lower() for w in re.findall(r"[A-Za-z']+", str(say)) if len(w) > 3]
-    return any(a[:5] == b[:5] for a in nm for b in lw)
+    return any(a[:5] == b[:5] or (len(b) == 4 and a[:4] == b) for a in nm for b in lw)
 
 
 def body_fix(script, done):
@@ -345,6 +347,9 @@ def _line_things(say, vocab, abstract):
         # 2026-12-21 1:15 PM CT: 'Train your rational mind' drew a TRAIN (run 50856926586). A word right before your/the/a...
         # or opening the line is a verb there, not a thing.
         if k == 0 or (k + 1 < len(words) and words[k + 1].lower() in DET): continue
+        # round 3 (run 51030126610): "picking between friends and a deadline" drew a PICK. An -ing or -ed word is a thing
+        # only when the picture list holds that exact word (ring, king, bed), never by its first letters.
+        if (lw.endswith('ing') or lw.endswith('ed')) and lw not in _concrete() and lw not in STEM_ALIAS: continue
         ch = _lookup(lw, _concrete())
         if ch and ch.replace('\ufe0f', '')[:1] not in FACES and (lw, ch) not in out: out.append((lw, ch))
     return out
@@ -546,6 +551,7 @@ def named_first(script, done):
         line_w = {x.lower().rstrip('s') for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))} | {x.lower() for x in re.findall(r"[A-Za-z]+", str(s.get('say') or ''))}
         room_used = {(_emoji_of(x[4]) or '').replace('\ufe0f', '') for x in slots if x[0] == i}
         for w in reversed(lab):
+            if w in WEAK_LABEL or w.endswith('ly'): continue   # round 3 (run 51030126610): a note 'Down' became a THUMBS DOWN
             ch, _ = _ok(w, vocab, used, Q.ABSTRACT)
             if not ch and w not in Q.ABSTRACT:   # 2026-12-21: 'Doorway' -> door; never a picture the Short already shows (two stars in run 50850750868)
                 c2 = _lookup(w, vocab)
@@ -588,7 +594,8 @@ def dedupe(script, done):
 
     def _other(say):
         cands = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)]
-        cands += [(w, ALIAS.get(w.lower()) or vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT]
+        cands += [(w, ALIAS.get(w.lower()) or vocab.get(w.lower()) or vocab.get(w.lower().rstrip('s'))) for w in reversed(Q.content(say)) if w.lower() not in Q.ABSTRACT
+                  and not _verb_like(w, say) and w.lower() not in WEAK_LABEL]   # round 3 (run 51030126610): 'eats' drew an APPLE for "high rent eats your whole life"
         cands += [(w.lower(), SCENE.get(w.lower()) or SCENE.get(w.lower().rstrip('s'))) for w in reversed(re.findall(r"[A-Za-z]+", say))]   # round 2g: a scene word of the line (bond -> a link)
         return next(((w, c) for w, c in cands if c and _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used and not _weak_pic(c)), None)
 
@@ -625,7 +632,8 @@ DET_AFTER = set('your the a an my his her their this that these those our its it
                 'through into over back'.split())
 WEAK_LABEL = set('true truly now today else before after just then long around again away back very more most much many some '
                  'any every all still even only also there here always never often soon later about big small good bad new '
-                 'old real own same other another such'.split())
+                 'old real own same other another such single entire whole daily down up over under off out away fully '
+                 'right left less quick quicker fast faster first last next'.split())
 
 
 def _words(say):
@@ -674,71 +682,88 @@ def head_noun(script, done):
 
 
 def related(script, ask, done, log):
-    """One model call: for every picture its line does not name, is it the thing the line is ABOUT, or only related to it?
-    A related-only or unrelated picture gets ONE proposed object, checked like the judge's picks (in the list, not
-    abstract, not a face or gesture, not used) and verified by a second question before it is drawn."""
+    """One model call over EVERY picture: is it the thing its line is ABOUT ("same"), only near it ("related"), a different
+    sense of a word ("pun"), or "unrelated"? A picture the line names by spelling is replaced only for "pun" (a PICK for
+    "picking between", an APPLE for "eats your life", an HOURGLASS for "every single time"); a real apple under "red apple"
+    is "same" and stays. Each proposed object is checked like the judge's picks (in the list, not abstract, not a face or
+    gesture, not used) and verified by a second question before it is drawn. Refused picks go back once with the reason."""
     Q = _Q(); vocab = _vocab(); slots = _slots(script)
     if not ask or not slots: return
-    # a bare person is asked about even when the line says 'someone' (run 51025544329: a person for 'draw a firm line in the sand')
-    cand = [(k, x) for k, x in enumerate(slots) if x[4].get('kind') == 'icon'
-            and (not _named_in_line(x[4], x[3].get('say') or '', vocab) or (_emoji_of(x[4]) or '').replace('\ufe0f', '') == PERSON)]
+    cand = [(k, x) for k, x in enumerate(slots) if x[4].get('kind') == 'icon']
     if not cand: return
     words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
     rows = ['%d. room "%s" | line: %s | picture: %s' % (n + 1, x[2].get('title') or '', x[3].get('say') or '',
                                                          _name(_emoji_of(x[4]) or x[4].get('name'), vocab)) for n, (k, x) in enumerate(cand)]
     system = ('You check pictures in a whiteboard explainer video. Be strict and concrete. A picture must show the thing its '
               'line is ABOUT, the picture a person would draw first after hearing the line.')
-    user = ('For each numbered picture answer "fit": "same" when the picture is the thing or scene the line is about, '
+    base = ('For each numbered picture answer "fit": "same" when the picture is the thing or scene the line is about; '
+            '"pun" when it only matches the SPELLING or another sense of a word in the line (a pick axe for "picking between '
+            'two things", an apple for "rent eats your life", an hourglass for "every single time", thumbs down for "strip '
+            'it down", a film clapper for "moves on the board", a train for "train your mind"); '
             '"related" when it only shows something near the idea (the material instead of the thing: wood for "a wooden box"; '
             'a tool for the act: a memo for "the book lists quiet reflection"; a generic person for an idea: a meditating '
-            'person for "protect your peace"; a fork and knife for "a sharp tool"; a target for "the only map"), '
-            'or "unrelated". For "related" and "unrelated" give "object": ONE concrete object from ALLOWED that the line '
-            'names or plainly means (a box, a shield, a wrench, a map), never a face, a hand gesture or a bare person, and '
-            '"label": one or two words copied from the line that name that object. If nothing in ALLOWED is better than the '
-            'picture, answer "same". Never give the same object twice. '
-            'Answer JSON {"items": [{"n": 1, "fit": "same", "object": "", "label": "", "reason": ""}]} with one entry per picture.'
-            '\nALLOWED: ' + ', '.join(words) + '\nPICTURES:\n' + '\n'.join(rows))
-    try:
-        got = ask(system, user)
-    except Exception as e:
-        log.append('pictures related: ' + str(e)[:120]); return
-    items = got.get('items') if isinstance(got, dict) else None
-    if not isinstance(items, list): log.append('pictures related: no items'); return
+            'person for "protect your peace"; fog for "people forget kindness"); or "unrelated". '
+            'For every answer that is not "same" give "object": ONE concrete object from ALLOWED that the line names or '
+            'plainly means (a box, a shield, a wrench, a map, a key for "the iron key"), never a face, a hand gesture or a '
+            'bare person, and "label": one or two words copied from the line that name that object. If nothing in ALLOWED is '
+            'better than the picture, answer "same". Never give the same object twice, and never an object another line '
+            'already shows. Answer JSON {"items": [{"n": 1, "fit": "same", "object": "", "label": "", "reason": ""}]} with '
+            'one entry per picture.\nALLOWED: ' + ', '.join(words) + '\nPICTURES:\n' + '\n'.join(rows))
     used = set()
     for x in slots:
         pid = _pic_id(x[4])
         if pid and not pid.startswith('canvas:'): used |= next((f for f in FAMILY if pid in f), {pid})
-    props = []; taken = set()
-    for e in items:
-        try: n = int(e.get('n')) - 1
-        except Exception: continue
-        if not (0 <= n < len(cand)) or str(e.get('fit') or '').lower() not in ('related', 'unrelated'): continue
-        k, (i, j, p, s, it) = cand[n]
-        say = s.get('say') or ''; mine = _pic_id(it)
-        named = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)
-                 if _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used | taken | {mine}]
-        obj = str(e.get('object') or '').strip().lower()
-        if named and obj not in {w for w, _ in named}:
-            obj, ch, by_line = named[0][0], named[0][1], True
-        else:
-            ch, why = _ok(obj, vocab, used - {mine}, Q.ABSTRACT)
-            by_line = obj in {w for w, _ in named}
-            if not ch: log.append('related refused %s: %s' % (obj, why)); continue
-        pid = _FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', ''))
-        if pid in taken or pid == mine or _weak_pic(ch): continue
-        taken.add(pid)
-        label = obj if by_line else str(e.get('label') or '').strip()
-        props.append((i, it, mine, ch, obj, label, say, e, by_line))
-    check = [x for x in props if not x[8]]
-    verdict = _verify(ask, [(x[6], x[4], _name(_emoji_of(x[1]) or x[1].get('name'), vocab)) for x in check], log)
-    refused = {id(check[k][1]) for k, (ok, r) in verdict.items() if not ok}
-    if check and not verdict: refused = {id(x[1]) for x in check}   # no answer to the check: nothing unverified is drawn
-    for (i, it, mine, ch, obj, label, say, e, by_line) in props:
-        if id(it) in refused:
-            log.append('related: "%s" refused by the check for room %d' % (obj, i + 1)); continue
-        done.append({'room': i + 1, 'why': 'related only: ' + str(e.get('reason') or '')[:80] + (' (named in the line)' if by_line else ''),
-                     'was': mine, 'now': ch, 'object': obj, 'label': label or obj})
-        _set(it, ch, label or obj, say)
+    feedback = ''; want = None
+    for round_ in (1, 2):
+        try:
+            got = ask(system, base + feedback)
+        except Exception as e:
+            log.append('pictures related: ' + str(e)[:120]); return
+        items = got.get('items') if isinstance(got, dict) else None
+        if not isinstance(items, list): log.append('pictures related: no items'); return
+        props = []; taken = set(); bad = []
+        for e in items:
+            try: n = int(e.get('n')) - 1
+            except Exception: continue
+            fit = str(e.get('fit') or '').lower()
+            if not (0 <= n < len(cand)) or fit not in ('related', 'unrelated', 'pun'): continue
+            if want is not None and n not in want: continue
+            k, (i, j, p, s, it) = cand[n]
+            say = s.get('say') or ''; mine = _pic_id(it)
+            is_named = _named_in_line(it, say, vocab)
+            # a picture its line names stays unless it is a pun; a bare person is always open to a better object
+            if is_named and fit != 'pun' and (_emoji_of(it) or '').replace('\ufe0f', '') != PERSON: continue
+            named = [(w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)
+                     if _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used | taken | {mine} and not _weak_pic(c)]
+            obj = str(e.get('object') or '').strip().lower()
+            if named and obj not in {w for w, _ in named}:
+                obj, ch, by_line = named[0][0], named[0][1], True
+            else:
+                ch, why = _ok(obj, vocab, used - {mine}, Q.ABSTRACT)
+                by_line = obj in {w for w, _ in named}
+                if not ch: bad.append('%d: %s' % (n + 1, why)); continue
+            pid = _FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', ''))
+            if pid == mine: continue
+            if pid in taken: bad.append("%d: '%s' is already used in this Short" % (n + 1, obj)); continue
+            if _weak_pic(ch): bad.append("%d: '%s' is a face, a gesture or a bare shape; pick an object" % (n + 1, obj)); continue
+            taken.add(pid)
+            label = obj if by_line else str(e.get('label') or '').strip()
+            props.append((n, i, it, mine, ch, obj, label, say, e, by_line, fit))
+        # every pick is verified, also one the line names: a pun can hide there too
+        verdict = _verify(ask, [(x[7], x[5], _name(_emoji_of(x[2]) or x[2].get('name'), vocab)) for x in props], log)
+        for q, (n, i, it, mine, ch, obj, label, say, e, by_line, fit) in enumerate(props):
+            ok, why = verdict.get(q, (False, 'the check gave no answer'))
+            if not ok:
+                bad.append('%d: a viewer would not link "%s" to the line (%s)' % (n + 1, obj, why)); continue
+            used.discard(mine); used |= next((f for f in FAMILY if ch.replace('\ufe0f', '') in f), {_FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', ''))})
+            done.append({'room': i + 1, 'why': fit + ': ' + str(e.get('reason') or '')[:80] + (' (named in the line)' if by_line else ''),
+                         'was': mine, 'now': ch, 'object': obj, 'label': label or obj})
+            _set(it, ch, label or obj, say)
+        if not bad or round_ == 2:
+            for b_ in bad: log.append('related refused ' + b_[:110])
+            return
+        want = {int(b_.split(':')[0]) - 1 for b_ in bad}
+        feedback = '\nYOUR LAST ANSWER WAS REFUSED FOR: ' + '; '.join(bad) + '. Answer again for those numbers only, with a different object.'
 
 
 def _label_ok(label, say, abstract, verbs=True):
