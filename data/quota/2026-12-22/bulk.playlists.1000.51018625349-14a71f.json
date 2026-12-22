@@ -1,0 +1,10 @@
+{
+ "job": "playlists",
+ "kind": "bulk",
+ "units": 1000,
+ "calls": {
+  "playlistItems.insert": 20
+ },
+ "run": "51018625349-14a71f",
+ "at": "2026-12-22T09:10:21Z"
+}
