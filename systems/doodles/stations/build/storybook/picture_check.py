@@ -147,7 +147,7 @@ def check(story_p, stills, report_p):
 PREV_SEEDS = 2
 
 
-# 2026-12-22 1:40 PM CT (owner's yes by voice, 1:34 PM CT: "Start it"). The spider Short gh749 (story 20261222-f9cf, my frame
+# 2026-12-22 1:36 PM CT (owner's yes by voice, 1:34 PM CT: "Start it"). The spider Short gh749 (story 20261222-f9cf, my frame
 # review 4 of 10) never shows the spider, and seven lines in a row show ONE picture: every remake of "A spider. On his
 # armrest." failed, so each failed line fell back to the same neighbour. The picture model is good at two people on a
 # sofa and bad at the small prop that carries the joke. Film answer: when the picture WITH the characters fails, cut to
