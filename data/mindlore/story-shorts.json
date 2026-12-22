@@ -1449,6 +1449,49 @@
    "date": "2026-12-21",
    "series": false,
    "series_name": ""
+  },
+  {
+   "id": "st-261222-641a3",
+   "title": "Why These Color Words Trick Your Brain \ud83c\udfa8",
+   "theme": "viewer test: stroop",
+   "part": 1,
+   "exp": "",
+   "lane": "viewer_test",
+   "opening": "viewer_test",
+   "vtest": "stroop",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "st-261222-1380f",
+   "title": "Why London Taxi Drivers Have Bigger Brains \ud83e\udde0",
+   "theme": "experiment: London taxi drivers and their bigger memory area (Eleanor Maguire, 2000)",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "",
+   "lane": "experiment",
+   "opening": "mistake",
+   "opening_changed": false,
+   "date": "2026-12-22",
+   "series": false,
+   "series_name": ""
+  },
+  {
+   "id": "st-261222-744ea",
+   "title": "Why You Always Overestimate What People Notice \ud83d\udc40",
+   "theme": "The hidden bias shaping every decision you think you own",
+   "part": 1,
+   "exp": "",
+   "winner": true,
+   "proven": "",
+   "breakout": "",
+   "lane": "you_body",
+   "opening": "mistake",
+   "opening_changed": false,
+   "date": "2026-12-22",
+   "series": false,
+   "series_name": ""
   }
  ]
 }

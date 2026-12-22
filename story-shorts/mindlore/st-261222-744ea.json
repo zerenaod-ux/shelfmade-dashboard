@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261222-744ea",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why You Always Overestimate What People Notice 👀",
+ "hook": "You think everyone is staring at your embarrassing shirt.",
+ "thumbnail_headline": "THE SPOTLIGHT EFFECT",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think everyone is staring at your embarrassing shirt. Thomas Gilovich measured that in 2000 at Cornell University. What did the researchers find? People drastically overestimate how many others notice their flaws. The result? You feel the spotlight is always on you. That is it. So next time you worry about a minor mistake, remember you think everyone is staring at you."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "People overestimate how many others notice their embarrassing shirt, the spotlight effect",
+   "who": "Thomas Gilovich",
+   "year": "2000",
+   "place": "Cornell University",
+   "paper": "The spotlight effect in social judgment"
+  },
+  {
+   "claim": "The spotlight effect causes people to believe others pay much more attention to their appearance and behavior than they actually do",
+   "who": "Thomas Gilovich",
+   "year": "2000",
+   "place": "Cornell University",
+   "paper": "The spotlight effect in social judgment"
+  }
+ ],
+ "send_line": "Send this to the friend who worries too much.",
+ "source_url": "",
+ "theme": "The hidden bias shaping every decision you think you own",
+ "exp": "",
+ "lane": "you_body",
+ "opening": "mistake",
+ "opening_lab": {
+  "written": "You think everyone is staring at your embarrassing shirt.",
+  "type": "mistake",
+  "changed": false,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think everyone is staring at your embarrassing shirt.",
+    "score": 8,
+    "why": "Instantly relatable and creates curiosity about the shirt."
+   },
+   {
+    "type": "moment",
+    "text": "You are worried about a minor mistake right now.",
+    "score": 5,
+    "why": "A bit too vague; doesn't grab immediate attention."
+   },
+   {
+    "type": "question",
+    "text": "Why do you think everyone is staring at your flaw?",
+    "score": 4,
+    "why": "Phrased as a weak question, easy to swipe past."
+   },
+   {
+    "type": "mistake",
+    "text": "You think everyone is staring at your minor mistake.",
+    "score": 6,
+    "why": "Decent hook, but slightly wordy for a fast scroll."
+   },
+   {
+    "type": "surprise",
+    "text": "In 2000, researchers found you think everyone is staring at you.",
+    "score": 3,
+    "why": "Too academic and slow for the first two seconds."
+   },
+   {
+    "type": "payoff",
+    "text": "People rarely notice your flaws when you worry.",
+    "score": 2,
+    "why": "Sounds like a boring lecture, immediate swipe."
+   }
+  ],
+  "note": "the written opening scored best or the better ones broke a rule",
+  "picked": "You think everyone is staring at your embarrassing shirt.",
+  "score": 8,
+  "written_score": 8
+ },
+ "source_check": "verified"
+}

@@ -4085,6 +4085,67 @@
    "props": [],
    "hold": false,
    "run": "50834495724"
+  },
+  {
+   "id": "st-261222-1380f",
+   "look": "creative",
+   "title": "Why London Taxi Drivers Have Bigger Brains \ud83e\udde0",
+   "theme": "experiment: London taxi drivers and their bigger memory area (Eleanor Maguire, 2000)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51095082062",
+   "vtest": ""
+  },
+  {
+   "id": "st-261222-641a3",
+   "look": "creative",
+   "title": "Why These Color Words Trick Your Brain \ud83c\udfa8",
+   "theme": "viewer test: stroop",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51095082062",
+   "vtest": "stroop"
+  },
+  {
+   "id": "st-261222-744ea",
+   "look": "creative",
+   "title": "Why You Always Overestimate What People Notice \ud83d\udc40",
+   "theme": "The hidden bias shaping every decision you think you own",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51095082062",
+   "vtest": ""
   }
  ]
 }

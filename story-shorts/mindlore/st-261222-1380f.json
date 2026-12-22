@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261222-1380f",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why London Taxi Drivers Have Bigger Brains 🧠",
+ "hook": "You think your memory limit is fixed.",
+ "thumbnail_headline": "BIGGER BRAIN MAPS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think your memory limit is fixed. That belief actually misses how brains adapt to daily demands. About 20 percent more gray matter volume sits in the posterior hippocampus. Eleanor Maguire found that in 2000 at University College London. The result? Memorizing thousands of streets physically reshaped their neural tissue. That is it. Other cities show the exact same physical growth. So why assume our limits are fixed? So next time you navigate a new city, remember your memory limit."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Navigation-related structural change in the hippocampi of taxi drivers, showing about 20 percent more gray matter volume in posterior regions",
+   "who": "Eleanor Maguire",
+   "year": "2000",
+   "place": "University College London",
+   "paper": "Navigation-related structural change in the hippocampi of taxi drivers"
+  },
+  {
+   "claim": "The posterior hippocampus volume correlates with the amount of time spent navigating London streets",
+   "who": "Eleanor Maguire",
+   "year": "2000",
+   "place": "London",
+   "paper": "The structural layout of the adult brain is subject to modification in response to environmental demands"
+  }
+ ],
+ "send_line": "Send this to someone who thinks their memory is full.",
+ "source_url": "",
+ "theme": "experiment: London taxi drivers and their bigger memory area (Eleanor Maguire, 2000)",
+ "exp": "",
+ "lane": "experiment",
+ "opening": "mistake",
+ "opening_lab": {
+  "written": "You think your memory limit is fixed.",
+  "type": "mistake",
+  "changed": false,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think your memory limit is fixed.",
+    "score": 8,
+    "why": "Challenges a personal belief instantly, making me want proof."
+   },
+   {
+    "type": "moment",
+    "text": "You are trying to find your way in a city right now.",
+    "score": 3,
+    "why": "Too situational and confusing while scrolling at rest."
+   },
+   {
+    "type": "question",
+    "text": "How can your brain change when you navigate a city?",
+    "score": 4,
+    "why": "Feels like a textbook question rather than a hook."
+   },
+   {
+    "type": "mistake",
+    "text": "You think your memory limit cannot grow.",
+    "score": 7,
+    "why": "Direct statement about personal limits that sparks curiosity."
+   },
+   {
+    "type": "surprise",
+    "text": "Twenty percent more gray matter sits in your brain.",
+    "score": 6,
+    "why": "A bit clunky as an opening sentence, though intriguing."
+   },
+   {
+    "type": "payoff",
+    "text": "Your memory limit grows when you navigate a new city.",
+    "score": 5,
+    "why": "Assumes a premise instead of hooking the viewer first."
+   }
+  ],
+  "note": "the written opening scored best or the better ones broke a rule",
+  "picked": "You think your memory limit is fixed.",
+  "score": 8,
+  "written_score": 8
+ },
+ "source_check": "verified"
+}
