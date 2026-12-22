@@ -1,16 +1,41 @@
 {
- "updated": "2026-12-22T01:16:06+00:00",
+ "updated": "2026-12-22T14:52:49+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
  "problems": [],
  "groups": {
+  "gearytown": {
+   "Older style": {
+    "videos": 14,
+    "views24": 57,
+    "likes24": 17,
+    "avg_views24": 4,
+    "avg_likes24": 1.2
+   }
+  },
+  "shelfmade": {
+   "Creative": {
+    "videos": 7,
+    "views24": 90,
+    "likes24": 0,
+    "avg_views24": 13,
+    "avg_likes24": 0.0
+   },
+   "Older style": {
+    "videos": 7,
+    "views24": 73,
+    "likes24": 1,
+    "avg_views24": 10,
+    "avg_likes24": 0.1
+   }
+  },
   "mindlore": {
    "Creative": {
-    "videos": 6,
-    "views24": 2959,
+    "videos": 7,
+    "views24": 3271,
     "likes24": 39,
-    "avg_views24": 493,
-    "avg_likes24": 6.5
+    "avg_views24": 467,
+    "avg_likes24": 5.6
    },
    "Older style": {
     "videos": 3,
@@ -18,6 +43,15 @@
     "likes24": 6,
     "avg_views24": 209,
     "avg_likes24": 2.0
+   }
+  },
+  "doodles": {
+   "Older style": {
+    "videos": 7,
+    "views24": 17,
+    "likes24": 0,
+    "avg_views24": 2,
+    "avg_likes24": 0.0
    }
   },
   "howitticks": {
@@ -35,43 +69,45 @@
     "avg_views24": 468,
     "avg_likes24": 6.0
    }
-  },
-  "doodles": {
-   "Older style": {
-    "videos": 6,
-    "views24": 16,
-    "likes24": 0,
-    "avg_views24": 3,
-    "avg_likes24": 0.0
-   }
-  },
-  "shelfmade": {
-   "Creative": {
-    "videos": 6,
-    "views24": 69,
-    "likes24": 0,
-    "avg_views24": 12,
-    "avg_likes24": 0.0
-   },
-   "Older style": {
-    "videos": 7,
-    "views24": 73,
-    "likes24": 1,
-    "avg_views24": 10,
-    "avg_likes24": 0.1
-   }
-  },
-  "gearytown": {
-   "Older style": {
-    "videos": 13,
-    "views24": 57,
-    "likes24": 17,
-    "avg_views24": 4,
-    "avg_likes24": 1.3
-   }
   }
  },
  "videos": [
+  {
+   "id": "dn5B0OhvauA",
+   "system": "mindlore",
+   "title": "Why Your Mind Races In Silence \ud83e\udd10",
+   "published": "2026-12-22T03:00:29+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 28,
+   "likes_now": 0,
+   "age_h": 11.9
+  },
+  {
+   "id": "-545I2w77Hw",
+   "system": "doodles",
+   "title": "How He Overpacked One Thing \ud83e\udd23 | Leo & Mia",
+   "published": "2026-12-22T03:00:19+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 11.9
+  },
+  {
+   "id": "hOSJsZDpHSo",
+   "system": "shelfmade",
+   "title": "Augustine: Restless Hearts Find Peace \ud83c\udf1f",
+   "published": "2026-12-22T03:00:04+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 1,
+   "likes_now": 0,
+   "age_h": 11.9
+  },
   {
    "id": "oEm2lGIiHcs",
    "system": "mindlore",
@@ -80,9 +116,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 38,
+   "views_now": 69,
    "likes_now": 2,
-   "age_h": 2.3
+   "age_h": 15.9
   },
   {
    "id": "F_hEi6QWhEA",
@@ -92,9 +128,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 13,
-   "likes_now": 1,
-   "age_h": 2.8
+   "views_now": 23,
+   "likes_now": 2,
+   "age_h": 16.4
   },
   {
    "id": "kqwiMdJTfT0",
@@ -106,7 +142,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 3.6
+   "age_h": 17.2
   },
   {
    "id": "ghZclJ8YJG0",
@@ -116,9 +152,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 1073,
+   "views_now": 1098,
    "likes_now": 21,
-   "age_h": 6.8
+   "age_h": 20.4
   },
   {
    "id": "vrDP2KkBSeo",
@@ -130,7 +166,7 @@
    "likes24": null,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 7.1
+   "age_h": 20.7
   },
   {
    "id": "VvS70Fvg_5g",
@@ -142,7 +178,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 7.1
+   "age_h": 20.8
   },
   {
    "id": "F4ZnC0_CR2Q",
@@ -154,7 +190,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 7.8
+   "age_h": 21.4
   },
   {
    "id": "QHNPUFe7bOw",
@@ -166,7 +202,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 9.3
+   "age_h": 22.9
   },
   {
    "id": "Vxzei02mSSE",
@@ -174,11 +210,11 @@
    "title": "Big and Small! \ud83d\udccf Learn Sizes with Dot for Toddlers | Geary Town",
    "published": "2026-12-21T13:30:04+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 11.8
+   "age_h": 25.4
   },
   {
    "id": "OAJn-YWC0U4",
@@ -186,11 +222,11 @@
    "title": "Cicero: Death Isn't Fearful \ud83d\udd4a",
    "published": "2026-12-21T03:00:39+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 21,
+   "views24": 21,
+   "likes24": 0,
+   "views_now": 22,
    "likes_now": 0,
-   "age_h": 22.3
+   "age_h": 35.9
   },
   {
    "id": "cIv4CPHRfSo",
@@ -198,11 +234,11 @@
    "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
    "published": "2026-12-21T03:00:35+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 311,
+   "views24": 312,
+   "likes24": 0,
+   "views_now": 317,
    "likes_now": 0,
-   "age_h": 22.3
+   "age_h": 35.9
   },
   {
    "id": "FFnPEcbtXG0",
@@ -210,11 +246,11 @@
    "title": "How to Make Pancakes Without Recipe \ud83e\udd5e | Leo & Mia",
    "published": "2026-12-21T03:00:35+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 1,
+   "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 22.3
+   "age_h": 35.9
   },
   {
    "id": "BgwkAyrdU8E",
@@ -224,9 +260,9 @@
    "style": "Creative",
    "views24": 520,
    "likes24": 8,
-   "views_now": 531,
+   "views_now": 543,
    "likes_now": 8,
-   "age_h": 26.2
+   "age_h": 39.8
   },
   {
    "id": "P5IObZVThxs",
@@ -236,9 +272,9 @@
    "style": "3D",
    "views24": 845,
    "likes24": 9,
-   "views_now": 847,
-   "likes_now": 9,
-   "age_h": 26.8
+   "views_now": 1022,
+   "likes_now": 12,
+   "age_h": 40.4
   },
   {
    "id": "hsJZNANQFfU",
@@ -250,7 +286,7 @@
    "likes24": 2,
    "views_now": 107,
    "likes_now": 2,
-   "age_h": 30.8
+   "age_h": 44.4
   },
   {
    "id": "0S2PwgYedTE",
@@ -262,7 +298,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 31.2
+   "age_h": 44.8
   },
   {
    "id": "twW0rOBugcI",
@@ -272,9 +308,9 @@
    "style": "Creative",
    "views24": 12,
    "likes24": 0,
-   "views_now": 14,
+   "views_now": 16,
    "likes_now": 0,
-   "age_h": 31.3
+   "age_h": 44.9
   },
   {
    "id": "f4P_5ABEerI",
@@ -286,7 +322,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 31.8
+   "age_h": 45.4
   },
   {
    "id": "FZ1s1BOUTcc",
@@ -296,9 +332,9 @@
    "style": "",
    "views24": 0,
    "likes24": 0,
-   "views_now": 0,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 33.3
+   "age_h": 46.9
   },
   {
    "id": "4IHIBNa737I",
@@ -310,7 +346,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 35.8
+   "age_h": 49.4
   },
   {
    "id": "DpgWn6zVbZM",
@@ -322,7 +358,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 46.3
+   "age_h": 59.9
   },
   {
    "id": "HbhR_5X_RLM",
@@ -332,9 +368,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 321,
+   "views_now": 324,
    "likes_now": 2,
-   "age_h": 46.3
+   "age_h": 59.9
   },
   {
    "id": "tr5nvolqopI",
@@ -346,7 +382,7 @@
    "likes24": null,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 46.3
+   "age_h": 59.9
   },
   {
    "id": "P8P40XX9vbk",
@@ -358,7 +394,7 @@
    "likes24": null,
    "views_now": 3,
    "likes_now": 0,
-   "age_h": 49.3
+   "age_h": 62.9
   },
   {
    "id": "H6H7IUu7M0U",
@@ -368,9 +404,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 880,
+   "views_now": 882,
    "likes_now": 5,
-   "age_h": 50.8
+   "age_h": 64.4
   },
   {
    "id": "rEkF9ZaPBrQ",
@@ -382,7 +418,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 51.6
+   "age_h": 65.2
   },
   {
    "id": "kExDERfGASI",
@@ -392,9 +428,9 @@
    "style": "3D",
    "views24": 87,
    "likes24": 0,
-   "views_now": 94,
+   "views_now": 95,
    "likes_now": 0,
-   "age_h": 54.8
+   "age_h": 68.4
   },
   {
    "id": "UVr0bV009mg",
@@ -406,7 +442,7 @@
    "likes24": 0,
    "views_now": 14,
    "likes_now": 0,
-   "age_h": 55.2
+   "age_h": 68.8
   },
   {
    "id": "XcsT1j9326Y",
@@ -418,7 +454,7 @@
    "likes24": 0,
    "views_now": 18,
    "likes_now": 0,
-   "age_h": 55.3
+   "age_h": 68.9
   },
   {
    "id": "7gCpD8aQyoQ",
@@ -430,7 +466,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 55.8
+   "age_h": 69.4
   },
   {
    "id": "h7fZrVbHJoU",
@@ -442,7 +478,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 59.8
+   "age_h": 73.4
   },
   {
    "id": "r5LKEo0UVXw",
@@ -454,7 +490,7 @@
    "likes24": 2,
    "views_now": 434,
    "likes_now": 2,
-   "age_h": 70.2
+   "age_h": 83.8
   },
   {
    "id": "YhZ7KAe15kY",
@@ -466,7 +502,7 @@
    "likes24": 0,
    "views_now": 33,
    "likes_now": 0,
-   "age_h": 70.3
+   "age_h": 83.9
   },
   {
    "id": "mFEk4odtwLg",
@@ -478,7 +514,7 @@
    "likes24": 1,
    "views_now": 62,
    "likes_now": 1,
-   "age_h": 70.3
+   "age_h": 83.9
   },
   {
    "id": "AfB1JURo83Q",
@@ -490,7 +526,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 73.3
+   "age_h": 86.9
   },
   {
    "id": "fDa1hXcortA",
@@ -502,7 +538,7 @@
    "likes24": null,
    "views_now": 121,
    "likes_now": 1,
-   "age_h": 74.3
+   "age_h": 87.9
   },
   {
    "id": "s2oBWSQcOPU",
@@ -514,7 +550,7 @@
    "likes24": null,
    "views_now": 7,
    "likes_now": 0,
-   "age_h": 74.8
+   "age_h": 88.4
   },
   {
    "id": "D-TdPTAznWk",
@@ -526,7 +562,7 @@
    "likes24": 0,
    "views_now": 45,
    "likes_now": 0,
-   "age_h": 78.8
+   "age_h": 92.4
   },
   {
    "id": "sGsmc-WIcDc",
@@ -538,7 +574,7 @@
    "likes24": 0,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 79.2
+   "age_h": 92.8
   },
   {
    "id": "3xcGleKKJes",
@@ -550,7 +586,7 @@
    "likes24": 0,
    "views_now": 10,
    "likes_now": 0,
-   "age_h": 79.3
+   "age_h": 92.9
   },
   {
    "id": "zYeCqodjI48",
@@ -562,7 +598,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 79.8
+   "age_h": 93.4
   },
   {
    "id": "ZxQmm8sB9lU",
@@ -574,7 +610,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 81.3
+   "age_h": 94.9
   },
   {
    "id": "I8UcwQSaxYM",
@@ -586,7 +622,7 @@
    "likes24": 5,
    "views_now": 765,
    "likes_now": 8,
-   "age_h": 94.2
+   "age_h": 107.8
   },
   {
    "id": "Y8nOe7WR1UI",
@@ -598,7 +634,7 @@
    "likes24": 0,
    "views_now": 10,
    "likes_now": 0,
-   "age_h": 94.2
+   "age_h": 107.8
   },
   {
    "id": "5zKRIKw6UQU",
@@ -610,7 +646,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 97.3
+   "age_h": 110.9
   },
   {
    "id": "Fr2eN7YNd_4",
@@ -620,9 +656,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 0,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 97.3
+   "age_h": 110.9
   },
   {
    "id": "9jMnQwqKhko",
@@ -632,9 +668,9 @@
    "style": "3D",
    "views24": 5,
    "likes24": 0,
-   "views_now": 9,
+   "views_now": 10,
    "likes_now": 0,
-   "age_h": 98.8
+   "age_h": 112.4
   },
   {
    "id": "_4VYNr-QWpA",
@@ -646,7 +682,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 99.6
+   "age_h": 113.2
   },
   {
    "id": "dNLJivBEJBA",
@@ -656,9 +692,9 @@
    "style": "3D",
    "views24": 136,
    "likes24": 3,
-   "views_now": 159,
+   "views_now": 160,
    "likes_now": 3,
-   "age_h": 102.8
+   "age_h": 116.4
   },
   {
    "id": "QD16YV99KmE",
@@ -670,7 +706,7 @@
    "likes24": 0,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 103.2
+   "age_h": 116.8
   },
   {
    "id": "DGJ9J5gX424",
@@ -682,7 +718,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 103.8
+   "age_h": 117.4
   },
   {
    "id": "jYubu6ugCcI",
@@ -694,7 +730,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 105.3
+   "age_h": 118.9
   },
   {
    "id": "Srr_LXvnVmw",
@@ -706,7 +742,7 @@
    "likes24": 1,
    "views_now": 7,
    "likes_now": 1,
-   "age_h": 107.8
+   "age_h": 121.4
   },
   {
    "id": "hN9cvYeSi48",
@@ -716,9 +752,9 @@
    "style": "Creative",
    "views24": 436,
    "likes24": 6,
-   "views_now": 497,
+   "views_now": 499,
    "likes_now": 6,
-   "age_h": 118.2
+   "age_h": 131.8
   },
   {
    "id": "zO_QwwPWhAk",
@@ -730,7 +766,7 @@
    "likes24": null,
    "views_now": 48,
    "likes_now": 1,
-   "age_h": 121.3
+   "age_h": 134.9
   },
   {
    "id": "PAXSM0lkgEk",
@@ -742,7 +778,7 @@
    "likes24": null,
    "views_now": 12,
    "likes_now": 1,
-   "age_h": 121.3
+   "age_h": 134.9
   },
   {
    "id": "iAybas2ccIc",
@@ -752,45 +788,9 @@
    "style": "3D",
    "views24": 105,
    "likes24": 2,
-   "views_now": 139,
+   "views_now": 140,
    "likes_now": 2,
-   "age_h": 122.8
-  },
-  {
-   "id": "22L1u21owS4",
-   "system": "howitticks",
-   "title": "Why a Parking Gate Never Sees Your Car \u2699\ufe0f",
-   "published": "2026-12-16T18:30:22+00:00",
-   "style": "3D",
-   "views24": 748,
-   "likes24": 15,
-   "views_now": 1086,
-   "likes_now": 16,
-   "age_h": 126.8
-  },
-  {
-   "id": "7p-tIgNnXas",
-   "system": "shelfmade",
-   "title": "Seneca: Give Without Expecting Return \ud83c\udf81",
-   "published": "2026-12-16T18:04:50+00:00",
-   "style": "Creative",
-   "views24": 13,
-   "likes24": 0,
-   "views_now": 14,
-   "likes_now": 0,
-   "age_h": 127.2
-  },
-  {
-   "id": "2bOuW9kV2uM",
-   "system": "mindlore",
-   "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
-   "published": "2026-12-16T03:00:55+00:00",
-   "style": "Creative",
-   "views24": 968,
-   "likes24": 17,
-   "views_now": 1162,
-   "likes_now": 18,
-   "age_h": 142.3
+   "age_h": 136.4
   }
  ]
 }
