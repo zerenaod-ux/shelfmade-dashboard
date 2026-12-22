@@ -325,6 +325,55 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 .fx-hint{margin:10px 0 0;font-size:12px;color:var(--mut)}
 
 .sc-flag{color:var(--warn);font-size:13px;margin:10px 0 0}.sc-act{display:flex;gap:8px;margin-top:12px}
+
+/* ===== 2026-12-21 reorganization: calm Home, Channels pages, More. Layout only; no data call changed. ===== */
+.hm-hero{border-radius:26px;padding:22px 20px;margin:6px 0 12px;border:1px solid #ffffff1c;background:#101728}
+.hm-hero.good{background:radial-gradient(120% 120% at 0% 0%,#2fe0b044,transparent 60%),#0f1a1c}
+.hm-hero.warn{background:radial-gradient(120% 120% at 0% 0%,#f5b94e44,transparent 60%),#1a1710}
+.hm-hero b{display:block;font:800 32px var(--head);letter-spacing:-1px;line-height:1.1}
+.hm-hero.good b{color:#6df0c0}.hm-hero.warn b{color:#ffcf7a}
+.hm-hero span{display:block;color:var(--mut);margin-top:8px;font-size:14.5px;line-height:1.4}
+.hm-h{font:800 13px var(--head);letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin:20px 6px 6px}
+.nd-item{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:#ffffff06}
+.nd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.nd-sys{font:800 11.5px var(--head);letter-spacing:.4px;padding:3px 10px;border-radius:99px;background:var(--warnbg);color:var(--warn)}
+.nd-kind{font-size:12px;color:var(--mut);font-weight:600}
+.nd-head{font-size:16px;font-weight:700;line-height:1.35;margin:0}
+.nd-by{font-size:13px;color:var(--warn);margin:6px 0 0}
+.nd-item details{margin:8px 0 0}.nd-item details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;padding:6px 0;min-height:32px}
+.nd-item details p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink);opacity:.92}
+.nd-act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:14px;border:0;font:800 14.5px var(--head);background:linear-gradient(135deg,#f5b94e,#ffd98a);color:#1a1205;text-decoration:none;cursor:pointer}
+.nd-ok{font-size:17px;font-weight:700;margin:4px 0}
+.hm-sys{padding:6px 8px}
+.sy-row{appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);padding:13px 8px;min-height:64px;cursor:pointer;font:inherit}
+.sy-row:first-child{border-top:0}.sy-row:active{background:#ffffff0a;border-radius:14px}
+.sy-dot{flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:#8a93a6}
+.sy-ok .sy-dot{background:#4ade9a;box-shadow:0 0 10px #4ade9a99}.sy-fix .sy-dot{background:#6cb6f0;box-shadow:0 0 10px #6cb6f099}.sy-you .sy-dot{background:#f5b94e;box-shadow:0 0 10px #f5b94e99}.sy-bad .sy-dot{background:#ff8a80;box-shadow:0 0 10px #ff8a8099}
+.sy-mid{flex:1;min-width:0}.sy-name{display:block;font:800 16.5px var(--head)}
+.sy-sub{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
+.sy-tag{flex:0 0 auto;font:800 12px var(--head);padding:5px 10px;border-radius:99px;background:#ffffff10;color:var(--mut);white-space:nowrap}
+.sy-ok .sy-tag{background:var(--okbg);color:var(--ok)}.sy-fix .sy-tag{background:#12304a;color:#8fd0ff}.sy-you .sy-tag{background:var(--warnbg);color:var(--warn)}.sy-bad .sy-tag{background:var(--badbg);color:var(--bad)}
+.sy-go{color:var(--mut);font-size:20px;flex:0 0 auto}
+.sy-key{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 8px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.sy-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.hm-fold{margin:14px 0;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:0 14px;color:var(--ink)}
+.hm-fold>summary{list-style:none;cursor:pointer;padding:16px 2px;min-height:56px;display:flex;flex-direction:column;gap:2px}
+.hm-fold>summary::-webkit-details-marker{display:none}
+.hm-fold>summary b{font:800 16px var(--head)}.hm-fold>summary b:after{content:" ▾";color:var(--mut)}.hm-fold[open]>summary b:after{content:" ▴"}
+.hm-fold>summary small{color:var(--mut);font-size:13px}
+.hm-fold #h-today .card{border:0;box-shadow:none;background:none;padding:0 2px 12px;margin:0;border-left:0!important}
+.home-next{font-size:15px;font-weight:700;margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:#ffffff0a;border:1px solid var(--line)}
+.home-next small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
+#t-health[data-pane-on=settings] [data-pane=settings]{display:block}
+body:not([data-sys=all]) #h-ap{display:block}
+body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([data-sys=all]) #h-score,body:not([data-sys=all]) #c-growth{display:none}
+#c-list>[hidden]{display:none!important}
+.more-links a{display:block;padding:13px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;min-height:48px}
+.more-links a:first-of-type{border-top:0}
+#h-trust a.btnline{display:inline-block;margin-top:12px}
+.more-links a span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.sc-legend{margin:10px 0}.sc-legend summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:15px;min-height:28px}
+.sc-legend p{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}.sc-legend p b{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -343,20 +392,26 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 <main>
   <div class="install" id="install">Install it: tap Share, then <b>Add to Home Screen</b>. It opens like a real app.</div>
 
-  <!-- HOME -->
+  <!-- HOME (2026-12-21 reorganized: is everything OK, and what needs me?) -->
   <section class="tab on" id="t-home">
+    <div id="hm-hero" class="hm-hero"><b>Checking…</b><span>Reading the latest status.</span></div>
     <div id="h-needs" class="card" aria-live="polite"><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
-    <div id="h-trust" class="card"><p class="lab">Who decides each channel</p><p class="muted">Loading…</p></div>
-    <div id="h-goals" class="card"><p class="lab">How far to earning on YouTube</p><p class="muted">Loading…</p></div>
-    <div id="h-today"></div>
-    <div class="tiles">
-      <div class="tile"><b id="k-wait">–</b><span>Waiting for you</span></div>
-      <div class="tile"><b id="k-views">–</b><span>First 3 · reported views</span></div>
-      <div class="tile"><b id="k-health">–</b><span>Status</span></div>
-    </div>
-    <button class="btnline pri" data-go="health" type="button">Publishing status · YouTube, TikTok, Instagram ›</button>
-    <div id="h-ap"></div>
-    <div id="sys-switch" role="tablist" aria-label="Choose a system">
+    <p class="hm-h">Your systems</p>
+    <div id="hm-sys" class="card hm-sys"><div class="skel"></div></div>
+    <details class="hm-fold" id="hm-today"><summary><b>Today in detail</b><small>Posting plan, rules, keys, weekly digest</small></summary><div id="h-today"></div></details>
+    <p class="note" id="home-note">Tap a system to open its page. Numbers are real data from YouTube and Buffer.</p>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="tab" id="t-review">
+    <div id="r-key"></div>
+    <div id="r-list"><div class="skel"></div></div>
+    <div id="r-ap"></div>
+  </section>
+
+  <!-- CHANNELS: pick a channel, see what posts next, the numbers, the queue -->
+  <section class="tab" id="t-channels">
+    <div id="sys-switch" role="tablist" aria-label="Choose a channel">
       <button type="button" data-sys="all" class="on"><i></i>All</button>
       <button type="button" data-sys="shelfmade"><i></i>ShelfMade</button>
       <button type="button" data-sys="mindlore"><i></i>MindLore</button>
@@ -365,51 +420,58 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
       <button type="button" data-sys="gearytown"><i></i>Geary Town</button>
       <button type="button" data-sys="eridoodles"><i></i>Eri-Doodles</button>
     </div>
-    <div id="h-chans"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-    <div id="h-score" class="card"><p class="lab">First 24 hours</p><p class="muted">Loading…</p></div>
-    <div class="card"><p class="lab">Quick links</p>
-      <button class="btnline pri" data-go="review" type="button">Review and approve ›</button>
-      <button class="btnline" data-go="channels" type="button">Channel numbers ›</button>
+    <div class="tiles">
+      <div class="tile"><b id="k-wait">–</b><span>Waiting for you</span></div>
+      <div class="tile"><b id="k-views">–</b><span>Views, all channels</span></div>
+      <div class="tile"><b id="k-health">–</b><span>Self-check</span></div>
     </div>
-    <p class="note" id="home-note">Numbers are real data from YouTube and Buffer. n/a means the source does not give that number.</p>
+    <div id="h-chans"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <p class="hm-h ch-all">YouTube details</p>
+    <div id="c-list"><div class="skel"></div><div class="skel"></div></div>
+    <p class="hm-h ch-all">Goals and results, all channels</p>
+    <div id="h-goals" class="card"><p class="lab">How far to earning on YouTube</p><p class="muted">Loading…</p></div>
+    <div id="h-score" class="card"><p class="lab">First 24 hours</p><p class="muted">Loading…</p></div>
+    <div class="card" id="c-growth"></div>
+    <p class="note">Numbers are real data from YouTube and Buffer. n/a means the source does not give that number.</p>
   </section>
 
-  <!-- REVIEW -->
-  <section class="tab" id="t-review">
-    <div id="r-ap"></div>
-    <div id="r-key"></div>
-    <div id="r-list"><div class="skel"></div></div>
+  <!-- SCANNER (Scanner V2 and V3 cards; the scanners themselves run on the Mac) -->
+  <section class="tab" id="t-scanner">
+    <div id="sc-body"><div class="skel"></div><div class="skel"></div></div>
   </section>
 
-  <!-- HEALTH -->
+  <!-- MORE (was Status): publishing status, checks, jobs, settings -->
   <section class="tab" id="t-health" data-pane-on="overview">
     <div id="st-hero"></div>
-    <div id="st-sub" role="tablist"><button type="button" data-p="overview" class="on">Overview</button><button type="button" data-p="checks">Checks</button><button type="button" data-p="jobs">Jobs</button></div>
+    <div id="st-sub" role="tablist"><button type="button" data-p="overview" class="on">Publishing</button><button type="button" data-p="checks">Checks</button><button type="button" data-p="jobs">Jobs</button><button type="button" data-p="settings">Settings</button></div>
     <div id="x-brands"></div>
     <div id="x-pre"></div>
     <div id="x-dep"></div>
     <div id="x-self"></div>
     <div class="card" id="x-jobs" data-pane="jobs"><p class="lab">Automatic jobs</p><div class="skel"></div></div>
-  </section>
-
-  <!-- SCANNER (Scanner V2, the fifth system, 2026-12-11) -->
-  <section class="tab" id="t-scanner">
-    <div id="sc-body"><div class="skel"></div><div class="skel"></div></div>
-  </section>
-
-  <!-- CHANNELS -->
-  <section class="tab" id="t-channels">
-    <div id="c-list"><div class="skel"></div><div class="skel"></div></div>
-    <div class="card" id="c-growth"></div>
+    <div data-pane="settings">
+      <div class="card"><p class="lab">Your key for Approve and Skip</p><p class="muted" id="more-key-state"></p><button class="btnline pri" id="more-key" type="button">Add or change your key</button></div>
+      <div id="h-ap"></div>
+      <div id="h-trust" class="card"><p class="lab">Who decides each channel</p><p class="muted">Loading…</p></div>
+      <div class="card more-links"><p class="lab">Switches and pages on the web</p>
+        <a href="https://github.com/zerenaod-ux/shelfmade-dashboard/actions/workflows/autopilot.yml" target="_blank" rel="noopener">Automatic review switch<span>ShelfMade, MindLore and Doodles: on or off</span></a>
+        <a href="https://github.com/zerenaod-ux/content-engine/actions/workflows/ce-autopilot.yml" target="_blank" rel="noopener">How It Ticks automatic review switch<span>On = good videos approve by themselves</span></a>
+        <a href="https://github.com/zerenaod-ux/content-engine/actions/workflows/ce-posting-switch.yml" target="_blank" rel="noopener">How It Ticks posting switch<span>Starts or stops posting approved videos</span></a>
+        <a href="https://github.com/zerenaod-ux/shelfmade-dashboard/issues/213" target="_blank" rel="noopener">Daily summary<span>One plain-words message a day</span></a>
+        <a href="https://zerenaod-ux.github.io/shelfmade-dashboard/review/" target="_blank" rel="noopener">Full review page<span>The same queue, in a browser</span></a>
+        <a href="https://zerenaod-ux.github.io/shelfmade-dashboard/health/" target="_blank" rel="noopener">Health page<span>Plain health page</span></a>
+        <a href="https://github.com/zerenaod-ux/shelfmade-dashboard/actions" target="_blank" rel="noopener">Every automatic job and its log<span>Runs on GitHub</span></a>
+      </div>
+    </div>
   </section>
 </main>
 
 <nav id="nav">
-  <button type="button" data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button type="button" data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home<span class="cnt" id="n-need" hidden>0</span></button>
   <button type="button" data-tab="review"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Review<span class="cnt" id="n-wait" hidden>0</span></button>
-  <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Status</button>
   <button type="button" data-tab="channels"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Channels</button>
   <button type="button" data-tab="scanner"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/><path d="M3 21h18"/></svg>Scanner</button>
+  <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
 </nav>
 
 <div class="sheet" id="sheet">
@@ -487,7 +549,8 @@ function stripKind(t){return t.replace(/^Review\s*/i,'').replace(/^(DOODLES FULL
 function setTab(name){
   document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+name)});
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name)});
-  var titles={home:'Home',review:'Review',health:'Status',channels:'Channels',scanner:'Scanner V2'};$('ttl').textContent=titles[name];
+  var titles={home:'Home',review:'Review',health:'More',channels:'Channels',scanner:'Scanner'};$('ttl').textContent=titles[name];
+  $('sub').textContent={home:hello(),review:'Watch, then approve or skip',channels:'Tap a channel',scanner:'Runs on the Mac',health:'Status and settings'}[name]||'';
   window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+name)}catch(e){}
   if(!cache[name]) loadTab(name);
@@ -498,12 +561,13 @@ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
 /* ---------- Settings sheet (key) ---------- */
 function keyState(){
   $('key-state').textContent=TOK?'Key saved on this phone.':'No key yet. You can watch, but Approve and Skip need the key.';
+  if($('more-key-state'))$('more-key-state').textContent=$('key-state').textContent+' It stays on this phone only.';
   var kr=$('r-key');kr.textContent='';
-  if(!TOK){var b=el('div','banner');b.style.setProperty('--c','var(--warn)');b.appendChild(el('b','','Add your key to press Approve or Skip'));b.appendChild(el('span','','Tap Settings (top right), then paste your key once.'));kr.appendChild(b)}
+  if(!TOK){var b=el('div','banner');b.style.setProperty('--c','var(--warn)');b.appendChild(el('b','','Add your key to press Approve or Skip'));b.appendChild(el('span','','Tap the gear (top right), then paste your key once.'));kr.appendChild(b)}
 }
 function openSheet(){keyState();$('sheet').classList.add('on');$('key-in').value=''}
 function closeSheet(){$('sheet').classList.remove('on')}
-$('setbtn').onclick=openSheet;$('sheet-close').onclick=closeSheet;$('key-close').onclick=closeSheet;
+$('setbtn').onclick=openSheet;if($('more-key'))$('more-key').onclick=openSheet;$('sheet-close').onclick=closeSheet;$('key-close').onclick=closeSheet;
 $('sheet').onclick=function(e){if(e.target===$('sheet'))closeSheet()};
 $('key-save').onclick=function(){
   var v=$('key-in').value.trim();
@@ -521,8 +585,8 @@ function apBanner(host){
     c=c||{on:false};
     var b=el('div','banner');b.style.setProperty('--c',c.on?'#2a9d4b':'#888');
     b.appendChild(el('b','',c.on?'ShelfMade, MindLore & Doodles: automatic review ON':'ShelfMade, MindLore & Doodles: manual review'));
-    b.appendChild(el('p','muted','How It Ticks has a separate review setting. See its Status card.'));
-    b.appendChild(el('span','muted',c.on?('Last pass '+(c.last_run||'-').replace('T',' ').slice(0,16)+' UTC'):'Turn it on before you go away (Settings › Autopilot switch).'));
+    b.appendChild(el('p','muted','How It Ticks has a separate review setting. See More › Publishing.'));
+    b.appendChild(el('span','muted',c.on?('Last pass '+(c.last_run||'-').replace('T',' ').slice(0,16)+' UTC'):'Turn it on before you go away (More › Settings › Automatic review switch).'));
     host.appendChild(b)});
 }
 
@@ -542,7 +606,7 @@ function brandCard(b,hist,an){
   if(b.soon)return soonCard(b);
   if(b.ce&&!Object.keys(hist).some(function(d){return hist[d]&&hist[d][b.k+'/youtube']}))return ceHomeCard(b);
   var days=Object.keys(hist).sort(),now=hist[days[days.length-1]]||{},old=hist[days[days.length-2]]||{};
-  var c=el('section','card chan bcard');c.style.setProperty('--c',b.c);c.onclick=function(){setTab('channels')};
+  var c=el('section','card chan bcard');c.style.setProperty('--c',b.c);
   var tot=0,have=false,pos=0,rows=el('div','plat'),subs=null,subsD=null;
   PL.forEach(function(p){var k=b.k+'/'+p[0],n=now[k],o=old[k],d=null;
     if(n&&n.views!=null){have=true;tot+=n.views;if(o&&o.views!=null){d=n.views-o.views;if(d>=0)pos+=d}}
@@ -557,7 +621,8 @@ function brandCard(b,hist,an){
   addHomeActions(c,b);
   loadNextBooking(c,b);
   var vids=((an[b.k]||{}).videos||[]).filter(function(v){return v.privacy==='public'&&v.published&&(Date.now()-Date.parse(v.published))<7*864e5});
-  if(vids.length){vids.sort(function(x,y){return (y.views||0)-(x.views||0)});var v=vids[0];c.appendChild(el('p','muted','Best this week: “'+(v.title||'').slice(0,60)+'” ('+nf(v.views)+' views)'))}
+  if(vids.length){var lastv=vids.slice().sort(function(x,y){return Date.parse(y.published)-Date.parse(x.published)})[0];c.appendChild(el('p','muted','Last video: “'+(lastv.title||'').slice(0,60)+'” ('+nf(lastv.views)+' views so far)'));
+    vids.sort(function(x,y){return (y.views||0)-(x.views||0)});var v=vids[0];c.appendChild(el('p','muted','Best this week: “'+(v.title||'').slice(0,60)+'” ('+nf(v.views)+' views)'))}
   return c}
 /* A system whose accounts do not exist yet: same card, every platform says so. */
 function soonCard(b){
@@ -732,6 +797,8 @@ function applySys(){
   var v='all';try{v=localStorage.getItem('studio-sys')||'all'}catch(e){}
   document.body.setAttribute('data-sys',v);
   document.querySelectorAll('#sys-switch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sys')===v)});
+  document.querySelectorAll('#c-list>[data-sys]').forEach(function(c){c.hidden=v!=='all'&&c.getAttribute('data-sys')!==v});
+  var on=document.querySelector('#sys-switch button.on');if(on&&on.scrollIntoView&&currentTab()==='channels')try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
 }
 document.querySelectorAll('#sys-switch button').forEach(function(b){b.onclick=function(){try{localStorage.setItem('studio-sys',b.getAttribute('data-sys'))}catch(e){}applySys();window.scrollTo({top:0,behavior:'smooth'})}});
 function queueStats(card,b){
@@ -763,7 +830,8 @@ function loadNextBooking(card,b){
   Promise.all(stateFiles(b)).then(function(states){
     if(!states.some(Boolean)){card.appendChild(el('p','home-head','Booking data unavailable. Open Status to check.'));return;}
     var future=[];states.forEach(function(state){Object.keys((state&&state.done)||{}).forEach(function(key){var item=state.done[key];if(item&&item.due&&Date.parse(item.due)>Date.now()&&!/^SKIPPED/.test(item.remote||''))future.push(item.due)})});future.sort();
-    card.appendChild(el('p','home-head',future.length?'Next booked post: '+ceDate(future[0])+' Chicago':'No future booking is recorded.'));
+    var np=el('p','home-next');np.appendChild(el('small','','Posts next'));np.appendChild(document.createTextNode(future.length?ceDate(future[0])+' Chicago time':'Nothing booked right now'));
+    card.insertBefore(np,card.children[1]||null);
   });
 }
 function ceHomeCard(b){
@@ -802,24 +870,104 @@ function updateReviewCounts(){return Promise.all([reviewRows(API,'review'),revie
 function loadNeeds(){
   var box=$('h-needs');if(!box)return;
   function md(s){var d=new Date(s.length===10?s+'T18:00:00Z':s);return d.toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})+(s.length===10?'':' '+d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}))}
+  // 2026-12-21 reorganization: same file, same items, nothing dropped. Each item shows one short line; the full words sit
+  // behind "Show the steps". One action per item: its review card, or the web address the item itself names.
+  function head(t){t=String(t||'');var i=t.indexOf(': ');var h=i>=12?t.slice(0,i):t;if(h.length>120)h=h.slice(0,117)+'…';return h}
+  function kind(t){var m=/^ep0*(\d+)$/i.exec(t||'');return m?'Episode '+m[1]:(t||'')}
+  function fail(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'));hero(null)}
   jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).then(function(n){
-    box.textContent='';box.appendChild(el('p','lab','Needs you'));
-    if(!n){box.appendChild(el('p','muted','The list could not be read right now.'));return}
+    if(!n){fail();return}
     var items=n.items||[],now=Date.now();
-    if(!items.length)box.appendChild(el('p','','✔ Nothing needs you right now.'));
+    box.textContent='';box.appendChild(el('p','lab','Needs you'+(items.length?' · '+items.length:'')));
+    if(!items.length)box.appendChild(el('p','nd-ok','✔ Nothing needs you right now.'));
     items.forEach(function(x){
-      var r=el('button','btnline');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;white-space:normal;line-height:1.4';
-      r.appendChild(el('b','',x.system+': '));r.appendChild(el('span','',x.what));
-      if(x.title){r.appendChild(document.createElement('br'));r.appendChild(el('span','muted','“'+x.title+'”'))}
-      if(x.by){r.appendChild(document.createElement('br'));r.appendChild(el('span','','Decide by '+md(x.by)+(x.by_why?' ('+x.by_why+')':'')))}
-      else if(x.fills){r.appendChild(document.createElement('br'));r.appendChild(el('span','','Approving it fills the open slot on '+md(x.fills)))}
-      if(x.card)r.onclick=function(){setTab('review')};
+      var r=el('div','nd-item'),top=el('div','nd-top');top.appendChild(el('span','nd-sys',x.system==='Platform'?'All systems':x.system));
+      if(x.title)top.appendChild(el('span','nd-kind',kind(x.title)));r.appendChild(top);
+      var h=head(x.what);r.appendChild(el('p','nd-head',h));
+      if(x.by)r.appendChild(el('p','nd-by','Decide by '+md(x.by)+(x.by_why?' ('+x.by_why+')':'')));
+      else if(x.fills)r.appendChild(el('p','nd-by','Approving it fills the open slot on '+md(x.fills)));
+      if(h!==String(x.what||'')){var d=el('details','');d.appendChild(el('summary','','Show the steps'));d.appendChild(el('p','',x.what));r.appendChild(d)}
+      var web=/\b((?:[a-z0-9-]+\.)+(?:com|org|io)\/[A-Za-z0-9\/_-]+)/.exec(x.what||'');
+      if(x.card){var bt=el('button','nd-act','Open Review ›');bt.type='button';bt.onclick=function(){setTab('review')};r.appendChild(bt)}
+      else if(web){var a=el('a','nd-act','Open '+web[1]+' ↗');a.href='https://'+web[1];a.target='_blank';a.rel='noopener';r.appendChild(a)}
       box.appendChild(r)});
     var auto=0;Object.keys(n.auto_waiting||{}).forEach(function(k){auto+=n.auto_waiting[k]});
     if(auto)box.appendChild(el('p','muted',auto+' more video'+(auto>1?'s are':' is')+' in the 3-hour hold. Autopilot approves '+(auto>1?'them':'it')+' by itself; nothing for you.'));
     var age=now-Date.parse(n.at);
-    box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')))
-  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'))});
+    box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')));
+    $('sub').textContent=currentTab()==='home'?'Checked '+ago(age)+' ago':$('sub').textContent;
+    var nn=$('n-need');if(nn){nn.textContent=items.length;nn.hidden=!items.length}
+    hero(n)
+  }).catch(fail);
+}
+/* 2026-12-21 Home answers two questions. The big line (hero) says whether anything needs the owner; "Your systems" gives one
+   line per system: six channels and the scanners. Read-only, from files the app already read elsewhere:
+   needs-you.json, morning.json, each system's status.json (branch sys-<system>), the booking lists, eri/status.json and the
+   scanner feed. A system whose status cannot be read, or is over 12 hours old, is shown grey and never counted as fine. */
+var HOME={needs:null,rows:null};
+function hero(n){
+  if(arguments.length)HOME.needs=n;
+  var h=$('hm-hero');if(!h)return;var nd=HOME.needs,rows=HOME.rows;
+  var k=nd?(nd.items||[]).length:null,fix=0,dark=0,ok=0;
+  (rows||[]).forEach(function(r){if(r.st==='fix'||r.st==='bad')fix++;else if(r.st==='off')dark++;else ok++});
+  h.className='hm-hero '+(k===0&&!fix?'good':'warn');h.textContent='';
+  h.appendChild(el('b','',k==null?'Could not read the list':k===0?(fix?'Nothing needs you':'All good'):k+' thing'+(k>1?'s need':' needs')+' you'));
+  var t=[];if(k)t.push('The list is right below.');
+  if(rows){if(fix)t.push(fix+' system'+(fix>1?'s are':' is')+' being fixed by the repair job.');else t.push(k===0?'Every system that reports is running.':'Everything else is running.');
+    if(dark)t.push(dark+' could not be read just now.')}
+  h.appendChild(el('span','',t.join(' ')));
+}
+function loadSystems(){
+  var box=$('hm-sys');if(!box)return;
+  var now=Date.now(),base=RAW.replace(/master\/$/,'');
+  var NEED={shelfmade:/^shelfmade/i,mindlore:/^mindlore/i,doodles:/^(animation ?)?doodles/i,howitticks:/^how it ticks/i,gearytown:/^geary/i,eridoodles:/^eri/i};
+  var SHORT={doodles:'Doodles'};
+  function when(t){var d=new Date(t),day=function(x){return new Date(x).toLocaleDateString('en-CA',{timeZone:'America/Chicago'})},hm=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
+    return (day(t)===day(now)?'today':day(t)===day(now+864e5)?'tomorrow':d.toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'}))+' '+hm}
+  function nextDue(states){var f=[];(states||[]).forEach(function(st){Object.keys((st&&st.done)||{}).forEach(function(k){var it=st.done[k];if(it&&it.due&&Date.parse(it.due)>now&&!/^SKIPPED/.test(it.remote||''))f.push(Date.parse(it.due))})});f.sort(function(a,b){return a-b});return f[0]||null}
+  var live=BR.filter(function(b){return !b.soon});
+  var feedP=scanFeed()?fetch('https://ntfy.sh/'+scanFeed()+'-feed/json?poll=1&since=12h').then(function(r){return r.text()}).then(function(t){var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});return last?JSON.parse(last.message):false}).catch(function(){return null}):Promise.resolve(undefined);
+  Promise.all([jget(RAW+'docs/app/status/needs-you.json'),jget(RAW+'docs/app/status/morning.json'),jget('./eri/status.json'),
+    Promise.all(live.map(function(b){return jget(base+'sys-'+b.k+'/status.json')})),
+    Promise.all(live.map(function(b){return Promise.all(stateFiles(b))})),feedP,jget(RAW+'docs/app/status/care.json')]).then(function(r){
+    var ny=r[0],m=r[1],eri=r[2],care=r[6],rows=[];
+    function needs(k){return ((ny&&ny.items)||[]).filter(function(x){return NEED[k].test(x.system||'')}).length}
+    BR.forEach(function(b){
+      var row={k:b.k,n:SHORT[b.k]||b.n,c:b.c,st:'ok',tag:'Posting on time',sub:''},i=live.indexOf(b);
+      if(i>=0){var d=r[3][i],nx=nextDue(r[4][i]),h=d&&d.read_at?(now-Date.parse(d.read_at))/36e5:null,rb=(d&&d.rule_breaks)||[];
+        if(!d||h==null||isNaN(h)){row.st='off';row.tag='No report';row.sub='Its status could not be read just now.'}
+        else if(h>12){row.st='off';row.tag='No fresh report';row.sub='Last report '+Math.round(h)+' hours ago.'}
+        else if(!d.ok||rb.length){row.st='fix';row.tag='Being fixed';row.sub=(rb[0]||'A posting rule is off').slice(0,110)+'. The repair job runs every 20 minutes.'}
+        if(row.st==='ok'||row.st==='fix')row.sub+=(row.sub?' ':'')+(nx?'Next post '+when(nx)+'.':'Nothing booked right now.')}
+      else if(b.k==='gearytown'){var g=((m&&m.systems)||[]).filter(function(x){return x.repo==='geary-town'})[0],old=g&&g.at?(now-Date.parse(g.at))/36e5:null;
+        if(!g||old==null||old>36){row.st='off';row.tag='No fresh report';row.sub=g?'Last report '+Math.round(old)+' hours ago.':'Its status could not be read just now.'}
+        else{var fut=(g.booked||[]).map(function(t){return Date.parse(t)}).filter(function(t){return t>now}).sort(function(a,b){return a-b});
+          if(!g.ok){row.st='fix';row.tag='Being fixed';row.sub=(g.failed||[]).length+' job failed at the last check. '}
+          row.sub+=fut.length?'Next post '+when(fut[0])+'.':'Nothing booked right now.'}}
+      else{row.st='off';row.tag='Not posting yet';var ep=(eri&&eri.episodes)||[];
+        row.sub=eri?ep.length+' episode'+(ep.length===1?'':'s')+' in work. No channel yet, so nothing posts.':'Its status could not be read just now.'}
+      var nd=needs(b.k);if(nd){row.sub=(row.st==='ok'?'Posting on time. ':row.st==='fix'?'Being fixed. ':'')+row.sub;row.st='you';row.tag='Needs you'+(nd>1?' · '+nd:'')}
+      rows.push(row)});
+    var fd=r[5],sc={k:'scanner',n:'Scanners',c:'#9aa7c7',st:'off',tag:'Not linked',sub:'Open Scanner once and paste the scanner code.'};
+    if(fd===null){sc.tag='No answer';sc.sub='The scanner feed did not answer just now.'}
+    else if(fd===false){sc.tag='No update yet';sc.sub='No message from the Mac in the last 12 hours.'}
+    else if(fd){var age=Math.round((now/1000-fd.at)/60),al=(fd.summary||{}).alarms;
+      if(age<=15&&fd.state==='scanning'){sc.st='ok';sc.tag='Scanning now'}
+      else if(age<=40&&/^waiting/.test(fd.state||'')){sc.tag='Market closed';sc.sub='Scans 3 AM to 3 PM CT, Monday to Friday. '}
+      else{sc.st='fix';sc.tag='Quiet for '+(age>120?Math.round(age/60)+' h':age+' min');sc.sub='No update from the Mac. '}
+      if(sc.tag!=='Market closed')sc.sub=sc.st==='ok'?'':sc.sub;sc.sub+=(al==null?'':al+' alarm'+(al===1?'':'s')+' today.');
+      if(fd.error){sc.st='bad';sc.tag='Problem';sc.sub=String(fd.error).slice(0,110)}}
+    rows.push(sc);
+    box.textContent='';
+    rows.forEach(function(x){var b=el('button','sy-row sy-'+x.st);b.type='button';b.appendChild(el('span','sy-dot'));
+      var mid=el('span','sy-mid');mid.appendChild(el('span','sy-name',x.n));if(x.sub)mid.appendChild(el('span','sy-sub',x.sub.trim()));b.appendChild(mid);
+      b.appendChild(el('span','sy-tag',x.tag));b.appendChild(el('span','sy-go','›'));
+      b.onclick=function(){if(x.k==='scanner'){setTab('scanner');return}try{localStorage.setItem('studio-sys',x.k)}catch(e){}applySys();setTab('channels')};
+      box.appendChild(b)});
+    var key=el('div','sy-key');[['#4ade9a','Running'],['#6cb6f0','Being fixed by itself'],['#f5b94e','Needs you'],['#8a93a6','Not running or no report']].forEach(function(p){var s1=el('span','');var i=el('i','');i.style.background=p[0];s1.appendChild(i);s1.appendChild(document.createTextNode(p[1]));key.appendChild(s1)});box.appendChild(key);
+    if(care&&care.plain)box.appendChild(el('p','muted','Repair job: '+care.plain+(care.at?' ('+ago(now-Date.parse(care.at))+' ago)':'')+'.'));
+    HOME.rows=rows.filter(function(x){return x.k!=='scanner'||x.st!=='off'});hero();
+  }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The systems could not be read right now. Tap Refresh.'))});
 }
 /* 2026-12-20 E1 TRUST LEVELS: per channel, how much the owner sees (publish/trust.json, systems/shared/trust.py). Read-only here;
    the change button opens the trust-level workflow (Run workflow: pick channel and level). */
@@ -848,6 +996,13 @@ function loadGoals(){
   }).catch(function(){box.textContent='';box.appendChild(el('p','lab','How far to earning on YouTube'));box.appendChild(el('p','muted','Not measured yet.'))});
 }
 function loadHome(){
+  // 2026-12-21 reorganization: Home now loads only what Home shows. The channel cards, goals and first-24-hours card moved to
+  // Channels (loadBrands, same code as before); who-decides and the automatic review banner moved to More (loadHealth).
+  loadNeeds();loadSystems();
+  updateReviewCounts().then(loadToday,loadToday);
+  cache.home=1;
+}
+function loadBrands(){
   var box=$('h-chans');box.textContent='';box.appendChild(el('div','skel'));
   var an={};
   Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
@@ -855,15 +1010,11 @@ function loadHome(){
      h=h||{};var days=Object.keys(h).sort(),now=h[days[days.length-1]]||{};
      var views=0;Object.keys(now).forEach(function(k){if(now[k]&&now[k].views)views+=now[k].views});
      $('k-views').textContent=days.length?nf(views):'n/a';
-     $('sub').textContent=days.length?('Numbers from '+days[days.length-1]):'No numbers yet';
-     box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys();cache.home=1})
+     if(currentTab()==='channels')$('sub').textContent=days.length?('Numbers from '+days[days.length-1]):'No numbers yet';
+     box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys()})
    .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
-  // loadMorning(); 2026-12-17: merged into the Today card (one card, not two)
-  loadNeeds();
-  loadTrust();loadGoals();
-  apBanner($('h-ap'));
+  loadGoals();
   loadScore();
-  updateReviewCounts().then(loadToday,loadToday);
   jget(RAW+'publish/selfcheck.json').then(function(c){$('k-health').textContent=c?(c.level==='ok'?'OK':'Check'):'?'});
 }
 
@@ -929,7 +1080,7 @@ function loadToday(){
         if(rec.length){var top=rec.reduce(function(a,v){return (v.views_now||0)>(a.views_now||0)?v:a});best.push(b.n+' '+nf(top.views_now||0))}
         var z=vs.filter(function(v){return v.age_h>=12&&v.age_h<=72&&!(v.views_now>0)}).length;if(z)zero.push(z+' '+b.n)});
       function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));
-        var bt=el('button','chip','Open');bt.type='button';bt.style.marginLeft='auto';bt.onclick=function(){var h=$('h-score');if(h)h.scrollIntoView({behavior:'smooth'})};r.appendChild(bt);ch.appendChild(r)}
+        var bt=el('button','chip','Open');bt.type='button';bt.style.marginLeft='auto';bt.onclick=function(){try{localStorage.setItem('studio-sys','all')}catch(e){}applySys();setTab('channels');setTimeout(function(){var h=$('h-score');if(h)h.scrollIntoView({behavior:'smooth'})},600)};r.appendChild(bt);ch.appendChild(r)}
       if(best.length)row(true,'Channels, best YouTube video of the last 2 days: '+best.join(' · ')+'.');
       if(zero.length)row(false,'Still 0 views after 12 hours (last 3 days): '+zero.join(', ')+'. Worth a look in YouTube Studio.');
     }).catch(function(){});
@@ -1073,9 +1224,9 @@ function reviewCard(it){
   var p=parse(it.body),ls=labels(it),card=el('div','rv');
   if(p.video&&safeVideo(p.video)){var v=el('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=p.video;card.appendChild(v)}
   var ttl=it.title.replace(/^Review\s*/i,''),kind=kindOf(ttl);
-  if(kind)card.appendChild(el('span','tag',kind.toUpperCase()));
+  if(kind)card.appendChild(el('span','tag',({'ML':'MindLore','MINDLORE':'MindLore','SHORT':'ShelfMade Short','FULL':'ShelfMade full video','DOODLES':'Doodles','DOODLES FULL':'Doodles full video'})[kind.toUpperCase()]||kind.toUpperCase()));
   if(ls.indexOf('checks-warn')>=0)card.appendChild(el('span','tag warn','Check warning'));else if(ls.indexOf('checks-ok')>=0)card.appendChild(el('span','tag ok','Checks OK'));
-  var ia=el('a','tag','Issue #'+it.number+' ↗');ia.href=it.html_url;ia.target='_blank';ia.rel='noopener';card.appendChild(ia);
+  var ia=el('a','tag','Open on GitHub ↗');ia.title='Review card '+it.number;ia.href=it.html_url;ia.target='_blank';ia.rel='noopener';card.appendChild(ia);
   card.appendChild(el('h4','',stripKind(ttl)||ttl));
   var cap=p.cap,shown=stripKind(ttl)||ttl;
   if(cap&&cap.split('\n')[0].trim()===shown.trim())cap=cap.split('\n').slice(1).join('\n').trim();
@@ -1300,6 +1451,7 @@ function loadHealth(){
     var card=el('div','card');var row=el('div','row');row.appendChild(el('b','','Self-check'));row.appendChild(el('span','tag '+(c.level==='ok'?'ok':'warn'),c.level==='ok'?'Everything verified':'Needs a look'));card.appendChild(row);
     (c.checks||[]).forEach(function(r){var p=el('div','prob');p.appendChild(el('span','ic '+(r.ok?'ok':'bad'),r.ok?'✓':'!'));var d=el('div');d.appendChild(el('b','',r.name));d.appendChild(el('div','muted',r.text));p.appendChild(d);card.appendChild(p)});
     self.appendChild(card);$('k-health').textContent=c.level==='ok'?'OK':'Check'});
+  loadTrust();apBanner($('h-ap'));keyState();
   ceHealth(br);
   var BRH=BR.filter(function(b){return !b.soon});
   Promise.all([].concat(BRH.map(function(b){return Promise.all(stateFiles(b))}),
@@ -1331,14 +1483,14 @@ function loadJobs(host,now){
 
 /* ---------- Channels ---------- */
 function loadChannels(){
-  updateReviewCounts();
+  updateReviewCounts();loadBrands();
   var list=$('c-list');list.textContent='';list.appendChild(el('div','skel'));
   var an={};
   Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
    .then(function(){return jget(RAW+'data/daily/history.json')}).then(function(h){
      h=h||{};var days=Object.keys(h).sort(),now=h[days[days.length-1]]||{};list.textContent='';
      BR.forEach(function(b){
-       if(b.ce&&!(an[b.k]||{}).videos){list.appendChild(ceHomeCard(b));return;}
+       if(b.ce&&!(an[b.k]||{}).videos){var hc0=ceHomeCard(b);hc0.setAttribute('data-sys',b.k);list.appendChild(hc0);return;}
        var a=an[b.k]||{},vids=(a.videos||[]).filter(function(v){return (v.privacy||'public')==='public'}),tot=Array.isArray(a.videos)?vids.reduce(function(s,v){return s+(v.views||0)},0):null;
        var c=el('section','card chan');c.style.setProperty('--c',b.c);
        var h3=el('h3');var l=el('span');l.appendChild(el('span','dot'));l.appendChild(document.createTextNode(b.n));h3.appendChild(l);c.appendChild(h3);
@@ -1351,8 +1503,8 @@ function loadChannels(){
        var rows=el('div','plat');PL.forEach(function(p){var n=now[b.k+'/'+p[0]];var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','',n?nf(n.views):'n/a'));cell.appendChild(el('em','',n&&n.videos!=null?nf(n.videos)+' posts':''));rows.appendChild(cell)});
        if(b.soon)c.appendChild(el('p','muted','Not set up yet: accounts do not exist yet.'));
        c.appendChild(el('p','lab','Today on each platform'));c.appendChild(rows);
-       foldTop(c);list.appendChild(c)});
-     applyReviewCounts();cache.channels=1}).catch(function(){list.textContent='';list.appendChild(el('p','msg','Could not load channel numbers. Tap Refresh.'))});
+       foldTop(c);c.setAttribute('data-sys',b.k);list.appendChild(c)});
+     applyReviewCounts();applySys();cache.channels=1}).catch(function(){list.textContent='';list.appendChild(el('p','msg','Could not load channel numbers. Tap Refresh.'))});
   jget(RAW+'data/growth/scoreboard.json').then(function(c){
     var box=$('c-growth');box.textContent='';
     if(!c||!c.brands){box.appendChild(el('p','lab','Growth scoreboard'));box.appendChild(el('p','muted','Not ready yet (needs a few days of numbers).'));return}
@@ -1511,6 +1663,10 @@ function renderScanner(host,d){
   var sm=(d&&d.summary)||{};tile(String(sm.alarms==null?'–':sm.alarms),'Alarms today');
   tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
   host.appendChild(tiles);
+  host.appendChild(el('p','sc-rule','Above: Scanner V2 status. V2 finds the alarms; V3 grades them (Early, Strong, Check, Weak).'));
+  var lg0=el('details','card sc-legend');lg0.appendChild(el('summary','','What the words mean'));
+  [['Early','quiet stock waking up, graded before the run. Rings. Look at these first.'],['Strong','late confirm: the stock already ran. Rings. A quick +10%, do not hold.'],['Check','weaker than Strong. Read the tags before you act.'],['Weak','the weakest grade. Usually a skip.'],['Heads-up','step 1: early sign, not confirmed. Soft ring. Get ready.'],['Alarm','step 2: money and price confirm the move. Loud ring.'],['Fits rule','the alarm matches the test rule being measured.']].forEach(function(p){var q=el('p','');q.appendChild(el('b','',p[0]+': '));q.appendChild(document.createTextNode(p[1]));lg0.appendChild(q)});
+  lg0.appendChild(el('p','sc-rule','Better odds, not a sure thing. Always set your stop.'));host.appendChild(lg0);
   // 2026-12-17 owner: "The Mac is already awake. Why the last update 116 minutes ago?" He was right. The tile
   // used to blame the Mac, but a stale feed usually means the free notification service hit its shared daily
   // limit, not that the Mac stopped. Measured that day: V2 alone sent 210 messages and flagged itself blocked.
@@ -1694,7 +1850,7 @@ function renderTrades(host){
 
 /* ---------- Start ---------- */
 $('sub').textContent=hello();
-var start=(location.hash||'#home').slice(1);if(['home','review','health','channels','scanner'].indexOf(start)<0)start='home';
+var start=(location.hash||'#home').slice(1);if(start==='more'||start==='status')start='health';if(['home','review','health','channels','scanner'].indexOf(start)<0)start='home';
 setTab(start);
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   var hadController=!!navigator.serviceWorker.controller;

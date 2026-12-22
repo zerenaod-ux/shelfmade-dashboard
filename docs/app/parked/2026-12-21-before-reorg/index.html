@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c1222">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Engine">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Studio</title>
+<style>
+:root{--bg:#f3f1ea;--card:#fff;--ink:#17261f;--mut:#677970;--line:#e3e6dd;--forest:#183c32;--gold:#b8963f;--ok:#1f8a4c;--okbg:#e4f4ea;--warn:#a5670a;--warnbg:#fff0d0;--bad:#b3261e;--badbg:#fde7e4;--sh:#2f7d5f;--ml:#6a55c9;--dd:#d9772b;--hi:#2a7fb8;--gt:#c9a227;--ed:#2fb36b;--shadow:0 1px 2px #0001,0 8px 24px -12px #0002}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1714;--card:#16221d;--ink:#e9f0ec;--mut:#8fa399;--line:#24342d;--forest:#0b1713;--gold:#d2b15d;--okbg:#133a24;--warnbg:#3a2c0b;--badbg:#401a17;--ok:#5ed18d;--warn:#f0b24d;--bad:#ff8a80;--sh:#52c49b;--ml:#a695ff;--dd:#ffa05a;--hi:#6cb6f0;--gt:#f2cc4d;--ed:#5fe39a;--shadow:0 1px 2px #0006}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:6;background:var(--forest);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 14px;box-shadow:0 10px 24px -14px #000a}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:680px;margin:0 auto}
+.brand{font:700 21px Georgia,serif;letter-spacing:-.3px;line-height:1}.brand i{color:#d6b96d;font-style:normal}
+.acts{display:flex;gap:8px}
+.ibtn{appearance:none;border:0;width:42px;height:42px;border-radius:50%;background:#ffffff1f;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ibtn:active{background:#ffffff33}
+.ibtn.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}
+.ttl{max-width:680px;margin:14px auto 0;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:28px;letter-spacing:-.6px;line-height:1.1}
+.sub{margin:0;color:#c9ddd3;font-size:13px;font-weight:500;white-space:nowrap}
+main{max-width:1040px;margin:0 auto;padding:14px 14px calc(104px + env(safe-area-inset-bottom))}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.lab{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 10px;box-shadow:var(--shadow);text-align:left}
+.tile b{display:block;font-size:24px;letter-spacing:-.5px}.tile span{font-size:12px;color:var(--mut);font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--mut);margin-left:6px;vertical-align:middle}
+.pill.up,.tag.ok,.ic.ok{background:var(--okbg);color:var(--ok)}
+.pill.dn,.tag.bad{background:var(--badbg);color:var(--bad)}
+.tag.warn,.ic.bad{background:var(--warnbg);color:var(--warn)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--mut);margin:0 6px 4px 0}
+.chan{border-left:6px solid var(--c)}
+.chan h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;margin-right:8px}
+.plat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.plat div{background:var(--bg);border-radius:12px;padding:9px 10px}
+.plat small{display:block;color:var(--mut);font-size:11px;font-weight:600}
+.plat b{font-size:17px}.plat em{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+.muted{font-size:13px;color:var(--mut);margin:8px 0 0}
+.muted b{color:var(--ink)}
+.rv{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.rv:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.rv video{width:100%;max-height:52vh;border-radius:14px;background:#000;display:block;margin-bottom:10px}
+.rv h4{margin:8px 0 6px;font-size:17px;line-height:1.3}
+.cap{white-space:pre-wrap;font-size:14px;color:var(--ink);opacity:.9;margin:6px 0}
+details{margin:8px 0;font-size:14px;color:var(--mut)}details pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.4 ui-monospace,Menlo,monospace}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btns button{min-height:54px;border-radius:15px;border:2px solid var(--line);font:700 17px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--ink);cursor:pointer}
+.btns .go{background:var(--ok);border-color:var(--ok);color:#fff}
+.btns .arm{outline:3px solid var(--gold)}
+.btns button:disabled{opacity:.45}
+.btnline{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:600 14px -apple-system,system-ui,sans-serif;cursor:pointer;margin-top:8px}
+.btnline.pri{background:var(--forest);border-color:var(--forest);color:#fff}
+.prob{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.prob:first-of-type{border-top:0}
+.ic{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.job{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.job:first-of-type{border-top:0}
+.job{text-decoration:none;color:var(--ink)}.job:active{opacity:.6}
+.job span:last-child{color:var(--mut);white-space:nowrap}.job span.bad{color:var(--bad);font-weight:700}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.chip{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.vid{text-decoration:none;color:var(--ink)}a.tag{text-decoration:none;color:var(--ink)}
+.bcard{cursor:pointer}.bcard:active{transform:scale(.99)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.vid{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.vid:first-of-type{border-top:0}.vid span:last-child{color:var(--mut);white-space:nowrap}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:16px 8px}
+.msg{color:var(--mut);text-align:center;padding:18px}
+.skel{height:84px;border-radius:20px;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sk 1.2s infinite;margin:12px 0}
+@keyframes sk{to{background-position:-200% 0}}
+.banner{border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px;border:2px solid var(--c,#888)}
+.banner b{display:block;margin-bottom:4px}
+.install{display:none;background:var(--warnbg);color:var(--warn);border-radius:14px;padding:11px 14px;font-size:13px;margin:12px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{appearance:none;border:0;background:none;color:var(--mut);font:600 11px -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 10px;border-radius:12px;cursor:pointer;position:relative;min-width:72px}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--forest)}
+@media (prefers-color-scheme:dark){nav button.on{color:var(--ok)}}
+nav .cnt{position:absolute;top:0;right:12px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px;min-width:18px;text-align:center}
+.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .panel{background:var(--card);color:var(--ink);width:100%;max-width:680px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:20px}
+.sheet input{width:100%;font:15px ui-monospace,Menlo,monospace;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
+.sheet a{display:block;color:var(--ink);text-decoration:none;padding:12px 0;border-top:1px solid var(--line);font-weight:600}
+.sheet a span{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+
+.pub-head{margin:16px 0 6px;font-size:20px;letter-spacing:-.4px}
+.pub-meta{font-size:12px;color:var(--mut);line-height:1.5;margin:6px 0 16px}
+.pub-platform{border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden;background:var(--bg)}
+.pub-platform>h4{margin:0;padding:14px 16px 8px;font-size:17px}
+.pub-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 12px 14px}
+.pub-counts>div{text-align:center;min-width:0}.pub-counts b{display:block;font-size:23px;line-height:1.3}.pub-counts small{display:block;font-size:11px;color:var(--mut);overflow-wrap:anywhere}
+.pub-platform details{border-top:1px solid var(--line)}.pub-platform summary{padding:12px 16px;cursor:pointer;font-weight:650;font-size:13px}
+.pub-entry{padding:13px 16px;border-top:1px solid var(--line);min-width:0}.pub-entry strong{display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere;margin:6px 0}.pub-entry p{margin:5px 0;font-size:12px;color:var(--mut)}
+.pub-pill{display:inline-block;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:750;background:var(--line);color:var(--ink)}
+.pub-pill.published{background:#d9f1e7;color:#165b40}.pub-pill.scheduled,.pub-pill.sending{background:#dcecfb;color:#215779}.pub-pill.ready{background:#fff0cd;color:#795214}.pub-pill.failed{background:#fde1df;color:#94352d}
+.pub-entry a{display:inline-block;margin:6px 12px 0 0;font-size:12px;color:var(--hi);font-weight:650}
+.pub-notice{padding:10px 12px;border-radius:12px;background:var(--bg);font-size:13px;line-height:1.5;margin:12px 0}
+.pub-update{max-width:680px;margin:8px auto;padding:10px 14px;border-radius:12px;background:var(--card);color:var(--ink);font-size:13px;display:none}.pub-update button{margin-left:8px;cursor:pointer}
+
+#h-chans{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}.home-ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.home-ops button{min-height:44px;margin:0}.home-queue{font-size:12px;color:var(--mut);margin:9px 0}.bcard .plat>div{min-width:0}.bcard .plat b{font-size:15px}.job span:first-child,.vid span:first-child{min-width:0;overflow-wrap:anywhere}.job{flex-wrap:wrap}.home-head{font-size:12px;color:var(--mut);margin:8px 0}
+@media(min-width:900px){#h-chans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.eri-ep{border-top:1px solid var(--line);padding:12px 0 4px}.eri-t{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.eri-t b{font-size:18px}.eri-line{border-bottom:1px solid var(--line);padding:12px 2px}.eri-lh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.eri-ti{font-size:22px;line-height:1.45;margin:6px 0 2px;font-weight:600}
+
+/* ===== Studio control-room theme (2026-11-22): dark glass, one colour per system ===== */
+:root{color-scheme:dark;
+--bg:#080b14;--card:#111829;--card-solid:#111829;--ink:#eef1fa;--mut:#8f9ab5;--line:#ffffff17;--forest:#0c1222;--gold:#f3c969;
+--ok:#4ade9a;--okbg:#4ade9a22;--warn:#f5b94e;--warnbg:#f5b94e22;--bad:#ff7a70;--badbg:#ff7a7022;
+--sh:#2fe0b0;--ml:#a487ff;--dd:#ff9150;--hi:#3cc8ff;--gt:#f2cc4d;--ed:#5fe39a;
+--rad:22px;--shadow:0 18px 40px -22px #000c,0 1px 0 #ffffff0d inset;
+--head:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#080b14;--card:#111829;--ink:#eef1fa;--mut:#8f9ab5;--line:#ffffff17;--forest:#0c1222;--shadow:0 18px 40px -22px #000c,0 1px 0 #ffffff0d inset}}
+html{background:#080b14}
+body{background:radial-gradient(120% 60% at 15% -5%,#2b1f5c55,transparent 60%),radial-gradient(90% 50% at 100% 8%,#0b6b7a40,transparent 62%),#080b14;background-attachment:fixed;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:.005em}
+header{background:linear-gradient(180deg,#0c1222f2,#0c1222b8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;box-shadow:none;padding-bottom:12px}
+.brand{font:800 22px var(--head);letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";width:26px;height:26px;border-radius:9px;background:conic-gradient(from 210deg,var(--sh),var(--hi),var(--ml),var(--dd),var(--sh));box-shadow:0 0 18px -2px #7f8cff88;display:inline-block}
+.brand i{color:var(--gold)}
+.ibtn{background:#ffffff12;border:1px solid #ffffff14}
+h1{font:800 30px/1.05 var(--head);letter-spacing:-.8px}
+.sub{color:var(--mut);font-size:12.5px}
+main{padding-top:10px}
+.card{background:linear-gradient(180deg,#ffffff0b,#ffffff04),var(--card-solid);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow)}
+.lab{color:var(--mut);letter-spacing:1.2px}
+.big{font-family:var(--head);font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+/* top tiles: the three headline numbers */
+.tiles{gap:9px}
+.tile{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#ffffff10,#ffffff04),var(--card-solid);padding:13px 12px 12px}
+.tile:nth-child(1){--t:var(--dd)}.tile:nth-child(2){--t:var(--hi)}.tile:nth-child(3){--t:var(--sh)}
+.tile:before{content:"";position:absolute;inset:auto -20% -60% auto;width:90px;height:90px;border-radius:50%;background:var(--t);opacity:.22;filter:blur(22px)}
+.tile b{font:800 26px var(--head);letter-spacing:-.8px;color:var(--t);position:relative}
+.tile span{position:relative;color:var(--mut)}
+/* one card per system, each with its own colour */
+.chan{--c2:color-mix(in srgb,var(--c) 55%,#ffffff);position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-left:1px solid color-mix(in srgb,var(--c) 38%,transparent);background:radial-gradient(120% 80% at 0% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 62%),linear-gradient(180deg,#ffffff08,#ffffff02),var(--card-solid);box-shadow:0 22px 44px -26px color-mix(in srgb,var(--c) 65%,#000),0 1px 0 #ffffff10 inset;padding:18px 16px 16px}
+.chan:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c),var(--c2),transparent)}
+.chan h3{font:800 20px var(--head);letter-spacing:-.4px;margin-bottom:10px}
+.dot{width:12px;height:12px;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent),0 0 16px var(--c)}
+.chan .big{font-size:40px;background:linear-gradient(180deg,#fff,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chan .pill{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c2)}
+.plat{gap:7px}
+.plat div{background:#ffffff0a;border:1px solid #ffffff10;border-radius:14px}
+.chan .plat div{background:color-mix(in srgb,var(--c) 9%,#ffffff05);border-color:color-mix(in srgb,var(--c) 22%,transparent)}
+.plat small{color:var(--mut)}.plat b{font-family:var(--head)}
+.home-queue{display:inline-block;font-weight:700;color:var(--c2);background:color-mix(in srgb,var(--c) 14%,transparent);padding:5px 11px;border-radius:99px;margin:10px 0 2px}
+.home-head{color:var(--mut)}
+.home-ops{gap:8px}
+.btnline{background:#ffffff0d;border:1px solid #ffffff1c;color:var(--ink);border-radius:14px;font-family:var(--head);font-weight:700;transition:transform .15s,background .15s}
+.btnline:active{transform:scale(.97)}
+.btnline.pri{background:linear-gradient(135deg,#6c63ff,#2fb6e8);border-color:transparent;color:#fff;box-shadow:0 10px 24px -12px #4f7dff}
+.chan .btnline.pri{background:linear-gradient(135deg,var(--c),var(--c2));color:#07101a;box-shadow:0 10px 26px -12px var(--c)}
+.chip{background:#ffffff0d;border-color:#ffffff1a;color:var(--ink)}
+/* review buttons */
+.btns button{background:#ffffff0d;border:1px solid #ffffff1c;color:var(--ink);border-radius:16px;font-family:var(--head)}
+.btns .go{background:linear-gradient(135deg,#27c27d,#2fe0b0);border-color:transparent;color:#05140e;box-shadow:0 12px 26px -14px #2fe0b0}
+.rv video{border-radius:18px;box-shadow:0 20px 40px -24px #000}
+.rv{border-top-color:var(--line)}
+.tag,.pub-pill{background:#ffffff12;color:var(--ink)}
+.pub-pill.published{background:#4ade9a24;color:#7ef0b8}.pub-pill.scheduled,.pub-pill.sending{background:#3cc8ff22;color:#8bdcff}.pub-pill.ready{background:#f5b94e22;color:#f8cf85}.pub-pill.failed{background:#ff7a7022;color:#ff9f97}
+.pub-platform{background:#ffffff06;border-color:var(--line);border-radius:20px}
+.pub-notice{background:#ffffff08}.pub-update{background:#161e33}
+.plat div,.pub-platform{backdrop-filter:none}
+.job,.vid,.prob,.pub-entry,.pub-platform details{border-top-color:var(--line)}
+.bar{background:#ffffff14}.bar i{background:linear-gradient(90deg,var(--sh),var(--hi))}
+.skel{background:linear-gradient(90deg,#ffffff08,#ffffff14,#ffffff08);background-size:200% 100%;border-radius:22px}
+.banner{background:#ffffff08;border-radius:18px}
+.install{background:#f5b94e22;color:var(--warn)}
+.note,.msg{color:var(--mut)}
+/* floating pill navigation */
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid #ffffff1f;border-radius:26px;background:#0e1527d9;box-shadow:0 20px 50px -18px #000,0 0 0 1px #00000040;padding:7px 8px;max-width:560px;margin:0 auto}
+nav button{border-radius:20px;min-width:0;flex:1;padding:7px 6px;color:var(--mut);transition:color .2s,background .2s}
+nav button.on{color:#fff;background:linear-gradient(135deg,#6c63ff55,#2fb6e855);box-shadow:inset 0 0 0 1px #ffffff22}
+@media (prefers-color-scheme:dark){nav button.on{color:#fff}}
+nav .cnt{top:2px;right:16px;box-shadow:0 0 0 2px #0e1527}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+/* sheets */
+.sheet{background:#04060cb0;backdrop-filter:blur(6px)}
+.sheet .panel,#queue-sheet .card{background:linear-gradient(180deg,#ffffff0a,#ffffff03),#101728;border:1px solid #ffffff1a}
+.sheet h2{font:800 22px var(--head)}
+.sheet input{background:#ffffff0a;border-color:#ffffff1c;color:var(--ink)}
+.sheet a{border-top-color:var(--line)}
+#queue-sheet a{color:var(--ink);text-decoration:none;font-weight:600}
+#queue-sheet .row{align-items:flex-start}
+.home-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-ops .btnline{margin:0;padding:10px 8px;font-size:14px;min-height:46px}
+.home-ops .btnline.pri{grid-column:1/-1}
+.chan>h3:not(:has(.dot)):before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent),0 0 16px var(--c);margin-right:10px;display:inline-block}
+.chan>h3:not(:has(.dot)){justify-content:flex-start}
+.btns.seg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}.btns.seg button{min-height:46px;font-size:15px;border-radius:99px}
+.chan details.bn-fold{margin-top:12px;background:#ffffff08;border-radius:14px;padding:10px 12px}
+/* focus + motion */
+button:focus-visible,a:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){.tiles{max-width:680px}}
+
+/* ===== System worlds: each system gets its own full-screen colour world ===== */
+body{--acc:#8f9bff;--acc2:#4fd0ff;--base:#080b14;--glow1:#2b1f5c66;--glow2:#0b6b7a44;transition:background .4s}
+body{background:radial-gradient(120% 55% at 12% -5%,var(--glow1),transparent 62%),radial-gradient(90% 50% at 100% 12%,var(--glow2),transparent 64%),var(--base)!important;background-attachment:fixed!important}
+body[data-sys=shelfmade]{--acc:#2fe0b0;--acc2:#8bf0d6;--base:#04110e;--glow1:#12a37866;--glow2:#0a5a4a66}
+body[data-sys=mindlore]{--acc:#a487ff;--acc2:#d0c1ff;--base:#0a0720;--glow1:#6a3fe066;--glow2:#2b1a7a66}
+body[data-sys=doodles]{--acc:#ff9150;--acc2:#ffc39a;--base:#160905;--glow1:#ff6a2a55;--glow2:#a8265a55}
+body[data-sys=howitticks]{--acc:#3cc8ff;--acc2:#9fe5ff;--base:#03111a;--glow1:#1596e066;--glow2:#0b4f9a66}
+body[data-sys=gearytown]{--acc:#f2cc4d;--acc2:#ffe79a;--base:#141004;--glow1:#e0b02a66;--glow2:#9a6b0b66}
+body[data-sys=eridoodles]{--acc:#5fe39a;--acc2:#b8f5d2;--base:#04140b;--glow1:#2fb36b66;--glow2:#1d6b8a55}
+body[data-sys]:not([data-sys=all]) header{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 20%,#0a0f1c),#0a0f1ccc)}
+body[data-sys]:not([data-sys=all]) nav button.on{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc2) 25%,transparent))}
+body[data-sys]:not([data-sys=all]) .tile b{color:var(--acc)}
+body[data-sys]:not([data-sys=all]) .btnline.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#07101a}
+/* system switcher: four coloured doors */
+#sys-switch{display:flex;gap:9px;overflow-x:auto;margin:14px -14px 4px;padding:4px 14px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+#sys-switch::-webkit-scrollbar{display:none}
+#sys-switch button{flex:0 0 auto;scroll-snap-align:start;appearance:none;border:1px solid #ffffff1c;background:#ffffff0c;color:var(--ink);font:700 14px var(--head);padding:11px 16px;border-radius:99px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:transform .15s}
+#sys-switch button i{width:10px;height:10px;border-radius:50%;background:#aab;display:inline-block}
+#sys-switch button[data-sys=shelfmade] i{background:#2fe0b0;box-shadow:0 0 12px #2fe0b0}
+#sys-switch button[data-sys=mindlore] i{background:#a487ff;box-shadow:0 0 12px #a487ff}
+#sys-switch button[data-sys=doodles] i{background:#ff9150;box-shadow:0 0 12px #ff9150}
+#sys-switch button[data-sys=howitticks] i{background:#3cc8ff;box-shadow:0 0 12px #3cc8ff}
+#sys-switch button[data-sys=gearytown] i{background:#f2cc4d;box-shadow:0 0 12px #f2cc4d}
+#sys-switch button[data-sys=eridoodles] i{background:#5fe39a;box-shadow:0 0 12px #5fe39a}
+#sys-switch button[data-sys=all] i{background:conic-gradient(#2fe0b0,#3cc8ff,#a487ff,#ff9150,#f2cc4d,#2fe0b0)}
+#sys-switch button.on{color:#06101a;border-color:transparent;transform:scale(1.03)}
+#sys-switch button[data-sys=all].on{background:linear-gradient(135deg,#fff,#cfd6ff)}
+#sys-switch button[data-sys=shelfmade].on{background:linear-gradient(135deg,#2fe0b0,#8bf0d6)}
+#sys-switch button[data-sys=mindlore].on{background:linear-gradient(135deg,#a487ff,#d0c1ff)}
+#sys-switch button[data-sys=doodles].on{background:linear-gradient(135deg,#ff9150,#ffc39a)}
+#sys-switch button[data-sys=howitticks].on{background:linear-gradient(135deg,#3cc8ff,#9fe5ff)}
+#sys-switch button[data-sys=gearytown].on{background:linear-gradient(135deg,#f2cc4d,#ffe79a)}
+#sys-switch button.on i{box-shadow:none;background:#06101a!important}
+/* one system at a time when a system is chosen */
+body[data-sys=shelfmade] #h-chans>[data-sys]:not([data-sys=shelfmade]),body[data-sys=mindlore] #h-chans>[data-sys]:not([data-sys=mindlore]),body[data-sys=doodles] #h-chans>[data-sys]:not([data-sys=doodles]),body[data-sys=howitticks] #h-chans>[data-sys]:not([data-sys=howitticks]),body[data-sys=gearytown] #h-chans>[data-sys]:not([data-sys=gearytown]),body[data-sys=eridoodles] #h-chans>[data-sys]:not([data-sys=eridoodles]){display:none}
+body:not([data-sys=all]) .tiles,body:not([data-sys=all]) #t-home>button.btnline.pri[data-go=health]{display:none}
+/* the system card as a poster */
+.qstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.qstats .q{background:color-mix(in srgb,var(--c) 12%,#ffffff05);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:16px;padding:12px 10px}
+.qstats b{display:block;font:800 26px var(--head);letter-spacing:-.8px;color:var(--c2,#fff);line-height:1}
+.qstats span{display:block;font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.25}
+.home-queue{display:none}
+.chan .plat>div{min-width:0}.chan .plat b{font-size:13.5px;overflow-wrap:normal;word-break:normal;line-height:1.25}
+body:not([data-sys=all]) #h-ap{display:none}
+body:not([data-sys=all]) .chan{padding:22px 18px 20px;border-radius:28px}
+body:not([data-sys=all]) .chan h3{font-size:26px}
+body:not([data-sys=all]) .chan .big{font-size:56px}
+body:not([data-sys=all]) .chan .plat b{font-size:19px}
+body:not([data-sys=all]) .chan:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 38%,transparent),transparent 68%);pointer-events:none}
+
+/* ===== Status tab layout ===== */
+#st-hero .hero{border-radius:26px;padding:22px 20px;margin:8px 0 12px;border:1px solid #ffffff1c;position:relative;overflow:hidden}
+#st-hero .hero.good{background:radial-gradient(120% 120% at 0% 0%,#2fe0b044,transparent 60%),#0f1a1c}
+#st-hero .hero.warn{background:radial-gradient(120% 120% at 0% 0%,#f5b94e44,transparent 60%),#1a1710}
+#st-hero .hero b{display:block;font:800 34px var(--head);letter-spacing:-1px}
+#st-hero .hero.good b{color:#6df0c0}#st-hero .hero.warn b{color:#ffcf7a}
+#st-hero .hero span{display:block;color:var(--mut);margin-top:6px;font-size:14px}
+#st-sub{display:flex;gap:6px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:99px;padding:5px;margin:4px 0 14px;position:sticky;top:104px;z-index:4;backdrop-filter:blur(12px)}
+#st-sub button{flex:1;appearance:none;border:0;background:none;color:var(--mut);font:700 13.5px var(--head);padding:10px 4px;border-radius:99px;cursor:pointer}
+#st-sub button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101a}
+#t-health [data-pane]{display:none}
+#t-health[data-pane-on=overview] [data-pane=overview],#t-health[data-pane-on=posts] [data-pane=posts],#t-health[data-pane-on=checks] [data-pane=checks],#t-health[data-pane-on=jobs] [data-pane=jobs]{display:block}
+#x-brands>.stsys{border-color:color-mix(in srgb,var(--c) 40%,transparent);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),#101728}
+#x-brands>.stsys>div:first-child,#x-brands>.stsys h3,#x-brands>.stsys h4{font-family:var(--head)}
+#x-brands>.stsys b{font-family:var(--head);color:var(--c)}
+details.bn-fold>summary,details.ok-fold>summary,#x-brands details>summary{cursor:pointer;font-weight:700;list-style:none;padding:2px 0}
+details.bn-fold>summary:after,details.ok-fold>summary:after{content:" ▾";color:var(--mut)}
+.banner.ready{border-width:1px}
+.banner{background:#ffffff08;padding:14px 16px}
+details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin:8px 0}
+.stsys .pub-platform{background:#ffffff08}
+#x-brands .pub-counts b{font-family:var(--head);color:var(--c)}
+#x-brands .pub-platform{margin:10px 0}
+#x-brands>.stsys[data-hit] .row b{font:800 18px var(--head)}
+#x-brands>.stsys[data-hit] .qstats{margin:12px 0 6px}
+#x-brands>.stsys .btnline.pri{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));color:#07101a}
+@media(min-width:900px){#st-sub{top:112px}}
+.sc-h{font-size:15px;font-weight:800;letter-spacing:.2px;margin:18px 4px 6px}
+.sc-rule{font-size:13px;color:var(--mut);margin:0 4px 6px;line-height:1.4}
+.sc-card{padding:14px 16px}.sc-fit{border-color:var(--ok)!important;box-shadow:0 0 0 1px var(--ok) inset}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline}.sc-sym{font-size:22px;letter-spacing:.3px}.sc-px{font-size:20px}
+.sc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sc-tag{font-size:11px;font-weight:800;letter-spacing:.4px;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.sc-ok{color:var(--ok);border-color:var(--ok)}
+.hu-card{border-left:4px solid var(--line);padding-top:12px}.hu-card-good{border-left-color:var(--ok);background:linear-gradient(180deg,rgba(52,199,89,.08),transparent 60%)}
+.hu-head{display:flex;align-items:center;gap:8px;font-size:15px}.hu-head .chip{margin-left:auto}.hu-count{background:var(--ok);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}.hu-count-mut{background:var(--line);color:var(--ink)}
+.hu-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.hu-row:first-of-type{border-top:0}.hu-l{display:flex;flex-direction:column;min-width:64px}.hu-sym{font-size:17px;letter-spacing:.3px}.hu-px{font-size:13px;color:var(--mut)}
+.hu-m{display:flex;flex-wrap:wrap;gap:5px;align-items:center;flex:1}.hu-t{font-size:12px;color:var(--mut);width:100%}.hu-good .hu-sym{color:var(--ok)}.hu-star{color:#b8860b;border-color:#d4a017}.sc-bad{color:var(--bad);border-color:var(--bad)}
+.sc-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 10px}.sc-grid>div{display:flex;flex-direction:column}
+.sc-k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.sc-v{font-size:14px;font-weight:700}
+.sc-on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+/* 2026-12-17 owner: "make the things I have to most focus on show at first look". Big, readable, top of the tab. */
+.fx-card{border:2px solid var(--ok);border-radius:20px;padding:14px;margin:12px 0;background:linear-gradient(180deg,rgba(52,199,89,.14),transparent 70%)}
+.fx-none{border:1px solid var(--line);background:none}
+.fx-ttl{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.fx-ttl b{font-size:13px;letter-spacing:.6px}
+.fx-big{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin:0 0 10px;box-shadow:var(--shadow);cursor:pointer}
+.fx-big:last-child{margin-bottom:0}
+
+/* 2026-12-17 top tier. Measured over Dec 15-17: a STRONG that also clears the day's earlier high by 5%+
+   held 90% of the time (22 alarms); the rest held 28% (25 alarms). Separated on all three days.
+   This is DISPLAY ONLY - it reads vs_hod, which the feed already carries as `hi`. No grade changes, no
+   scanner rule changes, so the Fri-Thu study stays clean. */
+.fx-big.fx-prime{border:2px solid var(--ok);background:linear-gradient(180deg,rgba(52,199,89,.22),transparent 72%)}
+.fx-tag.fx-prime-tag{background:var(--ok);color:#fff;font-weight:800}
+.fx-run{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(184,150,63,.16),transparent 70%)}
+.fx-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fx-sym{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.05}
+.fx-up{font-size:22px;font-weight:800;color:var(--ok)}
+.fx-when{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.fx-tag{display:inline-block;margin:8px 6px 0 0;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--okbg);color:var(--ok)}
+.fx-tag.fx-warn{background:var(--warnbg);color:var(--warn)}
+.fx-tag.fx-gold{background:rgba(184,150,63,.18);color:var(--gold)}
+.fx-why{margin:8px 0 0;font-size:14px;line-height:1.45}
+.fx-hint{margin:10px 0 0;font-size:12px;color:var(--mut)}
+
+.sc-flag{color:var(--warn);font-size:13px;margin:10px 0 0}.sc-act{display:flex;gap:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand" id="brand">Studio</div>
+    <div class="acts">
+      <button class="ibtn" id="rf" type="button" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
+      <button class="ibtn" id="setbtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="ttl"><h1 id="ttl">Home</h1><p class="sub" id="sub">Loading…</p></div>
+</header>
+
+<div class="pub-update" id="studio-update">A Studio update is available.<button type="button" id="studio-reload">Reload</button></div>
+<main>
+  <div class="install" id="install">Install it: tap Share, then <b>Add to Home Screen</b>. It opens like a real app.</div>
+
+  <!-- HOME -->
+  <section class="tab on" id="t-home">
+    <div id="h-needs" class="card" aria-live="polite"><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
+    <div id="h-trust" class="card"><p class="lab">Who decides each channel</p><p class="muted">Loading…</p></div>
+    <div id="h-goals" class="card"><p class="lab">How far to earning on YouTube</p><p class="muted">Loading…</p></div>
+    <div id="h-today"></div>
+    <div class="tiles">
+      <div class="tile"><b id="k-wait">–</b><span>Waiting for you</span></div>
+      <div class="tile"><b id="k-views">–</b><span>First 3 · reported views</span></div>
+      <div class="tile"><b id="k-health">–</b><span>Status</span></div>
+    </div>
+    <button class="btnline pri" data-go="health" type="button">Publishing status · YouTube, TikTok, Instagram ›</button>
+    <div id="h-ap"></div>
+    <div id="sys-switch" role="tablist" aria-label="Choose a system">
+      <button type="button" data-sys="all" class="on"><i></i>All</button>
+      <button type="button" data-sys="shelfmade"><i></i>ShelfMade</button>
+      <button type="button" data-sys="mindlore"><i></i>MindLore</button>
+      <button type="button" data-sys="doodles"><i></i>Doodles</button>
+      <button type="button" data-sys="howitticks"><i></i>How It Ticks</button>
+      <button type="button" data-sys="gearytown"><i></i>Geary Town</button>
+      <button type="button" data-sys="eridoodles"><i></i>Eri-Doodles</button>
+    </div>
+    <div id="h-chans"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div id="h-score" class="card"><p class="lab">First 24 hours</p><p class="muted">Loading…</p></div>
+    <div class="card"><p class="lab">Quick links</p>
+      <button class="btnline pri" data-go="review" type="button">Review and approve ›</button>
+      <button class="btnline" data-go="channels" type="button">Channel numbers ›</button>
+    </div>
+    <p class="note" id="home-note">Numbers are real data from YouTube and Buffer. n/a means the source does not give that number.</p>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="tab" id="t-review">
+    <div id="r-ap"></div>
+    <div id="r-key"></div>
+    <div id="r-list"><div class="skel"></div></div>
+  </section>
+
+  <!-- HEALTH -->
+  <section class="tab" id="t-health" data-pane-on="overview">
+    <div id="st-hero"></div>
+    <div id="st-sub" role="tablist"><button type="button" data-p="overview" class="on">Overview</button><button type="button" data-p="checks">Checks</button><button type="button" data-p="jobs">Jobs</button></div>
+    <div id="x-brands"></div>
+    <div id="x-pre"></div>
+    <div id="x-dep"></div>
+    <div id="x-self"></div>
+    <div class="card" id="x-jobs" data-pane="jobs"><p class="lab">Automatic jobs</p><div class="skel"></div></div>
+  </section>
+
+  <!-- SCANNER (Scanner V2, the fifth system, 2026-12-11) -->
+  <section class="tab" id="t-scanner">
+    <div id="sc-body"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section class="tab" id="t-channels">
+    <div id="c-list"><div class="skel"></div><div class="skel"></div></div>
+    <div class="card" id="c-growth"></div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button type="button" data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button type="button" data-tab="review"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Review<span class="cnt" id="n-wait" hidden>0</span></button>
+  <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Status</button>
+  <button type="button" data-tab="channels"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Channels</button>
+  <button type="button" data-tab="scanner"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/><path d="M3 21h18"/></svg>Scanner</button>
+</nav>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <h2>Settings</h2>
+    <p class="muted" id="key-state"></p>
+    <p class="lab" style="margin-top:14px">Key for the buttons</p>
+    <p class="muted">Your GitHub key needs access to both shelfmade-dashboard and content-engine, with Issues: Read and write. It stays on this phone only. Never share the key.</p>
+    <input id="key-in" type="password" placeholder="github_pat_…" autocomplete="off">
+    <div class="row"><button class="btnline pri" id="key-save" type="button">Save key</button><button class="btnline" id="key-forget" type="button">Forget key</button><button class="btnline" id="key-close" type="button">Close</button></div>
+    <p class="lab" style="margin-top:20px">Open on the computer or web</p>
+    <a href="https://zerenaod-ux.github.io/shelfmade-dashboard/review/" target="_blank" rel="noopener">Full review page<span>The same queue as this app, in a browser</span></a>
+    <a href="https://zerenaod-ux.github.io/shelfmade-dashboard/health/" target="_blank" rel="noopener">Health page<span>Plain health page</span></a>
+    <a href="https://github.com/zerenaod-ux/shelfmade-dashboard/issues/213" target="_blank" rel="noopener">Daily summary<span>One plain-words message a day</span></a>
+    <a href="https://github.com/zerenaod-ux/shelfmade-dashboard/actions" target="_blank" rel="noopener">Runs on GitHub<span>Every automatic job and its log</span></a>
+    <a href="https://github.com/zerenaod-ux/content-engine/actions/workflows/ce-autopilot.yml" target="_blank" rel="noopener">How It Ticks autopilot switch<span>Run workflow: on = good videos approve by themselves, off = you approve by hand</span></a>
+    <a href="https://github.com/zerenaod-ux/content-engine/actions/workflows/ce-posting-switch.yml" target="_blank" rel="noopener">How It Ticks posting switch<span>Tap Run workflow, choose on or off: starts or stops posting approved videos</span></a>
+    <a href="https://github.com/zerenaod-ux/shelfmade-dashboard/actions/workflows/autopilot.yml" target="_blank" rel="noopener">Autopilot switch<span>Turn the automatic approve/skip on or off</span></a>
+    <button class="btnline" id="sheet-close" type="button" style="width:100%;margin-top:16px">Done</button>
+  </div>
+</div>
+
+<script src="playback.js?v=20261117"></script>
+<script src="publishing.js?v=20261118-stages"></script>
+<script>
+(function(){
+'use strict';
+var REPO='zerenaod-ux/shelfmade-dashboard',RAW='https://raw.githubusercontent.com/'+REPO+'/master/',API='https://api.github.com/repos/'+REPO;
+var BR=[{k:'shelfmade',n:'ShelfMade',c:'var(--sh)',s:['state.json','state-shfull.json'],a:['approved.json','approved-shfull.json']},
+        {k:'mindlore',n:'MindLore',c:'var(--ml)',s:['state-mindlore.json','state-mlfull.json'],a:['approved-mindlore.json','approved-mlfull.json']},
+        {k:'doodles',n:'AnimationDoodles',c:'var(--dd)',s:['state-doodles.json','state-ddfull.json'],a:['approved-doodles.json','approved-ddfull.json']},
+        {k:'howitticks',n:'How It Ticks',c:'var(--hi)',s:[],a:[],ce:true},
+        {k:'gearytown',n:'Geary Town',c:'var(--gt)',s:[],a:[],soon:true},
+        {k:'eridoodles',n:'Eri-Doodles',c:'var(--ed)',s:[],a:[],soon:true}];   // 2026-12-15: Tigrinya cartoons (own private repo). Card data: ./eri/status.json; approve/skip on its review card. No channels yet: nothing posts.   // Kids channel (2026-12-14): YouTube only, live numbers in soonCard.   // Fourth independent channel; verified publishing is read from its own repository.
+var PL=[['youtube','YouTube'],['tiktok','TikTok'],['instagram','Instagram']];
+var CORE_JOBS={};['daily-shorts','full-video','mindlore-2d','mindlore-story-short','shelfmade-story-short','doodles','doodles-full','sm-scripts','ml-scripts','review-publish','review-decide','publisher','publisher-mindlore','publisher-doodles','yt-publish-shelfmade','yt-publish-mindlore','yt-publish-doodles','learn','analytics','social-stats','watchdog','first-comment','reply-helper'].forEach(function(name){CORE_JOBS[name]=name});
+var CE_JOBS={'scene-factory':'Daily video creation','how-it-ticks-factory':'Daily video creation','how-it-ticks-publisher':'Approved-video publisher','content-engine-review-folders':'Approve / Skip filing','Verify How It Ticks publishing status (read only)':'Publishing and views check','how-it-ticks-long':'Legacy long-video compilation','Original How It Ticks full video':'Original full-video generation','How It Ticks automatic recovery':'Automatic failure recovery','Recovery self-test':'Recovery verification','How It Ticks autopilot run':'Approval setting check','Cinematic system comparison (not posted)':'Experimental cinematic video','Deliver cinematic comparison to Studio Review':'Experimental video delivery','offline-regression-checks':'Engineering checks'};
+/* Name and links. Change BRAND_NAME in one place. Fill a channel link to show it. */
+var BRAND_NAME='Studio';
+var LINKS={shelfmade:{youtube:'https://www.youtube.com/@shelfmadedaily',tiktok:'https://www.tiktok.com/@shelfmade.daily',instagram:'https://www.instagram.com/shelfmade.daily/'},mindlore:{youtube:'https://www.youtube.com/@mindloredaily',tiktok:'https://www.tiktok.com/@mindlore.daily',instagram:'https://www.instagram.com/mindlore.daily_/reels/'},doodles:{youtube:'https://www.youtube.com/@AnimationDoodles-h8e',tiktok:'https://www.tiktok.com/@animationdoodleshq',instagram:'https://www.instagram.com/animationdoodleshq/'},howitticks:{youtube:'https://www.youtube.com/@HowItTicks-p2v',tiktok:'https://www.tiktok.com/@howitticks.official',instagram:'https://www.instagram.com/howitticks.co/'},gearytown:{youtube:'https://www.youtube.com/@GearyTown'}};
+var REPO_URL='https://github.com/zerenaod-ux/shelfmade-dashboard';
+var CE_API='https://api.github.com/repos/zerenaod-ux/content-engine';   // Content Engine lives in its own repo since 2026-11-13
+var CE_RAW='https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/';
+var $=function(i){return document.getElementById(i)};
+$('brand').innerHTML='';$('brand').appendChild(document.createTextNode(BRAND_NAME.split(' ')[0]+' '));var bi=el0('i',BRAND_NAME.split(' ').slice(1).join(' ')||'');$('brand').appendChild(bi);
+document.title=BRAND_NAME;
+function el0(t,x){var e=document.createElement(t);e.textContent=x;return e}
+var TOK='';try{TOK=localStorage.getItem('ghtok')||''}catch(e){}
+var cache={};
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function nf(n){return n==null?'n/a':Number(n).toLocaleString('en-US')}
+function ago(ms){var h=ms/36e5;return h<1?Math.max(1,Math.round(ms/6e4))+' min':h<48?(Math.round(h*10)/10)+' h':Math.round(h/24)+' days'}
+function hdr(){var h={'Accept':'application/vnd.github+json'};if(TOK)h.Authorization='Bearer '+TOK;return h}
+var pendingReads={};
+function jget(u){
+  if(pendingReads[u])return pendingReads[u];
+  pendingReads[u]=fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null}).then(function(data){delete pendingReads[u];return data});
+  return pendingReads[u];
+}
+function hello(){var h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
+function safeVideo(u){try{var p=new URL(u);return p.protocol==='https:'&&(p.hostname==='res.cloudinary.com'||p.hostname==='github.com'||p.hostname==='cdn.jsdelivr.net'||p.hostname==='zerenaod-ux.github.io'||p.hostname.endsWith('.githubusercontent.com'))}catch(e){return false}}
+function clean(b){return (b||'').replace(/<!--DATA[\s\S]*?DATA-->/g,'').replace(/\*\*/g,'').replace(/`/g,'').trim()}
+function parse(b){
+  var t=clean(b),v=(t.match(/https:\/\/[^\s)]+\.mp4/)||[])[0]||'',cap='',chk='';
+  var m=t.match(/Caption \(all platforms\):\s*([\s\S]*?)\s*Automatic checks:/);if(m)cap=m[1].trim();
+  var d=t.match(/Description:\s*([\s\S]*?)\s*---/);if(!cap&&d)cap=d[1].trim();
+  var ch=t.match(/Post text with chapters:\s*([\s\S]*?)\s*(Music:|---)/);if(!cap&&ch)cap=ch[1].trim();
+  var c=t.match(/Automatic checks:\s*([\s\S]*?)\s*(Music:|---|To publish|To schedule|$)/);if(c)chk=c[1].trim();
+  return {video:v,cap:cap,checks:chk}}
+function labels(it){return (it.labels||[]).map(function(l){return l.name})}
+function kindOf(t){return (t.match(/^(DOODLES FULL|DOODLES|ML|FULL|SHORT|MINDLORE)/i)||[''])[0]}
+function stripKind(t){return t.replace(/^Review\s*/i,'').replace(/^(DOODLES FULL|DOODLES|ML|FULL|SHORT|MINDLORE)\s*:?\s*/i,'')}
+
+function setTab(name){
+  document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+name)});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name)});
+  var titles={home:'Home',review:'Review',health:'Status',channels:'Channels',scanner:'Scanner V2'};$('ttl').textContent=titles[name];
+  window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+name)}catch(e){}
+  if(!cache[name]) loadTab(name);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'))}});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-go'))}});
+
+/* ---------- Settings sheet (key) ---------- */
+function keyState(){
+  $('key-state').textContent=TOK?'Key saved on this phone.':'No key yet. You can watch, but Approve and Skip need the key.';
+  var kr=$('r-key');kr.textContent='';
+  if(!TOK){var b=el('div','banner');b.style.setProperty('--c','var(--warn)');b.appendChild(el('b','','Add your key to press Approve or Skip'));b.appendChild(el('span','','Tap Settings (top right), then paste your key once.'));kr.appendChild(b)}
+}
+function openSheet(){keyState();$('sheet').classList.add('on');$('key-in').value=''}
+function closeSheet(){$('sheet').classList.remove('on')}
+$('setbtn').onclick=openSheet;$('sheet-close').onclick=closeSheet;$('key-close').onclick=closeSheet;
+$('sheet').onclick=function(e){if(e.target===$('sheet'))closeSheet()};
+$('key-save').onclick=function(){
+  var v=$('key-in').value.trim();
+  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){alert('That does not look like a GitHub key. It starts with github_pat_');return}
+  try{localStorage.setItem('ghtok',v)}catch(e){}
+  TOK=v;closeSheet();cache={};setTab(currentTab());
+};
+$('key-forget').onclick=function(){try{localStorage.removeItem('ghtok')}catch(e){}TOK='';closeSheet();cache={};setTab(currentTab())};
+function currentTab(){var s=document.querySelector('section.tab.on');return s?s.id.slice(2):'home'}
+
+/* ---------- Autopilot banner ---------- */
+function apBanner(host){
+  host.textContent='';
+  jget(RAW+'publish/autopilot.json').then(function(c){
+    c=c||{on:false};
+    var b=el('div','banner');b.style.setProperty('--c',c.on?'#2a9d4b':'#888');
+    b.appendChild(el('b','',c.on?'ShelfMade, MindLore & Doodles: automatic review ON':'ShelfMade, MindLore & Doodles: manual review'));
+    b.appendChild(el('p','muted','How It Ticks has a separate review setting. See its Status card.'));
+    b.appendChild(el('span','muted',c.on?('Last pass '+(c.last_run||'-').replace('T',' ').slice(0,16)+' UTC'):'Turn it on before you go away (Settings › Autopilot switch).'));
+    host.appendChild(b)});
+}
+
+/* ---------- Home ---------- */
+/* Where each system's booking list and approved list live. How It Ticks reads its own repository. */
+/* 2026-12-18: Shorts booked straight on YouTube (not through Buffer) sit in their own file. Read here once, so Home, Status, the
+   video queue and the posting plan all count them. How It Ticks keeps bare tags there; the app uses tag/platform. */
+var DIRECT={shelfmade:1,mindlore:1,doodles:1,howitticks:1};
+function stateFiles(b){var l=b.ce?[jget(CE_RAW+'publish/state.json')]:b.s.map(function(f){return jget(RAW+'publish/'+f)});
+  if(DIRECT[b.k])l.push(jget(RAW+'data/'+b.k+'/yt-api-state.json').then(function(x){if(!x||!b.ce)return x;var d={};Object.keys(x.done||{}).forEach(function(k){d[k+'/youtube']=x.done[k]});return {done:d}}).catch(function(){return null}));
+  return l}
+function approvedFiles(b){
+  if(!b.ce)return b.a.map(function(f){return jget(RAW+'publish/'+f)});
+  return [jget(CE_RAW+'data/scenes/review/index.json').then(function(x){if(!x)return null;var it=[];
+    (x.items||[]).forEach(function(i){if(i&&i.folder==='saved'&&i.tag)PL.forEach(function(p){it.push({id:i.tag+'/'+p[0],title:i.title,url:i.video})})});return {items:it}})]}
+function brandCard(b,hist,an){
+  if(b.soon)return soonCard(b);
+  if(b.ce&&!Object.keys(hist).some(function(d){return hist[d]&&hist[d][b.k+'/youtube']}))return ceHomeCard(b);
+  var days=Object.keys(hist).sort(),now=hist[days[days.length-1]]||{},old=hist[days[days.length-2]]||{};
+  var c=el('section','card chan bcard');c.style.setProperty('--c',b.c);c.onclick=function(){setTab('channels')};
+  var tot=0,have=false,pos=0,rows=el('div','plat'),subs=null,subsD=null;
+  PL.forEach(function(p){var k=b.k+'/'+p[0],n=now[k],o=old[k],d=null;
+    if(n&&n.views!=null){have=true;tot+=n.views;if(o&&o.views!=null){d=n.views-o.views;if(d>=0)pos+=d}}
+    var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','',n?nf(n.views):'n/a'));
+    cell.appendChild(el('em','',d==null?'':(d<0?'list changed':(d>0?'+':'')+nf(d)+' today')));rows.appendChild(cell);
+    if(p[0]==='youtube'&&n&&n.subs!=null){subs=n.subs;if(o&&o.subs!=null)subsD=n.subs-o.subs}});
+  var h=el('h3');var l=el('span');l.appendChild(el('span','dot'));l.appendChild(document.createTextNode(b.n));h.appendChild(l);c.appendChild(h);
+  var big=el('div','row');big.appendChild(el('span','big',have?nf(tot):'n/a'));
+  var pl=el('span','pill',days.length>1&&have?(pos>0?'+'+nf(pos)+' today':'no change'):'');big.appendChild(pl);c.appendChild(big);
+  c.appendChild(el('p','muted','views reported by connected sources'+(subs!=null?' · '+nf(subs)+' YouTube subscribers'+(subsD!=null&&subsD>=0?' (+'+subsD+')':''):'')));
+  c.appendChild(rows);
+  addHomeActions(c,b);
+  loadNextBooking(c,b);
+  var vids=((an[b.k]||{}).videos||[]).filter(function(v){return v.privacy==='public'&&v.published&&(Date.now()-Date.parse(v.published))<7*864e5});
+  if(vids.length){vids.sort(function(x,y){return (y.views||0)-(x.views||0)});var v=vids[0];c.appendChild(el('p','muted','Best this week: “'+(v.title||'').slice(0,60)+'” ('+nf(v.views)+' views)'))}
+  return c}
+/* A system whose accounts do not exist yet: same card, every platform says so. */
+function soonCard(b){
+  var c=el('section','card chan bcard');c.style.setProperty('--c',b.c);
+  var h=el('h3');var l=el('span');l.appendChild(el('span','dot'));l.appendChild(document.createTextNode(b.n));h.appendChild(l);c.appendChild(h);
+  var big=el('div','row');big.appendChild(el('span','big','n/a'));big.appendChild(el('span','pill','not set up yet'));c.appendChild(big);
+  c.appendChild(el('p','muted','views reported by connected sources'));
+  var rows=el('div','plat');PL.forEach(function(p){var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','','Not set up yet'));cell.appendChild(el('em','',''));rows.appendChild(cell)});c.appendChild(rows);
+  var hd=el('p','home-head','No videos to review or book until the accounts exist.');c.appendChild(hd);
+  if(b.k==='eridoodles'){eriCard(c,big,rows,hd);return c}
+  if(b.k==='gearytown'){   // 2026-12-14: channel live (YouTube only, made for kids), own Buffer and Modal accounts
+    big.innerHTML='';big.appendChild(el('span','big','0'));big.appendChild(el('span','pill','YouTube only · made for kids'));
+    var cells=rows.children;cells[0].children[1].textContent='Connected';cells[0].children[2].textContent='@GearyTown';
+    for(var i=1;i<cells.length;i++){cells[i].children[1].textContent='Not used';cells[i].children[2].textContent='13+ apps'}
+    hd.textContent='Loading…';
+    var CE='https://raw.githubusercontent.com/zerenaod-ux/content-engine/main/';
+    Promise.all([jget(RAW+'data/analytics/gearytown.json'),jget(CE+'data/scenes/kids-queue.json'),jget(CE+'publish/state-kids.json'),jget(CE+'data/scenes/review/index.json'),jget(RAW+'kids_engine/status.json'),jget(RAW+'docs/app/status/morning.json')]).then(function(r){
+      var a=r[0]||{},q=(r[1]||{}).done||{},st=(r[2]||{}),idx=(r[3]||{}).items||[],ks=r[4]||{};
+      var vids=a.videos||[],views=vids.reduce(function(t,v){return t+(v.views||0)},0);
+      big.firstChild.textContent=views.toLocaleString();cells[0].children[1].textContent=(a.subscribers!=null?a.subscribers+' subs':'Connected');
+      var kidsTags={};Object.keys(q).forEach(function(k){if(q[k].tag)kidsTags[q[k].tag]=1});
+      var inReview=idx.filter(function(i){return kidsTags[i.tag]&&i.folder!=='saved'&&i.folder!=='delete'}).length+Object.keys(kidsTags).filter(function(t){return !idx.some(function(i){return i.tag===t})}).length;
+      var now=new Date().toISOString(),done=st.done||{},sched=0,posted=0;Object.keys(done).forEach(function(k){if(done[k].due>now)sched++;else posted++});
+      var fail=Object.keys(st.failed||{}).length;
+      // 2026-12-18: Geary posts through the YouTube API; the Buffer list above is retired and always said 0 scheduled
+      var gb=(((r[5]||{}).systems||[]).filter(function(x){return x.repo==='geary-town'})[0]||{}).booked;if(gb){sched=gb.filter(function(t){return Date.parse(t)>Date.now()}).length;posted=vids.length}
+      hd.textContent='Waiting for your review '+inReview+' · Scheduled '+sched+' · Posted '+posted+(fail?' · Needs retry '+fail:'')+
+        (ks.pilot?' · Latest: '+ks.pilot.title+' ('+ks.pilot.state+')':'')});
+  }
+  return c}
+
+
+/* Eri-Doodles (2026-12-15): Tigrinya cartoons with Andom the donkey and Teklai the goat kid. Its repo is private, so the
+   card reads ./eri/status.json (exported by the Eri-Doodles repo: python -m eri_doodles export) and the approve/skip
+   decision from the How It Ticks review folders. Episodes: script -> your recording -> video -> your review. No posting yet. */
+function eriCard(c,big,rows,hd){
+  big.innerHTML='';big.appendChild(el('span','big','…'));big.appendChild(el('span','pill','Tigrinya · no channels yet'));
+  c.querySelector('p.muted').textContent='episodes · posting is off until the channels exist';
+  var list=el('div','');c.appendChild(list);hd.textContent='Loading…';
+  Promise.all([jget('./eri/status.json?'+Date.now()),jget(CE_RAW+'data/scenes/review/index.json')]).then(function(r){
+    var st=r[0],idx=((r[1]||{}).items)||[];
+    if(!st||!st.episodes){hd.textContent='Eri-Doodles status is not available yet.';return}
+    var folder={};idx.forEach(function(i){if(i&&i.tag)folder[i.tag]=i.folder});
+    big.firstChild.textContent=String(st.episodes.length);
+    var wait=0,rev=0,ok=0;
+    st.episodes.forEach(function(e){
+      var d=e.delivered,f=d&&folder[d.tag],label=e.stage_label,cls='';
+      if(f==='saved'){label='Approved · not posted (no channels yet)';cls='ok';ok++}
+      else if(f==='delete'){label='Skipped · held'}
+      else if(d){label='Ready for your review';cls='warn';rev++}
+      else if(e.stage==='record'){label='Waiting for your recording';wait++}
+      var row=el('div','eri-ep');
+      var t=el('div','eri-t');t.appendChild(el('b','',e.title_ti));t.appendChild(el('span','muted',e.title_en+' · '+e.id));row.appendChild(t);
+      row.appendChild(el('span','tag'+(cls?' '+cls:''),label));
+      var bt=el('div','home-ops');
+      var sh=el('button','btnline','Recording sheet');sh.type='button';sh.onclick=function(ev){ev.stopPropagation();eriSheet(e,st)};bt.appendChild(sh);
+      if(d&&d.video){var w=el('button','btnline pri','Watch');w.type='button';w.onclick=function(ev){ev.stopPropagation();eriWatch(e.title_en,d.video)};bt.appendChild(w)}
+      if(d&&!f){var rv=el('button','btnline','Approve or skip ›');rv.type='button';rv.onclick=function(ev){ev.stopPropagation();setTab('review')};bt.appendChild(rv)}
+      row.appendChild(bt);list.appendChild(row)});
+    hd.textContent='Waiting for your recording '+wait+' · Ready for review '+rev+' · Approved '+ok+' · Updated '+st.updated;
+  })}
+function eriWatch(title,url){var ov=el('div','');ov.style.cssText='position:fixed;inset:0;z-index:120;background:#05080f;display:flex;flex-direction:column';
+  var bar=el('div','');bar.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 14px';var bk=el('button','btnline pri','‹ Back');bk.type='button';bk.onclick=function(){ov.remove()};bar.appendChild(bk);bar.appendChild(el('span','muted',title));ov.appendChild(bar);
+  var v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=true;v.playsInline=true;v.style.cssText='flex:1;min-height:0;max-width:100%;margin:0 auto 20px;border-radius:14px;background:#000';ov.appendChild(v);document.body.appendChild(ov)}
+function eriSheet(e,st){var ov=el('div','');ov.style.cssText='position:fixed;inset:0;z-index:120;background:var(--bg,#0e1714);overflow:auto;padding:14px 14px 40px';
+  var top=el('div','row');top.appendChild(el('h3','',e.title_ti+' · '+e.title_en));var x=el('button','btnline pri','Close');x.type='button';x.onclick=function(){ov.remove()};top.appendChild(x);ov.appendChild(top);
+  ov.appendChild(el('p','muted','Read in your normal voice. The system makes Andom deeper and Teklai younger. Use your phone voice memo app, say the lines in order with a 2 second pause, then send the file to Claude.'));
+  (st.cast||[]).forEach(function(k){ov.appendChild(el('p','muted',k.name+' ('+k.ti+'), '+k.animal+': '+k.voice))});
+  e.lines.forEach(function(l){var r=el('div','eri-line');var h=el('div','eri-lh');h.appendChild(el('b','',l.n+'. '+l.who));h.appendChild(el('span','muted',l.how));r.appendChild(h);r.appendChild(el('p','eri-ti',l.ti));r.appendChild(el('p','muted',l.en));ov.appendChild(r)});
+  document.body.appendChild(ov)}
+
+/* Video queue: what is waiting for review, booked to post, and approved but not booked yet, per system */
+function showQueue(b){
+  var old=document.getElementById('queue-sheet');if(old)old.remove();
+  var sheet=el('div','');sheet.id='queue-sheet';sheet.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center';
+  var box=el('div','card');box.style.cssText='width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;margin:0;padding:16px 16px 28px';
+  var top=el('div','row');top.appendChild(el('h3','',b.n+' · video queue'));var x=el('button','btnline','Close');x.type='button';x.onclick=function(){sheet.remove()};top.appendChild(x);box.appendChild(top);
+  var body=el('div','');body.appendChild(el('p','muted','Loading…'));box.appendChild(body);sheet.appendChild(box);sheet.onclick=function(e){if(e.target===sheet)sheet.remove()};document.body.appendChild(sheet);
+  function player(r){var ov=el('div','');ov.style.cssText='position:fixed;inset:0;z-index:120;background:#05080f;display:flex;flex-direction:column';var bar=el('div','');bar.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 14px';var bk=el('button','btnline pri','‹ Back to list');bk.type='button';bk.onclick=function(){ov.remove()};bar.appendChild(bk);var t=el('span','muted',r[0]);t.style.cssText='flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';bar.appendChild(t);ov.appendChild(bar);var st=el('div','');st.style.cssText='flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px 20px;min-height:0';var v=document.createElement('video');v.src=r[3];v.controls=true;v.autoplay=true;v.playsInline=true;v.style.cssText='max-width:100%;max-height:100%;border-radius:14px;background:#000';var fb=function(){st.textContent='';var m=el('div','');m.style.textAlign='center';m.appendChild(el('p','muted','This video opens in your browser.'));var a=el('a','btnline pri','Open video ↗');a.href=r[3];a.target='_blank';a.rel='noopener';m.appendChild(a);st.appendChild(m)};v.onerror=fb;st.appendChild(v);ov.appendChild(st);document.body.appendChild(ov);history.pushState({q:1},'');var pop=function(){ov.remove();window.removeEventListener('popstate',pop)};window.addEventListener('popstate',pop)}
+  var PCOL={YouTube:'#ff4d4d',TikTok:'#25f4ee',Instagram:'#ff7ac6'};
+  function section(title,rows,empty){body.appendChild(el('p','lab',title));if(!rows.length){body.appendChild(el('p','muted',empty));return}rows.slice(0,40).forEach(function(r){var parts=r[0].split(' · ');var pf=parts.length>1?parts.pop():'';var ttl=parts.join(' · ');var d=el('button','');d.type='button';d.style.cssText='display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:inherit;font:inherit;cursor:pointer';var pl=el('span','','▶');pl.style.cssText='flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acc,#4da3ff);color:#06101e;font-size:16px;box-shadow:0 0 14px var(--acc,#4da3ff)';if(!r[3]){pl.textContent='•';pl.style.opacity='.4';pl.style.boxShadow='none'}var tx=el('span','');tx.style.cssText='flex:1;min-width:0;display:flex;flex-direction:column;gap:3px';var tt=el('span','',ttl);tt.style.cssText='font-weight:600;line-height:1.25';var meta=el('span','');meta.style.cssText='display:flex;gap:8px;align-items:center;font-size:12px';if(pf){var pc=el('span','',pf);pc.style.cssText='padding:1px 8px;border-radius:999px;font-weight:600;color:#06101e;background:'+(PCOL[pf]||'#9fb3c8');meta.appendChild(pc)}if(r[1]){var w=el('span','muted',r[1]);meta.appendChild(w)}tx.appendChild(tt);tx.appendChild(meta);d.appendChild(pl);d.appendChild(tx);d.onclick=function(){if(r[3])player(r)};body.appendChild(d)});if(rows.length>40)body.appendChild(el('p','muted','…and '+(rows.length-40)+' more'))}
+  var PLN={youtube:'YouTube',tiktok:'TikTok',instagram:'Instagram'};
+  function pname(id){var m=/(youtube|tiktok|instagram)/.exec(id||'');return m?PLN[m[1]]:''}
+  function review(n){return n==null?'Review count unavailable':n+' waiting for your review (open Review videos)'}
+  var sum=null;try{sum=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows)}catch(e){}
+  if(b.soon){body.textContent='';body.appendChild(el('p','muted','Not set up yet. No videos are booked.'));return}
+  if(false){
+    Promise.all([jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'data/scenes/videos.json')]).then(function(d){
+      body.textContent='';var rep=d[0];body.appendChild(el('p','',review(sum?sum[b.k]:null)));
+      if(!rep||!rep.complete){body.appendChild(el('p','muted','Publishing status unavailable right now.'));return}
+      var vurl={};(d[1]||[]).forEach(function(v){vurl[v.tag]=v.video});var q=[];(rep.saved||[]).forEach(function(v){Object.keys(v.platforms||{}).forEach(function(pk){(v.platforms[pk]||[]).forEach(function(r){if(r.status==='scheduled'||r.status==='sending')q.push([ (v.title||'').slice(0,60)+' · '+(PLN[pk]||pk),r.due?ceDate(r.due)+' Chicago':'',r.due||'',vurl[v.tag]])})})});
+      q.sort(function(a,c){return a[2]<c[2]?-1:1});section('Booked to post ('+q.length+')',q,'Nothing booked right now.');
+      var made=(d[1]||[]).length;body.appendChild(el('p','muted',made+' videos made so far. Approved videos are booked by the publisher automatically.'))});
+    return}
+  Promise.all([Promise.all(stateFiles(b)),Promise.all(approvedFiles(b))]).then(function(d){
+    body.textContent='';var done={},items=[];d[0].forEach(function(st){var dn=(st&&st.done)||{};Object.keys(dn).forEach(function(k){done[k]=dn[k]})});
+    d[1].forEach(function(a){var it=(a&&a.items)||[];(Array.isArray(it)?it:Object.values(it)).forEach(function(i){if(i&&i.id)items.push(i)})});
+    body.appendChild(el('p','',review(sum?sum[b.k]:null)));
+    var booked=[],unbooked=[],now=Date.now();
+    Object.keys(done).forEach(function(k){var r=done[k];if(r&&r.due&&Date.parse(r.due)>now&&!/^SKIPPED/.test(r.remote||'')){var it=items.filter(function(i){return i.id===k})[0];booked.push([((it&&it.title)||k).slice(0,60)+' · '+pname(k),ceDate(r.due)+' Chicago',r.due,it&&it.url])}});
+    items.forEach(function(i){if(!done[i.id])unbooked.push([(i.title||i.id).slice(0,60)+' · '+pname(i.id),'ready','',i.url])});
+    booked.sort(function(a,c){return a[2]<c[2]?-1:1});
+    section('Booked to post ('+booked.length+')',booked,'Nothing booked in the future.');
+    section('Approved, not booked yet ('+unbooked.length+')',unbooked,'Everything approved is booked.');
+  });
+}
+
+
+/* ---------- Status tab: organised into Overview / Posts / Checks / Jobs ---------- */
+(function(){
+  var host=document.getElementById('t-health');if(!host)return;
+  function fold(box,title,open){var d=document.createElement('details');if(open)d.open=true;var sm=document.createElement('summary');sm.textContent=title;d.appendChild(sm);return d}
+  function organize(){
+    var br=document.getElementById('x-brands'),pre=document.getElementById('x-pre'),dep=document.getElementById('x-dep'),self=document.getElementById('x-self');
+    if(!br||!br.children.length)return;
+    var SYS={ShelfMade:'var(--sh)',MindLore:'var(--ml)',AnimationDoodles:'var(--dd)','How It Ticks':'var(--hi)','Geary Town':'var(--gt)','Eri-Doodles':'var(--ed)'};
+    Array.prototype.forEach.call(br.children,function(c){
+      if(c.getAttribute('data-org'))return;c.setAttribute('data-org','1');
+      var t=(c.textContent||'').trim();var key=Object.keys(SYS).filter(function(k){return t.indexOf(k)===0})[0];
+      if(key){c.style.setProperty('--c',SYS[key]);c.classList.add('stsys')}
+      if(c.id==='howitticks-publishing'){c.classList.remove('stsys');var wrap=document.createElement('div');wrap.setAttribute('data-pane','checks');wrap.setAttribute('data-org','1');var wd=fold(wrap,'How It Ticks: every post, by platform',false);wd.className='bn-fold';wrap.appendChild(wd);br.insertBefore(wrap,c);wd.appendChild(c);
+        /* fold the long explanations, keep platform cards on top */
+        var notes=Array.prototype.filter.call(c.children,function(n){return n.classList.contains('pub-meta')||n.classList.contains('pub-notice')||n.classList.contains('pub-production')});
+        if(notes.length){var nd=fold(c,'Notes and video production',false);nd.className='bn-fold';notes.forEach(function(n){nd.appendChild(n)});c.appendChild(nd)}
+        var sums=[0,0,0,0],ok=true;Array.prototype.forEach.call(c.querySelectorAll('.pub-counts'),function(pc){Array.prototype.forEach.call(pc.children,function(x,i){sums[i]+=parseInt(x.textContent)||0})});
+        var attn=c.querySelectorAll('.pub-pill.failed,.pub-entry .tag.bad').length;
+        var oc=document.createElement('div');oc.className='card stsys';oc.style.setProperty('--c','var(--hi)');oc.setAttribute('data-org','1');oc.setAttribute('data-pane','overview');oc.setAttribute('data-hit','1');
+        var hd=document.createElement('div');hd.className='row';var ti=document.createElement('b');ti.textContent='How It Ticks';var tg=document.createElement('span');tg.className='tag '+(sums[3]?'warn':'ok');tg.textContent=sums[3]?sums[3]+' to check':'All good';hd.appendChild(ti);hd.appendChild(tg);oc.appendChild(hd);
+        var tl=document.createElement('div');tl.className='qstats';[['Published',sums[2]],['Scheduled',sums[1]],['Ready',sums[0]]].forEach(function(a){var q=document.createElement('div');q.className='q';var bb=document.createElement('b');bb.textContent=a[1];var sp=document.createElement('span');sp.textContent=a[0];q.appendChild(bb);q.appendChild(sp);tl.appendChild(q)});oc.appendChild(tl);
+        var go=document.createElement('button');go.type='button';go.className='btnline';go.textContent='Video queue';go.className='btnline pri';go.onclick=function(){showQueue(BR.filter(function(b){return b.ce})[0])};oc.appendChild(go);
+        Array.prototype.forEach.call(c.querySelectorAll('.pub-platform details'),function(d){d.open=false});
+        /* How It Ticks now gets the same overview card as the others (brandHealth), so this one is not added. */
+        var h=Array.prototype.filter.call(c.querySelectorAll('*'),function(n){return n.children.length===0&&n.textContent.trim()==='Video production'})[0];
+        if(h){var par=h.parentNode,d=fold(c,'Video production details',false),nodes=[h],n=h.nextElementSibling;
+          while(n&&!n.classList.contains('pub-platform')&&!n.classList.contains('pub-notice')&&!n.classList.contains('pub-head')){nodes.push(n);n=n.nextElementSibling}
+          par.insertBefore(d,h);nodes.forEach(function(x){d.appendChild(x)})}
+      }else{c.setAttribute('data-pane','overview');
+        var bm={ShelfMade:'shelfmade',MindLore:'mindlore',AnimationDoodles:'doodles','How It Ticks':'howitticks'}[key];var bo=BR.filter(function(b){return b.k===bm})[0];
+        if(bo){var qb=document.createElement('button');qb.type='button';qb.className='btnline pri';qb.textContent='Video queue';qb.onclick=function(){showQueue(bo)};c.appendChild(qb)}}
+    });
+    [pre,dep].forEach(function(box,i){if(!box)return;Array.prototype.forEach.call(box.children,function(c){
+      if(c.getAttribute('data-org'))return;c.setAttribute('data-org','1');c.setAttribute('data-pane',i?'checks':'overview');
+      var first=c.firstElementChild;if(!first)return;var d=fold(c,first.textContent.trim(),false);d.className='bn-fold';
+      var rest=[];Array.prototype.slice.call(c.children,1).forEach(function(x){rest.push(x)});c.textContent='';rest.forEach(function(x){d.appendChild(x)});c.appendChild(d);
+      if(!i){c.classList.add('ready')}})});
+    if(self)Array.prototype.forEach.call(self.children,function(c){
+      if(c.getAttribute('data-org'))return;c.setAttribute('data-org','1');c.setAttribute('data-pane','checks');
+      var ok=Array.prototype.filter.call(c.querySelectorAll('.prob'),function(r){return r.querySelector('.ic.ok')});
+      if(ok.length){var d=fold(c,ok.length+' checks passed',false);d.className='ok-fold';ok[0].parentNode.insertBefore(d,ok[0]);ok.forEach(function(r){d.appendChild(r)})}
+    });
+    hero();
+  }
+  function hero(){
+    var h=document.getElementById('st-hero');if(!h)return;h.textContent='';
+    var self=document.getElementById('x-self'),pre=document.getElementById('x-pre');
+    var bad=self?self.querySelectorAll('.prob .ic.bad').length:0;
+    var att=document.querySelectorAll('#x-brands .pub-pill.failed,#x-brands .tag.bad,#x-brands [class*=attention]').length;
+    var line=pre&&pre.textContent||'';var leave=/Ready to leave\?\s*NO/i.test(line)?'No':(/Ready to leave\?\s*YES/i.test(line)?'Yes':'?');
+    var good=bad===0&&leave!=='No';
+    var card=document.createElement('div');card.className='hero '+(good?'good':'warn');
+    var big=document.createElement('b');big.textContent=good?'All good':'Needs a look';card.appendChild(big);
+    var sub=document.createElement('span');sub.textContent=good?'Everything is running.':(bad?bad+' check'+(bad>1?'s':'')+' need a look. ':'')+(leave==='No'?'Not ready to leave the app alone yet.':'');card.appendChild(sub);
+    h.appendChild(card);
+  }
+  var mo=new MutationObserver(function(){clearTimeout(organize._t);organize._t=setTimeout(organize,250)});
+  ['x-brands','x-pre','x-dep','x-self'].forEach(function(id){var n=document.getElementById(id);if(n)mo.observe(n,{childList:true})});
+  document.getElementById('st-sub').onclick=function(e){var b=e.target.closest('button');if(!b)return;host.setAttribute('data-pane-on',b.getAttribute('data-p'));Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});window.scrollTo({top:0,behavior:'smooth'})};
+})();
+
+/* ---------- System worlds: tap a system and the whole app takes its colour ---------- */
+function applySys(){
+  var v='all';try{v=localStorage.getItem('studio-sys')||'all'}catch(e){}
+  document.body.setAttribute('data-sys',v);
+  document.querySelectorAll('#sys-switch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sys')===v)});
+}
+document.querySelectorAll('#sys-switch button').forEach(function(b){b.onclick=function(){try{localStorage.setItem('studio-sys',b.getAttribute('data-sys'))}catch(e){}applySys();window.scrollTo({top:0,behavior:'smooth'})}});
+function queueStats(card,b){
+  var row=el('div','qstats');card.appendChild(row);
+  function tile(n,label,t){var d=el('div','q');d.appendChild(el('b','',n));d.appendChild(el('span','',label));row.appendChild(d);return d}
+  var sum=null;try{sum=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows)}catch(e){}
+  var w=tile('…','waiting for you');
+  setTimeout(function(){try{var s2=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows);w.firstChild.textContent=s2[b.k]==null?'–':s2[b.k]}catch(e){}},1500);
+  var bk=tile('…','videos booked to post'),ub=tile('…','videos approved, not booked');
+  if(false){
+    Promise.all([jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'data/scenes/videos.json')]).then(function(d){
+      var n=0;((d[0]||{}).saved||[]).forEach(function(v){Object.keys(v.platforms||{}).forEach(function(k){(v.platforms[k]||[]).forEach(function(r){if(r.status==='scheduled'||r.status==='sending')n++})})});
+      bk.firstChild.textContent=n;ub.firstChild.textContent=(d[1]||[]).length});return}
+  Promise.all([Promise.all(stateFiles(b)),Promise.all(approvedFiles(b))]).then(function(d){
+    var done={},ids=[],now=Date.now(),booked=0,unb=0;d[0].forEach(function(st){var dn=(st&&st.done)||{};Object.keys(dn).forEach(function(k){done[k]=dn[k]})});
+    // 2026-12-16 owner: count VIDEOS, not posts (one video going to 3 platforms is 1 video)
+    var vid=function(k){return String(k).replace(/[-_\/:](youtube|tiktok|instagram)$/,'')},bS={},uS={};
+    Object.keys(done).forEach(function(k){var r=done[k];if(r&&r.due&&Date.parse(r.due)>now&&!/^SKIPPED/.test(r.remote||''))bS[vid(k)]=1});
+    d[1].forEach(function(a){var it=(a&&a.items)||[];(Array.isArray(it)?it:Object.values(it)).forEach(function(i){if(i&&i.id&&!done[i.id])uS[vid(i.id)]=1})});
+    booked=Object.keys(bS).length;unb=Object.keys(uS).filter(function(k){return !bS[k]}).length;
+    bk.firstChild.textContent=booked;ub.firstChild.textContent=unb});
+}
+var reviewCoreRows=null,reviewCeRows=null;
+function addHomeActions(card,b){
+  var line=el('p','home-queue','Checking review queue…');line.setAttribute('data-review-brand',b.k);queueStats(card,b);card.appendChild(line);
+  var actions=el('div','home-ops');[['review','Review videos'],['health','Publishing status']].forEach(function(pair){var button=el('button','btnline',pair[1]);button.type='button';button.onclick=function(e){e.stopPropagation();setTab(pair[0])};actions.appendChild(button)});var qb=el('button','btnline pri','Video queue');qb.type='button';qb.onclick=function(e){e.stopPropagation();showQueue(b)};actions.appendChild(qb);card.appendChild(actions);
+}
+function loadNextBooking(card,b){
+  Promise.all(stateFiles(b)).then(function(states){
+    if(!states.some(Boolean)){card.appendChild(el('p','home-head','Booking data unavailable. Open Status to check.'));return;}
+    var future=[];states.forEach(function(state){Object.keys((state&&state.done)||{}).forEach(function(key){var item=state.done[key];if(item&&item.due&&Date.parse(item.due)>Date.now()&&!/^SKIPPED/.test(item.remote||''))future.push(item.due)})});future.sort();
+    card.appendChild(el('p','home-head',future.length?'Next booked post: '+ceDate(future[0])+' Chicago':'No future booking is recorded.'));
+  });
+}
+function ceHomeCard(b){
+  var card=el('section','card chan');card.style.setProperty('--c',b.c);card.appendChild(el('h3','',b.n));var links=el('div','linkrow');PL.forEach(function(p){var a=el('a','chip',p[1]+' ↗');a.href=LINKS[b.k][p[0]];a.target='_blank';a.rel='noopener';links.appendChild(a)});card.appendChild(links);var body=el('div');body.appendChild(el('div','skel'));card.appendChild(body);addHomeActions(card,b);
+  Promise.all([jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'data/scenes/review/index.json'),jget(CE_RAW+'publish/state.json')]).then(function(data){
+    body.textContent='';var report=data[0],valid=!!(report&&report.complete);
+    if(!valid){body.appendChild(el('p','muted','Publishing verification is unavailable. Open Status for details.'));return;}
+    var total=0;PL.forEach(function(platform){var statuses=(report.platforms[platform[0]]||{}).statuses||{};total+=Number(statuses.sent||0)});
+    var headline=el('div','row');headline.appendChild(el('span','big',nf(total)));headline.appendChild(el('span','pill','confirmed published posts'));body.appendChild(headline);
+    var grid=el('div','plat');PL.forEach(function(platform){
+      var key=platform[0],statuses=(report.platforms[key]||{}).statuses||{},sent=Number(statuses.sent||0),scheduled=Number(statuses.scheduled||0)+Number(statuses.sending||0),metrics=((report.metrics||{}).platforms||{})[key]||{};
+      var cell=el('div');cell.appendChild(el('small','',platform[1]));cell.appendChild(el('b','',sent?sent+' published':scheduled?scheduled+' scheduled':'No posts yet'));
+      cell.appendChild(el('em','',metrics.views!=null?'Last report: '+nf(metrics.views)+' views':sent?'Views not supplied yet':'Not published yet'));
+      if(metrics.source_updated_at)cell.appendChild(el('em','',ceDate(metrics.source_updated_at)+' Chicago'));
+      grid.appendChild(cell);
+    });body.appendChild(grid);
+    body.appendChild(el('p','muted','Publishing checked '+ceDate(report.checked_at)+' Chicago.'));
+    body.appendChild(el('p','home-head','Views cover recent published posts. Buffer may update them about a day after the channel. Publishing is checked every 15 minutes; refresh loads the latest saved result.'));
+    if(StudioPublishing.freshness(report,Date.now())==='stale')body.appendChild(el('p','home-head','Publishing snapshot is older than 30 minutes.'));
+  });return card;
+}
+function applyReviewCounts(){
+  var summary=StudioPublishing.reviewSummary(reviewCoreRows,reviewCeRows);
+  $('k-wait').textContent=summary.total==null?'n/a':nf(summary.total);$('n-wait').textContent=summary.total==null?'?':summary.total;$('n-wait').hidden=summary.total===0;
+  BR.forEach(function(b){var n=summary[b.k];document.querySelectorAll('[data-review-brand='+b.k+']').forEach(function(target){target.textContent=n==null?'Review count unavailable':n===0?'No decision waiting for you':n+' waiting for your review'})});
+}
+function reviewRows(base,label){
+  function page(n,rows){return fetch(base+'/issues?state=open&labels='+encodeURIComponent(label)+'&per_page=100&page='+n,{headers:hdr()}).then(function(r){if(!r.ok)throw new Error('Review count unavailable');return r.json()}).then(function(batch){if(batch.length<100)return rows.concat(batch);if(n>=5)throw new Error('Review queue too large to count completely');return page(n+1,rows.concat(batch))})}
+  return page(1,[]).catch(function(){return null});
+}
+function updateReviewCounts(){return Promise.all([reviewRows(API,'review'),reviewRows(CE_API,'scene-review')]).then(function(data){reviewCoreRows=data[0];reviewCeRows=data[1];applyReviewCounts()})}
+
+/* 2026-12-20 owner: one central place. "Needs you" = only what nothing else will do: cards autopilot will not decide
+   (style tests, Geary Town, Eri-Doodles, flagged checks) and what a system says waits for the owner (a recording, a channel).
+   Built every 30 min by needs-you.yml (tools/needs_you.py) into docs/app/status/needs-you.json. Read-only. */
+function loadNeeds(){
+  var box=$('h-needs');if(!box)return;
+  function md(s){var d=new Date(s.length===10?s+'T18:00:00Z':s);return d.toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})+(s.length===10?'':' '+d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}))}
+  jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).then(function(n){
+    box.textContent='';box.appendChild(el('p','lab','Needs you'));
+    if(!n){box.appendChild(el('p','muted','The list could not be read right now.'));return}
+    var items=n.items||[],now=Date.now();
+    if(!items.length)box.appendChild(el('p','','✔ Nothing needs you right now.'));
+    items.forEach(function(x){
+      var r=el('button','btnline');r.type='button';r.style.cssText='display:block;width:100%;text-align:left;white-space:normal;line-height:1.4';
+      r.appendChild(el('b','',x.system+': '));r.appendChild(el('span','',x.what));
+      if(x.title){r.appendChild(document.createElement('br'));r.appendChild(el('span','muted','“'+x.title+'”'))}
+      if(x.by){r.appendChild(document.createElement('br'));r.appendChild(el('span','','Decide by '+md(x.by)+(x.by_why?' ('+x.by_why+')':'')))}
+      else if(x.fills){r.appendChild(document.createElement('br'));r.appendChild(el('span','','Approving it fills the open slot on '+md(x.fills)))}
+      if(x.card)r.onclick=function(){setTab('review')};
+      box.appendChild(r)});
+    var auto=0;Object.keys(n.auto_waiting||{}).forEach(function(k){auto+=n.auto_waiting[k]});
+    if(auto)box.appendChild(el('p','muted',auto+' more video'+(auto>1?'s are':' is')+' in the 3-hour hold. Autopilot approves '+(auto>1?'them':'it')+' by itself; nothing for you.'));
+    var age=now-Date.parse(n.at);
+    box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')))
+  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'))});
+}
+/* 2026-12-20 E1 TRUST LEVELS: per channel, how much the owner sees (publish/trust.json, systems/shared/trust.py). Read-only here;
+   the change button opens the trust-level workflow (Run workflow: pick channel and level). */
+var TRUST_NAMES={shelfmade:'ShelfMade',mindlore:'MindLore',doodles:'Doodles',howitticks:'How It Ticks',geary:'Geary Town',eri:'Eri-Doodles'};
+function loadTrust(){
+  var box=$('h-trust');if(!box)return;
+  jget(RAW+'publish/trust.json?'+Date.now()).then(function(t){
+    box.textContent='';box.appendChild(el('p','lab','Who decides each channel'));
+    if(!t){box.appendChild(el('p','muted','Could not be read right now.'));return}
+    var mean=t.meaning||{};
+    Object.keys(TRUST_NAMES).forEach(function(k){var lv=String((t.levels||{})[k]||1);
+      var r=el('p','');r.appendChild(el('b','',TRUST_NAMES[k]+': level '+lv+'. '));r.appendChild(el('span','',mean[lv]||''));box.appendChild(r)});
+    box.appendChild(el('p','muted','New looks and videos with a flagged check always wait for you. How It Ticks, Geary Town and Eri-Doodles stay at level 1 for now.'));
+    var a=el('a','btnline','Change a level ↗');a.href='https://github.com/zerenaod-ux/shelfmade-dashboard/actions/workflows/trust-level.yml';a.target='_blank';a.rel='noopener';box.appendChild(a)
+  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','Who decides each channel'));box.appendChild(el('p','muted','Could not be read right now.'))});
+}
+/* 2026-12-20 E6 GOAL TRACKER: per channel, how far from YouTube's earning thresholds (docs/app/status/goals.json, tools/goal_tracker.py, real API numbers). */
+function loadGoals(){
+  var box=$('h-goals');if(!box)return;
+  jget(RAW+'docs/app/status/goals.json?'+Date.now()).then(function(g){
+    box.textContent='';box.appendChild(el('p','lab','How far to earning on YouTube'));
+    if(!g||!g.channels){box.appendChild(el('p','muted','Not measured yet.'));return}
+    g.channels.forEach(function(c){var r=el('p','');r.appendChild(el('b','',c.name+': '));
+      r.appendChild(el('span','',c.line||''));if(c.lever){r.appendChild(document.createElement('br'));r.appendChild(el('span','muted','Fastest lever: '+c.lever))}box.appendChild(r)});
+    box.appendChild(el('p','muted',(g.rule||'')+' Measured '+ago(Date.now()-Date.parse(g.at))+' ago.'))
+  }).catch(function(){box.textContent='';box.appendChild(el('p','lab','How far to earning on YouTube'));box.appendChild(el('p','muted','Not measured yet.'))});
+}
+function loadHome(){
+  var box=$('h-chans');box.textContent='';box.appendChild(el('div','skel'));
+  var an={};
+  Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
+   .then(function(){return jget(RAW+'data/daily/history.json')}).then(function(h){
+     h=h||{};var days=Object.keys(h).sort(),now=h[days[days.length-1]]||{};
+     var views=0;Object.keys(now).forEach(function(k){if(now[k]&&now[k].views)views+=now[k].views});
+     $('k-views').textContent=days.length?nf(views):'n/a';
+     $('sub').textContent=days.length?('Numbers from '+days[days.length-1]):'No numbers yet';
+     box.textContent='';BR.forEach(function(b){var cd=brandCard(b,h,an);cd.setAttribute('data-sys',b.k);box.appendChild(cd)});applyReviewCounts();applySys();cache.home=1})
+   .catch(function(){box.textContent='';box.appendChild(el('p','msg','Could not load the numbers. Pull down or tap Refresh.'))});
+  // loadMorning(); 2026-12-17: merged into the Today card (one card, not two)
+  loadNeeds();
+  loadTrust();loadGoals();
+  apBanner($('h-ap'));
+  loadScore();
+  updateReviewCounts().then(loadToday,loadToday);
+  jget(RAW+'publish/selfcheck.json').then(function(c){$('k-health').textContent=c?(c.level==='ok'?'OK':'Check'):'?'});
+}
+
+/* 2026-12-16 owner: "be creative over how all six systems are handled, how easy we can make them". One "Today" card on top of
+   Home answers the questions he asked most this week (anything waiting for me? did anything break? what posts today? any
+   strong scanner alarm?) from data the app already loads. Read-only: it changes nothing. */
+function todayChan(t){t=String(t||'').replace(/^STYLE TEST,\s*/,'');var m=t.match(/^Review (ML|SM|SH|DD|DO|DOODLES|MINDLORE|SHELFMADE)\b/i);
+  if(m)return {ML:'MindLore',SM:'ShelfMade',SH:'ShelfMade',DD:'Doodles',DO:'Doodles',DOODLES:'Doodles',MINDLORE:'MindLore',SHELFMADE:'ShelfMade'}[m[1].toUpperCase()];var i=t.indexOf(':');return i>0?t.slice(0,i):'Other'}
+function loadToday(){
+  var box=$('h-today');if(!box)return;
+  var rows=[].concat(reviewCoreRows||[],reviewCeRows||[]),by={};
+  rows.forEach(function(r){var c=todayChan(r.title);by[c]=(by[c]||0)+1});
+  // 2026-12-20 3:10 PM CT: ONE source of truth for "is anything waiting for me". Today used to count every open review card, so it
+  // said "Nothing waiting for you" while Needs you listed Eri's recording (and counted cards autopilot decides by itself). Now the
+  // first line reads the same needs-you.json as the Needs you card.
+  Promise.all([jget(RAW+'docs/app/status/morning.json?'+Date.now()).catch(function(){return null}),jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).catch(function(){return null})]).then(function(mm){var m=mm[0],ny=mm[1];
+    box.textContent='';var c=el('div','card');c.style.cssText='border-left:4px solid var(--acc,#6c63ff)';
+    c.appendChild(el('p','lab','Today'));
+    function line(ok,txt,go){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
+      r.appendChild(el('b','',ok?'✔':'●'));var t=el('span','',txt);r.appendChild(t);
+      if(go){var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab(go)};r.appendChild(b)}c.appendChild(r)}
+    var n=rows.length,parts=Object.keys(by).map(function(k){return by[k]+' '+k});
+    if(ny){var it=ny.items||[],au=0;Object.keys(ny.auto_waiting||{}).forEach(function(k){au+=ny.auto_waiting[k]});
+      var tx=it.length?it.length+' thing'+(it.length>1?'s need':' needs')+' you: '+it.map(function(x){return x.system+' ('+(x.title||x.what)+')'}).join(', ')+'. See Needs you above.':'Nothing needs you.';
+      if(au)tx+=' '+au+' video'+(au>1?'s':'')+' in the 3-hour hold; autopilot approves them.';
+      line(!it.length,tx,null)}
+    else if(reviewCoreRows==null&&reviewCeRows==null)line(false,'Review count unavailable right now.','review');
+    else line(!n,n?n+' open review card'+(n>1?'s':'')+': '+parts.join(', ')+' (the Needs you list could not be read).':'Nothing waiting for you.',n?'review':null);
+    if(m){var bad=[],fixed=0;(m.systems||[]).forEach(function(x){fixed+=(x.restarted||[]).length;(x.failed||[]).forEach(function(f){if(!/^restarted/.test(f.note||''))bad.push(f.workflow)})});
+      line(!bad.length,(fixed?fixed+' failed job'+(fixed>1?'s were':' was')+' restarted automatically. ':'')+(bad.length?'Needs a look: '+bad.join(', ')+'.':'No open problems.')+' (morning check '+m.at+')');
+      // 2026-12-17 one daily view: the old separate "Morning check" banner now lives here as a tap-to-open list per system
+      var sys=el('details','');sys.style.margin='0 0 8px 26px';sys.appendChild(el('summary','muted','Each system'));
+      (m.systems||[]).forEach(function(x){var r=el('div','');r.style.margin='6px 0';
+        var t=x.missing?'no report yet':x.stale?'report is old':(x.ok?'fine':((x.failed||[]).length+' failed'+((x.stuck||[]).length?', '+x.stuck.length+' stuck':'')));
+        r.appendChild(el('b','',(x.ok?'✔ ':'✖ ')+(x.label||x.repo)+': '));r.appendChild(el('span','',t));
+        (x.failed||[]).forEach(function(f){r.appendChild(el('div','muted','• '+f.workflow+' ('+f.when+'): '+f.note))});
+        (x.stuck||[]).forEach(function(w){r.appendChild(el('div','muted','• '+w+': waiting in GitHub’s queue over 2 hours'))});
+        sys.appendChild(r)});
+      sys.appendChild(el('p','muted','Scanner runs on the Mac: see the Scanner tab.'));c.appendChild(sys);
+      // and anything that broke AFTER the morning check (public repos only; same rule: the latest run of a workflow failed)
+      var live=el('div','');c.appendChild(live);todayLive(m,live);
+    }
+    else line(false,'Morning check not run yet today.');
+    var plan=el('div','');c.appendChild(plan);loadPlan(m,plan);   // 2026-12-18 posting plan, all channels
+    var rules=el('div','');c.appendChild(rules);loadRules(rules);   // 2026-12-20 are the channels keeping their rules
+    // 2026-12-16: key reminders (dates only) and the Sunday digest
+    var extra=el('div','');c.appendChild(extra);
+    Promise.all([jget(RAW+'docs/app/status/keys.json?'+Date.now()).catch(function(){return null}),jget(RAW+'docs/app/status/digest.json?'+Date.now()).catch(function(){return null})]).then(function(a){
+      var k=a[0],dg=a[1],now=Date.now(),soon=[],next=null;
+      ((k&&k.keys)||[]).forEach(function(x){if(!x.expires)return;var d=(Date.parse(x.expires+'T12:00:00Z')-now)/864e5;
+        if(d<=30)soon.push(x.name+(d<0?' EXPIRED '+x.expires:' expires '+x.expires+' ('+Math.ceil(d)+' days)'));if(!next||x.expires<next)next=x.expires});
+      function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));extra.appendChild(r)}
+      if(soon.length)row(false,'Renew soon: '+soon.join('; ')+'.');else if(next)row(true,'Keys fine. Next renewal '+next+'.');
+      if(dg&&dg.text){var d=el('details','');d.style.margin='8px 0';var sm=el('summary','','Weekly digest ('+dg.week+')');d.appendChild(sm);var p=el('p','');p.style.whiteSpace='pre-line';p.textContent=dg.text;d.appendChild(p);extra.appendChild(d)}
+    });
+    // 2026-12-17 one daily view: each channel's best YouTube video of the last 2 days, and Shorts still at 0 views after 12 h
+    // (a sign the upload is stuck, private or held back). Same scorecard.json as the "First 24 hours" card; read-only.
+    var ch=el('div','');c.appendChild(ch);
+    jget(RAW+'docs/app/scorecard.json?'+Date.now()).then(function(s){
+      if(!s||!s.videos)return;var best=[],zero=[];
+      BR.forEach(function(b){var vs=s.videos.filter(function(v){return v.system===b.k&&v.age_h!=null});
+        var rec=vs.filter(function(v){return v.age_h<=48});
+        if(rec.length){var top=rec.reduce(function(a,v){return (v.views_now||0)>(a.views_now||0)?v:a});best.push(b.n+' '+nf(top.views_now||0))}
+        var z=vs.filter(function(v){return v.age_h>=12&&v.age_h<=72&&!(v.views_now>0)}).length;if(z)zero.push(z+' '+b.n)});
+      function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));
+        var bt=el('button','chip','Open');bt.type='button';bt.style.marginLeft='auto';bt.onclick=function(){var h=$('h-score');if(h)h.scrollIntoView({behavior:'smooth'})};r.appendChild(bt);ch.appendChild(r)}
+      if(best.length)row(true,'Channels, best YouTube video of the last 2 days: '+best.join(' · ')+'.');
+      if(zero.length)row(false,'Still 0 views after 12 hours (last 3 days): '+zero.join(', ')+'. Worth a look in YouTube Studio.');
+    }).catch(function(){});
+    var tp=scanFeed();
+    if(tp){var sl=el('div','');c.appendChild(sl);
+      fetch('https://ntfy.sh/'+tp+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
+        var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),seen={},st=[],ea=[];
+        t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var j=JSON.parse(o.message);if(!j.v3||j.day!==et)return;
+          (j.rows||[]).forEach(function(x){var k=x.s+x.t;if(seen[k])return;seen[k]=1;if(x.g==='S')st.push(x.s);if(x.g==='E')ea.push(x.s)})}catch(e){}});
+        var n3=Object.keys(seen).length;sl.textContent='';var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
+        r.appendChild(el('b','',(st.length||ea.length)?'★':'○'));r.appendChild(el('span','',n3?('Scanner: '+n3+' alarm'+(n3>1?'s':'')+' graded today'+(ea.length?', EARLY: '+ea.join(', '):'')+(st.length?', STRONG (late confirm): '+st.join(', '):', none STRONG yet')+'.'):'Scanner: no graded alarms yet today.'));
+        var b=el('button','chip','Open');b.type='button';b.style.marginLeft='auto';b.onclick=function(){setTab('scanner')};r.appendChild(b);sl.appendChild(r)}).catch(function(){})}
+    box.appendChild(c)});
+}
+/* 2026-12-18 one posting plan for every channel: what goes out today, what is next, and how far ahead each channel is booked.
+   Live from the booking lists (Buffer, direct YouTube, full videos). Geary Town is a private repo: its times come with the
+   morning check. A platform whose last booking is under 24 h away is flagged. Read-only. */
+function loadPlan(m,box){
+  var now=Date.now(),day=function(t){return new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Chicago'})},today=day(now),
+    hm=function(t){return new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})},
+    md=function(t){return new Date(t).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})};
+  var pn={};PL.forEach(function(p){pn[p[0]]=p[1]});
+  Promise.all(BR.map(function(b){
+    if(b.k==='gearytown'){var g=((m&&m.systems)||[]).filter(function(x){return x.repo==='geary-town'})[0];
+      return Promise.resolve(g&&g.booked?{b:b,rows:g.booked.map(function(t){return {t:Date.parse(t),p:'youtube'}}),old:g.posts_today||0}:null)}
+    if(b.soon)return Promise.resolve(null);
+    return Promise.all(stateFiles(b)).then(function(S){var rows=[],ok=S.some(Boolean);
+      S.forEach(function(s){var d=(s&&s.done)||{};Object.keys(d).forEach(function(k){var v=d[k]||{};if(/^SKIPPED/.test(v.remote||'')||v.skipped)return;
+        var full=/full$/.test(k)||/^ce-long-/.test(k),t=Date.parse(v.due||(full&&v.video?v.at:''));if(!t)return;
+        var pm=/(youtube|tiktok|instagram)/.exec(k);rows.push({t:t,p:pm?pm[1]:'youtube',full:full})})});
+      return ok?{b:b,rows:rows}:{b:b,bad:1,rows:[]}})})).then(function(all){
+    all=all.filter(Boolean);box.textContent='';
+    var todays=0,left=0,next=null,low=[],bad=[],det=el('details','');det.style.margin='0 0 8px 26px';det.appendChild(el('summary','muted','Posting plan by channel'));
+    all.forEach(function(c){if(c.bad){bad.push(c.b.n);return}
+      var td=c.rows.filter(function(r){return day(r.t)===today}),n=Math.max(td.length,c.old||0),up=td.filter(function(r){return r.t>now}).length;todays+=n;left+=up;
+      c.rows.forEach(function(r){if(r.t>now&&(!next||r.t<next.t))next={t:r.t,p:r.p,n:c.b.n}});
+      var until=[];PL.forEach(function(p){var l=c.rows.filter(function(r){return r.p===p[0]&&!r.full});if(!l.length)return;
+        var e=Math.max.apply(null,l.map(function(r){return r.t}));if(e<now+864e5)low.push(c.b.n+' on '+p[1]);
+        until.push(p[1]+(e>now?' until '+md(e):' nothing booked'))});
+      var r=el('div','');r.style.margin='6px 0';r.appendChild(el('b','',c.b.n+': '));r.appendChild(el('span','',n+' today'+(up?' ('+up+' still to come)':'')+'. '+(until.join(', ')||'Nothing booked')+'.'));det.appendChild(r)});
+    function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));box.appendChild(r)}
+    row(!bad.length,todays+' post'+(todays===1?'':'s')+' today across all channels, '+left+' still to come.'+(next?' Next: '+next.n+' on '+pn[next.p]+', '+(day(next.t)===today?'':md(next.t)+' ')+hm(next.t)+' CT.':'')+(bad.length?' Could not read: '+bad.join(', ')+'.':''));
+    if(low.length)row(false,'Running low, under a day booked: '+low.join(', ')+'.');
+    box.appendChild(det)}).catch(function(){box.textContent='';box.appendChild(el('p','muted','Posting plan unavailable right now.'))});
+}
+/* 2026-12-20 whole-operation view: every system writes its own status (branch sys-<system>, status.json: rules kept, days booked).
+   This puts all four in one line, so nobody opens four status files. A system that cannot be read, or whose status is over 12 hours
+   old, is named and never counted as fine. Below it: possible repeats in what is booked (tools/repeat_watch.py). Read-only. */
+function loadRules(box){
+  var base=RAW.replace(/master\/$/,''),S=[['shelfmade','ShelfMade'],['mindlore','MindLore'],['doodles','Doodles'],['howitticks','How It Ticks']],now=Date.now();
+  function row(ok,txt){var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';r.appendChild(el('b','',ok?'✔':'⚠'));r.appendChild(el('span','',txt));box.appendChild(r)}
+  function md(t){return new Date(t).toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'})}
+  Promise.all(S.map(function(s){return jget(base+'sys-'+s[0]+'/status.json?'+now).catch(function(){return null})}).concat([jget(RAW+'docs/app/status/repeats.json?'+now).catch(function(){return null})])).then(function(a){
+    var rep=a.pop(),broke=[],dark=[],fine=0,det=el('details','');det.style.margin='0 0 8px 26px';det.appendChild(el('summary','muted','Rules and bookings by channel'));
+    a.forEach(function(d,i){var n=S[i][1],t='',h=d&&d.read_at?(now-Date.parse(d.read_at))/36e5:null;
+      if(!d||h==null||isNaN(h)){dark.push(n);t='could not be read'}
+      else if(h>12){dark.push(n);t='last read '+Math.round(h)+' hours ago'}
+      else{var rb=d.rule_breaks||[];if(d.ok&&!rb.length)fine++;else broke.push(n);
+        t=(d.ok&&!rb.length?'rules kept':rb.join('; ')||'a rule is broken')+(d.booked_through?', booked through '+md(d.booked_through+'T18:00:00Z'):'')+((d.warnings||[]).length?'. Note: '+d.warnings.join('; '):'')}
+      var r=el('div','');r.style.margin='6px 0';r.appendChild(el('b','',n+': '));r.appendChild(el('span','',t+'.'));det.appendChild(r)});
+    row(!broke.length&&!dark.length,(fine===S.length?'All four channels keep their rules.':fine+' of '+S.length+' channels keep their rules.')+(broke.length?' Rule broken: '+broke.join(', ')+'.':'')+(dark.length?' No fresh status: '+dark.join(', ')+'.':''));
+    if(rep&&now-Date.parse(rep.at)<36*36e5){var n=0;(rep.systems||[]).forEach(function(s){(s.repeats||[]).forEach(function(x){if(Date.parse(x.goes_out)<now)return;n++;
+        det.appendChild(el('div','muted','• Looks like a repeat, '+s.name+' '+md(x.goes_out)+': “'+x.title+'” is close to “'+x.earlier_title+'” ('+md(x.earlier_at)+')'))})});
+      if(n)row(false,n+' booked video'+(n>1?'s look':' looks')+' close to an earlier one. Tap the list below to see. Nothing was changed.')}
+    box.appendChild(det)}).catch(function(){});
+}
+/* 2026-12-17: failures since the morning check, read live from GitHub's public Actions list (no key, 2 calls per Home load).
+   A workflow counts only if its LATEST run since the check failed, so one that failed and then passed is not shown. */
+function todayLive(m,box){
+  var since=null;(m.systems||[]).forEach(function(x){if(x.at&&(!since||x.at<since))since=x.at});if(!since)return;
+  var repos=[['shelfmade-dashboard','ShelfMade, MindLore, Doodles'],['content-engine','How It Ticks, review app']];
+  Promise.all(repos.map(function(rp){return fetch('https://api.github.com/repos/zerenaod-ux/'+rp[0]+'/actions/runs?per_page=100&created=%3E'+encodeURIComponent(since))
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var latest={},bad=[];
+      (d.workflow_runs||[]).forEach(function(r){if(r.status==='completed'&&!latest[r.name])latest[r.name]=r});
+      Object.keys(latest).forEach(function(k){var c=latest[k].conclusion;if(c==='failure'||c==='timed_out'||c==='startup_failure')bad.push(k)});
+      return {n:rp[1],bad:bad}})})).then(function(a){
+    var bad=[];a.forEach(function(x){if(x.bad.length)bad.push(x.n+': '+x.bad.join(', '))});box.textContent='';
+    var r=el('div','');r.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:8px 0';
+    r.appendChild(el('b','',bad.length?'⚠':'✔'));r.appendChild(el('span','',bad.length?'Broke since the morning check, still failing: '+bad.join('; ')+'. The daily run fixes these; nothing for you to do unless it stays here tomorrow.':'Nothing broke since the morning check.'));
+    box.appendChild(r)}).catch(function(){});
+}
+/* 2026-12-16 owner: "every morning at 6 I check all six systems, restart anything that failed, and put a one-card summary
+   in your Studio app". Built by morning-check.yml (tools/morning_check.py) into docs/app/status/morning.json.
+   2026-12-17: no longer shown on Home (its details moved into the Today card); kept for reference. */
+function loadMorning(){
+  var box=$('h-morning');if(!box)return;
+  jget(RAW+'docs/app/status/morning.json?'+Date.now()).then(function(m){
+    box.textContent='';if(!m)return;
+    var c=el('div','banner');c.style.setProperty('--c',m.ok?'var(--ok)':'var(--bad)');
+    var hd=el('b','',(m.ok?'✔ Morning check: all systems fine':'⚠ Morning check: needs a look'));c.appendChild(hd);
+    c.appendChild(el('p','muted',m.at+(m.restarted?' · restarted '+m.restarted+' failed job'+(m.restarted>1?'s':''):'')+' · '+m.posts_today+' post'+(m.posts_today==1?'':'s')+' scheduled today'));
+    (m.systems||[]).forEach(function(x){var r=el('div','');r.style.margin='6px 0';
+      var t=x.missing?'no report yet':x.stale?'report is old':(x.ok?'fine':((x.failed||[]).length+' failed'+((x.stuck||[]).length?', '+x.stuck.length+' stuck':'')));
+      r.appendChild(el('b','',(x.ok?'✔ ':'✖ ')+(x.label||x.repo)+': '));r.appendChild(el('span','',t));
+      (x.failed||[]).forEach(function(f){r.appendChild(el('div','muted','• '+f.workflow+' ('+f.when+'): '+f.note))});
+      (x.stuck||[]).forEach(function(w){r.appendChild(el('div','muted','• '+w+': waiting in GitHub’s queue over 2 hours'))});
+      c.appendChild(r)});
+    c.appendChild(el('p','muted','Scanner runs on the Mac: see the Scanner tab.'));
+    box.appendChild(c)}).catch(function(){});
+}
+
+/* Daily scorecard: views and likes each new YouTube video had at 24 hours, by system and style. Built by public_stats.py. */
+function loadScore(){
+  var box=$('h-score');if(!box)return;
+  jget(RAW+'docs/app/scorecard.json').then(function(s){
+    box.textContent='';box.appendChild(el('p','lab','First 24 hours (YouTube)'));
+    if(!s){box.appendChild(el('p','muted','No scorecard yet. It is built by the public stats job every 6 hours.'));return}
+    var g=s.groups||{},vids=s.videos||[];
+    BR.forEach(function(b){
+      var row=el('div','');row.style.cssText='margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px';
+      var hd=el('b','',b.n);hd.style.color=b.c;row.appendChild(hd);
+      if(b.soon){row.appendChild(el('p','muted','Not set up yet.'));box.appendChild(row);return}
+      var st=g[b.k]||{},keys=Object.keys(st).sort(function(x,y){return x==='Older style'?1:y==='Older style'?-1:0});
+      if(!keys.length){var w=vids.filter(function(v){return v.system===b.k&&v.views24==null}).length;
+        row.appendChild(el('p','muted',w?w+' new video'+(w>1?'s':'')+' not read at 24 hours yet.':'No new video in the last 3 weeks.'));box.appendChild(row);return}
+      var grid=el('div','plat');keys.forEach(function(k){var x=st[k],d=el('div');d.appendChild(el('small','',k+' ('+x.videos+' video'+(x.videos>1?'s':'')+')'));
+        d.appendChild(el('b','',nf(x.avg_views24)+' views'));d.appendChild(el('em','',x.avg_likes24+' likes, average at 24 h'));grid.appendChild(d)});
+      row.appendChild(grid);box.appendChild(row)});
+    var det=document.createElement('details');var sm=document.createElement('summary');sm.textContent='Each new video';det.appendChild(sm);
+    vids.slice(0,30).forEach(function(v){var b=BR.filter(function(x){return x.k===v.system})[0];var a=el('a','vid');a.href='https://www.youtube.com/watch?v='+encodeURIComponent(v.id||'');a.target='_blank';a.rel='noopener';
+      a.appendChild(el('span','',((b&&b.n)||v.system)+(v.style?' · '+v.style:'')+' · '+(v.title||'').slice(0,48)));
+      a.appendChild(el('span','',v.views24!=null?nf(v.views24)+' views, '+nf(v.likes24)+' likes at 24 h':'now '+nf(v.views_now)+' views, '+nf(v.likes_now)+' likes'));det.appendChild(a)});
+    box.appendChild(det);
+    if(s.not_available)box.appendChild(el('p','muted',s.not_available));
+    box.appendChild(el('p','muted','Updated '+String(s.updated||'').replace('T',' ').slice(0,16)+' UTC. '+(s.source||'')));
+  });
+}
+
+/* ---------- Review ---------- */
+function decide(it,card,what,b1,b2){
+  if(card.__arm!==what){card.__arm=what;b1.classList.remove('arm');b2.classList.remove('arm');var b=what==='approve'?b1:b2;b.classList.add('arm');b.textContent='Tap again to confirm';
+    setTimeout(function(){if(card.__arm===what){card.__arm=null;b1.textContent='Approve';b2.textContent='Skip';b1.classList.remove('arm');b2.classList.remove('arm')}},4000);return}
+  if(!TOK){alert('Add your key in Settings first.');return}
+  b1.disabled=b2.disabled=true;
+  fetch(API+'/issues/'+it.number+'/labels',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},hdr()),body:JSON.stringify({labels:[what]})})
+   .then(function(r){if(!r.ok)throw new Error(r.status===401||r.status===403||r.status===404?'Your key was refused. Check it in Settings.':'GitHub said '+r.status);
+     card.classList.add('done');b1.hidden=b2.hidden=true;card.appendChild(el('p','muted',what==='approve'?'Approved ✓ It will be booked shortly.':'Skipped ✓'))})
+   .catch(function(e){b1.disabled=b2.disabled=false;card.__arm=null;b1.textContent='Approve';b2.textContent='Skip';b1.classList.remove('arm');b2.classList.remove('arm');alert(e.message)})}
+
+function reviewCard(it){
+  var p=parse(it.body),ls=labels(it),card=el('div','rv');
+  if(p.video&&safeVideo(p.video)){var v=el('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=p.video;card.appendChild(v)}
+  var ttl=it.title.replace(/^Review\s*/i,''),kind=kindOf(ttl);
+  if(kind)card.appendChild(el('span','tag',kind.toUpperCase()));
+  if(ls.indexOf('checks-warn')>=0)card.appendChild(el('span','tag warn','Check warning'));else if(ls.indexOf('checks-ok')>=0)card.appendChild(el('span','tag ok','Checks OK'));
+  var ia=el('a','tag','Issue #'+it.number+' ↗');ia.href=it.html_url;ia.target='_blank';ia.rel='noopener';card.appendChild(ia);
+  card.appendChild(el('h4','',stripKind(ttl)||ttl));
+  var cap=p.cap,shown=stripKind(ttl)||ttl;
+  if(cap&&cap.split('\n')[0].trim()===shown.trim())cap=cap.split('\n').slice(1).join('\n').trim();
+  if(cap)card.appendChild(el('div','cap',cap.slice(0,600)));
+  if(p.checks){var d=el('details');d.appendChild(el('summary','','Automatic checks'));d.appendChild(el('pre','',p.checks));card.appendChild(d)}
+  if(!p.video){var a=el('a','muted','Open the issue to watch (full video) ›');a.href=it.html_url;a.target='_blank';a.rel='noopener';card.appendChild(a)}
+  var bt=el('div','btns'),ok=el('button','go','Approve'),no=el('button','','Skip');ok.type=no.type='button';
+  if(!TOK){ok.disabled=no.disabled=true;var kb=el('button','btnline','Add key to enable');kb.type='button';kb.onclick=openSheet;card.appendChild(kb)}
+  ok.onclick=function(){decide(it,card,'approve',ok,no)};no.onclick=function(){decide(it,card,'skip',ok,no)};
+  bt.appendChild(ok);bt.appendChild(no);card.appendChild(bt);return card}
+
+function loadReview(){
+  var box=$('r-list');box.textContent='';box.appendChild(el('div','skel'));
+  apBanner($('r-ap'));keyState();
+  reviewRows(API,'review').then(function(rows){if(rows===null)throw new Error('Review list unavailable or incomplete. Refresh or check your key in Settings.');return rows})
+   .then(function(a){a=a.filter(function(x){return !x.pull_request});
+     reviewCoreRows=a;applyReviewCounts();
+     box.textContent='';
+     if(!a.length){box.appendChild(el('div','card','Nothing waiting. All reviewed ✓'));cache.review=1;return}
+     var head=el('div','row');head.appendChild(el('p','lab',a.length+' waiting'));head.appendChild(el('span','muted','Watch, then approve or skip'));box.appendChild(head);
+     a.forEach(function(it){var c=el('div','card');c.appendChild(reviewCard(it));box.appendChild(c)});
+     cache.review=1})
+   .catch(function(e){box.textContent='';box.appendChild(el('p','msg',e.message))})
+   .then(loadScenes);
+}
+
+/* ---------- How It Ticks review and retained folders ---------- */
+var sceneView='review';
+function sceneVideo(card,url){
+  // IPHONE_PLAY (owner 2026-11-16: video not tappable on iPhone): serve the phone copy from GitHub Pages (same site as this app, plain file server) instead of the CDN; keep a plain link as a second way in.
+  var m=(url||'').match(/(ce-[\w-]+\.mp4)$/);
+  if(m&&/zerenaod-ux\/content-engine/.test(url))url='https://zerenaod-ux.github.io/content-engine/videos/'+m[1];
+  if(url&&safeVideo(url)){var v=el('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='metadata';v.src=url+'#t=0.1';card.appendChild(v);
+    var a=el('a','muted','Video not playing? Tap here to open it ›');a.href=url;a.target='_blank';a.rel='noopener';a.style.display='block';a.style.margin='0 0 10px';card.appendChild(a)}
+}
+function trackSceneFiling(it,card,what,b1,b2){
+  b1.hidden=b2.hidden=true;b1.disabled=b2.disabled=true;card.__arm=null;
+  it.labels=labels(it).filter(function(x){return x!=='ce-approve'&&x!=='ce-skip'}).concat(['ce-'+what]);
+  var status=el('p','muted',what==='approve'?'Approval received. Filing into Saved…':'Skip received. Filing into Delete…');
+  status.setAttribute('role','status');card.appendChild(status);cache.review=0;updateReviewCounts();
+  var checks=0;
+  function check(){
+    if(!card.isConnected)return;
+    fetch(CE_API+'/issues/'+it.number+'?t='+Date.now(),{headers:hdr(),cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('unavailable');return r.json()})
+      .then(function(issue){
+        if(issue.state==='closed'){
+          status.textContent=what==='approve'?'Saved ✓':'Moved to Delete ✓';updateReviewCounts();
+          setTimeout(function(){if(card.isConnected){var wrapper=card.parentElement;card.remove();if(wrapper&&wrapper.classList.contains('card')&&!wrapper.children.length)wrapper.remove()}},2000);return;
+        }
+        if(++checks>=30){status.textContent='Your decision is recorded, but filing is taking longer than expected. Refresh folders to check again.';return}
+        setTimeout(check,10000);
+      }).catch(function(){status.textContent='Your decision is recorded. The filing status is temporarily unavailable; use Refresh folders to check again.'});
+  }
+  setTimeout(check,5000);
+}
+function decideScene(it,card,what,b1,b2,retry){
+  if(!retry&&card.__arm!==what){card.__arm=what;b1.classList.remove('arm');b2.classList.remove('arm');var b=what==='approve'?b1:b2;b.classList.add('arm');b.textContent='Tap again to confirm';
+    setTimeout(function(){if(card.__arm===what){card.__arm=null;b1.textContent='Approve';b2.textContent='Skip';b1.classList.remove('arm');b2.classList.remove('arm')}},4000);return}
+  if(!TOK){openSheet();return}b1.disabled=b2.disabled=true;
+  var wanted='ce-'+what,opposite='ce-'+(what==='approve'?'skip':'approve');
+  var headers=Object.assign({'Content-Type':'application/json'},hdr());
+  // The existing phone key only needs Issues write. Folder commits happen in Content Engine.
+  function requestError(r){return r.json().catch(function(){return {}}).then(function(data){
+    var message=data.message||'';
+    if(r.status===403&&(r.headers.get('x-ratelimit-remaining')==='0'||/rate limit/i.test(message)))throw new Error('GitHub is temporarily limiting requests. Wait a few minutes, then try again. Your choice was not saved.');
+    if(r.status===401||r.status===403||r.status===404)throw new Error('Your saved key cannot change How It Ticks reviews. In GitHub, give that key access to the content-engine repository with Issues: Read and write, then retry. Do not share your key.');
+    throw new Error('GitHub could not save your choice ('+r.status+'). Please retry.');
+  })}
+  var existing=labels(it);
+  function remove(label){if(existing.indexOf(label)<0)return Promise.resolve();return fetch(CE_API+'/issues/'+it.number+'/labels/'+label,{method:'DELETE',headers:headers}).then(function(r){if(!r.ok&&r.status!==404)return requestError(r)})}
+  remove(opposite).then(function(){return retry?remove(wanted):null})
+    .then(function(){return fetch(CE_API+'/issues/'+it.number+'/labels',{method:'POST',headers:headers,body:JSON.stringify({labels:[wanted]})})})
+    .then(function(r){if(!r.ok)return requestError(r);
+      trackSceneFiling(it,card,what,b1,b2);})
+    .catch(function(e){b1.disabled=b2.disabled=false;card.__arm=null;b1.textContent='Approve';b2.textContent='Skip';b1.classList.remove('arm');b2.classList.remove('arm');alert(e.message)})
+}
+function sceneCard(it){
+  var card=el('div','rv');sceneVideo(card,parse(it.body).video);
+  var kids=labels(it).indexOf('kids')>=0;   // Geary Town (kids channel): owner review only, never posted by How It Ticks
+  var eri=labels(it).indexOf('eri')>=0;   // 2026-12-15 Eri-Doodles: Approve only marks it approved; no channels yet, nothing posts
+  card.appendChild(el('span','tag',eri?'ERI-DOODLES · TIGRINYA · APPROVE DOES NOT POST':kids?'KIDS · GEARY TOWN · NOT POSTED':'NOT POSTED'));card.appendChild(el('h4','',it.title.replace(/^(Content Engine|How It Ticks|Geary Town|Eri-Doodles):\s*/,'')));
+  var bt=el('div','btns'),ok=el('button','go','Approve'),no=el('button','','Skip');ok.type=no.type='button';
+  if(!TOK){ok.disabled=no.disabled=true;var kb=el('button','btnline','Add key to enable');kb.type='button';kb.onclick=openSheet;card.appendChild(kb)}
+  ok.onclick=function(){decideScene(it,card,'approve',ok,no)};no.onclick=function(){decideScene(it,card,'skip',ok,no)};
+  var ls=labels(it),pending=ls.indexOf('ce-approve')>=0?'approve':ls.indexOf('ce-skip')>=0?'skip':null;
+  if(pending)trackSceneFiling(it,card,pending,ok,no);
+  bt.appendChild(ok);bt.appendChild(no);card.appendChild(bt);return card;
+}
+
+function foldTop(c){var lab=Array.prototype.filter.call(c.children,function(n){return n.className==='lab'&&n.textContent==='Top videos'})[0];if(!lab)return;
+  var vs=[],n=lab.nextElementSibling;while(n&&n.classList.contains('vid')){vs.push(n);n=n.nextElementSibling}
+  var d=document.createElement('details');d.className='bn-fold';var sm=document.createElement('summary');sm.textContent='Top '+vs.length+' videos';d.appendChild(sm);vs.forEach(function(v){d.appendChild(v)});c.insertBefore(d,lab);lab.remove()}
+function loadScenes(){
+  var host=$('r-scenes');if(!host){host=el('div');host.id='r-scenes';$('t-review').appendChild(host)}host.textContent='';
+  var head=el('div','row');head.appendChild(el('p','lab','How It Ticks'));
+  var all=el('a','chip','All videos ↗');all.href='https://github.com/zerenaod-ux/content-engine/releases';all.target='_blank';all.rel='noopener';head.appendChild(all);host.appendChild(head);
+  var tabs=el('div','btns seg');[['review','Review'],['saved','Saved'],['delete','Skipped']].forEach(function(pair){var b=el('button',sceneView===pair[0]?'go':'',pair[1]);b.type='button';b.onclick=function(){sceneView=pair[0];loadScenes()};tabs.appendChild(b)});host.appendChild(tabs);
+  var refresh=el('button','chip','Refresh');refresh.type='button';refresh.onclick=loadScenes;head.insertBefore(refresh,all);
+  var box=el('div');host.appendChild(box);
+  if(sceneView==='review'){
+    reviewRows(CE_API,'scene-review').then(function(rows){if(rows===null)throw new Error('How It Ticks review list unavailable or incomplete. Refresh to try again.');
+      rows=rows.filter(function(x){return !x.pull_request});reviewCeRows=rows;applyReviewCounts();
+      if(!rows.length)box.appendChild(el('div','card','No How It Ticks videos waiting for review.'));
+      rows.forEach(function(it){var card=el('div','card');card.appendChild(sceneCard(it));box.appendChild(card)});
+    }).catch(function(e){box.appendChild(el('p','msg',e.message))});return;
+  }
+  box.appendChild(el('p','muted',sceneView==='saved'?'Approved videos stay in Saved. See Status for each platform’s scheduled and published videos.':'Skipped videos held here. Nothing is deleted.'));
+  fetch(CE_API+'/contents/data/scenes/review/index.json?ref=main&t='+Date.now(),{headers:Object.assign({},hdr(),{'Accept':'application/vnd.github.raw+json'})}).then(function(r){if(!r.ok)throw new Error('Folders are not available yet ('+r.status+').');return r.json()}).then(function(index){
+    var rows=(index.items||[]).filter(function(x){return x.folder===sceneView});
+    if(!rows.length)box.appendChild(el('div','card',sceneView==='saved'?'No approved How It Ticks videos saved yet.':'No skipped How It Ticks videos held here yet.'));
+    rows.forEach(function(it){var outer=el('div','card'),card=el('div','rv');sceneVideo(card,it.video);card.appendChild(el('span','tag',sceneView==='saved'?'APPROVED · SEE STATUS':'DELETE · HELD'));card.appendChild(el('h4','',it.title));outer.appendChild(card);box.appendChild(outer)});
+  }).catch(function(e){box.appendChild(el('p','msg',e.message))});
+}
+
+/* ---------- Health ---------- */
+function ceDate(value){
+  var d=new Date(value);return Number.isNaN(d.getTime())?'Time not available':d.toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+}
+
+function productionStatus(host){
+  jget(CE_RAW+'data/operations/latest.json').then(function(report){
+    host.textContent='';host.appendChild(el('h4','','Video production'));
+    if(!report||!report.jobs){host.appendChild(el('p','pub-meta','No tracked production stage is available yet. The job list below shows current GitHub activity.'));return;}
+    var labels={'daily-short':'Daily short','short':'Experimental short','full':'Original full video'},shown=0;
+    Object.keys(labels).forEach(function(key){
+      var job=report.jobs[key];if(!job)return;shown++;
+      var view=StudioPublishing.stageView(job,Date.now());var row=el('div','pub-entry');row.appendChild(el('strong','',labels[key]));row.appendChild(el('p','',view.label));
+      if(job.reason)row.appendChild(el('p','pub-meta',job.reason));
+      if(job.retryable&&job.next_retry_at)row.appendChild(el('p','pub-meta','Automatic retry eligible after '+ceDate(new Date(job.next_retry_at*1000).toISOString())+' Chicago.'));
+      if(job.state==='needs_attention')row.appendChild(el('p','pub-notice','Automatic retries stopped. A content or configuration correction is needed.'));
+      row.appendChild(el('p','pub-meta','Reported '+ceDate(job.updated_at)+' Chicago · attempt '+nf(job.attempt)));
+      if(view.stale)row.appendChild(el('p','pub-meta','No recent stage update. This is last-known information; check Automatic jobs below for the current run outcome.'));
+      host.appendChild(row);
+    });
+    var proof=report.jobs['self-test'];
+    if(proof&&proof.attempt>=2&&proof.state==='rendered')host.appendChild(el('p','pub-meta','Automatic recovery self-test passed after a simulated outage. No media or publishing was involved.'));
+    if(!shown)host.appendChild(el('p','pub-meta','Production stage tracking is enabled; the next tracked run will appear here.'));
+    host.appendChild(el('p','pub-meta','Service failures can resume from saved work. Content errors are held for correction. Your approval is still required.'));
+  });
+}
+
+function ceHealth(host){
+  var c=el('section','card chan');c.id='howitticks-publishing';c.style.setProperty('--c','var(--hi)');
+  c.appendChild(el('h3','','How It Ticks · Publishing'));c.appendChild(el('p','pub-meta','Approved videos, separated by platform. Times are Chicago time.'));host.appendChild(c);
+  var progress=el('section','pub-production');c.appendChild(progress);productionStatus(progress);
+  // 2026-12-16 owner yes: How It Ticks learns from its own views (shelfmade-dashboard ht-learn, rules update Sunday evening)
+  // 2026-12-16 owner: the posting rule in plain words (content-engine posting-slots.json)
+  (function(){var pr=el('p','pub-meta','Posting rule: loading...');c.appendChild(pr);
+    fetch(CE_RAW+'posting-slots.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
+      pr.textContent='Posting rule: '+(d.only_3d?'only the new 3D style, ':'')+'2 videos a day on YouTube (12:30 and 4:30 PM), TikTok (6:00 and 8:30 PM) and Instagram (7:00 and 9:00 PM), Chicago time.'+(d.only_3d?' Older-style videos stay approved but are not posted for now. New 3D films: up to 3 a day.':'')}).catch(function(){pr.textContent='Posting rule: unavailable.'})})();
+  (function(){var lp=el('p','pub-meta','How It Ticks learning: loading...');c.appendChild(lp);
+    fetch('./ht-learning.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){var rs=d.rules||{},ks=Object.keys(rs).filter(function(k){return rs[k]});
+      var t=ks.map(function(k){var x=rs[k];return x.prefer+' beats '+x.demote+' '+x.ratio+'x ('+x.n[x.prefer]+' vs '+x.n[x.demote]+' videos)'}).join(' · ');
+      lp.textContent='How It Ticks learning ('+ceDate(d.updated)+', '+d.videos+' videos): '+(t||'no clear winner yet, collecting 48 h and 7 day views')+'.'}).catch(function(){lp.textContent='How It Ticks learning: no report yet.'})})();
+  c.appendChild(el('div','skel'));
+  Promise.all([jget(CE_RAW+'data/scenes/review/index.json'),jget(CE_RAW+'publish/state.json'),jget(CE_RAW+'data/scenes/publishing-status.json'),jget(CE_RAW+'publish/live.json'),jget(CE_RAW+'publish/ce-autopilot.json')]).then(function(r){
+    c.querySelectorAll('.skel').forEach(function(x){x.remove()});
+    var report=r[2],fresh=StudioPublishing.freshness(report,Date.now());
+    var when=report&&report.checked_at?'Last checked '+ceDate(report.checked_at)+' Chicago':'Live publishing verification is not available yet.';
+    c.appendChild(el('p','pub-meta',when+(fresh==='stale'?' · This snapshot is older than 30 minutes.':'')));
+    if(!r[0]||!r[1]){c.appendChild(el('p','pub-notice','Could not load the approval or publishing list. Counts are unavailable; refresh to try again.'));return;}
+    if(fresh==='unavailable'||!report.complete)c.appendChild(el('p','pub-notice','Some platform status is unavailable. A scheduled time passing does not confirm publication.'));
+    var settings=r[3]&&r[4]?'Publishing '+(r[3].on?'on':'off')+' · '+(r[4].on?'Automatic approval on':'Your approval required'):'Publishing settings unavailable';
+    c.appendChild(el('p','pub-notice',settings+'. Goal: 3 new videos and 2 posts per platform daily, with enough approved videos.'));
+    PL.forEach(function(platform){
+      var key=platform[0],rows=StudioPublishing.platformRows(r[0],r[1],report,key),totals=StudioPublishing.counts(rows);
+      var section=el('section','pub-platform');section.appendChild(el('h4','',platform[1]));
+      var numbers=el('div','pub-counts');[['ready','Ready'],['scheduled','Scheduled'],['published','Published'],['attention','To check']].forEach(function(pair){var cell=el('div');cell.appendChild(el('b','',totals?nf(totals[pair[0]]):'n/a'));cell.appendChild(el('small','',pair[1]));numbers.appendChild(cell)});section.appendChild(numbers);
+      var detail=el('details');var visible=(rows||[]).filter(function(x){return x.status!=='held'});detail.appendChild(el('summary','',visible.length?'View '+visible.length+' videos':'No videos in this queue'));if(key==='youtube')detail.open=true;
+      visible.forEach(function(item){
+        var entry=el('div','pub-entry');entry.appendChild(el('span','pub-pill '+item.status,item.label));entry.appendChild(el('strong','',item.title));
+        if(item.due)entry.appendChild(el('p','',item.status==='published'?'Scheduled for '+ceDate(item.due)+' · publication confirmed':ceDate(item.due)+' Chicago'));
+        else if(item.status==='ready')entry.appendChild(el('p','','Approved and waiting for the publisher to assign a slot.'));
+        else if(item.status==='failed')entry.appendChild(el('p','','The platform reported a publishing problem.'));
+        if(item.video&&safeVideo(item.video)){var watch=el('a','','Watch video ↗');watch.href=item.video;watch.target='_blank';watch.rel='noopener';entry.appendChild(watch)}
+        detail.appendChild(entry);
+      });
+      if(totals&&totals.held)detail.appendChild(el('p','pub-meta',totals.held+' older video held by a previous publishing decision.'));
+      section.appendChild(detail);var channel=el('a','btnline','Open '+platform[1]+' channel ↗');channel.href=LINKS.howitticks[key];channel.target='_blank';channel.rel='noopener';section.appendChild(channel);c.appendChild(section);
+    });
+    c.appendChild(el('p','pub-meta','Ready means approved, not yet scheduled. Published means the platform confirmed it at the last check.'));
+    var refresh=el('button','btnline','Refresh publishing status');refresh.type='button';refresh.onclick=function(){loadHealth()};c.appendChild(refresh);
+  }).catch(function(){c.querySelectorAll('.skel').forEach(function(x){x.remove()});c.appendChild(el('p','pub-notice','Publishing status could not be loaded. Tap Refresh to try again.'))});
+}
+function soonHealth(b){
+  var c=el('div','card'),t=el('div','row');t.appendChild(el('b','',b.n));t.appendChild(el('span','tag warn','Not set up yet'));c.appendChild(t);
+  var g=el('div','plat');[['Past slots',0],['Scheduled',0],['Waiting',0]].forEach(function(p){var d=el('div');d.appendChild(el('b','',nf(p[1])));d.appendChild(el('small','',p[0]));g.appendChild(d)});c.appendChild(g);
+  PL.forEach(function(p){c.appendChild(el('p','muted',p[1]+': not set up yet'))});
+  return c}
+function brandHealth(b,S,A,AN,now){
+  var pub=0,sch=0,last=null,until=null,known={},waiting={};
+  S.forEach(function(s){var d=(s&&s.done)||{};Object.keys(d).forEach(function(id){known[id]=1;var t=Date.parse(d[id]&&d[id].due);if(!t)return;if(t<=now){pub++;if(!last||t>last)last=t}else{sch++}if(!until||t>until)until=t})});
+  A.forEach(function(a){((a&&a.items)||[]).forEach(function(i){if(i.id&&!known[i.id])waiting[i.id]=1})});
+  var w=Object.keys(waiting).length,notes=[],lvl='ok';
+  if(!S.some(Boolean)){lvl='bad';notes.push('Cannot read the booking list from GitHub.')}
+  if(last&&now-last>30*36e5){lvl='warn';notes.push('Last post was '+ago(now-last)+' ago.')}
+  if(!until||until<now+36e5*6){if(lvl!=='bad')lvl='warn';notes.push('Nothing booked more than a few hours ahead.')}
+  var c=el('div','card'),t=el('div','row');t.appendChild(el('b','',b.n));
+  t.appendChild(el('span','tag '+(lvl==='ok'?'ok':lvl==='warn'?'warn':'bad'),lvl==='ok'?'All good':lvl==='warn'?'Needs a look':'Problem'));c.appendChild(t);
+  var g=el('div','plat');[['Past slots',pub],['Scheduled',sch],['Waiting',w]].forEach(function(p){var d=el('div');d.appendChild(el('b','',nf(p[1])));d.appendChild(el('small','',p[0]));g.appendChild(d)});c.appendChild(g);
+  if(until&&until>now)c.appendChild(el('p','muted','Booked until '+new Date(until).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})));
+  if(last)c.appendChild(el('p','muted','Last scheduled time '+ago(now-last)+' ago. Past slots are not confirmation of publication.'));
+  notes.forEach(function(x){c.appendChild(el('p','muted',x))});
+  return c}
+
+function loadHealth(){
+  var pre=$('x-pre'),dep=$('x-dep'),self=$('x-self'),br=$('x-brands'),jobs=$('x-jobs');
+  pre.textContent='';dep.textContent='';self.textContent='';br.textContent='';
+  var now=Date.now();
+  jget(RAW+'publish/preflight.json').then(function(c){if(!c)return;
+    var col={ok:'#2a9d4b',warn:'#d98e04',bad:'#c0392b'}[c.ready]||'#888';
+    var d=el('div','banner');d.style.setProperty('--c',col);d.appendChild(el('b','','Ready to leave? '+({ok:'YES',warn:'ALMOST',bad:'NO'}[c.ready]||'?')));
+    (c.checks||[]).forEach(function(k){d.appendChild(el('div','muted',({ok:'OK ',warn:'CHECK ',bad:'FIX '}[k.level]||'')+k.name+': '+k.text))});
+    d.appendChild(el('div','muted','Checked '+(c.at||'').replace('T',' ').slice(0,16)+' UTC'));pre.appendChild(d)});
+  jget(RAW+'publish/deps.json').then(function(c){if(!c)return;
+    var col={ok:'#2a9d4b',warn:'#d98e04',bad:'#c0392b'}[c.level]||'#888';
+    var d=el('div','banner');d.style.setProperty('--c',col);d.appendChild(el('b','','Free services and Plan B: '+({ok:'all up',warn:'watch',bad:'one is down'}[c.level]||'?')));
+    (c.rows||[]).forEach(function(r){var s=({up:'UP ',busy:'BUSY ',down:'DOWN '}[r.status]||'')+r.name+(r.used_percent!=null?' ('+r.used_percent+'% used'+(r.days_to_80!=null?', ~'+r.days_to_80+' days to 80%':'')+')':'')+((r.status!=='up'||/GAP/.test(r.planb||''))?' - '+(r.planb||''):'');d.appendChild(el('div','muted',s))});
+    d.appendChild(el('div','muted','Checked '+(c.at||'').replace('T',' ').slice(0,16)+' UTC, daily'));dep.appendChild(d)});
+  jget(RAW+'publish/selfcheck.json').then(function(c){if(!c)return;
+    var card=el('div','card');var row=el('div','row');row.appendChild(el('b','','Self-check'));row.appendChild(el('span','tag '+(c.level==='ok'?'ok':'warn'),c.level==='ok'?'Everything verified':'Needs a look'));card.appendChild(row);
+    (c.checks||[]).forEach(function(r){var p=el('div','prob');p.appendChild(el('span','ic '+(r.ok?'ok':'bad'),r.ok?'✓':'!'));var d=el('div');d.appendChild(el('b','',r.name));d.appendChild(el('div','muted',r.text));p.appendChild(d);card.appendChild(p)});
+    self.appendChild(card);$('k-health').textContent=c.level==='ok'?'OK':'Check'});
+  ceHealth(br);
+  var BRH=BR.filter(function(b){return !b.soon});
+  Promise.all([].concat(BRH.map(function(b){return Promise.all(stateFiles(b))}),
+                        BRH.map(function(b){return Promise.all(approvedFiles(b))})))
+   .then(function(r){BRH.forEach(function(b,i){br.appendChild(brandHealth(b,r[i],r[BRH.length+i],null,now))});
+     BR.filter(function(b){return b.soon}).forEach(function(b){br.appendChild(soonHealth(b))})});
+  loadJobs(jobs,now);
+}
+
+
+function loadJobs(host,now){
+  host.textContent='';host.appendChild(el('div','skel'));
+  var sources=[{name:'ShelfMade, MindLore & Doodles',api:API,ce:false},{name:'How It Ticks',api:CE_API,ce:true}];
+  Promise.all(sources.map(function(source){return fetch(source.api+'/actions/runs?per_page=100',{headers:hdr()}).then(function(r){if(!r.ok)throw Error('unavailable');return r.json()}).catch(function(){return null})})).then(function(results){
+    host.textContent='';host.appendChild(el('p','lab','Automatic jobs · all four systems'));
+    sources.forEach(function(source,i){
+      host.appendChild(el('h4','',source.name));
+      var data=results[i];if(!data){host.appendChild(el('p','pub-notice','Job status unavailable. Refresh to try again.'));return;}
+      var rows=StudioPublishing.latestJobs(data.workflow_runs||[],source.ce?CE_JOBS:CORE_JOBS);
+      if(!rows.length){host.appendChild(el('p','muted','No recent matching jobs were returned.'));return;}
+      rows.forEach(function(x){
+        var status=x.status!=='completed'?x.status:(x.conclusion||'Unknown'),label=status==='success'?'Passed':status==='failure'?'Failed':status==='in_progress'?'Running':status==='queued'?'Queued':status==='skipped'?'Skipped':status==='cancelled'?'Cancelled':status;
+        var link=el('a','job');link.href=x.html_url;link.target='_blank';link.rel='noopener';link.appendChild(el('span','',(source.ce?CE_JOBS:CORE_JOBS)[x.name]||x.name));link.appendChild(el('span',status==='failure'?'bad':'',label+' · '+ago(now-Date.parse(x.updated_at||x.created_at))+' ago ↗'));host.appendChild(link);
+      });
+      if(source.ce)host.appendChild(el('p','muted','Daily production and experimental comparisons are separate. A passing job is not a video quality approval.'));
+    });cache.health=1;
+  });
+}
+
+/* ---------- Channels ---------- */
+function loadChannels(){
+  updateReviewCounts();
+  var list=$('c-list');list.textContent='';list.appendChild(el('div','skel'));
+  var an={};
+  Promise.all(BR.filter(function(b){return !b.soon}).map(function(b){return jget(RAW+'data/analytics/'+b.k+'.json').then(function(d){an[b.k]=d||{}})}))
+   .then(function(){return jget(RAW+'data/daily/history.json')}).then(function(h){
+     h=h||{};var days=Object.keys(h).sort(),now=h[days[days.length-1]]||{};list.textContent='';
+     BR.forEach(function(b){
+       if(b.ce&&!(an[b.k]||{}).videos){list.appendChild(ceHomeCard(b));return;}
+       var a=an[b.k]||{},vids=(a.videos||[]).filter(function(v){return (v.privacy||'public')==='public'}),tot=Array.isArray(a.videos)?vids.reduce(function(s,v){return s+(v.views||0)},0):null;
+       var c=el('section','card chan');c.style.setProperty('--c',b.c);
+       var h3=el('h3');var l=el('span');l.appendChild(el('span','dot'));l.appendChild(document.createTextNode(b.n));h3.appendChild(l);c.appendChild(h3);
+       c.appendChild(el('p','muted',nf(a.subscribers)+' subscribers · '+nf(vids.length)+' public videos · '+nf(tot)+' views (YouTube)'));
+       var lk=LINKS[b.k]||{};var lr=el('div','linkrow');
+       PL.forEach(function(p){if(!lk[p[0]])return;var a=el('a','chip',p[1]+' channel ↗');a.href=lk[p[0]];a.target='_blank';a.rel='noopener';lr.appendChild(a)});
+       if(lr.childNodes.length)c.appendChild(lr);
+       var top=vids.slice().sort(function(x,y){return (y.views||0)-(x.views||0)}).slice(0,5);
+       if(top.length){c.appendChild(el('p','lab','Top videos'));top.forEach(function(v){var r=el('a','vid');r.href='https://www.youtube.com/watch?v='+encodeURIComponent(v.id||'');r.target='_blank';r.rel='noopener';r.appendChild(el('span','',(v.title||'').slice(0,58)));r.appendChild(el('span','',nf(v.views)+' ↗'));c.appendChild(r)})}
+       var rows=el('div','plat');PL.forEach(function(p){var n=now[b.k+'/'+p[0]];var cell=el('div');cell.appendChild(el('small','',p[1]));cell.appendChild(el('b','',n?nf(n.views):'n/a'));cell.appendChild(el('em','',n&&n.videos!=null?nf(n.videos)+' posts':''));rows.appendChild(cell)});
+       if(b.soon)c.appendChild(el('p','muted','Not set up yet: accounts do not exist yet.'));
+       c.appendChild(el('p','lab','Today on each platform'));c.appendChild(rows);
+       foldTop(c);list.appendChild(c)});
+     applyReviewCounts();cache.channels=1}).catch(function(){list.textContent='';list.appendChild(el('p','msg','Could not load channel numbers. Tap Refresh.'))});
+  jget(RAW+'data/growth/scoreboard.json').then(function(c){
+    var box=$('c-growth');box.textContent='';
+    if(!c||!c.brands){box.appendChild(el('p','lab','Growth scoreboard'));box.appendChild(el('p','muted','Not ready yet (needs a few days of numbers).'));return}
+    box.appendChild(el('p','lab','Growth scoreboard'));
+    Object.keys(c.brands).forEach(function(k){var b=c.brands[k],t=b.totals||{},ch=b.change_7d||b.change_3d;
+      box.appendChild(el('p','muted',k+': '+nf(t.views)+' views, '+nf(t.subs)+' subs'+(ch?' · last days +'+nf(ch.views)+' views, +'+nf(ch.subs)+' subs':' · change shows after a few days')));
+      var mo=b.monetization;if(mo)box.appendChild(el('p','muted','Pay threshold: '+mo.subs_now+'/1000 subs ('+mo.subs_pct+'%), ~'+mo.est_watch_hours+'/4000 watch hours'));
+      var top=(b.top||[])[0];if(top)box.appendChild(el('p','muted','Best: '+top.title+' ('+top.vpd+'/day)'));
+      (b.feature_lifts||[]).slice(0,2).forEach(function(x){box.appendChild(el('p','muted',x.feature+' = '+x.value+': '+x.lift+'x ('+x.n+' videos)'))})});
+    box.appendChild(el('p','muted','Updated '+(c.updated||'').replace('T',' ').slice(0,16)+' UTC'));
+  });
+}
+
+function loadTab(name){
+  if(name==='home')loadHome();
+  else if(name==='review')loadReview();
+  else if(name==='health')loadHealth();
+  else if(name==='channels')loadChannels();
+  else if(name==='scanner')loadScanner();
+}
+// 2026-12-14 owner: pull down to refresh (any tab). Drag down from the top of the page past the line and let go.
+(function(){var y0=null,dy=0,tip=document.createElement('div');
+  tip.style.cssText='position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:50;padding:8px 14px;border-radius:20px;background:#000c;color:#fff;font:600 14px system-ui;transition:transform .15s;pointer-events:none';
+  document.body.appendChild(tip);
+  function show(t,on,px){tip.textContent=t;tip.style.transform='translate(-50%,'+(on?px:-60)+'px)'}
+  addEventListener('touchstart',function(e){var a=e.target;if(window.scrollY>0||e.touches.length>1||(a&&/INPUT|TEXTAREA|SELECT|VIDEO/.test(a.tagName))){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>12&&window.scrollY<=0)show(dy>80?'Release to refresh':'Pull to refresh',true,Math.min(dy/2,50));else show('',false)},{passive:true});
+  addEventListener('touchend',function(){if(y0!=null&&dy>80&&window.scrollY<=0){show('Refreshing…',true,40);$('rf').onclick();setTimeout(function(){show('',false)},900)}else show('',false);y0=null;dy=0},{passive:true});
+})();
+// 2026-12-14 owner: the refresh felt dead (same data came back with no sign). It now spins and the scanner shows when it was checked.
+$('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(function(){b.classList.remove('spin')},900);cache={};loadTab(currentTab())};
+
+
+/* ---------- Scanner V2 (fifth system, 2026-12-11) ----------
+   The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
+   this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
+(function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false;   // 2026-12-17: collapsed by default; the first-look card above carries what matters
+function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
+function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
+function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
+function loadScanner(){
+  var host=$('sc-body'),topic=scanFeed();
+  if(SCAN_TIMER){clearTimeout(SCAN_TIMER);SCAN_TIMER=null}
+  if(!topic){host.textContent='';
+    // 2026-12-11: a link opened from chat lands in Safari, and the home-screen app keeps separate storage,
+    // so the app itself takes the code: paste it (or tap Paste) and tap Link.
+    var b=el('div','card');b.appendChild(el('p','lab','Link the scanner'));
+    b.appendChild(el('p','muted','Copy the scanner code from Claude (it starts with sv2-), then tap Paste and Link.'));
+    var inp=document.createElement('input');inp.type='text';inp.placeholder='sv2-...';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;
+    inp.style.cssText='width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);margin:8px 0';
+    var row=el('p','');var pb=el('button','chip','Paste');pb.type='button';var lb=el('button','chip','Link');lb.type='button';lb.style.marginLeft='8px';
+    var msg=el('p','muted','');
+    pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){inp.value=(t||'').trim()}).catch(function(){msg.textContent='Could not read the clipboard. Long-press the box and paste.'});else msg.textContent='Long-press the box and paste.'};
+    lb.onclick=function(){var v=(inp.value||'').trim().replace(/^.*scanner-feed=/,'');
+      if(!/^[A-Za-z0-9-]{12,64}$/.test(v)){msg.textContent='That code does not look right. It starts with sv2-.';return}
+      try{localStorage.setItem('scanfeed',v)}catch(e){}loadScanner()};
+    row.appendChild(pb);row.appendChild(lb);b.appendChild(inp);b.appendChild(row);b.appendChild(msg);host.appendChild(b);return}
+  fetch('https://ntfy.sh/'+topic+'-feed/json?poll=1&since=12h').then(function(r){return r.text()}).then(function(t){
+    var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});
+    var d=last?JSON.parse(last.message):null;
+    // 2026-12-14 owner: every heads-up and open run of the day, behind an arrow (its own feed: <topic>-heat)
+    fetch('https://ntfy.sh/'+topic+'-heat/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t2){
+      var h=null;t2.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')h=o}catch(e){}});
+      try{SCAN_DAYHEAT=h?JSON.parse(h.message):null}catch(e){SCAN_DAYHEAT=null}
+      // 2026-12-15 owner: Scanner V3 grades (test). V3 on the Mac sends them to <topic>-v3, 5 to 10 AM CT only (ntfy limit is shared with V2).
+      fetch('https://ntfy.sh/'+topic+'-v3/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t3){
+        var rows={},day=null;t3.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var m=JSON.parse(o.message);if(!m.v3)return;
+          if(day&&m.day!==day&&m.day>day)rows={};if(!day||m.day>=day){day=m.day;(m.rows||[]).forEach(function(x){rows[x.s+' '+x.t]=x})}}catch(e){}});
+        SCAN_V3={day:day,rows:Object.keys(rows).map(function(k){return rows[k]})};renderScanner(host,d)}).catch(function(){SCAN_V3=null;renderScanner(host,d)})
+      }).catch(function(){renderScanner(host,d)});
+  }).catch(function(){host.textContent='';host.appendChild(el('div','card','Could not reach the scanner feed. Check your internet and tap refresh.'))});
+  SCAN_TIMER=setTimeout(function tick(){var a=document.activeElement;if(currentTab()!=='scanner')return;if(a&&a.type==='search')SCAN_TIMER=setTimeout(tick,60000);else loadScanner()},60000);
+}
+
+// 2026-12-17 owner: "make it the things that I have to most focus things like in a short time ... they should
+// show in a first look in my app". One card, at the very top of the Scanner tab, holding ONLY today's STRONG
+// alarms. Big type, the reason in plain words, biggest mover first, RUNNER ones marked gold. Everything else
+// stays below, unchanged. Heads-up rows are left out on purpose: they are not alarms and do not ring.
+var V3LAB={quietpop:'Quiet wake-up near the day high',up13:'Up 13%+',newhigh:'New high of day',headsup:'Heads-up first',sweetclimb:'Climb setup',down:'Down on the day',openburst:'Opening-minute burst',lateclimb:'Late climb',earlyclimb:'Early climb',flags2:'2+ red flags'};
+var V3BAD={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
+function renderFocus(host){
+  var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+  var isToday=SCAN_V3&&SCAN_V3.day===etToday;
+  var rows=(isToday&&SCAN_V3.rows)||[];
+  // STRONG alarms only. Not heads-ups (x.e), because those never ring and win far less often.
+  // 2026-12-21 owner's yes: V3 has a new grade EARLY (letter E) = his quiet wake-up, graded BEFORE the run. It rings
+  // like STRONG, so it shows here first. STRONG is now the late confirm (the stock already ran).
+  var early=rows.filter(function(x){return x.g==='E'&&!x.e}).sort(function(a,b){return a.t<b.t?1:(a.t>b.t?-1:0)});
+  var strong=rows.filter(function(x){return x.g==='S'&&!x.e});
+  // NEWEST first. 2026-12-17: sorting by size was wrong for live trading. WIMI showed only +23% at its alarm
+  // and then ran +376%, so the gain at alarm time does not tell you which one matters. What matters is which
+  // one is happening NOW. RUNNER ones are marked gold instead of being pushed to the top, so a brand new
+  // alarm is never buried under an old one.
+  strong.sort(function(a,b){return a.t<b.t?1:(a.t>b.t?-1:0)});
+  // 2026-12-17: a STRONG clearing the day's earlier high by 5%+ held 90% over Dec 15-17 vs 28% for the rest,
+  // and it separated on every one of the three days. Shown as a top tier, still newest-first within it.
+  function isPrime(x){return x.hi!=null&&x.hi>=5}
+  strong=strong.filter(isPrime).concat(strong.filter(function(x){return !isPrime(x)}));
+  var nStrong=strong.length;strong=early.concat(strong);
+  var c=el('div','fx-card'+(strong.length?'':' fx-none'));
+  var t=el('p','fx-ttl');t.appendChild(el('b','','\u2605 Look at these first'));
+  t.appendChild(el('span','',strong.length?(early.length+' early, '+nStrong+' strong (late confirm) today'):'nothing early or strong yet'));
+  c.appendChild(t);
+  if(!strong.length){
+    c.appendChild(el('p','fx-why',isToday?'No early or strong alarm yet today. Anything weaker is below, and is usually a skip.':'No grades yet today. They start arriving at 3 AM your time.'));
+    host.appendChild(c);return}
+  strong.slice(0,6).forEach(function(x){
+    var b=el('button','fx-big'+(isPrime(x)?' fx-prime':'')+(x.run?' fx-run':''));b.type='button';
+    var top=el('div','fx-top');
+    top.appendChild(el('span','fx-sym',x.s));
+    if(x.up!=null)top.appendChild(el('span','fx-up',(x.up>0?'+':'')+x.up+'%'));
+    top.appendChild(el('span','fx-when',ctTime(x.t)));
+    b.appendChild(top);
+    if(x.g==='E')b.appendChild(el('span','fx-tag fx-gold','EARLY: quiet wake-up, before the run'));
+    if(x.g!=='E'&&isPrime(x))b.appendChild(el('span','fx-tag fx-prime-tag','\u2714 CLEARS THE DAY HIGH BY '+x.hi+'%'));
+    if(x.run)b.appendChild(el('span','fx-tag fx-gold','\u2605 BIG RUN profile'));
+    (x.m||[]).forEach(function(k){b.appendChild(el('span','fx-tag'+(V3BAD[k]?' fx-warn':''),(V3BAD[k]?'! ':'+ ')+(V3LAB[k]||k)))});
+    b.appendChild(el('p','fx-why',x.g==='E'
+      ? 'Quiet stock, first pop, not down on the day, within 3% of the day\u2019s high. Dec 14-21: 37 of 63 reached +10% and 27 held; it lost on 2 days of 5. A quick +10%, not a proven long hold. Set your stop.'
+      : isPrime(x)
+      ? 'Clears the day\u2019s earlier high by 5%+. Over Dec 15-17 these held 90% of the time (20 of 22); strongs under 5% held 28%. Still set your stop.'
+      : (x.run ? 'Matches the profile that ran 50%+ most often. Still set your stop.'
+               : 'LATE CONFIRM: the stock already ran. Two or more good signs and no killer warning. It is NOT clearing the day\u2019s earlier high by 5%, and those held 28% over Dec 15-17.')));
+    b.onclick=function(){window.open('https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US','_blank','noopener')};
+    c.appendChild(b)});
+  if(strong.length>6)c.appendChild(el('p','fx-hint','+'+(strong.length-6)+' more early or strong today, in the list below.'));
+  c.appendChild(el('p','fx-hint','Tap one to open its chart. Everything weaker is below.'));
+  host.appendChild(c)}
+  // 2026-12-15 owner: Scanner V3 section (grades on top of V2's alarms; marks only, nothing hidden)
+function renderV3(host,d){var c=el('div','card hu-card'+((SCAN_V3TAB==='S'||SCAN_V3TAB==='E')?' hu-card-good':''));var hd=el('div','hu-head');hd.appendChild(el('b','','\u2605 Scanner V3 grades (test)'));
+    var etToday=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),isToday=SCAN_V3&&SCAN_V3.day===etToday;   // 2026-12-16 owner saw yesterday's grades: show today only
+    var rows=(isToday&&SCAN_V3.rows)||[],cnt=function(g){return rows.filter(function(x){return x.g===g}).length};
+    hd.appendChild(el('span','hu-count',String(cnt('E')+cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(host,d)};hd.appendChild(tg);c.appendChild(hd);
+    if(SCAN_V3OPEN){
+      c.appendChild(el('p','sc-rule','EARLY = quiet wake-up, before the run (a burst, not down on the day, within 3% of the day high). STRONG = late confirm: the stock already ran, quick +10%, do not hold. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
+      // 2026-12-21: a grade letter this card does not know (E was new today) must never hide rows again: it gets an Other tab. H = heads-up rows, shown on the V3 page only.
+      var V3KNOWN={E:1,S:1,C:1,W:1,H:1},nOther=rows.filter(function(x){return !V3KNOWN[x.g]}).length;
+      var tb=el('p','');[['E','Early'],['S','Strong (late confirm)'],['C','Check'],['W','Weak']].concat(nOther?[['O','Other']]:[]).forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+(p[0]==='O'?nOther:cnt(p[0])));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(host,d)};tb.appendChild(b)});c.appendChild(tb);
+      var L=V3LAB,bad=V3BAD;
+      var shown=rows.filter(function(x){return SCAN_V3TAB==='O'?!V3KNOWN[x.g]:x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
+      if(!shown.length)c.appendChild(el('p','muted',isToday?'None in this group today.':('No V3 grades yet today'+(SCAN_V3&&SCAN_V3.day?' (last ones were from '+SCAN_V3.day.slice(5).replace('-','/')+')':'')+'. They arrive from 3 AM CT while V3 runs on the Mac.')));
+      shown.forEach(function(x){var r=el('div','hu-row'+((x.g==='S'||x.g==='E')?' hu-good':''));var lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.up!=null)lf.appendChild(el('span','hu-px',(x.up>0?'+':'')+x.up+'%'));r.appendChild(lf);
+        var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));(x.m||[]).forEach(function(k){md.appendChild(el('span','sc-tag'+(bad[k]?'':' sc-ok'),(bad[k]?'! ':'+ ')+(L[k]||k)))});r.appendChild(md);
+        var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';r.appendChild(ch);c.appendChild(r)});
+    }
+    host.appendChild(c)}
+function renderScanner(host,d){
+  host.textContent='';
+  renderFocus(host);   // 2026-12-17: first thing on the screen, before the tiles and every other section
+  var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=15&&d.state==='scanning';
+  var tiles=el('div','tiles');tiles.style.display='grid';   // the Home system filter hides .tiles; always show them here
+  function tile(v,l){var x=el('div','tile');x.appendChild(el('b','',v));x.appendChild(el('span','',l));tiles.appendChild(x)}
+  var waiting=d&&age<=40&&/^waiting/.test(d.state||'');
+  tile(live?'Live':(waiting?'Closed':(d?'Off':'–')),d?(live?'Scanning now':(waiting?'Market closed. Scans 3 AM to 3 PM CT':'No update for '+age+' min')):'No update yet');
+  var sm=(d&&d.summary)||{};tile(String(sm.alarms==null?'–':sm.alarms),'Alarms today');
+  tile((sm.hit_10pct_first==null?'–':sm.hit_10pct_first)+' / '+(sm.stopped_first==null?'–':sm.stopped_first),'Hit +10% / stopped');
+  host.appendChild(tiles);
+  // 2026-12-17 owner: "The Mac is already awake. Why the last update 116 minutes ago?" He was right. The tile
+  // used to blame the Mac, but a stale feed usually means the free notification service hit its shared daily
+  // limit, not that the Mac stopped. Measured that day: V2 alone sent 210 messages and flagged itself blocked.
+  // Say both causes, and say which one is more likely, instead of sending him to check a Mac that is fine.
+  if(d&&age>25&&!waiting){var wb=el('div','card');wb.style.borderLeft='4px solid var(--warn)';
+    wb.appendChild(el('p','lab','The list below is '+age+' minutes old'));
+    wb.appendChild(el('p','','Most likely the free notification service used up today\u2019s messages, which V2 and V3 share. It resets overnight. The scanner itself keeps running and keeps recording on the Mac, so nothing is lost: only the updates to this phone stop.'));
+    wb.appendChild(el('p','sc-rule','If the Mac really is asleep or off, this looks the same. Check the Mac only if it has been stale since before the market opened.'));
+    host.appendChild(wb)}
+  if(d){var nw=new Date(),sent=new Date(d.at*1000);function hm(x){var h=x.getHours();return (h%12||12)+':'+String(x.getMinutes()).padStart(2,'0')+':'+String(x.getSeconds()).padStart(2,'0')}
+    host.appendChild(el('p','sc-rule','Checked '+hm(nw)+' \u00b7 scanner sent this at '+hm(sent)+' (every 5 to 8 minutes; alarms ring right away)'))}
+  renderV3(host,d);
+  if(!d){host.appendChild(el('div','card','No status yet. The scanner sends one every 5 to 8 minutes while it is scanning (premarket and market hours, Mac awake).'));return}
+  if(d.recap){var rc=el('div','card');rc.appendChild(el('p','lab','Evening recap \u00b7 '+(d.recap_day||'')));
+    var rt=el('p','');rt.style.whiteSpace='pre-line';rt.textContent=d.recap;rc.appendChild(rt);host.appendChild(rc)}
+  renderTrades(host);
+  // 2026-12-14 owner: the whole day's alarms and heads-ups, sorted into winners and failures (scanner record,
+  // outcomes checked with 1-minute prices). Files: app/scanner/latest.json and app/scanner/day-<day>.json.
+  (function(){
+    var hd=el('h3','sc-h','Full day review');hd.style.cssText='display:flex;align-items:center;gap:8px';
+    var ab=el('button','chip',(SCAN_DOPEN?'▾':'▸')+(SCAN_DAY?' '+SCAN_DAY.day.slice(5).replace('-','/'):''));ab.type='button';ab.style.marginLeft='auto';hd.appendChild(ab);host.appendChild(hd);
+    ab.onclick=function(){SCAN_DOPEN=!SCAN_DOPEN;if(SCAN_DOPEN&&!SCAN_DAY){fetch('./scanner/latest.json?'+Date.now()).then(function(r){return r.json()}).then(function(l){return fetch('./scanner/day-'+l.day+'.json?'+Date.now())}).then(function(r){return r.json()}).then(function(j){SCAN_DAY=j;renderScanner(host,d)}).catch(function(){SCAN_DAY={day:'',alarms:[],heads:[],err:1};renderScanner(host,d)})}else renderScanner(host,d)};
+    if(!SCAN_DOPEN)return;
+    var box=el('div','card');host.appendChild(box);
+    if(!SCAN_DAY){box.appendChild(el('p','muted','Loading…'));return}
+    if(SCAN_DAY.err){box.appendChild(el('p','muted','No full-day review yet.'));return}
+    var list=SCAN_DAY[SCAN_DKIND]||[];
+    function grp(x){return x.x==='w'?'w':(x.x==='l'?'l':'o')}
+    var kinds=el('div','sc-tags');[['alarms','② Alarms ('+SCAN_DAY.alarms.length+')'],['heads','① Heads-ups ('+SCAN_DAY.heads.length+')']].forEach(function(k){
+      var b=el('button','chip'+(SCAN_DKIND===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DKIND=k[0];renderScanner(host,d)};kinds.appendChild(b)});box.appendChild(kinds);
+    var cnt={w:0,l:0,o:0};list.forEach(function(x){cnt[grp(x)]++});
+    var tabs=el('div','sc-tags');[['w','Winners '+cnt.w],['l','Failures '+cnt.l],['o','Neither '+cnt.o]].forEach(function(k){
+      var b=el('button','chip'+(SCAN_DTAB===k[0]?' sc-on':''),k[1]);b.type='button';b.onclick=function(){SCAN_DTAB=k[0];renderScanner(host,d)};tabs.appendChild(b)});box.appendChild(tabs);
+    box.appendChild(el('p','sc-rule',{w:'Winner = reached +10% before its stop.',l:'Failure = hit its stop before +10%.',o:'Neither = no +10% and no stop by the close.'}[SCAN_DTAB]+' Times are yours (CT). Best and worst are from the alert price.'));
+    var shown=list.filter(function(x){return grp(x)===SCAN_DTAB});
+    if(SCAN_DTAB==='w')shown.sort(function(a,b){return (b.up||0)-(a.up||0)});
+    if(!shown.length)box.appendChild(el('p','muted','None.'));
+    shown.forEach(function(x){var r=el('div','sc-top');r.style.cssText='margin:10px 0;align-items:center;flex-wrap:wrap;gap:6px';
+      r.appendChild(el('span','muted',(ctTime(x.t).split(' · ')[1]||x.t).replace(' CT','')));r.appendChild(el('b','',x.s+'  $'+x.p));
+      r.appendChild(el('span','sc-tag '+(SCAN_DTAB==='w'?'sc-ok':(SCAN_DTAB==='l'?'sc-bad':'')),'best '+(x.up>0?'+':'')+x.up+'% · worst '+x.dn+'%'));
+      if(x.o)r.appendChild(el('span','sc-tag','Open run'));
+      if(SCAN_DKIND==='heads'&&x.a)r.appendChild(el('span','sc-tag sc-ok','→ became alarm'));
+      if(SCAN_DKIND==='alarms'&&x.lead)r.appendChild(el('span','sc-tag','heads-up '+Math.round(x.lead)+' min before'));
+      var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';c.style.marginLeft='auto';r.appendChild(c);
+      box.appendChild(r);if(x.f){var fl=el('p','sc-flag','⚠ '+x.f);fl.style.margin='-6px 0 6px';box.appendChild(fl)}});
+  })();
+  // Heating up (2026-12-11): early heads-up, never rings; the climb alarm still decides
+  var dh=(SCAN_DAYHEAT&&SCAN_DAYHEAT.items)||[];
+  // 2026-12-14 owner: two clear steps. 1 Heads-up = get ready. 2 Alarm = move confirmed.
+  var alS={};(d.events||[]).forEach(function(a){alS[String(a.s)]=a.t});
+  function preTag(at){if(!at)return '';var h=+String(at).split(':')[0];return h<9||(h===9&&+String(at).split(':')[1]<30)?'Premarket':''}
+  if(true){var hh=el('h3','sc-h','\u2460 Heads-up \u00b7 get ready');hh.style.cssText='display:flex;align-items:center;gap:8px';
+    host.appendChild(hh);
+    host.appendChild(el('p','sc-rule','Early sign, not confirmed yet. Soft ring, $0.01 to $5. Open the chart and get ready. Today, heads-ups before 8:30 AM CT almost all failed (1 of 16).'));
+    if(!(d.heat||[]).length&&!dh.length)host.appendChild(el('div','card','No heads-ups yet today.'));
+    // 2026-12-15 owner: heads-ups in two clear groups. Learning (Dec 15): heads-ups that turned into an alarm within about
+    // a minute near the open were the winners (YAAS, KYNB, PTIV); 32 heads-ups that never became an alarm won 0 times.
+    if(dh.length){
+      function secs(t){var p=String(t||'').split(':');return (+p[0])*3600+(+p[1]||0)*60+(+p[2]||0)}
+      var became=[],only=[];dh.forEach(function(x){(alS[x.s]&&secs(alS[x.s])>=secs(x.at)?became:only).push(x)});
+      function row(x,box,good){var r=el('div','hu-row'+(good?' hu-good':''));
+        var left=el('div','hu-l');left.appendChild(el('b','hu-sym',x.s));left.appendChild(el('span','hu-px','$'+x.p));r.appendChild(left);
+        var mid=el('div','hu-m');mid.appendChild(el('span','hu-t',ctTime(x.at)));
+        if(good){var lag=secs(alS[x.s])-secs(x.at),fast=lag<=90,early=secs(x.at)<secs('10:00:00')&&secs(x.at)>=secs('09:30:00');
+          mid.appendChild(el('span','sc-tag sc-ok','\u2192 alarm '+(lag<120?lag+' s':Math.round(lag/60)+' min')+' later'));
+          if(fast&&early)mid.appendChild(el('span','sc-tag hu-star','\u2605 strong'))}
+        else{if(preTag(x.at))mid.appendChild(el('span','sc-tag','Premarket'));mid.appendChild(el('span','sc-tag','+'+x.g+'%'))}
+        r.appendChild(mid);
+        var c=el('a','chip','Chart');c.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';c.target='_blank';c.rel='noopener';r.appendChild(c);box.appendChild(r)}
+      var g1=el('div','card hu-card hu-card-good');var t1=el('div','hu-head');t1.appendChild(el('b','','\u2714 Heads-up \u2192 became alarm'));t1.appendChild(el('span','hu-count',String(became.length)));g1.appendChild(t1);
+      g1.appendChild(el('p','sc-rule','The ones to trade. Best so far: the alarm came within about a minute, before 10:00 ET (Dec 15: YAAS +142%, KYNB +34%, PTIV +28%).'));
+      if(!became.length)g1.appendChild(el('p','muted','None yet today.'));became.slice().reverse().forEach(function(x){row(x,g1,true)});host.appendChild(g1);
+      var g2=el('div','card hu-card');var t2=el('div','hu-head');t2.appendChild(el('b','','\u25CB Heads-up only \u00b7 no alarm'));t2.appendChild(el('span','hu-count hu-count-mut',String(only.length)));
+      var ar2=el('button','chip',SCAN_HOPEN?'\u25BE Hide':'\u25B8 Show');ar2.type='button';ar2.onclick=function(){SCAN_HOPEN=!SCAN_HOPEN;renderScanner(host,d)};t2.appendChild(ar2);g2.appendChild(t2);
+      g2.appendChild(el('p','sc-rule','Watch only. Dec 15 test (15% stop, 30% target): 0 wins, 6 losses, 26 flat out of 32.'));
+      if(SCAN_HOPEN)only.slice().reverse().forEach(function(x){row(x,g2,false)});host.appendChild(g2)}
+  }
+  if((d.heat||[]).length){
+    var hc=el('div','card');hc.appendChild(el('p','sc-rule','Live now. Open run = already running in the first 30 minutes after 3 AM CT (% from yesterday\u2019s close).'));
+    // 2026-12-14 owner: every heating stock gets a Chart button, like the alarms
+    d.heat.forEach(function(x){var r=el('div','sc-top');r.style.margin='8px 0';r.style.alignItems='center';r.appendChild(el('b','',x.s+'  $'+x.p));
+      if(x.at)r.appendChild(el('span','muted',' '+(ctTime(x.at).split(' \u00b7 ')[1]||x.at).replace(' CT','')));
+      r.appendChild(el('span','sc-tag sc-ok',x.open?('Open run +'+x.g+'%'):('+'+x.g+'% \u00b7 '+x.x+'x vol')));
+      if(alS[x.s])r.appendChild(el('span','sc-tag sc-ok','\u2192 Alarm'));else if(preTag(x.at))r.appendChild(el('span','sc-tag','Premarket'));
+      var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';ch.style.marginLeft='auto';r.appendChild(ch);
+      hc.appendChild(r)});host.appendChild(hc)}
+  // 2026-12-14: ntfy allows about 250 messages a day; warn when rings are close to running out
+  if(d.quota>=200){var qb=el('div','banner');qb.style.setProperty('--c','var(--bad)');qb.appendChild(el('b','','Phone messages: '+d.quota+' of 250 used today. '));qb.appendChild(el('span','','Rings may stop soon. Watch the Mac.'));host.appendChild(qb)}
+  if(d.error){var e=el('div','banner');e.style.setProperty('--c','var(--bad)');e.appendChild(el('b','','Scanner problem: '));e.appendChild(el('span','',String(d.error)));host.appendChild(e)}
+  host.appendChild(el('h3','sc-h','\u2461 Alarm \u00b7 move confirmed ('+(d.events||[]).length+')'));
+  host.appendChild(el('p','sc-rule','Rings loud, $0.01 to $5. Money and price confirm the move. It is often already up 15 to 30% when it rings, and can still run. Green = fits the test rule. Read any red flag first.'));
+  var ev=d.events||[];
+  if(!ev.length)host.appendChild(el('div','card','No alarms yet today.'));
+  else{ // 2026-12-11 owner: search a stock instead of scrolling the whole list
+    var q=document.createElement('input');q.type='search';q.placeholder='Search a stock (e.g. GVH)';q.value=SCAN_Q;
+    q.autocapitalize='characters';q.autocomplete='off';q.spellcheck=false;
+    q.style.cssText='width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);margin:4px 0 8px';
+    var none=el('p','muted','No alarm matches.');none.style.display='none';
+    // quick filters (2026-12-11): All, Fits rule, Winners (hit +10% first)
+    var fl=el('div','sc-tags');[['all','All'],['fit','Fits rule'],['win','Winners']].forEach(function(f){
+      var b=el('button','chip'+(SCAN_F===f[0]?' sc-on':''),f[1]);b.type='button';
+      b.onclick=function(){SCAN_F=f[0];fl.querySelectorAll('button').forEach(function(x){x.classList.remove('sc-on')});b.classList.add('sc-on');q.oninput()};fl.appendChild(b)});
+    q.oninput=function(){SCAN_Q=q.value.trim().toUpperCase();var shown=0;
+      host.querySelectorAll('[data-sym]').forEach(function(c){var ok=(!SCAN_Q||c.getAttribute('data-sym').indexOf(SCAN_Q)===0)&&(SCAN_F==='all'||(SCAN_F==='fit'&&c.getAttribute('data-fit')==='1')||(SCAN_F==='win'&&c.getAttribute('data-win')==='1'));
+        c.style.display=ok?'':'none';if(ok)shown++});
+      none.style.display=shown?'none':''};
+    host.appendChild(q);host.appendChild(fl);host.appendChild(none);setTimeout(function(){q.oninput()},0)}
+  ev.forEach(function(a){
+    var c=el('div','card sc-card'+(a.fit?' sc-fit':''));c.setAttribute('data-sym',String(a.s||'').toUpperCase());c.setAttribute('data-fit',a.fit?'1':'0');c.setAttribute('data-win',/^hit/.test(a.r||'')?'1':'0');
+    var top=el('div','sc-top');top.appendChild(el('b','sc-sym',a.s));
+    // 2026-12-14 owner: the alarm time must be easy to see, so it sits on the top line next to the stock
+    var tm=el('span','sc-tag',(ctTime(a.t).split(' \u00b7 ')[1]||a.t||'').replace(' CT',''));tm.style.marginLeft='8px';top.appendChild(tm);
+    top.appendChild(el('b','sc-px','$'+a.p));c.appendChild(top);
+    var tags=el('div','sc-tags');tags.appendChild(el('span','sc-tag',(a.k||'').toUpperCase()));
+    if(a.fit)tags.appendChild(el('span','sc-tag sc-ok','FITS RULE'));if(a.sil)tags.appendChild(el('span','sc-tag','SILENT'));
+    var res=a.r||'open',rt=el('span','sc-tag '+(/^hit/.test(res)?'sc-ok':(/stop/.test(res)?'sc-bad':'')),res);tags.appendChild(rt);c.appendChild(tags);
+    var g=el('div','sc-grid');
+    [['Time',ctTime(a.t).replace(' ET · ',' ET\n')],['Traded 5 min','$'+Math.round((a.d||0)/1000)+'K'],['Best',a.up==null?'–':'+'+a.up+'%'],['Worst',a.dn==null?'–':a.dn+'%'],['Stop','$'+a.stop]].forEach(function(x){
+      var cell=el('div','');cell.appendChild(el('span','sc-k',x[0]));var v=el('span','sc-v',x[1]);v.style.whiteSpace='pre-line';cell.appendChild(v);g.appendChild(cell)});
+    c.appendChild(g);
+    if(a.f)c.appendChild(el('p','sc-flag','\u26a0 '+a.f));
+    var act=el('div','sc-act');var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(a.s)+'-US';ch.target='_blank';ch.rel='noopener';
+    var lg=el('button','chip','Log trade');lg.type='button';lg.onclick=function(){tradeForm(c,a,lg)};
+    act.appendChild(ch);act.appendChild(lg);c.appendChild(act);
+    host.appendChild(c)});
+  // Test rule record across days (2026-12-11)
+  var sc=(d.score||[]).filter(function(r){return r.fit>0});
+  if((d.score||[]).length){host.appendChild(el('h3','sc-h','Test rule record'));var rr=el('div','card');
+    var f=0,fh=0;(d.score||[]).forEach(function(r){f+=r.fit;fh+=r.fit_hit});
+    var big=el('p','');var b=el('b','',fh+' of '+f);b.style.fontSize='22px';big.appendChild(b);
+    big.appendChild(el('span','muted','  fitting alarms hit +10% first, over '+d.score.length+(d.score.length==1?' day':' days')));rr.appendChild(big);
+    d.score.slice().reverse().forEach(function(r){rr.appendChild(el('p','muted',r.day.slice(5)+' · rule '+r.fit_hit+'/'+r.fit+' · all alarms '+r.hit+' hit, '+r.stop+' stopped'))});
+    host.appendChild(rr)}
+  if((d.missed||[]).length){host.appendChild(el('h3','sc-h','Missed movers'));var m=el('div','card');m.appendChild(el('p','sc-rule','Big moves today with no alarm. The scanner studies these to improve.'));
+    d.missed.forEach(function(x){m.appendChild(el('p','muted',x.s+' · up '+x.g+'% · seen '+x.t+' ET'))});host.appendChild(m)}
+  // Done for today (2026-12-11): one tap quiets the rings until tomorrow; alarms still arrive silently
+  var etDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+  var mute=el('div','card');var mrow=el('div','sc-top');
+  mrow.appendChild(el('b','',d.muted?'Rings are off for today':'Rings are on'));
+  var mb=el('button','chip'+(d.muted?'':' sc-on'),d.muted?'Turn rings back on':'Done for today');mb.type='button';
+  mb.onclick=function(){mb.disabled=true;mb.textContent='Saving\u2026';
+    fetch('https://ntfy.sh/'+scanFeed()+'-ctl',{method:'POST',body:(d.muted?'unmute ':'mute ')+etDay})
+      .then(function(){d.muted=!d.muted;mb.disabled=false;mb.textContent=d.muted?'Turn rings back on':'Done for today';mrow.firstChild.textContent=d.muted?'Rings are off for today':'Rings are on'})
+      .catch(function(){mb.disabled=false;mb.textContent='Try again'})};
+  mrow.appendChild(mb);mute.appendChild(mrow);
+  mute.appendChild(el('p','sc-rule','The scanner picks this up within a minute. Rings come back by themselves tomorrow.'));
+  host.insertBefore(mute,host.children[1]||null);
+  host.appendChild(el('h3','sc-h','Settings'));var rg=el('div','card');rg.appendChild(el('p','lab','Ring for good alarms'));
+  rg.appendChild(el('p','muted','Install the free ntfy app, tap +, paste the scanner code. It rings loud for every alarm from $0.01 to $5, and gives a softer ring when a stock starts heating up'+(d.ring?', '+ctOnly(d.ring)+' your time':'')+'. Bankruptcy and delisting alarms stay quiet. The evening recap comes too.'));
+  var cp=el('button','chip','Copy scanner code');cp.type='button';cp.onclick=function(){try{navigator.clipboard.writeText(scanFeed());cp.textContent='Copied'}catch(e){}};
+  rg.appendChild(cp);host.appendChild(rg);
+  host.appendChild(el('p','note','Updates every 5 to 8 minutes from the scanner on your Mac. Polled '+(d.polled||0)+' times today across '+(d.universe||0)+' stocks.'));
+}
+
+
+/* Trade log (2026-12-11): kept only on this phone. */
+function getTrades(){try{return JSON.parse(localStorage.getItem('trades')||'[]')}catch(e){return []}}
+function putTrades(t){try{localStorage.setItem('trades',JSON.stringify(t))}catch(e){}}
+function money(v){return (v<0?'-$':'$')+Math.abs(v).toFixed(2)}
+function tradeForm(card,a,btn){
+  if(card.querySelector('.tf'))return;btn.style.display='none';
+  var f=el('div','tf');f.style.cssText='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap';
+  function box(ph,val){var i=document.createElement('input');i.type='number';i.inputMode='decimal';i.step='any';i.placeholder=ph;if(val)i.value=val;
+    i.style.cssText='flex:1;min-width:70px;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)';f.appendChild(i);return i}
+  var b=box('Buy',a.p),se=box('Sell',''),sh=box('Shares','');
+  var sv=el('button','chip','Save');sv.type='button';sv.onclick=function(){
+    var buy=+b.value,sell=+se.value,n=+sh.value;if(!(buy>0&&sell>0&&n>0)){sv.textContent='Fill all 3';return}
+    var t=getTrades();t.unshift({s:a.s,t:a.t,buy:buy,sell:sell,n:n,day:new Date().toISOString().slice(0,10)});putTrades(t);loadScanner()};
+  f.appendChild(sv);card.appendChild(f)}
+function renderTrades(host){
+  var t=getTrades();if(!t.length)return;
+  var c=el('div','card'),tot=t.reduce(function(s,x){return s+(x.sell-x.buy)*x.n},0),wins=t.filter(function(x){return x.sell>x.buy}).length;
+  c.appendChild(el('p','lab','My trades'));
+  var h=el('p','');var big=el('b','',money(tot));big.style.color=tot>=0?'var(--ok)':'var(--bad)';h.appendChild(big);
+  h.appendChild(el('span','muted','  '+t.length+(t.length==1?' trade · ':' trades · ')+wins+(wins==1?' win':' wins')));c.appendChild(h);
+  t.slice(0,10).forEach(function(x,i){var r=el('p','muted',x.day.slice(5)+'  '+x.s+'  '+x.n+' @ '+x.buy+' → '+x.sell+'  ');
+    var pl=el('b','',money((x.sell-x.buy)*x.n));pl.style.color=x.sell>=x.buy?'var(--ok)':'var(--bad)';r.appendChild(pl);
+    var del=el('button','chip','×');del.type='button';del.style.marginLeft='8px';del.setAttribute('aria-label','Delete trade');
+    del.onclick=function(){var all=getTrades();all.splice(i,1);putTrades(all);loadScanner()};r.appendChild(del);c.appendChild(r)});
+  host.appendChild(c)}
+
+/* ---------- Start ---------- */
+$('sub').textContent=hello();
+var start=(location.hash||'#home').slice(1);if(['home','review','health','channels','scanner'].indexOf(start)<0)start='home';
+setTab(start);
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+    reg.update().catch(function(){});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){reg.update().catch(function(){});cache.health=0;if(currentTab()==='health')loadHealth()}});
+  }).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadController)$('studio-update').style.display='block'});
+}
+$('studio-reload').onclick=function(){location.reload()};
+var ios=/iphone|ipad/i.test(navigator.userAgent),standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(ios&&!standalone)$('install').style.display='block';
+})();
+</script>
+</body>
+</html>
+
