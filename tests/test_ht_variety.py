@@ -123,3 +123,19 @@ def test_gate_exposure_and_camera_line(tmp_path):
     assert G.camera_check(log)[0] is False
     log.write_text('nothing')
     assert G.camera_check(log)[0] is None and G.camera_check(tmp_path / 'none.log')[0] is None
+
+
+def test_wide_shots_stand_closer_and_the_opening_travels_in():
+    """2026-12-22 12:30 PM CT: wide shots were small parts on an empty floor (differential remake, first 10 seconds)."""
+    old = C.factors(3, 7, 0, 3, .5, .1, 2, 'hero_orbit', wide=False)['dist']
+    new = C.factors(3, 7, 0, 3, .5, .1, 2, 'hero_orbit', wide=True)['dist']
+    assert abs(new / old - C.WIDE_TIGHT) < 1e-9
+    first, settled = (C.factors(0, 7, 0, 3, v, v / 3, 2, 'hero_orbit', wide=True)['dist'] for v in (0., 1.))
+    assert first > settled and abs(settled - C.WIDE_TIGHT) < 1e-9          # the first shot moves in from frame 1
+    a = C.factors(2, 7, 1, 3, .5, .5, 2, 'hero_orbit', wide=True)['dist']   # the key push-in keeps its own numbers
+    b = C.factors(2, 7, 1, 3, .5, .5, 2, 'hero_orbit', wide=False)['dist']
+    assert a == b
+    for idea in C.IDEAS:                                                    # and the gate's two camera lines still hold
+        for seed in range(6):
+            push, pull = C.size_ratio(2, 7, 3, idea, seed)
+            assert push >= C.PUSH_MIN and pull >= C.PULL_MIN

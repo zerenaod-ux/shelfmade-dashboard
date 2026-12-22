@@ -13,9 +13,15 @@ Now, for every film that uses ht3d_build.move_cam:
 Numbers are factors on what the scene's own shot gives: dist multiplies the camera's distance to the point it looks
 at, lens multiplies the lens. "Size on screen" = lens / distance.
 """
+import os
+
 IDEAS = ('hero_orbit', 'macro_flyby', 'top_down', 'slow_motion', 'rack_focus', 'start_macro')   # done by the camera, for any scene
 SCENE_IDEAS = ('xray', 'cutaway', 'exploded', 'trace_line', 'scale_comparison')                # built inside a scene; the scene must really have it
 PUSH_MIN, PULL_MIN = 1.8, 1.4    # the gate's lines: the key push-in and the final pull-back, as size-on-screen ratios
+WIDE_TIGHT = .78                  # 2026-12-22 12:30 PM CT: every wide shot stands this much closer (the machine is 28% bigger on screen).
+                                  # Why: reviewing the first remade film (differential, render 51060404526) the wide shots still showed
+                                  # small parts on a wide empty floor, worst in the first 10 seconds. HT3D_WIDE=v1 gives the old distance.
+OPEN_DRIFT = .12                  # the film's very first shot starts this much further out and travels in, so it moves from frame 1
 
 
 def ss(x):
@@ -26,10 +32,11 @@ def seed_of(topic):
     return sum((i + 1) * ord(c) for i, c in enumerate(str(topic or 'x')))
 
 
-def factors(bi, n, si, cuts, v, u, key, idea, seed=0):
+def factors(bi, n, si, cuts, v, u, key, idea, seed=0, wide=None):
     """One camera sample. bi = beat number of n, si = shot number inside the beat of `cuts`, v = how far through that
     shot (0 to 1), u = how far through the beat, key = the key beat's number. Returns a dict of factors."""
     f = {'dist': 1., 'lens': 1., 'orbit': 0., 'side': 0., 'top': 0., 'fstop': None}
+    if wide is None: wide = os.environ.get('HT3D_WIDE', 'v2') != 'v1'
     sign = 1 if seed % 2 else -1
     depth = (.80, .83, .86)[seed % 3]                 # how far the key push goes; differs a little from film to film
     last = bi == n - 1
@@ -39,6 +46,9 @@ def factors(bi, n, si, cuts, v, u, key, idea, seed=0):
             f['dist'] = 1.39 + (depth - 1.39) * ss(v); f['lens'] = .80 + (1.06 - .80) * ss(v)
         elif si == 2:      # PULL BACK: starts close on the part and travels out to the wide shot
             f['dist'] = .62 + (1. - .62) * ss(v); f['lens'] = 1.30 + (1. - 1.30) * ss(v)
+    if wide and not (si % 2):     # wide shots stand closer, so the machine fills the frame (the key push-in keeps its own numbers)
+        f['dist'] *= WIDE_TIGHT
+        if bi == 0 and si == 0: f['dist'] *= 1 + OPEN_DRIFT * (1 - ss(v))
     if last and si == cuts - 1:   # the film ends by pulling back to the whole machine, over its whole last shot
         w = ss(v)
         f['dist'] *= 1 + .60 * w; f['lens'] *= 1 - .06 * w
