@@ -11,6 +11,10 @@ from ht3d_common import *  # noqa: F401,F403
 
 def pop(t, t0, d=.4):
     """0 before t0, then a springy 0 -> 1 (ease-out-back) over d seconds."""
+    # 2026-12-22: a part that pops in during the film's first second is already arriving on frame 1. Before this the
+    # differential opened on an empty floor for its first frames (look check 51054098222), against the rule
+    # "motion from frame 1, a big real object first".
+    if LOOK_V2 and t0 < .8: t0 = min(t0, -.15)
     if t < t0: return 0.
     u = min((t - t0) / d, 1.); c1 = 1.70158; c3 = c1 + 1
     return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2
