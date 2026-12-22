@@ -18,9 +18,13 @@ import os
 IDEAS = ('hero_orbit', 'macro_flyby', 'top_down', 'slow_motion', 'rack_focus', 'start_macro')   # done by the camera, for any scene
 SCENE_IDEAS = ('xray', 'cutaway', 'exploded', 'trace_line', 'scale_comparison')                # built inside a scene; the scene must really have it
 PUSH_MIN, PULL_MIN = 1.8, 1.4    # the gate's lines: the key push-in and the final pull-back, as size-on-screen ratios
-WIDE_TIGHT = .78                  # 2026-12-22 12:26 PM CT: every wide shot stands this much closer (the machine is 28% bigger on screen).
+WIDE_TIGHT = .88                  # 2026-12-22 12:26 PM CT: every wide shot stands this much closer (the machine is 14% bigger on screen).
                                   # Why: reviewing the first remade film (differential, render 51060404526) the wide shots still showed
                                   # small parts on a wide empty floor, worst in the first 10 seconds. HT3D_WIDE=v1 gives the old distance.
+                                  # It was .78 for 25 minutes: look checks 51135810219 (differential) and 51135815209 (pull starter) at .78
+                                  # cut a wheel and the starter's housing off at the frame edge, because a wide machine in a tall frame
+                                  # is limited by its WIDTH. .88 sits between 1.0 (no cut) and .78 (cut); it is not yet proven on frames.
+                                  # The real gain needs each scene staged for a tall frame (machine turned or stacked); that is per scene.
 OPEN_DRIFT = .12                  # the film's very first shot starts this much further out and travels in, so it moves from frame 1
 
 
