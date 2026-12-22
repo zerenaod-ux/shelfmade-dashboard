@@ -20,6 +20,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      # 2026-12-22 11:58 AM CT: this job was red from 10:36 UTC (runs 51035822412, 51084826762, 51090065051; card 750) because
+      # the new label-layout test (drawings round 3) imports canvas_whiteboard, which needs Pillow, and this job installed
+      # nothing. The status page for ShelfMade went stale for 7 hours. Now the drawing libraries are installed (time limit,
+      # may fail without stopping the job), and the test skips itself when they are missing, like test_shelfmade_strong_open.
+      - name: Drawing libraries for the layout tests
+        continue-on-error: true
+        timeout-minutes: 4
+        run: timeout 180 pip install -q pillow numpy opencv-python-headless
       - name: Tests of the ShelfMade system
         run: python -m unittest discover -s systems/shelfmade/tests -p 'test_*.py'
       - name: Cards and status

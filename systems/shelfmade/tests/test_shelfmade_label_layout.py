@@ -2,11 +2,16 @@
 
 Runs 51025544329 and 51030126610: in a room of 4 pictures the lower right picture sat on the label of the picture before it
 ("Subscriptio" cut by the house, "Few Week" by the list, "Distractio" by the next picture)."""
-import sys, unittest
+import importlib.util, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+# 2026-12-22: without this the status job (which had no drawing libraries) ended red for 7 hours. Same rule as
+# test_shelfmade_strong_open: skip here, run in test-all and in the status job where the libraries are installed.
+HAVE_DRAW = all(importlib.util.find_spec(m) for m in ('numpy', 'cv2', 'PIL'))
 
+
+@unittest.skipUnless(HAVE_DRAW, 'drawing libraries (numpy, cv2, Pillow) not installed here')
 class LabelLayout(unittest.TestCase):
     def setUp(self):
         import canvas_whiteboard as cw
