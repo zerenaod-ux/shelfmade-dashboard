@@ -17,3 +17,4 @@
 {"at": "2026-12-22T07:53Z", "kind": "doctor", "workflow": "ht-learn", "run": 51000662830, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-22T10:43Z", "kind": "rerun", "workflow": "sys-shelfmade-status", "run": 51035822412, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-22T11:04Z", "kind": "doctor", "workflow": "sys-shelfmade-status", "run": 51035822412, "what": "failed again after the re-run: doctor started (ok)"}
+{"at": "2026-12-22T14:40Z", "kind": "rerun", "workflow": "sys-shelfmade-status", "run": 51084826762, "what": "failed: re-ran its failed jobs once (ok)"}

@@ -1,5 +1,13 @@
 {
- "at": "2026-12-22T14:18Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-22T14:40Z",
+ "actions": [
+  {
+   "at": "2026-12-22T14:40Z",
+   "kind": "rerun",
+   "workflow": "sys-shelfmade-status",
+   "run": 51084826762,
+   "what": "failed: re-ran its failed jobs once (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }
