@@ -461,6 +461,13 @@ def apply(script, ask=None, symbols=True):
             rec['draws'] = pic + ' "' + word + '"'
         else:
             key = key_of(e, say, author)
+            # 2026-12-22, test build 51062118564 short2: the words "Metal wheel" were written right beside the picture of
+            # the wheel. Words never repeat a thing already drawn in the room: the line's other words are written instead.
+            _seen = {_singular(str(x.get('item', {}).get('anchor') or '')) for x in (p.get('sentences') or [])[:j]
+                     if isinstance(x.get('item'), dict) and x['item'].get('kind') == 'icon'} - {''}
+            if _seen & {_singular(w) for w in _norm(key).split()}:
+                _alt = local_key(' '.join(w for w in re.findall(r"[A-Za-z’'-]+", say) if _singular(_norm(w)) not in _seen), author)
+                if _alt and not (_seen & {_singular(w) for w in _norm(_alt).split()}): key = _alt
             _words_item(it, key); rec['draws'] = 'words "' + key + '"'
             if things_of(e): rec['no_picture_for'] = ', '.join(str(t.get('thing'))[:24] for t in things_of(e))
         lines.append(rec)

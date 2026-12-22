@@ -306,3 +306,11 @@ def test_a_room_at_its_floor_is_left_alone():
     called = []
     s = see.repair(s, lambda a, b: called.append(1) or {'lines': []})
     assert not called and s['quality']['pictures']['coverage']['asked'] == []
+
+
+def test_words_never_repeat_a_thing_already_drawn_in_the_room():
+    # test build 51062118564 short2: "Metal wheel" written beside the drawing of the wheel
+    s = script('Schopenhauer: The Trap ⚠️', ['A hamster runs on a squeaky wheel inside.', 'You spin that metal wheel every single morning without rest.'])
+    s = see.apply(s, model([('wheel', 'wheel', 'object', 'squeaky wheel'), ('wheel', 'wheel', 'object', 'metal wheel')]))
+    a, b = items(s)
+    assert a['kind'] == 'icon' and b.get('_plain') and 'wheel' not in b['text'].lower() and b['text'].strip()
