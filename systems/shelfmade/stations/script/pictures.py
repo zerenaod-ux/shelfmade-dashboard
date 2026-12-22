@@ -64,7 +64,8 @@ NAME_PUN = {'\U0001F6C2', '\U0001F6C3', '\U0001F6C4', '\U0001F6C5', '\U0001F198'
 # emoji in one Short; a canvas BAG and the backpack emoji in another).
 FAMILY = [set('📖📕📗📘📙📚📓📔📒'), {'🎒', '👜', '🛍', '💼', '👝', '🧳'}, {'🔑', '🗝'}, {'🏠', '🏡', '🏘'}, {'⏰', '🕰', '⏱', '⏲', '⌚'},
           {'💡', '🔦'}, {'❤', '💕', '💖', '💓', '💗', '💘', '💝', '💞', '♥'},   # run 50888876495: two hearts (Hearts, Health) in one Short
-          {'🌱', '🌿', '🪴'}, {'⛰', '🏔', '🗻'}, {'📱', '☎', '📞'}, {'✉', '📧', '📨', '📩'}, {'🚪'}, {'💰', '💵', '🪙', '💸'}]
+          {'🌱', '🌿', '🪴'}, {'⛰', '🏔', '🗻'}, {'📱', '☎', '📞'}, {'✉', '📧', '📨', '📩'}, {'🚪'}, {'💰', '💵', '🪙', '💸'},
+          {'👁', '👀'}, {'🌳', '🌲', '🌴'}]   # round 3, run 51037569285: one eye and two eyes in one Short
 _FAM = {m: sorted(f)[0] for f in FAMILY for m in f}
 SKIP_NAME = set('face with sign symbol button black white large small medium light dark skin tone heavy mark smiling grinning '
                 'squared negative circled emoji modifier variation selector combining regional indicator letter digit keycap'.split())
@@ -301,7 +302,9 @@ def _ok(word, vocab, used, abstract):
     return ch, ''
 
 
-STEM_ALIAS = {'tool': '🔧', 'tools': '🔧', 'jail': '⛓️', 'lightbulb': '💡', 'lightbulbs': '💡', 'lightning': '⚡'}
+STEM_ALIAS = {'tool': '🔧', 'tools': '🔧', 'jail': '⛓️', 'lightbulb': '💡', 'lightbulbs': '💡', 'lightning': '⚡',
+              # round 3, run 51037569285: 'a small, dim flashlight' kept a RUNNER (for 'act'); a sunset kept a name note
+              'flashlight': '🔦', 'flashlights': '🔦', 'torch': '🔦', 'sunset': '🌇', 'sunsets': '🌇', 'sunrise': '🌅'}
 
 
 def _lookup(w, vocab):
@@ -439,9 +442,11 @@ def judge(script, ask, done, log):
                      and c.replace('\ufe0f', '') not in used | taken]   # taken: picked earlier this round (3 horses, run 50856926586)   # never the same picture twice in a Short (test run 50850750868 drew two anchors)
             if named and str(e.get('object') or '').lower() not in {w for w, _ in named}:
                 ch, why, obj, by_line = named[0][1], '', named[0][0], True
+            elif str(e.get('object') or '').lower() in {w for w, _ in named}:
+                obj = str(e.get('object')).lower(); ch, why, by_line = dict(named)[obj], '', True   # round 3: also a thing only STEM_ALIAS knows
             else:
                 ch, why = _ok(e.get('object'), vocab, used - {mine}, Q.ABSTRACT)
-                obj, by_line = e.get('object'), str(e.get('object') or '').lower() in {w for w, _ in named}
+                obj, by_line = e.get('object'), False
             if not ch:
                 bad.append('%d: %s' % (n + 1, why)); continue
             label = str(e.get('label') or '').strip()
@@ -470,6 +475,29 @@ def judge(script, ask, done, log):
             want.pop(n, None)
         if not bad or not want: return
         feedback = '\nYOUR LAST ANSWER WAS REFUSED FOR: ' + '; '.join(bad) + '. Answer again for those numbers only.'
+
+
+def name_notes(script, done):
+    """Round 3 (run 51037569285): the opening frame of a Short was a sticky note with the author's name ('Coleridge', under
+    "Can simple math ever explain the deep feeling of a sunset, asks Coleridge?"). A note that only carries the author's
+    name is drawn: first a thing its line names (a sunset), else, when the line says the name, a person with that name."""
+    Q = _Q(); vocab = _vocab(); slots = _slots(script)
+    author = {w.lower() for w in re.findall(r"[A-Za-z]+", str(script.get('title') or '').split(':')[0]) if len(w) > 2}
+    if not author: return
+    used = {_pic_id(x[4]) for x in slots if x[4].get('kind') == 'icon'}
+    for i, j, p, s, it in slots:
+        if it.get('kind') != 'text': continue
+        tw = [w.lower() for w in re.findall(r"[A-Za-z]+", str(it.get('text') or ''))]
+        if not tw or not all(w in author for w in tw): continue
+        say = s.get('say') or ''
+        pick = next(((w, c) for w, c in _line_things(say, vocab, Q.ABSTRACT)
+                     if not _weak_pic(c) and _FAM.get(c.replace('\ufe0f', ''), c.replace('\ufe0f', '')) not in used), None)
+        if not pick and any(w in [x.lower() for x in _words(say)] for w in tw) and PERSON not in used:
+            pick = (str(it.get('text')), PERSON)
+        if not pick: continue
+        used.add(_FAM.get(pick[1].replace('\ufe0f', ''), pick[1].replace('\ufe0f', '')))
+        done.append({'room': i + 1, 'why': 'a note with only the author name', 'was': 'note: ' + str(it.get('text')), 'now': pick[1], 'label': pick[0]})
+        _set(it, pick[1], pick[0], say)
 
 
 def cap_sticky(script, done, ask=None, log=None):
@@ -695,11 +723,18 @@ def related(script, ask, done, log):
     cand = [(k, x) for k, x in enumerate(slots) if x[4].get('kind') == 'icon']
     if not cand: return
     words = sorted(w for w in vocab if len(w) > 2 and ' ' not in w and w not in Q.ABSTRACT and str(vocab[w])[:1] not in FACES)
-    rows = ['%d. room "%s" | line: %s | picture: %s' % (n + 1, x[2].get('title') or '', x[3].get('say') or '',
-                                                         _name(_emoji_of(x[4]) or x[4].get('name'), vocab)) for n, (k, x) in enumerate(cand)]
+    def _hint(x):
+        # run 51037569285: the weaker free model let a RUNNER stand under "a small, dim flashlight". Each row now lists the
+        # drawable things its line names, so the model only has to compare.
+        th = [w for w, c in _line_things(x[3].get('say') or '', vocab, Q.ABSTRACT) if not _weak_pic(c)][:3]
+        return (' | the line names: ' + ', '.join(th)) if th else ''
+    rows = ['%d. room "%s" | line: %s | picture: %s%s' % (n + 1, x[2].get('title') or '', x[3].get('say') or '',
+                                                           _name(_emoji_of(x[4]) or x[4].get('name'), vocab), _hint(x)) for n, (k, x) in enumerate(cand)]
     system = ('You check pictures in a whiteboard explainer video. Be strict and concrete. A picture must show the thing its '
               'line is ABOUT, the picture a person would draw first after hearing the line.')
-    base = ('For each numbered picture answer "fit": "same" when the picture is the thing or scene the line is about; '
+    base = ('When a row says "the line names: X" and the picture is a different thing, the picture is "related" or "pun" and '
+            'the object is X, unless the picture plainly shows the main thing of the line better than X. '
+            'For each numbered picture answer "fit": "same" when the picture is the thing or scene the line is about; '
             '"pun" when it only matches the SPELLING or another sense of a word in the line (a pick axe for "picking between '
             'two things", an apple for "rent eats your life", an hourglass for "every single time", thumbs down for "strip '
             'it down", a film clapper for "moves on the board", a train for "train your mind"); '
@@ -741,9 +776,11 @@ def related(script, ask, done, log):
             obj = str(e.get('object') or '').strip().lower()
             if named and obj not in {w for w, _ in named}:
                 obj, ch, by_line = named[0][0], named[0][1], True
+            elif obj in {w for w, _ in named}:
+                ch, by_line = dict(named)[obj], True      # the line's own thing (also one only STEM_ALIAS knows: flashlight)
             else:
                 ch, why = _ok(obj, vocab, used - {mine}, Q.ABSTRACT)
-                by_line = obj in {w for w, _ in named}
+                by_line = False
                 if not ch: bad.append('%d: %s' % (n + 1, why)); continue
             pid = _FAM.get(ch.replace('\ufe0f', ''), ch.replace('\ufe0f', ''))
             if pid == mine: continue
@@ -928,6 +965,8 @@ def apply(script, ask=None):
     except Exception as e: log.append('body: ' + str(e)[:120])
     try: named_first(script, done)
     except Exception as e: log.append('named: ' + str(e)[:120])
+    try: name_notes(script, done)
+    except Exception as e: log.append('name notes: ' + str(e)[:120])
     try: judge(script, ask, done, log)
     except Exception as e: log.append('judge: ' + str(e)[:120])
     try: cap_sticky(script, done, ask, log)

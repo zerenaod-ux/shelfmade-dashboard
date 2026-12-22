@@ -360,3 +360,23 @@ def test_a_long_label_keeps_its_noun_and_a_label_that_names_the_picture_keeps_th
     labs = [i.get('label') for i in _items(s)]
     assert labs[0] == 'Shield' and labs[1] == 'Reflection'
     assert not [c for c in s['quality']['pictures']['log'] if 'label refused' in c]
+
+
+def test_a_note_with_only_the_author_name_is_drawn():
+    """Run 51037569285: the opening frame was a sticky note 'Coleridge'."""
+    sh = {'title': 'Coleridge: Your Reason Is Deeper Than Simple Logic', 'panels': [{'title': 'The Simple Math', 'sentences': [
+        {'say': 'Can simple math ever explain the deep feeling of a sunset, asks Coleridge?', 'item': {'kind': 'text', 'text': 'Coleridge', 'anchor': 'simple'}},
+        {'say': 'Coleridge hated how cold numbers killed his inner joy.', 'item': {'kind': 'text', 'text': 'Coleridge', 'anchor': 'Coleridge'}},
+        {'say': 'Our senses act like a small, dim flashlight.', 'item': {'kind': 'icon', 'name': 'emoji:🏃', 'label': 'Act', 'anchor': 'act'}}]}]}
+    seen = {}
+    def ask(system, prompt):
+        if '"fit"' in prompt:
+            seen['hint'] = 'the line names: flashlight' in prompt
+            return {'items': [{'n': 3, 'fit': 'pun', 'object': 'flashlight', 'label': 'flashlight', 'reason': 'a runner is not a flashlight'}]}
+        if 'INSTANTLY' in prompt: return {'items': [{'n': 1, 'yes': True}]}
+        return {}
+    s = P.apply(sh, ask=ask)
+    it = _items(s)
+    assert it[0]['kind'] == 'icon' and it[0]['name'].replace('\ufe0f', '') == 'emoji:🌇'
+    assert it[1]['kind'] == 'icon' and it[1]['name'] == 'emoji:' + P.PERSON and it[1]['label'] == 'Coleridge'
+    assert seen.get('hint') and it[2]['name'].replace('\ufe0f', '') == 'emoji:🔦'
