@@ -66,10 +66,11 @@ def sat(png):
 
 def stops_for(avg, target=BRIGHT_TARGET):
     """Exposure change, in stops, that should bring an average luma of `avg` to the target. 0 when it is already within
-    8 of it. The tone curve flattens bright values, so a stop moves the average by less than double: hence the 1.25."""
-    import math
+    8 of it. MEASURED on the real renderer with look v2 on 2026-12-22: +0.5 stops moved the garage door from 98 to 119
+    and +0.4 stops moved the differential from 104 to 116, so one stop is worth about 36 luma near the target. (The
+    first version assumed a doubling curve, set +0.4 for the differential and landed at 116, just over the line.)"""
     if not avg or abs(avg - target) <= 8: return 0.
-    return round(max(-1.2, min(1.8, math.log2(target / max(avg, 1.)) * 1.25)), 2)
+    return round(max(-1.5, min(2.0, (target - avg) / 36.)), 2)
 
 
 def expose(frames_dir, current='0'):

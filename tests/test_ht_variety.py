@@ -114,7 +114,8 @@ def test_slow_motion_slows_the_middle_and_ends_in_step():
 
 
 def test_gate_exposure_and_camera_line(tmp_path):
-    assert G.stops_for(130) == 0 and G.stops_for(125) == 0 and G.stops_for(90) > .5 and G.stops_for(103) > .3 and G.stops_for(160) < 0
+    assert G.stops_for(130) == 0 and G.stops_for(125) == 0 and G.stops_for(90) > .9 and G.stops_for(160) < 0
+    assert .6 < G.stops_for(104) < .85 and .8 < G.stops_for(98) < 1.0       # the two measured cases of 2026-12-22 land near 130
     log = tmp_path / 'b.log'
     log.write_text('x\nCAMERA CHECK idea=xray key_beat=spring push_in=x2.14 pull_back=x1.70 widest_to_closest=x4.1\n')
     assert G.camera_check(log)[0] is True
