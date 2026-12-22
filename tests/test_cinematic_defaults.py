@@ -5,9 +5,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cinematic_pipeline as cp,cinematic_content as cc,cinematic_subtitles as cs,full_jobs,youtube_api,publishing
 class Tests(unittest.TestCase):
  def test_range(self):
-  for t in (300,375,480):cp.validate_duration(t)
-  for t in (299.9,480.1,641):
-   with self.assertRaises(ValueError):cp.validate_duration(t)
+  # 2026-12-21 11:25 PM CT: this test assumed a 480 s maximum, but validate_duration reads the LIVE
+  # cinematic-settings.json, where the maximum is now 560 s, so 480.1 s stopped being refused and the test went red.
+  # The test now sets its own limits and checks the rule: inside the limits passes, outside is refused.
+  limits=dict(cp.settings(),full_video_min_seconds=300,full_video_max_seconds=480)
+  with patch.object(cp,'settings',return_value=limits),patch.dict('os.environ',{'BRAND':''}):
+   for t in (300,375,480):cp.validate_duration(t)
+   for t in (299.9,480.1,641):
+    with self.assertRaises(ValueError):cp.validate_duration(t)
  def test_curated_hook(self):
   s=cc.build('205');self.assertIn('living',s['hook']);self.assertEqual(s['thumbnail_headline'],'BUSY ISN’T LIVING');self.assertLess(len(s['sections']),9)
  def test_catalog_moving_and_matching(self):

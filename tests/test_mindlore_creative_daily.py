@@ -36,7 +36,12 @@ def test_year_stamp_only_when_the_line_says_a_year(tmp_path):
     assert T.year('l09') is None
     t = T.w('l02', 'crowd')                                                      # not said: falls at its usual place in the slot
     assert T.start['l02'] <= t <= T.end('l02')
-    scenes = render.build_story(T, cfg['order'])
+    # 2026-12-21 10:40 PM CT: since 2026-12-20 the act scenes come from the plan (cfg['acts']) and render.main() hands
+    # them to build_story through render.ACTS. This test called build_story without them, so 7 of 9 scenes were
+    # dropped and it went red. It now does what main() does. The renderer was not wrong.
+    old_acts = list(render.ACTS); render.ACTS[:] = cfg.get('acts') or []
+    try: scenes = render.build_story(T, cfg['order'])
+    finally: render.ACTS[:] = old_acts
     assert scenes[0][0] == 0.0 and scenes[-1][1] == 999 and len(scenes) == len(cfg['order'])
 
 

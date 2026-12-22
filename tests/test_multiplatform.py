@@ -8,7 +8,10 @@ class PublishingTests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name)
   self.db=patch.object(m,'DB',self.base/'test.sqlite');self.db.start()
   self.old=patch.object(publishing,'DB',self.base/'old.sqlite');self.old.start()
-  self.mocks=[patch.object(m.buffer_api,'reserve_publish',return_value='test-reservation'),patch.object(m.buffer_api,'release_publish'),patch.object(m,'validate_channels')]
+  # 2026-12-21 10:50 PM CT: payload() asked posting_slots.next_due(..., reserve=True) with the LIVE posting-slots.json,
+  # so every run of this file wrote a real slot into posting-slots-used.json (a test using up a real posting time) and
+  # the "share now" check went red once slots were switched on. The slot source is now a stand-in: no slot by default.
+  self.mocks=[patch.object(m.buffer_api,'reserve_publish',return_value='test-reservation'),patch.object(m.buffer_api,'release_publish'),patch.object(m,'validate_channels'),patch.object(m.posting_slots,'next_due',return_value=None)]
   for mock in self.mocks:mock.start()
   (self.base/'video.mp4').write_bytes(b'reviewed-video')
   self.item={'id':'one','title':'Fresh test','quality':{'fingerprint':'a'*64,'can_approve':True}}
@@ -48,6 +51,12 @@ class PublishingTests(unittest.TestCase):
   with patch.object(m,'status',return_value={'ready':True}),patch.object(m,'remote_history',return_value={'posts':[]}),patch.object(m,'check_duplicates',return_value=None),patch.object(m.threading,'Thread'),patch.object(m.buffer_api,'query',return_value={'post':{'id':'failed-remote','channelId':m.EXPECTED[row['platform']],'channelService':row['platform'],'status':'error'}}):
    result=m.start(self.item,self.prep,self.base/'video.mp4',[row['platform']],True)
   self.assertEqual(result['started'],1)
+ def test_a_free_slot_becomes_an_exact_time_post(self):
+  with patch.object(m.posting_slots,'next_due',return_value='2026-12-25T19:00:00.000Z') as due:
+   p=m.payload('youtube','Title','Caption','https://example.test/video.mp4')
+  self.assertEqual((p['mode'],p['dueAt']),('customScheduled','2026-12-25T19:00:00.000Z'));self.assertTrue(due.call_args.kwargs.get('reserve'))
+  with patch.object(m.posting_slots,'next_due',return_value='2026-12-25T19:00:00.000Z') as due:
+   self.assertEqual(m.payload('tiktok','Title','Caption','https://example.test/video.mp4',True)['mode'],'shareNow');due.assert_not_called()
  def test_metadata_is_public_general_audience(self):
   p=m.payload('youtube','Title','Caption','https://example.test/video.mp4')
   self.assertEqual(p['metadata']['youtube']['privacy'],'public');self.assertFalse(p['metadata']['youtube']['madeForKids']);self.assertFalse(p['saveToDraft']);self.assertEqual(p['mode'],'shareNow')

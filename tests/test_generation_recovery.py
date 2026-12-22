@@ -52,7 +52,10 @@ class WorkerIntegration(unittest.TestCase):
  def test_short_recovery_does_not_bypass_daily_cap(self):
   import jobs
   from unittest.mock import patch
-  with tempfile.TemporaryDirectory() as temp,patch.object(jobs,'DB',Path(temp)/'state.sqlite'),patch.object(jobs.subprocess,'Popen') as launch:
+  # 2026-12-21 11:15 PM CT: this test fills the day with 3 attempts, but the real limit is production_boost.attempt_limit()
+  # (the day's Shorts target plus 30 of headroom, 33 today), so the day was never full and the test went red. The
+  # limit is now set to 3 inside the test, so it checks the rule itself: a full day blocks recovery.
+  with tempfile.TemporaryDirectory() as temp,patch.object(jobs,'DB',Path(temp)/'state.sqlite'),patch.object(jobs,'DAILY_LIMIT',3),patch.object(jobs.subprocess,'Popen') as launch:
    with jobs.connect() as c:
     c.execute("INSERT INTO jobs(id,book,state,retry_at) VALUES ('job','book','retry_wait',0)")
     for i in range(3):c.execute("INSERT INTO attempts(job) VALUES ('other')")

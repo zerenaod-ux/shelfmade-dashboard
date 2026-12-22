@@ -76,3 +76,15 @@ Every How It Ticks film, Short or long, is voiced by Andrew and opens by saying 
 question word (Why/How/What/Did/Do/Does/Is/Can...). Enforced in tools/ht3d_voice.py (exits; no silent Bella fallback)
 and in content-engine publish/ht3d_voice_gate.py (refuses the card and the re-voice delivery; Andrew measures 110 to 125 Hz,
 Bella 190+). A booked Buffer post keeps its old file: after any voice change, run content-engine ce-swap-voice-posts.
+
+## Tests: one command (2026-12-21)
+
+`python3 tools/test_all.py` runs the WHOLE suite the same way everywhere, and the `test-all` workflow runs it on every
+push that touches Python. Do not run `pytest .` or `pytest tests systems` and count the failures: on 2026-12-21 two
+helpers did, got 32 and 123, and neither was true (the systems share module names such as `status` and `rules`, so in
+one process they break each other; each system passes alone).
+
+A red test is fixed in the code or in the test, or parked under `tests/parked/` with its reason. One that must wait
+goes in `tests/KNOWN-RED.json` with its class and its reason; the command fails when that list stops being true.
+A test must never read a live config file for the number it checks (five tests did, and went red when the config
+changed) and must never write a real file (two tests were using up real posting slots).

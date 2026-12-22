@@ -28,12 +28,32 @@ class NoDoubleYouTube(unittest.TestCase):
             (b / 'publish' / 'approved.json').write_text(json.dumps({'items': items}))
             (b / 'data/shelfmade/yt-api-state.json').write_text(json.dumps({'done': {'booked': {'due': due[1]}, **{'o%d' % n: {'due': d} for n, d in enumerate(due)}}}))
             out = []
-            with mock.patch.multiple(publisher, B=b, BRAND='shelfmade', SUF='', LIVE=False, TOKEN='', STATE=b / 'publish/state.json'), \
+            # 2026-12-21 10:40 PM CT: this test read the LIVE posting-slots.json. On Dec 20 that file got
+            # "youtube_direct_only" and "new_style_only" for ShelfMade, so the planner (rightly) planned no YouTube row at
+            # all and the test went red without any code being wrong. It now carries its own settings, so it tests the
+            # Buffer path it was written for, whatever the live config says. The direct-only case has its own test below.
+            cfg = dict(publisher.CFG, youtube_direct_only=False, new_style_only=False)
+            with mock.patch.multiple(publisher, B=b, BRAND='shelfmade', SUF='', LIVE=False, TOKEN='', STATE=b / 'publish/state.json', CFG=cfg), \
                     mock.patch('builtins.print', lambda *a, **k: out.append(' '.join(map(str, a)))):
                 publisher.main()
             rows = [l.split() for l in out if l.strip().startswith('youtube')]
             self.assertEqual([r[-1] for r in rows], ['fresh'])
             self.assertNotIn(rows[0][1][:10], [d[:10] for d in due])   # and not on a day that already has a direct booking
+
+    def test_direct_only_brand_plans_no_youtube_through_buffer(self):
+        """With "youtube_direct_only" (ShelfMade and Doodles since 2026-12-20) Buffer plans no YouTube post at all."""
+        with tempfile.TemporaryDirectory() as t:
+            b = Path(t); (b / 'publish').mkdir(); (b / 'data' / 'shelfmade').mkdir(parents=True)
+            items = [{'id': i, 'platform': 'youtube', 'title': i, 'text': i, 'url': 'u'} for i in ('booked', 'fresh')]
+            (b / 'publish' / 'approved.json').write_text(json.dumps({'items': items}))
+            (b / 'data/shelfmade/yt-api-state.json').write_text(json.dumps({'done': {'booked': {'due': '2026-12-19T18:00:00.000Z'}}}))
+            out = []
+            cfg = dict(publisher.CFG, youtube_direct_only=True)
+            with mock.patch.multiple(publisher, B=b, BRAND='shelfmade', SUF='', LIVE=False, TOKEN='', STATE=b / 'publish/state.json', CFG=cfg), \
+                    mock.patch('builtins.print', lambda *a, **k: out.append(' '.join(map(str, a)))):
+                publisher.main()
+            self.assertEqual([l for l in out if l.strip().startswith('youtube')], [])
+            self.assertTrue(any('booked by tools/yt_direct.py, not Buffer: 1 left' in l for l in out), out)
 
     def test_direct_poster_skips_times_buffer_holds(self):
         spec = importlib.util.spec_from_file_location('yt_direct', ROOT / 'tools' / 'yt_direct.py')

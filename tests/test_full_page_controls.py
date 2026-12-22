@@ -15,7 +15,12 @@ assert.deepEqual(fullGenerationPolicy({...lane,attempts_used:2,attempts_remainin
 for(const state of [{running:1},{queued:1},{completed:1}])assert.deepEqual(fullGenerationPolicy({...lane,...state}),{build:false,retry:false});
 assert.deepEqual(eligibleFullBooks([{id:'1',title:'Failed book'},{id:'2',title:'New book'}],[],[{book:'1',state:'failed'}]).map(b=>b.id),['2']);
 '''
-  node='/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node'
+  # 2026-12-21 11:05 PM CT: the path below exists only on the owner's Mac, so everywhere else this test could only
+  # error. It now uses that Node when it is there, otherwise the Node on this machine, and skips when there is none.
+  import shutil,os
+  mac='/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node'
+  node=mac if os.path.isfile(mac) else shutil.which('node')
+  if not node:self.skipTest('Node is not installed on this machine')
   r=subprocess.run([node,'-'],input=js,text=True,capture_output=True)
   self.assertEqual(r.returncode,0,r.stderr)
 if __name__=='__main__':unittest.main()

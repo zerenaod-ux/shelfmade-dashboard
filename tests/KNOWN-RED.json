@@ -1,0 +1,72 @@
+{
+ "_read_me": "Tests that are red for a KNOWN reason, as of the date in each line. tools/test_all.py fails on any red test that is NOT here, and on any test here that passes again (unless \"env\": true, which means it needs something only some machines have). Add a line only with the class and the reason. Never add a line to hide a new failure in live code: fix it.",
+ "_written": "2026-12-21 11:30 PM CT",
+ "tests": {
+  "tests/test_cinematic_defaults.py::Tests::test_curated_hook": {
+   "class": "stale stored script",
+   "why": "Since 2026-12-17 every full-video script must pass the story-rules gate (cinematic_content.py, 'Permanent story-rules gate on full videos, both channels'). This test's stored script from the 2026-11-05 snapshot does not pass it, so the build is refused before the test's own check. The gate is right; the stored script would need rewriting to the rules. Not rewritten: the old full-video scripts are not in use."
+  },
+  "tests/test_retained_editorial.py::OriginalEvidence::test_all_retained_editorial_scripts_pass_before_any_media_work": {
+   "class": "stale stored script",
+   "why": "Since 2026-12-17 every full-video script must pass the story-rules gate (cinematic_content.py, 'Permanent story-rules gate on full videos, both channels'). This test's stored script from the 2026-11-05 snapshot does not pass it, so the build is refused before the test's own check. The gate is right; the stored script would need rewriting to the rules. Not rewritten: the old full-video scripts are not in use. Seen on 2026-12-21: scripts 3330, 3794, 4507 (the word 'ancient' twice), 23347, 57651 and others."
+  },
+  "tests/test_retained_editorial.py::OriginalEvidence::test_new_script_passes_creative_and_visual_checks_without_rendering": {
+   "class": "stale stored script",
+   "why": "Since 2026-12-17 every full-video script must pass the story-rules gate (cinematic_content.py, 'Permanent story-rules gate on full videos, both channels'). This test's stored script from the 2026-11-05 snapshot does not pass it, so the build is refused before the test's own check. The gate is right; the stored script would need rewriting to the rules. Not rewritten: the old full-video scripts are not in use."
+  },
+  "tests/test_creative_director.py::Tests::test_short_integration_binds_selected_evidence": {
+   "class": "stale stored script",
+   "why": "Since 2026-12-17 every full-video script must pass the story-rules gate (cinematic_content.py, 'Permanent story-rules gate on full videos, both channels'). This test's stored script from the 2026-11-05 snapshot does not pass it, so the build is refused before the test's own check. The gate is right; the stored script would need rewriting to the rules. Not rewritten: the old full-video scripts are not in use. (script 1497, the word 'ancient' twice)."
+  },
+  "tests/test_creative_director.py::Tests::test_full_candidates_are_existing_editorial_text_and_pay_off": {
+   "class": "cause not proven",
+   "why": "Red in the 2026-11-05 snapshot's old Mac pipeline. Fails with 'Creative director needs five distinct supported opening choices'. Likely the same Dec 17 story gate removing candidates, but that was NOT proven on 2026-12-21."
+  },
+  "tests/test_passage_editions.py::PassageEditions::test_completed_editions_reserve_disjoint_source_passages": {
+   "class": "cause not proven",
+   "why": "Red in the 2026-11-05 snapshot's old Mac pipeline. Fails with 'Creative director needs five distinct supported opening choices'. Likely the same Dec 17 story gate removing candidates, but that was NOT proven on 2026-12-21."
+  },
+  "tests/test_source_visual_admission.py::SourceVisualAdmission::test_opaque_high_action_sentence_is_not_selected_as_a_lesson": {
+   "class": "cause not proven",
+   "why": "Red in the 2026-11-05 snapshot's old Mac pipeline. Fails with 'Creative director needs five distinct supported opening choices'. Likely the same Dec 17 story gate removing candidates, but that was NOT proven on 2026-12-21."
+  },
+  "tests/test_source_recovery.py::SourceRecovery::test_reserved_failed_slot_retries_once_after_a_pre_source_failure": {
+   "class": "cause not proven",
+   "why": "Old Mac worker (daily_plan.py, no GitHub workflow reaches it). queue_fresh loops once per Shorts target (3) and the test's stand-in says 'retryable' every time, so the retry is asked for 3 times, not 1. Test and code are both from the 2026-11-05 snapshot. Whether the real worker could retry more than once was NOT checked on 2026-12-21."
+  },
+  "tests/test_short_readiness.py::Tests::test_short_composite_mixes_soft_ducked_music_under_voice": {
+   "class": "stale test",
+   "why": "Expects the music bed at volume=0.06. Since 2026-11-05 ('Shorts use the Music Director') the old composer mixes the bed at volume=0.80 with the same ducking. scenes/make_video.py is the old Mac composer; no GitHub workflow reaches it. The test was not rewritten because nobody has measured what the right level is."
+  },
+  "tests/test_cinematic_defaults.py::Tests::test_catalog_moving_and_matching": {
+   "env": true,
+   "class": "needs the Mac's files",
+   "why": "Checks that every clip in cinematic-assets.json exists on disk. The clips live only on the owner's Mac."
+  },
+  "tests/test_visual_admission.py::VisualAdmission::test_actual_failed_book_now_passes_editorial_visual_coverage": {
+   "env": true,
+   "class": "needs the Mac's files",
+   "why": "Reads full-generated/<job>/script.json, a build folder that exists only on the owner's Mac."
+  },
+  "tests/test_minddoodles_bridge.py::MindDoodlesHTTPBoundary::test_shared_minddoodles_setup_ui_does_not_link_to_legacy_settings_page": {
+   "env": true,
+   "class": "needs the Mac's files",
+   "why": "Reads ../content-empire-studio/minddoodles.html, a sibling folder that exists only on the owner's Mac."
+  },
+  "tests/test_minddoodles_bridge.py::MindDoodlesHTTPBoundary::test_story_action_package_is_story_specific_and_not_rendered": {
+   "env": true,
+   "class": "needs the Mac's files",
+   "why": "Reads ../minddoodles-production/short_creator/action_package.py, a sibling folder that exists only on the owner's Mac."
+  },
+  "tests/test_minddoodles_bridge.py::QualityReleaseBridge::test_real_unaccepted_cast_never_admits_full_build": {
+   "env": true,
+   "class": "needs the Mac's files",
+   "why": "quality_snapshot() loads ../minddoodles-production/production_release.py, which exists only on the owner's Mac; without it the answer lacks the key the test reads."
+  },
+  "tests/test_creative_quality.py::Creative::test_short_cover_uses_spoken_hook_and_transitions_preserve_timeline": {
+   "env": true,
+   "class": "needs a font",
+   "why": "Draws a cover with a font file that is on the Mac and may be missing elsewhere ('OSError: cannot open resource' in the agent workspace on 2026-12-21)."
+  }
+ }
+}

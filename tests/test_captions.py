@@ -10,6 +10,9 @@ class CaptionTests(unittest.TestCase):
   plain='A useful lesson.\n\nSource: https://example.com\n• One idea\n#books'
   self.assertEqual(captions.clean(plain),plain)
  def test_publication_boundary(self):
-  p=multiplatform.payload('youtube','Title','CAPTION (paste in description):\nPublic words\n======','https://example.test/video.mp4')
+  # 2026-12-21 10:50 PM CT: without this stand-in the call reserved a real slot in posting-slots-used.json on every run.
+  from unittest.mock import patch
+  with patch.object(multiplatform.posting_slots,'next_due',return_value=None):
+   p=multiplatform.payload('youtube','Title','CAPTION (paste in description):\nPublic words\n======','https://example.test/video.mp4')
   self.assertEqual(p['text'],'Public words')
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,36 @@
+name: test-all
+# The whole test suite, one command: python3 tools/test_all.py  (2026-12-21).
+# Before this, CI ran 12 of the 98 files in tests/ and none of systems/shared, and two "full runs" by hand that evening
+# gave 32 and 123 failures; neither was true. This job is the referee: it goes RED on a new red test, on a test that
+# changes a real file, on a test file no group runs, and on a line of tests/KNOWN-RED.json that is no longer true.
+# It saves the result to data/health/tests.json for the status page. About 3 minutes; the repo is public, so it is free.
+on:
+  push:
+    branches: [master]
+    paths: ['**.py', 'tests/**', '.github/workflows/test-all.yml']
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write   # only to save data/health/tests.json
+concurrency: {group: test-all, cancel-in-progress: true}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet pytest numpy pillow opencv-python-headless imageio-ffmpeg soundfile requests
+      - name: Whole suite
+        id: suite
+        run: python3 tools/test_all.py --write
+      - name: Save the result for the status page
+        if: always()
+        run: |
+          test -f data/health/tests.json || exit 0
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add -f data/health/tests.json; git diff --cached --quiet && exit 0
+          git commit -qm "test-all: result"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
