@@ -33,3 +33,16 @@ def test_a_problem_never_stops_a_post(tmp_path):
 
 def test_every_plan_is_usable():
     for tag, p in json.loads(O.PLANS.read_text()).items(): assert tag.startswith('ce-') and p['from'] > 0 and len(p.get('badge', 'a b').split()) in (2, 3, 4)
+
+
+def test_only_booked_films_with_the_old_opening_are_replaced(monkeypatch):
+    import yt_ht as Y
+    got = []; monkeypatch.setattr(Y, 'replace', lambda a, s, pairs: got.extend(t for t, _ in pairs)); monkeypatch.setattr(Y, 'park_pending', lambda a, s: got.append('parked'))
+    tags = list(json.loads(O.PLANS.read_text()))[:4]; far = '2099-01-01T00:00:00Z'
+    st = {'done': {tags[0]: {'due': far}, tags[1]: {'due': far, 'opening': 'fixed'}, tags[2]: {'due': '2020-01-01T00:00:00Z'}}, 'to_park': {'x': {}}}
+    Y.fix_openings('', st, {t: {'video': 'u'} for t in tags}); assert got == [tags[0], 'parked']
+
+
+def test_a_newer_render_is_used_instead_of_the_old_file():
+    import yt_ht as Y
+    assert 'ht3d-garage_door-51140244960' in Y.newer_file('ce-20261216-1055-garagedoor', 'old') and Y.newer_file('ce-none', 'old') == 'old'

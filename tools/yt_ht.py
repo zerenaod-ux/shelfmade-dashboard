@@ -64,7 +64,34 @@ def _cap():
     return upload_cap
 
 
+def newer_file(tag, url):
+    """2026-12-22: a film rendered again keeps its tag, but the review list still holds the old file (garage door, differential: the new
+    look was never picked up). openings.json may name the newer file: {"file": "<release tag>/<name>.mp4"} in this repo's releases."""
+    try:
+        import json as _j; f = (_j.loads(Path('data/howitticks/openings.json').read_text()).get(tag) or {}).get('file')
+        if f: print('   NEWER FILE for', tag, f); return 'https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/' + f
+    except Exception as e: print('   newer file not read:', str(e)[:100])
+    return url
+
+
+def fix_openings(access, state, vids):
+    """2026-12-22 OPENING RULE, by itself: a booked Short with a planned opening that still has the old one is replaced on the next run
+    with room under the daily upload cap (pull starter was fifth of five on Dec 22, cap 9). The old copy is parked in the same run."""
+    import datetime
+    try: plans = json.loads(Path('data/howitticks/openings.json').read_text())
+    except (OSError, ValueError): return
+    edge = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=6)).strftime('%Y-%m-%dT%H:%M:%S')
+    todo = [(t, vids[t]['video']) for t in plans if t in vids and state['done'].get(t, {}).get('opening') != 'fixed' and (state['done'].get(t, {}).get('due') or '') > edge]
+    if not todo: return
+    os.environ['HT_REPLACE_WHY'] = 'opening'
+    try: replace(access, state, todo)
+    finally:
+        os.environ.pop('HT_REPLACE_WHY', None)
+        if state.get('to_park'): park_pending(access, state)
+
+
 def upload(access, url, title, publish_at=None, description=None, tag=None):
+    url = newer_file(tag, url) if tag else url
     _cap().check('howitticks')   # 2026-12-20: CapReached at the daily cap; main() ends green, the rest waits for tomorrow
     status = {'privacyStatus': 'private', 'publishAt': publish_at} if publish_at else {'privacyStatus': 'public'}
     meta = {'snippet': {'title': title[:100], 'description': description or (title + DESC), 'categoryId': '27', 'defaultLanguage': 'en'},
@@ -251,7 +278,7 @@ def schedule(access, state, now):
         except Exception as e:
             if type(e).__name__ != 'RulesRefused': raise
             free.insert(0, due); print('HOLD SHORT %s (YouTube rules): %s' % (item['tag'], e)); continue
-        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'voice': _voice}
+        state['done'][item['tag']] = {'video': res.get('id'), 'due': due, 'title': title, 'by': 'youtube-api', 'voice': _voice, 'opening': 'fixed'}   # upload() applied the opening rule
         STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('SCHEDULED', item['tag'], due, title)
 
@@ -394,6 +421,7 @@ def main():
         STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, indent=1) + '\n')
         print('UP NOW', tag, 'https://youtube.com/shorts/' + str(res.get('id')))
     if not os.environ.get('HT_NOW') and Path('ce/ce_publisher.py').is_file():
+        fix_openings(access, state, vids)
         schedule(access, state, datetime.datetime.now(datetime.timezone.utc))
         schedule_long(access, state, datetime.datetime.now(datetime.timezone.utc))
 
