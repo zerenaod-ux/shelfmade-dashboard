@@ -28,3 +28,4 @@
 {"at": "2026-12-22T22:38Z", "kind": "rerun", "workflow": ".github/workflows/yt-doodles-shorts.yml", "run": 51187631747, "what": "failed: re-ran its failed jobs once (run 51187631747 cannot be rerun; This workflow run cannot be retried)"}
 {"at": "2026-12-22T23:00Z", "kind": "doctor", "workflow": ".github/workflows/yt-doodles-shorts.yml", "run": 51187631747, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-22T23:21Z", "kind": "slow-not-stuck", "workflow": "ht3d-film-cpu pull_starter", "run": 51184732336, "what": "running 61 min, past the whole-run limit of 46, but no part is past its own limit: left alone"}
+{"at": "2026-12-22T23:42Z", "kind": "stuck", "workflow": "ht3d-film-cpu pull_starter", "run": 51184732336, "what": "running 82 min, normal is at most 46: cancelled, re-run next pass (ok)"}
