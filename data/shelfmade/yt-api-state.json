@@ -394,6 +394,19 @@
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
+  },
+  "gh758-youtube": {
+   "video": "tt1uAHQ-qLU",
+   "due": "2027-01-03T18:00:00.000Z",
+   "title": "James: Facts Do Not Exist Until You Believe \ud83d\udc41",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "ae88d3136d651ad9",
+    "distance": 24,
+    "note": "frame at 29.3 s"
+   },
+   "lufs_before": -14.1,
+   "lufs_after": -14.1
   }
  },
  "parked": {
