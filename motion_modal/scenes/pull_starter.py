@@ -47,7 +47,7 @@ HOLE = Vector((.1, -.012, .225))
 # 2026-12-22 11:06 PM CT, after look check 51247922919: the pulley disc was a glossy see-through shell (xray, coat .6) whose
 # reflections made the pawl close-ups milky, and the pawls glowed pale (emit 2.): now a matt see-through disc and orange
 # pawls (emit .5). rewind and fail_drag looked at x .10 and .08, which cut the machine at the left edge: now .06 and .05.
-# 2026-12-22 11:47 PM CT, after look check 51252959289 (brightness 130, colour 21 on its 8 frames): pawls now orange and
+# 2026-12-22 11:46 PM CT, after look check 51252959289 (brightness 130, colour 21 on its 8 frames): pawls now orange and
 # readable but dimmed by the pulley disc in front of them: disc alpha .45 to .25. fail_drag still touched the left edge: look x .05 to .03.
 cam, tgt = film_camera(sc, 9.)
 ORDER = ['engine', 'fail_tangle', 'spring', 'rewind', 'fail_drag', 'pawls', 'free', 'loop']
