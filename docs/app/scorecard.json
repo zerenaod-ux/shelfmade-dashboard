@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-23T14:44:24+00:00",
+ "updated": "2026-12-23T23:41:14+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
  "problems": [],
  "groups": {
   "mindlore": {
    "Creative": {
-    "videos": 9,
-    "views24": 3400,
-    "likes24": 41,
-    "avg_views24": 378,
-    "avg_likes24": 4.6
+    "videos": 10,
+    "views24": 3538,
+    "likes24": 43,
+    "avg_views24": 354,
+    "avg_likes24": 4.3
    },
    "Older style": {
     "videos": 3,
@@ -20,38 +20,13 @@
     "avg_likes24": 2.0
    }
   },
-  "doodles": {
-   "Older style": {
-    "videos": 9,
-    "views24": 18,
-    "likes24": 0,
-    "avg_views24": 2,
-    "avg_likes24": 0.0
-   }
-  },
-  "shelfmade": {
-   "Older style": {
-    "videos": 8,
-    "views24": 74,
-    "likes24": 1,
-    "avg_views24": 9,
-    "avg_likes24": 0.1
-   },
-   "Creative": {
-    "videos": 8,
-    "views24": 92,
-    "likes24": 0,
-    "avg_views24": 12,
-    "avg_likes24": 0.0
-   }
-  },
   "howitticks": {
    "3D": {
-    "videos": 12,
-    "views24": 5362,
-    "likes24": 110,
-    "avg_views24": 447,
-    "avg_likes24": 9.2
+    "videos": 14,
+    "views24": 6160,
+    "likes24": 119,
+    "avg_views24": 440,
+    "avg_likes24": 8.5
    },
    "Older style": {
     "videos": 7,
@@ -61,17 +36,126 @@
     "avg_likes24": 5.1
    }
   },
+  "shelfmade": {
+   "Creative": {
+    "videos": 10,
+    "views24": 95,
+    "likes24": 0,
+    "avg_views24": 10,
+    "avg_likes24": 0.0
+   },
+   "Older style": {
+    "videos": 8,
+    "views24": 74,
+    "likes24": 1,
+    "avg_views24": 9,
+    "avg_likes24": 0.1
+   }
+  },
+  "doodles": {
+   "Older style": {
+    "videos": 10,
+    "views24": 29,
+    "likes24": 0,
+    "avg_views24": 3,
+    "avg_likes24": 0.0
+   }
+  },
   "gearytown": {
    "Older style": {
-    "videos": 16,
+    "videos": 17,
     "views24": 57,
     "likes24": 17,
-    "avg_views24": 4,
-    "avg_likes24": 1.1
+    "avg_views24": 3,
+    "avg_likes24": 1.0
    }
   }
  },
  "videos": [
+  {
+   "id": "g58UPk7R3U4",
+   "system": "mindlore",
+   "title": "Why You Bounce Your Leg Sitting Still \ud83e\uddb5",
+   "published": "2026-12-23T23:00:39+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 40,
+   "likes_now": 0,
+   "age_h": 0.7
+  },
+  {
+   "id": "39SEB7BomZ0",
+   "system": "howitticks",
+   "title": "How Two Tiny Bellows Make a Cuckoo Sing \u2699",
+   "published": "2026-12-23T22:30:06+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 60,
+   "likes_now": 0,
+   "age_h": 1.2
+  },
+  {
+   "id": "hv34jiRIPYs",
+   "system": "gearytown",
+   "title": "This egg is yellow. Can you guess? | Surprise Eggs! \ud83e\udd5a Learn Colors and Counting 1 to 5 #Shorts",
+   "published": "2026-12-23T21:40:16+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 2.0
+  },
+  {
+   "id": "WMSzgdiu-M8",
+   "system": "howitticks",
+   "title": "Why an Elevator Can't Fall \u2699",
+   "published": "2026-12-23T18:30:07+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 240,
+   "likes_now": 5,
+   "age_h": 5.2
+  },
+  {
+   "id": "Uw6upMonSg8",
+   "system": "shelfmade",
+   "title": "Washington: Education Empowers Progress \ud83d\udcda",
+   "published": "2026-12-23T18:00:26+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 3,
+   "likes_now": 0,
+   "age_h": 5.7
+  },
+  {
+   "id": "BdFZP2XlOH4",
+   "system": "doodles",
+   "title": "How to Find the Missing Puzzle Piece \ud83e\udde9 | Leo & Mia",
+   "published": "2026-12-23T18:00:11+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 5.7
+  },
+  {
+   "id": "m2sRZ7kyqfI",
+   "system": "gearytown",
+   "title": "Shake, shake! What is inside? | Surprise Eggs! \ud83e\udd5a Learn Colors and Counting 1 to 5 #Shorts",
+   "published": "2026-12-23T17:30:39+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 6.2
+  },
   {
    "id": "s4WWAZj_r2Q",
    "system": "gearytown",
@@ -82,7 +166,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 1.2
+   "age_h": 10.2
   },
   {
    "id": "vND6ulWZAA4",
@@ -92,9 +176,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 231,
+   "views_now": 246,
    "likes_now": 2,
-   "age_h": 11.7
+   "age_h": 20.6
   },
   {
    "id": "m0tpWayRh7Q",
@@ -106,7 +190,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 11.7
+   "age_h": 20.7
   },
   {
    "id": "WYUNzWRmjfU",
@@ -118,7 +202,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 11.7
+   "age_h": 20.7
   },
   {
    "id": "Sk9UJM_0VaU",
@@ -126,11 +210,11 @@
    "title": "Why Talking to Yourself Improves Focus \ud83d\udde3\ufe0f",
    "published": "2026-12-22T23:00:22+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
-   "views_now": 131,
+   "views24": 138,
+   "likes24": 2,
+   "views_now": 139,
    "likes_now": 2,
-   "age_h": 15.7
+   "age_h": 24.7
   },
   {
    "id": "-5kP62Q0POo",
@@ -138,11 +222,11 @@
    "title": "Why Roller Coasters Clack Uphill \u2699",
    "published": "2026-12-22T22:30:01+00:00",
    "style": "3D",
-   "views24": null,
-   "likes24": null,
-   "views_now": 732,
+   "views24": 737,
+   "likes24": 8,
+   "views_now": 738,
    "likes_now": 8,
-   "age_h": 16.2
+   "age_h": 25.2
   },
   {
    "id": "yRr-bI0xP-g",
@@ -150,11 +234,11 @@
    "title": "Why a Pressure Cooker Beats Boiling Water \u2699",
    "published": "2026-12-22T18:30:11+00:00",
    "style": "3D",
-   "views24": null,
-   "likes24": null,
-   "views_now": 53,
+   "views24": 61,
+   "likes24": 1,
+   "views_now": 71,
    "likes_now": 1,
-   "age_h": 20.2
+   "age_h": 29.2
   },
   {
    "id": "7ISkEt8W1Hg",
@@ -162,11 +246,11 @@
    "title": "Smiles: Hard Work Wins Success \ud83d\udcaa",
    "published": "2026-12-22T18:00:14+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
+   "views24": 1,
+   "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 20.7
+   "age_h": 29.7
   },
   {
    "id": "VhjEXBDgdbM",
@@ -174,11 +258,11 @@
    "title": "Smiles: Hard Work Wins Success \ud83d\udcaa",
    "published": "2026-12-22T18:00:04+00:00",
    "style": "Creative",
-   "views24": null,
-   "likes24": null,
+   "views24": 2,
+   "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 20.7
+   "age_h": 29.7
   },
   {
    "id": "TKjyIRYiurM",
@@ -186,11 +270,11 @@
    "title": "How He Handles One Drop of Spice \ud83c\udf76 | Leo & Mia",
    "published": "2026-12-22T18:00:02+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 11,
+   "likes24": 0,
    "views_now": 11,
    "likes_now": 0,
-   "age_h": 20.7
+   "age_h": 29.7
   },
   {
    "id": "ARsrsTAiFMQ",
@@ -198,11 +282,11 @@
    "title": "Are you big or small? | Big and Small with Dot #Shorts",
    "published": "2026-12-22T17:30:20+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 21.2
+   "age_h": 30.2
   },
   {
    "id": "dn5B0OhvauA",
@@ -212,9 +296,9 @@
    "style": "Creative",
    "views24": 59,
    "likes24": 0,
-   "views_now": 172,
+   "views_now": 184,
    "likes_now": 2,
-   "age_h": 35.7
+   "age_h": 44.7
   },
   {
    "id": "-545I2w77Hw",
@@ -226,7 +310,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 35.7
+   "age_h": 44.7
   },
   {
    "id": "hOSJsZDpHSo",
@@ -238,7 +322,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 35.7
+   "age_h": 44.7
   },
   {
    "id": "oEm2lGIiHcs",
@@ -248,9 +332,9 @@
    "style": "Creative",
    "views24": 70,
    "likes24": 2,
-   "views_now": 548,
+   "views_now": 615,
    "likes_now": 4,
-   "age_h": 39.7
+   "age_h": 48.7
   },
   {
    "id": "F_hEi6QWhEA",
@@ -262,7 +346,7 @@
    "likes24": 2,
    "views_now": 30,
    "likes_now": 2,
-   "age_h": 40.2
+   "age_h": 49.2
   },
   {
    "id": "kqwiMdJTfT0",
@@ -274,7 +358,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 41.1
+   "age_h": 50.0
   },
   {
    "id": "ghZclJ8YJG0",
@@ -286,7 +370,7 @@
    "likes24": 21,
    "views_now": 1109,
    "likes_now": 21,
-   "age_h": 44.2
+   "age_h": 53.2
   },
   {
    "id": "vrDP2KkBSeo",
@@ -298,7 +382,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 44.6
+   "age_h": 53.6
   },
   {
    "id": "VvS70Fvg_5g",
@@ -308,9 +392,9 @@
    "style": "",
    "views24": 0,
    "likes24": 0,
-   "views_now": 1,
+   "views_now": 0,
    "likes_now": 0,
-   "age_h": 44.6
+   "age_h": 53.6
   },
   {
    "id": "F4ZnC0_CR2Q",
@@ -322,7 +406,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 45.2
+   "age_h": 54.2
   },
   {
    "id": "QHNPUFe7bOw",
@@ -334,7 +418,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 46.7
+   "age_h": 55.7
   },
   {
    "id": "Vxzei02mSSE",
@@ -346,7 +430,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 49.2
+   "age_h": 58.2
   },
   {
    "id": "OAJn-YWC0U4",
@@ -358,7 +442,7 @@
    "likes24": 0,
    "views_now": 22,
    "likes_now": 0,
-   "age_h": 59.7
+   "age_h": 68.7
   },
   {
    "id": "cIv4CPHRfSo",
@@ -370,7 +454,7 @@
    "likes24": 0,
    "views_now": 332,
    "likes_now": 0,
-   "age_h": 59.7
+   "age_h": 68.7
   },
   {
    "id": "FFnPEcbtXG0",
@@ -380,9 +464,9 @@
    "style": "",
    "views24": 1,
    "likes24": 0,
-   "views_now": 2,
+   "views_now": 1,
    "likes_now": 0,
-   "age_h": 59.7
+   "age_h": 68.7
   },
   {
    "id": "BgwkAyrdU8E",
@@ -392,9 +476,9 @@
    "style": "Creative",
    "views24": 520,
    "likes24": 8,
-   "views_now": 544,
+   "views_now": 545,
    "likes_now": 8,
-   "age_h": 63.7
+   "age_h": 72.6
   },
   {
    "id": "P5IObZVThxs",
@@ -404,9 +488,9 @@
    "style": "3D",
    "views24": 845,
    "likes24": 9,
-   "views_now": 1026,
+   "views_now": 1028,
    "likes_now": 12,
-   "age_h": 64.2
+   "age_h": 73.2
   },
   {
    "id": "hsJZNANQFfU",
@@ -416,9 +500,9 @@
    "style": "3D",
    "views24": 109,
    "likes24": 2,
-   "views_now": 108,
+   "views_now": 109,
    "likes_now": 2,
-   "age_h": 68.2
+   "age_h": 77.2
   },
   {
    "id": "0S2PwgYedTE",
@@ -430,7 +514,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 68.7
+   "age_h": 77.6
   },
   {
    "id": "twW0rOBugcI",
@@ -442,7 +526,7 @@
    "likes24": 0,
    "views_now": 16,
    "likes_now": 0,
-   "age_h": 68.7
+   "age_h": 77.7
   },
   {
    "id": "f4P_5ABEerI",
@@ -454,7 +538,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 69.2
+   "age_h": 78.2
   },
   {
    "id": "FZ1s1BOUTcc",
@@ -466,7 +550,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 70.7
+   "age_h": 79.7
   },
   {
    "id": "4IHIBNa737I",
@@ -478,7 +562,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 73.2
+   "age_h": 82.2
   },
   {
    "id": "DpgWn6zVbZM",
@@ -490,7 +574,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 83.7
+   "age_h": 92.7
   },
   {
    "id": "HbhR_5X_RLM",
@@ -502,7 +586,7 @@
    "likes24": null,
    "views_now": 320,
    "likes_now": 2,
-   "age_h": 83.7
+   "age_h": 92.7
   },
   {
    "id": "tr5nvolqopI",
@@ -514,7 +598,7 @@
    "likes24": null,
    "views_now": 9,
    "likes_now": 0,
-   "age_h": 83.7
+   "age_h": 92.7
   },
   {
    "id": "P8P40XX9vbk",
@@ -526,7 +610,7 @@
    "likes24": null,
    "views_now": 3,
    "likes_now": 0,
-   "age_h": 86.7
+   "age_h": 95.7
   },
   {
    "id": "H6H7IUu7M0U",
@@ -538,7 +622,7 @@
    "likes24": null,
    "views_now": 887,
    "likes_now": 5,
-   "age_h": 88.2
+   "age_h": 97.2
   },
   {
    "id": "rEkF9ZaPBrQ",
@@ -550,7 +634,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 89.1
+   "age_h": 98.0
   },
   {
    "id": "kExDERfGASI",
@@ -562,7 +646,7 @@
    "likes24": 0,
    "views_now": 96,
    "likes_now": 0,
-   "age_h": 92.2
+   "age_h": 101.2
   },
   {
    "id": "UVr0bV009mg",
@@ -574,7 +658,7 @@
    "likes24": 0,
    "views_now": 14,
    "likes_now": 0,
-   "age_h": 92.7
+   "age_h": 101.6
   },
   {
    "id": "XcsT1j9326Y",
@@ -586,7 +670,7 @@
    "likes24": 0,
    "views_now": 18,
    "likes_now": 0,
-   "age_h": 92.7
+   "age_h": 101.7
   },
   {
    "id": "7gCpD8aQyoQ",
@@ -598,7 +682,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 93.2
+   "age_h": 102.2
   },
   {
    "id": "h7fZrVbHJoU",
@@ -610,7 +694,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 97.2
+   "age_h": 106.2
   },
   {
    "id": "r5LKEo0UVXw",
@@ -622,7 +706,7 @@
    "likes24": 2,
    "views_now": 434,
    "likes_now": 2,
-   "age_h": 107.7
+   "age_h": 116.6
   },
   {
    "id": "YhZ7KAe15kY",
@@ -634,7 +718,7 @@
    "likes24": 0,
    "views_now": 33,
    "likes_now": 0,
-   "age_h": 107.7
+   "age_h": 116.7
   },
   {
    "id": "mFEk4odtwLg",
@@ -646,7 +730,7 @@
    "likes24": 1,
    "views_now": 62,
    "likes_now": 1,
-   "age_h": 107.7
+   "age_h": 116.7
   },
   {
    "id": "AfB1JURo83Q",
@@ -658,7 +742,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 110.7
+   "age_h": 119.7
   },
   {
    "id": "fDa1hXcortA",
@@ -670,7 +754,7 @@
    "likes24": null,
    "views_now": 121,
    "likes_now": 1,
-   "age_h": 111.7
+   "age_h": 120.7
   },
   {
    "id": "s2oBWSQcOPU",
@@ -682,7 +766,7 @@
    "likes24": null,
    "views_now": 8,
    "likes_now": 0,
-   "age_h": 112.2
+   "age_h": 121.2
   },
   {
    "id": "D-TdPTAznWk",
@@ -694,7 +778,7 @@
    "likes24": 0,
    "views_now": 45,
    "likes_now": 0,
-   "age_h": 116.2
+   "age_h": 125.2
   },
   {
    "id": "sGsmc-WIcDc",
@@ -706,91 +790,7 @@
    "likes24": 0,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 116.6
-  },
-  {
-   "id": "3xcGleKKJes",
-   "system": "shelfmade",
-   "title": "Allen: Your Thoughts Shape Destiny \ud83c\udf1f",
-   "published": "2026-12-18T18:00:27+00:00",
-   "style": "Creative",
-   "views24": 9,
-   "likes24": 0,
-   "views_now": 10,
-   "likes_now": 0,
-   "age_h": 116.7
-  },
-  {
-   "id": "zYeCqodjI48",
-   "system": "gearytown",
-   "title": "Bea's Muddy Day (Part 3 of 3) #Shorts",
-   "published": "2026-12-18T17:30:31+00:00",
-   "style": "",
-   "views24": 0,
-   "likes24": 0,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 117.2
-  },
-  {
-   "id": "ZxQmm8sB9lU",
-   "system": "howitticks",
-   "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
-   "published": "2026-12-18T16:00:11+00:00",
-   "style": "",
-   "views24": 2,
-   "likes24": 0,
-   "views_now": 2,
-   "likes_now": 0,
-   "age_h": 118.7
-  },
-  {
-   "id": "I8UcwQSaxYM",
-   "system": "mindlore",
-   "title": "Why You Prefer Things Matching Your Initial \ud83d\udd24",
-   "published": "2026-12-18T03:02:23+00:00",
-   "style": "Creative",
-   "views24": 577,
-   "likes24": 5,
-   "views_now": 765,
-   "likes_now": 8,
-   "age_h": 131.7
-  },
-  {
-   "id": "Y8nOe7WR1UI",
-   "system": "shelfmade",
-   "title": "Emerson: Great Men Embody Ideas \ud83c\udf1f",
-   "published": "2026-12-18T03:02:18+00:00",
-   "style": "Creative",
-   "views24": 6,
-   "likes24": 0,
-   "views_now": 11,
-   "likes_now": 0,
-   "age_h": 131.7
-  },
-  {
-   "id": "5zKRIKw6UQU",
-   "system": "doodles",
-   "title": "How to Keep Gerald Alive \ud83c\udf31 | Leo & Mia",
-   "published": "2026-12-18T00:00:37+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 134.7
-  },
-  {
-   "id": "Fr2eN7YNd_4",
-   "system": "shelfmade",
-   "title": "How Desert Plants Capture Fog Water \ud83e\udeb4",
-   "published": "2026-12-18T00:00:13+00:00",
-   "style": "",
-   "views24": null,
-   "likes24": null,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 134.7
+   "age_h": 125.6
   }
  ]
 }
