@@ -11,7 +11,7 @@ sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 # The old colours: floor (.2, .32, .15), cover (.9, .3, .2) at .16, deck (.75, .1, .08).
 studio(sc, floor=(.10, .12, .16), back=(.05, .06, .07), size=.8, power=1.)
 COVER = xray('cover', (.80, .90, 1.), .10); STEEL = brushed('steel', (.72, .72, .75), .22)
-PUL = mat('pulley', (.12, .22, .45), .6, alpha=.45); PUL.use_backface_culling = False; ROPE = mat('rope', (.95, .22, .08), .7); SPRM = mat('spring', (.95, .55, .25), .25, 1.)   # 2026-12-22: red rope on the yellow deck, a copper spring; before: pulley (.25, .25, .3) at .4, rope (.95, .85, .2), spring (.35, .35, .38)
+PUL = mat('pulley', (.12, .22, .45), .6, alpha=.25); PUL.use_backface_culling = False; ROPE = mat('rope', (.95, .22, .08), .7); SPRM = mat('spring', (.95, .55, .25), .25, 1.)   # 2026-12-22: red rope on the yellow deck, a copper spring; before: pulley (.25, .25, .3) at .4, rope (.95, .85, .2), spring (.35, .35, .38)
 ENG = mat('engine', (.15, .15, .17), .4, .5, coat=.3); PAWL = mat('pawl', (1., .45, .05), .3, .5, emit=.5); GRIP = mat('grip', (.05, .05, .05), .5)
 box('deck', (0, .1, .02), (.6, .4, .04), mat('deck', (.95, .70, .06), .35, .3, coat=.7), .01, 0)
 
@@ -47,6 +47,8 @@ HOLE = Vector((.1, -.012, .225))
 # 2026-12-22 11:06 PM CT, after look check 51247922919: the pulley disc was a glossy see-through shell (xray, coat .6) whose
 # reflections made the pawl close-ups milky, and the pawls glowed pale (emit 2.): now a matt see-through disc and orange
 # pawls (emit .5). rewind and fail_drag looked at x .10 and .08, which cut the machine at the left edge: now .06 and .05.
+# 2026-12-22 11:47 PM CT, after look check 51252959289 (brightness 130, colour 21 on its 8 frames): pawls now orange and
+# readable but dimmed by the pulley disc in front of them: disc alpha .45 to .25. fail_drag still touched the left edge: look x .05 to .03.
 cam, tgt = film_camera(sc, 9.)
 ORDER = ['engine', 'fail_tangle', 'spring', 'rewind', 'fail_drag', 'pawls', 'free', 'loop']
 # 2026-12-22 10:32 PM CT: the four wide shots moved about 22 percent closer (the machine was small in the tall frame).
@@ -56,7 +58,7 @@ SHOTS = {
     'fail_tangle': shot(at, 'fail_tangle', (.25, -.45, .3), (.24, -.42, .28), (.15, -.04, .08), 40),
     'spring': shot(at, 'spring', (.02, -.28, .18), (.02, -.25, .175), (0, 0, .16), 48),
     'rewind': shot(at, 'rewind', (.17, -.42, .27), (.155, -.39, .255), (.06, 0, .17), 40),
-    'fail_drag': shot(at, 'fail_drag', (.20, -.45, .28), (.18, -.41, .265), (.05, 0, .16), 36),
+    'fail_drag': shot(at, 'fail_drag', (.20, -.45, .28), (.18, -.41, .265), (.03, 0, .16), 36),
     'pawls': shot(at, 'pawls', (.03, -.26, .2), (.025, -.24, .19), (0, 0, .16), 50),
     'free': shot(at, 'free', (.08, -.34, .24), (.07, -.31, .22), (.02, 0, .16), 45),
     'loop': shot(at, 'loop', (.17, -.40, .27), (.19, -.45, .29), (.07, 0, .15), 36),
