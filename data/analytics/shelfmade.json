@@ -2,7 +2,7 @@
  "brand": "shelfmade",
  "channel": "ShelfMade",
  "subscribers": "11",
- "collected": "2026-12-22",
+ "collected": "2026-12-23",
  "note": "",
  "videos": [
   {
@@ -95,7 +95,7 @@
    "published": "2026-10-15T01:32:23Z",
    "duration": "PT23S",
    "privacy": "public",
-   "views": 85,
+   "views": 86,
    "likes": 2,
    "comments": 0,
    "avgSeconds": 10,
@@ -283,7 +283,7 @@
    "avgSeconds": 13,
    "avgPercent": 66.5,
    "subsGained": 0,
-   "engagedPct": 17.6
+   "engagedPct": 17.3
   },
   {
    "id": "gANMXiDY4h0",
@@ -308,10 +308,10 @@
    "views": 48,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 35,
-   "avgPercent": 6.5,
+   "avgSeconds": 34,
+   "avgPercent": 6.29,
    "subsGained": 0,
-   "engagedPct": 91.1
+   "engagedPct": 89.6
   },
   {
    "id": "7P-eD_FErv0",
@@ -675,7 +675,7 @@
    "avgSeconds": 8,
    "avgPercent": 26.38,
    "subsGained": 0,
-   "engagedPct": 14.7
+   "engagedPct": 15.2
   },
   {
    "id": "o8pUXAmKaOE",
@@ -760,20 +760,6 @@
    "avgPercent": 36.86,
    "subsGained": 0,
    "engagedPct": 41.9
-  },
-  {
-   "id": "hzAmyueIWyQ",
-   "title": "Everyone quotes Pragmatism. Few get it.",
-   "published": "2026-11-03T01:10:57Z",
-   "duration": "PT52S",
-   "privacy": "public",
-   "views": 31,
-   "likes": 0,
-   "comments": 0,
-   "avgSeconds": 19,
-   "avgPercent": 36.54,
-   "subsGained": 0,
-   "engagedPct": 61.3
   },
   {
    "id": "foN8O9Gq2xI",
@@ -916,6 +902,20 @@
    "engagedPct": 14.8
   },
   {
+   "id": "fGyknN3M8w4",
+   "title": "Confucius had a warning for you.",
+   "published": "2026-11-15T18:03:43Z",
+   "duration": "PT1M14S",
+   "privacy": "public",
+   "views": 26,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 22,
+   "avgPercent": 31.019999999999996,
+   "subsGained": 0,
+   "engagedPct": 30.8
+  },
+  {
    "id": "j-8zUPTf8LU",
    "title": "One line in Prince hits hard.",
    "published": "2026-11-19T18:06:35Z",
@@ -1007,7 +1007,11 @@
    "privacy": "public",
    "views": 22,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 15,
+   "avgPercent": 32.52,
+   "subsGained": 0,
+   "engagedPct": 60.0
   },
   {
    "id": "N-NLjQHziqo",
@@ -1105,7 +1109,7 @@
    "avgSeconds": 16,
    "avgPercent": 53.06000000000001,
    "subsGained": 0,
-   "engagedPct": 13.3
+   "engagedPct": 11.8
   },
   {
    "id": "ysH8vGfZpVA",
@@ -1213,7 +1217,11 @@
    "privacy": "public",
    "views": 16,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 16,
+   "avgPercent": 29.79,
+   "subsGained": 0,
+   "engagedPct": 72.7
   },
   {
    "id": "xUgqqPkvcS4",
@@ -1323,9 +1331,9 @@
    "likes": 0,
    "comments": 1,
    "avgSeconds": 8,
-   "avgPercent": 16.25,
+   "avgPercent": 16.65,
    "subsGained": 0,
-   "engagedPct": 16.7
+   "engagedPct": 26.7
   },
   {
    "id": "7p-tIgNnXas",
@@ -1478,6 +1486,20 @@
    "comments": 0
   },
   {
+   "id": "Y8nOe7WR1UI",
+   "title": "Emerson: Great Men Embody Ideas \ud83c\udf1f",
+   "published": "2026-12-18T03:02:18Z",
+   "duration": "PT54S",
+   "privacy": "public",
+   "views": 11,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 7,
+   "avgPercent": 14.01,
+   "subsGained": 0,
+   "engagedPct": 50.0
+  },
+  {
    "id": "4iz4lmOgpR4",
    "title": "How Light Paints A Rainbow \ud83c\udf08",
    "published": "2026-12-11T00:00:07Z",
@@ -1504,20 +1526,6 @@
    "avgPercent": 40.65,
    "subsGained": 0,
    "engagedPct": 27.3
-  },
-  {
-   "id": "PTdWAeBmCG8",
-   "title": "Nietzsche wrote this for you.",
-   "published": "2026-11-16T18:07:08Z",
-   "duration": "PT59S",
-   "privacy": "public",
-   "views": 11,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 11,
-   "avgPercent": 19.92,
-   "subsGained": 0,
-   "engagedPct": 18.2
   },
   {
    "id": "pLirzW1d_Og",
@@ -1584,24 +1592,10 @@
    "views": 10,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 37.87,
+   "avgSeconds": 15,
+   "avgPercent": 49.05,
    "subsGained": 0,
-   "engagedPct": 22.2
-  },
-  {
-   "id": "Y8nOe7WR1UI",
-   "title": "Emerson: Great Men Embody Ideas \ud83c\udf1f",
-   "published": "2026-12-18T03:02:18Z",
-   "duration": "PT54S",
-   "privacy": "public",
-   "views": 10,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 7,
-   "avgPercent": 14.01,
-   "subsGained": 0,
-   "engagedPct": 57.1
+   "engagedPct": 30.0
   },
   {
    "id": "1qNAEOqcT-M",
@@ -1626,10 +1620,10 @@
    "views": 9,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 15,
-   "avgPercent": 26.400000000000002,
+   "avgSeconds": 11,
+   "avgPercent": 20.65,
    "subsGained": 0,
-   "engagedPct": 100.0
+   "engagedPct": 44.4
   },
   {
    "id": "NFCFFiU0_hw",
@@ -1954,20 +1948,6 @@
    "engagedPct": 100.0
   },
   {
-   "id": "SIqJGDhNrzE",
-   "title": "Why Keys Vanish Like Magic \ud83d\udddd",
-   "published": "2026-12-06T03:01:52Z",
-   "duration": "PT55S",
-   "privacy": "public",
-   "views": 5,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 39,
-   "avgPercent": 71.91,
-   "subsGained": 0,
-   "engagedPct": 40.0
-  },
-  {
    "id": "mz_mBYr6auA",
    "title": "This Young Man's Guide line is uncomfortable.",
    "published": "2026-11-24T00:00:36Z",
@@ -2088,6 +2068,16 @@
    "avgPercent": 98.06,
    "subsGained": 0,
    "engagedPct": 100.0
+  },
+  {
+   "id": "m0tpWayRh7Q",
+   "title": "Allen: Thoughts Shape Your Character \ud83c\udf1f",
+   "published": "2026-12-23T03:00:39Z",
+   "duration": "PT56S",
+   "privacy": "public",
+   "views": 4,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "oEKAjq51nEQ",
@@ -2481,11 +2471,7 @@
    "privacy": "public",
    "views": 3,
    "likes": 1,
-   "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 0
   },
   {
    "id": "S7tuoQoLKFQ",
@@ -2546,6 +2532,16 @@
    "engagedPct": 100.0
   },
   {
+   "id": "VhjEXBDgdbM",
+   "title": "Smiles: Hard Work Wins Success \ud83d\udcaa",
+   "published": "2026-12-22T18:00:04Z",
+   "duration": "PT51S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "vrDP2KkBSeo",
    "title": "Emerson: Inner Wealth Over Money \ud83d\udcb0",
    "published": "2026-12-21T18:08:07Z",
@@ -2563,7 +2559,11 @@
    "privacy": "private",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0,
+   "engagedPct": 0.0
   },
   {
    "id": "mHWxTNN6x1E",
@@ -2573,7 +2573,11 @@
    "privacy": "private",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0,
+   "engagedPct": 0.0
   },
   {
    "id": "jiAY25AFcUE",
@@ -2583,7 +2587,11 @@
    "privacy": "private",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 10,
+   "avgPercent": 33.65,
+   "subsGained": 0,
+   "engagedPct": 100.0
   },
   {
    "id": "bWMR74vlbjw",
@@ -2794,6 +2802,16 @@
    "comments": 0
   },
   {
+   "id": "7ISkEt8W1Hg",
+   "title": "Smiles: Hard Work Wins Success \ud83d\udcaa",
+   "published": "2026-12-22T18:00:14Z",
+   "duration": "PT51S",
+   "privacy": "public",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "hOSJsZDpHSo",
    "title": "Augustine: Restless Hearts Find Peace \ud83c\udf1f",
    "published": "2026-12-22T03:00:04Z",
@@ -2811,7 +2829,11 @@
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 5,
+   "avgPercent": 1.17,
+   "subsGained": 0,
+   "engagedPct": 100.0
   },
   {
    "id": "dqvqgeWSteQ",
@@ -2865,11 +2887,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 1,
-   "avgSeconds": 16,
-   "avgPercent": 2.78,
-   "subsGained": 0,
-   "engagedPct": 100.0
+   "comments": 1
   },
   {
    "id": "J1eFBWOdyT4",
@@ -2893,11 +2911,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 1,
-   "avgSeconds": 128,
-   "avgPercent": 22.58,
-   "subsGained": 0,
-   "engagedPct": 100.0
+   "comments": 1
   },
   {
    "id": "wkrE5EulM84",
@@ -2983,11 +2997,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 1
   },
   {
    "id": "xIxtLasPyV8",
@@ -3007,11 +3017,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 0,
-   "avgSeconds": 6,
-   "avgPercent": 3.6799999999999997,
-   "subsGained": 0,
-   "engagedPct": 100.0
+   "comments": 0
   },
   {
    "id": "A31DF-LrV10",
@@ -3035,11 +3041,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 1,
-   "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 0
   },
   {
    "id": "yOuCdGMofqY",
@@ -3156,21 +3158,21 @@
    "comments": 0
   },
   {
-   "id": "7ISkEt8W1Hg",
-   "title": "Smiles: Hard Work Wins Success \ud83d\udcaa",
-   "published": "2026-12-22T18:00:14Z",
-   "duration": "PT51S",
-   "privacy": "public",
+   "id": "2Hl0J8IkU20",
+   "title": "Russell: What You See Isn't Actually There \ud83e\ude91",
+   "published": "2026-12-23T03:01:21Z",
+   "duration": "PT56S",
+   "privacy": "private",
    "views": 0,
    "likes": 0,
    "comments": 0
   },
   {
-   "id": "VhjEXBDgdbM",
-   "title": "Smiles: Hard Work Wins Success \ud83d\udcaa",
-   "published": "2026-12-22T18:00:04Z",
-   "duration": "PT51S",
-   "privacy": "public",
+   "id": "KlfbxX3XclQ",
+   "title": "Schopenhauer: Why Wanting More Destroys Your Peace \ud83d\udeab",
+   "published": "2026-12-22T20:12:28Z",
+   "duration": "PT55S",
+   "privacy": "private",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -3366,16 +3368,6 @@
    "comments": 0
   },
   {
-   "id": "m0tpWayRh7Q",
-   "title": "Allen: Thoughts Shape Your Character \ud83c\udf1f",
-   "published": "2026-12-20T20:43:39Z",
-   "duration": "PT56S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "GX5OvbqZMuw",
    "title": "Schopenhauer: Desire Fuels Suffering \ud83c\udf00",
    "published": "2026-12-20T18:08:30Z",
@@ -3560,16 +3552,6 @@
    "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
    "published": "2026-12-20T01:35:08Z",
    "duration": "PT43S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "GumZDYWS_k8",
-   "title": "Cicero: Death Isn\u2019t Fearful \u2620",
-   "published": "2026-12-20T01:35:06Z",
-   "duration": "PT54S",
    "privacy": "private",
    "views": 0,
    "likes": 0,
