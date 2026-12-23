@@ -25,4 +25,12 @@ ok(T.alertFor(a,A).k==='pop'&&T.alertFor(b,A)===null,'match');let g=T.byAlert([a
 ok(T.parse('a,b\n1,2').error&&T.parse('').error,'wrong file is refused');ok(T.parse(H+'A,CCC,Buy,Filled,10,10,1,1,DAY,x,12/22/2026 09:31:05 XYZ').bad===1,'unknown time zone is refused');ok(T.monday('2026-12-27')==='2026-12-21'&&T.monday('2026-12-21')==='2026-12-21','week');
 ok(T.pair({fills:[{s:'A',side:'B',q:1,p:1,t:'2026-12-21T09:00:00',k:1},{s:'A',side:'S',q:1,p:2,t:'2026-12-21T09:01:00',k:2},{s:'A',side:'B',q:1,p:3,t:'2026-12-21T09:02:00',k:3},{s:'A',side:'S',q:1,p:2,t:'2026-12-21T09:03:00',k:4}]}).trades.length===2,'in and out twice = two trades');
 r=T.parse(H+'A,CCC,Buy,Cancelled,7,10,1,1,DAY,x,12/22/2026 09:31:05 EST\nA,CCC,Buy,Cancelled,0,10,1,,DAY,x,');ok(r.fills.length===1&&r.fills[0].q===7&&r.skipped===1,'partly filled, then cancelled');
-console.log(n+' checks pass');
+(async()=>{ // two copies joined: nothing twice, removed stays removed, the newer fee wins, order does not matter
+const F=T.parse(f).fills,a0={fills:F.slice(0,5),hand:[{id:'1',s:'Q'},{id:'2',s:'W'}],fees:{'2026-12-21':1,'2026-12-22':3},at:{'2026-12-21':5,'2026-12-22':9}},b0={fills:F.slice(3),hand:[{id:'2',s:'W'},{id:'3',s:'E'}],gone:{'1':1},fees:{'2026-12-21':2,'2026-12-22':4},at:{'2026-12-21':7,'2026-12-22':8}};
+const c=T.combine(a0,b0),e=T.combine(b0,a0);ok(c.fills.length===7&&c.hand.map(x=>x.id).join()==='2,3'&&c.fees['2026-12-21']===2&&c.fees['2026-12-22']===3,c);ok(T.sig(c)===T.sig(e)&&T.sig(T.combine(c,a0))===T.sig(c),'same either way');
+const k=T.newCode();ok(T.normCode(k)===k&&T.normCode(k.toLowerCase().replace(/(.{4})/g,'$1 '))===k&&T.normCode('ABC')==='','code');
+const z=await T.seal(c,k);ok(T.sig(await T.unseal(z,k))===T.sig(c),'opens with the code');let bad=0;try{await T.unseal(z,T.newCode())}catch(x){bad++}z[20]^=1;try{await T.unseal(z,k)}catch(x){bad++}ok(bad===2,'another code or a changed copy does not open');ok(!Buffer.from(z).toString('latin1').includes('AAA'),'nothing readable');
+// the letter: fits one message, opens to the same trades, never for another code
+const many=[];for(let i=0;i<1700;i++){const dd=new Date(Date.UTC(2025,9,1)+Math.floor(i/4)*864e5).toISOString().slice(0,10),x=['S'+i%97,i%2?'S':'B',100+i,(1+i%37/100),dd+'T09:'+String(i%60).padStart(2,'0')+':00'];many.push({s:x[0],side:x[1],q:x[2],p:x[3],t:x[4],k:x.join('|')+'|1'})}
+const D0={fills:many,hand:a0.hand,fees:a0.fees,at:a0.at},L=await T.letter(D0,k);ok(L.length>1000&&L.length<=3900,L.length);const O=await T.openLetter(L,k);ok(O.n===1700&&O.data.fills.length>50&&T.sig(T.combine(D0,O.data))===T.sig(D0),'joins with nothing twice');ok(T.combine({fills:many.slice(0,1690),hand:[]},O.data).fills.length===1700,'the missing ones arrive');
+console.log(n+' checks pass')})();

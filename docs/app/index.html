@@ -651,7 +651,7 @@ nav .cnt[hidden]{display:none}
 </div>
 
 <script src="playback.js?v=20261117"></script>
-<script src="trades.js?v=20261222b"></script>
+<script src="trades.js?v=20261222d"></script>
 <script src="publishing.js?v=20261118-stages"></script>
 <script>
 (function(){
@@ -2088,13 +2088,17 @@ function putTrades(t){try{localStorage.setItem('trades',JSON.stringify(t))}catch
 /* My trades (2026-12-22): his real trades, from the Webull file or by hand. Math and page: trades.js, the same file the laptop uses.
    Kept only in this phone's browser: never sent, never in this public repo. "Log trade" entries come in by themselves, once each. */
 var TR_NODE=null;
-function tradesPage(){if(TR_NODE)return TR_NODE;var box=TR_NODE=el('div','card');
-  Trades.mount(box,{note:'Kept only on this phone. The laptop has its own copy: add the same file there.',
+function tradesPage(){if(TR_NODE)return TR_NODE;var box=TR_NODE=el('div','card'),link=el('div','');link.style.margin='10px 0';
+  var page=Trades.mount(box,{note:'Kept on this phone. Once connected, new trades come from the laptop by themselves.',extra:link,
     load:function(){var d=Trades.clean(null),seen=[];try{d=Trades.clean(JSON.parse(localStorage.getItem('mytrades')||'null'));seen=JSON.parse(localStorage.getItem('mytrades-old')||'[]')}catch(e){}
       var add=getTrades().map(function(x){return {id:['old',x.day,x.s,x.t,x.buy,x.sell,x.n].join('-'),day:x.day,s:x.s,buy:x.buy,sell:x.sell,n:x.n}}).filter(function(h){return seen.indexOf(h.id)<0});
       if(add.length){d.hand=add.concat(d.hand);try{localStorage.setItem('mytrades',JSON.stringify(d));localStorage.setItem('mytrades-old',JSON.stringify(seen.concat(add.map(function(h){return h.id}))))}catch(e){}}
       return Promise.resolve(d)},
     save:function(d){try{localStorage.setItem('mytrades',JSON.stringify(d))}catch(e){return Promise.reject(new Error('this phone has no room left'))}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return Promise.resolve()}});
+  // the laptop's locked copy (2026-12-22). The code stays on this phone. See trades.js for the lock.
+  var rx=Trades.receiver(page,{code:function(){try{return localStorage.getItem('mytrades-code')||''}catch(e){return ''}},setCode:function(c){try{localStorage.setItem('mytrades-code',c)}catch(e){}},
+    read:function(){if(!scanFeed())return Promise.reject(new Error('turn on the Scanner tab first'));return fetch('https://ntfy.sh/'+scanFeed()+'-trades/json?poll=1&since=12h').then(function(r){if(!r.ok)throw new Error('answer '+r.status);return r.text()}).then(function(t){var m=t.trim().split('\n').filter(Boolean).map(function(x){return JSON.parse(x)}).filter(function(x){return x.event==='message'&&x.title==='my-trades'});return m.length?m[m.length-1].message:''})}},link);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)rx.pull()});
   return box}
 function money(v){return (v<0?'-$':'$')+Math.abs(v).toFixed(2)}
 function tradeForm(card,a,btn){

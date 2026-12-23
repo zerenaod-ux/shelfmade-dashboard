@@ -27,8 +27,12 @@ function parse(text){var R=csv(text),out={fills:[],skipped:0,bad:0,error:''};if(
     if(!s||!side||!(q>0)||!(p>0)||!t){out.bad++;return}
     var b=[s,side,q,p,t].join('|');seen[b]=(seen[b]||0)+1;out.fills.push({s:s,side:side,q:q,p:p,t:t,k:b+'|'+seen[b]})});
   if(!out.fills.length&&!out.error)out.error='No filled orders were found in this file.';return out}
-function clean(d){d=d||{};return {fills:Array.isArray(d.fills)?d.fills:[],hand:Array.isArray(d.hand)?d.hand:[],fees:d.fees&&typeof d.fees==='object'?d.fees:{}}}
-function merge(d,fills){d=clean(d);var h={};d.fills.forEach(function(f){h[f.k]=1});var n=fills.filter(function(f){return !h[f.k]});return {data:{fills:d.fills.concat(n),hand:d.hand,fees:d.fees},added:n.length,had:fills.length-n.length}}
+function clean(d){d=d||{};return {fills:Array.isArray(d.fills)?d.fills:[],hand:Array.isArray(d.hand)?d.hand:[],fees:d.fees&&typeof d.fees==='object'?d.fees:{},gone:d.gone&&typeof d.gone==='object'?d.gone:{},at:d.at&&typeof d.at==='object'?d.at:{}}}
+/* gone = removed hand entries, at = when a day's fees were typed. They let two copies be joined without bringing back what was removed. */
+function combine(a,b){a=clean(a);b=clean(b);var o=merge(a,b.fills).data,ids={};o.gone=Object.assign({},a.gone,b.gone);o.hand=a.hand.concat(b.hand).filter(function(h){if(ids[h.id]||o.gone[h.id])return false;ids[h.id]=1;return true});
+  o.fees=Object.assign({},a.fees);o.at=Object.assign({},a.at);Object.keys(b.fees).forEach(function(k){if(!(k in o.fees)||(b.at[k]||0)>(o.at[k]||0)){o.fees[k]=b.fees[k];o.at[k]=b.at[k]||0}});return o}
+function sig(d){d=clean(d);return JSON.stringify([d.fills.map(function(f){return f.k}).sort(),d.hand.map(function(h){return h.id}).sort(),Object.keys(d.gone).sort(),Object.keys(d.fees).sort().map(function(k){return [k,d.fees[k]]})])}
+function merge(d,fills){d=clean(d);var h={};d.fills.forEach(function(f){h[f.k]=1});var n=fills.filter(function(f){return !h[f.k]});return {data:Object.assign({},d,{fills:d.fills.concat(n)}),added:n.length,had:fills.length-n.length}}
 function pair(d){d=clean(d);var by={},T=[],open=[],un=[],days={};
   d.fills.slice().sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:a.side<b.side?-1:1}).forEach(function(f){(by[f.s]=by[f.s]||[]).push(f);days[f.s+f.t.slice(0,10)]=1});
   Object.keys(by).forEach(function(s){var o=null;by[s].forEach(function(f){var q=f.q;
@@ -62,7 +66,7 @@ function mount(root,o){          // o = {load():Promise(data), save(data):Promis
   function px(v){return '$'+(+v.toFixed(4))}
   function cls(v){return v>0.004?'pos':v<-0.004?'neg':''}
   function btn(t,f,c){var b=el('button',c||'',t);b.type='button';b.onclick=f;return b}
-  function keep(d,m){return Promise.resolve(o.save(d)).then(function(){D=d;msg=m||'';form='';draw()}).catch(function(e){msg='Not saved: '+(e&&e.message||e);draw()})}
+  function keep(d,m){return Promise.resolve(o.save(d)).then(function(){D=d;msg=m||'';form='';draw();if(o.changed)o.changed(d)}).catch(function(e){msg='Not saved: '+(e&&e.message||e);draw()})}
   function fields(L,go,label){var f=el('form','');L.forEach(function(x){var l=el('label','',x[1]),i=document.createElement('input');i.name=x[0];i.type=x[2]||'number';if(i.type==='number'){i.step='any';i.min='0';i.inputMode='decimal'}i.value=x[3]||'';i.required=!x[4];l.appendChild(i);f.appendChild(l)});
     var s=el('button','main',label);s.type='submit';f.appendChild(s);f.onsubmit=function(e){e.preventDefault();var v={};L.forEach(function(x){v[x[0]]=f.elements[x[0]].value});go(v)};return f}
   function read(file){file.text().then(function(t){var r=parse(t);if(r.error){msg=r.error;draw();return}var m=merge(D,r.fills);
@@ -77,9 +81,9 @@ function mount(root,o){          // o = {load():Promise(data), save(data):Promis
     var ac=el('div','act'),fl=el('label','file main','Add Webull file'),fi=document.createElement('input');fi.type='file';fi.accept='.csv,text/csv,text/plain,text/comma-separated-values';fi.onchange=function(){if(fi.files[0])read(fi.files[0])};fl.appendChild(fi);ac.appendChild(fl);
     ac.appendChild(btn('Add by hand',function(){form=form==='h'?'':'h';msg='';draw()}));ac.appendChild(btn('Add fees',function(){form=form==='f'?'':'f';msg='';draw()}));root.appendChild(ac);
     if(form==='h')root.appendChild(fields([['s','Stock','text'],['day','Day','date',t],['buy','Buy price'],['sell','Sell price (empty if open)','number','',1],['n','Shares']],function(v){var h={id:Date.now().toString(36),day:v.day,s:v.s.trim().toUpperCase(),buy:+v.buy,sell:+v.sell||0,n:+v.n};
-      if(!/^[A-Z.]{1,6}$/.test(h.s)||!(h.buy>0)||!(h.n>0)||!h.day){msg='Check the stock, buy price and shares.';draw();return}keep({fills:D.fills,hand:[h].concat(D.hand),fees:D.fees},h.s+' added.')},'Save trade'));
-    if(form==='f')root.appendChild(fields([['day','Day','date',t],['fee','All fees that day, in dollars']],function(v){var f=Object.assign({},D.fees);if(+v.fee>0)f[v.day]=+v.fee;else delete f[v.day];keep({fills:D.fills,hand:D.hand,fees:f},'Fees saved for '+v.day+'.')},'Save fees'));
-    if(o.note)root.appendChild(el('p','tsub',o.note));
+      if(!/^[A-Z.]{1,6}$/.test(h.s)||!(h.buy>0)||!(h.n>0)||!h.day){msg='Check the stock, buy price and shares.';draw();return}keep(Object.assign({},D,{hand:[h].concat(D.hand)}),h.s+' added.')},'Save trade'));
+    if(form==='f')root.appendChild(fields([['day','Day','date',t],['fee','All fees that day, in dollars']],function(v){var f=Object.assign({},D.fees),w=Object.assign({},D.at);f[v.day]=Math.max(0,+v.fee||0);w[v.day]=Date.now();keep(Object.assign({},D,{fees:f,at:w}),'Fees saved for '+v.day+'.')},'Save fees'));
+    if(o.note)root.appendChild(el('p','tsub',o.note));if(o.extra)root.appendChild(o.extra);
     if(P.open.length){root.appendChild(el('h3','','Still open'));P.open.forEach(function(x){var r=el('div','tr'),a=el('div','');a.appendChild(el('b','',x.s));a.appendChild(el('div','tsub',x.n+' shares at '+px(x.buy)+', bought '+x.in.slice(5,10).replace('-','/')+(x.sold?', '+x.sold+' already sold':'')));r.appendChild(a);if(x.hand)r.appendChild(rm(x.hand,x.s));root.appendChild(r)})}
     var T=P.trades.filter(function(x){return x.day>=R[0]&&x.day<=R[1]});
     if(o.alerts&&T.length){root.appendChild(el('h3','','Which alert came before your trade'));byAlert(T,o.alerts).forEach(function(g){var r=el('div','tr');r.appendChild(el('div','',g.k));r.appendChild(el('div','r '+cls(g.pl),money(g.pl,1)));r.appendChild(el('div','tsub',g.w+' won of '+g.n));root.appendChild(r)})}
@@ -88,8 +92,43 @@ function mount(root,o){          // o = {load():Promise(data), save(data):Promis
         var c=el('div','r');c.appendChild(el('b',cls(x.pl),money(x.pl,1)));c.appendChild(el('div','tsub',pc(x.pct)));if(x.hand)c.appendChild(rm(x.hand,x.s));r.appendChild(c);root.appendChild(r)});
       if(T.length>12||ds.length>10)root.appendChild(btn(all?'Show less':'Show all',function(){all=!all;draw()}))}
     if(P.unmatched.length)root.appendChild(el('p','tmsg',(P.unmatched.length===1?'1 sell has':P.unmatched.length+' sells have')+' no buy in your files ('+P.unmatched.slice(0,4).map(function(x){return x.s}).join(', ')+'). The shares were bought before the first day in the file, so this is not counted. Export from an earlier date to include it.'))}
-  function rm(id,s){return btn('Remove',function(){keep({fills:D.fills,hand:D.hand.filter(function(h){return h.id!==id}),fees:D.fees},s+' removed.')},'x')}
-  draw();Promise.resolve(o.load()).then(function(d){D=clean(d);draw()}).catch(function(e){msg=String(e&&e.message||e);draw()});
-  return {alerts:function(a){o.alerts=a;draw()}}}
-return {parse:parse,merge:merge,pair:pair,stats:stats,byAlert:byAlert,alertFor:alertFor,clean:clean,monday:monday,mount:mount}})();
+  function rm(id,s){return btn('Remove',function(){var g=Object.assign({},D.gone);g[id]=1;keep(Object.assign({},D,{hand:D.hand.filter(function(h){return h.id!==id}),gone:g}),s+' removed.')},'x')}
+  draw();var ready=Promise.resolve(o.load()).then(function(d){D=clean(d);draw()}).catch(function(e){msg=String(e&&e.message||e);draw()});
+  return {ready:ready,alerts:function(a){o.alerts=a;draw()},get:function(){return D},set:function(d){return Promise.resolve(o.save(d)).then(function(){D=d;if(!form)draw()})}}}
+/* ---- the laptop's trades on the phone by themselves (2026-12-22, owner: "do it right now"). The laptop sends a LOCKED copy of the last weeks, the phone reads it.
+   The lock is AES-256-GCM; its key comes from a 16-letter code shown on the laptop and typed on the phone once. The message service sees only noise.
+   One way only: ntfy.sh drops messages sent from a web page (tested Dec 22 from the app's address: accepted, never stored), so the phone cannot answer. */
+var ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newCode(){var r=crypto.getRandomValues(new Uint8Array(16)),c='';r.forEach(function(x){c+=ABC[x&31]});return c}      // 32^16 = 80 bits
+function normCode(x){x=String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/0/g,'O').replace(/1/g,'I');return x.length===16&&x.split('').every(function(c){return ABC.indexOf(c)>=0})?x:''}
+var KEYS={};
+function keyOf(code){return KEYS[code]=KEYS[code]||crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('studio-my-trades-1'),iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function pipe(b,S,how){return new Response(new Blob([b]).stream().pipeThrough(new S(how))).arrayBuffer().then(function(x){return new Uint8Array(x)})}
+async function seal(d,code){var z=await pipe(new TextEncoder().encode(JSON.stringify(d)),CompressionStream,'gzip'),iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await keyOf(code),z)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o}
+async function unseal(b,code){b=new Uint8Array(b);var z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await keyOf(code),b.slice(12));return JSON.parse(new TextDecoder().decode(await pipe(new Uint8Array(z),DecompressionStream,'gzip')))}
+function b64(u){var t='';for(var i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)}
+function unb64(x){var t=atob(x),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u}
+/* the letter: the newest days that fit in one message (4,096 bytes), everything typed by hand, and how many orders the laptop has in all */
+async function letter(d,code){d=clean(d);var days=Object.keys(d.fills.reduce(function(o,f){o[f.t.slice(0,10)]=1;return o},{})).sort().reverse(),n=Math.min(days.length,30);
+  for(;;){var from=n?days[n-1]:'9999',x=await seal({v:1,n:d.fills.length,from:from,f:d.fills.filter(function(f){return f.t.slice(0,10)>=from}).map(function(f){return [f.s,f.side,f.q,f.p,f.t,+f.k.split('|').pop()]}),hand:d.hand,gone:d.gone,fees:d.fees,at:d.at},code),t=b64(x);if(t.length<=3900||n<=1)return t.length<=3900?t:'';n=Math.floor(n*0.7)}}
+async function openLetter(t,code){var x=await unseal(unb64(t),code);return {n:x.n,from:x.from,data:clean({fills:x.f.map(function(a){return {s:a[0],side:a[1],q:a[2],p:a[3],t:a[4],k:a.join('|')}}),hand:x.hand,gone:x.gone,fees:x.fees,at:x.at})}}
+function tag(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* laptop: io={code(),setCode(c),send(text)} . Sends after every change; V3 repeats the last letter so it never runs out. */
+function sender(page,io,box){var say='';
+  function draw(){box.textContent='';var c=io.code();if(!c){var b=tag('button','','Show these trades on my phone');b.type='button';b.onclick=function(){io.setCode(newCode()).then(function(){draw();box.querySelector('details').open=true;push()}).catch(function(e){say=String(e.message||e);draw()})};box.appendChild(b)}
+    else{var d=tag('details','');d.appendChild(tag('summary','tsub','Your phone follows this page. Show the code'));d.appendChild(tag('p','big',c.match(/.{4}/g).join(' ')));d.appendChild(tag('p','tsub','On the phone: Studio, Scanner, Trades, Connect to laptop. Type it once. Do not share it.'));box.appendChild(d)}if(say)box.appendChild(tag('p','tsub',say))}
+  function push(){if(!io.code())return Promise.resolve();return page.ready.then(function(){return letter(page.get(),io.code())}).then(function(t){if(!t)throw Error('too much typed by hand to fit in one message');return io.send(t)}).then(function(){say='Sent to the phone at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.';var o=box.querySelector('details'),w=o&&o.open;draw();if(w)box.querySelector('details').open=true}).catch(function(e){say='The phone copy was not sent: '+(e.message||e)+'.';draw()})}
+  draw();return {push:push}}
+/* phone: io={code(),setCode(c),read():Promise(newest letter or '')} */
+function receiver(page,io,box){var say='',busy=false;
+  function draw(){box.textContent='';if(io.code()){box.appendChild(tag('p','tsub',say||'Connected to your laptop.'));return}
+    var b=tag('button','','Connect to laptop');b.type='button';b.onclick=form;box.appendChild(b);if(say)box.appendChild(tag('p','tsub',say))}
+  function form(){box.textContent='';var f=tag('form',''),l=tag('label','','Code from the laptop'),i=tag('input');i.autocapitalize='characters';i.autocomplete='off';i.spellcheck=false;l.appendChild(i);f.appendChild(l);var s=tag('button','main','Connect');s.type='submit';f.appendChild(s);var m=tag('p','tsub',say);
+    f.onsubmit=function(e){e.preventDefault();var k=normCode(i.value);if(!k){m.textContent='The code has 16 letters and numbers. Check it on the laptop: V3, My trades.';return}io.setCode(k);say='Connecting.';draw();pull(true)};box.appendChild(f);box.appendChild(m);i.focus()}
+  function pull(first){if(!io.code()||busy)return Promise.resolve();busy=true;return page.ready.then(io.read).then(async function(t){if(!t){say='Connected. Nothing from the laptop yet. It comes by itself while the laptop is on.';return}
+      var R;try{R=await openLetter(t,io.code())}catch(e){say='That code does not open the laptop copy. Check it and type it again.';io.setCode('');return}
+      var D=page.get(),C=combine(D,R.data),n=C.fills.length-clean(D).fills.length;if(sig(C)!==sig(D))await page.set(C);
+      say=C.fills.length<R.n?'The laptop has '+(R.n-C.fills.length)+' older orders that are not here. Add the Webull file on this phone once.':(n>0?n+' new orders came from the laptop. ':'')+'Same as the laptop, checked '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.'}).catch(function(e){say='Could not reach the laptop copy just now ('+(e.message||e)+').'}).then(function(){busy=false;draw()})}
+  draw();pull();return {pull:pull}}
+return {combine:combine,sig:sig,newCode:newCode,normCode:normCode,seal:seal,unseal:unseal,letter:letter,openLetter:openLetter,sender:sender,receiver:receiver,parse:parse,merge:merge,pair:pair,stats:stats,byAlert:byAlert,alertFor:alertFor,clean:clean,monday:monday,mount:mount}})();
 if(typeof module!=='undefined')module.exports=Trades;
