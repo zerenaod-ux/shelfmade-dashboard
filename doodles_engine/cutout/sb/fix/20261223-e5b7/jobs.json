@@ -1,0 +1,290 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo is sadly staring at his phone-ruined sandwich while Mia happily changes the channel. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is sadly staring at his phone-ruined sandwich while Mia happily changes the channel. (Last try was wrong: Leo is holding the phone instead of it being in the sandwich; Mia is holding the sandwich instead of a remote; Mia is not changing the channel.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Leo is sadly staring at his phone-ruined sandwich while Mia happily changes the channel. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is sadly staring at his phone-ruined sandwich while Mia happily changes the channel. (Last try was wrong: Leo is holding the phone instead of it being in the sandwich; Mia is holding the sandwich instead of a remote; Mia is not changing the channel.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a19_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo is looking at his empty hands with a puzzled face. Mia is looking under her own legs. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is looking at his empty hands with a puzzled face. Mia is looking under her own legs. (Last try was wrong: Leo is holding a popcorn bucket instead of looking at empty hands, and Mia is not looking under her legs.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo has his right arm stuffed deep into the sofa cushions. Mia is peering behind his shoulder. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo has his right arm stuffed deep into the sofa cushions. Mia is peering behind his shoulder. (Last try was wrong: Leo is not checking the sofa gaps; his arm is not in the cushions and Mia is holding a sandwich instead of peering over his shoulder.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia is digging her hand through the popcorn. Leo is watching her with hope. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is digging her hand through the popcorn. Leo is watching her with hope. (Last try was wrong: Leo is holding the popcorn and digging in it, while the text says Mia should be doing it; Mia is holding a sandwich instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo is pointing at the cushions. Mia is lifting the edge of the rug with one hand. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pointing at the cushions. Mia is lifting the edge of the rug with one hand. (Last try was wrong: Mia is not lifting the edge of a rug; the characters are sitting on a sofa and no rug is visible in the scene.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Three colorful pillows are now scattered on the floor. Leo and Mia look frustrated. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Three colorful pillows are now scattered on the floor. Leo and Mia look frustrated. (Last try was wrong: The decorative pillows are not on the rug, they are still on the sofa or behind the characters, and the story line states they are now on the rug.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo is holding the empty box upside down. Mia is sighing with her hands on her cheeks. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is holding the empty box upside down. Mia is sighing with her hands on her cheeks. (Last try was wrong: The box is blue and closed, not held upside down to show it's empty, and Mia is holding a sandwich instead of looking like she's just sighing with empty hands.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo is holding the empty box upside down. Mia is sighing with her hands on her cheeks. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is holding the empty box upside down. Mia is sighing with her hands on her cheeks. (Last try was wrong: The box is blue and closed, not held upside down to show it's empty, and Mia is holding a sandwich instead of looking like she's just sighing with empty hands.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a07_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Mia is pointing a finger at the top of Leo's cap. Leo is looking upward with his eyes. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is pointing a finger at the top of Leo's cap. Leo is looking upward with his eyes. (Last try was wrong: Mia is pointing up in the air instead of pointing at Leo's cap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "Mia is pointing a finger at the top of Leo's cap. Leo is looking upward with his eyes. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is pointing a finger at the top of Leo's cap. Leo is looking upward with his eyes. (Last try was wrong: Mia is pointing up in the air instead of pointing at Leo's cap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a07_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo's eyes are wide. He is patting his hoodie pockets. The remote is now on the sofa. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes are wide. He is patting his hoodie pockets. The remote is now on the sofa. (Last try was wrong: Leo is holding the remote instead of patting his pockets, and the narrator line mentions his phone being gone, which is not shown.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Leo's eyes are wide. He is patting his hoodie pockets. The remote is now on the sofa. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes are wide. He is patting his hoodie pockets. The remote is now on the sofa. (Last try was wrong: Leo is holding the remote instead of patting his pockets, and the narrator line mentions his phone being gone, which is not shown.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a11_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo is looking under the sofa. Mia is lifting the empty popcorn bucket. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is looking under the sofa. Mia is lifting the empty popcorn bucket. (Last try was wrong: Leo is not looking under the sofa, and Mia is holding a full popcorn bucket instead of lifting an empty one.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo is looking under the sofa. Mia is lifting the empty popcorn bucket. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is looking under the sofa. Mia is lifting the empty popcorn bucket. (Last try was wrong: Leo is not looking under the sofa, and Mia is holding a full popcorn bucket instead of lifting an empty one.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a11_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "The popcorn bucket is now empty on Leo's lap. Leo is staring into the bottom of it. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The popcorn bucket is now empty on Leo's lap. Leo is staring into the bottom of it. (Last try was wrong: The popcorn bucket is still full, but the narrator line says it is empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "The popcorn bucket is now empty on Leo's lap. Leo is staring into the bottom of it. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The popcorn bucket is now empty on Leo's lap. Leo is staring into the bottom of it. (Last try was wrong: The popcorn bucket is still full, but the narrator line says it is empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a11_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo's phone is wedged right through the middle of his ham sandwich. Leo gasps. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's phone is wedged right through the middle of his ham sandwich. Leo gasps. (Last try was wrong: The narrator line states 'His phone was wedged inside the bread', but in the picture the phone is wedged inside the popcorn bucket, while the sandwich is held by Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Leo's phone is wedged right through the middle of his ham sandwich. Leo gasps. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's phone is wedged right through the middle of his ham sandwich. Leo gasps. (Last try was wrong: The narrator line states 'His phone was wedged inside the bread', but in the picture the phone is wedged inside the popcorn bucket, while the sandwich is held by Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a16_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia is holding both the phone and the remote with a triumphant grin. Leo looks defeated. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is holding both the phone and the remote with a triumphant grin. Leo looks defeated. (Last try was wrong: Leo is holding the phone while Mia is holding the sandwich; the intended picture shows Mia holding both the phone and the remote while Leo looks defeated.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261223-e5b7/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Mia is holding both the phone and the remote with a triumphant grin. Leo looks defeated. Leo keeps wearing grey hoodie and cap and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is holding both the phone and the remote with a triumphant grin. Leo looks defeated. (Last try was wrong: Leo is holding the phone while Mia is holding the sandwich; the intended picture shows Mia holding both the phone and the remote while Leo looks defeated.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-e5b7-1798044479/a19_0.png"
+  },
+  {
+   "name": "a21i",
+   "kind": "insert",
+   "prompt": "A black smartphone is wedged inside a sandwich on a white plate.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 952,
+   "seeds": 2
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A black remote sits tucked deep between the dark fabric cushions of the worn sofa.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "Three colorful decorative pillows lie scattered on the living room rug.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A small black spider rests on the top of a blue baseball cap.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "A small black remote rests on the fabric cushion of a sofa.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a14i",
+   "kind": "insert",
+   "prompt": "An empty red and white striped popcorn bucket sits on a dark fabric lap.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 945,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A black smartphone is wedged right through the middle of a ham sandwich on a white ceramic plate.",
+   "src": "sb/fix/20261223-e5b7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  }
+ ]
+}
