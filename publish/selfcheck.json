@@ -1,16 +1,16 @@
 {
- "at": "2026-12-22T20:27:30+00:00",
+ "at": "2026-12-23T16:57:13+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 0 h ago"
+   "text": "updated 2 h ago"
   },
   {
    "name": "Doodles daily run",
    "ok": true,
-   "text": "last: success 2026-12-22T15:54"
+   "text": "last: success 2026-12-23T09:58"
   },
   {
    "name": "Best-of-3 judge",
@@ -20,7 +20,7 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 5 h ago"
+   "text": "ok=True, checked 7 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -35,7 +35,7 @@
   {
    "name": "GitLab backup",
    "ok": true,
-   "text": "last: success 2026-12-22T12:06"
+   "text": "last: success 2026-12-23T11:50"
   },
   {
    "name": "Safety guard",
@@ -65,7 +65,7 @@
   {
    "name": "Retitle campaign",
    "ok": true,
-   "text": "last: success 2026-12-22"
+   "text": "last: success 2026-12-23"
   },
   {
    "name": "Access check (logins)",
@@ -75,22 +75,22 @@
   {
    "name": "Viral DNA study",
    "ok": true,
-   "text": "last: success 2026-12-16"
+   "text": "last: success 2026-12-23"
   },
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 0 h ago"
+   "text": "newest public video 13 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 0 h ago"
+   "text": "newest public video 13 h ago"
   },
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 0 h ago"
+   "text": "newest public video 14 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": true,
-   "text": "15.7 h used in 7 days, stories/day cap 3"
+   "text": "15.9 h used in 7 days, stories/day cap 3"
   },
   {
    "name": "No module shadowing",
