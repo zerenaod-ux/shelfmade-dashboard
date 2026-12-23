@@ -1801,8 +1801,8 @@ function loadScanner(){
     var pick=function(raw){var m=(raw||'').match(/sv2-[A-Za-z0-9-]{8,60}/);return m?m[0]:''};
     var manual=function(){msg.textContent='The phone did not let the button read what you copied. Tap inside the box, hold your finger on it, choose Paste. It links by itself.';try{inp.focus()}catch(e){}};
     pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){inp.value=(t||'').trim();if(pick(inp.value))lb.onclick();else if(inp.value)msg.textContent='That text has no scanner code in it. It starts with sv2-.';else manual()}).catch(manual);else manual()};
-    // typing or pasting into the box links by itself as soon as a whole code is there (no second tap)
-    var auto=function(){setTimeout(function(){if(pick(inp.value)&&pick(inp.value).length>=20)lb.onclick()},60)};inp.addEventListener('paste',auto);inp.addEventListener('input',auto);
+    // pasting into the box links by itself (no second tap)
+    var auto=function(){setTimeout(function(){if(pick(inp.value))lb.onclick()},60)};inp.addEventListener('paste',auto);inp.addEventListener('input',function(e){if(e&&e.inputType==='insertFromPaste')auto()});   // only a paste links by itself; typing a code letter by letter still needs the Link button, so a half-typed code is never saved
     // 2026-12-23 7:03 AM CT (owner: "when I try to paste what I copy, it's not able to save it"): the code is now picked out of
     // whatever was pasted (a whole chat message, quote marks, spaces), and a failed save says so. Before: anything
     // but the bare code was refused, and a save the phone refused went back to this card with no word.
