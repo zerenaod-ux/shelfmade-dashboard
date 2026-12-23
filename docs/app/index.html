@@ -320,6 +320,7 @@ details.ok-fold{background:#4ade9a12;border-radius:14px;padding:10px 12px;margin
 .fx-when{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
 .fx-tag{display:inline-block;margin:8px 6px 0 0;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--okbg);color:var(--ok)}
 .fx-tag.fx-warn{background:var(--warnbg);color:var(--warn)}
+.fx-tag.fx-flat,.sc-tag.sc-flat{background:rgba(14,154,167,.16);color:#0e9aa7;font-weight:800}
 .fx-tag.fx-gold{background:rgba(184,150,63,.18);color:var(--gold)}
 .fx-why{margin:8px 0 0;font-size:14px;line-height:1.45}
 .fx-hint{margin:10px 0 0;font-size:12px;color:var(--mut)}
@@ -1829,7 +1830,8 @@ function newsAdd(day,list){var et=new Date().toLocaleDateString('en-CA',{timeZon
 var SCAN_RINGS=[],TR_RX=null;
 function ringRow(o){var h=/^V3 (EARLY|STRONG)( \([^)]*\))?( \+ RUNNER)?: ([A-Z.]+)$/.exec(o.title||''),b=/^([A-Z.]+) (\d\d:\d\d:\d\d) ET alarm: ([^]*?)\. /.exec(o.message||'');if(!h||!b||h[4]==='TEST'||h[4]!==b[1])return null;
   var up=/up (-?[\d.]+)%/.exec(b[3]),m=[];[['quiet wake-up','quietpop'],['new high','newhigh'],['heads-up first','headsup'],['climb setup','sweetclimb'],['2+ red flags','flags2']].forEach(function(p){if(b[3].indexOf(p[0])>=0)m.push(p[1])});
-  return {s:b[1],t:b[2],g:h[1][0],up:up?+up[1]:null,hi:null,m:m,e:false,run:!!h[3]}}
+  var fbm=/Flat base (\d+)%/.exec(o.message||'');   // 2026-12-23: V3's silent flat-base mark rides on the ring text when it is already measured
+  return {s:b[1],t:b[2],g:h[1][0],up:up?+up[1]:null,hi:null,m:m,e:false,run:!!h[3],fb:fbm?1:undefined,br:fbm?+fbm[1]:undefined}}
 function loadNewsRings(topic){SCAN_NEWS=null;SCAN_POPS=[];SCAN_RINGS=[];
   return fetch('https://ntfy.sh/'+topic+'-v3ring/json?poll=1&since=18h').then(function(r){return r.text()}).then(function(t){
     t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event!=='message')return;var rr=ringRow(o);if(rr){if(new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}))SCAN_RINGS.push(rr);return}var q=/^V3 QUIET POP: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(q){if(q[1]!=='TEST'&&new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}))SCAN_POPS.push({s:q[1],t:q[2]+':00',m:String(o.message)});return}var h=/^V3 EARLY NEWS: ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(!h||h[1]==='TEST')return;
@@ -1850,7 +1852,7 @@ function svTime(t){var p=ctTime(t).split(' \u00b7 '),b=el('span','sv-t',(p[1]||t
 function renderAlerts(host){var day=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),A=[],NM={pop:'Quiet pop',news:'Early news',early:'Early',strong:'Strong'};
   SCAN_POPS.forEach(function(x){var p=/\$([\d.]+), popped ([\d.]+)%/.exec(x.m),w=/WARNING: ([^.]+)\./.exec(x.m),n=/News: ([^]*)$/.exec(x.m),v=/([\d+]+)x volume/.exec(x.m);A.push({k:'pop',s:x.s,t:x.t,p:p&&p[1],y:'Quiet for 30 min, then popped'+(p?' '+p[2]+'%':'')+(v?' on '+v[1]+'x volume':''),w:w&&w[1],h:n&&n[1]})});
   Object.keys(SCAN_NEWS||{}).forEach(function(k){var x=SCAN_NEWS[k];if(x.st==='ring')A.push({k:'news',s:x.s,t:x.t,p:x.p,h:x.h,y:x.mv!=null?(x.mv>0?'+':'')+x.mv+'% since the news when it rang':''})});
-  ((SCAN_V3&&SCAN_V3.day===day&&SCAN_V3.rows)||[]).forEach(function(x){if(x.e||(x.g!=='E'&&x.g!=='S'))return;var m=x.m||[],bad=m.filter(function(k){return V3BAD[k]}).map(function(k){return V3LAB[k]||k}),y=[];if(x.up!=null)y.push((x.up>0?'+':'')+x.up+'% today');m.forEach(function(k){if(!V3BAD[k]&&k!=='up13')y.push((V3LAB[k]||k).toLowerCase())});if(x.run)y.push('big run profile');if(x.hi!=null&&x.hi>=5)y.push('clears the day high by '+x.hi+'%');A.push({k:x.g==='E'?'early':'strong',s:x.s,t:x.t,y:y.join(', '),w:bad.join(', ')})});
+  ((SCAN_V3&&SCAN_V3.day===day&&SCAN_V3.rows)||[]).forEach(function(x){if(x.e||(x.g!=='E'&&x.g!=='S'))return;var m=x.m||[],bad=m.filter(function(k){return V3BAD[k]}).map(function(k){return V3LAB[k]||k}),y=[];if(x.up!=null)y.push((x.up>0?'+':'')+x.up+'% today');m.forEach(function(k){if(!V3BAD[k]&&k!=='up13')y.push((V3LAB[k]||k).toLowerCase())});if(x.run)y.push('big run profile');if(x.fb)y.push('flat base'+(x.br!=null?' '+x.br+'%':''));if(x.hi!=null&&x.hi>=5)y.push('clears the day high by '+x.hi+'%');A.push({k:x.g==='E'?'early':'strong',s:x.s,t:x.t,y:y.join(', '),w:bad.join(', ')})});
   A.sort(function(a,b){return a.t<b.t?1:-1});var cnt=function(k){return A.filter(function(a){return a.k===k}).length};
   var f=el('div','sv-f');[['all','All '+A.length],['pop','Quiet pop '+cnt('pop')],['news','News '+cnt('news')],['early','Early '+cnt('early')],['strong','Strong '+cnt('strong')]].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',String(SCAN_AF===p[0]));b.onclick=function(){SCAN_AF=p[0];SCAN_ALL=false;renderScanner(SCAN_ROOT,SCAN_D)};f.appendChild(b)});host.appendChild(f);
   var S=A.filter(function(a){return SCAN_AF==='all'||a.k===SCAN_AF}),n=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York'}),sec=function(t){var p=String(t).split(':');return +p[0]*3600+ +p[1]*60+(+p[2]||0)};
@@ -1905,6 +1907,7 @@ function renderFocus(host){
     if(x.g==='E')b.appendChild(el('span','fx-tag fx-gold','EARLY: quiet wake-up, before the run'));
     if(x.g!=='E'&&isPrime(x))b.appendChild(el('span','fx-tag fx-prime-tag','\u2714 CLEARS THE DAY HIGH BY '+x.hi+'%'));
     if(x.run)b.appendChild(el('span','fx-tag fx-gold','\u2605 BIG RUN profile'));
+    if(x.fb)b.appendChild(el('span','fx-tag fx-flat','FLAT BASE'+(x.br!=null?' '+x.br+'%':'')));
     (x.m||[]).forEach(function(k){b.appendChild(el('span','fx-tag'+(V3BAD[k]?' fx-warn':''),(V3BAD[k]?'! ':'+ ')+(V3LAB[k]||k)))});
     b.appendChild(el('p','fx-why',x.g==='E'
       ? 'Quiet stock, first pop, not down on the day, within 3% of the day\u2019s high. Dec 14-21: 37 of 63 reached +10% and 27 held; it lost on 2 days of 5. A quick +10%, not a proven long hold. Set your stop.'
@@ -1923,15 +1926,15 @@ function renderV3(host,d){var c=el('div','card hu-card'+((SCAN_V3TAB==='S'||SCAN
     var rows=(isToday&&SCAN_V3.rows)||[],cnt=function(g){return rows.filter(function(x){return x.g===g}).length};
     hd.appendChild(el('span','hu-count',String(cnt('E')+cnt('S'))));var tg=el('button','chip',SCAN_V3OPEN?'\u25BE Hide':'\u25B8 Show');tg.type='button';tg.onclick=function(){SCAN_V3OPEN=!SCAN_V3OPEN;renderScanner(SCAN_ROOT,d)};hd.appendChild(tg);c.appendChild(hd);
     if(SCAN_V3OPEN){
-      c.appendChild(el('p','sc-rule','EARLY = quiet wake-up, before the run (a burst, not down on the day, within 3% of the day high). STRONG = late confirm: the stock already ran, quick +10%, do not hold. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
+      c.appendChild(el('p','sc-rule','EARLY = quiet wake-up, before the run (a burst, not down on the day, within 3% of the day high). STRONG = late confirm: the stock already ran, quick +10%, do not hold. Better odds, not a sure thing: set your stop. Grades and rings run 3 AM to 3 PM CT. FLAT BASE (silent mark, added Dec 23) = the stock stayed inside a 25% range through the whole day before and the pre-market, and the alarm came after the open; in Dec 14 to 22 these were stopped far less often (26 of 142 against 143 of 289) but did not reach +10% more often. Full scoreboard: the V3 page on the Mac (home Wi-Fi).'));
       // 2026-12-21: a grade letter this card does not know (E was new today) must never hide rows again: it gets an Other tab. H = heads-up rows, shown on the V3 page only.
       var V3KNOWN={E:1,S:1,C:1,W:1,H:1},nOther=rows.filter(function(x){return !V3KNOWN[x.g]}).length;
-      var tb=el('p','');[['E','Early'],['S','Strong (late confirm)'],['C','Check'],['W','Weak']].concat(nOther?[['O','Other']]:[]).forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+(p[0]==='O'?nOther:cnt(p[0])));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(SCAN_ROOT,d)};tb.appendChild(b)});c.appendChild(tb);
+      var tb=el('p','');[['E','Early'],['S','Strong (late confirm)'],['C','Check'],['W','Weak'],['F','Flat base']].concat(nOther?[['O','Other']]:[]).forEach(function(p){var b=el('button','chip'+(SCAN_V3TAB===p[0]?' on':''),p[1]+' '+(p[0]==='O'?nOther:p[0]==='F'?rows.filter(function(x){return x.fb}).length:cnt(p[0])));b.type='button';b.style.marginRight='6px';if(SCAN_V3TAB===p[0])b.style.borderColor='var(--acc)';b.onclick=function(){SCAN_V3TAB=p[0];renderScanner(SCAN_ROOT,d)};tb.appendChild(b)});c.appendChild(tb);
       var L=V3LAB,bad=V3BAD;
-      var shown=rows.filter(function(x){return SCAN_V3TAB==='O'?!V3KNOWN[x.g]:x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
+      var shown=rows.filter(function(x){return SCAN_V3TAB==='F'?!!x.fb:SCAN_V3TAB==='O'?!V3KNOWN[x.g]:x.g===SCAN_V3TAB}).sort(function(a,b){return a.t<b.t?1:-1});
       if(!shown.length)c.appendChild(el('p','muted',isToday?'None in this group today.':('No V3 grades yet today'+(SCAN_V3&&SCAN_V3.day?' (last ones were from '+SCAN_V3.day.slice(5).replace('-','/')+')':'')+'. They arrive from 3 AM CT while V3 runs on the Mac.')));
       shown.forEach(function(x){var r=el('div','hu-row'+((x.g==='S'||x.g==='E')?' hu-good':''));var lf=el('div','hu-l');lf.appendChild(el('b','hu-sym',x.s));if(x.up!=null)lf.appendChild(el('span','hu-px',(x.up>0?'+':'')+x.up+'%'));r.appendChild(lf);
-        var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));(x.m||[]).forEach(function(k){md.appendChild(el('span','sc-tag'+(bad[k]?'':' sc-ok'),(bad[k]?'! ':'+ ')+(L[k]||k)))});r.appendChild(md);
+        var md=el('div','hu-m');md.appendChild(el('span','hu-t',ctTime(x.t)));if(x.fb)md.appendChild(el('span','sc-tag sc-flat','Flat base'+(x.br!=null?' '+x.br+'%':'')));if(SCAN_V3TAB==='F'&&V3KNOWN[x.g])md.appendChild(el('span','sc-tag',{E:'Early',S:'Strong',C:'Check',W:'Weak'}[x.g]||x.g));(x.m||[]).forEach(function(k){md.appendChild(el('span','sc-tag'+(bad[k]?'':' sc-ok'),(bad[k]?'! ':'+ ')+(L[k]||k)))});r.appendChild(md);
         var ch=el('a','chip','Chart');ch.href='https://www.moomoo.com/stock/'+encodeURIComponent(x.s)+'-US';ch.target='_blank';ch.rel='noopener';r.appendChild(ch);c.appendChild(r)});
     }
     host.appendChild(c)}
