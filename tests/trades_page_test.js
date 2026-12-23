@@ -1,4 +1,4 @@
-// node tests/trades_page_test.js . The math of the My trades page. No network. The Webull lines are made up from its column names; the real file must still be tried.
+// node trades_test.js . The math of the My trades page. No network. The Webull lines are made up from its column names; the real file must still be tried.
 const T=require('../docs/app/trades.js');let n=0;const ok=(c,m)=>{if(!c)throw Error('FAIL '+JSON.stringify(m));n++},near=(a,b)=>Math.abs(a-b)<1e-6;
 const H='Name,Symbol,Side,Status,Filled,Total Qty,Price,Avg Price,Time-in-Force,Placed Time,Filled Time\n';
 const f=H+`"Acme, Inc.",AAA,Buy,Filled,100,100,@1.00,1.00,DAY,12/21/2026 09:30:00 EST,12/21/2026 09:31:05 EST
@@ -24,4 +24,5 @@ let A=[{day:'2026-12-21',s:'AAA',t:'09:10:00',k:'STRONG'},{day:'2026-12-21',s:'A
 ok(T.alertFor(a,A).k==='pop'&&T.alertFor(b,A)===null,'match');let g=T.byAlert([a,b],A);ok(g[0].k==='Quiet pop'&&g[0].w===1&&g[1].k==='No alert before it',g);
 ok(T.parse('a,b\n1,2').error&&T.parse('').error,'wrong file is refused');ok(T.parse(H+'A,CCC,Buy,Filled,10,10,1,1,DAY,x,12/22/2026 09:31:05 XYZ').bad===1,'unknown time zone is refused');ok(T.monday('2026-12-27')==='2026-12-21'&&T.monday('2026-12-21')==='2026-12-21','week');
 ok(T.pair({fills:[{s:'A',side:'B',q:1,p:1,t:'2026-12-21T09:00:00',k:1},{s:'A',side:'S',q:1,p:2,t:'2026-12-21T09:01:00',k:2},{s:'A',side:'B',q:1,p:3,t:'2026-12-21T09:02:00',k:3},{s:'A',side:'S',q:1,p:2,t:'2026-12-21T09:03:00',k:4}]}).trades.length===2,'in and out twice = two trades');
+r=T.parse(H+'A,CCC,Buy,Cancelled,7,10,1,1,DAY,x,12/22/2026 09:31:05 EST\nA,CCC,Buy,Cancelled,0,10,1,,DAY,x,');ok(r.fills.length===1&&r.fills[0].q===7&&r.skipped===1,'partly filled, then cancelled');
 console.log(n+' checks pass');

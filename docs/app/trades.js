@@ -21,7 +21,8 @@ function parse(text){var R=csv(text),out={fills:[],skipped:0,bad:0,error:''};if(
   if(H<0){out.error='This does not look like a Webull orders file. It needs the columns Symbol, Side and Filled Time.';return out}
   var seen={};
   R.slice(H+1).forEach(function(r){var g=function(k){return col[k]==null?'':(r[col[k]]||'').trim()},st=g('st').toLowerCase(),q=num(g('f'));
-    if(q==null&&col.f==null)q=num(g('tq'));if(st&&!/fill/.test(st)||q===0){out.skipped++;return}
+    if(q==null&&col.f==null)q=num(g('tq'));if(q===0||(st&&!/fill/.test(st)&&!(q>0&&g('t')))){out.skipped++;return}      // a cancelled order can be partly filled first: 12 of 2,363 in his first real file
+    
     var sd=g('side').toLowerCase(),side=/^buy/.test(sd)?'B':/^sell/.test(sd)?'S':/^short/.test(sd)?'S':'',p=num(g('ap'));if(p==null)p=num(g('pr'));var t=when(g('t')),s=g('s').toUpperCase();
     if(!s||!side||!(q>0)||!(p>0)||!t){out.bad++;return}
     var b=[s,side,q,p,t].join('|');seen[b]=(seen[b]||0)+1;out.fills.push({s:s,side:side,q:q,p:p,t:t,k:b+'|'+seen[b]})});
