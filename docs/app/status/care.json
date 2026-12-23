@@ -1,13 +1,20 @@
 {
- "at": "2026-12-23T09:33Z",
+ "at": "2026-12-23T09:58Z",
  "actions": [
   {
-   "at": "2026-12-23T09:34Z",
-   "kind": "slow-not-stuck",
-   "workflow": "ht3d-film-cpu pull_starter",
-   "run": 51264619014,
-   "what": "running 194 min, past the whole-run limit of 180, but no part is past its own limit: left alone"
+   "at": "2026-12-23T09:58Z",
+   "kind": "rerun",
+   "workflow": "sys-doodles-status",
+   "run": 51303026208,
+   "what": "failed: re-ran its failed jobs once (ok)"
+  },
+  {
+   "at": "2026-12-23T09:58Z",
+   "kind": "refill",
+   "workflow": "yt-doodles-shorts.yml",
+   "run": null,
+   "what": "doodles: 2026-12-24 has 1 of 2; booking job started (ok)"
   }
  ],
- "plain": "1 things handled"
+ "plain": "2 things handled"
 }
