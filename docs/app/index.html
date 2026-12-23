@@ -373,8 +373,8 @@ body:not([data-sys=all]) .ch-all,body:not([data-sys=all]) #h-goals,body:not([dat
 #h-trust a.btnline{display:inline-block;margin-top:12px}
 .more-links a span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 /* Scanner tab, 2026-12-22 */
-.sv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:12px 0;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);position:sticky;top:8px;z-index:3;backdrop-filter:blur(16px)}
-.sv-seg button{font:700 14px/1.1 var(--head);color:var(--mut);background:none;border:0;border-radius:12px;min-height:44px;padding:0 2px}.sv-seg button[aria-selected=true]{background:#2b3652;color:var(--ink)}
+.sv-seg{display:grid;grid-template-columns:.9fr .8fr 1.25fr .95fr .95fr;gap:4px;padding:4px;margin:12px 0;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);position:sticky;top:8px;z-index:3;backdrop-filter:blur(16px)}
+.sv-seg button{font:700 13px/1.1 var(--head);color:var(--mut);background:none;border:0;border-radius:12px;min-height:44px;padding:0 2px}.sv-seg button[aria-selected=true]{background:#2b3652;color:var(--ink)}
 .sv-pg[hidden]{display:none}.sv-f{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;padding:2px 0 6px;scrollbar-width:none}.sv-f::-webkit-scrollbar{display:none}
 .sv-f button{flex:none;font-size:14px;font-weight:600;color:var(--mut);background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 9px}.sv-f button[aria-pressed=true]{color:var(--ink);background:#ffffff14;border-color:#ffffff55}
 .sv-al{--k:#8f9ab5;border-left:4px solid var(--k);border-bottom:1px solid var(--line);padding:13px 0 13px 13px}.k-pop{--k:#5fd0bb}.k-news{--k:#f4bd62}.k-early{--k:#86bff5}.k-strong{--k:#c9aef3}.k-off{--k:#ffffff24}
@@ -651,6 +651,7 @@ nav .cnt[hidden]{display:none}
 </div>
 
 <script src="playback.js?v=20261117"></script>
+<script src="trades.js?v=20261222"></script>
 <script src="publishing.js?v=20261118-stages"></script>
 <script>
 (function(){
@@ -1898,11 +1899,12 @@ function renderScanner(host,d){
   host.textContent='';
   // 2026-12-22 owner: "organize the UI, beautiful and easy to read". One long page became four short ones. Every card is still here.
   SCAN_ROOT=host;SCAN_D=d;var pg={},seg=el('div','sv-seg');seg.setAttribute('role','tablist');host.appendChild(seg);var top=el('div','');host.appendChild(top);
-  [['alerts','Alerts'],['news','News'],['v2','V2 alarms'],['review','Review']].forEach(function(x){pg[x[0]]=el('div','sv-pg');pg[x[0]].hidden=SCAN_PG!==x[0];host.appendChild(pg[x[0]]);
+  [['alerts','Alerts'],['news','News'],['v2','V2 alarms'],['review','Review'],['trades','Trades']].forEach(function(x){pg[x[0]]=el('div','sv-pg');pg[x[0]].hidden=SCAN_PG!==x[0];host.appendChild(pg[x[0]]);
     var b=el('button','',x[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(SCAN_PG===x[0]));b.onclick=function(){SCAN_PG=x[0];try{localStorage.setItem('scanpg',x[0])}catch(e){}Object.keys(pg).forEach(function(k){pg[k].hidden=k!==SCAN_PG});[].forEach.call(seg.children,function(c){c.setAttribute('aria-selected',String(c===b))});window.scrollTo(0,0)};seg.appendChild(b)});
   host=pg.alerts;
   renderAlerts(host);
   renderNews(pg.news,d);
+  pg.trades.appendChild(tradesPage());
   host=pg.v2;
   // renderFocus and renderPops (the cards before Dec 22) are kept below, unused: renderAlerts shows the same stocks in one list
   var age=d?Math.round((Date.now()/1000-d.at)/60):null,live=d&&age<=15&&d.state==='scanning';
@@ -2082,7 +2084,18 @@ function renderScanner(host,d){
 
 /* Trade log (2026-12-11): kept only on this phone. */
 function getTrades(){try{return JSON.parse(localStorage.getItem('trades')||'[]')}catch(e){return []}}
-function putTrades(t){try{localStorage.setItem('trades',JSON.stringify(t))}catch(e){}}
+function putTrades(t){try{localStorage.setItem('trades',JSON.stringify(t))}catch(e){}TR_NODE=null}
+/* My trades (2026-12-22): his real trades, from the Webull file or by hand. Math and page: trades.js, the same file the laptop uses.
+   Kept only in this phone's browser: never sent, never in this public repo. "Log trade" entries come in by themselves, once each. */
+var TR_NODE=null;
+function tradesPage(){if(TR_NODE)return TR_NODE;var box=TR_NODE=el('div','card');
+  Trades.mount(box,{note:'Kept only on this phone. The laptop has its own copy: add the same file there.',
+    load:function(){var d=Trades.clean(null),seen=[];try{d=Trades.clean(JSON.parse(localStorage.getItem('mytrades')||'null'));seen=JSON.parse(localStorage.getItem('mytrades-old')||'[]')}catch(e){}
+      var add=getTrades().map(function(x){return {id:['old',x.day,x.s,x.t,x.buy,x.sell,x.n].join('-'),day:x.day,s:x.s,buy:x.buy,sell:x.sell,n:x.n}}).filter(function(h){return seen.indexOf(h.id)<0});
+      if(add.length){d.hand=add.concat(d.hand);try{localStorage.setItem('mytrades',JSON.stringify(d));localStorage.setItem('mytrades-old',JSON.stringify(seen.concat(add.map(function(h){return h.id}))))}catch(e){}}
+      return Promise.resolve(d)},
+    save:function(d){try{localStorage.setItem('mytrades',JSON.stringify(d))}catch(e){return Promise.reject(new Error('this phone has no room left'))}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return Promise.resolve()}});
+  return box}
 function money(v){return (v<0?'-$':'$')+Math.abs(v).toFixed(2)}
 function tradeForm(card,a,btn){
   if(card.querySelector('.tf'))return;btn.style.display='none';
