@@ -1787,10 +1787,15 @@ function loadScanner(){
     inp.style.cssText='width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);margin:8px 0';
     var row=el('p','');var pb=el('button','chip','Paste');pb.type='button';var lb=el('button','chip','Link');lb.type='button';lb.style.marginLeft='8px';
     var msg=el('p','muted','');
-    pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){inp.value=(t||'').trim()}).catch(function(){msg.textContent='Could not read the clipboard. Long-press the box and paste.'});else msg.textContent='Long-press the box and paste.'};
-    lb.onclick=function(){var v=(inp.value||'').trim().replace(/^.*scanner-feed=/,'');
-      if(!/^[A-Za-z0-9-]{12,64}$/.test(v)){msg.textContent='That code does not look right. It starts with sv2-.';return}
-      try{localStorage.setItem('scanfeed',v)}catch(e){}loadScanner()};
+    pb.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){inp.value=(t||'').trim();msg.textContent=inp.value?'Pasted. Now tap Link.':'Nothing was copied. Copy the code first.'}).catch(function(){msg.textContent='Could not read the clipboard. Long-press the box and paste.'});else msg.textContent='Long-press the box and paste.'};
+    // 2026-12-23 7:03 AM CT (owner: "when I try to paste what I copy, it's not able to save it"): the code is now picked out of
+    // whatever was pasted (a whole chat message, quote marks, spaces), and a failed save says so. Before: anything
+    // but the bare code was refused, and a save the phone refused went back to this card with no word.
+    lb.onclick=function(){var raw=(inp.value||''),m=raw.match(/sv2-[A-Za-z0-9-]{8,60}/),v=m?m[0]:raw.trim().replace(/^.*scanner-feed=/,'');
+      if(!/^[A-Za-z0-9-]{12,64}$/.test(v)){msg.textContent=raw.trim()?'No scanner code in that text. It starts with sv2- and has letters and numbers after it.':'The box is empty. Long-press the box, paste the code, then tap Link.';return}
+      var ok=false;try{localStorage.setItem('scanfeed',v);ok=localStorage.getItem('scanfeed')===v}catch(e){}
+      if(!ok){msg.textContent='This phone would not save the code. If this is a private tab, open the app from the Home Screen and try again.';return}
+      msg.textContent='Linked. Loading the scanner...';loadScanner()};
     row.appendChild(pb);row.appendChild(lb);b.appendChild(inp);b.appendChild(row);b.appendChild(msg);host.appendChild(b);return}
   fetch('https://ntfy.sh/'+topic+'-feed/json?poll=1&since=12h').then(function(r){return r.text()}).then(function(t){
     var last=null;t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')last=o}catch(e){}});
