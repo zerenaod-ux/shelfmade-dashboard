@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T17:59:17Z",
+ "at": "2026-12-23T13:12:18Z",
  "rule": "Goal now: 1,000 subscribers and either 4,000 long-video watch hours in 12 months or 10 million Shorts views in 90 days. From Feb 1 2027 new channels need 8,000 hours or 20 million Shorts views. Studio's qualified counts are a little lower.",
  "channels": [
   {
@@ -7,8 +7,8 @@
    "subscribers": 11,
    "ok": true,
    "long_hours_365d": 4.0,
-   "shorts_views_90d": 4385,
-   "line": "11 of 1,000 subscribers (1%). Path A: 3 of 4,000 long-video watch hours, 12 months (0%). Path B: 4,385 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 4422,
+   "line": "11 of 1,000 subscribers (1%). Path A: 3 of 4,000 long-video watch hours, 12 months (0%). Path B: 4,422 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (989 more), then long videos (watch hours), the path furthest along"
   },
   {
@@ -16,8 +16,8 @@
    "subscribers": 18,
    "ok": true,
    "long_hours_365d": 5.6,
-   "shorts_views_90d": 12532,
-   "line": "18 of 1,000 subscribers (1%). Path A: 5 of 4,000 long-video watch hours, 12 months (0%). Path B: 12,532 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 13390,
+   "line": "18 of 1,000 subscribers (1%). Path A: 5 of 4,000 long-video watch hours, 12 months (0%). Path B: 13,390 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (982 more), then long videos (watch hours), the path furthest along"
   },
   {
@@ -25,8 +25,8 @@
    "subscribers": 3,
    "ok": true,
    "long_hours_365d": 0.4,
-   "shorts_views_90d": 1598,
-   "line": "3 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 1,598 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 1602,
+   "line": "3 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 1,602 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (997 more), then Shorts (views), the path furthest along"
   },
   {
@@ -34,15 +34,15 @@
    "subscribers": 19,
    "ok": true,
    "long_hours_365d": 0.0,
-   "shorts_views_90d": 20119,
-   "line": "19 of 1,000 subscribers (1%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 20,119 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 21364,
+   "line": "19 of 1,000 subscribers (1%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 21,364 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (981 more), then Shorts (views), the path furthest along"
   },
   {
    "name": "Geary Town",
    "subscribers": 8,
    "ok": true,
-   "long_hours_365d": 0.3,
+   "long_hours_365d": 0.4,
    "shorts_views_90d": 30,
    "line": "8 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 30 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (992 more), then long videos (watch hours), the path furthest along"
