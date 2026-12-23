@@ -557,6 +557,10 @@ REWRITE_SYSTEM = ('You rewrite single sentences of a short whiteboard video so t
                   'Each rewritten sentence must NAME exactly one object from the list you are given, with that exact word, as a real physical object '
                   'the idea is shown through (not "craving creates pain" but "craving is a cup with a hole in it"). '
                   'Use a different object for each sentence, and never an object another sentence of the video already names. '
+                  # 2026-12-23, test build 51449038318: 4 of 5 second tries were the old sentence with the object stuck on its end.
+                  'Write a NEW sentence: do not keep the old wording and add the object at the end '
+                  '(old "Treat every person with deep respect and care." must NOT become "Treat every person with deep respect using a shovel."; '
+                  'good: "Respect is a warm blanket you hand to every person."). Put the object in the first half of the sentence. '
                   'No numbers, no new facts, no new people, no question marks. '
                   'Answer with JSON only: {"lines":[{"i":<sentence number>,"say":"<the new sentence>","word":"<the object word, copied from the list>"}]}')
 
@@ -671,6 +675,7 @@ def repair(script, ask=None, seed=''):
                 n = int(e['i']) - 1
                 if n not in why1: continue
                 r = check(n, e)
+                if isinstance(r, str): rep.setdefault('refused_text', []).append('%d: %s' % (n + 1, ' '.join(str(e.get('say') or '').split())[:90]))
                 if isinstance(r, tuple) and r[2] not in {g[2] for g in good.values()}:
                     good[n] = r; why1.pop(n)
                 elif isinstance(r, str): why1[n] = r + ' (second try)'
