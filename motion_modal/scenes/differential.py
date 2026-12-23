@@ -45,16 +45,20 @@ SM = dots('smoke', 18, SMOKE, 1., 10)
 
 cam, tgt = film_camera(sc, 12.)
 ORDER = ['axle', 'turn', 'fail_skid', 'split', 'fail_free', 'spider', 'diff', 'loop']
+# 2026-12-23 5:53 AM CT, after look check 51319564215: seen from the front the 1.7 m axle is wider than the tall frame, so
+# the right wheel was cut in the axle, diff and loop shots (and the 12 percent closer wide shots of 2026-12-22 made it
+# worse). These three shots now look along the axle from a three-quarter angle, so both wheels fit and the machine is
+# larger. Before: axle (.72, -2.1, 1.15) to (.65, -1.9, 1.05); diff (.8, -2., 1.2) to (.7, -1.8, 1.1); loop (.8, -2.3, 1.25) to (.9, -2.6, 1.4).
 SHOTS = {
     # 2026-12-23: the opening shot starts about 20 percent closer (the car axle was small in the tall frame). Before: (.9, -2.6, 1.4) to (.8, -2.3, 1.25).
-    'axle': shot(at, 'axle', (.72, -2.1, 1.15), (.65, -1.9, 1.05), (0, 0, .3), 24),
+    'axle': shot(at, 'axle', (1.7, -1.7, 1.1), (1.5, -1.5, 1.0), (0, 0, .3), 24),
     'turn': shot(at, 'turn', (.6, -2.6, 3.4), (.5, -2.4, 3.2), (-.4, .9, 0), 26),
     'fail_skid': shot(at, 'fail_skid', (-1.6, -1.3, .7), (-1.5, -1.2, .65), (-.85, 0, .2), 34),
     'split': shot(at, 'split', (.35, -.9, .7), (.3, -.8, .65), (0, 0, Z), 36),
     'fail_free': shot(at, 'fail_free', (.6, -1.4, .8), (.55, -1.3, .75), (0, -.2, Z), 32),
     'spider': shot(at, 'spider', (.3, -.7, .75), (.28, -.64, .7), (0, 0, Z), 38),
-    'diff': shot(at, 'diff', (.8, -2., 1.2), (.7, -1.8, 1.1), (0, 0, .3), 24),
-    'loop': shot(at, 'loop', (.8, -2.3, 1.25), (.9, -2.6, 1.4), (0, 0, .3), 24),
+    'diff': shot(at, 'diff', (1.5, -1.5, 1.05), (1.35, -1.35, .98), (0, 0, .3), 24),
+    'loop': shot(at, 'loop', (1.5, -1.5, 1.0), (1.7, -1.7, 1.1), (0, 0, .3), 24),
 }
 PLAN = beat_plan(at, ORDER, END)
 
