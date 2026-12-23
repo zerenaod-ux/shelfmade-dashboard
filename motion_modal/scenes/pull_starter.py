@@ -11,7 +11,7 @@ sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 # The old colours: floor (.2, .32, .15), cover (.9, .3, .2) at .16, deck (.75, .1, .08).
 studio(sc, floor=(.10, .12, .16), back=(.05, .06, .07), size=.8, power=1.)
 COVER = xray('cover', (.80, .90, 1.), .10); STEEL = brushed('steel', (.72, .72, .75), .22)
-PUL = mat('pulley', (.12, .22, .45), .6, alpha=.25); PUL.use_backface_culling = False; ROPE = mat('rope', (.95, .22, .08), .7); SPRM = mat('spring', (.95, .55, .25), .25, 1.)   # 2026-12-22: red rope on the yellow deck, a copper spring; before: pulley (.25, .25, .3) at .4, rope (.95, .85, .2), spring (.35, .35, .38)
+PUL = mat('pulley', (.12, .22, .45), .6, alpha=.25, clear=True); PUL.use_backface_culling = False; ROPE = mat('rope', (.95, .22, .08), .7); SPRM = mat('spring', (.95, .55, .25), .25, 1.)   # 2026-12-22: red rope on the yellow deck, a copper spring; before: pulley (.25, .25, .3) at .4, rope (.95, .85, .2), spring (.35, .35, .38)
 ENG = mat('engine', (.15, .15, .17), .4, .5, coat=.3); PAWL = mat('pawl', (1., .45, .05), .3, .5, emit=.5); GRIP = mat('grip', (.05, .05, .05), .5)
 box('deck', (0, .1, .02), (.6, .4, .04), mat('deck', (.95, .70, .06), .35, .3, coat=.7), .01, 0)
 

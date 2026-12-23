@@ -97,6 +97,20 @@ that are not grey on grey, and name the part's beat in the script's `keywords` s
 The old look and camera are parked behind `HT3D_LOOK=v1`; the old endings are kept in each script as
 `ending_before_2026_12_22`.
 
+## How It Ticks: a close-up shows the part with NOTHING over it (owner, 2026-12-23 6:44 AM CT)
+
+Owner, on the pull starter film: "when the video starts to tell about the detail ... there is a lighter plastic thing
+covered the camera. It doesn't fully open the cover ... this should be always removed and fully 100% the item what it
+is talking should be clearly seen."
+
+ENFORCED for every film in `motion_modal/scenes/ht3d_build.py` (move_cam) with `ht3d_camplan.clear_factor`: every
+see-through cover (`xray(...)`, or `mat(..., alpha=..., clear=True)`) is fully gone whenever the camera's zoom is 1.6
+times the film's widest shot or more, and is back in the wide shots. The render prints `CLEAR CHECK covers=N ...`.
+When you write a scene: anything see-through that sits between the camera and a part the film talks about must be an
+`xray(...)` or carry `clear=True`. Never leave a tinted disc, shell or glass over the part in a close-up. A look check
+must include one frame of each close-up beat, and you look at it before any full render.
+`HT3D_CLEAR_CLOSEUPS=0` gives the old behaviour (parked, not deleted).
+
 ## How It Ticks: always Andrew, never a question opener (owner, 2026-12-20 6:23 PM CT)
 
 Every How It Ticks film, Short or long, is voiced by Andrew and opens by saying the surprising thing, never with a

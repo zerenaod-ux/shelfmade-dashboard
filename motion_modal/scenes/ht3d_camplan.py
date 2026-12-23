@@ -32,6 +32,20 @@ def ss(x):
     x = max(0., min(1., x)); return x * x * (3 - 2 * x)
 
 
+# CLEAR CLOSE-UPS (owner, 2026-12-23 6:44 AM CT, on the pull starter film: "there is a lighter plastic thing covered the
+# camera ... this should be always removed and fully 100% the item what it is talking should be clearly seen").
+# When the camera goes in on a part, every see-through cover is fully gone, not see-through. "Close" is measured, not
+# guessed: zoom = lens / distance, against the film's widest shot. Under CLEAR_FROM times the widest zoom the cover is
+# as the scene made it; from CLEAR_FULL times it is gone; in between it fades. HT3D_CLEAR_CLOSEUPS=0 gives the old films.
+CLEAR_FROM, CLEAR_FULL = 1.25, 1.6
+
+
+def clear_factor(zoom, widest):
+    """How much of a see-through cover is left at this zoom: 1 in a wide shot, 0 in a close-up. Pure, tested."""
+    if not widest or widest <= 0: return 1.
+    return 1. - ss((zoom / widest - CLEAR_FROM) / (CLEAR_FULL - CLEAR_FROM))
+
+
 def seed_of(topic):
     return sum((i + 1) * ord(c) for i, c in enumerate(str(topic or 'x')))
 

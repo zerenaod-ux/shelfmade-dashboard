@@ -89,7 +89,7 @@ jobs:
           echo "look frames $FRAMES of $N"
           if [ -n "${{ inputs.exposure }}" ]; then export EXPOSURE="${{ inputs.exposure }}"; fi
           ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
-          grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA PLAN|CAMERA CHECK' blender-look.log || true
+          grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA PLAN|CAMERA CHECK|CLEAR CHECK' blender-look.log || true
           ls fr/*.png | wc -l
           # 2026-12-22: the exposure is SET from these measured frames, not guessed. If the average is more than 8 away
           # from the target (tools/ht3d_gate.py BRIGHT_TARGET), the same frames are rendered again with the new exposure,
@@ -100,7 +100,7 @@ jobs:
             if [ "$E" != "0.0" ] && [ "$E" != "0" ]; then
               echo "rendering the test frames again at $E stops"; export EXPOSURE="$E"
               ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
-              grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA CHECK' blender-look.log || true
+              grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA CHECK|CLEAR CHECK' blender-look.log || true
             fi
           fi
           echo "exposure=$E" >> "$GITHUB_OUTPUT"; echo "exposure for the film: $E stops"
@@ -162,7 +162,7 @@ jobs:
           T=$(date +%s); ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-$I.log 2>&1 || true
           # the beat rows are indented and end in "sub-shot cuts at frames [...]" (ht3d_build.py ~line 132),
           # so they are matched on that phrase, not on a leading word. Checked against the print before dispatching.
-          grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback|BEAT TABLE|sub-shot cuts at frames|LOOK v2|CAMERA PLAN|CAMERA CHECK' blender-$I.log || true
+          grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback|BEAT TABLE|sub-shot cuts at frames|LOOK v2|CAMERA PLAN|CAMERA CHECK|CLEAR CHECK' blender-$I.log || true
           S=$(( $(date +%s) - T )); K=$(ls fr/*.png | wc -l); echo "CPU_SECONDS $S FRAMES $K PER_FRAME $(( S / (K>0?K:1) ))"
           test "$K" -gt 0
           mkdir -p part

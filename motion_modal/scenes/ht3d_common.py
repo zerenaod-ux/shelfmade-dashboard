@@ -73,13 +73,17 @@ def sky(sc, strength=.3, elevation=35, rotation=140):
     nt.links.new(s.outputs['Color'], nt.nodes['Background'].inputs['Color']); nt.nodes['Background'].inputs['Strength'].default_value = strength
 
 
-def mat(name, col, rough=.5, metal=0., coat=0., emit=0., bump=0., glass=0., alpha=1.):
+SEE_THROUGH = []     # 2026-12-23: (alpha input, the alpha the scene asked for, name) of every see-through COVER; see ht3d_camplan.clear_factor
+
+
+def mat(name, col, rough=.5, metal=0., coat=0., emit=0., bump=0., glass=0., alpha=1., clear=False):
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes; b = n['Principled BSDF']
     b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     if coat: b.inputs['Coat Weight'].default_value = coat
     if emit: b.inputs['Emission Color'].default_value = (*col, 1); b.inputs['Emission Strength'].default_value = emit
     if glass: b.inputs['Transmission Weight'].default_value = glass; b.inputs['IOR'].default_value = 1.45
     if alpha < 1: b.inputs['Alpha'].default_value = alpha; m.blend_method = 'BLEND'
+    if alpha < 1 and clear: SEE_THROUGH.append((b.inputs['Alpha'], alpha, name))   # 2026-12-23: covers that step out of close-ups (ht3d_build.move_cam)
     if bump:
         tx = n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value = 900; bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump
         m.node_tree.links.new(tx.outputs['Fac'], bp.inputs['Height']); m.node_tree.links.new(bp.outputs['Normal'], b.inputs['Normal'])
@@ -230,9 +234,10 @@ def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), r
     return out
 
 
-def xray(name='xray', col=(.75, .85, 1.), alpha=.16):
+def xray(name='xray', col=(.75, .85, 1.), alpha=.16, clear=True):
     """See-through shell for cutaways: you see the hidden parts move inside, and the shell still reads as a solid object."""
-    m = mat(name, col, .08, coat=.6, alpha=alpha); m.use_backface_culling = False
+    # clear=True (2026-12-23, owner): an xray shell is a cover, so it is fully gone whenever the camera is in close on a part.
+    m = mat(name, col, .08, coat=.6, alpha=alpha, clear=clear); m.use_backface_culling = False
     try: m.surface_render_method = 'BLENDED'
     except Exception: pass
     return m

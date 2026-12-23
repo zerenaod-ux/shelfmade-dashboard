@@ -203,6 +203,20 @@ def move_cam(cam, tgt, plan, shots, t):
             print('CAMERA CHECK not computed:', e, flush=True)
     pos, look, lens, fstop = cam_v2(plan, shots, t)
     d = (pos - look).length; cam.location = pos + breathe(t, d); tgt.location = look; cam.data.lens = lens
+    # CLEAR CLOSE-UPS (owner 2026-12-23 6:44 AM CT): when the camera is in on a part, every see-through cover is fully gone.
+    if ht3d_common.SEE_THROUGH and os.environ.get('HT3D_CLEAR_CLOSEUPS', '1') != '0':
+        try:
+            if 'widest' not in _CAM:
+                end = _CAM.get('end') or 0; n = max(2, int(end * 8)); zs = []
+                for k in range(n + 1):
+                    p_, l_, ln_, _f = cam_v2(plan, shots, end * k / n); zs.append(ln_ / max((p_ - l_).length, 1e-6))
+                _CAM['widest'] = min(zs)
+                print('CLEAR CHECK covers=%d (%s) gone from zoom x%.2f of the widest shot' % (
+                    len(ht3d_common.SEE_THROUGH), ','.join(sorted({x[2] for x in ht3d_common.SEE_THROUGH})), camplan.CLEAR_FULL), flush=True)
+            left = camplan.clear_factor(lens / max(d, 1e-6), _CAM['widest'])
+            for inp, a0, _n in ht3d_common.SEE_THROUGH: inp.default_value = a0 * left
+        except Exception as e:
+            print('CLEAR CHECK not applied:', e, flush=True)
     if fstop:
         if 'fstop0' not in _CAM: _CAM['fstop0'] = cam.data.dof.aperture_fstop
         cam.data.dof.aperture_fstop = fstop

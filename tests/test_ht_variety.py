@@ -139,3 +139,15 @@ def test_wide_shots_stand_closer_and_the_opening_travels_in():
         for seed in range(6):
             push, pull = C.size_ratio(2, 7, 3, idea, seed)
             assert push >= C.PUSH_MIN and pull >= C.PULL_MIN
+
+
+def test_see_through_covers_are_gone_in_close_ups():
+    """Owner 2026-12-23: in a close-up the cover is fully gone, in a wide shot it is as the scene made it."""
+    w = 10.
+    assert C.clear_factor(w, w) == 1.                          # the widest shot
+    assert C.clear_factor(w * 1.2, w) == 1.                    # still a wide shot
+    assert C.clear_factor(w * C.CLEAR_FULL, w) == 0.           # a close-up
+    assert C.clear_factor(w * 3, w) == 0.                      # a macro shot
+    mid = C.clear_factor(w * (C.CLEAR_FROM + C.CLEAR_FULL) / 2, w)
+    assert 0. < mid < 1.                                       # it fades, it does not pop
+    assert C.clear_factor(5., 0) == 1.                         # nothing measured: leave the scene alone
