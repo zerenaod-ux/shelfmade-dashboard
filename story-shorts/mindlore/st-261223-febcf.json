@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261223-febcf",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Flaws Create instant Appeal ☕",
+ "hook": "Why do you like leaders more when they slip up?",
+ "thumbnail_headline": "MISTAKES WIN TRUST",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Why do you like leaders more when they slip up? Minor blunders actually increase how much others like a competent person. Ratings rose by about 13 percent after an expert knocked over a cup. Elliot Aronson measured this effect at the University of Minnesota in 1966. The result? Perfection creates distance. Later studies backed the finding, calling it the pratfall effect. So why do we prefer flawed leaders? Flaws make capable individuals relatable. That's it. Next time you slip up, remember spilling a drink."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "A superior person who commits a pratfall (spilling coffee) became significantly more attractive, with scores increasing by about 13 percent.",
+   "who": "Elliot Aronson, Ben Willerman, Joanne Floyd",
+   "year": "1966",
+   "place": "University of Minnesota",
+   "paper": "The effect of a pratfall on increasing interpersonal attractiveness"
+  },
+  {
+   "claim": "The blunder condition significantly increased the attractiveness of the high-ability candidate compared to the non-blunder condition.",
+   "who": "Elliot Aronson",
+   "year": "1966",
+   "place": "University of Minnesota",
+   "paper": "The effect of a pratfall on increasing interpersonal attractiveness"
+  }
+ ],
+ "send_line": "Send this to a friend who hates making small mistakes.",
+ "source_url": "",
+ "theme": "other_people: the pratfall effect: a small mistake makes a person more liked (Elliot Aronson, 1966)",
+ "exp": "",
+ "lane": "other_people",
+ "opening": "question",
+ "opening_lab": {
+  "written": "You think spilling a drink ruins a good impression.",
+  "type": "question",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think spilling a drink ruins a good impression.",
+    "score": 6,
+    "why": "Relatable scenario, but a bit passive."
+   },
+   {
+    "type": "moment",
+    "text": "You just slip up and spill your drink at work.",
+    "score": 4,
+    "why": "Feels like an awkward roleplay setup."
+   },
+   {
+    "type": "question",
+    "text": "Why do you like leaders more when they slip up?",
+    "score": 8,
+    "why": "Counterintuitive question creates an immediate curiosity gap."
+   },
+   {
+    "type": "mistake",
+    "text": "You think you ruin your image when you slip up.",
+    "score": 5,
+    "why": "Too generic and preachy."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1966 scientists proved why you like a leader who slips.",
+    "score": 7,
+    "why": "Good scientific hook, but slightly slow to start."
+   },
+   {
+    "type": "payoff",
+    "text": "When you slip up, competent leaders actually become more liked.",
+    "score": 3,
+    "why": "Gives away the whole premise instantly; no reason to keep watching."
+   }
+  ],
+  "note": "",
+  "picked": "Why do you like leaders more when they slip up?",
+  "score": 8,
+  "written_score": 6
+ },
+ "source_check": "verified"
+}

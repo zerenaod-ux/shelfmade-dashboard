@@ -4146,6 +4146,65 @@
    "hold": false,
    "run": "51095082062",
    "vtest": ""
+  },
+  {
+   "id": "st-261223-1e767",
+   "look": "creative",
+   "title": "How Random Numbers Control Every Purchase \ud83c\udff7\ufe0f",
+   "theme": "money_choice: the first number you hear bends your guess (Tversky and Kahneman, 1974)",
+   "acts": [
+    "act1",
+    "act2",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51368263152",
+   "vtest": ""
+  },
+  {
+   "id": "st-261223-91abf",
+   "look": "creative",
+   "title": "Why You Miss The Obvious Details \ud83e\udd8d",
+   "theme": "a NEW everyday feeling or habit in the same style as our proven Short \"Your Kids Expect Shock\" (1024 views): the same kind of question, but a different feeling, body part or habit; never repeat or reword that title",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51368263152",
+   "vtest": ""
+  },
+  {
+   "id": "st-261223-febcf",
+   "look": "creative",
+   "title": "Why Flaws Create instant Appeal \u2615",
+   "theme": "other_people: the pratfall effect: a small mistake makes a person more liked (Elliot Aronson, 1966)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51368263152",
+   "vtest": ""
   }
  ]
 }

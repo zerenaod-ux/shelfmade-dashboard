@@ -1,0 +1,71 @@
+{
+ "book_id": "st-261223-1e767",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How Random Numbers Control Every Purchase 🏷️",
+ "hook": "You think your choices are logical.",
+ "thumbnail_headline": "RANDOM NUMBERS TRICK",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think your choices are logical. Your brain is actually trapped by the first number it sees. Estimates shifted by about 20 points. Tversky and Kahneman proved that in 1974. They spun a wheel numbered zero to 100. One group saw 10, while another saw 65. The result? High numbers led to much higher guesses. Why do we let a random spin dictate our logic? This anchoring effect happens in car lots and grocery stores too. That's it. When you shop, remember that your mind is rarely logical."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The median estimates of the percentage of African countries in the UN were 25 and 45 for groups that received 10 and 65 as starting points, respectively.",
+   "who": "Amos Tversky and Daniel Kahneman",
+   "year": "1974",
+   "place": "Oregon Research Institute",
+   "paper": "Judgment under Uncertainty: Heuristics and Biases"
+  },
+  {
+   "claim": "Starting values were determined by spinning a wheel of fortune in the presence of the subject, ranging from 0 to 100.",
+   "who": "Amos Tversky and Daniel Kahneman",
+   "year": "1974",
+   "place": "Hebrew University of Jerusalem",
+   "paper": "Judgment under Uncertainty: Heuristics and Biases"
+  }
+ ],
+ "send_line": "Send this to the friend who always buys the sale item.",
+ "source_url": "",
+ "theme": "money_choice: the first number you hear bends your guess (Tversky and Kahneman, 1974)",
+ "exp": "",
+ "lane": "money_choice",
+ "opening": "mistake",
+ "opening_lab": {
+  "written": "You think your choices are logical.",
+  "type": "mistake",
+  "changed": false,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think your choices are logical."
+   },
+   {
+    "type": "moment",
+    "text": "You are looking at your shopping list right now."
+   },
+   {
+    "type": "question",
+    "text": "How do you guess your grocery total so fast?"
+   },
+   {
+    "type": "mistake",
+    "text": "You think your mind is logical when you shop."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1974 your brain was trapped by a wheel."
+   },
+   {
+    "type": "payoff",
+    "text": "Your mind is rarely logical when you shop."
+   }
+  ],
+  "note": "the judge gave no usable scores; the written one stays"
+ },
+ "source_check": "unverified"
+}

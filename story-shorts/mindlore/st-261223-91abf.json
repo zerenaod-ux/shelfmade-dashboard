@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261223-91abf",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why You Miss The Obvious Details 🦍",
+ "hook": "50 percent of people miss things right around them.",
+ "thumbnail_headline": "WHY YOU MISS IT",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "50 percent of people miss things right around them. Your brain actually filters out huge details to keep you focused. About 50 percent of people missed a person dressed as a gorilla walking across a room while counting passes. Daniel Simons and Christopher Chabris discovered that in 1999 at Harvard University. Other studies show the same pattern called inattentional blindness. So why do we miss obvious things? Selective attention forces your mind to ignore background details. The result? You miss what is right there. That's it. Next time you look around, remember you think your eyes see everything."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "About half of observers counting basketball passes failed to notice a person in a gorilla suit walking through the scene due to inattentional blindness.",
+   "who": "Daniel Simons and Christopher Chabris",
+   "year": "1999",
+   "place": "Harvard University",
+   "paper": "Gorillas in our midst: sustained inattentional blindness for dynamic events"
+  },
+  {
+   "claim": "Individual differences in selective attention tasks demonstrate that high visual focus dramatically reduces awareness of unexpected background events.",
+   "who": "Daniel Simons and Christopher Chabris",
+   "year": "1999",
+   "place": "Harvard University",
+   "paper": "Gorillas in our midst: sustained inattentional blindness for dynamic events"
+  }
+ ],
+ "send_line": "Send this to the friend who never notices what's right in front of them.",
+ "source_url": "",
+ "theme": "a NEW everyday feeling or habit in the same style as our proven Short \"Your Kids Expect Shock\" (1024 views): the same kind of question, but a different feeling, body part or habit; never repeat or reword that title",
+ "exp": "",
+ "lane": "you_body",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You think your eyes see everything around you.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think your eyes see everything around you.",
+    "score": 4,
+    "why": "A bit cliché and overly familiar."
+   },
+   {
+    "type": "moment",
+    "text": "Right now your eyes look around but miss things.",
+    "score": 6,
+    "why": "Creates mild immediate self-awareness."
+   },
+   {
+    "type": "question",
+    "text": "What do your eyes miss when you look around?",
+    "score": 3,
+    "why": "Sounds like an unexciting test question."
+   },
+   {
+    "type": "mistake",
+    "text": "You think your eyes see all details around you.",
+    "score": 3,
+    "why": "Too vague and wordy for a fast scroll."
+   },
+   {
+    "type": "surprise",
+    "text": "50 percent of people miss things right around them.",
+    "score": 9,
+    "why": "Specific stat creates instant FOMO and curiosity."
+   },
+   {
+    "type": "payoff",
+    "text": "Your eyes miss obvious things right around you.",
+    "score": 7,
+    "why": "Direct accusation makes me want to prove it wrong."
+   }
+  ],
+  "note": "",
+  "picked": "50 percent of people miss things right around them.",
+  "score": 9,
+  "written_score": 4
+ },
+ "source_check": "unverified"
+}
