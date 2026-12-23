@@ -37,7 +37,7 @@ for k in range(2):
     PAWLS.append((pv, k))
 SEG = tube('rope_out', [(0, 0, 0), (0, 0, 1)], .0055, ROPE)
 HANDLE = group('handle', (0, 0, 0), [cyl('handle_bar', (0, 0, 0), .009, .07, GRIP, rot=(math.radians(90), 0, 0), verts=16, bevel=.003)])
-# 2026-12-22 10:40 PM CT: the tangle was 26 points joined by straight pieces, so it read as a broken mesh (my review of
+# 2026-12-22 10:32 PM CT: the tangle was 26 points joined by straight pieces, so it read as a broken mesh (my review of
 # remake 51184732336: 6 of 10). Now 220 points along smooth loops lying on the deck. Old points:
 # (.11 + .05 * sin(i * .9) + .004 * i, -.06 + .04 * cos(i * 1.3), .045 + .004 * (i % 3)) for i in range(26)
 TANGLE = tube('rope_tangle', [(.16 + .06 * math.sin(u * 2.) * math.cos(u * .31), -.05 + .035 * math.sin(u * 1.3 + .6), .047 + .004 * (1 + math.sin(u * 3.1)))
@@ -46,7 +46,7 @@ HOLE = Vector((.1, -.012, .225))
 
 cam, tgt = film_camera(sc, 9.)
 ORDER = ['engine', 'fail_tangle', 'spring', 'rewind', 'fail_drag', 'pawls', 'free', 'loop']
-# 2026-12-22 10:40 PM CT: the four wide shots moved about 22 percent closer (the machine was small in the tall frame).
+# 2026-12-22 10:32 PM CT: the four wide shots moved about 22 percent closer (the machine was small in the tall frame).
 # Old camera starts: engine (.25, -.6, .35), rewind (.2, -.5, .3), fail_drag (.25, -.55, .32), loop ends (.25, -.6, .35).
 SHOTS = {
     'engine': shot(at, 'engine', (.19, -.45, .29), (.17, -.40, .27), (.07, 0, .15), 36),
@@ -73,7 +73,7 @@ def ext(t):
 
 def update(t):
     for o in (FLY, PU): show(o, pop(t, at('engine', .05)))
-    # 2026-12-22 10:40 PM CT: the cover steps aside in the close-ups (spring; pawls and free). Through it the spring and
+    # 2026-12-22 10:32 PM CT: the cover steps aside in the close-ups (spring; pawls and free). Through it the spring and
     # pawls looked milky. It comes back for the wide shots. Before: the cover stayed on for the whole film.
     away = span(t, at('spring', 0), at('spring', .08)) * (1 - span(t, at('rewind', 0), at('rewind', .08))) \
         + span(t, at('pawls', 0), at('pawls', .08)) * (1 - span(t, at('loop', 0), at('loop', .08)))
