@@ -432,6 +432,7 @@ def apply(script, ask=None, symbols=True):
         except Exception as e:
             log.append('see: no model answer (%s); local rule only' % str(e)[:100])
     used = {}                                    # room -> pictures drawn in it
+    video = set()                                # 2026-12-23 (test build 51070117501 short2: the anchor was drawn in three rooms of one Short): a picture is drawn once per video; a later line naming the same thing gets its next honest picture or its words
     drawn = 0
     for n, (i, j, p, s) in enumerate(rows):
         say = str(s.get('say') or ''); it = s.get('item')
@@ -443,21 +444,21 @@ def apply(script, ask=None, symbols=True):
             it['_locked'] = True; rec['draws'] = 'number ' + str(it.get('text')); lines.append(rec); continue
         pic, word = (None, None)
         if e is not None:
-            pic, word = choose(e, say, room, Q.ABSTRACT)
+            pic, word = choose(e, say, room | video, Q.ABSTRACT)
         elif by != 'model':
-            pic, word = _writer_named(it, say, room)
+            pic, word = _writer_named(it, say, room | video)
         if not pic and symbols:
-            pic, word = _symbol(say, room)
+            pic, word = _symbol(say, room | video)
         if not pic and n == 0:
             pic, word, lab = _opening(script, ans.get('title'), author)
             if pic:
                 _picture(it, pic, word or 'book', lab, thing=('an open book' if pic == 'emoji:📖' else word), key=key_of(e, say, author)); room.add(pic); drawn += 1
-                rec['draws'] = pic + ' (opening: ' + str(lab) + ')'; lines.append(rec); continue
+                video.add(pic); rec['draws'] = pic + ' (opening: ' + str(lab) + ')'; lines.append(rec); continue
         if pic:
             _thing = next((t.get('thing') for t in things_of(e) if _norm(t.get('word')) == word), None)
-            _picture(it, pic, word, thing=_thing or word, key=key_of(e, say, author)); room.add(pic); drawn += 1
+            _picture(it, pic, word, thing=_thing or word, key=key_of(e, say, author)); room.add(pic); video.add(pic); drawn += 1
             if e is not None:   # the line's other honest pictures, for the frame judge: a dropped picture becomes the next one, not words
-                it['_alts'] = [[p_, w_] for p_, w_ in choices(e, say, room - {pic}, Q.ABSTRACT) if p_ != pic]
+                it['_alts'] = [[p_, w_] for p_, w_ in choices(e, say, (room | video) - {pic}, Q.ABSTRACT) if p_ != pic]
             rec['draws'] = pic + ' "' + word + '"'
         else:
             key = key_of(e, say, author)
@@ -572,6 +573,23 @@ def _noun_use(word, say):
     return False
 
 
+def _tacked(old, say, word):
+    """True when the rewrite is the old sentence with an object stuck on its end. Test build 51070117501, 2026-12-23:
+    "Treat every single person with deep respect and care." came back as "Treat every single person with deep respect
+    using a shovel." It passed every check and was SPOKEN. A rewrite must rebuild the sentence around the object."""
+    a = [_norm(x) for x in re.findall(r"[A-Za-z’']+", str(old or ''))]
+    b = [_norm(x) for x in re.findall(r"[A-Za-z’']+", str(say or ''))]
+    k = 0
+    while k < min(len(a), len(b)) and a[k] == b[k]: k += 1
+    return bool(a and k >= max(4, round(0.6 * len(a))) and word in b[-3:])
+
+
+SENSE_SYSTEM = ('You check rewritten sentences of a short whiteboard video before a voice reads them aloud. For each sentence decide: would an '
+                'ordinary listener hear it as a natural, sensible sentence, and is the named object a fitting everyday picture of the idea '
+                '(a cup with a hole for craving: yes; "treat people with respect using a shovel": no, the object has nothing to do with it)? '
+                'Be strict: when in doubt answer false. Answer with JSON only: {"lines":[{"i":<sentence number>,"ok":true or false}]}')
+
+
 def _is_picture(it):
     return isinstance(it, dict) and not it.get('_plain')
 
@@ -616,24 +634,63 @@ def repair(script, ask=None, seed=''):
         rep['refused'].append('no answer: ' + str(e)[:80]); return script
     Q = _Q()
     taken = set(used_pics)
-    for n in want:
-        e = new.get(n + 1); i, j, p, s = rows[n]
-        old = str(s.get('say') or '')
-        if not e: rep['refused'].append('%d: no rewrite' % (n + 1)); continue
+
+    def check(n, e):
+        """(say, word, pic, name) when the rewrite passes every local check, else the reason as a string."""
+        old = str(rows[n][3].get('say') or '')
         say, word = ' '.join(str(e.get('say') or '').split()), _norm(e.get('word'))
         nw = len(re.findall(r"[A-Za-z’'-]+", say))
-        why = None
-        if not (6 <= nw <= 14): why = 'length %d words' % nw
-        elif re.search(r'\d', say) or '?' in say: why = 'a number or a question'
-        elif not word or not _in_line(word, say): why = 'the object word is not in the sentence'
-        elif word in Q.ABSTRACT or _verby(word, say) or not _noun_use(word, say): why = 'the word is used as a verb or names an idea'
-        else:
-            pic, name = lookup(word)
-            if not pic or not drawable(pic): why = 'no picture for "%s"' % word
-            elif _norm(name) in AMBIG or word in AMBIG: why = '"%s" has two meanings' % word
-            elif pic in taken: why = 'picture already used in this video'
-        if why:
-            rep['refused'].append('%d: %s' % (n + 1, why)); continue
+        if not (6 <= nw <= 14): return 'length %d words' % nw
+        if re.search(r'\d', say) or '?' in say: return 'a number or a question'
+        if not word or not _in_line(word, say): return 'the object word is not in the sentence'
+        if word in Q.ABSTRACT or _verby(word, say) or not _noun_use(word, say): return 'the word is used as a verb or names an idea'
+        if _tacked(old, say, word): return 'the object was stuck on the end of the old sentence'
+        pic, name = lookup(word)
+        if not pic or not drawable(pic): return 'no picture for "%s"' % word
+        if _norm(name) in AMBIG or word in AMBIG: return '"%s" has two meanings' % word
+        if pic in taken: return 'picture already used in this video'
+        return say, word, pic, name
+
+    # 2026-12-23: round one, then ONE more ask for the lines whose rewrite was refused, with the reason (build 51070117501:
+    # 5 of 7 rewrites used words outside the list and the room stayed at 0 pictures).
+    good, why1 = {}, {}
+    for n in want:
+        e = new.get(n + 1)
+        r = check(n, e) if e else 'no rewrite'
+        if isinstance(r, tuple) and r[2] not in {g[2] for g in good.values()}: good[n] = r
+        else: why1[n] = r if isinstance(r, str) else 'picture already used in this video'
+    if why1:
+        try:
+            left = [m for m in names if m not in {g[1] for g in good.values()}]
+            user2 = (user.split('\n\nRewrite ONLY')[0] + '\n\nRewrite ONLY these sentence numbers again. Your first try was refused:\n'
+                     + '\n'.join('%d: %s' % (n + 1, w) for n, w in sorted(why1.items()))
+                     + '\nUse ONLY a word from this list, exactly as written, and build the whole sentence around it: ' + ', '.join(left))
+            got2 = ask(REWRITE_SYSTEM, user2)
+            for e in (got2 or {}).get('lines', []):
+                if not (isinstance(e, dict) and str(e.get('i', '')).isdigit()): continue
+                n = int(e['i']) - 1
+                if n not in why1: continue
+                r = check(n, e)
+                if isinstance(r, tuple) and r[2] not in {g[2] for g in good.values()}:
+                    good[n] = r; why1.pop(n)
+                elif isinstance(r, str): why1[n] = r + ' (second try)'
+        except Exception as e:
+            rep.setdefault('log', []).append('second try: no answer (%s)' % str(e)[:60])
+    for n, w in sorted(why1.items()): rep['refused'].append('%d: %s' % (n + 1, w))
+    # the sense check: a second pair of eyes that can only REFUSE. No answer = no rewrite is used (the lines stay as written).
+    if good:
+        try:
+            ans = ask(SENSE_SYSTEM, '\n'.join('%d. %s  (object: %s)' % (n + 1, g[0], g[1]) for n, g in sorted(good.items())))
+            okd = {int(e['i']) - 1 for e in (ans or {}).get('lines', []) if isinstance(e, dict) and str(e.get('i', '')).isdigit() and e.get('ok') is True}
+        except Exception as e:
+            okd = set(); rep.setdefault('log', []).append('sense check: no answer (%s); no rewrite used' % str(e)[:60])
+        for n in sorted(set(good) - okd):
+            rep['refused'].append('%d: the sense check said no: "%s"' % (n + 1, good[n][0][:70])); good.pop(n)
+    for n in want:
+        if n not in good: continue
+        i, j, p, s = rows[n]
+        old = str(s.get('say') or '')
+        say, word, pic, name = good[n]
         if say[-1:] not in '.!': say += '.'
         s['say_before_pictures'] = old
         s['say'] = say

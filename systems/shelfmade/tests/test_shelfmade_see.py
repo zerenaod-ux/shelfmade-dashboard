@@ -218,7 +218,9 @@ def test_replay_of_the_14_round3_shorts_draws_no_wrong_picture():
     answers = json.loads(f.read_text())['answers']
     tot, _ = sm_see_replay.run('recorded', answers=answers, show=False)
     assert tot['WRONG'] == 0 and tot['note'] == 0, tot
-    assert tot['right'] + tot['book'] >= 78, tot                               # and it still draws: not a board of words only
+    # 2026-12-23: a picture is now drawn once per video, so 7 repeats of a thing already drawn (an anchor in three rooms,
+    # test build 51070117501) became words: 70 right + 5 books on the recorded answers, was 77 + 5 (counted this day).
+    assert tot['right'] + tot['book'] >= 75, tot                               # and it still draws: not a board of words only
 
 
 def test_replay_without_any_model_draws_no_wrong_picture():
@@ -260,9 +262,9 @@ def test_a_room_under_its_floor_gets_its_words_lines_rewritten_around_a_drawable
     assert sum(1 for it in items(s) if not it.get('_plain')) == 1            # only the opening book
     asked = {}
     def writer(system, user):
-        asked['user'] = user
-        return {'lines': [{'i': 2, 'say': 'Picture a single candle burning in a quiet room.', 'word': 'candle'},
-                          {'i': 3, 'say': 'A sudden warmth reaches you like an open window.', 'word': 'window'}]}
+        asked.setdefault('user', user)        # the first call is the rewrite; a later one is the sense check
+        return {'lines': [{'i': 2, 'say': 'Picture a single candle burning in a quiet room.', 'word': 'candle', 'ok': True},
+                          {'i': 3, 'say': 'A sudden warmth reaches you like an open window.', 'word': 'window', 'ok': True}]}
     s = see.repair(s, writer, seed='t')
     it = items(s)
     assert it[1]['name'] == 'emoji:🕯️' and it[1]['label'] == 'Candle' and it[2]['name'] == 'emoji:🪟'
@@ -290,8 +292,8 @@ def test_the_hook_and_the_last_line_are_never_rewritten_and_a_bad_rewrite_change
 
 def test_a_picture_already_in_the_video_is_not_used_twice_by_a_rewrite_and_no_writer_means_no_change():
     s = _james()
-    s = see.repair(s, lambda a, b: {'lines': [{'i': 2, 'say': 'Picture one candle burning in a quiet room tonight.', 'word': 'candle'},
-                                              {'i': 3, 'say': 'Another candle warms your cold hands right now.', 'word': 'candle'}]}, seed='t')
+    s = see.repair(s, lambda a, b: {'lines': [{'i': 2, 'say': 'Picture one candle burning in a quiet room tonight.', 'word': 'candle', 'ok': True},
+                                              {'i': 3, 'say': 'Another candle warms your cold hands right now.', 'word': 'candle', 'ok': True}]}, seed='t')
     cov = s['quality']['pictures']['coverage']
     assert len(cov['rewritten']) == 1 and 'already used' in cov['refused'][0]
     s2 = _james(); before = json.dumps(s2['panels'])
@@ -314,3 +316,50 @@ def test_words_never_repeat_a_thing_already_drawn_in_the_room():
     s = see.apply(s, model([('wheel', 'wheel', 'object', 'squeaky wheel'), ('wheel', 'wheel', 'object', 'metal wheel')]))
     a, b = items(s)
     assert a['kind'] == 'icon' and b.get('_plain') and 'wheel' not in b['text'].lower() and b['text'].strip()
+
+
+def test_an_object_stuck_on_the_end_of_the_old_sentence_is_refused_and_the_sense_check_can_only_refuse():
+    # test build 51070117501 (2026-12-22): "Treat every single person with deep respect using a shovel." was spoken.
+    assert see._tacked('Treat every single person with deep respect and care.', 'Treat every single person with deep respect using a shovel.', 'shovel')
+    assert not see._tacked('Would you want someone treating you with harsh disrespect?', 'Harsh disrespect is a heavy anchor pulling you right down.', 'anchor')
+    s = _james(); before = [x['say'] for x in s['panels'][0]['sentences']]
+    stuck = before[1].rstrip('.') + ' with a candle.'
+    got = see.repair(s, lambda a, b: {'lines': [{'i': 2, 'say': stuck, 'word': 'candle', 'ok': True}]}, seed='t')
+    assert [x['say'] for x in got['panels'][0]['sentences']] == before
+    assert any('stuck on the end' in r for r in got['quality']['pictures']['coverage']['refused'])
+    # the sense check says no, or does not answer: the line stays exactly as written
+    for judge in ({'lines': [{'i': 2, 'ok': False}]}, {'lines': []}, None):
+        s = _james()
+        def writer(system, user, judge=judge):
+            if system == see.SENSE_SYSTEM:
+                if judge is None: raise RuntimeError('429')
+                return judge
+            return {'lines': [{'i': 2, 'say': 'Picture a single candle burning in a quiet room.', 'word': 'candle'}]}
+        got = see.repair(s, writer, seed='t')
+        assert [x['say'] for x in got['panels'][0]['sentences']] == before, judge
+        assert got['quality']['pictures']['coverage']['rewritten'] == []
+
+
+def test_a_refused_rewrite_gets_one_more_try_with_the_reason():
+    s = _james(); calls = []
+    def writer(system, user):
+        calls.append(user)
+        if system == see.SENSE_SYSTEM: return {'lines': [{'i': 2, 'ok': True}, {'i': 3, 'ok': True}]}
+        if 'first try was refused' in user:
+            return {'lines': [{'i': 3, 'say': 'A sudden warmth reaches you like an open window.', 'word': 'window'}]}
+        return {'lines': [{'i': 2, 'say': 'Picture a single candle burning in a quiet room.', 'word': 'candle'},
+                          {'i': 3, 'say': 'Sit in a room and hammer out what you feel today.', 'word': 'hammer'}]}
+    got = see.repair(s, writer, seed='t')
+    cov = got['quality']['pictures']['coverage']
+    assert len(cov['rewritten']) == 2 and cov['refused'] == [] and len(calls) == 3
+    assert '3: the word is used as a verb' in calls[1]
+
+
+def test_a_picture_is_drawn_once_in_a_video_the_second_time_the_line_shows_words():
+    s = {'title': 'T', 'panels': [{'title': 'A', 'sentences': [{'say': 'He wrote it in a small book.', 'item': {}}, {'say': 'Craving is a heavy anchor on your day.', 'item': {}}]},
+                                  {'title': 'B', 'sentences': [{'say': 'You drop the heavy anchor at last.', 'item': {}}, {'say': 'Sit on a soft sofa tonight.', 'item': {}}]}]}
+    ans = {'lines': [{'i': 1, 'thing': 'book', 'word': 'book', 'kind': 'object'}, {'i': 2, 'thing': 'anchor', 'word': 'anchor', 'kind': 'object'},
+                     {'i': 3, 'thing': 'anchor', 'word': 'anchor', 'kind': 'object'}, {'i': 4, 'thing': 'sofa', 'word': 'sofa', 'kind': 'object'}]}
+    got = see.apply(s, lambda a, b: ans)
+    it = [x['item'] for p in got['panels'] for x in p['sentences']]
+    assert it[1].get('name') == 'emoji:⚓' and it[2].get('_plain') and it[3].get('name') == 'emoji:🛋️'
