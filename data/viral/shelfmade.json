@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "Hook uses a bold, age\u2011or audience\u2011specific promise",
-  "Title includes a number, emoji or caps word for eye\u2011catch",
-  "First 3\u202fseconds promise a concrete, actionable lesson",
-  "Emotion taps into fear of loss or desire for peace",
-  "Length under 60\u202fs keeps retention high"
+  "High breakout hits use ultra-short (<15s) single-quote clips with provocative commentary on human relationships.",
+  "Mid-length (60-150s) structured listicles focusing on self-defense, boundaries, and personal privacy drive high view counts.",
+  "Direct address titles featuring 'You' combined with strict life rules trigger strong viewer engagement.",
+  "Attributing philosophical concepts to modern recognizable names or specific classic authors boosts click-through.",
+  "Themes framing silence and restraint as strength resonate heavily with target audiences."
  ],
  "title_formulas": [
-  "[Number]\u202f[Powerful Verb]\u202f[Topic]\u202ffor\u202f[Audience]\u202f#hashtag",
-  "[Emoji]\u202f[All\u2011CAPS]\u202f[Short Promise]\u202f\u2014\u202f[Public\u2011Domain Source]",
-  "[Question]?\u202f[Quick Benefit]\u202fin\u202f[Seconds]\u202f#tag"
+  "[Number] Rules From [Classic Author] That Will Protect Your [Valuable Asset]",
+  "Never Let Anyone [Action] In Your [Location/Life]",
+  "The [Classic Book Title] Quote That Changes How You Handle [Negative Emotion]"
  ],
  "opening_3s": [
-  "State a startling fact or myth and flip it",
-  "Ask a direct \u201cWhat if you could\u2026?\u201d question",
-  "Show a vivid one\u2011sentence scenario that the viewer will recognize"
+  "A direct statement warning about protecting your inner peace or home boundaries.",
+  "A sharp, contrasting claim about why staying silent shows more power than arguing.",
+  "Displaying a single numbered rule on screen while stating a harsh truth about human nature."
  ],
  "comment_themes": [
-  "Viewers thank you for uplifting, faith\u2011based encouragement",
-  "Requests for more step\u2011by\u2011step guidance or deeper explanation",
-  "Appreciation of concise, timeless wisdom",
-  "Sharing personal age\u2011related experiences that echo the video"
+  "Viewers sharing personal painful experiences after failing to set boundaries earlier in life.",
+  "Requests for viewers to list or clarify missing rules mentioned in the video.",
+  "Audiences connecting public-domain philosophical concepts to their personal religious faith or upbringing.",
+  "Debating whether specific character traits apply equally across genders and relationships."
  ],
  "avoid": [
-  "Medical or financial guarantees",
-  "Any copyrighted text or modern creator quotes",
-  "Over\u2011generalized \u201cstop doing X\u201d claims without evidence"
+  "Quoting modern non-public-domain authors or unverified medical/financial advice.",
+  "Vague summaries that fail to deliver a clear, actionable list of takeaways.",
+  "Creating videos without text overlays for core takeaways, leaving viewers confused about missing points."
  ],
  "try_next": [
-  "\"5 Stoic Practices That Keep You Strong After 70\" \u2013 use Marcus Aurelius excerpts",
-  "\"How Epictetus Shows You to Guard Your Time in 45\u202fs\" \u2013 quick actionable tip",
-  "\"The One Ancient Habit That Blocks Toxic People From Your Life\" \u2013 public\u2011domain proverb with modern hook"
+  "A 60-second breakdown of Seneca's rules on protecting your personal time, framed around setting boundaries with acquaintances.",
+  "A 12-second dramatic visual featuring a single brutal Marcus Aurelius quote on handling insult with complete silence.",
+  "A 90-second listicle covering 4 lessons from Epictetus on what to keep secret from your peers to maintain inner stability."
  ],
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "n_hits": 30,
  "shares": {
-  "question title": 3,
-  "speaks to \"you\"": 43,
-  "number in title": 47,
-  "has emoji": 20,
+  "question title": 10,
+  "speaks to \"you\"": 40,
+  "number in title": 40,
+  "has emoji": 13,
   "ALL-CAPS word": 10,
   "title <= 6 words": 10,
-  "video <= 30s": 27,
+  "video <= 30s": 37,
   "video 30-60s": 10,
-  "video > 60s": 63
+  "video > 60s": 53
  },
- "median_hit_views": 178248
+ "median_hit_views": 209290
 }

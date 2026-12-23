@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "Hook uses a relatable \u201cwhat if\u201d or \u201cwhen you\u201d scenario that taps into common insecurities",
-  "Title mixes emojis, a number or short phrase, and a psychology keyword for instant clickbait",
-  "First 3 seconds deliver a bold promise or punchline that teases the payoff (e.g., \u201cYou\u2019ll never trust your friend again\u201d)",
-  "Emotion swings between surprise/irritation and relief/comic relief, keeping viewers hooked",
-  "Videos stay under 30 seconds, fast\u2011paced with rapid dialogue and visual gag to match short\u2011form attention span"
+  "Ultra-short (under 30s) relatable scenarios focused on everyday social anxiety or overthinking.",
+  "Framing psychological concepts through humorously exaggerated, extreme, or absurd real-world advice.",
+  "High-relatability character dynamics highlighting classic personality opposites (e.g., Introvert vs. Extrovert).",
+  "Translating complex psychological jargon (like codependency or workplace burnout) into plain, funny metaphors.",
+  "Identity-labeling titles and hooks that encourage viewers to self-identify (e.g., 'Introverts & Overthinkers')."
  ],
  "title_formulas": [
-  "When ___ + ___ Happens: ___ in ___ Seconds",
-  "How ___ Makes You ___ (Psychology Hack)",
-  "___? ___ Explained by Leo & Mia #shorts"
+  "When You Try To Fix [Psychological Trait/Problem] #Shorts",
+  "The [Adjective] Way To Handle [Awkward Social Situation]",
+  "Why [Personality Type] Always Does [Relatable Behavior]"
  ],
  "opening_3s": [
-  "Leo shouts a shocking \u201cDid you just ___?\u201d while Mia rolls her eyes and mimics the feeling",
-  "Mia opens with a quick, exaggerated facial expression of panic and asks \u201cEver wonder why ___?\u201d and Leo instantly answers with a funny analogy",
-  "Leo and Mia burst onto screen holding opposite signs that read \u201cFriend\u201d vs \u201cCrush\u201d and ask the viewer which side they\u2019re on"
+  "Mia delivers absurdly unhelpful advice to a minor problem while Leo reacts in utter disbelief.",
+  "Leo freezes mid-sentence as a giant inner-voice countdown illustrates classic overthinking.",
+  "Mia calls out a sneaky everyday behavior, directly confronting Leo (and the audience) with a hilarious callout."
  ],
  "comment_themes": [
-  "Viewers love hyper\u2011relatable everyday situations",
-  "They request more concrete tips or \u201chow\u2011to\u201d takeaways",
-  "Funny exaggerations and meme\u2011style reactions get the most laughs",
-  "Requests for deeper dives into specific mental\u2011health concepts (e.g., codependency, overthinking)"
+  "Viewers feeling deeply seen by relatable depictions of overthinking, introversion, and social anxiety.",
+  "Appreciation for comedic exaggerations of advice that border on absurd survival strategies.",
+  "Requests for specific psychological topic breakdowns (e.g., family dynamics, boundary-setting, workplace exhaustion).",
+  "Relief and satisfaction when awkward or painful relationship dynamics are validated with humor."
  ],
  "avoid": [
-  "Copying other creators' characters, catchphrases, or visual motifs",
-  "Using copyrighted music or sound effects",
-  "Repeating exact phrasing from popular titles"
+  "Overly dry, textbook-style lectures without a comedic friend-dynamic context.",
+  "Generic motivational quotes that lack actionable, relatable skit scenarios.",
+  "Videos over 60 seconds that drag out a single joke without visual or narrative escalation."
  ],
  "try_next": [
-  "Leo and Mia debate the psychology of \u201cghosting\u201d with a 20\u2011second role\u2011play and a surprise twist ending",
-  "Mia explains the \u201cspotlight effect\u201d while Leo acts out a ridiculous \u201cpublic embarrassment\u201d scenario",
-  "A rapid \u201c3 signs you\u2019re a people\u2011pleaser\u201d skit where Leo and Mia swap exaggerated habits in under 25 seconds"
+  "Leo tries to use basic psychology tricks to get out of doing chores, but Mia sees right through it and uses a counter-technique.",
+  "Mia experiences an extreme overthinking loop over a single unpunctuated text message from Leo, mapping out absurd worst-case scenarios.",
+  "Leo and Mia demonstrate the difference between healthy boundaries and total social withdrawal using absurd props."
  ],
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "n_hits": 30,
  "shares": {
   "question title": 7,
-  "speaks to \"you\"": 20,
-  "number in title": 20,
+  "speaks to \"you\"": 27,
+  "number in title": 30,
   "has emoji": 63,
-  "ALL-CAPS word": 7,
-  "title <= 6 words": 10,
-  "video <= 30s": 70,
-  "video 30-60s": 13,
-  "video > 60s": 17
+  "ALL-CAPS word": 3,
+  "title <= 6 words": 17,
+  "video <= 30s": 60,
+  "video 30-60s": 20,
+  "video > 60s": 20
  },
- "median_hit_views": 37259
+ "median_hit_views": 86473
 }
