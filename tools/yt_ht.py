@@ -252,8 +252,12 @@ def schedule(access, state, now):
             if t > now + datetime.timedelta(minutes=30) and z not in taken: free.append(z)
     vids = {v['tag']: v for v in json.loads(Path('ce/data/scenes/videos.json').read_text())}
     print('waiting', len(waiting), '| booked ahead', ahead)
+    # 2026-12-22: garage door and differential were approved but held on EVERY run by their titles (9 words; same first 3 words as a booked
+    # one) and nobody was told. A corrected title in openings.json is used for the booking.
+    try: _titles = {t: p.get('title') for t, p in json.loads(Path('data/howitticks/openings.json').read_text()).items()}
+    except (OSError, ValueError): _titles = {}
     for item in waiting[:max(0, AHEAD - ahead)]:
-        title = item.get('title') or ''
+        title = _titles.get(item['tag']) or item.get('title') or ''
         if not P.title_ok(title) and P.title_ok(P.repair_title(title)): title = P.repair_title(title)
         if not P.title_ok(title): print('SKIPPED title rule:', title); continue
         if not free: break
