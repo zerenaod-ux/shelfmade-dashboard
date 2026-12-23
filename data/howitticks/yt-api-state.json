@@ -221,11 +221,30 @@
    "opening": "fixed"
   },
   "ce-20261216-1075-pullstarter": {
-   "video": "zlXXfOiXVUg",
+   "video": "xuzqdAhtTKE",
    "due": "2026-12-27T18:30:00.000Z",
    "title": "Why a Mower Cord Always Snaps Back \u2699",
    "by": "youtube-api",
-   "voice": "andrew"
+   "voice": "andrew",
+   "swapped_from": "zlXXfOiXVUg",
+   "sound": "loud",
+   "opening": "fixed"
+  },
+  "ce-20261216-1070-differential": {
+   "video": "B1SshDNza7g",
+   "due": "2026-12-27T22:30:00.000Z",
+   "title": "How Car Wheels Turn at Different Speeds \u2699",
+   "by": "youtube-api",
+   "voice": "andrew",
+   "opening": "fixed"
+  },
+  "ce-20261216-1055-garagedoor": {
+   "video": "OuDPFHpaLbE",
+   "due": "2026-12-28T18:30:00.000Z",
+   "title": "How a Spring Lifts Your Garage Door \u2699",
+   "by": "youtube-api",
+   "voice": "andrew",
+   "opening": "fixed"
   }
  },
  "parked": {
@@ -454,6 +473,14 @@
    "title": "Why a Spinning Top Refuses to Fall \u2699",
    "was_due": "2026-12-26T22:30:00.000Z",
    "why": "replaced by LTe9shyb5P4 (same film, clear opening)",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "parked_by": "api"
+  },
+  "ce-20261216-1075-pullstarter@zlXXfOiXVUg": {
+   "tag": "ce-20261216-1075-pullstarter",
+   "title": "Why a Mower Cord Always Snaps Back \u2699",
+   "was_due": "2026-12-27T18:30:00.000Z",
+   "why": "replaced by xuzqdAhtTKE (same film, clear opening)",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "parked_by": "api"
   }
