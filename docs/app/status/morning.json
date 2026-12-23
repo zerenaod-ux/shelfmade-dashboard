@@ -1,16 +1,16 @@
 {
- "at": "2026-12-23 06:49 CT",
+ "at": "2026-12-23 11:38 CT",
  "day": "2026-12-23",
  "ok": false,
- "restarted": 1,
- "posts_today": 19,
+ "restarted": 0,
+ "posts_today": 21,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-23T12:49:12Z",
+   "at": "2026-12-23T17:38:34Z",
    "runs": 500,
-   "workflows": 62,
+   "workflows": 63,
    "failed": [
     {
      "workflow": ".github/workflows/yt-doodles-shorts.yml",
@@ -26,60 +26,47 @@
   {
    "repo": "content-engine",
    "label": "How It Ticks, review app",
-   "at": "2026-12-22T17:39:40Z",
-   "runs": 69,
-   "workflows": 15,
-   "failed": [
-    {
-     "workflow": "ce-full-videos-to-review",
-     "when": "2026-12-21 21:48 UTC",
-     "note": "restarted"
-    }
-   ],
+   "at": "2026-12-23T17:31:32Z",
+   "runs": 50,
+   "workflows": 12,
+   "failed": [],
    "stuck": [],
-   "restarted": [
-    "ce-full-videos-to-review"
-   ],
+   "restarted": [],
    "posts_today": 4,
-   "ok": false,
-   "stale": true
+   "ok": true
   },
   {
    "repo": "geary-town",
    "label": "Geary Town",
-   "at": "2026-12-22T17:40:48Z",
-   "runs": 31,
-   "workflows": 7,
+   "at": "2026-12-23T17:34:24Z",
+   "runs": 27,
+   "workflows": 6,
    "failed": [],
    "stuck": [],
    "restarted": [],
-   "posts_today": 1,
-   "ok": false,
+   "posts_today": 3,
+   "ok": true,
    "booked": [
-    "2026-12-23T13:30:00.000Z",
-    "2026-12-23T17:30:00.000Z",
     "2026-12-23T21:40:00.000Z",
     "2026-12-24T17:30:00.000Z",
     "2026-12-25T13:30:00.000Z",
     "2026-12-25T17:30:00.000Z",
     "2026-12-25T21:40:00.000Z",
     "2026-12-26T17:30:00.000Z"
-   ],
-   "stale": true
+   ]
   },
   {
    "repo": "Eri-Doodles",
    "label": "Eri-Doodles",
-   "at": "2026-12-22T17:39:25Z",
-   "runs": 5,
+   "at": "2026-12-23T17:31:43Z",
+   "runs": 6,
    "workflows": 2,
    "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 0,
-   "ok": false,
-   "booked": [],
-   "stale": true
+   "ok": true,
+   "booked": []
   }
  ]
 }
