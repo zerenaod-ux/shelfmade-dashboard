@@ -38,7 +38,12 @@ def build(root, now=None):
             p.update({'by': by, 'slot': rec.get('due'), 'remote': rec.get('video') or rec.get('remote'),
                       'state': 'public' if due and due <= now else 'booked'})
         for k, v in api.get('parked', {}).items():
-            if k.split('@')[0] == it['id']: p['state'] = 'parked'; p['why'] = v.get('why')
+            # 2026-12-23 4:14 AM CT: a parked record 'tag@oldVideo' is the OLD upload of a replaced booking (REMAKE, REPLACE,
+            # SWAP). The post is parked only when nothing is booked for it now. Before, any parked record marked the
+            # post parked, so the replaced spider Short (gh749, Dec 24 9 PM CT, live on YouTube) was counted as missing
+            # and the status job sent a false "Doodles rule broken" phone alert at 09:54 UTC Dec 23.
+            if k.split('@')[0] == it['id'] and not (a and a.get('video') and a.get('video') != k.split('@')[-1]):
+                p['state'] = 'parked'; p['why'] = v.get('why')
         c['publish'][plat] = p
     # LEARN (road plan 1b point 3, 2026-12-20): the YouTube numbers go ON the card, so Ideas and Script can read results
     # from one place. Metric, named: avgPercent = YouTube "average percentage viewed", views, engagedPct; read from
