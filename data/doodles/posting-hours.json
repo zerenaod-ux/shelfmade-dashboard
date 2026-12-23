@@ -7,8 +7,8 @@
    "median": 7
   },
   "12": {
-   "n": 37,
-   "median": 4
+   "n": 38,
+   "median": 4.0
   },
   "13": {
    "n": 1,
@@ -46,8 +46,8 @@
  "slots": [
   {
    "slot": "12:00",
-   "slot_median": 4,
-   "slot_n": 37,
+   "slot_median": 4.0,
+   "slot_n": 38,
    "stronger_hours": [],
    "say": "keep"
   },
