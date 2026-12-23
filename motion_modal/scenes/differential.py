@@ -45,6 +45,8 @@ SM = dots('smoke', 18, SMOKE, 1., 10)
 
 cam, tgt = film_camera(sc, 12.)
 ORDER = ['axle', 'turn', 'fail_skid', 'split', 'fail_free', 'spider', 'diff', 'loop']
+# NOT PASSED (look check 51325670013, read 6:26 AM CT Dec 23): from this angle the studio wall's edge shows at the left and the
+# diff and loop shots still cut a wheel. Do not full-render this film until studio-private FUTURE-PLAN.md item 2.9 is built.
 # 2026-12-23 5:53 AM CT, after look check 51319564215: seen from the front the 1.7 m axle is wider than the tall frame, so
 # the right wheel was cut in the axle, diff and loop shots (and the 12 percent closer wide shots of 2026-12-22 made it
 # worse). These three shots now look along the axle from a three-quarter angle, so both wheels fit and the machine is
