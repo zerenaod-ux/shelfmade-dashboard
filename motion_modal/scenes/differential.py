@@ -46,7 +46,8 @@ SM = dots('smoke', 18, SMOKE, 1., 10)
 cam, tgt = film_camera(sc, 12.)
 ORDER = ['axle', 'turn', 'fail_skid', 'split', 'fail_free', 'spider', 'diff', 'loop']
 SHOTS = {
-    'axle': shot(at, 'axle', (.9, -2.6, 1.4), (.8, -2.3, 1.25), (0, 0, .3), 24),
+    # 2026-12-23: the opening shot starts about 20 percent closer (the car axle was small in the tall frame). Before: (.9, -2.6, 1.4) to (.8, -2.3, 1.25).
+    'axle': shot(at, 'axle', (.72, -2.1, 1.15), (.65, -1.9, 1.05), (0, 0, .3), 24),
     'turn': shot(at, 'turn', (.6, -2.6, 3.4), (.5, -2.4, 3.2), (-.4, .9, 0), 26),
     'fail_skid': shot(at, 'fail_skid', (-1.6, -1.3, .7), (-1.5, -1.2, .65), (-.85, 0, .2), 34),
     'split': shot(at, 'split', (.35, -.9, .7), (.3, -.8, .65), (0, 0, Z), 36),
@@ -69,11 +70,14 @@ def spins(t):
 
 
 def update(t):
-    for w in WH: show(w, pop(t, at('axle', .1)))
-    show(SOLID, pop(t, at('axle', .25)) * (1 - span(t, at('split', 0), at('split', .1))))
+    # 2026-12-23 5:20 AM CT: the 10 s opening beat had an empty floor for 1.2 s and only two wheels until 2.75 s (my review
+    # of render 51060404526: weak opening). The parts still build from zero, but sooner: wheels at once, the axle at
+    # 0.6 s, the drive at 2 s. Before: wheels at .1 of the beat, axle at .25, pin and drive at .4.
+    for w in WH: show(w, pop(t, at('axle', 0)))
+    show(SOLID, pop(t, at('axle', .06)) * (1 - span(t, at('split', 0), at('split', .1))))
     split = span(t, at('split', .1), at('split', .4))
     for h, s in zip(HALVES, (1, -1)): show(h, pop(t, at('split', .1)))
-    for o in (PIN, DRIVE): show(o, pop(t, at('axle', .4)))
+    for o in (PIN, DRIVE): show(o, pop(t, at('axle', .2)))
     show(CARRIER, pop(t, at('spider', .15)))
     for o in ARCS: o.hide_render = not (at('turn', .1) < t < at('fail_skid', 1))
     for o in ARCS: o.data.bevel_factor_end = span(t, at('turn', .1), at('turn', .6))
