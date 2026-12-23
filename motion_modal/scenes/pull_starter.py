@@ -37,20 +37,26 @@ for k in range(2):
     PAWLS.append((pv, k))
 SEG = tube('rope_out', [(0, 0, 0), (0, 0, 1)], .0055, ROPE)
 HANDLE = group('handle', (0, 0, 0), [cyl('handle_bar', (0, 0, 0), .009, .07, GRIP, rot=(math.radians(90), 0, 0), verts=16, bevel=.003)])
-TANGLE = tube('rope_tangle', [(.11 + .05 * math.sin(i * .9) + .004 * i, -.06 + .04 * math.cos(i * 1.3), .045 + .004 * (i % 3)) for i in range(26)], .0055, ROPE)
+# 2026-12-22 10:40 PM CT: the tangle was 26 points joined by straight pieces, so it read as a broken mesh (my review of
+# remake 51184732336: 6 of 10). Now 220 points along smooth loops lying on the deck. Old points:
+# (.11 + .05 * sin(i * .9) + .004 * i, -.06 + .04 * cos(i * 1.3), .045 + .004 * (i % 3)) for i in range(26)
+TANGLE = tube('rope_tangle', [(.16 + .06 * math.sin(u * 2.) * math.cos(u * .31), -.05 + .035 * math.sin(u * 1.3 + .6), .047 + .004 * (1 + math.sin(u * 3.1)))
+                              for u in (i * .065 for i in range(220))], .0055, ROPE)
 HOLE = Vector((.1, -.012, .225))
 
 cam, tgt = film_camera(sc, 9.)
 ORDER = ['engine', 'fail_tangle', 'spring', 'rewind', 'fail_drag', 'pawls', 'free', 'loop']
+# 2026-12-22 10:40 PM CT: the four wide shots moved about 22 percent closer (the machine was small in the tall frame).
+# Old camera starts: engine (.25, -.6, .35), rewind (.2, -.5, .3), fail_drag (.25, -.55, .32), loop ends (.25, -.6, .35).
 SHOTS = {
-    'engine': shot(at, 'engine', (.25, -.6, .35), (.22, -.52, .32), (.09, 0, .15), 36),
+    'engine': shot(at, 'engine', (.19, -.45, .29), (.17, -.40, .27), (.07, 0, .15), 36),
     'fail_tangle': shot(at, 'fail_tangle', (.25, -.45, .3), (.24, -.42, .28), (.15, -.04, .08), 40),
     'spring': shot(at, 'spring', (.02, -.28, .18), (.02, -.25, .175), (0, 0, .16), 48),
-    'rewind': shot(at, 'rewind', (.2, -.5, .3), (.18, -.46, .28), (.12, 0, .17), 40),
-    'fail_drag': shot(at, 'fail_drag', (.25, -.55, .32), (.22, -.5, .3), (.09, 0, .16), 36),
+    'rewind': shot(at, 'rewind', (.17, -.42, .27), (.155, -.39, .255), (.10, 0, .17), 40),
+    'fail_drag': shot(at, 'fail_drag', (.20, -.45, .28), (.18, -.41, .265), (.08, 0, .16), 36),
     'pawls': shot(at, 'pawls', (.03, -.26, .2), (.025, -.24, .19), (0, 0, .16), 50),
     'free': shot(at, 'free', (.08, -.34, .24), (.07, -.31, .22), (.02, 0, .16), 45),
-    'loop': shot(at, 'loop', (.22, -.52, .32), (.25, -.6, .35), (.09, 0, .15), 36),
+    'loop': shot(at, 'loop', (.17, -.40, .27), (.19, -.45, .29), (.07, 0, .15), 36),
 }
 PLAN = beat_plan(at, ORDER, END)
 
@@ -66,7 +72,12 @@ def ext(t):
 
 
 def update(t):
-    for o in (FLY, COV, PU): show(o, pop(t, at('engine', .05)))
+    for o in (FLY, PU): show(o, pop(t, at('engine', .05)))
+    # 2026-12-22 10:40 PM CT: the cover steps aside in the close-ups (spring; pawls and free). Through it the spring and
+    # pawls looked milky. It comes back for the wide shots. Before: the cover stayed on for the whole film.
+    away = span(t, at('spring', 0), at('spring', .08)) * (1 - span(t, at('rewind', 0), at('rewind', .08))) \
+        + span(t, at('pawls', 0), at('pawls', .08)) * (1 - span(t, at('loop', 0), at('loop', .08)))
+    show(COV, pop(t, at('engine', .05)) * (1 - min(1., away)))
     e = ext(t)
     running = span(t, at('fail_drag', .1), at('fail_drag', .25)) + span(t, at('free', .05), at('free', .2)) * (1 - span(t, at('loop', 0), at('loop', .2)))
     fly = angle(t, lambda u: 25 * (span(u, at('fail_drag', .1), at('fail_drag', .25)) * (1 - span(u, at('pawls', 0), at('pawls', .1)))
