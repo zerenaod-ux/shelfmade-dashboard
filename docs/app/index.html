@@ -474,6 +474,13 @@ details.bn-fold>summary:after,details.ok-fold>summary:after{content:"";color:inh
 .hm-fold>summary b:after,.hm-fold[open]>summary b:after{content:none}
 .hm-fold>summary:after{grid-column:2;grid-row:1 / span 2;margin:0 6px 0 0}
 #ch-more .card{border:0;box-shadow:none;background:none;padding:4px 2px 14px;margin:0;border-top:1px solid var(--line);border-radius:0}
+/* ---- Home: Today (2026-12-22) ---- */
+.hm-day{padding:4px 8px}.hm-day .lab{margin:12px 8px 4px}
+.dy-row{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;column-gap:12px;align-items:center;width:100%;min-height:72px;padding:12px 8px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;cursor:pointer}
+.dy-row:first-of-type{border-top:0}.dy-row:active{background:#ffffff0d}
+.dy-n{display:block;font:800 16.5px var(--head)}.dy-s{display:block;font-size:13.5px;line-height:1.4;color:#c3cbe0;margin-top:3px}
+.dy-v{font:800 24px/1 var(--head);letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d3d9ea}
+.dy-row.up .dy-v{color:#8ff5cf}.dy-row.down .dy-v{color:#ffb3ac}.dy-row.hot .dy-v{color:#ffd58a}
 /* ---- Your systems ---- */
 .hm-sys{padding:4px 8px 8px}
 .sy-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto 14px;column-gap:12px;row-gap:3px;align-items:center;padding:12px 6px;min-height:68px;border-radius:14px;transition:background .15s,transform .15s var(--ease)}
@@ -549,12 +556,12 @@ nav .cnt[hidden]{display:none}
   <!-- HOME (2026-12-21 reorganized: is everything OK, and what needs me?) -->
   <section class="tab on" id="t-home">
     <div id="hm-hero" class="hm-hero" aria-live="polite"><div class="hm-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="rg-track" cx="60" cy="60" r="48"/></svg><div class="rg-mid"><i class="rg-wait"></i></div></div><div class="hm-say"><b>Checking</b><span>Reading the latest status.</span></div></div>
-    <div id="h-needs" class="card" aria-live="polite"><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
-    <p class="hm-h">Your systems</p>
-    <div id="hm-sys" class="card hm-sys"><div class="skel skl-row"></div><div class="skel skl-row"></div><div class="skel skl-row"></div><div class="skel skl-row"></div></div>
+    <div id="h-day" class="card hm-day" aria-live="polite"></div>
+    <div id="h-needs" class="card" aria-live="polite" hidden><p class="lab">Needs you</p><p class="muted">Loading…</p></div>
     <div id="h-later" hidden></div>
+    <details class="hm-fold" id="hm-sysfold"><summary><b>Your systems</b><small id="hm-sysline">Checking</small></summary><div id="hm-sys" class="hm-sys"><div class="skel skl-row"></div><div class="skel skl-row"></div><div class="skel skl-row"></div><div class="skel skl-row"></div></div></details>
     <details class="hm-fold" id="hm-today"><summary><b>Today in detail</b><small>Posting plan, rules, keys, weekly digest</small></summary><div id="h-today"></div></details>
-    <p class="note" id="home-note">Tap a system to open its page. Numbers are real data from YouTube and Buffer.</p>
+    <p class="note" id="home-note">Tap a line to open its page.</p>
   </section>
 
   <!-- REVIEW -->
@@ -710,6 +717,7 @@ function setTab(name){
   $('sub').textContent={home:hello(),review:'Watch, then approve or skip',channels:'Tap a channel to open it',scanner:'Runs on the Mac',health:'Status and settings'}[name]||'';
   if(typeof applySys==='function')applySys();   // round 2: a channel's colour world shows only inside Channels
   window.scrollTo(0,0);
+  if(name==='home'&&cache.home)loadDay();   // coming back to Home: fresh alerts and trades
   try{history.replaceState(null,'','#'+name)}catch(e){}
   if(!cache[name]) loadTab(name);
 }
@@ -1032,7 +1040,7 @@ function loadNeeds(){
   // behind "Show the steps". One action per item: its review card, or the web address the item itself names.
   function head(t){t=String(t||'');var i=t.indexOf(': ');var h=i>=12?t.slice(0,i):t;if(h.length>120)h=h.slice(0,117)+'…';return h}
   function kind(t){var m=/^ep0*(\d+)$/i.exec(t||'');return m?'Episode '+m[1]:(t||'')}
-  function fail(){box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'));hero(null)}
+  function fail(){dayRow('review',{v:'?',s:'The list could not be read right now.'});box.hidden=false;box.textContent='';box.appendChild(el('p','lab','Needs you'));box.appendChild(el('p','muted','The list could not be read right now.'));hero(null)}
   jget(RAW+'docs/app/status/needs-you.json?'+Date.now()).then(function(n){
     if(!n){fail();return}
     var all=n.items||[],now=Date.now(),sp=splitNeeds(all),items=sp.must,later=sp.later;
@@ -1054,7 +1062,8 @@ function loadNeeds(){
     var lb=$('h-later');if(lb){lb.textContent='';lb.hidden=!later.length;if(later.length){var lh=el('p','hm-h','Optional, when you have time');lh.appendChild(el('span','nd-n nd-n-soft',String(later.length)));lb.appendChild(lh);var lc=el('div','card nd-later');later.forEach(function(x){lc.appendChild(item(x,ON_HOLD.test(x.system||'')?'On hold':'Optional'))});lb.appendChild(lc)}}
     var auto=0;Object.keys(n.auto_waiting||{}).forEach(function(k){auto+=n.auto_waiting[k]});
     if(auto)box.appendChild(el('p','muted',auto+' more video'+(auto>1?'s are':' is')+' in the 3-hour hold. Autopilot approves '+(auto>1?'them':'it')+' by itself; nothing for you.'));
-    var age=now-Date.parse(n.at);
+    var age=now-Date.parse(n.at),vids=items.filter(function(x){return x.card}).length;box.hidden=!items.length&&age<=8*36e5;
+    dayRow('review',{v:String(vids),c:vids?'hot':'',s:(vids?(vids>1?'Waiting for your decision.':'Waits for your decision.'):'None waits for you.')+(auto?' '+auto+(vids?' more':'')+' approve'+(auto>1?'':'s')+' by '+(auto>1?'themselves':'itself')+'.':'')});
     box.appendChild(el('p','muted',(age>8*36e5?'⚠ This list is '+ago(age)+' old: its job may be stuck. ':'Checked '+ago(age)+' ago. ')+((n.could_not_read||[]).length?'Could not read: '+n.could_not_read.join(', ')+'.':'')));
     $('sub').textContent=currentTab()==='home'?'Checked '+ago(age)+' ago':$('sub').textContent;
     var nn=$('n-need');if(nn){nn.textContent=items.length;nn.hidden=!items.length}
@@ -1091,12 +1100,12 @@ function hero(n){
   ring.appendChild(mid);ring.setAttribute('role','img');ring.setAttribute('aria-label',segs.length?segs.map(function(x){return x.n+': '+x.tag}).join('. '):'Systems status');h.appendChild(ring);
   var say=el('div','hm-say');
   say.appendChild(el('b','',k==null?'Could not read the list':k===0?(fix?'Nothing needs you':'All good'):k+' thing'+(k>1?'s need':' needs')+' you'));
-  var t=[];if(k)t.push('The list is right below.');
+  var t=[];if(k)t.push('See Needs you below.');
   if(rows){if(fix)t.push(fix+' system'+(fix>1?'s are':' is')+' being fixed by the repair job.');else if(ok)t.push(k===0?'Every system that reports is running.':'Everything else is running.');
     if(dark)t.push(dark+' could not be read just now.')}
   if(k==null)t.push('Check the connection, then tap Refresh.');
   say.appendChild(el('span','',t.join(' ')));
-  if(segs.length)say.appendChild(el('small','hm-cap','One piece per system, in the order of the list below.'));
+  if(segs.length)say.appendChild(el('small','hm-cap','One piece per system.'));
   h.appendChild(say);
 }
 /* 2026-12-21 round 2: Channels > All is a short grid, one tile per channel, built from the same rows as "Your systems".
@@ -1161,6 +1170,7 @@ function loadSystems(){
     var key=el('div','sy-key');[['#4ade9a','Running'],['#6cb6f0','Being fixed by itself'],['#f5b94e','Needs you'],['#8a93a6','Not running or no report']].forEach(function(p){var s1=el('span','');var i=el('i','');i.style.background=p[0];s1.appendChild(i);s1.appendChild(document.createTextNode(p[1]));key.appendChild(s1)});box.appendChild(key);
     if(care&&care.plain)box.appendChild(el('p','muted','Repair job: '+care.plain+(care.at?' ('+ago(now-Date.parse(care.at))+' ago)':'')+'.'));
     HOME.rows=rows.filter(function(x){return x.k!=='scanner'||x.st!=='off'});HOME.all=rows;hero();channelGrid();
+    var c1={ok:0,fix:0,you:0,bad:0,off:0};rows.forEach(function(x){if(x.k!=='scanner'&&!x.rest&&c1[x.st]!=null)c1[x.st]++});var sl=$('hm-sysline');if(sl)sl.textContent=[c1.ok?c1.ok+' running':'',c1.fix+c1.bad?(c1.fix+c1.bad)+' being fixed':'',c1.you?c1.you+(c1.you>1?' need you':' needs you'):'',c1.off?c1.off+' with no fresh report':'','scanners: '+rows[rows.length-1].tag.toLowerCase()].filter(Boolean).join(', ');
   }).catch(function(){box.textContent='';box.appendChild(el('p','muted','The systems could not be read right now. Tap Refresh.'))});
 }
 /* 2026-12-20 E1 TRUST LEVELS: per channel, how much the owner sees (publish/trust.json, systems/shared/trust.py). Read-only here;
@@ -1189,10 +1199,35 @@ function loadGoals(){
     box.appendChild(el('p','muted',(g.rule||'')+' Measured '+ago(Date.now()-Date.parse(g.at))+' ago.'))
   }).catch(function(){box.textContent='';box.appendChild(el('p','lab','How far to earning on YouTube'));box.appendChild(el('p','muted','Not measured yet.'))});
 }
+/* 2026-12-22 owner ("So can you do the second?"): Home shows only what needs him today. Three lines: alerts, his trades, videos to
+   review. A line opens its page. Alerts: the same two scanner lists and the same rules as Scanner > Alerts. Trades: this phone's own
+   copy, nothing is sent. Videos: needs-you.json, the same list as Needs you, so the two can never disagree. */
+var DAY={};
+function dayRow(k,x){if(x)DAY[k]=x;var box=$('h-day');if(!box)return;box.textContent='';box.appendChild(el('p','lab','Today'));
+  [['alerts','Alerts','alerts'],['trades','My trades','trades'],['review','Videos to review','']].forEach(function(p){var d=DAY[p[0]]||{v:'',s:'Checking'},b=el('button','dy-row '+(d.c||'')),m=el('span','');b.type='button';
+    m.appendChild(el('span','dy-n',p[1]));m.appendChild(el('span','dy-s',d.s));b.appendChild(m);b.appendChild(el('span','dy-v',d.v));b.appendChild(el('span','sy-go',''));
+    b.onclick=function(){if(!p[2]){setTab('review');return}SCAN_PG=p[2];setTab('scanner');if(SCAN_ROOT&&SCAN_ROOT.firstChild&&SCAN_D!==undefined)renderScanner(SCAN_ROOT,SCAN_D)};box.appendChild(b)})}
+function dayAlerts(ringText,listText,et){var A={},add=function(k,s,t){A[k+s+String(t).slice(0,5)]={k:k,s:s,t:String(t)}},onDay=function(o){return new Date(o.time*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===et};
+  function each(t,f){String(t||'').split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event==='message')f(o)}catch(e){}})}
+  each(ringText,function(o){if(!onDay(o))return;var r=ringRow(o);if(r){add(r.g==='E'?'Early':'Strong',r.s,r.t);return}
+    var q=/^V3 (QUIET POP|EARLY NEWS): ([A-Z.]+) (\d\d:\d\d) ET$/.exec(o.title||'');if(q&&q[2]!=='TEST')add(q[1]==='QUIET POP'?'Quiet pop':'Early news',q[2],q[3])});
+  each(listText,function(o){var m=JSON.parse(o.message);if(!m.v3||m.day!==et)return;(m.rows||[]).forEach(function(x){if(!x.e&&(x.g==='E'||x.g==='S'))add(x.g==='E'?'Early':'Strong',x.s,x.t)});(m.news||[]).forEach(function(x){if(x.st==='ring')add('Early news',x.s,x.t)})});
+  return Object.keys(A).map(function(k){return A[k]}).sort(function(a,b){return a.t<b.t?1:-1})}
+function dayTrades(){var d=null;try{d=JSON.parse(localStorage.getItem('mytrades')||'null')}catch(e){}
+  if(!d||!((d.fills||[]).length+(d.hand||[]).length)){dayRow('trades',{v:'',s:'Add your Webull file, or connect to the laptop.'});return}
+  var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),T=Trades.pair(d).trades,a=Trades.stats(T,d.fees,et,et),w=Trades.stats(T,d.fees,Trades.monday(et),et),m=function(v){return (v<-0.004?'-':v>0.004?'+':'')+'$'+Math.abs(v).toFixed(2)};
+  dayRow('trades',{v:a.n?m(a.net):'None',c:a.n?(a.net>0.004?'up':a.net<-0.004?'down':''):'',s:(a.n?a.w+' won, '+a.l+' lost today. ':'No trades today. ')+'This week '+m(w.net)+'.'})}
+function loadDay(){dayRow();dayTrades();
+  try{if(localStorage.getItem('mytrades-code')){if(TR_NODE){if(TR_RX)TR_RX.pull()}else tradesPage()}}catch(e){}   // brings the laptop's new trades in without opening the Trades page
+  var tp=scanFeed();if(!tp){dayRow('alerts',{v:'',s:'Open Scanner once and paste the scanner code.'});return}
+  var get=function(x){return fetch('https://ntfy.sh/'+tp+x+'/json?poll=1&since=18h').then(function(r){if(!r.ok)throw new Error('feed '+r.status);return r.text()})};
+  Promise.all([get('-v3ring'),get('-v3')]).then(function(r){var A=dayAlerts(r[0],r[1],new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})),n=A[0];
+    dayRow('alerts',n?{v:String(A.length),c:'hot',s:'Newest: '+n.s+', '+n.k+', '+ctTime(n.t).replace(/^.* \u00b7 /,'')+'.'}:{v:'None',s:'No alerts today. They start at 3 AM your time, Monday to Friday.'})})
+   .catch(function(){dayRow('alerts',{v:'?',s:'The scanner feed did not answer. Tap Refresh.'})})}
 function loadHome(){
   // 2026-12-21 reorganization: Home now loads only what Home shows. The channel cards, goals and first-24-hours card moved to
   // Channels (loadBrands, same code as before); who-decides and the automatic review banner moved to More (loadHealth).
-  loadNeeds();loadSystems();
+  loadDay();loadNeeds();loadSystems();
   updateReviewCounts().then(loadToday,loadToday);
   cache.home=1;
 }
@@ -1736,7 +1771,7 @@ $('rf').onclick=function(){var b=$('rf');b.classList.add('spin');setTimeout(func
    The scanner runs on the Mac. Every 2 minutes it sends a small status message to a private ntfy.sh topic;
    this tab reads the latest one. The topic name lives only on this phone (set once with the link the owner got). */
 (function(){var m=location.hash.match(/scanner-feed=([A-Za-z0-9-]{12,64})/);if(m){try{localStorage.setItem('scanfeed',m[1])}catch(e){}try{history.replaceState(null,'','#scanner')}catch(e){}}})();
-var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false,SCAN_NEWS=null,SCAN_POPS=[],SCAN_NOPEN=false,SCAN_ROOT=null,SCAN_D=null,SCAN_AF='all',SCAN_NF='all',SCAN_ALL=false,SCAN_PG=(function(){try{var p=localStorage.getItem('scanpg');return ['alerts','news','v2','review'].indexOf(p)<0?'alerts':p}catch(e){return 'alerts'}})();   // 2026-12-17: collapsed by default; the first-look card above carries what matters
+var SCAN_TIMER=null,SCAN_Q='',SCAN_F='all',SCAN_DAYHEAT=null,SCAN_HOPEN=false,SCAN_DAY=null,SCAN_DOPEN=false,SCAN_DTAB='w',SCAN_DKIND='alarms',SCAN_V3=null,SCAN_V3TAB='E',SCAN_V3OPEN=false,SCAN_NEWS=null,SCAN_POPS=[],SCAN_NOPEN=false,SCAN_ROOT=null,SCAN_D=null,SCAN_AF='all',SCAN_NF='all',SCAN_ALL=false,SCAN_PG=(function(){try{var p=localStorage.getItem('scanpg');return ['alerts','news','v2','review','trades'].indexOf(p)<0?'alerts':p}catch(e){return 'alerts'}})();   // 2026-12-17: collapsed by default; the first-look card above carries what matters
 function scanFeed(){try{return localStorage.getItem('scanfeed')||''}catch(e){return ''}}
 function ctOnly(r){return r.split('-').map(function(x){var p=x.split(':'),h=(+p[0]+23)%24;return (h%12||12)+':'+p[1]+(h<12?' AM':' PM')}).join(' to ')}
 function ctTime(et){if(!et)return '';var p=et.split(':'),h=(+p[0]+23)%24;return et+' ET · '+(h%12||12)+':'+p[1]+(h<12?' AM':' PM')+' CT'}
@@ -1786,7 +1821,7 @@ var V3BAD={down:1,openburst:1,lateclimb:1,earlyclimb:1,flags2:1};
 function newsAdd(day,list){var et=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});if(day!==et)return;SCAN_NEWS=SCAN_NEWS||{};
   (list||[]).forEach(function(x){var k=x.s+' '+String(x.t).slice(0,5);if(!SCAN_NEWS[k]||SCAN_NEWS[k].st!=='ring')SCAN_NEWS[k]=x})}
 // 2026-12-22: EARLY and STRONG rings carry their own row too, so the list does not wait for the quiet update (every 45 minutes).
-var SCAN_RINGS=[];
+var SCAN_RINGS=[],TR_RX=null;
 function ringRow(o){var h=/^V3 (EARLY|STRONG)( \([^)]*\))?( \+ RUNNER)?: ([A-Z.]+)$/.exec(o.title||''),b=/^([A-Z.]+) (\d\d:\d\d:\d\d) ET alarm: ([^]*?)\. /.exec(o.message||'');if(!h||!b||h[4]==='TEST'||h[4]!==b[1])return null;
   var up=/up (-?[\d.]+)%/.exec(b[3]),m=[];[['quiet wake-up','quietpop'],['new high','newhigh'],['heads-up first','headsup'],['climb setup','sweetclimb'],['2+ red flags','flags2']].forEach(function(p){if(b[3].indexOf(p[0])>=0)m.push(p[1])});
   return {s:b[1],t:b[2],g:h[1][0],up:up?+up[1]:null,hi:null,m:m,e:false,run:!!h[3]}}
@@ -2094,9 +2129,9 @@ function tradesPage(){if(TR_NODE)return TR_NODE;var box=TR_NODE=el('div','card')
       var add=getTrades().map(function(x){return {id:['old',x.day,x.s,x.t,x.buy,x.sell,x.n].join('-'),day:x.day,s:x.s,buy:x.buy,sell:x.sell,n:x.n}}).filter(function(h){return seen.indexOf(h.id)<0});
       if(add.length){d.hand=add.concat(d.hand);try{localStorage.setItem('mytrades',JSON.stringify(d));localStorage.setItem('mytrades-old',JSON.stringify(seen.concat(add.map(function(h){return h.id}))))}catch(e){}}
       return Promise.resolve(d)},
-    save:function(d){try{localStorage.setItem('mytrades',JSON.stringify(d))}catch(e){return Promise.reject(new Error('this phone has no room left'))}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return Promise.resolve()}});
+    save:function(d){try{localStorage.setItem('mytrades',JSON.stringify(d))}catch(e){return Promise.reject(new Error('this phone has no room left'))}dayTrades();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return Promise.resolve()}});
   // the laptop's locked copy (2026-12-22). The code stays on this phone. See trades.js for the lock.
-  var rx=Trades.receiver(page,{code:function(){try{return localStorage.getItem('mytrades-code')||''}catch(e){return ''}},setCode:function(c){try{localStorage.setItem('mytrades-code',c)}catch(e){}},
+  var rx=TR_RX=Trades.receiver(page,{code:function(){try{return localStorage.getItem('mytrades-code')||''}catch(e){return ''}},setCode:function(c){try{localStorage.setItem('mytrades-code',c)}catch(e){}},
     read:function(){if(!scanFeed())return Promise.reject(new Error('turn on the Scanner tab first'));return fetch('https://ntfy.sh/'+scanFeed()+'-trades/json?poll=1&since=12h').then(function(r){if(!r.ok)throw new Error('answer '+r.status);return r.text()}).then(function(t){var m=t.trim().split('\n').filter(Boolean).map(function(x){return JSON.parse(x)}).filter(function(x){return x.event==='message'&&x.title==='my-trades'});return m.length?m[m.length-1].message:''})}},link);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)rx.pull()});
   return box}
@@ -2131,7 +2166,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   var hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
     reg.update().catch(function(){});
-    document.addEventListener('visibilitychange',function(){if(!document.hidden){reg.update().catch(function(){});cache.health=0;if(currentTab()==='health')loadHealth()}});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){reg.update().catch(function(){});cache.health=0;if(currentTab()==='health')loadHealth();if(currentTab()==='home')loadDay()}});
   }).catch(function(){});
   navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadController)$('studio-update').style.display='block'});
 }
