@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T17:33:52Z",
+ "at": "2026-12-23T17:53:05Z",
  "items": [
   {
    "system": "MindLore",
@@ -44,10 +44,16 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-23T17:32:06Z"
+  },
+  {
+   "system": "How It Ticks",
+   "what": "Watch and decide: approve or skip",
+   "title": "How a Sewing Machine Works, Plus 4 More ⚙️",
+   "card": 181,
+   "repo": "content-engine",
+   "since": "2026-12-23T17:38:10Z"
   }
  ],
- "auto_waiting": {
-  "Doodles": 1
- },
+ "auto_waiting": {},
  "could_not_read": []
 }
