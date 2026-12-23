@@ -1,0 +1,350 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a24",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo still peeks through his fingers, sunk low in his seat, popcorn everywhere. Mia smiles sleepily. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo still peeks through his fingers, sunk low in his seat, popcorn everywhere. Mia smiles sleepily. (Last try was wrong: Leo is eating popcorn instead of peeking through his fingers and sinking low in his seat as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 555,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a24p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo still peeks through his fingers, sunk low in his seat, popcorn everywhere. Mia smiles sleepily. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo still peeks through his fingers, sunk low in his seat, popcorn everywhere. Mia smiles sleepily. (Last try was wrong: Leo is eating popcorn instead of peeking through his fingers and sinking low in his seat as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 805,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a22_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia grins with excitement and points ahead at the screen. Leo sits relaxed with the popcorn bucket on his lap. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia grins with excitement and points ahead at the screen. Leo sits relaxed with the popcorn bucket on his lap. (Last try was wrong: Mia is pointing at the popcorn bucket instead of ahead at the screen, and Leo looks shocked or excited rather than relaxed.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans back relaxed with a smug grin, one hand in the popcorn bucket. Mia looks at him doubtfully. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo leans back relaxed with a smug grin, one hand in the popcorn bucket. Mia looks at him doubtfully. (Last try was wrong: Leo is holding the popcorn bucket with both hands instead of having one hand in it as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo leans back with his feet up and one hand behind his head, smug, the popcorn bucket on his lap. Mia takes popcorn from his bucket. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo leans back with his feet up and one hand behind his head, smug, the popcorn bucket on his lap. Mia takes popcorn from his bucket. (Last try was wrong: Mia is holding the popcorn bucket instead of it being on Leo's lap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo yawns big with one hand over his mouth, the popcorn bucket on his lap. Mia gives him a side look. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo yawns big with one hand over his mouth, the popcorn bucket on his lap. Mia gives him a side look. (Last try was wrong: Leo has three hands.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo closes his eyes and pretends to sleep with a smug smile, the popcorn bucket on his lap. Mia shakes her head. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo closes his eyes and pretends to sleep with a smug smile, the popcorn bucket on his lap. Mia shakes her head. (Last try was wrong: Mia is not shaking her head; she has her eyes closed and is smiling just like Leo.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo freezes with one piece of popcorn halfway to his open mouth, wide eyes. Mia watches the screen calmly. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo freezes with one piece of popcorn halfway to his open mouth, wide eyes. Mia watches the screen calmly. (Last try was wrong: Leo is not holding a piece of popcorn halfway to his mouth; instead, he has a clump of popcorn in his mouth and both hands are on the bucket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo freezes with one piece of popcorn halfway to his open mouth, wide eyes. Mia watches the screen calmly. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo freezes with one piece of popcorn halfway to his open mouth, wide eyes. Mia watches the screen calmly. (Last try was wrong: Leo is not holding a piece of popcorn halfway to his mouth; instead, he has a clump of popcorn in his mouth and both hands are on the bucket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a06_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo twists around to look over the back of his red seat with wide eyes, hugging the popcorn bucket. Mia watches the screen calmly. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo twists around to look over the back of his red seat with wide eyes, hugging the popcorn bucket. Mia watches the screen calmly. (Last try was wrong: Leo is looking forward at the camera instead of twisting around to look behind him over the back of the seat.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo twists around to look over the back of his red seat with wide eyes, hugging the popcorn bucket. Mia watches the screen calmly. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo twists around to look over the back of his red seat with wide eyes, hugging the popcorn bucket. Mia watches the screen calmly. (Last try was wrong: Leo is looking forward at the camera instead of twisting around to look behind him over the back of the seat.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a06_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sweats with huge eyes, clutching the popcorn bucket to his chest. Mia calmly eats one piece of popcorn. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sweats with huge eyes, clutching the popcorn bucket to his chest. Mia calmly eats one piece of popcorn. (Last try was wrong: Mia has an extra hand (two hands are on her lap while a third holds popcorn); Leo is holding the bucket on his lap instead of clutching it to his chest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sweats with huge eyes, clutching the popcorn bucket to his chest. Mia calmly eats one piece of popcorn. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sweats with huge eyes, clutching the popcorn bucket to his chest. Mia calmly eats one piece of popcorn. (Last try was wrong: Mia has an extra hand (two hands are on her lap while a third holds popcorn); Leo is holding the bucket on his lap instead of clutching it to his chest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a06_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo's eyes are huge and his hair stands up, clutching the popcorn bucket. Mia calmly eats one piece of popcorn. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes are huge and his hair stands up, clutching the popcorn bucket. Mia calmly eats one piece of popcorn. (Last try was wrong: extra limbs (both characters have three hands).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo's eyes are huge and his hair stands up, clutching the popcorn bucket. Mia calmly eats one piece of popcorn. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes are huge and his hair stands up, clutching the popcorn bucket. Mia calmly eats one piece of popcorn. (Last try was wrong: extra limbs (both characters have three hands).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a06_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo holds the popcorn bucket in front of his face, only his wide eyes peeking over the top. Mia calmly eats popcorn. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds the popcorn bucket in front of his face, only his wide eyes peeking over the top. Mia calmly eats popcorn. (Last try was wrong: Leo has four hands.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The empty popcorn bucket is upside down on Leo's head, popcorn all over his sweater and lap, embarrassed face. Mia eats calmly. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The empty popcorn bucket is upside down on Leo's head, popcorn all over his sweater and lap, embarrassed face. Mia eats calmly. (Last try was wrong: Leo is holding a full bucket of popcorn, which contradicts the narrator line 'The popcorn did not survive'.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. The empty popcorn bucket is upside down on Leo's head, popcorn all over his sweater and lap, embarrassed face. Mia eats calmly. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The empty popcorn bucket is upside down on Leo's head, popcorn all over his sweater and lap, embarrassed face. Mia eats calmly. (Last try was wrong: Leo is holding a full bucket of popcorn, which contradicts the narrator line 'The popcorn did not survive'.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a13_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits with the empty bucket on his head, popcorn on his sweater, lap and in his hair, frozen. Mia picks one piece of popcorn off his shoulder and eats it. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits with the empty bucket on his head, popcorn on his sweater, lap and in his hair, frozen. Mia picks one piece of popcorn off his shoulder and eats it. (Last try was wrong: Leo has three hands (one on his head and two on the bucket in his lap); there is no popcorn in his ears; Mia is not eating the popcorn as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits with the empty bucket on his head, popcorn on his sweater, lap and in his hair, frozen. Mia picks one piece of popcorn off his shoulder and eats it. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits with the empty bucket on his head, popcorn on his sweater, lap and in his hair, frozen. Mia picks one piece of popcorn off his shoulder and eats it. (Last try was wrong: Leo has three hands (one on his head and two on the bucket in his lap); there is no popcorn in his ears; Mia is not eating the popcorn as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a13_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sinks low in his red seat with the empty bucket on his head and popcorn all over him. Mia looks left and right, biting her lip not to laugh. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sinks low in his red seat with the empty bucket on his head and popcorn all over him. Mia looks left and right, biting her lip not to laugh. (Last try was wrong: extra head and torso on Leo, bucket is not on his head, Mia is not biting her lip.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sinks low in his red seat with the empty bucket on his head and popcorn all over him. Mia looks left and right, biting her lip not to laugh. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sinks low in his red seat with the empty bucket on his head and popcorn all over him. Mia looks left and right, biting her lip not to laugh. (Last try was wrong: extra head and torso on Leo, bucket is not on his head, Mia is not biting her lip.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a13_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits with the bucket on his head and a flat red-faced stare, popcorn all over him. Mia laughs hard with her eyes closed. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits with the bucket on his head and a flat red-faced stare, popcorn all over him. Mia laughs hard with her eyes closed. (Last try was wrong: extra limb (a hand is holding the bucket on Leo's head while both his hands are on the bucket in his lap) and the toothpaste commercial is not visible.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo sits with the bucket on his head and a flat red-faced stare, popcorn all over him. Mia laughs hard with her eyes closed. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits with the bucket on his head and a flat red-faced stare, popcorn all over him. Mia laughs hard with her eyes closed. (Last try was wrong: extra limb (a hand is holding the bucket on Leo's head while both his hands are on the bucket in his lap) and the toothpaste commercial is not visible.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a13_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds out a full new popcorn bucket to Leo with a sweet smile. Leo, the empty bucket still on his head and popcorn all over him, takes it carefully. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds out a full new popcorn bucket to Leo with a sweet smile. Leo, the empty bucket still on his head and popcorn all over him, takes it carefully. (Last try was wrong: Mia is not holding out the bucket to Leo (Leo is already holding it with both hands), and the bucket on Leo's head is not empty as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds out a full new popcorn bucket to Leo with a sweet smile. Leo, the empty bucket still on his head and popcorn all over him, takes it carefully. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds out a full new popcorn bucket to Leo with a sweet smile. Leo, the empty bucket still on his head and popcorn all over him, takes it carefully. (Last try was wrong: Mia is not holding out the bucket to Leo (Leo is already holding it with both hands), and the bucket on Leo's head is not empty as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a18_0.png"
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds up her phone recording Leo, back of the phone to the camera, laughing. Leo sits with the bucket on his head, popcorn everywhere, defeated. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up her phone recording Leo, back of the phone to the camera, laughing. Leo sits with the bucket on his head, popcorn everywhere, defeated. (Last try was wrong: Leo is recording Mia instead of Mia recording Leo; Leo should have the bucket on his head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Mia holds up her phone recording Leo, back of the phone to the camera, laughing. Leo sits with the bucket on his head, popcorn everywhere, defeated. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up her phone recording Leo, back of the phone to the camera, laughing. Leo sits with the bucket on his head, popcorn everywhere, defeated. (Last try was wrong: Leo is recording Mia instead of Mia recording Leo; Leo should have the bucket on his head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a20_0.png"
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo peeks through his fingers with huge eyes, popcorn all over him. Mia smiles at the screen. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo peeks through his fingers with huge eyes, popcorn all over him. Mia smiles at the screen. (Last try was wrong: Leo has extra limbs (four hands: two holding the popcorn bucket and two covering his face).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 554,
+   "seeds": 3,
+   "src": "sb/fix/20261223-cb27/master_0.png"
+  },
+  {
+   "name": "a23p",
+   "kind": "variant",
+   "prompt": "Keep the same place, camera and light. Leo peeks through his fingers with huge eyes, popcorn all over him. Mia smiles at the screen. Leo keeps wearing orange sweater and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo peeks through his fingers with huge eyes, popcorn all over him. Mia smiles at the screen. (Last try was wrong: Leo has extra limbs (four hands: two holding the popcorn bucket and two covering his face).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 804,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261223-cb27-1798023592/a22_0.png"
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A glowing computer screen displaying a giant hairy black spider rests on a dark wooden desk.",
+   "src": "sb/fix/20261223-cb27/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A red and white striped popcorn bucket filled with yellow kernels sits on a dark wooden table.",
+   "src": "sb/fix/20261223-cb27/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A white plastic bucket sits on a wooden floor.",
+   "src": "sb/fix/20261223-cb27/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A red and white striped bucket filled with yellow popcorn sits on a polished wooden table.",
+   "src": "sb/fix/20261223-cb27/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  }
+ ]
+}
