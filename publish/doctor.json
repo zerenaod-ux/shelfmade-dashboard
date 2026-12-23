@@ -7,8 +7,7 @@
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
   "ht3d-film-cpu garage_door": 1,
-  ".github/workflows/yt-doodles-shorts.yml": 2,
-  "sys-doodles-status": 1
+  ".github/workflows/yt-doodles-shorts.yml": 2
  },
  "pending": [],
  "log": [
@@ -253,7 +252,7 @@
    "msg": "sys-doodles-status: no safe automatic fix found"
   }
  ],
- "at": "2026-12-23T10:20:25Z",
+ "at": "2026-12-23T10:50:24Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -286,7 +285,6 @@
  "fails": {
   "care-drill": 1,
   "ht3d-film-cpu garage_door": 1,
-  ".github/workflows/yt-doodles-shorts.yml": 1,
-  "sys-doodles-status": 1
+  ".github/workflows/yt-doodles-shorts.yml": 1
  }
 }
