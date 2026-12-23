@@ -1,5 +1,13 @@
 {
- "at": "2026-12-23T09:12Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-23T09:33Z",
+ "actions": [
+  {
+   "at": "2026-12-23T09:34Z",
+   "kind": "slow-not-stuck",
+   "workflow": "ht3d-film-cpu pull_starter",
+   "run": 51264619014,
+   "what": "running 194 min, past the whole-run limit of 180, but no part is past its own limit: left alone"
+  }
+ ],
+ "plain": "1 things handled"
 }
