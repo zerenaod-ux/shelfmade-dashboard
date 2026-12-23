@@ -1,0 +1,41 @@
+{
+ "book_id": "st-261223-b67e7",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Two Equal Lines Look Different 📏",
+ "hook": "Which of these two lines looks longer to you?",
+ "thumbnail_headline": "WHICH IS LONGER",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Which of these two lines looks longer to you? Measure them: they are exactly the same length. Franz Müller-Lyer drew this trick in 1889, and it still works. In 1963, Marshall Segall tested it on people from many societies. Americans were fooled the most. People raised without square rooms and straight corners were barely fooled. The result? Your brain learned that these angles mean near and far. In 2005, Dale Purves showed the error matches what eyes usually meet. Your world taught you to see one line as longer."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Cultural differences in the perception of geometric illusions: the Müller-Lyer illusion, first drawn in 1889, fooled Americans most and people from some non-Western societies hardly at all",
+   "who": "Marshall Segall",
+   "year": "1963",
+   "place": "Syracuse University (Science)",
+   "paper": "Cultural differences in the perception of geometric illusions"
+  },
+  {
+   "claim": "The Müller-Lyer illusion is explained by the statistics of the relationship between images and their real-world sources",
+   "who": "Dale Purves",
+   "year": "2005",
+   "place": "Duke University (Proceedings of the National Academy of Sciences)",
+   "paper": "The Müller-Lyer illusion explained by the statistics of image-source relationships"
+  }
+ ],
+ "send_line": "",
+ "source_url": "",
+ "theme": "viewer test: muller_lyer",
+ "exp": "",
+ "lane": "viewer_test",
+ "opening": "viewer_test",
+ "opening_lab": {},
+ "source_check": "",
+ "vtest": "muller_lyer"
+}
