@@ -420,6 +420,19 @@
    },
    "lufs_before": -14.4,
    "lufs_after": -14.4
+  },
+  "gh763-youtube": {
+   "video": "ctvnKJauhGQ",
+   "due": "2027-01-04T18:00:00.000Z",
+   "title": "Chesterfield: Why Smart People Lose to Polite People \ud83d\udc51",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "9f2dd294c84b1d17",
+    "distance": 16,
+    "note": "frame at 31.7 s"
+   },
+   "lufs_before": -14.2,
+   "lufs_after": -14.2
   }
  },
  "parked": {
