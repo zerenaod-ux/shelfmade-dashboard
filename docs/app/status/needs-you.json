@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T10:54:17Z",
+ "at": "2026-12-24T12:09:26Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -22,18 +22,6 @@
    "since": "2026-12-23T17:38:10Z"
   },
   {
-   "system": "Eri-Doodles",
-   "what": "Watch and approve the current cut, and a channel and its keys",
-   "title": "ep001",
-   "since": "2026-12-24T01:59:07Z"
-  },
-  {
-   "system": "Eri-Doodles",
-   "what": "Record the lines and upload one file",
-   "title": "ep002",
-   "since": "2026-12-24T01:59:07Z"
-  },
-  {
    "system": "Platform",
    "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu scissors",
    "title": "Repair",
@@ -48,6 +36,26 @@
    "card": 182,
    "repo": "content-engine",
    "since": "2026-12-24T10:39:18Z"
+  },
+  {
+   "system": "Eri-Doodles",
+   "what": "Watch and approve the current cut, and a channel and its keys",
+   "title": "ep001",
+   "since": "2026-12-24T10:58:16Z"
+  },
+  {
+   "system": "Eri-Doodles",
+   "what": "Record the lines and upload one file",
+   "title": "ep002",
+   "since": "2026-12-24T10:58:16Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu thermos",
+   "title": "Repair",
+   "card": 771,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-24T11:07:31Z"
   }
  ],
  "auto_waiting": {},
