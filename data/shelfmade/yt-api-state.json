@@ -407,6 +407,19 @@
    },
    "lufs_before": -14.1,
    "lufs_after": -14.1
+  },
+  "gh762-youtube": {
+   "video": "uyxJq5_CGQc",
+   "due": "2027-01-04T03:00:00.000Z",
+   "title": "Smiles: Character Beats Genius Every Single Time \ud83c\udfdb",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "bc99c23fc1669c1a",
+    "distance": 16,
+    "note": "frame at 15.4 s"
+   },
+   "lufs_before": -14.4,
+   "lufs_after": -14.4
   }
  },
  "parked": {
