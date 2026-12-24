@@ -1,0 +1,208 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A cozy pizza restaurant booth decorated with holiday string lights, framed by a snowy window in December. Leo, wearing a red-and-white striped polo shirt, and Mia, wearing dark denim overalls over a cozy sweater, sit side-by-side behind a wooden booth table. On the table sits a metal pizza tray holding one final slice of cheesy peppered pizza. Leo (left: a young adult man in his twenties, curly dark hair, wearing striped polo shirt) and Mia (right: a young adult woman in her twenties, short dark bob, wearing denim overalls), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 730,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo points proudly at the pizza slice on the tray. Mia rolls her eyes playfully with hands folded on the table. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo points out the window at the snow, wide-eyed. Mia turns her head to look out the window. The pizza slice sits on the tray. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia is still looking out the window. Leo reaches his hand stealthily toward the tray, smirking. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo leans heavily across the wooden table, pressing his right polo sleeve onto the pizza slice on the tray. Mia turns back, raising an eyebrow. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo sits up straight with wide, shocked eyes. The pizza tray is now completely empty. Mia sits calmly with hands resting on the table. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo stares down at the empty tray in disbelief, hands on his cheeks. Mia looks surprised at the empty tray. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo narrows his eyes suspiciously at Mia. Mia crosses her arms with a neutral expression. The pizza tray remains empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Mia faces forward with a calm smile, revealing a tiny red marinara sauce spot on her left cheek. The tray remains empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo points an accusing finger at the red sauce on Mia's cheek. Mia raises both hands defensively, looking exasperated. Tray is empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo puffs out his chest with a dramatic, upset expression. Mia smirks slightly, touching near her sauce-stained cheek. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Mia points her index finger directly at Leo's right arm. Leo looks down at his arm in confusion. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Mia points firmly at Leo's right striped sleeve. Leo turns his forearm over to inspect it. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo lifts his right arm. Stuck firmly to the underside of his striped polo sleeve is the missing cheesy pizza slice. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo stares in total embarrassment at the pizza slice stuck to his sleeve. Mia covers her mouth, laughing. Tray empty, red sauce on cheek, slice stuck to sleeve. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia wipes the red sauce off her left cheek with a napkin. Leo is still staring embarrassed at the pizza slice stuck to his sleeve. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia holds up a half-eaten mozzarella stick in her other hand, grinning. Leo stares blankly. Pizza slice remains stuck to Leo's sleeve, tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia reaches over and pulls the cheesy pizza slice off Leo's striped sleeve. Leo looks defeated. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia takes a happy bite of the pizza slice. Leo watches helplessly with wide eyes. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia smiles triumphantly holding the bitten slice. Leo looks at his stained sleeve with a sheepish grin. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  }
+ ]
+}
