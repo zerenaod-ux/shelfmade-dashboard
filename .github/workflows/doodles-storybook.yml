@@ -73,8 +73,14 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           DOODLES_HOLD_BEAT: ${{ inputs.hold }}
         run: |
+          # 2026-12-24: pipefail + SB_ID guard. On 2026-12-24 run 51645810136 the writer exited 1 ("no valid story:
+          # 16 shots") but `| tee` hid the exit code, so SB_ID was empty and the NEXT step failed with a misleading
+          # "pathspec 'doodles_engine/cutout/sb/.json'" git error. Now the write step itself fails and says why.
+          set -o pipefail
           python systems/doodles/stations/build/build.py write work | tee write.log
-          echo "SB_ID=$(grep '^SB_ID=' write.log | cut -d= -f2)" >> $GITHUB_ENV
+          SB_ID=$(grep '^SB_ID=' write.log | cut -d= -f2 || true)
+          if [ -z "$SB_ID" ]; then echo "::error::the writer gave no SB_ID (no story written)"; exit 1; fi
+          echo "SB_ID=$SB_ID" >> $GITHUB_ENV
       - name: Save the stills jobs (Kaggle reads them from the repo)
         run: |
           git config user.name 'doodles-bot'; git config user.email 'bot@users.noreply.github.com'
