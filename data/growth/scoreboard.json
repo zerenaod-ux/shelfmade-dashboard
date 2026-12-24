@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:37:11+00:00",
+ "updated": "2026-12-24T19:59:47+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
@@ -16,7 +16,7 @@
      "id": "zO_QwwPWhAk",
      "title": "Why Venus Spins Backwards \ud83e\ude90",
      "views": 48,
-     "vpd": 6.14,
+     "vpd": 6.13,
      "age_days": 7.8,
      "avg_percent": 6.29,
      "subs": 0
@@ -25,7 +25,7 @@
      "id": "OAJn-YWC0U4",
      "title": "Cicero: Death Isn't Fearful \ud83d\udd4a",
      "views": 22,
-     "vpd": 5.96,
+     "vpd": 5.93,
      "age_days": 3.7,
      "avg_percent": 22.8,
      "subs": 0
@@ -43,7 +43,7 @@
      "id": "YhZ7KAe15kY",
      "title": "Allen: Thought Creates Your Reality \ud83c\udf31",
      "views": 33,
-     "vpd": 5.8,
+     "vpd": 5.78,
      "age_days": 5.7,
      "avg_percent": 26.38,
      "subs": 0
@@ -504,7 +504,7 @@
   "mindlore": {
    "totals": {
     "videos": 250,
-    "views": 15268,
+    "views": 15270,
     "likes": 202,
     "subs": 18,
     "est_watch_hours": 86.9
@@ -516,7 +516,7 @@
      "id": "BgwkAyrdU8E",
      "title": "Why You Eat More With Friends \ud83c\udf55",
      "views": 546,
-     "vpd": 141.57,
+     "vpd": 141.0,
      "age_days": 3.9,
      "avg_percent": 40.59,
      "subs": 0
@@ -525,7 +525,7 @@
      "id": "2bOuW9kV2uM",
      "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
      "views": 1164,
-     "vpd": 133.92,
+     "vpd": 133.68,
      "age_days": 8.7,
      "avg_percent": 34.91,
      "subs": 0
@@ -534,7 +534,7 @@
      "id": "I8UcwQSaxYM",
      "title": "Why You Prefer Things Matching Your Initial \ud83d\udd24",
      "views": 766,
-     "vpd": 114.48,
+     "vpd": 114.22,
      "age_days": 6.7,
      "avg_percent": 42.48,
      "subs": 0
@@ -543,7 +543,7 @@
      "id": "cIv4CPHRfSo",
      "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
      "views": 335,
-     "vpd": 90.73,
+     "vpd": 90.35,
      "age_days": 3.7,
      "avg_percent": 36.13,
      "subs": 0
@@ -552,7 +552,7 @@
      "id": "r5LKEo0UVXw",
      "title": "Why You Get A Second Wind \ud83c\udfc3",
      "views": 435,
-     "vpd": 76.44,
+     "vpd": 76.23,
      "age_days": 5.7,
      "avg_percent": 39.4,
      "subs": 0
@@ -611,8 +611,8 @@
      "feature": "short length",
      "value": "31-45s",
      "n": 21,
-     "median_vpd": 11.07,
-     "lift": 20.13,
+     "median_vpd": 11.04,
+     "lift": 20.07,
      "rest_median_vpd": 0.53
     },
     {
@@ -638,8 +638,8 @@
      "feature": "speaks to \"you\"",
      "value": "title says you/your",
      "n": 64,
-     "median_vpd": 1.47,
-     "lift": 2.67,
+     "median_vpd": 1.46,
+     "lift": 2.66,
      "rest_median_vpd": 0.45
     },
     {
@@ -694,7 +694,7 @@
      "n": 122,
      "median_vpd": 0.53,
      "lift": 0.96,
-     "rest_median_vpd": 11.07
+     "rest_median_vpd": 11.04
     },
     {
      "metric": "vpd",
@@ -712,7 +712,7 @@
      "n": 79,
      "median_vpd": 0.45,
      "lift": 0.82,
-     "rest_median_vpd": 1.47
+     "rest_median_vpd": 1.46
     },
     {
      "metric": "vpd",
@@ -935,13 +935,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 715,
+    "views": 717,
     "likes": 4,
     "subs": 1,
     "videos": 12
    },
    "change_7d": {
-    "views": 3569,
+    "views": 3571,
     "likes": 28,
     "subs": 2,
     "videos": 40
@@ -962,7 +962,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 267,
-     "vpd": 12.68,
+     "vpd": 12.67,
      "age_days": 21.1,
      "avg_percent": 17.44,
      "subs": 1
@@ -971,7 +971,7 @@
      "id": "qGad1uVq6Bw",
      "title": "Why One Rude Comment Ruins Your Day \ud83d\ude20 | Leo & Mia",
      "views": 279,
-     "vpd": 12.1,
+     "vpd": 12.09,
      "age_days": 23.1,
      "avg_percent": 43.33,
      "subs": 0
@@ -980,7 +980,7 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 236,
-     "vpd": 9.19,
+     "vpd": 9.18,
      "age_days": 25.7,
      "avg_percent": 21.86,
      "subs": 1

@@ -1,23 +1,39 @@
 {
  "hot_themes": [
-  "Navigating difficult times and divine plans",
-  "Life lessons to prevent future regret",
-  "Overcoming ego and intellectual arrogance",
-  "Timeless wisdom from iconic figures",
-  "Hard life truths and reality checks"
+  "Life lessons you must never forget",
+  "God's hidden plan in difficult times",
+  "Historical figure wisdom for modern life",
+  "Overcoming ego and mindset shifts",
+  "Crucial truths to avoid future regret"
  ],
  "hook_patterns": [
-  "Urgent warning framework ('Always remember this or you will regret it')",
-  "Curated numbered list promising transformation ('X quotes that will change your life')",
-  "Perspective shift on suffering ('God's plan during tough times')"
+  "Warning/Urgency: 'Remember this or you will regret it later'",
+  "Numbered wisdom list linked to a famous persona",
+  "Spiritual reassurance during tough times ('God's plan in hard moments')"
  ],
  "ideas_for_us": [
-  "Marcus Aurelius on surviving hard times: Meditations quotes to read when everything falls apart",
-  "Seneca's urgent warning: 3 Stoic life lessons you must learn before it is too late",
-  "Leo Tolstoy on ego and pride: Lessons from 'War and Peace' to tame your mind",
-  "Benjamin Franklin's 4 daily habits for self-discipline that feel modern today"
+  {
+   "book_source": "Meditations by Marcus Aurelius",
+   "concept": "3 Stoic rules to handle hard times without breaking (God's plan & mindset theme)",
+   "hook": "Read this before you ruin your own peace today..."
+  },
+  {
+   "book_source": "The Art of War by Sun Tzu",
+   "concept": "4 ancient lessons on silent strategy so you never regret opening your mouth too soon",
+   "hook": "Sun Tzu warned about this 2,500 years ago..."
+  },
+  {
+   "book_source": "Letters from a Stoic by Seneca",
+   "concept": "Seneca's brutal truth about wasting time that will make you rethink your daily routine",
+   "hook": "The biggest mistake you are making with your age..."
+  },
+  {
+   "book_source": "The Bhagavad Gita (Public Domain translations)",
+   "concept": "Ancient Gita wisdom on why your hard times are actually a hidden blessing",
+   "hook": "When life falls apart, remember what Krishna said about destiny..."
+  }
  ],
  "updated": "2026-12-24",
  "sample": 59,
- "top_vpd": 790047
+ "top_vpd": 729927
 }
