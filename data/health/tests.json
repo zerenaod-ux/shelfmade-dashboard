@@ -1,9 +1,9 @@
 {
- "when_utc": "2026-12-24T15:50:05Z",
+ "when_utc": "2026-12-24T16:01:05Z",
  "python": "3.11",
  "ok": false,
- "tests": 1064,
- "passed": 1048,
+ "tests": 1067,
+ "passed": 1051,
  "skipped": 0,
  "known_red": 15,
  "new_red": [
@@ -12,6 +12,6 @@
  "stale_list": [],
  "wrote_real_files": [],
  "not_run": [],
- "run": "51618069369",
- "commit": "a09473f"
+ "run": "51619885306",
+ "commit": "5298ab7"
 }
