@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T20:16:52Z",
+ "at": "2026-12-24T22:47:27Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -56,8 +56,18 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-24T19:17:00Z"
+  },
+  {
+   "system": "How It Ticks",
+   "what": "Watch and decide: approve or skip",
+   "title": "Why a Thermos Keeps Coffee Hot for Hours ⚙️",
+   "card": 183,
+   "repo": "content-engine",
+   "since": "2026-12-24T22:21:08Z"
   }
  ],
- "auto_waiting": {},
+ "auto_waiting": {
+  "Doodles": 1
+ },
  "could_not_read": []
 }
