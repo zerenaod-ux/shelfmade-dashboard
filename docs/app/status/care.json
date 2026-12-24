@@ -1,5 +1,13 @@
 {
- "at": "2026-12-24T01:51Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-24T02:11Z",
+ "actions": [
+  {
+   "at": "2026-12-24T02:11Z",
+   "kind": "doctor",
+   "workflow": "ht3d-film-cpu scissors",
+   "run": 51477168578,
+   "what": "failed again after the re-run: doctor started (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }
