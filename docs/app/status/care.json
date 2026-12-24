@@ -1,12 +1,12 @@
 {
- "at": "2026-12-24T17:35Z",
+ "at": "2026-12-24T17:57Z",
  "actions": [
   {
-   "at": "2026-12-24T17:35Z",
-   "kind": "rerun",
+   "at": "2026-12-24T17:57Z",
+   "kind": "doctor",
    "workflow": "ht3d-film-cpu roller_blind",
    "run": 51617746282,
-   "what": "failed: re-ran its failed jobs once (ok)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
  "plain": "1 things handled"
