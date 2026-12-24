@@ -2,10 +2,6 @@
  "read_at": "2026-12-24",
  "metric": "median YouTube views per video by Chicago publish hour",
  "hours": {
-  "4": {
-   "n": 1,
-   "median": 0
-  },
   "6": {
    "n": 1,
    "median": 0
@@ -15,8 +11,8 @@
    "median": 7
   },
   "12": {
-   "n": 38,
-   "median": 4.0
+   "n": 39,
+   "median": 4
   },
   "13": {
    "n": 1,
@@ -54,8 +50,8 @@
  "slots": [
   {
    "slot": "12:00",
-   "slot_median": 4.0,
-   "slot_n": 38,
+   "slot_median": 4,
+   "slot_n": 39,
    "stronger_hours": [],
    "say": "keep"
   },
