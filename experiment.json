@@ -1,0 +1,50 @@
+{
+ "experiment": "doodles_hold_beat_odd_vs_even_run",
+ "metric": "avgPercent (YouTube average percentage viewed)",
+ "arms": {
+  "hold beat": {
+   "ripe": 0,
+   "booked": 2,
+   "avgPercent": null
+  },
+  "plain": {
+   "ripe": 0,
+   "booked": 1,
+   "avgPercent": null
+  }
+ },
+ "verdict": "NOT YET: 0 and 0 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)",
+ "analytics_collected": "2026-12-24",
+ "rows": [
+  {
+   "post": "gh761-dd-youtube",
+   "video": "L8UFQWO8uyo",
+   "arm": "hold beat",
+   "posted": "2026-12-25T18:00:00.000Z",
+   "title": "Why He Hid Behind The Popcorn 🍿 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh767-dd-youtube",
+   "video": "8zto45pNcrs",
+   "arm": "plain",
+   "posted": "2026-12-26T03:00:00.000Z",
+   "title": "Why Leo Lost His Phone In A Sandwich 🥪 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh772-dd-youtube",
+   "video": "KHcjnb-7soM",
+   "arm": "hold beat",
+   "posted": "2026-12-26T18:00:00.000Z",
+   "title": "Why His Pizza Slice Vanished 🍕 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  }
+ ]
+}
