@@ -1,47 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Focus on high-stakes social embarrassment or deep personal frustration (e.g., panic, rude comments, hurt feelings) rather than mundane logistics like planning or shopping.",
-   "Use direct, second-person accusatory or empathetic hooks ('Why One Rude Comment Ruins Your Day') instead of abstract nouns or 'How to' guides.",
-   "Keep the pacing tight and conversational, ensuring the psychological concept is revealed only after the relatable pain point is fully established.",
-   "Prioritize topics where the viewer immediately recognizes their own behavior in the character's reaction."
+   "Focus topics on highly relatable social friction and emotional hyper-fixation (panic scales, rude comments, harsh cooking ratings).",
+   "Anchor hooks in immediate high-stakes emotional reactions or direct social evaluation rather than passive workplace nods.",
+   "Target standard length (~42 seconds) while keeping visual dialogue fast-paced between Leo and Mia.",
+   "Use titles structured as explicit questions about emotional damage ('Why One Rude Comment...', 'How I Rate My Panic...')."
   ],
   "avoid": [
-   "Avoid 'How to' or instructional framing; the audience wants to see a skit, not a tutorial.",
-   "Do not use abstract psychological terms (e.g., 'Planning Fallacy', 'Rehearsal Trap') in the title or opening line.",
-   "Avoid low-stakes, low-emotion scenarios like ordering tap water or finding a door, which failed to generate engagement.",
-   "Stop using numbered episode titles (e.g., 'Ep. 4', '#11') as primary hooks; they performed poorly compared to descriptive emotional titles."
+   "Boring corporate/office setups like nodding in meetings, email inbox snares, or whiteboard interactions.",
+   "Abstract psychology labels as titles (e.g., 'The Planning Fallacy' or 'The Rehearsal Trap').",
+   "Absurdist object stories like revolting staplers or dramatic toasters that lack human psychological resonance."
   ],
-  "title_style": "Lead with a specific, relatable emotional trigger or social dilemma in the second person (e.g., 'Your Day', 'Your Panic') rather than naming the character or the abstract concept.",
+  "title_style": "High-performing titles frame acute social embarrassment or emotional stress as direct questions featuring Leo & Mia and emotive emojis.",
   "next_tests": [
-   "Test a 'Panic vs. Reaction' skit where Leo overreacts to a minor social glitch, contrasting it with Mia's calm dismissal.",
-   "Create a skit about 'The Regret Spiral' where Leo replays a 5-second awkward moment for 10 minutes, highlighting the psychology of rumination.",
-   "Experiment with a title that uses a direct question about a common annoyance, such as 'Why You Can't Ignore That One Comment?'"
+   "Test a topic around social comparison anxiety (e.g., watching a friend instantly master a hobby you've practiced for years).",
+   "Test a hook starting mid-argument during a high-stakes daily crisis (e.g., accidentally sending a private text to the group chat)."
   ],
-  "n": 87,
-  "best_vpd": 14.7,
+  "n": 91,
+  "best_vpd": 12.76,
   "best_title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia"
  },
- "updated": "2026-12-21",
+ "updated": "2026-12-24",
  "full": {
   "do_more": [
-   "Focus topics on physical activities and athletic or digital failures rather than workplace panic or late-night anxiety",
-   "Use action-oriented titles starting with 'How' followed by a specific humorous failure or challenge",
-   "Maintain the standard full-length video format as it outperforms shorter narrative variants in retention and daily views",
-   "Incorporate rapid-fire comedic friction between Leo and Mia involving tangible obstacles like muddy shortcuts or races"
+   "Focus topics on relatable physical struggles or digital frustrations (like running a 5K, getting muddy, or clearing digital clutter) rather than passive time-based panics.",
+   "Use action-oriented title hooks starting with 'How Leo...' or 'How A...' that clearly set up a physical or digital mishap.",
+   "Frame the dynamic around Leo attempting a specific goal and failing visibly while Mia reacts to the tangible mess.",
+   "Keep the animation pacing fast with clear visual visual gags within standard-length (~42s) framing."
   ],
   "avoid": [
-   "Avoid slice-of-life workplace disasters or corporate slide deck themes which show low engagement",
-   "Avoid early morning panic or insomnia-related topics that rely on quiet psychological dread rather than overt comedy",
-   "Avoid episodic numbering like 'Ep. 5' in titles as standalone descriptive hooks perform better"
+   "Vague time-based titles like '4:30 AM Panic' or '5 PM Slide Deck Disaster' that do not clearly hint at a funny physical outcome.",
+   "Topics based around moving house, online dating, or simple dinner parties that the owner has explicitly rejected.",
+   "Abstract anxiety or work-deadline scenarios that lack dynamic visual movement."
   ],
-  "title_style": "Winning titles start with 'How' followed by a relatable protagonist failure and an emoji, avoiding episodic numbers.",
+  "title_style": "Winning titles use an active 'How [Subject] [Action/Fail]' structure paired with a relevant emoji to promise a funny, specific physical mishap.",
   "next_tests": [
-   "Test a full-length video exploring psychological concepts through a disastrous cooking competition instead of a social outing",
-   "Test framing a procrastination concept around attempting a absurdly difficult physical DIY project"
+   "Test a video titled 'How Leo Fails a Simple DIY Repair \ud83d\udee0\ufe0f | Leo & Mia' to see if physical home-repair chaos matches the 5K running performance.",
+   "Test a digital topic like 'How Leo Lost an Entire Unsaved File \ud83d\udcbb | Leo & Mia' to double down on the strong retention seen in digital clutter topics."
   ],
   "n": 7,
-  "best_vpd": 0.22,
+  "best_vpd": 0.19,
   "best_title": "How Leo Fails His First 5K \ud83d\ude05 | Leo & Mia"
  }
 }

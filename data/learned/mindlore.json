@@ -1,46 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Focus on highly relatable, everyday behavioral quirks and physical sensations (e.g., matching initial preferences, sad songs, humming, fridge staring).",
-   "Use specific physiological or emotional triggers in titles that spark immediate curiosity (e.g., chest warmth, freezing, glowing cheeks).",
-   "Keep phrasing punchy and direct, starting titles with 'Why You...' to establish an immediate, personal psychological loop.",
-   "Target concise, highly observable psychological phenomena rather than abstract theoretical book titles."
+   "Start titles with hyper-relatable everyday behaviors framed as 'Why You [action]' (e.g., 'Why You Eat More With Friends', 'Why You Prefer Things Matching Your Initial').",
+   "Focus topics on physical or somatic micro-experiences that viewers recognize immediately in their daily lives, such as freezing, humming, dizzy spells, or sleeping habits.",
+   "Include a single relevant emoji at the end of every Short title to increase visual click-through rate.",
+   "Keep video length standard (around 42 seconds) to allow narrative depth for high completion and re-watch rates."
   ],
   "avoid": [
-   "Using dry, academic book titles or direct author/publication references as video titles (e.g., 'Psychology And Industrial Efficiency').",
-   "Asking overly broad, rhetorical philosophical questions that lack an immediate behavioral hook (e.g., 'Do you truly know yourself?').",
-   "Cluttering titles with obscure historical names or outdated concepts."
+   "Avoid abstract, open-ended question titles (e.g., 'Do you truly know yourself?', 'Is self-consciousness a trap?').",
+   "Avoid academic book titles or historical references (e.g., 'Did Munsterberg predict this?', 'The Analysis of Mind').",
+   "Avoid generic or high-level philosophical topics that lack a personal, visceral hook."
   ],
-  "title_style": "Winning titles invariably use a direct 'Why You [Relatable Behavior/Reaction] [Emoji]' formula that immediately names a hidden psychological quirk the viewer instantly recognizes in themselves.",
+  "title_style": "Winning titles use the declarative formula 'Why You [Relatable Daily Experience/Somatic Reaction]' ending with a single visual emoji.",
   "next_tests": [
-   "Test 3 new Shorts starting with 'Why You [Common Habit]' based on classic behavioral observations from public-domain texts.",
-   "Compare a standard psychological phenomenon framed as a physical body reaction versus an abstract mental state."
+   "Test standard (~42s) vs tight (~30s) scripts using the exact same 'Why You...' topic formula to measure retention drops.",
+   "Test high-arousal bodily reactions ('Why You Flinch', 'Why Your Heart Races When...') against behavioral habits to see which yields higher engagement."
   ],
-  "n": 160,
-  "best_vpd": 201.78,
-  "best_title": "Why You Prefer Things Matching Your Initial \ud83d\udd24"
+  "n": 165,
+  "best_vpd": 146.99,
+  "best_title": "Why You Eat More With Friends \ud83c\udf55"
  },
  "full": {
   "do_more": [
-   "Focus on relatable internal psychological conflicts like contradictions, overthinking, and dreams, drawing from authors like Freud and Le Bon.",
-   "Use direct second-person interrogative hooks starting with 'Do you' or 'Why do you' addressing specific subconscious habits.",
-   "Keep full-length titles formatted as a direct personal question paired with the psychologist's name using a pipe separator.",
-   "Target emotional friction points where the listener feels caught off guard by their own mind's hidden mechanics."
+   "Frame titles around specific internal conflict or sudden emotional reactions (e.g., holding contradictory beliefs, overthinking a minor mistake) rather than abstract societal questions.",
+   "Name classic authors directly in the title using the 'Question | Author' format, as named-author questions outperform generic textbook titles.",
+   "Target introspective self-interrogations that trigger immediate personal relevance in the first sentence."
   ],
   "avoid": [
-   "Generic textbook chapter titles like 'Guided reading' or dry academic topic names.",
-   "Abstract group psychology and crowd behavior topics that failed in past uploads.",
-   "Starting hooks with statements or observations instead of an immediate, provocative personal question."
+   "Dry academic titles like 'Guided reading', generic topic labels, or numbered reading series tags.",
+   "Vague high-level sociological questions like 'Do symbols drive social change?' or 'Why do we accept suggestions?'",
+   "Repeating the rejected crowd-psychology hook format ('You notice your opinions shift...')."
   ],
-  "title_style": "Phrased as a direct, provocative second-person question tackling a specific mental quirk, followed by the author's name separated by a pipe.",
+  "title_style": "High-performing titles use direct, personal 'Why do you...' or 'Do you...' questions about specific mental quirks paired with the author's name.",
   "next_tests": [
-   "Test a Freud-based full-length video exploring why people sabotage their own happiness using a 'Why do you...' hook.",
-   "Test a William James-based full-length video targeting why we ignore obvious truths in daily life with a 'Do you...' hook.",
-   "Test a shorter duration structural variant for a high-performing topic to see if higher average percentage retention boosts daily views."
+   "Test an emotional suppression topic from Freud with an immediate provocative self-inquiry hook.",
+   "Test a perceptual focus hook from William James framed around personal blindspots rather than generic reading titles."
   ],
   "n": 35,
-  "best_vpd": 3.25,
+  "best_vpd": 2.48,
   "best_title": "Do you hold contradictory beliefs at once? | Gustave Le Bon"
  },
- "updated": "2026-12-21"
+ "updated": "2026-12-24"
 }

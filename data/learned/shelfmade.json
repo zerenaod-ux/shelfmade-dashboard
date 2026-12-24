@@ -1,46 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Create titles that start with a curiosity\u2011driven \"How\" or \"Why\" phrase followed by a surprising fact and an emoji",
-   "Focus on concrete, observable phenomena (animals, physics, everyday hacks) rather than abstract philosophy",
-   "Keep the script tight (~30\u202fseconds) with a fast hook in the first 3\u20115 seconds",
-   "Use simple, vivid language and end with a quick takeaway or question to spark comments",
-   "Add a visual hook (e.g., unexpected animation or close\u2011up) that matches the title promise"
+   "Use direct challenge hooks or intriguing provocative claims like 'You were taught X wrong' or '[Author] would hate how you live' instead of dry academic summaries.",
+   "Target specific, counter-intuitive mechanisms (e.g., 'How Woodpeckers Beat Brain Shocks' or 'Studies In Pessimism') rather than vague moral questions like 'Can you be truly honest?'.",
+   "Keep scripts tightly structured under standard length (around 30 to 42 seconds) with concrete, visual, or historical real-world applications.",
+   "Focus topics on power, survival, physical phenomena, or dark classical philosophy (Sun Tzu, Machiavelli, Schopenhauer, Cicero)."
   ],
   "avoid": [
-   "Opening with personal names or quote attributions (e.g., \"Allen:\" or \"Seneca:\")",
-   "Purely abstract or moral\u2011lesson hooks without a tangible hook",
-   "Longer, slower\u2011pacing scripts (~45\u202fseconds+) that dilute the curiosity spark",
-   "Generic \"self\u2011help\" phrasing without a specific, surprising element"
+   "Generic rhetorical question titles that sound like homework (e.g., 'What is justice?', 'Is suffering optional?').",
+   "Boring 'in 60 seconds' summary formats or direct 'Author: Lesson' quote repetition.",
+   "Abstract self-help platitudes about generic virtue, belief, or inner peace."
   ],
-  "title_style": "Lead with a \"How/Why\" hook, a concrete surprise, and a relevant emoji to signal the video\u2019s punchy, visual story",
+  "title_style": "Winning titles use bold, direct claims, highly specific counter-intuitive mechanisms, or confrontational call-outs ('[Author] would hate how you live') rather than weak open questions.",
   "next_tests": [
-   "A/B test 30\u2011second \"tight\" scripts vs 45\u2011second \"standard\" versions for the same \"How X\" topic to see which drives higher VPD",
-   "Try adding a direct question at the end of the title (e.g., \"How Ants Build Living Bridges \ud83c\udf09?\"), measuring click\u2011through and retention",
-   "Experiment with swapping emojis for different visual cues (science vs nature icons) to gauge impact on shares and binge\u2011watching"
+   "Test a confrontational hook style on Stoicism: 'Marcus Aurelius would be disgusted by your morning routine.'",
+   "Test a tight 30-second breakdown of a dark psychological concept from Nietzsche or Schopenhauer using a practical modern analogy."
   ],
-  "n": 181,
-  "best_vpd": 6.92,
-  "best_title": "How Arctic Foxes Outsmart Winter \u2744"
+  "n": 186,
+  "best_vpd": 6.2,
+  "best_title": "Cicero: Death Isn't Fearful \ud83d\udd4a"
  },
  "full": {
   "do_more": [
-   "Focus on concrete science, nature, and physical processes (e.g., Venus, Cacao, Light, Sleep) rather than abstract philosophical warnings.",
-   "Use clear, visually descriptive nouns in titles like 'Venus', 'Cacao', 'Light', and 'Rainbow'.",
-   "Include relevant emojis in titles for science and process-based topics to signal high-value educational content."
+   "Focus topics on concrete, curiosities of natural science and practical biology/physics (e.g., Venus, Cacao, Rainbows) which outperform abstract philosophy.",
+   "Frame titles around clear, visual, 'How' or 'Why' questions that promise an immediate visual or mechanical explanation.",
+   "Include emojis at the end of titles to improve visual scanning and click-through appeal.",
+   "Target mid-length retention-focused scripts where complex visual phenomena are broken down simply."
   ],
   "avoid": [
-   "Avoid generic philosophical clickbait titles using author names and warnings like 'had a warning for you' or 'You were taught X wrong'.",
-   "Avoid zero-view science/nature topics that lack strong search intent or clear everyday visual appeal."
+   "Vague philosophical call-outs like '[Author] had a warning for you' or 'You were taught X wrong'.",
+   "Generic self-help framing and preachy questions (e.g., 'Put effort into practice' or 'Do your thoughts create your reality?').",
+   "Dense classic text references without a clear, modern, visual hook."
   ],
-  "title_style": "Winning titles clearly promise a physical 'how-to' or 'why' explanation of a tangible phenomenon using concrete nouns.",
+  "title_style": "Clear, curiosity-driven questions starting with 'Why' or 'How' about tangible real-world phenomena paired with a single relevant emoji outperform cryptic or preachy book titles.",
   "next_tests": [
-   "Test a 3-minute+ deep-dive video explaining a single complex physical science topic using public domain historical texts.",
-   "Test applying the high-performing 'How X Becomes Y' structure to a new everyday item or natural phenomenon."
+   "Test bridging classical book insights with concrete science topics (e.g., 'Why Marcus Aurelius Slept Like A Log \ud83e\udeb5').",
+   "Compare standard 42s explanatory videos against tight 30s videos specifically using science and nature curiosities."
   ],
-  "n": 57,
-  "best_vpd": 9.76,
+  "n": 58,
+  "best_vpd": 6.25,
   "best_title": "Why Venus Spins Backwards \ud83e\ude90"
  },
- "updated": "2026-12-21"
+ "updated": "2026-12-24"
 }
