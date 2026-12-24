@@ -7,14 +7,11 @@
   "doodles": 2,
   ".github/workflows/ht3d-seatbelt.yml": 2,
   "ht3d-film-cpu garage_door": 1,
-  ".github/workflows/yt-doodles-shorts.yml": 2
+  ".github/workflows/yt-doodles-shorts.yml": 2,
+  "ht3d-film-cpu scissors": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-13 05:27Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
   {
    "t": "12-13 09:05Z",
    "msg": "doodles: API quota/rate limit: resets by itself (no change needed)"
@@ -250,9 +247,13 @@
   {
    "t": "12-23 10:20Z",
    "msg": "sys-doodles-status: no safe automatic fix found"
+  },
+  {
+   "t": "12-24 02:12Z",
+   "msg": "ht3d-film-cpu scissors: no safe automatic fix found"
   }
  ],
- "at": "2026-12-24T01:50:48Z",
+ "at": "2026-12-24T02:12:06Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -280,11 +281,13 @@
   "sys-shelfmade-status": 51090065051,
   "ht3d-film-cpu garage_door": 51129959352,
   ".github/workflows/yt-doodles-shorts.yml": 51187631747,
-  "sys-doodles-status": 51303026208
+  "sys-doodles-status": 51303026208,
+  "ht3d-film-cpu scissors": 51477168578
  },
  "fails": {
   "care-drill": 1,
   "ht3d-film-cpu garage_door": 1,
-  ".github/workflows/yt-doodles-shorts.yml": 1
+  ".github/workflows/yt-doodles-shorts.yml": 1,
+  "ht3d-film-cpu scissors": 1
  }
 }
