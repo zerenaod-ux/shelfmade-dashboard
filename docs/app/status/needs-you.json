@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T12:09:26Z",
+ "at": "2026-12-24T13:37:55Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -30,14 +30,6 @@
    "since": "2026-12-24T02:12:06Z"
   },
   {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "Why a Pocket Knife Can't Snap Shut ⚙️",
-   "card": 182,
-   "repo": "content-engine",
-   "since": "2026-12-24T10:39:18Z"
-  },
-  {
    "system": "Eri-Doodles",
    "what": "Watch and approve the current cut, and a channel and its keys",
    "title": "ep001",
@@ -58,6 +50,8 @@
    "since": "2026-12-24T11:07:31Z"
   }
  ],
- "auto_waiting": {},
+ "auto_waiting": {
+  "Doodles": 1
+ },
  "could_not_read": []
 }
