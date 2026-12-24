@@ -1,0 +1,12 @@
+{
+ "job": "howitticks",
+ "kind": "post",
+ "units": 51,
+ "calls": {
+  "refused:thumbnails.set": 1,
+  "videos.update": 1
+ },
+ "run": "51618800485-ad3e37",
+ "at": "2026-12-24T15:52:57Z",
+ "refused_at_most": 50
+}

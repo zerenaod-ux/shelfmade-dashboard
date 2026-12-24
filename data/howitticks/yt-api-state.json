@@ -221,12 +221,12 @@
    "opening": "fixed"
   },
   "ce-20261216-1075-pullstarter": {
-   "video": "xuzqdAhtTKE",
+   "video": "-LdsYUFerC4",
    "due": "2026-12-27T18:30:00.000Z",
    "title": "Why a Mower Cord Always Snaps Back \u2699",
    "by": "youtube-api",
    "voice": "andrew",
-   "swapped_from": "zlXXfOiXVUg",
+   "swapped_from": "xuzqdAhtTKE",
    "sound": "loud",
    "opening": "fixed"
   },
@@ -491,6 +491,18 @@
    "why": "replaced by xuzqdAhtTKE (same film, clear opening)",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "parked_by": "api"
+  },
+  "ce-20261216-1075-pullstarter@xuzqdAhtTKE": {
+   "video": "xuzqdAhtTKE",
+   "title": "Why a Mower Cord Always Snaps Back \u2699",
+   "by": "youtube-api",
+   "voice": "andrew",
+   "swapped_from": "zlXXfOiXVUg",
+   "sound": "loud",
+   "opening": "fixed",
+   "was_due": "2026-12-27T18:30:00.000Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "replaced by -LdsYUFerC4 (rebuilt film)"
   }
  },
  "to_park": {}
