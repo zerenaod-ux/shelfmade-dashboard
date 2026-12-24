@@ -2,7 +2,7 @@
  "brand": "mindlore",
  "channel": "MindLore",
  "subscribers": "18",
- "collected": "2026-12-23",
+ "collected": "2026-12-24",
  "note": "",
  "videos": [
   {
@@ -11,13 +11,13 @@
    "published": "2026-12-16T03:00:55Z",
    "duration": "PT38S",
    "privacy": "public",
-   "views": 1163,
+   "views": 1164,
    "likes": 18,
    "comments": 1,
    "avgSeconds": 13,
-   "avgPercent": 34.94,
+   "avgPercent": 34.91,
    "subsGained": 0,
-   "engagedPct": 62.7
+   "engagedPct": 62.8
   },
   {
    "id": "6tz6Hvcipk0",
@@ -53,7 +53,7 @@
    "published": "2026-12-18T03:02:23Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 765,
+   "views": 766,
    "likes": 8,
    "comments": 1,
    "avgSeconds": 14,
@@ -67,9 +67,13 @@
    "published": "2026-12-21T23:00:36Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 614,
+   "views": 616,
    "likes": 4,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 15,
+   "avgPercent": 44.08,
+   "subsGained": 1,
+   "engagedPct": 31.9
   },
   {
    "id": "BgwkAyrdU8E",
@@ -77,13 +81,13 @@
    "published": "2026-12-20T23:03:28Z",
    "duration": "PT37S",
    "privacy": "public",
-   "views": 544,
+   "views": 546,
    "likes": 8,
    "comments": 0,
    "avgSeconds": 15,
-   "avgPercent": 41.04,
+   "avgPercent": 40.59,
    "subsGained": 0,
-   "engagedPct": 52.6
+   "engagedPct": 51.8
   },
   {
    "id": "hN9cvYeSi48",
@@ -91,11 +95,11 @@
    "published": "2026-12-17T03:01:52Z",
    "duration": "PT33S",
    "privacy": "public",
-   "views": 500,
+   "views": 501,
    "likes": 6,
    "comments": 1,
    "avgSeconds": 13,
-   "avgPercent": 41.97,
+   "avgPercent": 42.2,
    "subsGained": 1,
    "engagedPct": 51.5
   },
@@ -105,7 +109,7 @@
    "published": "2026-12-14T23:03:39Z",
    "duration": "PT16S",
    "privacy": "public",
-   "views": 493,
+   "views": 494,
    "likes": 6,
    "comments": 1,
    "avgSeconds": 11,
@@ -119,7 +123,7 @@
    "published": "2026-12-19T03:02:19Z",
    "duration": "PT32S",
    "privacy": "public",
-   "views": 434,
+   "views": 435,
    "likes": 2,
    "comments": 1,
    "avgSeconds": 12,
@@ -142,32 +146,18 @@
    "engagedPct": 16.8
   },
   {
-   "id": "zm7AFEO6250",
-   "title": "Why Old Scents Unlock Deep Memories \ud83c\udf38",
-   "published": "2026-12-13T03:02:30Z",
-   "duration": "PT33S",
-   "privacy": "public",
-   "views": 351,
-   "likes": 4,
-   "comments": 1,
-   "avgSeconds": 11,
-   "avgPercent": 35.99,
-   "subsGained": 1,
-   "engagedPct": 26.5
-  },
-  {
    "id": "cIv4CPHRfSo",
    "title": "Why Strangers Look Away In Elevators \ud83d\udc65",
    "published": "2026-12-21T03:00:35Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 332,
+   "views": 334,
    "likes": 0,
    "comments": 1,
    "avgSeconds": 12,
-   "avgPercent": 35.08,
+   "avgPercent": 36.13,
    "subsGained": 0,
-   "engagedPct": 59.9
+   "engagedPct": 60.7
   },
   {
    "id": "HbhR_5X_RLM",
@@ -175,13 +165,13 @@
    "published": "2026-12-20T03:00:30Z",
    "duration": "PT33S",
    "privacy": "public",
-   "views": 320,
+   "views": 321,
    "likes": 2,
    "comments": 1,
-   "avgSeconds": 17,
-   "avgPercent": 54.14,
+   "avgSeconds": 18,
+   "avgPercent": 54.86,
    "subsGained": 0,
-   "engagedPct": 39.0
+   "engagedPct": 40.0
   },
   {
    "id": "TbWW3mHgwVQ",
@@ -196,6 +186,30 @@
    "avgPercent": 64.7,
    "subsGained": 0,
    "engagedPct": 29.2
+  },
+  {
+   "id": "I7-W0BvJbsw",
+   "title": "Why Direct Glares Make Cheeks Warm \ud83d\ude33",
+   "published": "2026-12-10T03:02:20Z",
+   "duration": "PT53S",
+   "privacy": "public",
+   "views": 284,
+   "likes": 3,
+   "comments": 1,
+   "avgSeconds": 15,
+   "avgPercent": 28.84,
+   "subsGained": 0,
+   "engagedPct": 38.0
+  },
+  {
+   "id": "vND6ulWZAA4",
+   "title": "Why Your Afternoon Slump Triggers Naps \ud83d\ude34",
+   "published": "2026-12-23T03:02:52Z",
+   "duration": "PT39S",
+   "privacy": "public",
+   "views": 259,
+   "likes": 2,
+   "comments": 0
   },
   {
    "id": "YXhEij7lpgo",
@@ -226,16 +240,6 @@
    "engagedPct": 61.3
   },
   {
-   "id": "vND6ulWZAA4",
-   "title": "Why Your Afternoon Slump Triggers Naps \ud83d\ude34",
-   "published": "2026-12-23T03:02:52Z",
-   "duration": "PT39S",
-   "privacy": "public",
-   "views": 244,
-   "likes": 2,
-   "comments": 0
-  },
-  {
    "id": "THxILKUHd50",
    "title": "Why Songs Get Stuck \ud83c\udfb6",
    "published": "2026-12-06T03:01:49Z",
@@ -250,14 +254,28 @@
    "engagedPct": 52.4
   },
   {
+   "id": "HU5nuPL7PpA",
+   "title": "Why You Hate Your Own Voice \ud83c\udfa4",
+   "published": "2026-12-24T03:02:58Z",
+   "duration": "PT37S",
+   "privacy": "public",
+   "views": 205,
+   "likes": 2,
+   "comments": 0
+  },
+  {
    "id": "dn5B0OhvauA",
    "title": "Why Your Mind Races In Silence \ud83e\udd10",
    "published": "2026-12-22T03:00:29Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 184,
+   "views": 191,
    "likes": 2,
-   "comments": 0
+   "comments": 0,
+   "avgSeconds": 9,
+   "avgPercent": 26.1,
+   "subsGained": 0,
+   "engagedPct": 46.2
   },
   {
    "id": "UUoVjHCcU24",
@@ -288,12 +306,22 @@
    "engagedPct": 33.3
   },
   {
+   "id": "Sk9UJM_0VaU",
+   "title": "Why Talking to Yourself Improves Focus \ud83d\udde3\ufe0f",
+   "published": "2026-12-22T23:00:22Z",
+   "duration": "PT37S",
+   "privacy": "public",
+   "views": 146,
+   "likes": 2,
+   "comments": 0
+  },
+  {
    "id": "n76zWeDgRaU",
    "title": "Why Small Mistakes Cause Heavy Guilt \ud83d\ude14",
    "published": "2026-12-11T03:02:26Z",
    "duration": "PT1M5S",
    "privacy": "public",
-   "views": 141,
+   "views": 142,
    "likes": 1,
    "comments": 1,
    "avgSeconds": 30,
@@ -302,13 +330,13 @@
    "engagedPct": 42.6
   },
   {
-   "id": "Sk9UJM_0VaU",
-   "title": "Why Talking to Yourself Improves Focus \ud83d\udde3\ufe0f",
-   "published": "2026-12-22T23:00:22Z",
-   "duration": "PT37S",
+   "id": "g58UPk7R3U4",
+   "title": "Why You Bounce Your Leg Sitting Still \ud83e\uddb5",
+   "published": "2026-12-23T23:00:39Z",
+   "duration": "PT36S",
    "privacy": "public",
-   "views": 135,
-   "likes": 2,
+   "views": 133,
+   "likes": 0,
    "comments": 0
   },
   {
@@ -321,9 +349,9 @@
    "likes": 1,
    "comments": 1,
    "avgSeconds": 26,
-   "avgPercent": 77.52,
+   "avgPercent": 78.85,
    "subsGained": 0,
-   "engagedPct": 32.5
+   "engagedPct": 32.2
   },
   {
    "id": "9WzReCi_1lc",
@@ -382,34 +410,6 @@
    "engagedPct": 38.5
   },
   {
-   "id": "FbGgdJnT26E",
-   "title": "Why Your Curiosity Powers Story Twists \ud83d\ude32",
-   "published": "2026-11-25T03:00:47Z",
-   "duration": "PT1M4S",
-   "privacy": "public",
-   "views": 109,
-   "likes": 2,
-   "comments": 1,
-   "avgSeconds": 30,
-   "avgPercent": 47.61,
-   "subsGained": 0,
-   "engagedPct": 22.0
-  },
-  {
-   "id": "JRQqIm2kxkM",
-   "title": "Why Public Speaking Makes Your Heart Race \ud83d\udc93",
-   "published": "2026-12-14T18:06:51Z",
-   "duration": "PT17S",
-   "privacy": "public",
-   "views": 108,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 10,
-   "avgPercent": 62.12,
-   "subsGained": 0,
-   "engagedPct": 22.2
-  },
-  {
    "id": "5VsGb5G4mYA",
    "title": "Why Your Eyebrows Twitch On Surprises \ud83d\ude32",
    "published": "2026-11-28T03:00:39Z",
@@ -424,20 +424,6 @@
    "engagedPct": 48.1
   },
   {
-   "id": "UKeLPRRr2Gg",
-   "title": "Why You Can't Tick \ud83e\udd10",
-   "published": "2026-12-13T23:02:40Z",
-   "duration": "PT1M2S",
-   "privacy": "public",
-   "views": 101,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 20.9,
-   "subsGained": 0,
-   "engagedPct": 50.5
-  },
-  {
    "id": "j1NIT56Mo8w",
    "title": "Why Waiting Feels Slower \u23f3",
    "published": "2026-12-05T23:02:12Z",
@@ -450,20 +436,6 @@
    "avgPercent": 38.88,
    "subsGained": 0,
    "engagedPct": 52.0
-  },
-  {
-   "id": "V8InsNplcoc",
-   "title": "Why do you dream about falling? | Sigmund Freud",
-   "published": "2026-11-10T00:00:03Z",
-   "duration": "PT8M23S",
-   "privacy": "public",
-   "views": 96,
-   "likes": 2,
-   "comments": 1,
-   "avgSeconds": 112,
-   "avgPercent": 22.38,
-   "subsGained": 0,
-   "engagedPct": 28.1
   },
   {
    "id": "zC6Ji_p63kI",
@@ -658,6 +630,34 @@
    "engagedPct": 24.3
   },
   {
+   "id": "mFEk4odtwLg",
+   "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
+   "published": "2026-12-19T03:00:02Z",
+   "duration": "PT33S",
+   "privacy": "public",
+   "views": 63,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 16,
+   "avgPercent": 49.53,
+   "subsGained": 0,
+   "engagedPct": 45.2
+  },
+  {
+   "id": "md9q--G7er8",
+   "title": "Why Wolves Chase Each Other \ud83e\udd14",
+   "published": "2026-11-21T23:01:52Z",
+   "duration": "PT55S",
+   "privacy": "public",
+   "views": 63,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 17,
+   "avgPercent": 31.75,
+   "subsGained": 0,
+   "engagedPct": 31.7
+  },
+  {
    "id": "X9Z1e8QV6PQ",
    "title": "Why Silence Heals Your Brain",
    "published": "2026-11-11T03:02:00Z",
@@ -670,20 +670,6 @@
    "avgPercent": 46.98,
    "subsGained": 0,
    "engagedPct": 50.8
-  },
-  {
-   "id": "mFEk4odtwLg",
-   "title": "Why Standing Up Makes You Dizzy \ud83d\ude35",
-   "published": "2026-12-19T03:00:02Z",
-   "duration": "PT33S",
-   "privacy": "public",
-   "views": 62,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 16,
-   "avgPercent": 49.53,
-   "subsGained": 0,
-   "engagedPct": 45.2
   },
   {
    "id": "70hQFkZl71o",
@@ -736,10 +722,10 @@
    "views": 59,
    "likes": 2,
    "comments": 0,
-   "avgSeconds": 55,
-   "avgPercent": 33.81,
+   "avgSeconds": 61,
+   "avgPercent": 37.25,
    "subsGained": 0,
-   "engagedPct": 58.1
+   "engagedPct": 59.1
   },
   {
    "id": "xPmE_Y7DFjI",
@@ -990,20 +976,6 @@
    "engagedPct": 34.9
   },
   {
-   "id": "MTXe8IAf__g",
-   "title": "Why a deadline makes your stomach knot",
-   "published": "2026-11-09T18:02:22Z",
-   "duration": "PT56S",
-   "privacy": "public",
-   "views": 43,
-   "likes": 1,
-   "comments": 1,
-   "avgSeconds": 60,
-   "avgPercent": 108.72999999999999,
-   "subsGained": 0,
-   "engagedPct": 51.2
-  },
-  {
    "id": "7hPDKOKO5oI",
    "title": "Can you think more logically?",
    "published": "2026-06-18T04:51:56Z",
@@ -1116,6 +1088,20 @@
    "engagedPct": 50.0
   },
   {
+   "id": "up2dlmMxvcg",
+   "title": "Suggestion and Autosuggestion",
+   "published": "2026-10-23T04:16:27Z",
+   "duration": "PT53S",
+   "privacy": "public",
+   "views": 34,
+   "likes": 0,
+   "comments": 0,
+   "avgSeconds": 18,
+   "avgPercent": 34.96,
+   "subsGained": 0,
+   "engagedPct": 63.6
+  },
+  {
    "id": "YT26hcYPqPA",
    "title": "Do others define you?",
    "published": "2026-06-14T19:38:54Z",
@@ -1123,11 +1109,7 @@
    "privacy": "public",
    "views": 34,
    "likes": 2,
-   "comments": 0,
-   "avgSeconds": 38,
-   "avgPercent": 71.11,
-   "subsGained": 0,
-   "engagedPct": 100.0
+   "comments": 0
   },
   {
    "id": "jOEdfTNOhvc",
@@ -1158,32 +1140,18 @@
    "engagedPct": 42.4
   },
   {
-   "id": "up2dlmMxvcg",
-   "title": "Suggestion and Autosuggestion",
-   "published": "2026-10-23T04:16:27Z",
-   "duration": "PT53S",
-   "privacy": "public",
-   "views": 33,
-   "likes": 0,
-   "comments": 0,
-   "avgSeconds": 18,
-   "avgPercent": 34.96,
-   "subsGained": 0,
-   "engagedPct": 63.6
-  },
-  {
-   "id": "enlkJrZ0aqc",
-   "title": "The part of Crowd nobody mentions.",
-   "published": "2026-11-09T03:01:32Z",
-   "duration": "PT55S",
+   "id": "Y2dnDEONRD0",
+   "title": "Is blushing a sign of confusion?",
+   "published": "2026-11-06T03:01:33Z",
+   "duration": "PT57S",
    "privacy": "public",
    "views": 32,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 28,
-   "avgPercent": 51.81,
+   "avgSeconds": 14,
+   "avgPercent": 25.28,
    "subsGained": 0,
-   "engagedPct": 56.2
+   "engagedPct": 46.9
   },
   {
    "id": "GzQK0sKMEEs",
@@ -1194,6 +1162,20 @@
    "views": 31,
    "likes": 0,
    "comments": 0
+  },
+  {
+   "id": "VrzeqqTVbe8",
+   "title": "Why You Pick The Middle Option \ud83c\udfaf",
+   "published": "2026-12-10T18:06:52Z",
+   "duration": "PT52S",
+   "privacy": "public",
+   "views": 30,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 22,
+   "avgPercent": 42.58,
+   "subsGained": 0,
+   "engagedPct": 30.0
   },
   {
    "id": "GEKuGI-b_2Y",
@@ -1260,10 +1242,10 @@
    "views": 29,
    "likes": 0,
    "comments": 3,
-   "avgSeconds": 84,
-   "avgPercent": 16.69,
+   "avgSeconds": 78,
+   "avgPercent": 15.4,
    "subsGained": 0,
-   "engagedPct": 39.3
+   "engagedPct": 41.4
   },
   {
    "id": "vTk9JMEjaSQ",
@@ -1278,20 +1260,6 @@
    "avgPercent": 26.47,
    "subsGained": 0,
    "engagedPct": 62.1
-  },
-  {
-   "id": "Q5jlEzEH7as",
-   "title": "Why Kids Laugh at Surprise Endings \ud83d\ude04",
-   "published": "2026-11-26T23:02:11Z",
-   "duration": "PT1M2S",
-   "privacy": "public",
-   "views": 28,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 19,
-   "avgPercent": 31.11,
-   "subsGained": 0,
-   "engagedPct": 53.6
   },
   {
    "id": "CH3X01m7mio",
@@ -1336,6 +1304,20 @@
    "engagedPct": 40.7
   },
   {
+   "id": "xBaiLW-oBrs",
+   "title": "What psychology fuels revolutions?",
+   "published": "2026-11-04T18:04:07Z",
+   "duration": "PT1M4S",
+   "privacy": "public",
+   "views": 26,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 9,
+   "avgPercent": 15.54,
+   "subsGained": 0,
+   "engagedPct": 26.9
+  },
+  {
    "id": "EzKs0ef9QYY",
    "title": "Mental Efficiency",
    "published": "2026-11-02T18:04:23Z",
@@ -1376,6 +1358,34 @@
    "avgPercent": 78.12,
    "subsGained": 0,
    "engagedPct": 42.9
+  },
+  {
+   "id": "ZxFKXhCEx_c",
+   "title": "Why Dolphins Flip When Happy \ud83d\ude04",
+   "published": "2026-11-21T18:03:51Z",
+   "duration": "PT1M8S",
+   "privacy": "public",
+   "views": 25,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 17,
+   "avgPercent": 25.730000000000004,
+   "subsGained": 0,
+   "engagedPct": 20.0
+  },
+  {
+   "id": "vf5N9t4z-x0",
+   "title": "The part of Psychology nobody mentions.",
+   "published": "2026-11-05T03:01:46Z",
+   "duration": "PT1M4S",
+   "privacy": "public",
+   "views": 25,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 20,
+   "avgPercent": 32.74,
+   "subsGained": 0,
+   "engagedPct": 56.0
   },
   {
    "id": "jcbv6oWRsSk",
@@ -1514,20 +1524,6 @@
    "engagedPct": 26.1
   },
   {
-   "id": "7QFo4yYN-tM",
-   "title": "Do dreams reveal the future?",
-   "published": "2026-11-08T03:01:50Z",
-   "duration": "PT56S",
-   "privacy": "public",
-   "views": 23,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 18,
-   "avgPercent": 33.53,
-   "subsGained": 0,
-   "engagedPct": 39.1
-  },
-  {
    "id": "oP6N_ffOukE",
    "title": "The Analysis Of Mind",
    "published": "2026-10-28T05:19:32Z",
@@ -1552,20 +1548,6 @@
    "comments": 0
   },
   {
-   "id": "BeQ1CnMVAns",
-   "title": "Are strong sensations always painful?",
-   "published": "2026-11-08T18:03:11Z",
-   "duration": "PT58S",
-   "privacy": "public",
-   "views": 22,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 17,
-   "avgPercent": 30.36,
-   "subsGained": 0,
-   "engagedPct": 45.5
-  },
-  {
    "id": "oKVOydsLxa4",
    "title": "What if your mind works consecutively, not randomly?",
    "published": "2026-06-23T20:40:26Z",
@@ -1574,10 +1556,10 @@
    "views": 22,
    "likes": 0,
    "comments": 0,
-   "avgSeconds": 154,
-   "avgPercent": 89.61,
+   "avgSeconds": 148,
+   "avgPercent": 86.23,
    "subsGained": 0,
-   "engagedPct": 66.7
+   "engagedPct": 60.0
   },
   {
    "id": "z9hWcaXaosE",
@@ -1616,6 +1598,20 @@
    "avgPercent": 37.58,
    "subsGained": 0,
    "engagedPct": 33.3
+  },
+  {
+   "id": "xGaGRBalAvQ",
+   "title": "Can psychology boost industry efficiency?",
+   "published": "2026-11-05T18:04:28Z",
+   "duration": "PT1M1S",
+   "privacy": "public",
+   "views": 21,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 72,
+   "avgPercent": 118.09,
+   "subsGained": 0,
+   "engagedPct": 38.1
   },
   {
    "id": "XzN7lxh73iM",
@@ -1700,34 +1696,6 @@
    "avgPercent": 0,
    "subsGained": 0,
    "engagedPct": 0.0
-  },
-  {
-   "id": "O2gB9Lwy3MQ",
-   "title": "Why Rough Housing Builds Strategic Minds \ud83e\udde0",
-   "published": "2026-11-25T18:05:58Z",
-   "duration": "PT58S",
-   "privacy": "public",
-   "views": 18,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 32,
-   "avgPercent": 56.86,
-   "subsGained": 0,
-   "engagedPct": 27.8
-  },
-  {
-   "id": "3RqN10egMuw",
-   "title": "Why Your Brain Hums Before Plot Twists \ud83e\udde0",
-   "published": "2026-11-23T23:02:58Z",
-   "duration": "PT52S",
-   "privacy": "public",
-   "views": 18,
-   "likes": 0,
-   "comments": 2,
-   "avgSeconds": 18,
-   "avgPercent": 36.35,
-   "subsGained": 0,
-   "engagedPct": 55.6
   },
   {
    "id": "0-d5ZC_tONQ",
@@ -1838,20 +1806,6 @@
    "engagedPct": 52.9
   },
   {
-   "id": "_DHqhKUPTdo",
-   "title": "Why Your Mouth Twitches On News \ud83e\udd14",
-   "published": "2026-11-24T03:00:49Z",
-   "duration": "PT57S",
-   "privacy": "public",
-   "views": 16,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 16,
-   "avgPercent": 29.220000000000002,
-   "subsGained": 0,
-   "engagedPct": 43.8
-  },
-  {
    "id": "Au2YzEYnkr0",
    "title": "Your Eyes Blink During Story Turns",
    "published": "2026-11-15T18:03:29Z",
@@ -1889,9 +1843,9 @@
    "likes": 2,
    "comments": 0,
    "avgSeconds": 46,
-   "avgPercent": 95.42,
+   "avgPercent": 95.82,
    "subsGained": 0,
-   "engagedPct": 75.0
+   "engagedPct": 66.7
   },
   {
    "id": "VqsCT8boy3s",
@@ -2159,11 +2113,7 @@
    "privacy": "public",
    "views": 11,
    "likes": 1,
-   "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 0
   },
   {
    "id": "n1SUdSt-YeE",
@@ -2176,20 +2126,6 @@
    "comments": 1,
    "avgSeconds": 27,
    "avgPercent": 18.63,
-   "subsGained": 0,
-   "engagedPct": 60.0
-  },
-  {
-   "id": "lYrj96knUBo",
-   "title": "Why Your Stomach Reacts To Twists \ud83d\ude32",
-   "published": "2026-11-26T18:05:40Z",
-   "duration": "PT1M13S",
-   "privacy": "public",
-   "views": 10,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 37,
-   "avgPercent": 51.4,
    "subsGained": 0,
    "engagedPct": 60.0
   },
@@ -2286,6 +2222,20 @@
    "avgPercent": 29.07,
    "subsGained": 0,
    "engagedPct": 28.6
+  },
+  {
+   "id": "CEyK5yFTZ0U",
+   "title": "Why Unexpected News Gives You Goosebumps \ud83e\udd14",
+   "published": "2026-11-22T23:01:41Z",
+   "duration": "PT1M12S",
+   "privacy": "public",
+   "views": 7,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 37,
+   "avgPercent": 52.43,
+   "subsGained": 0,
+   "engagedPct": 57.1
   },
   {
    "id": "v9w9gRnfbOQ",
@@ -2496,6 +2446,20 @@
    "avgPercent": 2.99,
    "subsGained": 0,
    "engagedPct": 50.0
+  },
+  {
+   "id": "45VYT07OEHo",
+   "title": "Why Kids Laugh at Story Twists \ud83d\ude04",
+   "published": "2026-11-20T18:05:31Z",
+   "duration": "PT55S",
+   "privacy": "public",
+   "views": 4,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 5,
+   "avgPercent": 9.39,
+   "subsGained": 0,
+   "engagedPct": 75.0
   },
   {
    "id": "4lZoI4B4VbE",
@@ -2800,6 +2764,76 @@
    "comments": 0
   },
   {
+   "id": "-N66SpJsSag",
+   "title": "Why Staring Out Windows Resets You \ud83e\ude9f",
+   "published": "2026-12-24T08:35:59Z",
+   "duration": "PT37S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "t1wZV8j0CfY",
+   "title": "How Random Numbers Control Every Purchase \ud83c\udff7\ufe0f",
+   "published": "2026-12-24T05:01:05Z",
+   "duration": "PT34S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "CdOPXZ9bwCE",
+   "title": "How Random Numbers Control Every Purchase \ud83c\udff7\ufe0f",
+   "published": "2026-12-24T03:55:59Z",
+   "duration": "PT34S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "jybX1fZMK9k",
+   "title": "Why You Miss The Obvious Details \ud83e\udd8d",
+   "published": "2026-12-24T03:55:50Z",
+   "duration": "PT37S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "DO3FhmXgtC8",
+   "title": "Why You Miss The Obvious Details \ud83e\udd8d",
+   "published": "2026-12-24T03:55:01Z",
+   "duration": "PT37S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "f84JyWDnRB8",
+   "title": "Why Two Equal Lines Look Different \ud83d\udccf",
+   "published": "2026-12-24T01:37:26Z",
+   "duration": "PT34S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "jJFrEF7iTvA",
+   "title": "Why do you make bad split second decisions under pressure? | M\u00fcnsterberg",
+   "published": "2026-12-24T00:00:18Z",
+   "duration": "PT7M13S",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "Trrgv_8Wm_U",
    "title": "Why Flaws Create instant Appeal \u2615",
    "published": "2026-12-23T17:39:42Z",
@@ -2904,16 +2938,6 @@
    "title": "Why Writing Notes Helps You Remember Better \ud83d\udcdd",
    "published": "2026-12-19T15:32:42Z",
    "duration": "PT34S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "g58UPk7R3U4",
-   "title": "Why You Bounce Your Leg Sitting Still \ud83e\uddb5",
-   "published": "2026-12-19T15:32:39Z",
-   "duration": "PT36S",
    "privacy": "private",
    "views": 0,
    "likes": 0,
@@ -3060,6 +3084,16 @@
    "comments": 0
   },
   {
+   "id": "zdP50VIvZLo",
+   "title": "Why Your Job Feels Mismatched \ud83e\udd14",
+   "published": "2026-12-10T03:03:54Z",
+   "duration": "PT9M",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "pnp7OZO0fJA",
    "title": "Why we notice so little of what is in front of us | William James",
    "published": "2026-12-10T00:00:21Z",
@@ -3150,10 +3184,20 @@
    "comments": 0
   },
   {
-   "id": "h5Vvl6pbuxE",
-   "title": "Why Tying Knots Improves Memory \ud83e\udea2",
-   "published": "2026-11-25T21:42:55Z",
-   "duration": "PT8M",
+   "id": "X3V_PUpkS_M",
+   "title": "Why do you feel dizzy when standing still? | William James",
+   "published": "2026-11-22T06:50:24Z",
+   "duration": "PT7M4S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Djn2cCJZsfs",
+   "title": "Why Bad Split Second Decisions Happen \ud83e\udd14",
+   "published": "2026-11-22T01:42:00Z",
+   "duration": "PT7M13S",
    "privacy": "private",
    "views": 0,
    "likes": 0,

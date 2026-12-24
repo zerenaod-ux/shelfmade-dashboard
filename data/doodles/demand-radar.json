@@ -1,13 +1,13 @@
 {
- "at": "2026-12-23T19:40Z",
+ "at": "2026-12-24T15:26Z",
  "metric": "YouTube views per video (data/analytics/doodles.json), public, at least 3 days old",
- "videos": 97,
- "channel_median_views": 4,
+ "videos": 98,
+ "channel_median_views": 4.0,
  "families": {
   "home": {
    "videos": 2,
-   "median_views": 10.0,
-   "score": 7.0,
+   "median_views": 10.5,
+   "score": 7.2,
    "median_watch_percent": 51.7
   },
   "shopping": {
@@ -16,17 +16,17 @@
    "score": 5.7,
    "median_watch_percent": 22.8
   },
-  "food": {
-   "videos": 10,
-   "median_views": 5.5,
-   "score": 5.2,
-   "median_watch_percent": 32.4
-  },
   "fun": {
    "videos": 1,
    "median_views": 7,
    "score": 5.0,
    "median_watch_percent": 14.9
+  },
+  "food": {
+   "videos": 11,
+   "median_views": 5,
+   "score": 4.8,
+   "median_watch_percent": 23.8
   },
   "nature": {
    "videos": 4,
