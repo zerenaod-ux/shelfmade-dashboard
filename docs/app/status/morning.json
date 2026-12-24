@@ -1,26 +1,31 @@
 {
- "at": "2026-12-23 11:38 CT",
- "day": "2026-12-23",
+ "at": "2026-12-24 06:53 CT",
+ "day": "2026-12-24",
  "ok": false,
  "restarted": 0,
- "posts_today": 21,
+ "posts_today": 15,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-23T17:38:34Z",
-   "runs": 500,
+   "at": "2026-12-24T12:53:48Z",
+   "runs": 478,
    "workflows": 63,
    "failed": [
     {
-     "workflow": ".github/workflows/yt-doodles-shorts.yml",
-     "when": "2026-12-22 22:34 UTC",
+     "workflow": "ht3d-film-cpu scissors",
+     "when": "2026-12-24 00:53 UTC",
+     "note": "not restarted (posts, tests or paid renders are never re-run)"
+    },
+    {
+     "workflow": "ht3d-film-cpu thermos",
+     "when": "2026-12-24 10:24 UTC",
      "note": "not restarted (posts, tests or paid renders are never re-run)"
     }
    ],
    "stuck": [],
    "restarted": [],
-   "posts_today": 14,
+   "posts_today": 8,
    "ok": false
   },
   {
@@ -33,7 +38,8 @@
    "stuck": [],
    "restarted": [],
    "posts_today": 4,
-   "ok": true
+   "ok": false,
+   "stale": true
   },
   {
    "repo": "geary-town",
@@ -45,7 +51,7 @@
    "stuck": [],
    "restarted": [],
    "posts_today": 3,
-   "ok": true,
+   "ok": false,
    "booked": [
     "2026-12-23T21:40:00.000Z",
     "2026-12-24T17:30:00.000Z",
@@ -53,7 +59,8 @@
     "2026-12-25T17:30:00.000Z",
     "2026-12-25T21:40:00.000Z",
     "2026-12-26T17:30:00.000Z"
-   ]
+   ],
+   "stale": true
   },
   {
    "repo": "Eri-Doodles",
@@ -65,8 +72,9 @@
    "stuck": [],
    "restarted": [],
    "posts_today": 0,
-   "ok": true,
-   "booked": []
+   "ok": false,
+   "booked": [],
+   "stale": true
   }
  ]
 }
