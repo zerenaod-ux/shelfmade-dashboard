@@ -1,0 +1,17 @@
+gh704  strong (short1)  WyJYJILyyzQ ripe=False views=0     avg%=None  eng%=None  Cicero: Virtue Outshines Wealth 🌟
+gh705  plain (short2)   UrcGYsKHtQI ripe=False views=0     avg%=None  eng%=None  Schopenhauer: Desire Drives Suffering ⚡
+gh717  plain (short2)   VhjEXBDgdbM ripe=True  views=2     avg%=None  eng%=None  Smiles: Hard Work Wins Success 💪
+gh721  strong (short1)  W5H9wQVI9xY ripe=False views=0     avg%=None  eng%=None  Lubbock: You are misunderstanding the po
+gh722  plain (short2)   ppW4kJw8Wb8 ripe=False views=0     avg%=None  eng%=None  Aristotle: Why You Need Other People 🏛
+gh731  plain (short2)   gARX1ARrkWI ripe=False views=0     avg%=None  eng%=None  Nietzsche: Imagine Reliving Your Worst D
+gh732  strong (short1)  f6do7OZhvYE ripe=False views=0     avg%=None  eng%=None  Hawkins: Write Down Your One Big Goal 🎯
+gh739  plain (short2)   eBaSmZB5KbI ripe=False views=0     avg%=None  eng%=None  Ruskin: Your Wallet Exposes Your Morals 
+gh740  strong (short1)  b-BrIS60J9g ripe=False views=0     avg%=None  eng%=None  Boethius: Philosophy, Is the Ultimate Pr
+gh741  strong (short1)  8R9Ct8IZO20 ripe=False views=0     avg%=None  eng%=None  Aurelius: The Secret To Total Mental Pea
+gh742  plain (short2)   J9cF-NqtHnU ripe=False views=0     avg%=None  eng%=None  Hobbes: You Live In A Constant State Of 
+gh756  plain (short2)   KlfbxX3XclQ ripe=False views=0     avg%=None  eng%=None  Schopenhauer: Why Wanting More Destroys 
+gh758  strong (short1)  tt1uAHQ-qLU ripe=False views=0     avg%=None  eng%=None  James: Facts Do Not Exist Until You Beli
+gh762  plain (short2)   uyxJq5_CGQc ripe=False views=0     avg%=None  eng%=None  Smiles: Character Beats Genius Every Sin
+gh763  strong (short1)  ctvnKJauhGQ ripe=False views=0     avg%=None  eng%=None  Chesterfield: Why Smart People Lose to P
+EXPERIMENT {"experiment": "strong_open_short1_vs_short2", "metric": "avgPercent (YouTube average percentage viewed); engagedPct shown", "arms": {"strong (short1)": {"ripe": 0, "booked": 7, "avgPercent": null, "engagedPct": null}, "plain (short2)": {"ripe": 1, "booked": 8, "avgPercent": null, "engagedPct": null}}, "verdict": "NOT YET: 0 and 1 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)", "hold_beat": {"experiment": "hold_beat_odd_vs_even_run", "metric": "avgPercent (YouTube average percentage viewed)", "arms": {"hold beat (odd run)": {"ripe": 0, "booked": 2, "avgPercent": null, "engagedPct": null}, "no hold beat (even run)": {"ripe": 1, "booked": 11, "avgPercent": null, "engagedPct": null}}, "verdict": "NOT YET: 0 and 1 ripe Shorts, need 5 each"}, "analytics_collected": "2026-12-24"}
+POSTING HOURS [{"slot": "12:00", "slot_median": 16.0, "slot_n": 50, "stronger_hours": [], "say": "keep"}, {"slot": "21:00", "slot_median": 18.0, "slot_n": 50, "stronger_hours": [], "say": "keep"}]

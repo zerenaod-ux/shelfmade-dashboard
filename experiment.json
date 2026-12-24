@@ -1,0 +1,221 @@
+{
+ "experiment": "strong_open_short1_vs_short2",
+ "metric": "avgPercent (YouTube average percentage viewed); engagedPct shown",
+ "arms": {
+  "strong (short1)": {
+   "ripe": 0,
+   "booked": 7,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  "plain (short2)": {
+   "ripe": 1,
+   "booked": 8,
+   "avgPercent": null,
+   "engagedPct": null
+  }
+ },
+ "verdict": "NOT YET: 0 and 1 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)",
+ "hold_beat": {
+  "experiment": "hold_beat_odd_vs_even_run",
+  "metric": "avgPercent (YouTube average percentage viewed)",
+  "arms": {
+   "hold beat (odd run)": {
+    "ripe": 0,
+    "booked": 2,
+    "avgPercent": null,
+    "engagedPct": null
+   },
+   "no hold beat (even run)": {
+    "ripe": 1,
+    "booked": 11,
+    "avgPercent": null,
+    "engagedPct": null
+   }
+  },
+  "verdict": "NOT YET: 0 and 1 ripe Shorts, need 5 each"
+ },
+ "analytics_collected": "2026-12-24",
+ "rows": [
+  {
+   "post": "gh704",
+   "video": "WyJYJILyyzQ",
+   "arm": "strong (short1)",
+   "hold": null,
+   "posted": "2026-12-27T03:00:00.000Z",
+   "title": "Cicero: Virtue Outshines Wealth 🌟",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh705",
+   "video": "UrcGYsKHtQI",
+   "arm": "plain (short2)",
+   "hold": null,
+   "posted": "2026-12-29T03:00:00.000Z",
+   "title": "Schopenhauer: Desire Drives Suffering ⚡",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh717",
+   "video": "VhjEXBDgdbM",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-22T18:00:00.000Z",
+   "title": "Smiles: Hard Work Wins Success 💪",
+   "ripe": true,
+   "views": 2,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh721",
+   "video": "W5H9wQVI9xY",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-29T18:00:00.000Z",
+   "title": "Lubbock: You are misunderstanding the power of rest ⚡",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh722",
+   "video": "ppW4kJw8Wb8",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-30T03:00:00.000Z",
+   "title": "Aristotle: Why You Need Other People 🏛",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh731",
+   "video": "gARX1ARrkWI",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-30T18:00:00.000Z",
+   "title": "Nietzsche: Imagine Reliving Your Worst Days Forever ⛓",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh732",
+   "video": "f6do7OZhvYE",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-31T03:00:00.000Z",
+   "title": "Hawkins: Write Down Your One Big Goal 🎯",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh739",
+   "video": "eBaSmZB5KbI",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-31T18:00:00.000Z",
+   "title": "Ruskin: Your Wallet Exposes Your Morals 💸",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh740",
+   "video": "b-BrIS60J9g",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-01T03:00:00.000Z",
+   "title": "Boethius: Philosophy, Is the Ultimate Prison Escape. 🔓",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh741",
+   "video": "8R9Ct8IZO20",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-01T18:00:00.000Z",
+   "title": "Aurelius: The Secret To Total Mental Peace 🕊",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh742",
+   "video": "J9cF-NqtHnU",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-02T03:00:00.000Z",
+   "title": "Hobbes: You Live In A Constant State Of War ⚠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh756",
+   "video": "KlfbxX3XclQ",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-02T18:00:00.000Z",
+   "title": "Schopenhauer: Why Wanting More Destroys Your Peace 🚫",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh758",
+   "video": "tt1uAHQ-qLU",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-03T18:00:00.000Z",
+   "title": "James: Facts Do Not Exist Until You Believe 👁",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh762",
+   "video": "uyxJq5_CGQc",
+   "arm": "plain (short2)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-04T03:00:00.000Z",
+   "title": "Smiles: Character Beats Genius Every Single Time 🏛",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh763",
+   "video": "ctvnKJauhGQ",
+   "arm": "strong (short1)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-04T18:00:00.000Z",
+   "title": "Chesterfield: Why Smart People Lose to Polite People 👑",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  }
+ ]
+}

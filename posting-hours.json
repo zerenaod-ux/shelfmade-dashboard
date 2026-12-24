@@ -1,0 +1,94 @@
+{
+ "read_at": "2026-12-24",
+ "metric": "median YouTube views per video by Chicago publish hour",
+ "hours": {
+  "2": {
+   "n": 1,
+   "median": 0
+  },
+  "7": {
+   "n": 10,
+   "median": 0.0
+  },
+  "8": {
+   "n": 7,
+   "median": 0
+  },
+  "9": {
+   "n": 2,
+   "median": 1.5
+  },
+  "10": {
+   "n": 6,
+   "median": 4.0
+  },
+  "11": {
+   "n": 4,
+   "median": 15.5
+  },
+  "12": {
+   "n": 50,
+   "median": 16.0
+  },
+  "13": {
+   "n": 12,
+   "median": 11.5
+  },
+  "14": {
+   "n": 9,
+   "median": 1
+  },
+  "15": {
+   "n": 6,
+   "median": 0.0
+  },
+  "16": {
+   "n": 6,
+   "median": 8.5
+  },
+  "17": {
+   "n": 10,
+   "median": 22.0
+  },
+  "18": {
+   "n": 53,
+   "median": 3
+  },
+  "19": {
+   "n": 19,
+   "median": 12
+  },
+  "20": {
+   "n": 16,
+   "median": 5.5
+  },
+  "21": {
+   "n": 50,
+   "median": 18.0
+  },
+  "22": {
+   "n": 15,
+   "median": 4
+  },
+  "23": {
+   "n": 16,
+   "median": 0.5
+  }
+ },
+ "slots": [
+  {
+   "slot": "12:00",
+   "slot_median": 16.0,
+   "slot_n": 50,
+   "stronger_hours": [],
+   "say": "keep"
+  },
+  {
+   "slot": "21:00",
+   "slot_median": 18.0,
+   "slot_n": 50,
+   "stronger_hours": [],
+   "say": "keep"
+  }
+ ]
+}
