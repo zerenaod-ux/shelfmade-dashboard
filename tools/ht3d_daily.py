@@ -17,6 +17,16 @@ def gh(*a):
     return subprocess.run(['gh', *a], check=True, capture_output=True, text=True).stdout
 
 
+def films_made(rels, since, counted):
+    """How many FILMS of the posting queue were rendered since `since`: one per topic, however often it was rendered.
+    2026-12-23 6:55 PM CT: three renders of pull_starter in one day (03:32, 10:27 and 17:29 UTC, two of them remakes for
+    the owner's close-up rule) were counted as 3 films, so the day's count was full and no new film was started
+    ("already 3 3D films in the last 24 h") while 12 scripts waited and the channel was booked only to Dec 28."""
+    return len({(r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '') for r in rels
+                if r['tag_name'].startswith('ht3d-') and not r['tag_name'].startswith('ht3d-cpucheck')
+                and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since} & set(counted))
+
+
 def main(dry=False):
     runs = json.loads(gh('api', f'repos/{REPO}/actions/workflows/ht3d-film-cpu.yml/runs?per_page=10'))['workflow_runs']
     busy = [r['id'] for r in runs if r['status'] in ('queued', 'in_progress', 'waiting', 'requested', 'pending')]
@@ -50,9 +60,7 @@ def main(dry=False):
     # tape measure showcase (a review-only style test) had used up the day's count, so the nightly run would have
     # started nothing ("already 3 3D films in the last 24 h"), although no film for posting had been rendered.
     counted = {f['topic'] for f in q['films'] if not f.get('style_test')}
-    made = sum(1 for r in rels if r['tag_name'].startswith('ht3d-') and not r['tag_name'].startswith('ht3d-cpucheck')
-               and '(CPU)' in (r.get('name') or '') and (r.get('created_at') or '') >= since
-               and (r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '') in counted)
+    made = films_made(rels, since, counted)
     left = max(0, DAILY - made)
     # 2026-12-22: a film whose last full render run FAILED (a gate refused it: variety, brightness, colour, camera, people)
     # is passed over for 3 days, so the queue moves on to the next film instead of trying the same one twice a day
