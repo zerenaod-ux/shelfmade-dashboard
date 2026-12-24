@@ -1,0 +1,140 @@
+{
+ "read_at": "2026-12-24T21:37Z",
+ "metric": "YouTube audienceWatchRatio",
+ "min_views": 30,
+ "summary": {
+  "shorts": 5,
+  "median_kept_3s": 0.976,
+  "median_kept_end": 0.051,
+  "drops_by_zone": {
+   "early": 15
+  }
+ },
+ "shorts": [
+  {
+   "video": "qGad1uVq6Bw",
+   "title": "Why One Rude Comment Ruins Your Day 😠 | Leo & Mia",
+   "views": 278,
+   "avg_view_pct": 43.33,
+   "duration": 66,
+   "map": {
+    "kept_3s": 0.969,
+    "kept_end": 0.156,
+    "drops": [
+     {
+      "second": 5.3,
+      "left": 0.115
+     },
+     {
+      "second": 5.9,
+      "left": 0.104
+     },
+     {
+      "second": 7.3,
+      "left": 0.042
+     }
+    ]
+   }
+  },
+  {
+   "video": "3wIJUofQ6eE",
+   "title": "How I Rate My Panic 😬 | Leo & Mia",
+   "views": 267,
+   "avg_view_pct": 17.44,
+   "duration": 66,
+   "map": {
+    "kept_3s": 0.976,
+    "kept_end": 0.012,
+    "drops": [
+     {
+      "second": 9.2,
+      "left": 0.134
+     },
+     {
+      "second": 5.3,
+      "left": 0.098
+     },
+     {
+      "second": 6.6,
+      "left": 0.085
+     }
+    ]
+   }
+  },
+  {
+   "video": "v_MZ7ysXqVI",
+   "title": "How Honest Feedback Hurts Cooking 😞 | Leo & Mia",
+   "views": 236,
+   "avg_view_pct": 21.86,
+   "duration": 66,
+   "map": {
+    "kept_3s": 1.011,
+    "kept_end": 0.068,
+    "drops": [
+     {
+      "second": 5.9,
+      "left": 0.125
+     },
+     {
+      "second": 7.3,
+      "left": 0.102
+     },
+     {
+      "second": 6.6,
+      "left": 0.08
+     }
+    ]
+   }
+  },
+  {
+   "video": "Kv17uQhceY4",
+   "title": "Why Your Dinner Gets Low Rating 😕 | Leo & Mia",
+   "views": 78,
+   "avg_view_pct": 23.75,
+   "duration": 68,
+   "map": {
+    "kept_3s": 0.923,
+    "kept_end": 0.051,
+    "drops": [
+     {
+      "second": 5.4,
+      "left": 0.128
+     },
+     {
+      "second": 7.5,
+      "left": 0.103
+     },
+     {
+      "second": 8.2,
+      "left": 0.077
+     }
+    ]
+   }
+  },
+  {
+   "video": "tK13vyf72nA",
+   "title": "How Your Friend Blames Drivers 😂 | Leo & Mia",
+   "views": 66,
+   "avg_view_pct": 12.97,
+   "duration": 68,
+   "map": {
+    "kept_3s": 1.0,
+    "kept_end": 0.045,
+    "drops": [
+     {
+      "second": 5.4,
+      "left": 0.227
+     },
+     {
+      "second": 6.1,
+      "left": 0.227
+     },
+     {
+      "second": 8.8,
+      "left": 0.091
+     }
+    ]
+   }
+  }
+ ]
+}
