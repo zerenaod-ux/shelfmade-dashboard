@@ -66,8 +66,12 @@ def test_a_remake_is_not_compared_with_its_own_old_row_and_style_tests_are_exemp
 
 
 def test_every_film_still_to_render_passes_in_queue_order_today():
-    """The 3 remakes and the 12 queued films, in the order content-engine's queue renders them (read 2026-12-22)."""
-    order = ['garage_door', 'differential', 'pull_starter', 'scissors', 'pocket_knife', 'thermos', 'roller_blind', 'bottle_opener',
+    """The queued films, in the order content-engine's queue renders them (read 2026-12-22; order re-read 2026-12-24).
+    2026-12-24: the three remakes left this list. Garage door and pull starter are made, and the differential remake is
+    not in the render queue (data/scenes/ht3d-cpu-queue.json holds it as delivered). With differential (macro_flyby)
+    still counted here, clothespin (macro_flyby) went red on Dec 24 once pocket_knife was in the ledger, although the
+    real queue has no such clash."""
+    order = ['scissors', 'pocket_knife', 'thermos', 'roller_blind', 'bottle_opener',
              'clothespin', 'wheelbarrow', 'doorbell', 'phone_buzz', 'mech_pencil', 'fountain_pen', 'desk_lamp']
     led = V.load_ledger(); rendered = {r['topic'] for r in led if r.get('visual_idea')}
     for t in order:

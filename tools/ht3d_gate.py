@@ -170,7 +170,35 @@ def repeat(topic, again=''):
         print('RULE BROKEN one render for all fixes: %s was fully rendered in the last 12 hours (%s). Put every fix into one render; '
               'to render again on purpose start the job with again=yes.' % (topic, ', '.join(hits)))
         return False
+    # 2026-12-24: also refuse a second full render of a topic while an OLDER one is still running. pocket_knife was
+    # started twice on Dec 24 (runs 51480301819 at 01:13 UTC and 51486148820 at 01:51 UTC, 38 minutes apart) and both
+    # rendered the whole film: the release check above only sees FINISHED renders. Look checks do not count.
+    twin = running_twin(topic)
+    if twin:
+        print('RULE BROKEN one render for all fixes: %s is already rendering in run %s. This run stops; nothing is lost.' % (topic, twin))
+        return False
     print('REPEAT ok'); return True
+
+
+def running_twin(topic, runs=None, me=None):
+    """Id of an older full render of `topic` that is still queued or running, or None."""
+    me = str(me or os.environ.get('GITHUB_RUN_ID', ''))
+    if runs is None:
+        try:
+            runs = []
+            for st in ('in_progress', 'queued'):
+                runs += json.loads(subprocess.run(['gh', 'api', 'repos/%s/actions/workflows/ht3d-film-cpu.yml/runs?status=%s&per_page=30'
+                                                   % (os.environ.get('GITHUB_REPOSITORY', 'zerenaod-ux/shelfmade-dashboard'), st)],
+                                                  capture_output=True, text=True, timeout=60).stdout or '{}').get('workflow_runs', [])
+        except Exception as e:
+            print('REPEAT running twin not checked:', str(e)[:80]); return None
+    mine = [r for r in runs if str(r.get('id')) == me]
+    my_time = (mine[0].get('created_at') if mine else None) or '9999'
+    for r in runs:
+        title = (r.get('display_title') or '').strip()
+        if str(r.get('id')) == me or 'look check' in title: continue
+        if title == 'ht3d-film-cpu %s' % topic and (r.get('created_at') or '') < my_time: return r.get('id')
+    return None
 
 
 if __name__ == '__main__':
