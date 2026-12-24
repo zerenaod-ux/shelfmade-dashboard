@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261224-8a985",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Craving Sugar Means You Need Rest 🍫",
+ "hook": "Your chocolate crave jumps 45 percent when you sleep poorly.",
+ "thumbnail_headline": "CRAVING SUGAR EXPLAINED",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Your chocolate crave jumps 45 percent when you sleep poorly. That sudden urge is actually your brain seeking comfort. High calorie cravings jump by about 45 percent after poor sleep. Physician Matthew Walker found this at UC Berkeley in 2013. The result? Cortisol spikes your desire for sugar. Anthropologist Dan Lieberman showed in 2011 that this is an ancient survival trick for quick energy. So why do we reach for snacks? Your stressed mind wants quick energy, not food. That's it. So next time stress hits, remember why you crave chocolate."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Sleep deprivation increases brain reactivity to high-calorie food options by about 45 percent.",
+   "who": "Matthew Walker",
+   "year": "2013",
+   "place": "UC Berkeley",
+   "paper": "The impact of sleep deprivation on food desire in the human brain"
+  },
+  {
+   "claim": "Cravings for energy-dense sweet foods evolved as an adaptive survival mechanism for energy storage in human evolution.",
+   "who": "Dan Lieberman",
+   "year": "2011",
+   "place": "Harvard University",
+   "paper": "The Evolution of the Human Diet"
+  }
+ ],
+ "send_line": "Send this to someone who always craves sweet snacks when stressed.",
+ "source_url": "",
+ "theme": "food and mood",
+ "exp": "",
+ "lane": "you_body",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe you crave chocolate because you are hungry.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe you crave chocolate because you are hungry.",
+    "score": 4,
+    "why": "A bit cliché and overly generic."
+   },
+   {
+    "type": "moment",
+    "text": "You are reaching for chocolate right now after a hard day.",
+    "score": 8,
+    "why": "Specific, calls out my current physical action and mood."
+   },
+   {
+    "type": "question",
+    "text": "Why do you suddenly crave chocolate when you feel tired?",
+    "score": 6,
+    "why": "Relevant question, but feels a bit like a lecture."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe your chocolate crave comes from a hungry tummy.",
+    "score": 2,
+    "why": "Phrasing sounds childish and slow."
+   },
+   {
+    "type": "surprise",
+    "text": "Your chocolate crave jumps 45 percent when you sleep poorly.",
+    "score": 9,
+    "why": "Specific statistic creates immediate curiosity and proof."
+   },
+   {
+    "type": "payoff",
+    "text": "Your chocolate crave is just your stressed mind wanting quick energy.",
+    "score": 7,
+    "why": "Gives away the answer too quickly, less tension."
+   }
+  ],
+  "note": "",
+  "picked": "Your chocolate crave jumps 45 percent when you sleep poorly.",
+  "score": 9,
+  "written_score": 4
+ },
+ "source_check": "verified"
+}

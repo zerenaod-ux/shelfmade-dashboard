@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261224-e31cc",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How High Expectations Change Classroom Scores 🏫",
+ "hook": "How you evaluate someone can actually change their talent and success.",
+ "thumbnail_headline": "THE TEACHER TRICK",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "How you evaluate someone can actually change their talent and success. High test scores actually come from the belief of other people. Elementary kids gained about 12 IQ points in just one year simply because teachers expected them to bloom. Robert Rosenthal and Lenore Jacobson proved this at a California school in 1968. The result? Teachers unknowingly gave those specific children more warmth, feedback, and time. Does this only happen in classrooms? No, later studies call it the Pygmalion effect across offices and sports teams. So next time you evaluate someone, remember their success might just depend on talent."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Students randomly labeled as intellectual bloomers showed a statistically significant gain in IQ scores, averaging about 12 points higher over one year compared to the control group.",
+   "who": "Robert Rosenthal and Lenore Jacobson",
+   "year": "1968",
+   "place": "Oak School, South San Francisco, California",
+   "paper": "Pygmalion in the classroom: Teacher expectation and pupils' intellectual development"
+  },
+  {
+   "claim": "Teacher expectations function as a self-fulfilling prophecy affecting student performance, a phenomenon termed the Pygmalion effect.",
+   "who": "Robert Rosenthal and Lenore Jacobson",
+   "year": "1968",
+   "place": "Oak School, South San Francisco, California",
+   "paper": "Pygmalion in the classroom: Teacher expectation and pupils' intellectual development"
+  }
+ ],
+ "send_line": "Send this to someone who always believed in you.",
+ "source_url": "",
+ "theme": "other_people: a teacher's belief changes a child's result (Rosenthal and Jacobson, 1968)",
+ "exp": "",
+ "lane": "other_people",
+ "opening": "payoff",
+ "opening_lab": {
+  "written": "You think a student's performance comes down to their own raw talent.",
+  "type": "payoff",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think a student's performance comes down to their own raw talent.",
+    "score": 3,
+    "why": "Too cliché and accusatory, easy to swipe past."
+   },
+   {
+    "type": "moment",
+    "text": "As you evaluate someone right now, you focus on their talent.",
+    "score": 2,
+    "why": "Boring, feels like a lecture opening."
+   },
+   {
+    "type": "question",
+    "text": "How do you evaluate someone if not by their raw talent?",
+    "score": 4,
+    "why": "Slightly intriguing question, but a bit clunky."
+   },
+   {
+    "type": "mistake",
+    "text": "You think talent is the only thing that decides someone's success.",
+    "score": 3,
+    "why": "Overly simple statement, doesn't spark curiosity."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1968, we learned success depends on more than your talent.",
+    "score": 5,
+    "why": "Historical hook adds curiosity, but feels a bit like school."
+   },
+   {
+    "type": "payoff",
+    "text": "How you evaluate someone can actually change their talent and success.",
+    "score": 8,
+    "why": "Bold, counterintuitive claim that forces you to listen."
+   }
+  ],
+  "note": "",
+  "picked": "How you evaluate someone can actually change their talent and success.",
+  "score": 8,
+  "written_score": 3
+ },
+ "source_check": "verified"
+}

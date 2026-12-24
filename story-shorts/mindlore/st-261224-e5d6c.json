@@ -1,0 +1,41 @@
+{
+ "book_id": "st-261224-e5d6c",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why One Circle Looks Bigger 🟠",
+ "hook": "Which orange circle looks bigger to you?",
+ "thumbnail_headline": "WHICH IS BIGGER",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Which orange circle looks bigger to you? Neither one: both are exactly the same size. In 1995, Salvatore Aglioti found something strange about this trick. People's eyes were fooled, but their hands stayed accurate. Reaching fingers opened to the true size. The result? Seeing and grabbing use different routes in the brain. Your eyes judge size by the neighbors. In 2010, Martin Doherty showed young children are fooled far less than adults. Your bigger circle is a habit your brain learned from context."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Size-contrast illusions such as the Ebbinghaus circles deceive the eye but not the hand: grip opening matched the true size of the disc",
+   "who": "Salvatore Aglioti",
+   "year": "1995",
+   "place": "University of Western Ontario (Current Biology)",
+   "paper": "Size-contrast illusions deceive the eye but not the hand"
+  },
+  {
+   "claim": "The Ebbinghaus illusion deceives adults but not young children: context sensitivity develops with age",
+   "who": "Martin Doherty",
+   "year": "2010",
+   "place": "University of Stirling (Developmental Science)",
+   "paper": "The Ebbinghaus illusion deceives adults but not young children"
+  }
+ ],
+ "send_line": "",
+ "source_url": "",
+ "theme": "viewer test: ebbinghaus",
+ "exp": "",
+ "lane": "viewer_test",
+ "opening": "viewer_test",
+ "opening_lab": {},
+ "source_check": "",
+ "vtest": "ebbinghaus"
+}

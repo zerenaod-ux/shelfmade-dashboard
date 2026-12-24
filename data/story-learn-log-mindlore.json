@@ -4251,6 +4251,70 @@
    "hold": false,
    "run": "51536309234",
    "vtest": ""
+  },
+  {
+   "id": "st-261224-8a985",
+   "look": "creative",
+   "title": "Why Craving Sugar Means You Need Rest \ud83c\udf6b",
+   "theme": "food and mood",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "act5",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51614250404",
+   "vtest": ""
+  },
+  {
+   "id": "st-261224-e31cc",
+   "look": "creative",
+   "title": "How High Expectations Change Classroom Scores \ud83c\udfeb",
+   "theme": "other_people: a teacher's belief changes a child's result (Rosenthal and Jacobson, 1968)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage",
+    "topic"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51614250404",
+   "vtest": ""
+  },
+  {
+   "id": "st-261224-e5d6c",
+   "look": "creative",
+   "title": "Why One Circle Looks Bigger \ud83d\udfe0",
+   "theme": "viewer test: ebbinghaus",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "51614250404",
+   "vtest": "ebbinghaus"
   }
  ]
 }
