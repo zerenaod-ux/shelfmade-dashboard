@@ -1,5 +1,13 @@
 {
- "at": "2026-12-24T10:24Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-24T10:45Z",
+ "actions": [
+  {
+   "at": "2026-12-24T10:45Z",
+   "kind": "rerun",
+   "workflow": "ht3d-film-cpu thermos",
+   "run": 51565063137,
+   "what": "failed: re-ran its failed jobs once (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }
