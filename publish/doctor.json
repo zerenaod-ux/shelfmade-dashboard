@@ -10,18 +10,10 @@
   ".github/workflows/yt-doodles-shorts.yml": 2,
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
-  "ht3d-film-cpu roller_blind": 1
+  "ht3d-film-cpu roller_blind": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-13 21:59Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
-  {
-   "t": "12-13 22:23Z",
-   "msg": "doodles: no safe automatic fix found"
-  },
   {
    "t": "12-14 04:10Z",
    "msg": "Verify Doodles complete dialogue: no safe automatic fix found"
@@ -253,9 +245,17 @@
   {
    "t": "12-24 17:57Z",
    "msg": "ht3d-film-cpu roller_blind: no safe automatic fix found"
+  },
+  {
+   "t": "12-24 19:12Z",
+   "msg": "doodles-storybook: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-24 19:12Z",
+   "msg": "ht3d-film-cpu roller_blind: no safe automatic fix found"
   }
  ],
- "at": "2026-12-24T17:57:39Z",
+ "at": "2026-12-24T19:12:57Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -286,7 +286,8 @@
   "sys-doodles-status": 51303026208,
   "ht3d-film-cpu scissors": 51477168578,
   "ht3d-film-cpu thermos": 51565063137,
-  "ht3d-film-cpu roller_blind": 51617746282
+  "ht3d-film-cpu roller_blind": 51617746282,
+  "doodles-storybook": 51645810136
  },
  "fails": {
   "care-drill": 1,
@@ -294,6 +295,7 @@
   ".github/workflows/yt-doodles-shorts.yml": 1,
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
-  "ht3d-film-cpu roller_blind": 1
+  "ht3d-film-cpu roller_blind": 1,
+  "doodles-storybook": 1
  }
 }
