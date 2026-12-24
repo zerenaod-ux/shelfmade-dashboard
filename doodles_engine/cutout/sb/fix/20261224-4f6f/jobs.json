@@ -1,0 +1,360 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia smiles triumphantly holding the bitten slice. Leo looks at his stained sleeve with a sheepish grin. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia smiles triumphantly holding the bitten slice. Leo looks at his stained sleeve with a sheepish grin. (Last try was wrong: Leo is holding the bitten slice instead of Mia, and he is not looking at a stained sleeve.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo points out the window at the snow, wide-eyed. Mia turns her head to look out the window. The pizza slice sits on the tray. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points out the window at the snow, wide-eyed. Mia turns her head to look out the window. The pizza slice sits on the tray. (Last try was wrong: Leo is not pointing or yelling, and Mia is not looking out the window; they are looking at each other instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a02p",
+   "kind": "variant",
+   "prompt": "Leo points out the window at the snow, wide-eyed. Mia turns her head to look out the window. The pizza slice sits on the tray. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points out the window at the snow, wide-eyed. Mia turns her head to look out the window. The pizza slice sits on the tray. (Last try was wrong: Leo is not pointing or yelling, and Mia is not looking out the window; they are looking at each other instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 783,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a01_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia is still looking out the window. Leo reaches his hand stealthily toward the tray, smirking. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is still looking out the window. Leo reaches his hand stealthily toward the tray, smirking. (Last try was wrong: Mia is looking at Leo instead of turning away or looking out the window.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Mia is still looking out the window. Leo reaches his hand stealthily toward the tray, smirking. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is still looking out the window. Leo reaches his hand stealthily toward the tray, smirking. (Last try was wrong: Mia is looking at Leo instead of turning away or looking out the window.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a01_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo leans heavily across the wooden table, pressing his right polo sleeve onto the pizza slice on the tray. Mia turns back, raising an eyebrow. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo leans heavily across the wooden table, pressing his right polo sleeve onto the pizza slice on the tray. Mia turns back, raising an eyebrow. (Last try was wrong: Leo is touching the pizza with his finger instead of pressing his sleeve onto it as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo leans heavily across the wooden table, pressing his right polo sleeve onto the pizza slice on the tray. Mia turns back, raising an eyebrow. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo leans heavily across the wooden table, pressing his right polo sleeve onto the pizza slice on the tray. Mia turns back, raising an eyebrow. (Last try was wrong: Leo is touching the pizza with his finger instead of pressing his sleeve onto it as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a01_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo sits up straight with wide, shocked eyes. The pizza tray is now completely empty. Mia sits calmly with hands resting on the table. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits up straight with wide, shocked eyes. The pizza tray is now completely empty. Mia sits calmly with hands resting on the table. (Last try was wrong: the pizza tray is not empty; it still has a whole pizza on it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo sits up straight with wide, shocked eyes. The pizza tray is now completely empty. Mia sits calmly with hands resting on the table. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits up straight with wide, shocked eyes. The pizza tray is now completely empty. Mia sits calmly with hands resting on the table. (Last try was wrong: the pizza tray is not empty; it still has a whole pizza on it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a01_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo narrows his eyes suspiciously at Mia. Mia crosses her arms with a neutral expression. The pizza tray remains empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo narrows his eyes suspiciously at Mia. Mia crosses her arms with a neutral expression. The pizza tray remains empty. (Last try was wrong: the pizza tray is not empty; it has a pizza on it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo narrows his eyes suspiciously at Mia. Mia crosses her arms with a neutral expression. The pizza tray remains empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo narrows his eyes suspiciously at Mia. Mia crosses her arms with a neutral expression. The pizza tray remains empty. (Last try was wrong: the pizza tray is not empty; it has a pizza on it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a06_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Mia faces forward with a calm smile, revealing a tiny red marinara sauce spot on her left cheek. The tray remains empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia faces forward with a calm smile, revealing a tiny red marinara sauce spot on her left cheek. The tray remains empty. (Last try was wrong: Leo also has a red mark on his cheek, which contradicts the narrator line focusing only on Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Mia faces forward with a calm smile, revealing a tiny red marinara sauce spot on her left cheek. The tray remains empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia faces forward with a calm smile, revealing a tiny red marinara sauce spot on her left cheek. The tray remains empty. (Last try was wrong: Leo also has a red mark on his cheek, which contradicts the narrator line focusing only on Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a06_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Mia points her index finger directly at Leo's right arm. Leo looks down at his arm in confusion. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points her index finger directly at Leo's right arm. Leo looks down at his arm in confusion. Tray empty, red sauce on cheek. (Last try was wrong: Leo is pointing instead of Mia, and the tray is not empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Mia points her index finger directly at Leo's right arm. Leo looks down at his arm in confusion. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points her index finger directly at Leo's right arm. Leo looks down at his arm in confusion. Tray empty, red sauce on cheek. (Last try was wrong: Leo is pointing instead of Mia, and the tray is not empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a10_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Mia points firmly at Leo's right striped sleeve. Leo turns his forearm over to inspect it. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points firmly at Leo's right striped sleeve. Leo turns his forearm over to inspect it. Tray empty, red sauce on cheek. (Last try was wrong: Mia is not pointing at Leo's sleeve, and the tray is not empty as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Mia points firmly at Leo's right striped sleeve. Leo turns his forearm over to inspect it. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points firmly at Leo's right striped sleeve. Leo turns his forearm over to inspect it. Tray empty, red sauce on cheek. (Last try was wrong: Mia is not pointing at Leo's sleeve, and the tray is not empty as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a10_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo lifts his right arm. Stuck firmly to the underside of his striped polo sleeve is the missing cheesy pizza slice. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts his right arm. Stuck firmly to the underside of his striped polo sleeve is the missing cheesy pizza slice. Tray empty, red sauce on cheek. (Last try was wrong: tray is not empty, pizza slice is in hand not stuck to sleeve.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo lifts his right arm. Stuck firmly to the underside of his striped polo sleeve is the missing cheesy pizza slice. Tray empty, red sauce on cheek. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts his right arm. Stuck firmly to the underside of his striped polo sleeve is the missing cheesy pizza slice. Tray empty, red sauce on cheek. (Last try was wrong: tray is not empty, pizza slice is in hand not stuck to sleeve.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a10_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia wipes the red sauce off her left cheek with a napkin. Leo is still staring embarrassed at the pizza slice stuck to his sleeve. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia wipes the red sauce off her left cheek with a napkin. Leo is still staring embarrassed at the pizza slice stuck to his sleeve. Tray empty. (Last try was wrong: Leo is wiping his cheek instead of Mia; Mia is not wiping her cheek as the narrator line states.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Mia wipes the red sauce off her left cheek with a napkin. Leo is still staring embarrassed at the pizza slice stuck to his sleeve. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia wipes the red sauce off her left cheek with a napkin. Leo is still staring embarrassed at the pizza slice stuck to his sleeve. Tray empty. (Last try was wrong: Leo is wiping his cheek instead of Mia; Mia is not wiping her cheek as the narrator line states.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a14_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia holds up a half-eaten mozzarella stick in her other hand, grinning. Leo stares blankly. Pizza slice remains stuck to Leo's sleeve, tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up a half-eaten mozzarella stick in her other hand, grinning. Leo stares blankly. Pizza slice remains stuck to Leo's sleeve, tray empty. (Last try was wrong: Mia is not holding a mozzarella stick; Leo is holding a pizza slice instead. The pizza tray is not empty, and Leo is smiling rather than staring blankly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Mia holds up a half-eaten mozzarella stick in her other hand, grinning. Leo stares blankly. Pizza slice remains stuck to Leo's sleeve, tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up a half-eaten mozzarella stick in her other hand, grinning. Leo stares blankly. Pizza slice remains stuck to Leo's sleeve, tray empty. (Last try was wrong: Mia is not holding a mozzarella stick; Leo is holding a pizza slice instead. The pizza tray is not empty, and Leo is smiling rather than staring blankly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a14_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia reaches over and pulls the cheesy pizza slice off Leo's striped sleeve. Leo looks defeated. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches over and pulls the cheesy pizza slice off Leo's striped sleeve. Leo looks defeated. Tray empty. (Last try was wrong: The tray is not empty as intended, and there is an extra limb holding the pizza slice while Mia's hands are in her lap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Mia reaches over and pulls the cheesy pizza slice off Leo's striped sleeve. Leo looks defeated. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches over and pulls the cheesy pizza slice off Leo's striped sleeve. Leo looks defeated. Tray empty. (Last try was wrong: The tray is not empty as intended, and there is an extra limb holding the pizza slice while Mia's hands are in her lap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a14_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia takes a happy bite of the pizza slice. Leo watches helplessly with wide eyes. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia takes a happy bite of the pizza slice. Leo watches helplessly with wide eyes. Tray empty. (Last try was wrong: Leo is eating the pizza instead of Mia, and the tray is not empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261224-4f6f/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "Mia takes a happy bite of the pizza slice. Leo watches helplessly with wide eyes. Tray empty. Leo keeps wearing striped polo shirt and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia takes a happy bite of the pizza slice. Leo watches helplessly with wide eyes. Tray empty. (Last try was wrong: Leo is eating the pizza instead of Mia, and the tray is not empty.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-4f6f-1798109091/a14_0.png"
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A single bitten pepperoni pizza slice rests on a yellow paper plate.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A single oversized white snowflake sits on the outside glass of the windowpane.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A frosted pink donut sits on a checkered paper napkin on the wooden table.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "An empty silver pizza tray sits on a wooden table.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a07i",
+   "kind": "insert",
+   "prompt": "An empty silver pizza tray sits on a brown wooden table.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 938,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "A smeared red sauce stain on a white fabric sleeve, resting on a wooden table.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "A squished yellow pizza slice with red sauce is stuck to the underside of a striped polo sleeve.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a16i",
+   "kind": "insert",
+   "prompt": "A half-eaten golden-brown mozzarella stick rests on a plastic food tray.",
+   "src": "sb/fix/20261224-4f6f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 947,
+   "seeds": 2
+  }
+ ]
+}
