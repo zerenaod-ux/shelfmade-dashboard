@@ -19,7 +19,7 @@ def gh(*a):
 
 def films_made(rels, since, counted):
     """How many FILMS of the posting queue were rendered since `since`: one per topic, however often it was rendered.
-    2026-12-23 6:55 PM CT: three renders of pull_starter in one day (03:32, 10:27 and 17:29 UTC, two of them remakes for
+    2026-12-23 6:52 PM CT: three renders of pull_starter in one day (03:32, 10:27 and 17:29 UTC, two of them remakes for
     the owner's close-up rule) were counted as 3 films, so the day's count was full and no new film was started
     ("already 3 3D films in the last 24 h") while 12 scripts waited and the channel was booked only to Dec 28."""
     return len({(r['tag_name'].split('-')[1] if r['tag_name'].count('-') >= 2 else '') for r in rels
