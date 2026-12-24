@@ -1,0 +1,260 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo shrugs helplessly with palms up and a funny apologetic grin. Mia facepalms with a loud sigh, shaking her head. The dropped sandwich rests in the dirt. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shrugs helplessly with palms up and a funny apologetic grin. Mia facepalms with a loud sigh, shaking her head. The dropped sandwich rests in the dirt. (Last try was wrong: The ladybug mentioned in the narrator line is missing from the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Leo shrugs helplessly with palms up and a funny apologetic grin. Mia facepalms with a loud sigh, shaking her head. The dropped sandwich rests in the dirt. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shrugs helplessly with palms up and a funny apologetic grin. Mia facepalms with a loud sigh, shaking her head. The dropped sandwich rests in the dirt. (Last try was wrong: The ladybug mentioned in the narrator line is missing from the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a18_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo remains leaned back in pure panic with mouth open. Mia chews calmly with a serene, relaxed face, holding her bitten sandwich steady. The thermos sits beside them. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo remains leaned back in pure panic with mouth open. Mia chews calmly with a serene, relaxed face, holding her bitten sandwich steady. The thermos sits beside them. (Last try was wrong: The narrator line mentions Mia not blinking at a 'tiny visitor', but no tiny visitor can be seen anywhere in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Leo remains leaned back in pure panic with mouth open. Mia chews calmly with a serene, relaxed face, holding her bitten sandwich steady. The thermos sits beside them. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo remains leaned back in pure panic with mouth open. Mia chews calmly with a serene, relaxed face, holding her bitten sandwich steady. The thermos sits beside them. (Last try was wrong: The narrator line mentions Mia not blinking at a 'tiny visitor', but no tiny visitor can be seen anywhere in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a02_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo peeks through one squinted eye, still leaning back. Mia points gently at the air with a reassuring grin, holding her bitten sandwich in her other hand. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo peeks through one squinted eye, still leaning back. Mia points gently at the air with a reassuring grin, holding her bitten sandwich in her other hand. (Last try was wrong: The narrator line mentions a bug, but there is no bug visible in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo peeks through one squinted eye, still leaning back. Mia points gently at the air with a reassuring grin, holding her bitten sandwich in her other hand. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo peeks through one squinted eye, still leaning back. Mia points gently at the air with a reassuring grin, holding her bitten sandwich in her other hand. (Last try was wrong: The narrator line mentions a bug, but there is no bug visible in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a02_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo looks confused, pointing a finger downward. Mia stops smiling abruptly, her eyes darting toward her own red hoodie sleeve with pupils dilated in sudden terror. The bitten sandwich is still in her hand. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo looks confused, pointing a finger downward. Mia stops smiling abruptly, her eyes darting toward her own red hoodie sleeve with pupils dilated in sudden terror. The bitten sandwich is still in her hand. (Last try was wrong: The narrator line mentions something tiny landing on her hoodie, but nothing is visible on her hoodie in the image.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo looks confused, pointing a finger downward. Mia stops smiling abruptly, her eyes darting toward her own red hoodie sleeve with pupils dilated in sudden terror. The bitten sandwich is still in her hand. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo looks confused, pointing a finger downward. Mia stops smiling abruptly, her eyes darting toward her own red hoodie sleeve with pupils dilated in sudden terror. The bitten sandwich is still in her hand. (Last try was wrong: The narrator line mentions something tiny landing on her hoodie, but nothing is visible on her hoodie in the image.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a06_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo peers closer with a curious grin. Mia stares cross-eyed at her red sleeve, her face instantly turning pale with utter dread. The bitten sandwich begins to slip from her fingers. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo peers closer with a curious grin. Mia stares cross-eyed at her red sleeve, her face instantly turning pale with utter dread. The bitten sandwich begins to slip from her fingers. (Last try was wrong: The ladybug mentioned in the narrator line is not visible in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo peers closer with a curious grin. Mia stares cross-eyed at her red sleeve, her face instantly turning pale with utter dread. The bitten sandwich begins to slip from her fingers. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo peers closer with a curious grin. Mia stares cross-eyed at her red sleeve, her face instantly turning pale with utter dread. The bitten sandwich begins to slip from her fingers. (Last try was wrong: The ladybug mentioned in the narrator line is not visible in the picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a06_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo points and chuckles, holding his belly with a wide grin. Mia shakes her stiff arms wildly, her face locked in comical horror. Her sandwich drops onto the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points and chuckles, holding his belly with a wide grin. Mia shakes her stiff arms wildly, her face locked in comical horror. Her sandwich drops onto the blanket. (Last try was wrong: the red bug mentioned in the narrator line is not visible.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Leo points and chuckles, holding his belly with a wide grin. Mia shakes her stiff arms wildly, her face locked in comical horror. Her sandwich drops onto the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points and chuckles, holding his belly with a wide grin. Mia shakes her stiff arms wildly, her face locked in comical horror. Her sandwich drops onto the blanket. (Last try was wrong: the red bug mentioned in the narrator line is not visible.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a09_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo points valiantly toward the sleeve with a brave roar. Mia peeks through her fingers with wide teary eyes, shivering in fear. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points valiantly toward the sleeve with a brave roar. Mia peeks through her fingers with wide teary eyes, shivering in fear. The dropped sandwich remains on the blanket. (Last try was wrong: Leo is pointing and shouting instead of pointing valiantly with a brave roar, and Mia is crying while eating a sandwich instead of peeking through her fingers while the sandwich is dropped on the blan.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo points valiantly toward the sleeve with a brave roar. Mia peeks through her fingers with wide teary eyes, shivering in fear. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points valiantly toward the sleeve with a brave roar. Mia peeks through her fingers with wide teary eyes, shivering in fear. The dropped sandwich remains on the blanket. (Last try was wrong: Leo is pointing and shouting instead of pointing valiantly with a brave roar, and Mia is crying while eating a sandwich instead of peeking through her fingers while the sandwich is dropped on the blan.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a12_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo snaps his finger forward with a fierce squint. Mia flinches hard with her eyes squeezed shut. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo snaps his finger forward with a fierce squint. Mia flinches hard with her eyes squeezed shut. The dropped sandwich remains on the blanket. (Last try was wrong: Leo is pointing with his finger instead of snapping it, and the sandwich is in Mia's hands instead of being dropped on the blanket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Leo snaps his finger forward with a fierce squint. Mia flinches hard with her eyes squeezed shut. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo snaps his finger forward with a fierce squint. Mia flinches hard with her eyes squeezed shut. The dropped sandwich remains on the blanket. (Last try was wrong: Leo is pointing with his finger instead of snapping it, and the sandwich is in Mia's hands instead of being dropped on the blanket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a12_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo brushes his hands together with a triumphant smirk. Mia lets out a massive sigh of relief, lowering her hands with a weak smile. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo brushes his hands together with a triumphant smirk. Mia lets out a massive sigh of relief, lowering her hands with a weak smile. The dropped sandwich remains on the blanket. (Last try was wrong: Mia is holding a sandwich instead of lowering her hands with a weak sigh of relief, and the sandwich is in her hands rather than on the blanket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Leo brushes his hands together with a triumphant smirk. Mia lets out a massive sigh of relief, lowering her hands with a weak smile. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo brushes his hands together with a triumphant smirk. Mia lets out a massive sigh of relief, lowering her hands with a weak smile. The dropped sandwich remains on the blanket. (Last try was wrong: Mia is holding a sandwich instead of lowering her hands with a weak sigh of relief, and the sandwich is in her hands rather than on the blanket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a12_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo stops posing, looking down with a blank expression. Mia points a finger strictly toward the grass with a stern raised eyebrow. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stops posing, looking down with a blank expression. Mia points a finger strictly toward the grass with a stern raised eyebrow. The dropped sandwich remains on the blanket. (Last try was wrong: Leo has a deformed/missing hand and Mia has two right hands.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261224-dfb9/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Leo stops posing, looking down with a blank expression. Mia points a finger strictly toward the grass with a stern raised eyebrow. The dropped sandwich remains on the blanket. Leo keeps wearing red flannel shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stops posing, looking down with a blank expression. Mia points a finger strictly toward the grass with a stern raised eyebrow. The dropped sandwich remains on the blanket. (Last try was wrong: Leo has a deformed/missing hand and Mia has two right hands.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-dfb9-1798140949/a16_0.png"
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A tiny red ladybug with black spots rests on the dropped sandwich in the dirt.",
+   "src": "sb/fix/20261224-dfb9/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a07i",
+   "kind": "insert",
+   "prompt": "A tiny black spider sits on the smooth fabric of a red hoodie sleeve.",
+   "src": "sb/fix/20261224-dfb9/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 938,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A tiny red ladybug sits on a green sleeve.",
+   "src": "sb/fix/20261224-dfb9/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A small red bug sits on a red sandwich resting on a picnic blanket.",
+   "src": "sb/fix/20261224-dfb9/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "A flattened half-eaten sandwich rests on a blue picnic blanket.",
+   "src": "sb/fix/20261224-dfb9/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  }
+ ]
+}
