@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T17:41:51Z",
+ "at": "2026-12-24T19:03:26Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -48,6 +48,14 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-24T17:26:34Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu roller_blind",
+   "title": "Repair",
+   "card": 779,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-24T17:57:39Z"
   }
  ],
  "auto_waiting": {},
