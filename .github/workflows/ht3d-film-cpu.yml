@@ -101,6 +101,15 @@ jobs:
               echo "rendering the test frames again at $E stops"; export EXPOSURE="$E"
               ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
               grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA CHECK|CLEAR CHECK' blender-look.log || true
+              # 2026-12-24: ONE more correction from the re-rendered frames. Thermos (run 51565063137) was set to 1.27 stops
+              # from an average luma of about 84 and landed at 111, 4 under the line 115: this scene gained about 21 luma
+              # per stop, not the 36 measured on garage door and differential. The gate line is NOT changed.
+              E2=$(python3 tools/ht3d_gate.py expose fr "$E")
+              if [ "$E2" != "$E" ]; then
+                echo "second correction: rendering the test frames again at $E2 stops (was $E)"; E="$E2"; export EXPOSURE="$E"
+                ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
+                grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA CHECK|CLEAR CHECK' blender-look.log || true
+              fi
             fi
           fi
           echo "exposure=$E" >> "$GITHUB_OUTPUT"; echo "exposure for the film: $E stops"
