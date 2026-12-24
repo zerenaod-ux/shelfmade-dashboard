@@ -146,7 +146,11 @@ def main():
     try:
         r = sh('gh', 'issue', 'list', '--state', 'closed', '--label', 'review', '--limit', '30', '--json', 'number,title,labels,closedAt')
         known = ''
-        for f in ('publish/approved.json', 'publish/approved-mindlore.json', 'publish/approved-mindlore-parked-oldlook.json', 'publish/approved-doodles.json', 'publish/approved-mlfull.json', 'publish/approved-shfull.json', 'publish/approved-ddfull.json', 'publish/approved-parked-oldstories.json', 'publish/state.json', 'publish/state-mindlore.json'):
+        # 2026-12-24: every parked file counts as known. #730, #729 and #728 were parked by rule in
+        # publish/approved-shelfmade-parked-lowscore.json and approved-doodles-parked-lowscore.json, files this list did
+        # not read, so issue #733 said 'approved but NOT queued' for three days (Dec 21 to 24) about videos that were kept.
+        import glob as _glob
+        for f in list(('publish/approved.json', 'publish/approved-mindlore.json', 'publish/approved-mindlore-parked-oldlook.json', 'publish/approved-doodles.json', 'publish/approved-mlfull.json', 'publish/approved-shfull.json', 'publish/approved-ddfull.json', 'publish/approved-parked-oldstories.json', 'publish/state.json', 'publish/state-mindlore.json')) + sorted(_glob.glob('publish/approved*parked*.json')):
             try: known += open(f).read()
             except Exception: pass
         lost = []
