@@ -1,5 +1,5 @@
 {
- "read_at": "2026-12-21T22:41Z",
+ "read_at": "2026-12-24T20:44Z",
  "metric": "averageViewPercentage",
  "films": [
   {
@@ -7,24 +7,24 @@
    "video": "axN4I2PmMiU",
    "rewritten": false,
    "ripe": true,
-   "pct": 42.71,
-   "views": 1003
+   "pct": 42.84,
+   "views": 1007
   },
   {
    "tag": "ce-20261214-1806-gatearm",
    "video": "22L1u21owS4",
    "rewritten": false,
    "ripe": true,
-   "pct": 54.92,
-   "views": 1086
+   "pct": 55.05,
+   "views": 1090
   },
   {
    "tag": "ce-20261214-1805-deadbolt",
    "video": "iAybas2ccIc",
    "rewritten": false,
    "ripe": true,
-   "pct": 39.45,
-   "views": 137
+   "pct": 41.07,
+   "views": 140
   },
   {
    "tag": "ce-20261214-1804-powerwindow",
@@ -32,51 +32,51 @@
    "rewritten": false,
    "ripe": true,
    "pct": 34.02,
-   "views": 159
+   "views": 161
   },
   {
    "tag": "ce-20261214-1641-chairlift",
    "video": "9jMnQwqKhko",
    "rewritten": false,
    "ripe": true,
-   "pct": 60.83,
-   "views": 9
+   "pct": 66.84,
+   "views": 12
   },
   {
    "tag": "ce-20261214-1637-toaster",
    "video": "D-TdPTAznWk",
    "rewritten": false,
    "ripe": true,
-   "pct": 10.07,
-   "views": 44
+   "pct": 10.2,
+   "views": 45
   },
   {
    "tag": "ce-20261214-1800-eggtimer",
    "video": "kExDERfGASI",
    "rewritten": false,
    "ripe": true,
-   "pct": 39.74,
-   "views": 84
+   "pct": 38.32,
+   "views": 96
   },
   {
    "tag": "ce-20261216-1000-clickpen",
    "video": "hsJZNANQFfU",
    "rewritten": false,
-   "ripe": false,
-   "pct": 100.66999999999999,
-   "views": 2
+   "ripe": true,
+   "pct": 33.77,
+   "views": 111
   },
   {
    "tag": "ce-20261214-1803-discbrake",
    "video": "P5IObZVThxs",
    "rewritten": false,
-   "ripe": false,
-   "pct": 0,
-   "views": 0
+   "ripe": true,
+   "pct": 35.21,
+   "views": 1028
   },
   {
    "tag": "ce-20261216-1005-spraycan",
-   "video": "TO7fwN5kb6Y",
+   "video": "Sp-Hn2Ipil8",
    "rewritten": false,
    "ripe": false,
    "pct": 0,
@@ -86,9 +86,9 @@
    "tag": "ce-20261216-1020-pressurecooker",
    "video": "yRr-bI0xP-g",
    "rewritten": false,
-   "ripe": false,
-   "pct": 0,
-   "views": 0
+   "ripe": true,
+   "pct": 40.92,
+   "views": 52
   },
   {
    "tag": "ce-20261214-1807-cuckooclock",
@@ -97,10 +97,58 @@
    "ripe": false,
    "pct": 0,
    "views": 0
+  },
+  {
+   "tag": "ce-20261216-1010-fridgedoor",
+   "video": "u0D4Zd7JBHE",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1015-spinningtop",
+   "video": "LTe9shyb5P4",
+   "rewritten": false,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1075-pullstarter",
+   "video": "-LdsYUFerC4",
+   "rewritten": true,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1070-differential",
+   "video": "B1SshDNza7g",
+   "rewritten": true,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1055-garagedoor",
+   "video": "OuDPFHpaLbE",
+   "rewritten": true,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
+  },
+  {
+   "tag": "ce-20261216-1065-pocketknife",
+   "video": "h3Dbr9WLdKA",
+   "rewritten": true,
+   "ripe": false,
+   "pct": 0,
+   "views": 0
   }
  ],
  "ripe_rewritten": 0,
- "ripe_old": 7,
+ "ripe_old": 10,
  "needed": 3,
  "verdict": "not yet: 0 of 3 rewritten-hook Shorts are 48 h old"
 }
