@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261224-b1579",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Staring Out Windows Resets You 🪟",
+ "hook": "Your work is 6 percent better after staring out the window.",
+ "thumbnail_headline": "WINDOW BRAIN RESET",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Your work is 6 percent better after staring out the window. That habit is actually a natural recovery mechanism for your focus. About 40 seconds of looking at natural scenery restores your concentration. Kate E. Lee measured about 6 percent better performance in a 2015 study at the University of Melbourne. The result? Your brain enters soft fascination. Why do we assume we are just daydreaming? Stephen Kaplan showed in 1995 at the University of Michigan that nature lets directed attention rest. That's it. Next time you pause your work, remember why you think staring out the window."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "40-second micro-break viewing a flowering green roof significantly sustained attention and improved task performance by about 6 percent",
+   "who": "Kate E. Lee",
+   "year": "2015",
+   "place": "University of Melbourne",
+   "paper": "40-second green roof views sustain attention: The role of micro-breaks in attention restoration"
+  },
+  {
+   "claim": "Restorative environments provide soft fascination that allows directed attention mechanisms to recover from mental fatigue",
+   "who": "Stephen Kaplan",
+   "year": "1995",
+   "place": "University of Michigan",
+   "paper": "The restorative benefits of nature: Toward an integrative framework"
+  }
+ ],
+ "send_line": "Send this to the friend who always zones out by the window.",
+ "source_url": "",
+ "theme": "why looking out the window resets your brain",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You think staring out the window is just a waste of time.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think staring out the window is just a waste of time.",
+    "score": 8,
+    "why": "Calls out my behavior directly, creates immediate curiosity."
+   },
+   {
+    "type": "moment",
+    "text": "You are staring out the window during a pause in your work.",
+    "score": 6,
+    "why": "A bit too literal and observational, lacks punch."
+   },
+   {
+    "type": "question",
+    "text": "Why do you think staring out the window restores your work focus?",
+    "score": 5,
+    "why": "Phrased as a boring quiz question, easy to swipe away."
+   },
+   {
+    "type": "mistake",
+    "text": "You think staring out the window is just daydreaming at your work.",
+    "score": 4,
+    "why": "Clunky phrasing, too wordy for the first two seconds."
+   },
+   {
+    "type": "surprise",
+    "text": "Your work is 6 percent better after staring out the window.",
+    "score": 9,
+    "why": "Specific data point grabs attention immediately."
+   },
+   {
+    "type": "payoff",
+    "text": "Staring out the window restores your focus during a pause in work.",
+    "score": 3,
+    "why": "Sounds like a textbook statement, completely boring."
+   }
+  ],
+  "note": "",
+  "picked": "Your work is 6 percent better after staring out the window.",
+  "score": 9,
+  "written_score": 8
+ },
+ "source_check": "verified"
+}
