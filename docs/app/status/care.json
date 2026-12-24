@@ -1,12 +1,12 @@
 {
- "at": "2026-12-24T10:45Z",
+ "at": "2026-12-24T11:06Z",
  "actions": [
   {
-   "at": "2026-12-24T10:45Z",
-   "kind": "rerun",
+   "at": "2026-12-24T11:06Z",
+   "kind": "doctor",
    "workflow": "ht3d-film-cpu thermos",
    "run": 51565063137,
-   "what": "failed: re-ran its failed jobs once (ok)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
  "plain": "1 things handled"
