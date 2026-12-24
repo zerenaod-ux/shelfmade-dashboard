@@ -1,0 +1,390 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Leo hugs the drywall chunk protectively. Beanie tilted. Mia laughs. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo hugs the drywall chunk protectively. Beanie tilted. Mia laughs. Card on floor. (Last try was wrong: Leo is smiling instead of crying as the narrator line suggests, and there are extra hands visible on Mia's hip and holding the drywall chunk.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 554,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a23p",
+   "kind": "variant",
+   "prompt": "Leo hugs the drywall chunk protectively. Beanie tilted. Mia laughs. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo hugs the drywall chunk protectively. Beanie tilted. Mia laughs. Card on floor. (Last try was wrong: Leo is smiling instead of crying as the narrator line suggests, and there are extra hands visible on Mia's hip and holding the drywall chunk.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 804,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a22_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Mia points a thumb at the massive display. Leo stares intensely at the rack. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points a thumb at the massive display. Leo stares intensely at the rack. (Last try was wrong: Leo is pointing instead of Mia, and he is pointing at her rather than at the display of cards.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a02p",
+   "kind": "variant",
+   "prompt": "Mia points a thumb at the massive display. Leo stares intensely at the rack. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points a thumb at the massive display. Leo stares intensely at the rack. (Last try was wrong: Leo is pointing instead of Mia, and he is pointing at her rather than at the display of cards.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 783,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a01_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo is hugging the fan of cards to his chest. Mia is checking her fingernails. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is hugging the fan of cards to his chest. Mia is checking her fingernails. (Last try was wrong: Leo is not hugging the cards to his chest, and Mia is not clearly checking her fingernails; she is touching the cards instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Leo is hugging the fan of cards to his chest. Mia is checking her fingernails. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is hugging the fan of cards to his chest. Mia is checking her fingernails. (Last try was wrong: Leo is not hugging the cards to his chest, and Mia is not clearly checking her fingernails; she is touching the cards instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a01_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo makes a pouting face at the card. Mia leans in to look at it. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo makes a pouting face at the card. Mia leans in to look at it. (Last try was wrong: extra limb on Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo makes a pouting face at the card. Mia leans in to look at it. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo makes a pouting face at the card. Mia leans in to look at it. (Last try was wrong: extra limb on Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a04_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo swaps the card for a new one. The old card is on the counter. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo swaps the card for a new one. The old card is on the counter. (Last try was wrong: Leo is not holding or swapping a card, and no card labeled 'Desert Bone' is visible.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "Leo swaps the card for a new one. The old card is on the counter. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo swaps the card for a new one. The old card is on the counter. (Last try was wrong: Leo is not holding or swapping a card, and no card labeled 'Desert Bone' is visible.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a04_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Mia rolls her eyes at the ceiling. Leo is squinting at the card. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia rolls her eyes at the ceiling. Leo is squinting at the card. (Last try was wrong: Mia has an extra hand; she is holding the card instead of Leo; she is looking at the card instead of rolling her eyes at the ceiling.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Mia rolls her eyes at the ceiling. Leo is squinting at the card. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia rolls her eyes at the ceiling. Leo is squinting at the card. (Last try was wrong: Mia has an extra hand; she is holding the card instead of Leo; she is looking at the card instead of rolling her eyes at the ceiling.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a04_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo holds a new card and the drywall. One card remains on the floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds a new card and the drywall. One card remains on the floor. (Last try was wrong: Leo holds a card called Glacier Breath, but the intended picture specifies he holds a new card and the drywall, and one card remains on the floor.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Leo holds a new card and the drywall. One card remains on the floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds a new card and the drywall. One card remains on the floor. (Last try was wrong: Leo holds a card called Glacier Breath, but the intended picture specifies he holds a new card and the drywall, and one card remains on the floor.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a10_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo pushes Mia's card away. Beanie tilted. Drywall in hand. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo pushes Mia's card away. Beanie tilted. Drywall in hand. Card on floor. (Last try was wrong: The intended picture specifies 'Drywall in hand. Card on floor.' but Leo is holding a card and handing it or showing it to Mia, and there is no drywall in hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Leo pushes Mia's card away. Beanie tilted. Drywall in hand. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo pushes Mia's card away. Beanie tilted. Drywall in hand. Card on floor. (Last try was wrong: The intended picture specifies 'Drywall in hand. Card on floor.' but Leo is holding a card and handing it or showing it to Mia, and there is no drywall in hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a13_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo is crouching low; only his tilted beanie is visible. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is crouching low; only his tilted beanie is visible. Card on floor. (Last try was wrong: Leo is crouching, but he is standing up near the rack rather than diving into the bottom rack, and the image shows a woman standing next to him.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Leo is crouching low; only his tilted beanie is visible. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is crouching low; only his tilted beanie is visible. Card on floor. (Last try was wrong: Leo is crouching, but he is standing up near the rack rather than diving into the bottom rack, and the image shows a woman standing next to him.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a13_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo stands up, holding one card high. Beanie tilted. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands up, holding one card high. Beanie tilted. Card on floor. (Last try was wrong: Leo is wearing a green puffer jacket and beanie instead of Mia, but the visual elements partially conflict with the prompt instructions.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Leo stands up, holding one card high. Beanie tilted. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands up, holding one card high. Beanie tilted. Card on floor. (Last try was wrong: Leo is wearing a green puffer jacket and beanie instead of Mia, but the visual elements partially conflict with the prompt instructions.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a13_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo strikes a heroic pose. Beanie tilted. Drywall in hand. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo strikes a heroic pose. Beanie tilted. Drywall in hand. Card on floor. (Last try was wrong: Drywall in hand is missing, card on floor is a magazine/papers instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "Leo strikes a heroic pose. Beanie tilted. Drywall in hand. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo strikes a heroic pose. Beanie tilted. Drywall in hand. Card on floor. (Last try was wrong: Drywall in hand is missing, card on floor is a magazine/papers instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a17_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo presses the card against the store's white wall. Beanie tilted. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses the card against the store's white wall. Beanie tilted. Card on floor. (Last try was wrong: The card is missing, and Leo is not pressing it against the wall.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Leo presses the card against the store's white wall. Beanie tilted. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses the card against the store's white wall. Beanie tilted. Card on floor. (Last try was wrong: The card is missing, and Leo is not pressing it against the wall.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a17_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo's hand is flat on the wall; the card is invisible. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's hand is flat on the wall; the card is invisible. Card on floor. (Last try was wrong: Leo's hand is not flat on the wall and the card is not on the floor.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261224-9efd/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Leo's hand is flat on the wall; the card is invisible. Card on floor. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing green sundress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's hand is flat on the wall; the card is invisible. Card on floor. (Last try was wrong: Leo's hand is not flat on the wall and the card is not on the floor.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261224-9efd-1798129694/a17_0.png"
+  },
+  {
+   "name": "a23i",
+   "kind": "insert",
+   "prompt": "A jagged white drywall chunk sits on the wooden floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 954,
+   "seeds": 2
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A massive silver rack filled with rows of identical white cards sits on a floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A fan of white playing cards with red and black suits rests on a brown wooden table.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A greeting card with a moody illustration sits on a wooden table.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a06i",
+   "kind": "insert",
+   "prompt": "A cream-coloured trading card with the words Desert Bone sits flat on a wooden counter.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 937,
+   "seeds": 2
+  },
+  {
+   "name": "a07i",
+   "kind": "insert",
+   "prompt": "A weathered white bone rests on a wooden table.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 938,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A blue trading card with a snowflake icon lies on the wooden floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a15i",
+   "kind": "insert",
+   "prompt": "A teal beanie sits tilted on a dusty wooden floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 946,
+   "seeds": 2
+  },
+  {
+   "name": "a16i",
+   "kind": "insert",
+   "prompt": "A glowing orange card resting on a wooden floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 947,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A grey piece of drywall rests flat on a wooden floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A white rectangular card lies flat on a light-colored concrete floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a20i",
+   "kind": "insert",
+   "prompt": "A small paint swatch card lies flat on the wooden floor.",
+   "src": "sb/fix/20261224-9efd/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 951,
+   "seeds": 2
+  }
+ ]
+}
