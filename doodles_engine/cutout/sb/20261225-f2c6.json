@@ -1,0 +1,218 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "Waist-up, side-by-side on a snowy cobblestone street glowing with warm December holiday lights overhead. On the left, Leo stands in his mustard-yellow hoodie and jeans, hands on his hips with an ambitious grin. In front of him rests a small three-ball classic snowman base, fresh and round, with a red wool scarf, a carrot, two pinecones, two twigs, and a black top hat lying on the snow beside it. On the right, Mia stands in her bright yellow raincoat, holding a wooden judge's clipboard in one hand and a shiny blue ribbon in the other, smiling wryly at Leo's setup. The winter street is quiet, cozy, and lit by golden fairy lights. Leo (left: a young adult man in his twenties, curly dark hair, wearing mustard-yellow hoodie and jeans) and Mia (right: a young adult woman in her twenties, short dark bob, wearing yellow raincoat), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 427,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo rubs his palms together excitedly with a proud grin. Snowman base remains untouched with accessories in snow. Mia tilts her head, smirking, holding the clipboard and blue ribbon against her chest. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo gestures proudly at his snowman. Mia holds the shiny blue ribbon up high with a teasing smile, tapping her pencil on the clipboard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo lifts the round top snowball and sets it on the snowman's middle ball, beaming with pride. Mia watches from the side with raised eyebrows, ribbon held in her left hand. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "The top snowball sits rolled off on the snow; the snowman now has a bare middle top. Leo gasps, palms out in shock. Mia presses her lips together, holding back a laugh with clipboard and ribbon in hand. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo forcefully squashes the snowball back on top of the snowman with both hands, gritting his teeth. Mia winces slightly, clutching her clipboard and blue ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "The snowman's middle snowball now has a huge jagged crack split down the front. Leo pulls his hands back in panic, eyes wide. Mia raises both eyebrows calmly, watching with clipboard and ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo picks up the red wool scarf from the snow, giving a nervous, tight grin. The snowman remains cracked. Mia watches with amused skepticism, clipboard lowered, blue ribbon dangling. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo pulls the red wool scarf hard around the snowman's neck with strained effort. The snowman's middle crack stays visible. Mia stares wide-eyed at his aggressive pull, holding clipboard and ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "The red scarf has crushed the snow neck flat, causing the head to sink sideways into the cracked middle. Leo freezes, scarf ends gripped in hands, horrified. Mia bites her cheek to keep from giggling. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo stares desperately at the squashed, lumpy snowman. Mia taps her pencil steadily against the clipboard, flashing a mischievous smirk, blue ribbon dangling from her fingers. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo hurriedly stabs the orange carrot sideways into the squashed torso of the snowman. Snowman is lopsided with crushed scarf. Mia tilts her head in amusement, clipboard in hand. Props keep their colours: the scarf is red, the same scarf as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo shoves two pinecones directly into the cracked middle below the sideways carrot like bizarre eyes. Snowman looks monstrous. Mia chuckles, resting her chin over her clipboard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "The entire snowman tilts at an alarming 45-degree angle, lumpy and squashed with sideways carrot, pinecones, and red scarf. Leo supports it with one shaky hand, sweating. Mia watches with wide amused eyes. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo quickly jabs the two bent twigs into the tilted snowman's sides. Mia leans forward slightly, watching the disaster unfold while holding clipboard and ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "The two twigs droop limply, dragging on the snow like limp spider legs on the tilted snowman. Leo's jaw drops in dismay. Mia covers her mouth with one hand, clipboard tucked under her arm. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo forcefully puts the black top hat crookedly onto the sinking top snowball. Mia watches with wide, amused eyes, holding the clipboard and blue ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Under the hat's weight, the snowman collapses into a flat, lumpy mound with dragging twigs, sideways carrot, pinecone eyes, and crushed scarf. Leo clutches his head in total defeat. Mia inspects the blob with intrigue. Props keep their colours: the scarf is red, the same scarf as before; the hat is black, the same hat as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo watches in stunned disbelief. Mia steps forward and pins the shiny blue first-prize ribbon directly onto the sideways carrot sticking out of the lumpy snow pile, smiling warmly. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia stands upright beside the blue-ribboned snow creature, clipboard under arm, gesturing grandly with an open hand and a huge smile. Leo blinks in surprise, mouth agape. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo puffs his chest out proudly, hands on his hips with a smug triumphant grin beside his blue-ribboned monster mound. Mia claps playfully against her clipboard, smiling warmly at him. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  }
+ ]
+}
