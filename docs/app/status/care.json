@@ -1,5 +1,13 @@
 {
- "at": "2026-12-25T12:38Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-25T13:01Z",
+ "actions": [
+  {
+   "at": "2026-12-25T13:01Z",
+   "kind": "refill",
+   "workflow": "yt-doodles-shorts.yml",
+   "run": null,
+   "what": "doodles: 2026-12-26 has 1 of 2; booking job started (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }
