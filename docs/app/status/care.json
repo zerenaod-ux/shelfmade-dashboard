@@ -1,12 +1,12 @@
 {
- "at": "2026-12-25T17:43Z",
+ "at": "2026-12-25T18:04Z",
  "actions": [
   {
-   "at": "2026-12-25T17:43Z",
-   "kind": "rerun",
+   "at": "2026-12-25T18:04Z",
+   "kind": "doctor",
    "workflow": "test-all",
    "run": 51821425829,
-   "what": "failed: re-ran its failed jobs once (ok)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
  "plain": "1 things handled"
