@@ -1,0 +1,410 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Leo is shivering and staring at the camera with a pathetic, frozen pout. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is shivering and staring at the camera with a pathetic, frozen pout. (Last try was wrong: Leo's pocket is not pink as mentioned in the narrator line; his coat is entirely navy.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 553,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo is leaning closer to the window, eyes wide with excitement at the sign. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is leaning closer to the window, eyes wide with excitement at the sign. (Last try was wrong: The key point of the narrator line (that only one item remains) is not shown, and there is an extra bare hand on Mia's shoulder that does not match Leo's blue glove.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo holds his wallet with both hands; his fingers are visibly trembling. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds his wallet with both hands; his fingers are visibly trembling. (Last try was wrong: shaky hands are not visible; extra finger on Leo's hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Mia reaches for the wallet; Leo pulls it toward his chest, head shaking. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches for the wallet; Leo pulls it toward his chest, head shaking. (Last try was wrong: Leo is not refusing or pulling the wallet to his chest; he is smiling and holding it out towards Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Mia reaches for the wallet; Leo pulls it toward his chest, head shaking. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches for the wallet; Leo pulls it toward his chest, head shaking. (Last try was wrong: Leo is not refusing or pulling the wallet to his chest; he is smiling and holding it out towards Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a03_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo is biting the tip of his blue glove, eyes squinting with effort. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is biting the tip of his blue glove, eyes squinting with effort. (Last try was wrong: unrequested text in the background.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo is biting the tip of his blue glove, eyes squinting with effort. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is biting the tip of his blue glove, eyes squinting with effort. (Last try was wrong: unrequested text in the background.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a03_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "The blue glove is now perched on Mia's head; she looks completely unamused. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The blue glove is now perched on Mia's head; she looks completely unamused. (Last try was wrong: Mia looks happy or content rather than completely unamused, and the glove on her head appears to be a disembodied hand (extra limb).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "The blue glove is now perched on Mia's head; she looks completely unamused. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The blue glove is now perched on Mia's head; she looks completely unamused. (Last try was wrong: Mia looks happy or content rather than completely unamused, and the glove on her head appears to be a disembodied hand (extra limb).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a03_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo holds a single bill; the blue glove remains on Mia's head. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds a single bill; the blue glove remains on Mia's head. (Last try was wrong: the blue glove is not on Mia's head as specified in the intended picture description; instead, Leo is wearing the gloves.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo holds a single bill; the blue glove remains on Mia's head. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds a single bill; the blue glove remains on Mia's head. (Last try was wrong: the blue glove is not on Mia's head as specified in the intended picture description; instead, Leo is wearing the gloves.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a03_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "The bill is tilted upward toward the sky; Leo's eyes are wide and panicked. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The bill is tilted upward toward the sky; Leo's eyes are wide and panicked. (Last try was wrong: The flying bill is missing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo's bare hand is pressed flat against the metal truck ledge over the bill. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's bare hand is pressed flat against the metal truck ledge over the bill. (Last try was wrong: Leo's bare hand pinning a bill is missing; he is wearing gloves and there is an extra limb on his chest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo lifts the cone high, grinning; the blue glove is still on Mia's head. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts the cone high, grinning; the blue glove is still on Mia's head. (Last try was wrong: extra limb (there are three blue-gloved hands shown, but Leo only has two).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Leo lifts the cone high, grinning; the blue glove is still on Mia's head. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts the cone high, grinning; the blue glove is still on Mia's head. (Last try was wrong: extra limb (there are three blue-gloved hands shown, but Leo only has two).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a10_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Mia is now holding a small vanilla cup; she points at Leo's bright red nose. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is now holding a small vanilla cup; she points at Leo's bright red nose. (Last try was wrong: Leo is pointing at Mia's red nose and holding the cup, instead of Mia pointing at Leo's nose and holding the cup.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Mia is now holding a small vanilla cup; she points at Leo's bright red nose. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is now holding a small vanilla cup; she points at Leo's bright red nose. (Last try was wrong: Leo is pointing at Mia's red nose and holding the cup, instead of Mia pointing at Leo's nose and holding the cup.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a10_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo has his tongue out, leaning his face toward the pink ice cream. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo has his tongue out, leaning his face toward the pink ice cream. (Last try was wrong: extra limb holding the ice cream and gibberish text on the sign.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo has his tongue out, leaning his face toward the pink ice cream. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo has his tongue out, leaning his face toward the pink ice cream. (Last try was wrong: extra limb holding the ice cream and gibberish text on the sign.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a10_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo's eyes are squeezed tight and his mouth is twisted sideways. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes are squeezed tight and his mouth is twisted sideways. (Last try was wrong: text on the background sign.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Leo's eyes are squeezed tight and his mouth is twisted sideways. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes are squeezed tight and his mouth is twisted sideways. (Last try was wrong: text on the background sign.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a14_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo's head is jolted back; his mouth is wide open in a sneeze. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's head is jolted back; his mouth is wide open in a sneeze. (Last try was wrong: the image contains text on a sign ('LASE!') which was not requested; additionally, Leo's eyes are wide open and there is a strange solid white object in his mouth, making it look like he is catching s.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Leo's head is jolted back; his mouth is wide open in a sneeze. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's head is jolted back; his mouth is wide open in a sneeze. (Last try was wrong: the image contains text on a sign ('LASE!') which was not requested; additionally, Leo's eyes are wide open and there is a strange solid white object in his mouth, making it look like he is catching s.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a14_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "The pink scoop is now perfectly nestled inside Leo's navy raincoat pocket. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The pink scoop is now perfectly nestled inside Leo's navy raincoat pocket. (Last try was wrong: the pink scoop is not inside Leo's pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "The pink scoop is now perfectly nestled inside Leo's navy raincoat pocket. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The pink scoop is now perfectly nestled inside Leo's navy raincoat pocket. (Last try was wrong: the pink scoop is not inside Leo's pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a17_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo is looking down at his bulging, wet pocket with wide eyes. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is looking down at his bulging, wet pocket with wide eyes. (Last try was wrong: Leo is looking at his hands instead of a bulging pocket, and his eyes are not wide.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Leo is looking down at his bulging, wet pocket with wide eyes. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is looking down at his bulging, wet pocket with wide eyes. (Last try was wrong: Leo is looking at his hands instead of a bulging pocket, and his eyes are not wide.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a17_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia holds her cup toward Leo; the blue glove is still on her head. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds her cup toward Leo; the blue glove is still on her head. (Last try was wrong: Leo is holding the cup instead of Mia, and there is no blue glove on Mia's head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Mia holds her cup toward Leo; the blue glove is still on her head. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds her cup toward Leo; the blue glove is still on her head. (Last try was wrong: Leo is holding the cup instead of Mia, and there is no blue glove on Mia's head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a17_0.png"
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo is shivering, looking sadly at the pink mess in his pocket. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is shivering, looking sadly at the pink mess in his pocket. (Last try was wrong: Leo has an extra hand in a blue glove hanging by his side, and the pink mess is being held in his hands instead of being in his pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261225-a4b2/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Leo is shivering, looking sadly at the pink mess in his pocket. Leo keeps wearing navy raincoat and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is shivering, looking sadly at the pink mess in his pocket. (Last try was wrong: Leo has an extra hand in a blue glove hanging by his side, and the pink mess is being held in his hands instead of being in his pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-a4b2-1798196188/a17_0.png"
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A single red and white striped peppermint candy sits inside a clear glass jar.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A stretched blue rubber glove rests on a wooden floor.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a07i",
+   "kind": "insert",
+   "prompt": "A single crumpled green bill sits on a dark wooden surface.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 938,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A crisp green dollar bill is tilted upward toward the bright sky on the wooden picnic table.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A green paper bill rests on the flat metal ledge of a truck.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A bright yellow ice cream cone sits upright on a wooden picnic table.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A pink scoop of ice cream sits inside the open pocket of a navy blue raincoat.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A bulging, wet fabric pocket rests on a wooden floor.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a21i",
+   "kind": "insert",
+   "prompt": "A sticky pink mess of melted peppermint candy sits inside the fabric lining of a coat pocket.",
+   "src": "sb/fix/20261225-a4b2/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 952,
+   "seeds": 2
+  }
+ ]
+}
