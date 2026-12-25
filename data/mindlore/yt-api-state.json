@@ -319,6 +319,17 @@
     "distance": 14,
     "note": "frame at 7.8 s"
    }
+  },
+  "gh789-ml-youtube": {
+   "video": "Y6OMCSjP918",
+   "due": "2027-01-07T23:00:00.000Z",
+   "title": "How an Iron Rod Changed Science \ud83e\udde0",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "81d07cef3a3cc5c8",
+    "distance": 20,
+    "note": "frame at 2.8 s"
+   }
   }
  },
  "parked": {
@@ -417,12 +428,12 @@
   "gh629-ml-youtube": {
    "title": "Why Old Smells Bring Back Childhood \ud83d\udd6f\ufe0f",
    "why": "same topic as gh528-ml-youtube \"Why Old Scents Unlock Deep Memories \ud83c\udf38\" (2026-12-13, 25.8 days apart, like 0.43)",
-   "checked": "2026-12-25T18:56Z"
+   "checked": "2026-12-25T21:33Z"
   },
   "gh683-ml-youtube": {
    "title": "Why Lunch Triggers Sudden Fatigue \ud83d\ude34",
    "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 15.8 days apart, like 0.60)",
-   "checked": "2026-12-25T18:56Z"
+   "checked": "2026-12-25T21:33Z"
   }
  }
 }
