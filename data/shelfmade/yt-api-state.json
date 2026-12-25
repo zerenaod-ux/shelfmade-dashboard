@@ -446,6 +446,19 @@
    },
    "lufs_before": -14.1,
    "lufs_after": -14.1
+  },
+  "gh774-youtube": {
+   "video": "F7_KkKXhInE",
+   "due": "2027-01-05T18:00:00.000Z",
+   "title": "Plato: Cruelty Inflicts the Worst Damage on You \ud83d\udca5",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "ed9269c2d269926d",
+    "distance": 24,
+    "note": "frame at 15.3 s"
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3
   }
  },
  "parked": {
