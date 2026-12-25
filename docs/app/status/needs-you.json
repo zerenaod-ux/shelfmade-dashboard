@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:35:21Z",
+ "at": "2026-12-25T10:20:09Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -56,6 +56,14 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-25T01:56:16Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: sys-doodles-status",
+   "title": "Repair",
+   "card": 784,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-25T10:11:35Z"
   }
  ],
  "auto_waiting": {},
