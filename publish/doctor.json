@@ -10,15 +10,10 @@
   ".github/workflows/yt-doodles-shorts.yml": 2,
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
-  "ht3d-film-cpu roller_blind": 2,
-  "sys-doodles-status": 2
+  "ht3d-film-cpu roller_blind": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-14 10:56Z",
-   "msg": ".github/workflows/ht3d-seatbelt.yml: no safe automatic fix found"
-  },
   {
    "t": "12-14 13:57Z",
    "msg": ".github/workflows/ht3d-seatbelt.yml: no safe automatic fix found"
@@ -254,9 +249,13 @@
   {
    "t": "12-25 10:53Z",
    "msg": "sys-doodles-status: no safe automatic fix found"
+  },
+  {
+   "t": "12-25 18:04Z",
+   "msg": "test-all: API quota/rate limit: resets by itself (no change needed)"
   }
  ],
- "at": "2026-12-25T13:44:11Z",
+ "at": "2026-12-25T18:04:51Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -288,7 +287,8 @@
   "ht3d-film-cpu scissors": 51477168578,
   "ht3d-film-cpu thermos": 51565063137,
   "ht3d-film-cpu roller_blind": 51617746282,
-  "doodles-storybook": 51645810136
+  "doodles-storybook": 51645810136,
+  "test-all": 51821425829
  },
  "fails": {
   "care-drill": 1,
@@ -298,6 +298,6 @@
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 1,
   "doodles-storybook": 1,
-  "sys-doodles-status": 3
+  "test-all": 1
  }
 }
