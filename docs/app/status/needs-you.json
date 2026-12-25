@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T17:23:47Z",
+ "at": "2026-12-25T18:46:15Z",
  "items": [
   {
    "system": "MindLore",
@@ -56,14 +56,6 @@
    "since": "2026-12-24T17:57:39Z"
   },
   {
-   "system": "Platform",
-   "what": "A job keeps failing and the automatic repair could not fix it: sys-doodles-status (failed 2 times)",
-   "title": "Repair",
-   "card": 784,
-   "repo": "shelfmade-dashboard",
-   "since": "2026-12-25T10:11:35Z"
-  },
-  {
    "system": "How It Ticks",
    "what": "Watch and decide: approve or skip",
    "title": "Why a Clothespin Never Lets Go ⚙️",
@@ -72,18 +64,16 @@
    "since": "2026-12-25T17:01:03Z"
   },
   {
-   "system": "Eri-Doodles",
-   "what": "Watch and approve the current cut, and a channel and its keys",
-   "title": "ep001",
-   "since": "2026-12-25T17:22:43Z"
-  },
-  {
-   "system": "Eri-Doodles",
-   "what": "Record the lines and upload one file",
-   "title": "ep002",
-   "since": "2026-12-25T17:22:43Z"
+   "system": "How It Ticks",
+   "what": "Watch and decide: approve or skip",
+   "title": "How a Bike Brake Works, Plus 4 More ⚙️",
+   "card": 186,
+   "repo": "content-engine",
+   "since": "2026-12-25T17:28:44Z"
   }
  ],
  "auto_waiting": {},
- "could_not_read": []
+ "could_not_read": [
+  "Eri-Doodles status"
+ ]
 }
