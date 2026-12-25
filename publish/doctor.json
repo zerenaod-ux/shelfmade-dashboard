@@ -10,14 +10,11 @@
   ".github/workflows/yt-doodles-shorts.yml": 2,
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
-  "ht3d-film-cpu roller_blind": 2
+  "ht3d-film-cpu roller_blind": 2,
+  "test-all": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-14 13:57Z",
-   "msg": ".github/workflows/ht3d-seatbelt.yml: no safe automatic fix found"
-  },
   {
    "t": "12-15 03:45Z",
    "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
@@ -253,9 +250,13 @@
   {
    "t": "12-25 18:04Z",
    "msg": "test-all: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "12-25 18:58Z",
+   "msg": "test-all: no safe automatic fix found"
   }
  ],
- "at": "2026-12-25T18:04:51Z",
+ "at": "2026-12-25T18:58:20Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
