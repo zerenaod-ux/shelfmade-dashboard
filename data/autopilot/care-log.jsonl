@@ -42,3 +42,4 @@
 {"at": "2026-12-24T17:57Z", "kind": "doctor", "workflow": "ht3d-film-cpu roller_blind", "run": 51617746282, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-25T09:44Z", "kind": "rerun", "workflow": "sys-doodles-status", "run": 51765000988, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-25T09:44Z", "kind": "refill", "workflow": "yt-doodles-shorts.yml", "run": null, "what": "doodles: 2026-12-26 has 1 of 2; booking job started (ok)"}
+{"at": "2026-12-25T10:11Z", "kind": "doctor", "workflow": "sys-doodles-status", "run": 51765000988, "what": "failed again after the re-run: doctor started (ok)"}
