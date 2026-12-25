@@ -1,0 +1,230 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo puffs his chest out proudly, hands on his hips with a smug triumphant grin beside his blue-ribboned monster mound. Mia claps playfully against her clipboard, smiling warmly at him. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo puffs his chest out proudly, hands on his hips with a smug triumphant grin beside his blue-ribboned monster mound. Mia claps playfully against her clipboard, smiling warmly at him. (Last try was wrong: the snow blob is a neat snowman and the blue ribbon is on the clipboard instead of the snowman.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Leo puffs his chest out proudly, hands on his hips with a smug triumphant grin beside his blue-ribboned monster mound. Mia claps playfully against her clipboard, smiling warmly at him. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo puffs his chest out proudly, hands on his hips with a smug triumphant grin beside his blue-ribboned monster mound. Mia claps playfully against her clipboard, smiling warmly at him. (Last try was wrong: the snow blob is a neat snowman and the blue ribbon is on the clipboard instead of the snowman.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a16_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo rubs his palms together excitedly with a proud grin. Snowman base remains untouched with accessories in snow. Mia tilts her head, smirking, holding the clipboard and blue ribbon against her chest. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo rubs his palms together excitedly with a proud grin. Snowman base remains untouched with accessories in snow. Mia tilts her head, smirking, holding the clipboard and blue ribbon against her chest. (Last try was wrong: The snowman is fully built instead of being an untouched base with accessories in the snow, and Mia is not holding the blue ribbon (it is tied to her coat).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo gestures proudly at his snowman. Mia holds the shiny blue ribbon up high with a teasing smile, tapping her pencil on the clipboard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo gestures proudly at his snowman. Mia holds the shiny blue ribbon up high with a teasing smile, tapping her pencil on the clipboard. (Last try was wrong: Mia is not holding or tapping a pencil on the clipboard as described in the intended picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo lifts the round top snowball and sets it on the snowman's middle ball, beaming with pride. Mia watches from the side with raised eyebrows, ribbon held in her left hand. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts the round top snowball and sets it on the snowman's middle ball, beaming with pride. Mia watches from the side with raised eyebrows, ribbon held in her left hand. (Last try was wrong: Leo is not lifting and setting the snow-head onto the body; instead, the snowman is already fully built.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo forcefully squashes the snowball back on top of the snowman with both hands, gritting his teeth. Mia winces slightly, clutching her clipboard and blue ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo forcefully squashes the snowball back on top of the snowman with both hands, gritting his teeth. Mia winces slightly, clutching her clipboard and blue ribbon. (Last try was wrong: Leo uses one hand instead of both hands to squash the snowball on top.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo forcefully squashes the snowball back on top of the snowman with both hands, gritting his teeth. Mia winces slightly, clutching her clipboard and blue ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo forcefully squashes the snowball back on top of the snowman with both hands, gritting his teeth. Mia winces slightly, clutching her clipboard and blue ribbon. (Last try was wrong: Leo uses one hand instead of both hands to squash the snowball on top.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a04_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo pulls the red wool scarf hard around the snowman's neck with strained effort. The snowman's middle crack stays visible. Mia stares wide-eyed at his aggressive pull, holding clipboard and ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo pulls the red wool scarf hard around the snowman's neck with strained effort. The snowman's middle crack stays visible. Mia stares wide-eyed at his aggressive pull, holding clipboard and ribbon. (Last try was wrong: Leo wraps the scarf around himself instead of the snowman, and Mia is holding a clipboard instead of watching him wrap a snowman.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo pulls the red wool scarf hard around the snowman's neck with strained effort. The snowman's middle crack stays visible. Mia stares wide-eyed at his aggressive pull, holding clipboard and ribbon. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo pulls the red wool scarf hard around the snowman's neck with strained effort. The snowman's middle crack stays visible. Mia stares wide-eyed at his aggressive pull, holding clipboard and ribbon. (Last try was wrong: Leo wraps the scarf around himself instead of the snowman, and Mia is holding a clipboard instead of watching him wrap a snowman.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a07_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo shoves two pinecones directly into the cracked middle below the sideways carrot like bizarre eyes. Snowman looks monstrous. Mia chuckles, resting her chin over her clipboard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shoves two pinecones directly into the cracked middle below the sideways carrot like bizarre eyes. Snowman looks monstrous. Mia chuckles, resting her chin over her clipboard. (Last try was wrong: Leo holds a single pinecone on top of the snowman's head instead of shoving two pinecones into the cracked tummy.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Leo shoves two pinecones directly into the cracked middle below the sideways carrot like bizarre eyes. Snowman looks monstrous. Mia chuckles, resting her chin over her clipboard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shoves two pinecones directly into the cracked middle below the sideways carrot like bizarre eyes. Snowman looks monstrous. Mia chuckles, resting her chin over her clipboard. (Last try was wrong: Leo holds a single pinecone on top of the snowman's head instead of shoving two pinecones into the cracked tummy.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a11_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Under the hat's weight, the snowman collapses into a flat, lumpy mound with dragging twigs, sideways carrot, pinecone eyes, and crushed scarf. Leo clutches his head in total defeat. Mia inspects the blob with intrigue. Props keep their colours: the scarf is red, the same scarf as before; the hat is black, the same hat as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Under the hat's weight, the snowman collapses into a flat, lumpy mound with dragging twigs, sideways carrot, pinecone eyes, and crushed scarf. Leo clutches his head in total defeat. Mia inspects the blob with intrigue. (Last try was wrong: The snowman has not collapsed into a flat, lumpy mound as described; it is still standing upright.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Under the hat's weight, the snowman collapses into a flat, lumpy mound with dragging twigs, sideways carrot, pinecone eyes, and crushed scarf. Leo clutches his head in total defeat. Mia inspects the blob with intrigue. Props keep their colours: the scarf is red, the same scarf as before; the hat is black, the same hat as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Under the hat's weight, the snowman collapses into a flat, lumpy mound with dragging twigs, sideways carrot, pinecone eyes, and crushed scarf. Leo clutches his head in total defeat. Mia inspects the blob with intrigue. (Last try was wrong: The snowman has not collapsed into a flat, lumpy mound as described; it is still standing upright.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a16_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo watches in stunned disbelief. Mia steps forward and pins the shiny blue first-prize ribbon directly onto the sideways carrot sticking out of the lumpy snow pile, smiling warmly. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo watches in stunned disbelief. Mia steps forward and pins the shiny blue first-prize ribbon directly onto the sideways carrot sticking out of the lumpy snow pile, smiling warmly. (Last try was wrong: The blue ribbon is held by Mia, but she is placing/holding it near the top of the snowman rather than pinned directly onto the carrot as described in the intended picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "Leo watches in stunned disbelief. Mia steps forward and pins the shiny blue first-prize ribbon directly onto the sideways carrot sticking out of the lumpy snow pile, smiling warmly. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo watches in stunned disbelief. Mia steps forward and pins the shiny blue first-prize ribbon directly onto the sideways carrot sticking out of the lumpy snow pile, smiling warmly. (Last try was wrong: The blue ribbon is held by Mia, but she is placing/holding it near the top of the snowman rather than pinned directly onto the carrot as described in the intended picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a16_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia stands upright beside the blue-ribboned snow creature, clipboard under arm, gesturing grandly with an open hand and a huge smile. Leo blinks in surprise, mouth agape. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia stands upright beside the blue-ribboned snow creature, clipboard under arm, gesturing grandly with an open hand and a huge smile. Leo blinks in surprise, mouth agape. (Last try was wrong: Mia's expression is shocked instead of smiling, Leo's expression is smiling/gesturing instead of surprised/mouth agape, and Mia is holding the clipboard instead of Leo gesturing grandly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261225-f2c6/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Mia stands upright beside the blue-ribboned snow creature, clipboard under arm, gesturing grandly with an open hand and a huge smile. Leo blinks in surprise, mouth agape. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia stands upright beside the blue-ribboned snow creature, clipboard under arm, gesturing grandly with an open hand and a huge smile. Leo blinks in surprise, mouth agape. (Last try was wrong: Mia's expression is shocked instead of smiling, Leo's expression is smiling/gesturing instead of surprised/mouth agape, and Mia is holding the clipboard instead of Leo gesturing grandly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261225-f2c6-1798215648/a16_0.png"
+  },
+  {
+   "name": "a20i",
+   "kind": "insert",
+   "prompt": "A blue first-place ribbon pinned onto a large snowy monster mound in the yard.",
+   "src": "sb/fix/20261225-f2c6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 951,
+   "seeds": 2
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A shiny blue first-prize ribbon sits on a wooden table.",
+   "src": "sb/fix/20261225-f2c6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "Two brown pinecones sit inside the gaping crack of a white snowy belly.",
+   "src": "sb/fix/20261225-f2c6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A shiny blue first-prize ribbon pinned directly onto a sideways carrot sticking out of a lumpy snow pile.",
+   "src": "sb/fix/20261225-f2c6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A blue ribbon rests proudly on the snowy chest of the frozen monster.",
+   "src": "sb/fix/20261225-f2c6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  }
+ ]
+}
