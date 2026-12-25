@@ -433,6 +433,19 @@
    },
    "lufs_before": -14.2,
    "lufs_after": -14.2
+  },
+  "gh773-youtube": {
+   "video": "k8w9V0nHZA8",
+   "due": "2027-01-05T03:00:00.000Z",
+   "title": "Kempis: Silence the Crowd to Gain True Calm \ud83e\uddd8",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "fe2dd2b12f4e8052",
+    "distance": 14,
+    "note": "frame at 4.8 s"
+   },
+   "lufs_before": -14.1,
+   "lufs_after": -14.1
   }
  },
  "parked": {
