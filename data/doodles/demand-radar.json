@@ -1,8 +1,8 @@
 {
- "at": "2026-12-24T19:37Z",
+ "at": "2026-12-25T15:13Z",
  "metric": "YouTube views per video (data/analytics/doodles.json), public, at least 3 days old",
- "videos": 99,
- "channel_median_views": 4,
+ "videos": 100,
+ "channel_median_views": 4.0,
  "families": {
   "home": {
    "videos": 2,
@@ -26,7 +26,7 @@
    "videos": 12,
    "median_views": 5.0,
    "score": 4.9,
-   "median_watch_percent": 23.8
+   "median_watch_percent": 22.8
   },
   "nature": {
    "videos": 4,
@@ -57,6 +57,12 @@
    "median_views": 3,
    "score": 3.1,
    "median_watch_percent": 13.0
+  },
+  "travel": {
+   "videos": 1,
+   "median_views": 1,
+   "score": 3.0,
+   "median_watch_percent": 25.7
   }
  }
 }

@@ -2,7 +2,7 @@
  "brand": "shelfmade",
  "channel": "ShelfMade",
  "subscribers": "11",
- "collected": "2026-12-24",
+ "collected": "2026-12-25",
  "note": "",
  "videos": [
   {
@@ -101,7 +101,7 @@
    "avgSeconds": 10,
    "avgPercent": 46.41,
    "subsGained": 0,
-   "engagedPct": 27.1
+   "engagedPct": 26.7
   },
   {
    "id": "szjjCFDtsFA",
@@ -944,20 +944,6 @@
    "engagedPct": 30.8
   },
   {
-   "id": "j-8zUPTf8LU",
-   "title": "One line in Prince hits hard.",
-   "published": "2026-11-19T18:06:35Z",
-   "duration": "PT1M26S",
-   "privacy": "public",
-   "views": 25,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 16,
-   "avgPercent": 18.85,
-   "subsGained": 0,
-   "engagedPct": 52.0
-  },
-  {
    "id": "usfd7CGMtGA",
    "title": "Where is your attention?",
    "published": "2026-10-23T03:58:25Z",
@@ -1035,7 +1021,7 @@
    "privacy": "public",
    "views": 22,
    "likes": 0,
-   "comments": 0,
+   "comments": 1,
    "avgSeconds": 10,
    "avgPercent": 22.8,
    "subsGained": 0,
@@ -1231,7 +1217,7 @@
    "privacy": "public",
    "views": 16,
    "likes": 0,
-   "comments": 0,
+   "comments": 1,
    "avgSeconds": 16,
    "avgPercent": 28.859999999999996,
    "subsGained": 0,
@@ -1623,7 +1609,7 @@
    "avgSeconds": 7,
    "avgPercent": 14.01,
    "subsGained": 0,
-   "engagedPct": 40.0
+   "engagedPct": 36.4
   },
   {
    "id": "tr5nvolqopI",
@@ -1948,6 +1934,20 @@
    "engagedPct": 100.0
   },
   {
+   "id": "SIqJGDhNrzE",
+   "title": "Why Keys Vanish Like Magic \ud83d\udddd",
+   "published": "2026-12-06T03:01:52Z",
+   "duration": "PT55S",
+   "privacy": "public",
+   "views": 5,
+   "likes": 1,
+   "comments": 1,
+   "avgSeconds": 39,
+   "avgPercent": 71.91,
+   "subsGained": 0,
+   "engagedPct": 40.0
+  },
+  {
    "id": "mz_mBYr6auA",
    "title": "This Young Man's Guide line is uncomfortable.",
    "published": "2026-11-24T00:00:36Z",
@@ -2070,6 +2070,26 @@
    "engagedPct": 100.0
   },
   {
+   "id": "SqaosEZbckM",
+   "title": "Bennett: Mastering Time, Daily \ud83d\udd52",
+   "published": "2026-12-25T03:00:40Z",
+   "duration": "PT50S",
+   "privacy": "public",
+   "views": 4,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "xCDNeAbsccU",
+   "title": "Franklin: Early to Rise \u2600",
+   "published": "2026-12-24T03:00:26Z",
+   "duration": "PT50S",
+   "privacy": "public",
+   "views": 4,
+   "likes": 0,
+   "comments": 1
+  },
+  {
    "id": "m0tpWayRh7Q",
    "title": "Allen: Thoughts Shape Your Character \ud83c\udf1f",
    "published": "2026-12-23T03:00:39Z",
@@ -2077,7 +2097,11 @@
    "privacy": "public",
    "views": 4,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 5,
+   "avgPercent": 10.44,
+   "subsGained": 0,
+   "engagedPct": 75.0
   },
   {
    "id": "hOSJsZDpHSo",
@@ -2265,11 +2289,7 @@
    "privacy": "public",
    "views": 4,
    "likes": 1,
-   "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 0
   },
   {
    "id": "IcXafNdEFm8",
@@ -2569,7 +2589,11 @@
    "privacy": "public",
    "views": 2,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 5,
+   "avgPercent": 11.63,
+   "subsGained": 0,
+   "engagedPct": 50.0
   },
   {
    "id": "vrDP2KkBSeo",
@@ -2579,7 +2603,11 @@
    "privacy": "public",
    "views": 2,
    "likes": 0,
-   "comments": 0
+   "comments": 1,
+   "avgSeconds": 50,
+   "avgPercent": 84.75,
+   "subsGained": 0,
+   "engagedPct": 50.0
   },
   {
    "id": "qiMtngm9cLc",
@@ -2786,10 +2814,10 @@
    "views": 2,
    "likes": 0,
    "comments": 0,
-   "avgSeconds": 65,
-   "avgPercent": 36.48,
+   "avgSeconds": 0,
+   "avgPercent": 0,
    "subsGained": 0,
-   "engagedPct": 50.0
+   "engagedPct": 0.0
   },
   {
    "id": "L8hFPW6Xcb4",
@@ -2832,14 +2860,14 @@
    "comments": 0
   },
   {
-   "id": "xCDNeAbsccU",
-   "title": "Franklin: Early to Rise \u2600",
-   "published": "2026-12-24T03:00:26Z",
-   "duration": "PT50S",
+   "id": "ydfT5pbND20",
+   "title": "Emerson: Your Inner Voice Is Law \ud83e\udded",
+   "published": "2026-12-24T18:00:03Z",
+   "duration": "PT55S",
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 0
+   "comments": 1
   },
   {
    "id": "AfB1JURo83Q",
@@ -2897,11 +2925,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 1,
-   "comments": 1,
-   "avgSeconds": 51,
-   "avgPercent": 9.04,
-   "subsGained": 0,
-   "engagedPct": 100.0
+   "comments": 1
   },
   {
    "id": "NPHfhSXtTRk",
@@ -2955,11 +2979,7 @@
    "privacy": "public",
    "views": 1,
    "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": 0.0
+   "comments": 1
   },
   {
    "id": "21fD3Ljmee0",
@@ -3178,21 +3198,21 @@
    "comments": 0
   },
   {
-   "id": "ctvnKJauhGQ",
-   "title": "Chesterfield: Why Smart People Lose to Polite People \ud83d\udc51",
-   "published": "2026-12-24T19:01:08Z",
-   "duration": "PT59S",
+   "id": "k8w9V0nHZA8",
+   "title": "Kempis: Silence the Crowd to Gain True Calm \ud83e\uddd8",
+   "published": "2026-12-25T05:00:03Z",
+   "duration": "PT1M",
    "privacy": "private",
    "views": 0,
    "likes": 0,
    "comments": 0
   },
   {
-   "id": "ydfT5pbND20",
-   "title": "Emerson: Your Inner Voice Is Law \ud83e\udded",
-   "published": "2026-12-24T18:00:03Z",
-   "duration": "PT55S",
-   "privacy": "public",
+   "id": "ctvnKJauhGQ",
+   "title": "Chesterfield: Why Smart People Lose to Polite People \ud83d\udc51",
+   "published": "2026-12-24T19:01:08Z",
+   "duration": "PT59S",
+   "privacy": "private",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -3352,16 +3372,6 @@
    "title": "Lao Tzu: Quiet Power Wins \ud83c\udf0a",
    "published": "2026-12-20T21:45:23Z",
    "duration": "PT52S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "SqaosEZbckM",
-   "title": "Bennett: Mastering Time, Daily \ud83d\udd52",
-   "published": "2026-12-20T21:16:38Z",
-   "duration": "PT50S",
    "privacy": "private",
    "views": 0,
    "likes": 0,
@@ -3558,10 +3568,10 @@
    "comments": 0
   },
   {
-   "id": "EHrTg3865_0",
-   "title": "Augustine: Restless Hearts Find Peace In God \ud83d\ude4f",
-   "published": "2026-12-20T13:28:28Z",
-   "duration": "PT43S",
+   "id": "kCmhDokPi2A",
+   "title": "Cicero: Death Isn\u2019t Fearful \u2620",
+   "published": "2026-12-20T13:28:20Z",
+   "duration": "PT54S",
    "privacy": "private",
    "views": 0,
    "likes": 0,
