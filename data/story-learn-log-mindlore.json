@@ -4315,6 +4315,66 @@
    "hold": false,
    "run": "51614250404",
    "vtest": "ebbinghaus"
+  },
+  {
+   "id": "st-261225-24b7f",
+   "look": "creative",
+   "title": "Why Everyone Names These Shapes the Same \ud83d\udd3a",
+   "theme": "viewer test: bouba_kiki",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": true,
+   "run": "51807891539",
+   "vtest": "bouba_kiki"
+  },
+  {
+   "id": "st-261225-3b552",
+   "look": "creative",
+   "title": "How an Iron Rod Changed Science \ud83e\udde0",
+   "theme": "history: the iron rod and Phineas Gage (1848)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": true,
+   "run": "51807891539",
+   "vtest": ""
+  },
+  {
+   "id": "st-261225-6950d",
+   "look": "creative",
+   "title": "How Half Missed The Gorilla \ud83e\udd8d",
+   "theme": "experiment: the invisible gorilla (Simons and Chabris, 1999)",
+   "acts": [
+    "act1",
+    "act2",
+    "finale",
+    "stage",
+    "topic"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": true,
+   "run": "51807891539",
+   "vtest": ""
   }
  ]
 }

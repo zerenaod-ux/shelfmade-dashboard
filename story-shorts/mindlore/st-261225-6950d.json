@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261225-6950d",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How Half Missed The Gorilla 🦍",
+ "hook": "Right now, you only process a small part of this screen.",
+ "thumbnail_headline": "MISSED THE GORILLA",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Right now, you only process a small part of this screen. Your brain actually filters out huge events during high focus. About 50 percent of viewers missed a gorilla walking through a game. Daniel Simons and Christopher Chabris showed this in 1999 at Harvard University. They named it inattentional blindness. That's it. Ulric Neisser found a similar effect in 1975 at Cornell University. The result? Unfocused details disappear. So why do we miss big things? We only process what we expect to see."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "About 50 percent of observers fail to notice a person in a gorilla suit walking across a basketball court during a counting task.",
+   "who": "Daniel Simons and Christopher Chabris",
+   "year": "1999",
+   "place": "Harvard University",
+   "paper": "Gorillas in our midst: sustained inattentional blindness for dynamic events"
+  },
+  {
+   "claim": "Observers focusing on one visual task fail to see a superimposed second visual event.",
+   "who": "Ulric Neisser",
+   "year": "1975",
+   "place": "Cornell University",
+   "paper": "Selective looking: Attending to visually specified events"
+  }
+ ],
+ "send_line": "Send this to the friend who swears they notice everything.",
+ "source_url": "",
+ "theme": "experiment: the invisible gorilla (Simons and Chabris, 1999)",
+ "exp": "",
+ "lane": "experiment",
+ "opening": "moment",
+ "opening_lab": {
+  "written": "You believe you notice big changes right in front of your eyes.",
+  "type": "moment",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe you notice big changes right in front of your eyes.",
+    "score": 4,
+    "why": "A bit cliché and feels like a generic lecture."
+   },
+   {
+    "type": "moment",
+    "text": "Right now, you only process a small part of this screen.",
+    "score": 8,
+    "why": "Makes me instantly test my own vision on the screen."
+   },
+   {
+    "type": "question",
+    "text": "Why do you only process things when you expect them?",
+    "score": 3,
+    "why": "Asks a question about a premise I haven't agreed to yet."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe you process every big detail right in front of you.",
+    "score": 4,
+    "why": "Slightly wordy and sounds like a standard psych myth-buster."
+   },
+   {
+    "type": "surprise",
+    "text": "50 percent of viewers only process details they expect to see.",
+    "score": 6,
+    "why": "Good stat, but a bit too text-book to fully grab me."
+   },
+   {
+    "type": "payoff",
+    "text": "You only process details when you expect to see them happen.",
+    "score": 3,
+    "why": "Confusing wording makes me swipe before processing it."
+   }
+  ],
+  "note": "",
+  "picked": "Right now, you only process a small part of this screen.",
+  "score": 8,
+  "written_score": 4
+ },
+ "source_check": "verified"
+}

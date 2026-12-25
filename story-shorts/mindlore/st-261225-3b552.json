@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261225-3b552",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How an Iron Rod Changed Science 🧠",
+ "hook": "In 1848, what you believe about personality was changed forever.",
+ "thumbnail_headline": "BRAIN SHIFTED INSTANTLY",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "In 1848, what you believe about personality was changed forever. History proved that wrong in seconds. A 3-foot iron rod pierced a man's frontal lobe. John Harlow documented the case in 1848. Phineas Gage survived, but his character changed completely. The result? Scientists learned specific brain regions control social behavior. That's it. So why do we assume who we are never shifts? Physical tissue shapes your choices every single day. Next time someone acts differently, remember what you believe about personality."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "A 3-foot tamping iron passed through the frontal lobe of Phineas Gage, causing profound permanent changes in his personality and social behavior while leaving basic cognitive functions intact.",
+   "who": "John Martyn Harlow",
+   "year": "1848",
+   "place": "Cavendish, Vermont",
+   "paper": "Passage of an Iron Rod Through the Head"
+  },
+  {
+   "claim": "Damage to the prefrontal cortex specifically disrupts executive function and emotional regulation rather than overall intelligence.",
+   "who": "David Ferrier",
+   "year": "1878",
+   "place": "London",
+   "paper": "The Localization of Frontal Lobe Functions"
+  }
+ ],
+ "send_line": "Send this to someone who thinks people never change.",
+ "source_url": "",
+ "theme": "history: the iron rod and Phineas Gage (1848)",
+ "exp": "",
+ "lane": "history",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe your personality is set in stone.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe your personality is set in stone.",
+    "score": 4,
+    "why": "A bit cliché and accusatory, feels like a generic lecture."
+   },
+   {
+    "type": "moment",
+    "text": "Right now, you believe your personality is set in stone.",
+    "score": 3,
+    "why": "Adding 'right now' makes it slower and too wordy for a fast swipe."
+   },
+   {
+    "type": "question",
+    "text": "Why do you believe your personality can never change?",
+    "score": 6,
+    "why": "Asks a direct question, but feels a little condescending."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe your personality never shifts over time.",
+    "score": 2,
+    "why": "Unnatural phrasing; nobody thinks the word 'shifts' in this context."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1848, what you believe about personality was changed forever.",
+    "score": 9,
+    "why": "Creates instant mystery with a specific year and high stakes."
+   },
+   {
+    "type": "payoff",
+    "text": "Your brain tissue controls what you believe about your personality.",
+    "score": 5,
+    "why": "Confusing and pseudo-scientific, doesn't land immediately."
+   }
+  ],
+  "note": "",
+  "picked": "In 1848, what you believe about personality was changed forever.",
+  "score": 9,
+  "written_score": 4
+ },
+ "source_check": "unverified"
+}
