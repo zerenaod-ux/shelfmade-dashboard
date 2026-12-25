@@ -1,6 +1,6 @@
 {
- "at": "2026-12-24T19:12:53+00:00",
- "ready": "warn",
+ "at": "2026-12-25T18:57:49+00:00",
+ "ready": "bad",
  "checks": [
   {
    "name": "Autopilot",
@@ -14,13 +14,13 @@
   },
   {
    "name": "Alerts",
-   "level": "ok",
-   "text": "no open alerts"
+   "level": "bad",
+   "text": "1 open: ALERT: a free service is above 80% used"
   },
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 2 days ago"
+   "text": "weekly key test success, 3 days ago"
   },
   {
    "name": "Doodles stories",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "0 videos open (autopilot clears them when ON)"
+   "text": "2 videos open (autopilot clears them when ON)"
   }
  ]
 }
