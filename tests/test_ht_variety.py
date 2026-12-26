@@ -71,8 +71,11 @@ def test_every_film_still_to_render_passes_in_queue_order_today():
     not in the render queue (data/scenes/ht3d-cpu-queue.json holds it as delivered). With differential (macro_flyby)
     still counted here, clothespin (macro_flyby) went red on Dec 24 once pocket_knife was in the ledger, although the
     real queue has no such clash."""
-    order = ['pocket_knife', 'thermos', 'roller_blind', 'bottle_opener', 'clothespin', 'wheelbarrow', 'doorbell', 'phone_buzz',
-             'mech_pencil', 'fountain_pen', 'desk_lamp', 'scissors']   # scissors last since 2026-12-24 (refused look check, scene needs colour)
+    # 2026-12-26: order re-read. roller_blind joined scissors at the end (both refused by the look gate, their scenes need
+    # colour), mech_pencil moved before phone_buzz, and doorbell's camera idea is hero_orbit: on Dec 26 all five films
+    # left were passed over at once (ht3d-daily run 51964427215) and the render queue stood still.
+    order = ['pocket_knife', 'thermos', 'bottle_opener', 'clothespin', 'wheelbarrow', 'doorbell', 'mech_pencil', 'phone_buzz',
+             'fountain_pen', 'desk_lamp', 'scissors', 'roller_blind']
     led = V.load_ledger(); rendered = {r['topic'] for r in led if r.get('visual_idea')}
     for t in order:
         if t in rendered: continue                    # already made under the new rules; the ledger holds it
