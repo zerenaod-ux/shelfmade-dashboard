@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "Leo and Mia stand side by side inside a grand museum hall next to a towering dinosaur skeleton. Leo wears a white chef apron over a t-shirt, holding a giant frosted holiday cookie in his right hand. Mia wears a pink cardigan, pointing up at the massive skull with a confident grin. Soft winter light streams through high windows, creating long festive shadows on the polished floor. Leo (left: a young adult man in his twenties, curly dark hair, wearing chef apron over a t-shirt) and Mia (right: a young adult woman in her twenties, short dark bob, wearing pink cardigan), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 246,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo holds the frosted cookie closer to the camera with both hands, wearing his chef apron with a small flour smudge. Mia stands next to him in her pink cardigan, crossing her arms and smirking at the cookie. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, standing on tiptoes with his arms raised high, trying to place the frosted cookie atop the dinosaur skull. Mia stands beside him in her pink cardigan, pointing up and laughing. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, holding a twenty-dollar bill in one hand while reaching up toward the skull. Mia stands in her pink cardigan, holding out her other hand to accept the bet with wide eyes. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, stretching his arm upward with the frosted cookie. Mia stands beside him in her pink cardigan, arms tightly crossed, smiling skeptically at him. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, straining upward on tiptoes, his fingers placing the frosted cookie carefully on the flat top of the T-Rex skull. Mia watches in her pink cardigan with a raised eyebrow. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, holding a breathless pose with his hands in the air. The frosted cookie sits flat on the dinosaur skull. Mia stands in her pink cardigan, counting on her fingers. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, squinting as loose paper flutters nearby. The frosted cookie wobbles on the T-Rex skull. Mia stands in her pink cardigan, holding her hair down against the wind. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, gasping with hands on his cheeks. The frosted cookie slides off the dinosaur skull mid-air. Mia watches in her pink cardigan with a delighted grin. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, staring upward in horror. The frosted cookie falls straight down toward the open dinosaur mouth. Mia points at the falling cookie in her pink cardigan, laughing silently. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, holding his head in despair. The frosted cookie is now wedged firmly between the giant foam teeth of the T-Rex skull. Mia stands beside him in her pink cardigan, applauding happily. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, handing the twenty-dollar bill to Mia with a defeated pout. Mia happily takes the bill in her pink cardigan, flashing a wide victory smile. The cookie remains stuck in the dinosaur teeth. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, pointing a determined finger upward with a sudden bright grin. Mia stands next to him in her pink cardigan, watching him suspiciously with a raised eyebrow. The cookie is still wedged in the teeth. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, standing on a museum display stool underneath the jaw, stretching upward with a long wooden pointer. Mia watches from below in her pink cardigan, holding the twenty-dollar bill. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, carefully nudging the lower jaw bone with the wooden stick. Mia stands below in her pink cardigan, covering her mouth with one hand and giggling. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, jumping backward off the stool in surprise with wide eyes. The T-Rex jaw is now tightly closed. Mia stands below in her pink cardigan, pointing upward in absolute shock. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, standing beside the stool with his hands raised. The frosted cookie is now resting flat on top of Leo's own head like a funny hat. Mia watches in her pink cardigan with jaw dropped. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, crossing his eyes upward to look at the frosted cookie perched securely on his head. Mia stands beside him in her pink cardigan, pointing at his head with silent laughter. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, standing stiffly with a gloomy frown while the frosted cookie sits squarely on his head. Mia stands next to him in her pink cardigan, holding the twenty-dollar bill and grinning ear to ear. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, rolling his eyes upward at his head. Mia stands on tiptoe in her pink cardigan, reaching up to take a bite out of the frosted cookie resting on Leo's head. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, sighing with a half-eaten cookie now resting on his head. Mia stands beside him in her pink cardigan, happily chewing while flashing a victorious thumbs up to the camera. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo wears his chef apron with a flour smudge, finally smiling with a shrug while the cookie remnant stays on his head. Mia stands beside him in her pink cardigan, laughing cheerfully with crumbs on her chin. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
