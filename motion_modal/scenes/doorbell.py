@@ -6,12 +6,12 @@ from ht3d_build import *  # noqa: F401,F403
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 studio(sc, floor=(.3, .28, .25), back=(.07, .07, .08), size=.4, power=1.)
-WALL = mat('wall', (.75, .72, .66), .8, bump=.2); BAR = brushed('tone_bar', (.85, .7, .35), .18)
+WALL = mat('wall', (.10, .42, .52), .8, bump=.2)   # 2026-12-26: a painted teal wall. It was cream (.75, .72, .66), filled the frame and the look check measured colour saturation 3 against the line 12 (run 51970608345); BAR = brushed('tone_bar', (.85, .7, .35), .18)
 COPPER = mat('copper', (.85, .42, .2), .3, 1.); STEEL = brushed('steel', (.6, .6, .63), .25)
 GLOW = mat('current', (.3, .7, 1.), .3, emit=2.5, alpha=.22); WAVE = mat('wave', (1., .85, .5), .3, emit=3., alpha=.6)
 BTNM = plastic('button', (.9, .9, .88), .3)
 box('wall', (0, .03, .1), (.5, .01, .4), WALL, .002, 0)
-box('backplate', (0, .022, .1), (.2, .006, .17), plastic('backplate', (.12, .12, .13), .4), .004, 0)
+box('backplate', (0, .022, .1), (.2, .006, .17), plastic('backplate', (.95, .88, .72), .4), .004, 0)
 
 Z = .1
 BARS = []
