@@ -1,0 +1,27 @@
+{
+ "system": "mindlore",
+ "read_at": "2026-12-26T10:17Z",
+ "days": [
+  "2026-12-26: 2 of 2 YouTube posts  17:00 gh665 Why Writing Notes Helps You Remember (youtube-api); 21:00 gh647 Why Teenage Songs Hit So Hard 🎧 (buffer)",
+  "2026-12-27: 2 of 2 YouTube posts  17:00 gh673 Why Your Stomach Flutters Before A D (youtube-api); 21:00 gh648 Why Minor Keys Make You Feel Sad 🎶 (buffer)"
+ ],
+ "booked_through": "2027-01-08",
+ "days_ahead": 13,
+ "full_days_in_a_row_from_tomorrow": 12,
+ "future_youtube_bookings": 27,
+ "old_style_booked_in_future": [],
+ "approved_waiting_for_a_slot": 2,
+ "old_style_approved_kept_off": 0,
+ "parked_on_youtube": 10,
+ "stock": 29,
+ "stock_target": 12,
+ "rule_breaks": [],
+ "ok": true,
+ "viewer_test_bank": {
+  "bank": 22,
+  "checked_ok": 22,
+  "unused": 18,
+  "not_checked_yet": [],
+  "mode": "ab_first_of_run"
+ }
+}

@@ -1,0 +1,82 @@
+# MindLore: the owner's rules. The ONLY place they live for the new MindLore system (systems/mindlore).
+# Read by status.py. Plain "key: value" lines so no extra library is needed. Each line names where the old path enforces it.
+# Values copied from studio-private mindlore/rules.yml and checked against the code on 2026-12-19 (10:05 PM CT).
+# Changing a rule = changing this file. Notes: studio-private mindlore/HANDBOOK.md.
+posts_per_day: 2                         # owner 2026-12-17: two YouTube posts a day; two slots in tools/yt_direct.py BRANDS['mindlore']['slots']
+youtube_slots_chicago: 17:00, 21:00      # tools/yt_direct.py BRANDS['mindlore']['slots']; posting-slots-mindlore.json slots.youtube
+instagram_slots_chicago: 12:00, 16:00, 20:00   # posting-slots-mindlore.json (Buffer)
+tiktok_slots_chicago: 14:00, 18:00, 21:30      # posting-slots-mindlore.json (Buffer)
+new_style_only: true                     # owner 2026-12-19: tools/yt_direct.py NEW_ONLY; publisher.py creative_first() and backup_old()
+live_look: creative                      # gh_story_short.py _creative_on(); job env MINDLORE_CREATIVE default 1
+creative_marker: style_creative, title_in_creative_titles   # tools/yt_direct.py waiting(); publisher.py is_creative(); data/mindlore/creative-titles.json
+auto_approve_shorts: true                # owner 2026-12-19 7:33 PM CT: keep; review_publish.py auto_approve(); repo variable AUTO_APPROVE_SHORTS
+review: auto_approved_when_all_checks_pass
+stock_target: 12                         # story_gate.py, called as "story_gate.py mindlore 3 12" in mindlore-story-short.yml. Metric: creative YouTube items booked ahead plus approved and unbooked
+builds_per_run_max: 3                    # story_gate.py, second argument
+youtube_booking: youtube_api, buffer     # both live today: job yt-mindlore-shorts (tools/yt_direct.py) and job publisher-mindlore (publisher.py)
+youtube_api_bookings_ahead_max: 14       # tools/yt_direct.py AHEAD
+buffer_youtube_posts_per_day_max: 1      # publisher.py DAILY_MAX
+buffer_queue_limit_per_platform: 10      # posting-slots-mindlore.json buffer_queue_limit
+booked_ahead_days_min: 1                 # status.py: today and tomorrow must each hold posts_per_day YouTube posts
+script_words_min: 60                     # story_short.py one(): _lo, _hi. Metric: words in the narration
+script_words_max: 100
+length_seconds_min: 15                   # review_publish.py qc(): 15 to 75 s. Metric: length of the video at review. No length rule in the build
+length_seconds_max: 75
+narrator_voice: en-US-JennyNeural        # mindlore_creative/plan.py VOICE (free edge-tts), rate +12%, pitch +3Hz
+picture: 1080, 1920, 30                  # mindlore_creative/render.py W, H, FPS
+loudness_lufs: -16                       # mindlore_creative/render.py loudnorm I=-16
+never: pause_posting, delete_video_or_version   # owner rule; not in code
+first_viewer_min_score: 7                # stations/check/first_viewer.py. REPORT ONLY since 2026-12-20: not a stop until scores are compared with real stayed-to-watch numbers
+opening_lab: on                          # stations/script/opening_lab.py, called by story_short.py one(); off switch publish/guard.json mindlore_opening_lab
+topic_mix_lanes: experiment, you_body, other_people, you_body, money_choice, history   # story_short.py LANE_ORDER; off switch publish/guard.json mindlore_topic_mix
+look_test: v4                            # mindlore_creative (env ML_LOOK=v4): hook words, fact chips, depth. TEST ONLY until the owner approves the style card
+look_test_card: 700            # 2026-12-20 STYLE TEST from release mltest-creative-20261220-1424; own score 8/10; sound -14.7 LUFS (v4 target -14)
+
+# 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking (tools/yt_direct.py, publisher.py).
+# A video repeating one posted or booked on this channel is not booked; the slot goes to the next video. Nothing deleted.
+repeat_guard: on
+repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
+repeat_like: 0.3
+
+# VARIETY GUARD (owner 2026-12-20 2:49-2:52 PM CT, strict, every channel, Shorts and long videos alike):
+# "the first picture it shows without clicking and the title should always be different ... followed strictly from now on".
+# Enforced by systems/shared/variety_guard.py in every upload step. Never turn off without the owner's word.
+variety_guard: on
+cover_min_distance: 14     # pHash Hamming distance (0 = same picture, ~32 = unrelated) to each of the last covers
+cover_last_n: 20
+title_last_n: 10
+title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
+title_like: 0.5            # nor share half or more of its topic words with one
+
+# HOLD BEAT (2026-12-20, A4 experiment 1). Leaving map run 50684899952 (39 Shorts, audienceWatchRatio): 95% still watching
+# at 3 s, 12% at the end, biggest falls 4.5 to 9 s. A pill "Stay for the answer" with a bar that fills toward the answer
+# shows from about 4 s to 9.5 s; THE ANSWER pops when the last line starts. mindlore_creative/plan.py hold_on().
+# off | on | run_parity (odd GitHub run id = on: the weekly experiment's two arms). Judged on averageViewPercentage.
+hold_beat: run_parity        # turned on 2026-12-20 ~4:20 PM CT after test builds mltest-creative-20261220-2203 and -2209 (frames checked: nothing covered, dots move, THE ANSWER on time)
+# 2026-12-20 demand radar (Ideas station): story_short.pick_theme picks a weighted random theme by topic family,
+# weights from MindLore's own views per family (data/analytics/mindlore.json; 52 Shorts, channel median 53 views on
+# 2026-12-20). Never deterministic; every family keeps at least 35% of the top weight. See stations/ideas/demand_radar.py.
+demand_radar: weighted_random
+# 2026-12-20 D6 motion kits (brain, memory, habit loop, social mirror; pictures only, one kit per scene, each kit once
+# per video). off until a test build passes self-review at 10 of 10; test builds use the workflow input kits=1.
+# 2026-12-20 6:50 PM CT: ON after self-review 10/10 of test mltest-creative-20261221-0047 (chameleon effect: mirror,
+# brain, memory kits) and -0038 (habit loop). First test 20261220-2231 was 7/10 (washed-out mirror scene, memory read as
+# one small icon); fixed in 36e25bd and 90abb57.
+motion_kits: on
+# VIEWER TEST opener (2026-12-21, idea "MindLore does it to you", PLATFORM.md; owner 1:52 PM CT: Claude decides). One Short per
+# daily run (the first story) opens with a 2-second test on the viewer (a classic illusion or memory test drawn on screen),
+# reveals the answer in sentence 2, then tells the real study. Scripts are hand-written and source-checked:
+# systems/mindlore/stations/script/viewer_test.py (8 effects; only effects in data/mindlore/viewer-test-verified.json run).
+# Why: leaving map run 50684899952 (39 Shorts, audienceWatchRatio, 2026-12-20): 95% at 3 s, 12% at the end, falls 4.5 to 9 s.
+# Judged on averageViewPercentage by stations/learn/experiment.py (experiment 2); adopt.py: 5 ripe Shorts per arm, gap 3 points.
+# off | ab_first_of_run (the A/B test) | first_of_run (adopted by the weekly test: same build, test over)
+# 2026-12-21 2:50 PM CT: ab_first_of_run (the A/B test is LIVE). Before that: 17 test builds, all 8 effects built and read frame by
+# frame (releases mltest-creative-20261221-2011 to -2047-r235). Faults found and fixed first: Stroop showed one word (too easy),
+# chip "700 studies and found", coin drawn for the name Richard, music note for "single" and for Tai Sing Lee, envelope for
+# "letters", hourglass for a longer LINE, chip title "Triangle That Missing". Not checked: nobody listened to the voice (loudness
+# measured -14.6 to -14.9 LUFS, no silent gap over 0.8 s) and the First Viewer check did not run (vision model unavailable).
+viewer_test: ab_first_of_run
+series: off                    # 2026-12-20 studio idea B2 for MindLore: three Shorts on one idea, one a day, title '<Name>: <claim> (Part k/3)', last line 'Part N is next on MindLore.' (story_short.py _ml_series_on; test with env ML_SERIES=1). Off until a test series is self-reviewed 10/10. Values: on, off
+line_quality: on               # 2026-12-20 systems/mindlore/stations/script/line_quality.py in story_short.py: grammar slips and stock filler go back to the writer. Checked on 223 past stories: 8 flagged, all real slips
+icon_hold_max_s: 2.4           # 2026-12-20 mindlore_creative/render.py make_act beat_times: a new object at least every 2.4 s (test 0047 held PEOPLE 4 s)
+frame_min_share: 0.04          # 2026-12-20 render.py FRAME CHECK: share of pixels differing from the background, every 3rd frame (old flip had 0.006 at its middle)
