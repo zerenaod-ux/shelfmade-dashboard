@@ -1,0 +1,47 @@
+# Animation Doodles: the owner's rules. The ONLY place they live for the new Doodles system (systems/doodles).
+# Read by stations/check/check.py and status.py. Plain "key: value" lines so no extra library is needed.
+# Changing a rule = changing this file. Notes: studio-private doodles/HANDBOOK.md.
+length_seconds_min: 40          # owner 2026-12-18; metric: ffprobe length of the final video
+length_seconds_max: 60
+posts_per_day: 2                # owner: two Doodles a day
+youtube_slots_chicago: 12:00, 21:00
+live_engine: storybook
+narrator_voice: af_heart        # as live on 2026-12-19 (doodles_engine/storybook/daily.py)
+narrator_speed: 0.95
+title_words_min: 4              # storybook writer rule
+title_words_max: 8
+booked_ahead_days_min: 1        # status warns when tomorrow has fewer YouTube posts than posts_per_day
+stock_days_target: 3            # 2026-12-20: stations/build/stock.py starts one more build while fewer than 3 days are booked
+builds_per_day_max: 5           # stock builds stop here (UTC day), so a fault cannot run the builder all day
+gpu_hours_7d_max: 24            # builder run time in 7 days (hours); the free Kaggle GPU allows about 30 a week
+review: owner_approves_in_app_before_booking
+never: pause_posting, delete_video_or_version
+first_viewer_min_score: 7       # idea A3. REPORT ONLY until the scores are compared with real stayed-to-watch numbers
+opening_lab_candidates: 5       # idea A1, 2026-12-20: openings written per video; the best one is used (stations/script/opening_lab.py)
+
+# 2026-12-20 REPEAT GUARD (systems/shared/repeat_guard.py), checked at YouTube booking (tools/yt_direct.py, publisher.py).
+# A video repeating one posted or booked on this channel is not booked; the slot goes to the next video. Nothing deleted.
+repeat_guard: on
+repeat_days: 30               # same topic (title words, like >= repeat_like) within this many days = repeat
+repeat_like: 0.3
+
+# VARIETY GUARD (owner 2026-12-20 2:49-2:52 PM CT, strict, every channel, Shorts and long videos alike):
+# "the first picture it shows without clicking and the title should always be different ... followed strictly from now on".
+# Enforced by systems/shared/variety_guard.py in every upload step. Never turn off without the owner's word.
+variety_guard: on
+cover_min_distance: 14     # pHash Hamming distance (0 = same picture, ~32 = unrelated) to each of the last covers
+cover_last_n: 20
+title_last_n: 10
+title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
+title_like: 0.5            # nor share half or more of its topic words with one
+
+# HOLD BEAT (studio idea A4, experiment 1 for Doodles, 2026-12-20). Leaving-point map (run 50688266567, 5 Shorts, YouTube
+# audienceWatchRatio / start): 97% still watching at 3 s, 5% at 95%, all 15 big falls at 5.3-9.2 s. A storybook tag
+# "Wait for it..." with one dot per shot to come shows 4.8-9.6 s and pops "THERE IT IS!" when the punchline shot starts
+# (stations/build/hold.py). Values: on, off, run_parity (on for builds with an ODD GitHub run id). Decided by
+# stations/learn/experiment.py on avgPercent, 5 Shorts per arm with 48 h of data.
+hold_beat: run_parity
+
+# B2 SERIES WITH A HOOK (2026-12-20 11:00 PM CT, stations/script/series.py): three parts in one place, one running problem,
+# "Part N is next on Leo and Mia." after the punchline. OFF until a writer test scores 10/10 (doodles/HANDBOOK.md, B2).
+series: off
