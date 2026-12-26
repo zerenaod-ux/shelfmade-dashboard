@@ -51,3 +51,5 @@
 {"at": "2026-12-25T17:43Z", "kind": "rerun", "workflow": "test-all", "run": 51821425829, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-25T18:04Z", "kind": "doctor", "workflow": "test-all", "run": 51821425829, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-26T13:41Z", "kind": "rerun", "workflow": "doodles-storybook", "run": 51943858871, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-26T16:13Z", "kind": "rerun", "workflow": "ht3d-film-cpu mech_pencil", "run": 51972564852, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-26T16:13Z", "kind": "rerun", "workflow": "ht3d-film-cpu doorbell", "run": 51970608345, "what": "failed: re-ran its failed jobs once (ok)"}
