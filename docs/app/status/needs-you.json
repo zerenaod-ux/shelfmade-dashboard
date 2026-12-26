@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T13:18:26Z",
+ "at": "2026-12-26T16:57:09Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -39,31 +39,39 @@
   },
   {
    "system": "Platform",
-   "what": "A job keeps failing and the automatic repair could not fix it: test-all",
+   "what": "A job keeps failing and the automatic repair could not fix it: doodles-storybook (failed 3 times)",
    "title": "Repair",
-   "card": 792,
+   "card": 794,
    "repo": "shelfmade-dashboard",
-   "since": "2026-12-25T18:58:19Z"
+   "since": "2026-12-26T12:54:14Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu mech_pencil",
+   "title": "Repair",
+   "card": 797,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-26T16:36:43Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu doorbell",
+   "title": "Repair",
+   "card": 798,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-26T16:36:46Z"
   },
   {
    "system": "Eri-Doodles",
    "what": "Watch and approve the current cut, and a channel and its keys",
    "title": "ep001",
-   "since": "2026-12-26T10:39:50Z"
+   "since": "2026-12-26T16:37:40Z"
   },
   {
    "system": "Eri-Doodles",
    "what": "Record the lines and upload one file",
    "title": "ep002",
-   "since": "2026-12-26T10:39:50Z"
-  },
-  {
-   "system": "Platform",
-   "what": "A job keeps failing and the automatic repair could not fix it: doodles-storybook (failed 2 times)",
-   "title": "Repair",
-   "card": 794,
-   "repo": "shelfmade-dashboard",
-   "since": "2026-12-26T12:54:14Z"
+   "since": "2026-12-26T16:37:40Z"
   }
  ],
  "auto_waiting": {},
