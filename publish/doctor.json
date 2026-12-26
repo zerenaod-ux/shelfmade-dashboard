@@ -258,7 +258,7 @@
    "msg": "ht3d-film-cpu doorbell: no safe automatic fix found"
   }
  ],
- "at": "2026-12-26T16:43:04Z",
+ "at": "2026-12-26T17:21:54Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -290,9 +290,9 @@
   "ht3d-film-cpu scissors": 51477168578,
   "ht3d-film-cpu thermos": 51565063137,
   "ht3d-film-cpu roller_blind": 51617746282,
-  "doodles-storybook": 51943858871,
+  "doodles-storybook": 51979662592,
   "test-all": 51821425829,
-  "ht3d-film-cpu mech_pencil": 51972564852,
+  "ht3d-film-cpu mech_pencil": 51975990929,
   "ht3d-film-cpu doorbell": 51970608345
  },
  "fails": {
@@ -302,8 +302,8 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 1,
-  "doodles-storybook": 3,
-  "ht3d-film-cpu mech_pencil": 1,
+  "doodles-storybook": 4,
+  "ht3d-film-cpu mech_pencil": 2,
   "ht3d-film-cpu doorbell": 1
  }
 }
