@@ -1,21 +1,27 @@
 {
- "at": "2026-12-25 11:25 CT",
- "day": "2026-12-25",
+ "at": "2026-12-26 06:35 CT",
+ "day": "2026-12-26",
  "ok": false,
  "restarted": 0,
- "posts_today": 15,
+ "posts_today": 18,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-25T17:25:44Z",
-   "runs": 473,
-   "workflows": 67,
-   "failed": [],
+   "at": "2026-12-26T12:35:23Z",
+   "runs": 444,
+   "workflows": 58,
+   "failed": [
+    {
+     "workflow": "test-all",
+     "when": "2026-12-25 17:23 UTC",
+     "note": "not restarted (posts, tests or paid renders are never re-run)"
+    }
+   ],
    "stuck": [],
    "restarted": [],
-   "posts_today": 8,
-   "ok": true
+   "posts_today": 11,
+   "ok": false
   },
   {
    "repo": "content-engine",
@@ -29,7 +35,8 @@
    ],
    "restarted": [],
    "posts_today": 4,
-   "ok": false
+   "ok": false,
+   "stale": true
   },
   {
    "repo": "geary-town",
@@ -52,7 +59,8 @@
     "2026-12-25T17:30:00.000Z",
     "2026-12-25T21:40:00.000Z",
     "2026-12-26T17:30:00.000Z"
-   ]
+   ],
+   "stale": true
   },
   {
    "repo": "Eri-Doodles",
@@ -64,8 +72,9 @@
    "stuck": [],
    "restarted": [],
    "posts_today": 0,
-   "ok": true,
-   "booked": []
+   "ok": false,
+   "booked": [],
+   "stale": true
   }
  ]
 }
