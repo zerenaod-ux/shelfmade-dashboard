@@ -55,3 +55,4 @@
 {"at": "2026-12-26T16:13Z", "kind": "rerun", "workflow": "ht3d-film-cpu doorbell", "run": 51970608345, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-26T16:36Z", "kind": "doctor", "workflow": "ht3d-film-cpu doorbell", "run": 51970608345, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-26T16:59Z", "kind": "rerun", "workflow": "ht3d-film-cpu mech_pencil", "run": 51975990929, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-26T17:21Z", "kind": "doctor", "workflow": "ht3d-film-cpu mech_pencil", "run": 51975990929, "what": "failed again after the re-run: doctor started (ok)"}
