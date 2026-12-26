@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T03:38:45Z",
+ "at": "2026-12-26T05:00:44Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -12,14 +12,6 @@
    "what": "One-time, 5 minutes, optional: let the care job also refresh the private status page and look after Geary Town. On github.com: your picture > Settings > Developer settings > Fine-grained tokens > Generate new token. Repository access: only studio-private, geary-town, Eri-Doodles. Permissions: Contents read and write, Actions read and write. Expiry: 1 year. Copy it, then open the shelfmade-dashboard repo > Settings > Secrets and variables > Actions > New repository secret, name STUDIO_PRIVATE_TOKEN, paste. Everything else already works without it.",
    "title": "Setup",
    "since": "2026-12-21T19:00Z"
-  },
-  {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "How a Sewing Machine Works, Plus 4 More ⚙️",
-   "card": 181,
-   "repo": "content-engine",
-   "since": "2026-12-23T17:38:10Z"
   },
   {
    "system": "Platform",
@@ -46,14 +38,6 @@
    "since": "2026-12-24T17:57:39Z"
   },
   {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "How a Bike Brake Works, Plus 4 More ⚙️",
-   "card": 186,
-   "repo": "content-engine",
-   "since": "2026-12-25T17:28:44Z"
-  },
-  {
    "system": "Platform",
    "what": "A job keeps failing and the automatic repair could not fix it: test-all",
    "title": "Repair",
@@ -72,14 +56,6 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-26T01:51:02Z"
-  },
-  {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "Why a Wheelbarrow Makes Bricks Feel Light ⚙️",
-   "card": 188,
-   "repo": "content-engine",
-   "since": "2026-12-26T02:29:53Z"
   }
  ],
  "auto_waiting": {},
