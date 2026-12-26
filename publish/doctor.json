@@ -11,23 +11,12 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 2,
-  "test-all": 1,
-  "doodles-storybook": 1
+  "doodles-storybook": 2,
+  "ht3d-film-cpu mech_pencil": 1,
+  "ht3d-film-cpu doorbell": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-16 05:54Z",
-   "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-16 05:54Z",
-   "msg": "clip-fetch: API quota/rate limit: resets by itself (no change needed)"
-  },
-  {
-   "t": "12-16 08:56Z",
-   "msg": "publisher-mindlore: no safe automatic fix found"
-  },
   {
    "t": "12-16 08:56Z",
    "msg": "eri-kaggle: no safe automatic fix found"
@@ -255,9 +244,21 @@
   {
    "t": "12-26 12:54Z",
    "msg": "doodles-storybook: no safe automatic fix found"
+  },
+  {
+   "t": "12-26 16:36Z",
+   "msg": "ht3d-film-cpu mech_pencil: no safe automatic fix found"
+  },
+  {
+   "t": "12-26 16:36Z",
+   "msg": "ht3d-film-cpu doorbell: no safe automatic fix found"
+  },
+  {
+   "t": "12-26 16:36Z",
+   "msg": "doodles-storybook: no safe automatic fix found"
   }
  ],
- "at": "2026-12-26T12:54:14Z",
+ "at": "2026-12-26T16:36:53Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -289,8 +290,10 @@
   "ht3d-film-cpu scissors": 51477168578,
   "ht3d-film-cpu thermos": 51565063137,
   "ht3d-film-cpu roller_blind": 51617746282,
-  "doodles-storybook": 51932125349,
-  "test-all": 51821425829
+  "doodles-storybook": 51943858871,
+  "test-all": 51821425829,
+  "ht3d-film-cpu mech_pencil": 51972564852,
+  "ht3d-film-cpu doorbell": 51970608345
  },
  "fails": {
   "care-drill": 1,
@@ -299,7 +302,8 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 1,
-  "doodles-storybook": 2,
-  "test-all": 1
+  "doodles-storybook": 3,
+  "ht3d-film-cpu mech_pencil": 1,
+  "ht3d-film-cpu doorbell": 1
  }
 }
