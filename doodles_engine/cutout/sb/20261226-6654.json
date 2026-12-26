@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A cozy holiday living room with a red sofa, a small decorated tree nearby, and pine needles scattered on the rug. Leo, wearing a denim jacket over a white t-shirt, stands near the sofa holding a small remote control. Mia, wearing a sleek black turtleneck, sits casually on the sofa arm looking on. On the rug between them sits a shiny round robot vacuum with a small glowing sensor light. Leo (left: a young adult man in his twenties, curly dark hair, wearing white t-shirt and denim jacket) and Mia (right: a young adult woman in her twenties, short dark bob, wearing black turtleneck), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 23,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo points proudly at the shiny robot vacuum on the rug. Mia looks on from the sofa arm with her chin resting on her hand. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Mia rolls her eyes with a flat expression, arms crossed. Leo keeps pointing at the vacuum with a broad smile. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo puffs out his chest with a smirk, holding the remote high. Mia remains unimpressed with arms crossed. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo presses the remote button with an eager grin. The vacuum's front sensor light glows a sharp red on the rug. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "The red sensor light on the vacuum flashes brightly. Leo's smile wavers into a slight frown; Mia watches attentively. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "The robot vacuum faces Leo's feet instead of the dropped pine needles on the rug. Leo looks down puzzled; Mia tilts her head. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "A narrow red beam from the vacuum shines directly onto Leo's white sneakers. Leo's eyes widen in surprise. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "The vacuum sits right against Leo's toes on the rug. Leo lifts one foot up nervously; Mia raises an eyebrow. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo takes a wide step backward toward the sofa, hands raised in defense. The vacuum sits right in front of his back foot. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo takes another backward step onto the rug edge, looking wide-eyed and nervous. The vacuum stays parked right against his sneakers. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo stands precariously on top of the sofa cushion, knees bent in panic. The vacuum rests on the rug below the sofa frame. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo crouches on top of the cushion, pointing down in alarm. The robot vacuum rests pressed against the wooden base of the sofa. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo holds his hands to his cheeks in a loud gasp from atop the sofa. Mia smiles with amused eyes. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Mia steps down from the sofa arm onto the rug beside the robot vacuum. Leo watches her nervously from the top of the cushion. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia stoops down slightly and touches her index finger to the top lid of the vacuum. Leo crouches tense on the cushion. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "The vacuum's sensor light turns from red to a soft bright green. Mia grins gently; Leo looks bewildered from atop the sofa. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "The robot vacuum rests peacefully beside Mia's black boots, green light glowing softly. Mia stands tall while Leo stays crouched on the cushion. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo leans down from the sofa cushion extending a cautious hand toward the vacuum. The vacuum's green light blinks fast. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "The vacuum's sensor light instantly switches back to bright flashing red as Leo reaches out. Leo pulls his hand back in shock. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia snaps the fingers of one hand with a triumphant smile. The vacuum's light turns back to a soft green instantly. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "The robot vacuum rests snugly right against Mia's black boot with its cozy green light on. Mia smiles proudly with hands on hips, while Leo remains perched atop the sofa in awe. Leo keeps wearing white t-shirt and denim jacket and Mia keeps wearing black turtleneck. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
