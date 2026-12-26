@@ -1,16 +1,18 @@
 {
- "updated": "2026-12-26T07:05:55+00:00",
+ "updated": "2026-12-26T17:58:26+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
- "problems": [
-  "How It Ticks feed unavailable (HTTP Error 503: Service Unavailable)",
-  "ShelfMade feed unavailable (HTTP Error 503: Service Unavailable)",
-  "MindLore feed unavailable (HTTP Error 503: Service Unavailable)",
-  "AnimationDoodles feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town feed unavailable (HTTP Error 503: Service Unavailable)",
-  "Geary Town channel page unavailable (HTTP Error 503: Service Unavailable)"
- ],
+ "problems": [],
  "groups": {
+  "gearytown": {
+   "Older style": {
+    "videos": 23,
+    "views24": 58,
+    "likes24": 17,
+    "avg_views24": 3,
+    "avg_likes24": 0.7
+   }
+  },
   "howitticks": {
    "3D": {
     "videos": 17,
@@ -52,15 +54,6 @@
     "avg_likes24": 0.0
    }
   },
-  "gearytown": {
-   "Older style": {
-    "videos": 21,
-    "views24": 58,
-    "likes24": 17,
-    "avg_views24": 3,
-    "avg_likes24": 0.8
-   }
-  },
   "mindlore": {
    "Creative": {
     "videos": 10,
@@ -80,6 +73,114 @@
  },
  "videos": [
   {
+   "id": "tpgL_oeiWwM",
+   "system": "gearytown",
+   "title": "Pop! It is a purple heart! | Surprise Presents! \ud83c\udf81 Learn Shapes and Colors #Shorts",
+   "published": "2026-12-26T17:30:05+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 0.5
+  },
+  {
+   "id": "jv-HmCCch_U",
+   "system": "gearytown",
+   "title": "Surprise Presents and More! \ud83d\ude8c 3 Geary Town Cartoons for Toddlers",
+   "published": "2026-12-26T13:30:32+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 4.5
+  },
+  {
+   "id": "X9aJ5qG48Lc",
+   "system": "mindlore",
+   "title": "Why You Hate Your Own Voice \ud83c\udfa4",
+   "published": "2026-12-26T03:02:52+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 14.9
+  },
+  {
+   "id": "8zto45pNcrs",
+   "system": "doodles",
+   "title": "Why Leo Lost His Phone In A Sandwich \ud83e\udd6a | Leo & Mia",
+   "published": "2026-12-26T03:00:22+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 15.0
+  },
+  {
+   "id": "QXWZ02dpCyM",
+   "system": "mindlore",
+   "title": "Why A Messy Room Stresses You Out \ud83e\uddf9",
+   "published": "2026-12-26T03:00:13+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 274,
+   "likes_now": 1,
+   "age_h": 15.0
+  },
+  {
+   "id": "CuoiCm7HtMc",
+   "system": "shelfmade",
+   "title": "Marden: Attitude Builds Your Life \ud83c\udf31",
+   "published": "2026-12-26T03:00:12+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 3,
+   "likes_now": 0,
+   "age_h": 15.0
+  },
+  {
+   "id": "jOwfokoKDys",
+   "system": "mindlore",
+   "title": "Why You Spot Anger In A Second \ud83d\ude20",
+   "published": "2026-12-25T23:00:00+00:00",
+   "style": "Creative",
+   "views24": null,
+   "likes24": null,
+   "views_now": 105,
+   "likes_now": 1,
+   "age_h": 19.0
+  },
+  {
+   "id": "CYys1eLtkdU",
+   "system": "howitticks",
+   "title": "Why a Water Tower Needs No Pump \u2699",
+   "published": "2026-12-25T22:30:04+00:00",
+   "style": "3D",
+   "views24": null,
+   "likes24": null,
+   "views_now": 4,
+   "likes_now": 0,
+   "age_h": 19.5
+  },
+  {
+   "id": "lcSLecnuY0A",
+   "system": "gearytown",
+   "title": "This present is yellow. What shape now? | Surprise Presents! \ud83c\udf81 Learn Shapes and Colors #Shorts",
+   "published": "2026-12-25T21:40:06+00:00",
+   "style": "",
+   "views24": null,
+   "likes24": null,
+   "views_now": 0,
+   "likes_now": 0,
+   "age_h": 20.3
+  },
+  {
    "id": "We1EwF7hoFk",
    "system": "howitticks",
    "title": "Why a Heavy Door Never Slams Shut \u2699",
@@ -87,9 +188,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 16,
-   "likes_now": 2,
-   "age_h": 12.6
+   "views_now": 762,
+   "likes_now": 20,
+   "age_h": 23.5
   },
   {
    "id": "ASYgj9xfXzo",
@@ -99,9 +200,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 1,
+   "views_now": 5,
    "likes_now": 0,
-   "age_h": 13.1
+   "age_h": 24.0
   },
   {
    "id": "L8UFQWO8uyo",
@@ -113,7 +214,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 13.1
+   "age_h": 24.0
   },
   {
    "id": "B9LAmnZAeYU",
@@ -121,11 +222,11 @@
    "title": "This present is red. What shape hides? | Surprise Presents! \ud83c\udf81 Learn Shapes and Colors #Shorts",
    "published": "2026-12-25T17:30:17+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 13.6
+   "age_h": 24.5
   },
   {
    "id": "YPMkXBGsPBw",
@@ -133,11 +234,11 @@
    "title": "Surprise Presents! \ud83c\udf81 Learn Shapes and Colors | Geary Town",
    "published": "2026-12-25T13:30:21+00:00",
    "style": "",
-   "views24": null,
-   "likes24": null,
+   "views24": 0,
+   "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 17.6
+   "age_h": 28.5
   },
   {
    "id": "Uof2CWOLKXs",
@@ -149,7 +250,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 28.0
+   "age_h": 38.9
   },
   {
    "id": "SqaosEZbckM",
@@ -161,7 +262,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 28.1
+   "age_h": 39.0
   },
   {
    "id": "Arn2Yj4G-o8",
@@ -171,9 +272,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 2,
+   "views_now": 4,
    "likes_now": 0,
-   "age_h": 28.1
+   "age_h": 39.0
   },
   {
    "id": "t8ewVNtZdKk",
@@ -183,9 +284,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 154,
+   "views_now": 175,
    "likes_now": 0,
-   "age_h": 28.1
+   "age_h": 39.0
   },
   {
    "id": "eovzuLXR5SE",
@@ -195,9 +296,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 78,
+   "views_now": 89,
    "likes_now": 1,
-   "age_h": 32.1
+   "age_h": 43.0
   },
   {
    "id": "Sp-Hn2Ipil8",
@@ -207,9 +308,9 @@
    "style": "3D",
    "views24": null,
    "likes24": null,
-   "views_now": 694,
-   "likes_now": 19,
-   "age_h": 32.6
+   "views_now": 766,
+   "likes_now": 17,
+   "age_h": 43.5
   },
   {
    "id": "CMgSVSmULVU",
@@ -219,9 +320,9 @@
    "style": "3D",
    "views24": 477,
    "likes24": 6,
-   "views_now": 499,
-   "likes_now": 6,
-   "age_h": 36.6
+   "views_now": 850,
+   "likes_now": 10,
+   "age_h": 47.5
   },
   {
    "id": "PAdLoYN9DyY",
@@ -233,7 +334,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 37.1
+   "age_h": 48.0
   },
   {
    "id": "ydfT5pbND20",
@@ -245,7 +346,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 37.1
+   "age_h": 48.0
   },
   {
    "id": "UJA7x3Fbw3o",
@@ -257,7 +358,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 37.6
+   "age_h": 48.5
   },
   {
    "id": "HU5nuPL7PpA",
@@ -267,9 +368,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 219,
+   "views_now": 221,
    "likes_now": 2,
-   "age_h": 52.0
+   "age_h": 62.9
   },
   {
    "id": "4Erf2HqE_cw",
@@ -281,7 +382,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 52.1
+   "age_h": 63.0
   },
   {
    "id": "xCDNeAbsccU",
@@ -291,9 +392,9 @@
    "style": "",
    "views24": null,
    "likes24": null,
-   "views_now": 4,
+   "views_now": 5,
    "likes_now": 0,
-   "age_h": 52.1
+   "age_h": 63.0
   },
   {
    "id": "jJFrEF7iTvA",
@@ -305,7 +406,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 55.1
+   "age_h": 66.0
   },
   {
    "id": "g58UPk7R3U4",
@@ -315,9 +416,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 181,
+   "views_now": 183,
    "likes_now": 0,
-   "age_h": 56.1
+   "age_h": 67.0
   },
   {
    "id": "39SEB7BomZ0",
@@ -327,9 +428,9 @@
    "style": "3D",
    "views24": 142,
    "likes24": 3,
-   "views_now": 171,
+   "views_now": 177,
    "likes_now": 3,
-   "age_h": 56.6
+   "age_h": 67.5
   },
   {
    "id": "hv34jiRIPYs",
@@ -341,7 +442,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 57.4
+   "age_h": 68.3
   },
   {
    "id": "WMSzgdiu-M8",
@@ -351,9 +452,9 @@
    "style": "3D",
    "views24": 240,
    "likes24": 5,
-   "views_now": 262,
+   "views_now": 266,
    "likes_now": 5,
-   "age_h": 60.6
+   "age_h": 71.5
   },
   {
    "id": "Uw6upMonSg8",
@@ -365,7 +466,7 @@
    "likes24": 0,
    "views_now": 3,
    "likes_now": 0,
-   "age_h": 61.1
+   "age_h": 72.0
   },
   {
    "id": "BdFZP2XlOH4",
@@ -377,7 +478,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 61.1
+   "age_h": 72.0
   },
   {
    "id": "m2sRZ7kyqfI",
@@ -389,7 +490,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 61.6
+   "age_h": 72.5
   },
   {
    "id": "s4WWAZj_r2Q",
@@ -401,7 +502,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 65.6
+   "age_h": 76.5
   },
   {
    "id": "vND6ulWZAA4",
@@ -411,9 +512,9 @@
    "style": "Creative",
    "views24": null,
    "likes24": null,
-   "views_now": 260,
+   "views_now": 261,
    "likes_now": 2,
-   "age_h": 76.1
+   "age_h": 86.9
   },
   {
    "id": "m0tpWayRh7Q",
@@ -425,7 +526,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 76.1
+   "age_h": 87.0
   },
   {
    "id": "WYUNzWRmjfU",
@@ -437,7 +538,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 76.1
+   "age_h": 87.0
   },
   {
    "id": "Sk9UJM_0VaU",
@@ -449,7 +550,7 @@
    "likes24": 2,
    "views_now": 146,
    "likes_now": 2,
-   "age_h": 80.1
+   "age_h": 91.0
   },
   {
    "id": "-5kP62Q0POo",
@@ -459,9 +560,9 @@
    "style": "3D",
    "views24": 737,
    "likes24": 8,
-   "views_now": 761,
+   "views_now": 763,
    "likes_now": 8,
-   "age_h": 80.6
+   "age_h": 91.5
   },
   {
    "id": "yRr-bI0xP-g",
@@ -471,9 +572,9 @@
    "style": "3D",
    "views24": 61,
    "likes24": 1,
-   "views_now": 84,
+   "views_now": 85,
    "likes_now": 1,
-   "age_h": 84.6
+   "age_h": 95.5
   },
   {
    "id": "7ISkEt8W1Hg",
@@ -485,7 +586,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 85.1
+   "age_h": 96.0
   },
   {
    "id": "VhjEXBDgdbM",
@@ -497,7 +598,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 85.1
+   "age_h": 96.0
   },
   {
    "id": "TKjyIRYiurM",
@@ -509,7 +610,7 @@
    "likes24": 0,
    "views_now": 11,
    "likes_now": 0,
-   "age_h": 85.1
+   "age_h": 96.0
   },
   {
    "id": "ARsrsTAiFMQ",
@@ -521,7 +622,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 85.6
+   "age_h": 96.5
   },
   {
    "id": "dn5B0OhvauA",
@@ -533,7 +634,7 @@
    "likes24": 0,
    "views_now": 192,
    "likes_now": 2,
-   "age_h": 100.1
+   "age_h": 111.0
   },
   {
    "id": "-545I2w77Hw",
@@ -545,7 +646,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 100.1
+   "age_h": 111.0
   },
   {
    "id": "hOSJsZDpHSo",
@@ -557,7 +658,7 @@
    "likes24": 0,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 100.1
+   "age_h": 111.0
   },
   {
    "id": "oEm2lGIiHcs",
@@ -569,7 +670,7 @@
    "likes24": 2,
    "views_now": 615,
    "likes_now": 4,
-   "age_h": 104.1
+   "age_h": 115.0
   },
   {
    "id": "F_hEi6QWhEA",
@@ -579,9 +680,9 @@
    "style": "3D",
    "views24": 26,
    "likes24": 2,
-   "views_now": 30,
+   "views_now": 31,
    "likes_now": 2,
-   "age_h": 104.6
+   "age_h": 115.5
   },
   {
    "id": "kqwiMdJTfT0",
@@ -593,7 +694,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 105.4
+   "age_h": 116.3
   },
   {
    "id": "ghZclJ8YJG0",
@@ -603,9 +704,9 @@
    "style": "3D",
    "views24": 1100,
    "likes24": 21,
-   "views_now": 1135,
+   "views_now": 1136,
    "likes_now": 21,
-   "age_h": 108.6
+   "age_h": 119.5
   },
   {
    "id": "vrDP2KkBSeo",
@@ -617,7 +718,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 109.0
+   "age_h": 119.8
   },
   {
    "id": "VvS70Fvg_5g",
@@ -629,7 +730,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 109.0
+   "age_h": 119.9
   },
   {
    "id": "F4ZnC0_CR2Q",
@@ -641,7 +742,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 109.6
+   "age_h": 120.5
   },
   {
    "id": "QHNPUFe7bOw",
@@ -653,7 +754,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 111.1
+   "age_h": 122.0
   },
   {
    "id": "Vxzei02mSSE",
@@ -665,7 +766,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 113.6
+   "age_h": 124.5
   },
   {
    "id": "OAJn-YWC0U4",
@@ -677,7 +778,7 @@
    "likes24": 0,
    "views_now": 22,
    "likes_now": 0,
-   "age_h": 124.1
+   "age_h": 135.0
   },
   {
    "id": "cIv4CPHRfSo",
@@ -689,115 +790,7 @@
    "likes24": 0,
    "views_now": 335,
    "likes_now": 0,
-   "age_h": 124.1
-  },
-  {
-   "id": "FFnPEcbtXG0",
-   "system": "doodles",
-   "title": "How to Make Pancakes Without Recipe \ud83e\udd5e | Leo & Mia",
-   "published": "2026-12-21T03:00:35+00:00",
-   "style": "",
-   "views24": 1,
-   "likes24": 0,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 124.1
-  },
-  {
-   "id": "BgwkAyrdU8E",
-   "system": "mindlore",
-   "title": "Why You Eat More With Friends \ud83c\udf55",
-   "published": "2026-12-20T23:03:28+00:00",
-   "style": "Creative",
-   "views24": 520,
-   "likes24": 8,
-   "views_now": 546,
-   "likes_now": 8,
-   "age_h": 128.0
-  },
-  {
-   "id": "P5IObZVThxs",
-   "system": "howitticks",
-   "title": "How One Finger Stops a Speeding Bike \u2699",
-   "published": "2026-12-20T22:30:29+00:00",
-   "style": "3D",
-   "views24": 845,
-   "likes24": 9,
-   "views_now": 1029,
-   "likes_now": 12,
-   "age_h": 128.6
-  },
-  {
-   "id": "hsJZNANQFfU",
-   "system": "howitticks",
-   "title": "Why a Click Pen Remembers Up and Down \u2699",
-   "published": "2026-12-20T18:30:11+00:00",
-   "style": "3D",
-   "views24": 109,
-   "likes24": 2,
-   "views_now": 109,
-   "likes_now": 2,
-   "age_h": 132.6
-  },
-  {
-   "id": "0S2PwgYedTE",
-   "system": "doodles",
-   "title": "Why He Misses When Bowling \ud83c\udfb3 | Leo & Mia",
-   "published": "2026-12-20T18:04:46+00:00",
-   "style": "",
-   "views24": 2,
-   "likes24": 0,
-   "views_now": 2,
-   "likes_now": 0,
-   "age_h": 133.0
-  },
-  {
-   "id": "twW0rOBugcI",
-   "system": "shelfmade",
-   "title": "Plato: Love Is Divine Madness \ud83d\udc96",
-   "published": "2026-12-20T18:00:05+00:00",
-   "style": "Creative",
-   "views24": 12,
-   "likes24": 0,
-   "views_now": 16,
-   "likes_now": 0,
-   "age_h": 133.1
-  },
-  {
-   "id": "f4P_5ABEerI",
-   "system": "gearytown",
-   "title": "Which shape do you like best? | Bea's Shape Stops #Shorts",
-   "published": "2026-12-20T17:30:05+00:00",
-   "style": "",
-   "views24": 0,
-   "likes24": 0,
-   "views_now": 0,
-   "likes_now": 0,
-   "age_h": 133.6
-  },
-  {
-   "id": "FZ1s1BOUTcc",
-   "system": "howitticks",
-   "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
-   "published": "2026-12-20T16:00:29+00:00",
-   "style": "",
-   "views24": 0,
-   "likes24": 0,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 135.1
-  },
-  {
-   "id": "4IHIBNa737I",
-   "system": "gearytown",
-   "title": "Learn Colors, Shapes and Counting! \ud83d\ude8c 4 Geary Town Cartoons for Toddlers",
-   "published": "2026-12-20T13:30:16+00:00",
-   "style": "",
-   "views24": 1,
-   "likes24": 0,
-   "views_now": 1,
-   "likes_now": 0,
-   "age_h": 137.6
+   "age_h": 135.0
   }
  ]
 }
