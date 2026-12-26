@@ -11,14 +11,11 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 2,
-  "test-all": 1
+  "test-all": 1,
+  "doodles-storybook": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-15 03:45Z",
-   "msg": "shelfmade-whiteboard: API quota/rate limit: resets by itself (no change needed)"
-  },
   {
    "t": "12-16 05:54Z",
    "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
@@ -254,9 +251,13 @@
   {
    "t": "12-25 18:58Z",
    "msg": "test-all: no safe automatic fix found"
+  },
+  {
+   "t": "12-26 12:54Z",
+   "msg": "doodles-storybook: no safe automatic fix found"
   }
  ],
- "at": "2026-12-26T10:34:16Z",
+ "at": "2026-12-26T12:54:14Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -288,7 +289,7 @@
   "ht3d-film-cpu scissors": 51477168578,
   "ht3d-film-cpu thermos": 51565063137,
   "ht3d-film-cpu roller_blind": 51617746282,
-  "doodles-storybook": 51645810136,
+  "doodles-storybook": 51932125349,
   "test-all": 51821425829
  },
  "fails": {
@@ -298,7 +299,7 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 1,
-  "doodles-storybook": 1,
+  "doodles-storybook": 2,
   "test-all": 1
  }
 }
