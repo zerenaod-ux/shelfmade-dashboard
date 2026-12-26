@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "On a wooden park bench on a sunny December afternoon, Leo in his grey hoodie and cap sits beside Mia in her teal sweater and jeans. Leo holds a large glazed holiday pastry dripping with thick white frosting. Mia watches him with hungry eyes. Bare winter trees and warm sunlight fill the background. Leo (left: a young adult man in his twenties, curly dark hair, wearing grey hoodie and cap) and Mia (right: a young adult woman in her twenties, short dark bob, wearing teal sweater and jeans), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 248,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo hugs the pastry tightly to his chest, grinning defensively. Mia leans closer with wide hopeful eyes and an outstretched hand. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo gasps with wide shocked eyes. Mia blinks in surprise. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "A thick blob of white frosting is splattered right in the middle of Leo's grey hoodie chest. Leo looks down horrified. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo squints determinedly and raises his gloved thumb. The white frosting blob remains on his hoodie chest. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo swipes his thumb downward across his hoodie chest over the frosting drip. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "A wide white frosting smear now covers Leo's hoodie chest. Leo stares at his frosting-covered thumb in dismay. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo pulls a white paper napkin from his pocket, pressing it flat onto the frosting smear on his chest. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "The white napkin tears, leaving a paper square stuck to the frosting smear on Leo's hoodie chest. Leo pulls his hand back in shock. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo grabs a stack of paper napkins, eyes wide with panic. The stuck paper patch remains on his smeared hoodie chest. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo pats his chest wildly with hands full of napkins, shredding paper across his hoodie chest. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo's grey hoodie chest is covered in stuck white paper shreds. Leo stands stiffly, arms out, mouth open in disbelief. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo rubs his chin with sticky fingers, leaving a tuft of white paper shreds on his chin like a tiny beard. His hoodie chest remains covered in paper shreds. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo touches his nose, leaving a white paper scrap sticking off his tip. Paper shreds remain on his chin and hoodie chest. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo has a shredded paper beard on his chin, paper on his nose, and paper scraps across his hoodie chest. He pouts sadly while Mia giggles behind her hand. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia tilts her head with a thoughtful smile, inspecting Leo's papery face and chest. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia grins brightly, reaching into her coat pocket. Leo looks confused, paper beard still on his chin. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia presses a small shiny red ornament ball onto the sticky paper on Leo's nose tip. Leo looks cross-eyed down at his nose. Paper beard and chest shreds remain. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia tucks a green holly leaf decoration into Leo's cap. Leo now has the red ornament nose, white paper beard, chest shreds, and holly cap. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia steps back presenting Leo with open hands. Leo blinks as he realizes his new festive look. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo puffs his chest out proudly, hands on hips, smiling broadly with his paper beard, red nose, chest scraps, and holly cap. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Mia takes a big happy bite of the glazed holiday pastry while Leo maintains his proud Santa pose with his paper beard, red nose, and holly cap. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
