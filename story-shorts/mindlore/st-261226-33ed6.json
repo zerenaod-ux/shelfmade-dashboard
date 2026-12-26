@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261226-33ed6",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Nobody Noticed The Embarrassing Shirt 👕",
+ "hook": "Only 23 percent of strangers notice your awkward mistakes.",
+ "thumbnail_headline": "NOBODY IS LOOKING",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Only 23 percent of strangers notice your awkward mistakes. Social anxiety actually tricks your brain. Only about 23 percent of observers noticed a flashy shirt. Thomas Gilovich and Victoria Medvec measured this at Cornell in 2000. The result? People barely look. Psychologists call this the spotlight effect. So why do we assume we stand out? Self-focus warps our judgment. That's it. Next time you feel awkward, remember what strangers see before you believe everyone in the room notices."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Only about 23 percent of observers in a room noticed that a target student was wearing an embarrassing t-shirt depicting Barry Manilow, far lower than the 50 percent predicted by the wearer.",
+   "who": "Thomas Gilovich and Victoria Medvec",
+   "year": "2000",
+   "place": "Cornell University",
+   "paper": "The Spotlight Effect in Social Judgment: An Egocentric Bias in Estimates of the Salience of One's Own Actions and Appearance"
+  },
+  {
+   "claim": "People systematically overestimate the extent to which their actions and appearance are noted by others due to an egocentric anchor.",
+   "who": "Thomas Gilovich and Victoria Medvec",
+   "year": "2000",
+   "place": "Cornell University",
+   "paper": "The Spotlight Effect in Social Judgment: An Egocentric Bias in Estimates of the Salience of One's Own Actions and Appearance"
+  }
+ ],
+ "send_line": "Send this to a friend who always worries what people think.",
+ "source_url": "",
+ "theme": "other_people: the spotlight effect: almost nobody noticed the shirt (Thomas Gilovich, 2000)",
+ "exp": "",
+ "lane": "other_people",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe everyone in the room notices your embarrassing shirt.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe everyone in the room notices your embarrassing shirt.",
+    "score": 8,
+    "why": "Directly matches title, highly relatable hook"
+   },
+   {
+    "type": "moment",
+    "text": "You feel awkward sitting in a room full of strangers.",
+    "score": 3,
+    "why": "Too generic, seen it a million times"
+   },
+   {
+    "type": "question",
+    "text": "Why do you feel so awkward around strangers in a room?",
+    "score": 2,
+    "why": "Weak rhetorical question, easy to swipe"
+   },
+   {
+    "type": "mistake",
+    "text": "You believe strangers notice every awkward mistake you make.",
+    "score": 6,
+    "why": "Hits universal anxiety, slightly broad"
+   },
+   {
+    "type": "surprise",
+    "text": "Only 23 percent of strangers notice your awkward mistakes.",
+    "score": 9,
+    "why": "Surprising specific stat creates immediate curiosity"
+   },
+   {
+    "type": "payoff",
+    "text": "Strangers rarely notice when you feel awkward in a room.",
+    "score": 4,
+    "why": "Gives away the conclusion too early"
+   }
+  ],
+  "note": "",
+  "picked": "Only 23 percent of strangers notice your awkward mistakes.",
+  "score": 9,
+  "written_score": 8
+ },
+ "source_check": "verified"
+}
