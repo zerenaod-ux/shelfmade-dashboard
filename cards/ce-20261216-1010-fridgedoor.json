@@ -1,0 +1,62 @@
+{
+ "id": "ce-20261216-1010-fridgedoor",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "fridge_door",
+ "title": "Why a Fridge Door Pulls Itself Shut ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": "2026-12-20T02:14:10Z",
+  "seconds": 47.1,
+  "brightness": 150,
+  "release": "ht3d-fridge_door-rv-50700947882",
+  "script_words": 156
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-21T02:16:49.290653+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-26T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "u0D4Zd7JBHE",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": null,
+     "was_due": "2026-12-26T18:30:00.000Z",
+     "why": "replaced by u0D4Zd7JBHE (same film, clear opening)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-24T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2903bbe68c80fa912e9d29"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-24T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2903bc18b726ae31c8ed01"
+  }
+ },
+ "problems": []
+}

@@ -1,0 +1,62 @@
+{
+ "id": "ce-20261214-2005",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "coaster-clack-3d",
+ "title": "Why Roller Coasters Clack Uphill ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": 40.6,
+  "brightness": null,
+  "release": "ht3d-coaster_clack-rv-50673817510",
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T19:54:07.538520+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-22T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "-5kP62Q0POo",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": null,
+     "was_due": "2026-12-22T22:30:00.000Z",
+     "why": "replaced by -5kP62Q0POo (andrew voice, -14 LUFS file)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-27T03:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2cb394b187c1e57c9f25ac"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-27T02:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2cb396f3f624c49fbebdcf"
+  }
+ },
+ "problems": []
+}

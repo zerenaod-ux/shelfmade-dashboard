@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1802-dogleash",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "dog_leash",
+ "title": "How a Retractable Dog Leash Works ⚙",
+ "voice": "unknown",
+ "voice_why": "no voice mark and no render run to tell",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 50.1,
+  "brightness": null,
+  "release": "ht3d-dog_leash-49523922206",
+  "script_words": 140
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-15T17:29:26.705324+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-15T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "axN4I2PmMiU",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-19T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b220b9315fab30c3c53bed4"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-19T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b220a7c5737ad864463ff90"
+  }
+ },
+ "problems": []
+}

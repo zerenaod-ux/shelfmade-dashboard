@@ -1,0 +1,55 @@
+{
+ "id": "U5B2_M4CMTs",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "",
+ "title": "",
+ "voice": null,
+ "voice_why": "no finished film yet",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": null,
+  "brightness": null,
+  "release": null,
+  "script_words": null
+ },
+ "review": {
+  "decision": "none",
+  "at": null
+ },
+ "publish": {
+  "youtube": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": true,
+   "parked_videos": [
+    {
+     "video": "U5B2_M4CMTs",
+     "was_due": null,
+     "why": null
+    }
+   ]
+  },
+  "instagram": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}

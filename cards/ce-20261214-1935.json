@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1935",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "escalator-3d",
+ "title": "Why Escalator Steps Fold Flat",
+ "voice": "bella",
+ "voice_why": "videos.json says bella",
+ "no_post": true,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": 46.0,
+  "brightness": null,
+  "release": "ht3d-escalator-rv-50526781778",
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T19:32:38.400174+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": true,
+   "parked_videos": [
+    {
+     "video": "_T0Hevcir78",
+     "was_due": "2026-12-23T22:30:00.000Z",
+     "why": "owner 2026-12-19 9:46 PM CT: the scene builds a person part (rule of 2026-12-15: no people in How It Ticks)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}

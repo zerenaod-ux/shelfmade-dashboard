@@ -1,0 +1,67 @@
+{
+ "id": "ce-20261216-1075-pullstarter",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "pull_starter",
+ "title": "Why a Mower Cord Always Snaps Back ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 49.8,
+  "brightness": 90,
+  "release": "ht3d-pull_starter-51346128249",
+  "script_words": 170
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-22T11:51:15.654708+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-27T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "-LdsYUFerC4",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": null,
+     "was_due": "2026-12-27T18:30:00.000Z",
+     "why": "replaced by xuzqdAhtTKE (same film, clear opening)"
+    },
+    {
+     "video": "xuzqdAhtTKE",
+     "was_due": "2026-12-27T18:30:00.000Z",
+     "why": "replaced by -LdsYUFerC4 (rebuilt film)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-26T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2b2394a30292cd833a5b9e"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-26T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2b2395a7f3c17585aa3d3f"
+  }
+ },
+ "problems": []
+}

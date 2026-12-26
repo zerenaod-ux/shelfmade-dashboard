@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-0905",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "seatbelt-3d",
+ "title": "The Secret Ball Inside Your Seatbelt",
+ "voice": "unknown",
+ "voice_why": "no voice mark and no render run to tell",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": null,
+  "brightness": null,
+  "release": null,
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T09:26:19.542227+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-14T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b1fee7447acb580b47d3ca0",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-15T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b1fee7a42a6f4d89556a75b"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-15T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b1fee7c0a021c62ff814c75"
+  }
+ },
+ "problems": []
+}

@@ -1,0 +1,51 @@
+{
+ "id": "ce-20261216-1095-wheelbarrow",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "wheelbarrow",
+ "title": "Why a Wheelbarrow Makes Bricks Feel Light ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 44.2,
+  "brightness": 133,
+  "release": "ht3d-wheelbarrow-51856644758",
+  "script_words": 167
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-26T04:03:08.265725+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-30T22:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "Jg1j3FZs9ao",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}

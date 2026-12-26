@@ -1,0 +1,62 @@
+{
+ "id": "ce-20261216-1015-spinningtop",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "spinning_top",
+ "title": "Why a Spinning Top Refuses to Fall ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": "2026-12-20T02:14:10Z",
+  "seconds": 44.5,
+  "brightness": 60,
+  "release": "ht3d-spinning_top-50776449299",
+  "script_words": 143
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-21T14:38:55.919049+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-26T22:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "LTe9shyb5P4",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": null,
+     "was_due": "2026-12-26T22:30:00.000Z",
+     "why": "replaced by LTe9shyb5P4 (same film, clear opening)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-25T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2a64288c14d634a8605a82"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-25T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2a6428f8057d7efacac92e"
+  }
+ },
+ "problems": []
+}

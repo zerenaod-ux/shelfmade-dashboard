@@ -1,0 +1,55 @@
+{
+ "id": "ce-long-20261129-2149",
+ "system": "howitticks",
+ "kind": "full",
+ "topic": "",
+ "title": "How 10 Everyday Machines Really Work ⚙️",
+ "voice": null,
+ "voice_why": "full video: its voice is not in any record",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": null,
+  "brightness": null,
+  "release": null,
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-11-30T04:01:01.865724+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-17T16:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "jYubu6ugCcI",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-09T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b1835a69fe756322c6d6b31"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-09T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b1835a655ae989b3c7e4dda"
+  }
+ },
+ "problems": []
+}

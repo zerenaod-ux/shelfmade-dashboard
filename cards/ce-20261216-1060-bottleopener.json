@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1060-bottleopener",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "bottle_opener",
+ "title": "Why a Bottle Opener Needs That Little Lip ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 44.1,
+  "brightness": 129,
+  "release": "ht3d-bottle_opener-51677004535",
+  "script_words": 161
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-25T07:26:33.208979+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-29T22:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "aCUxKHhjiuQ",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-28T01:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2e1abdb153ef714d1138e0"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-28T00:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2e1abd2b0a871074b864ed"
+  }
+ },
+ "problems": []
+}

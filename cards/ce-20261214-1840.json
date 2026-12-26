@@ -1,0 +1,63 @@
+{
+ "id": "ce-20261214-1840",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "water-tower-3d",
+ "title": "Why a Water Tower Needs No Pump ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": 42.3,
+  "brightness": null,
+  "release": "ht3d-water_tower-rv-50673817510",
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T19:21:28.905427+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-25T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "CYys1eLtkdU",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": null,
+     "was_due": "2026-12-25T22:30:00.000Z",
+     "why": "replaced by zw2oUr733QA (andrew voice, -14 LUFS file)"
+    },
+    {
+     "video": null,
+     "was_due": "2026-12-25T22:30:00.000Z",
+     "why": "replaced by CYys1eLtkdU (same film, clear opening)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}

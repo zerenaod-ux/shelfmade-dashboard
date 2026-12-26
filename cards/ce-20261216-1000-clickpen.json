@@ -1,0 +1,75 @@
+{
+ "id": "ce-20261216-1000-clickpen",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "click_pen",
+ "title": "Why a Click Pen Remembers Up and Down ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 42.1,
+  "brightness": null,
+  "release": "ht3d-click_pen-rv-50700947882",
+  "script_words": 151
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-17T21:10:47.539530+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-20T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "hsJZNANQFfU",
+   "voice": "bella",
+   "parked_videos": [
+    {
+     "video": "U-OCzwpSUGA",
+     "was_due": "2026-12-20T18:30:00.000Z",
+     "why": "replaced by v_9CRNHph2g: this film opened on 3.5 s of empty desk"
+    },
+    {
+     "video": "v_9CRNHph2g",
+     "was_due": "2026-12-20T18:30:00.000Z",
+     "why": "replaced by hsJZNANQFfU (Bella voice)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-21T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2876eae5e3a1422b3b4557",
+   "cancelled": {
+    "was_due": "2026-12-21T01:00:00.000Z",
+    "why": "old-voice file; cancelled 2026-12-19 so the Bella file is booked instead"
+   }
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-21T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2876e90a2e7b2b42ab835e",
+   "cancelled": {
+    "was_due": "2026-12-21T00:00:00.000Z",
+    "why": "old-voice file; cancelled 2026-12-19 so the Bella file is booked instead"
+   }
+  }
+ },
+ "problems": []
+}

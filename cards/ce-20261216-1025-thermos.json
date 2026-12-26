@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1025-thermos",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "thermos",
+ "title": "Why a Thermos Keeps Coffee Hot for Hours ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 52.4,
+  "brightness": 112,
+  "release": "ht3d-thermos-51618068452",
+  "script_words": 170
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-25T07:27:29.758714+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-29T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "KGnt1a3obD8",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-29T03:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2f33a21190b2fe84db1349"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-29T02:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2f33a2b240e18b87c566c1"
+  }
+ },
+ "problems": []
+}

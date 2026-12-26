@@ -1,0 +1,51 @@
+{
+ "id": "ce-long-20261220-1405",
+ "system": "howitticks",
+ "kind": "full",
+ "topic": "",
+ "title": "How a Toilet and a Watch Really Work ⚙️",
+ "voice": null,
+ "voice_why": "full video: its voice is not in any record",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": null,
+  "brightness": null,
+  "release": null,
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-20T20:04:59.893493+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-21T16:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "QHNPUFe7bOw",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}

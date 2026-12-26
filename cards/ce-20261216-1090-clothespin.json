@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1090-clothespin",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "clothespin",
+ "title": "Why a Clothespin Never Lets Go ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 50.5,
+  "brightness": 129,
+  "release": "ht3d-clothespin-51768331559",
+  "script_words": 161
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-25T21:33:01.744471+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-30T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "j_HULxMX-gM",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-29T01:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2f158ab240e18b87bcb69d"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-29T00:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2f158b6a8dfd2bf702d86d"
+  }
+ },
+ "problems": []
+}

@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1065-pocketknife",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "pocket_knife",
+ "title": "Why a Pocket Knife Can't Snap Shut ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 48.8,
+  "brightness": 135,
+  "release": "ht3d-pocket_knife-51486148820",
+  "script_words": 168
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-24T12:33:26.022051+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-28T22:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "h3Dbr9WLdKA",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-26T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2d112ba67e7d5caa91295e"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-26T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2d112cf4651c6202f908ec"
+  }
+ },
+ "problems": []
+}

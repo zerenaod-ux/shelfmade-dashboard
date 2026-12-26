@@ -1,0 +1,60 @@
+{
+ "id": "ce-20261214-1955",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "bike-freewheel-3d",
+ "title": "Why a Bike Clicks When You Coast",
+ "voice": "bella",
+ "voice_why": "videos.json says bella",
+ "no_post": true,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": 46.7,
+  "brightness": null,
+  "release": "ht3d-bike_freewheel-rv-50526781778",
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T20:20:54.853365+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": true,
+   "parked_videos": [
+    {
+     "video": "mCrUnWsT6Xg",
+     "was_due": "2026-12-22T18:30:00.000Z",
+     "why": "replaced by hf2flTS1zGM (Bella voice)"
+    },
+    {
+     "video": "hf2flTS1zGM",
+     "was_due": "2026-12-22T18:30:00.000Z",
+     "why": "owner 2026-12-19 9:46 PM CT: the scene builds a person part (rule of 2026-12-15: no people in How It Ticks)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}
