@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T18:57:49+00:00",
+ "at": "2026-12-26T17:49:24+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -10,17 +10,17 @@
   {
    "name": "Jobs",
    "level": "warn",
-   "text": "last run failed: clip-fetch"
+   "text": "last run failed: clip-fetch, ht3d-film-cpu"
   },
   {
    "name": "Alerts",
    "level": "bad",
-   "text": "1 open: ALERT: a free service is above 80% used"
+   "text": "2 open: ALERT: system problem; ALERT: a free service is above 80% used"
   },
   {
    "name": "Keys",
    "level": "ok",
-   "text": "weekly key test success, 3 days ago"
+   "text": "weekly key test success, 4 days ago"
   },
   {
    "name": "Doodles stories",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "2 videos open (autopilot clears them when ON)"
+   "text": "0 videos open (autopilot clears them when ON)"
   }
  ]
 }
