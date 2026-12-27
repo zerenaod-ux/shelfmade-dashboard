@@ -37,7 +37,8 @@ BANK = ROOT / 'data' / 'howitticks' / 'topic-bank.json'
 WRITTEN = ROOT / 'data' / 'howitticks' / 'written.json'
 SCRIPTS = ROOT / 'scripts' / 'ht3d'
 SCENES = ROOT / 'motion_modal' / 'scenes'
-SCRIPT_TRIES, SCENE_TRIES = 4, 6
+SCRIPT_TRIES, SCENE_TRIES = 6, 6      # 4 script tries were too few for the small free model (run 52188954498: 103, 143, 116, 168 words)
+FAILS_MAX = 3                          # a topic that could not be written this many times is left alone
 MAX_PER_DAY, WAITING_MAX = 2, 3
 QUESTION = re.compile(r"^\s*(why|how|what|did|do|does|is|are|can|could|would|ever|have)\b", re.I)   # the same words as tools/ht3d_voice.py
 PY = '"""How It Ticks 3D: %s. Made from parts: the picture is %s.scene.json (ht3d_compile.py). Written by the system (writer.py)."""\n' \
@@ -81,9 +82,12 @@ def script_problems(topic, script, ledger):
 def free_idea(ledger):
     """A camera idea the last 5 films did not use (never one that needs lens blur: SHARP v1 turned it off)."""
     used = [r.get('visual_idea') for r in ledger[-5:]]
-    for idea in ('hero_orbit', 'top_down', 'macro_flyby', 'slow_motion'):
+    # 2026-12-27, first live run (52188954498): all four were in the last 5 films, the fallback was a used one, and the stapler
+    # script was refused four times for an idea the AI never chose. rack_focus is last: since SHARP v1 it moves the camera
+    # like any film and changes no focus. start_macro is never picked: it opens close, against "the whole machine first".
+    for idea in ('hero_orbit', 'top_down', 'macro_flyby', 'slow_motion', 'rack_focus'):
         if idea not in used: return idea
-    return 'hero_orbit'
+    return next(i for i in ('hero_orbit', 'top_down', 'macro_flyby', 'slow_motion', 'rack_focus') if i != (used or [None])[-1])
 
 
 SCRIPT_SYSTEM = """You write the narration for "How It Ticks": 45 second vertical videos that show, with a simple 3D model, how one everyday machine works.
@@ -173,7 +177,7 @@ def settle(written, runs_of, say=print):
 
 
 def pick(bank, written, today):
-    done = {f['topic'] for f in written['films']}
+    done = {f['topic'] for f in written['films'] if f.get('state') != 'write_failed' or f.get('fails', 1) >= FAILS_MAX}
     if sum(1 for f in written['films'] if f.get('state') == 'look_started') >= WAITING_MAX: return None, 'idle: %d films still wait for their look check' % WAITING_MAX
     if sum(1 for f in written['films'] if str(f.get('at', '')).startswith(today) and f.get('state') != 'write_failed') >= MAX_PER_DAY: return None, 'idle: %d films written today already' % MAX_PER_DAY
     for row in bank.get('topics', []):
@@ -217,6 +221,8 @@ def main(argv):
     else:
         print('HT WRITER writes %s (%s)' % (row['topic'], row['machine']))
         rec, files = write_film(row, V.load_ledger(), ask)
+        before = next((f for f in written['films'] if f['topic'] == row['topic']), None)
+        if rec.get('state') == 'write_failed': rec['fails'] = (before or {}).get('fails', 0) + 1
         written['films'] = [f for f in written['films'] if f['topic'] != row['topic']] + [rec]
         for p, text in files.items(): p.write_text(text)
         if files: wrote = row['topic']; print('HT WRITER WROTE %s: "%s", %d words, %d parts, script try %d, scene try %d' % (row['topic'], rec['title'], rec['words'], rec['parts'], rec['script_tries'], rec['scene_tries']))

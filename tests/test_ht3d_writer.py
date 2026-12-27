@@ -80,6 +80,12 @@ class Writer(unittest.TestCase):
         row, why = W.pick(bank, w, '2026-12-27'); self.assertIsNone(row); self.assertIn('written today', why)        # 2 a day
         row, why = W.pick(bank, w, '2026-12-28'); self.assertEqual(row['topic'], 'never_written_topic')              # skips made ones
         self.assertNotEqual(W.free_idea([{'visual_idea': 'hero_orbit'}]), 'hero_orbit')
+        five = [{'visual_idea': i} for i in ('macro_flyby', 'slow_motion', 'hero_orbit', 'xray', 'top_down')]
+        self.assertEqual(W.free_idea(five), 'rack_focus')                       # the live case of 2026-12-27: all four camera ideas were used
+        failed = {'films': [{'topic': 'never_written_topic', 'state': 'write_failed', 'fails': 1, 'at': '2026-12-27T00:00:00Z'}]}
+        self.assertEqual(W.pick(bank, failed, '2026-12-28')[0]['topic'], 'never_written_topic')   # a failed topic is tried again
+        failed['films'][0]['fails'] = 3
+        self.assertEqual(W.pick(bank, failed, '2026-12-28')[0]['topic'], 'a')    # but not for ever: the next machine is taken
 
     def test_the_bank_is_whole(self):
         bank = json.load(open(W.BANK)); topics = [r['topic'] for r in bank['topics']]
