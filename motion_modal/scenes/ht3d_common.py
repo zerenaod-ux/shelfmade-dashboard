@@ -40,7 +40,7 @@ def setup():
     tl = json.load(open(os.environ.get('TIMELINE', 'timeline.json')))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    sc.render.resolution_x, sc.render.resolution_y = 720, 1280; sc.render.resolution_percentage = int(os.environ.get('SCALE', '100'))
+    sc.render.resolution_x, sc.render.resolution_y = 720, 1280; sc.render.resolution_percentage = int(os.environ.get('SCALE') or 100)
     sc.render.fps = tl.get('fps', 24); sc.render.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SAMPLES', '40'))
     sc.cycles.use_denoising = True; sc.cycles.max_bounces = 8; sc.render.use_persistent_data = True
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
@@ -159,7 +159,14 @@ def timeline_at(tl):
 def camera(sc, fstop=8.):
     bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.sensor_width = 36; cam.data.clip_start = .005
     tgt = bpy.data.objects.new('target', None); sc.collection.objects.link(tgt)
-    cam.constraints.new('TRACK_TO').target = tgt; cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = fstop
+    # SHARP v1 (owner, by voice, 2026-12-27 11:39 to 11:40 AM CT, on the doorbell film): "why it's blurred ... when I see the
+    # string or anything, it's kind of blurred ... it should be high quality." The lens blur (depth of field) was ON for every
+    # film. On parts a few centimetres big it keeps one thin slice sharp and smears the rest: in the doorbell film (run
+    # 52045721424) the spring, the far end of the coil and the tone bars in front of the camera were all soft. Now it is OFF
+    # for every film, so everything in the picture is sharp. The old look is parked behind HT3D_DOF=on, not deleted.
+    dof = os.environ.get('HT3D_DOF', 'off') == 'on'
+    print('SHARP CHECK lens blur (depth of field): %s' % ('ON (HT3D_DOF=on, old look)' if dof else 'off, the whole picture is in focus'), flush=True)
+    cam.constraints.new('TRACK_TO').target = tgt; cam.data.dof.use_dof = dof; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = fstop
     return cam, tgt
 
 

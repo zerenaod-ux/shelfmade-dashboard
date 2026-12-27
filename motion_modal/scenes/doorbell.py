@@ -100,7 +100,10 @@ def update(t):
     ring(DONG, NWAVE, t, [at('dong', .16), at('loop', .66)])
     show(COIL, pop(t, at('coil', .1))); show(BTN, pop(t, at('coil', .3)))
     p = pressed(t); CAPB.location = (0, .012 + .004 * p, 0)
-    show(GL, p * (1 if t > at('coil', .1) else 0)); WIRE.hide_render = p < .05 or t < at('coil', .3)
+    # 2026-12-27 (owner, by voice, 11:39 AM CT, on this film: "a plastic thing hiding the item"): the see-through glow
+    # cylinder over the coil is never drawn any more, in any shot. The glowing wire still shows the current.
+    # Before: show(GL, p * (1 if t > at('coil', .1) else 0)).
+    show(GL, 0); WIRE.hide_render = p < .05 or t < at('coil', .3)
     show(PL, pop(t, at('fail_stick', .05)))
     PL.location = (plunger_x(t), 0, Z + wobble(t, at('fail_stick', .3), .5, .0012, 13))
     x = plunger_x(t); show(SPR, pop(t, at('spring', .2)), (1, 1, (x + .06) / .05))

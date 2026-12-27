@@ -11,6 +11,7 @@ on:
       topic: {description: 'topic (scripts/ht3d/<topic>.json)', default: 'egg_timer'}
       samples: {description: 'render samples (Modal used 40)', default: '40'}
       chunks: {description: 'parallel CPU jobs. Capped at 12 since 2026-12-19: GitHub free allows 20 jobs at once for the WHOLE account, all repos together; 18 here left 2 for every other system for 2 hours', default: '12'}
+      scale: {description: 'picture size in percent of 720x1280 (150 = 1080x1920). 2026-12-27: added to measure what full HD costs before it becomes the rule', default: '100'}
       frames: {description: 'optional: render only these frames (comma list) for a look check, no film', default: ''}
       cuts: {description: 'camera cuts per beat (1 = the old one-dolly-per-beat pacing, 3 = current)', default: ''}
       exposure: {description: 'optional, stops: brighten (+) or darken (-) every frame. Empty = the look check measures 8 frames and sets it (2026-12-22)', default: ''}
@@ -97,7 +98,7 @@ jobs:
         run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
       - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null && break; test $t = 3 && exit 1; sleep 10; done
       - name: Render eight test frames
-        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '24', DEVICE: CPU}
+        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '24', DEVICE: CPU, SCALE: '${{ inputs.scale }}'}
         run: |
           N=${{ needs.voice.outputs.n }}
           export FRAMES=$(python3 -c "n=$N; print(','.join(str(max(1, int(n * k / 8.0)) if k else 3) for k in range(8)))")
@@ -143,7 +144,7 @@ jobs:
       - name: Self-repair of a refused look (colour, brightness)
         id: repair
         if: steps.gate.outcome == 'failure' && vars.HT3D_SELF_REPAIR != 'off'
-        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', LOOK_JSON: look.json, TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '24', DEVICE: CPU}
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', LOOK_JSON: look.json, TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '24', DEVICE: CPU, SCALE: '${{ inputs.scale }}'}
         run: |
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; fi
           mkdir -p repair/before; for f in fr/*.png; do ffmpeg -y -v error -i "$f" -vf scale=640:-2 -q:v 4 "repair/before/$(basename "${f%.png}").jpg"; done
@@ -242,7 +243,7 @@ jobs:
         run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
       - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null && break; test $t = 3 && exit 1; echo "apt try $t stalled, retrying"; sleep 15; done
       - name: Render this job's frames on CPU
-        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU, HT3D_RECOLOR_JSON: '${{ needs.look.outputs.recolor }}'}   # 2026-12-26: the film renders with the SAME override the repaired look passed with (empty = none)
+        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU, SCALE: '${{ inputs.scale }}', HT3D_RECOLOR_JSON: '${{ needs.look.outputs.recolor }}'}   # 2026-12-26: the film renders with the SAME override the repaired look passed with (empty = none)
         run: |
           N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; [ "$C" -gt 12 ] && C=12; [ "$C" -lt 1 ] && C=1; I=${{ matrix.i }}   # same cap as the plan step: with the raw input a run asked for more than 12 would have skipped frames (found 2026-12-19, never hit: every run since the cap sent 12)
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; echo "pacing override: $CUTS_PER_BEAT cuts per beat"; fi

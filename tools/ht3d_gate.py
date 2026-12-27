@@ -57,6 +57,14 @@ def luma(png):
     return v[0] if v else None
 
 
+def edges(png):
+    """How crisp a frame is: the average of its edge picture (ffmpeg sobel), 0 to 255. A soft frame has weak edges."""
+    out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(png), '-vf', 'format=gray,sobel,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-'],
+                         capture_output=True, text=True).stdout
+    v = [float(l.split('=')[1]) for l in out.splitlines() if 'YAVG=' in l]
+    return v[0] if v else None
+
+
 def sat(png):
     out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(png), '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-', '-f', 'null', '-'],
                          capture_output=True, text=True).stdout
@@ -157,7 +165,12 @@ def look(frames_dir, script, log=''):
         savg = sum(sv) / len(sv); res['saturation'] = round(savg, 1)
         print('LOOK colour (average saturation, 0 to 255): %.0f, line %d%s' % (savg, SAT_LINE, '' if new_rules else ' (not enforced for this film)'))
         if new_rules and savg < SAT_LINE: print('RULE BROKEN colour: the picture is washed out, saturation %.0f is under %d' % (savg, SAT_LINE)); ok = False; res['broken'].append('colour')
-    if log:
+    # 2026-12-27 (owner: the doorbell film was blurred). Printed for every look check so a line can be set from real numbers;
+    # NOT a stop yet: no number exists for a film made with the lens blur off. Do not invent the line.
+    ev = [(f.name, edges(f)) for f in frames]; ev = [(n, v) for n, v in ev if v is not None]
+    if ev:
+        res['sharpness'] = round(sum(v for _, v in ev) / len(ev), 2)
+        print('LOOK sharpness (average edge strength, sobel, 0 to 255): ' + ', '.join('%s %.1f' % x for x in ev) + ' | average %.1f (measured, no line yet)' % res['sharpness'])
         cok, why = camera_check(log)
         print('LOOK camera:', {True: 'ok', False: 'TOO FLAT', None: 'not checked'}[cok], '|', why)
         if new_rules and cok is not True: print('RULE BROKEN camera: every film needs a clear push-in on the key part and a pull-back to the whole machine'); ok = False; res['broken'].append('camera')
