@@ -8,7 +8,12 @@ sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 studio(sc, floor=(.55, .55, .58), back=(.05, .05, .06), size=.5, power=1.)
 STEEL = brushed('steel', (.78, .78, .8), .18); ORANGE = plastic('handle', (.95, .4, .05), .3)
 CARD = mat('cardboard', (.6, .42, .24), .8, bump=.4); HOT = mat('force', (1., .2, .1), .4, emit=2.)
-box('table', (0, 0, -.005), (.8, .6, .01), mat('mat', (.12, .35, .25), .7), .002, 0)
+# 2026-12-27: the table top lay in the SAME plane as the studio floor (z=0), and two surfaces in one plane render black.
+# Look check run 52133351989: brightness 75 against 115 at +4 stops, colour saturation 9 against 12, and at +4 stops the
+# orange handles and red arrows washed out to white (the people check then read a pale blob as a finger; no hand is built
+# in this file). Now the top sits 2 mm above the floor, and the mat is a brighter teal. Before: centre z -.005, height .01,
+# colour (.12, .35, .25).
+box('table', (0, 0, .0005), (.8, .6, .003), mat('mat', (.08, .42, .52), .7), .001, 0)
 
 H = .05                                           # height the scissors float at
 ROOT = empty('scissors', (0, 0, H))
