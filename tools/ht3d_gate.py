@@ -171,6 +171,7 @@ def look(frames_dir, script, log=''):
     if ev:
         res['sharpness'] = round(sum(v for _, v in ev) / len(ev), 2)
         print('LOOK sharpness (average edge strength, sobel, 0 to 255): ' + ', '.join('%s %.1f' % x for x in ev) + ' | average %.1f (measured, no line yet)' % res['sharpness'])
+    if log:
         cok, why = camera_check(log)
         print('LOOK camera:', {True: 'ok', False: 'TOO FLAT', None: 'not checked'}[cok], '|', why)
         if new_rules and cok is not True: print('RULE BROKEN camera: every film needs a clear push-in on the key part and a pull-back to the whole machine'); ok = False; res['broken'].append('camera')
