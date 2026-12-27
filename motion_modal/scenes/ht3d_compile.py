@@ -38,8 +38,10 @@ def build_part(p, m):
 
 
 def film():
-    topic = ht3d_common.TOPIC; scene = P.load(topic); script = ht3d_common.SCRIPT
+    # setup() FIRST: it is what reads the topic and the script (ht3d_common.TOPIC is '' before it). The first Blender run
+    # (look-only 52185708419, 2026-12-27) asked for the scene file before setup() and looked for '.scene.json'.
     sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
+    topic = ht3d_common.TOPIC; scene = P.load(topic); script = ht3d_common.SCRIPT
     st = scene.get('studio', {})
     studio(sc, floor=tuple(st.get('floor', (.3, .3, .3))), back=tuple(st.get('back', (.2, .3, .5))), size=st.get('size', .6), power=st.get('power', 1.1))
     mats = {n: material(n, m) for n, m in scene['materials'].items()}
