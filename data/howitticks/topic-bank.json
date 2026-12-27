@@ -1,0 +1,165 @@
+{
+ "note": "Machines the How It Ticks writer may write a film about, in this order (systems/howitticks/stations/script/writer.py). machine = how the film names it; fact = what must be explained, written true by hand on 2026-12-27. Add rows at the end; never reuse a topic that has a file in scripts/ht3d. The fact is the brief for the writer, and its fact-check judge still checks every line.",
+ "topics": [
+  {
+   "topic": "stapler",
+   "machine": "a desk stapler",
+   "fact": "a spring-loaded pusher keeps the strip of staples pressed to the front; a thin blade drives exactly one staple down, and the grooved anvil plate bends its two legs inward"
+  },
+  {
+   "topic": "zipper",
+   "machine": "a zipper",
+   "fact": "the slider is a Y-shaped wedge channel: going up it forces each tooth's bump into the hollow of the tooth on the other side so they lock; going down the centre wedge pries them apart"
+  },
+  {
+   "topic": "padlock",
+   "machine": "a pin tumbler padlock",
+   "fact": "spring-loaded pin stacks cross the line between the plug and the body and block rotation; the right key lifts every stack so all the gaps line up at the shear line and the plug can turn"
+  },
+  {
+   "topic": "door_latch",
+   "machine": "a door latch",
+   "fact": "the latch bolt has one slanted face, so closing the door pushes it back against its spring, and one flat face, so it cannot be pushed back from the other side until the handle pulls it"
+  },
+  {
+   "topic": "nail_clipper",
+   "machine": "a nail clipper",
+   "fact": "it is a compound lever: the top lever multiplies your squeeze onto the two springy blades, and flipping the lever over the pin changes it from flat storage to working position"
+  },
+  {
+   "topic": "can_opener",
+   "machine": "a rotary can opener",
+   "fact": "a toothed feed wheel grips under the rim and drives the can round while a sharp cutting wheel is held pressed through the lid by the closed handles"
+  },
+  {
+   "topic": "pepper_grinder",
+   "machine": "a pepper grinder",
+   "fact": "peppercorns fall between a grooved cone and a grooved ring; the gap narrows downward so each corn is cracked, then ground finer, and a screw on top sets the gap"
+  },
+  {
+   "topic": "salad_spinner",
+   "machine": "a salad spinner",
+   "fact": "gears turn the basket fast, the water keeps going straight when the leaves are held back by the basket, so it flies out through the holes; a one-way clutch lets the basket keep spinning"
+  },
+  {
+   "topic": "ratchet_wrench",
+   "machine": "a ratchet wrench",
+   "fact": "a spring-loaded pawl drops into the teeth of a gear: one way the pawl's flat face jams and the socket turns, the other way its sloped face rides over the teeth with a click"
+  },
+  {
+   "topic": "bicycle_bell",
+   "machine": "a bicycle bell",
+   "fact": "the lever turns a gear that spins two loose metal discs; flung outward on their pivots they strike the inside of the dome many times a second"
+  },
+  {
+   "topic": "kitchen_scale",
+   "machine": "a spring kitchen scale",
+   "fact": "the weight stretches a spring by an amount proportional to the load (Hooke's law); a rack and a small pinion gear turn that small straight movement into a big sweep of the needle"
+  },
+  {
+   "topic": "bike_pump",
+   "machine": "a bicycle pump",
+   "fact": "a cup-shaped seal on the piston flares against the barrel on the push stroke and seals, then collapses on the pull stroke to let new air past; a check valve stops air coming back from the tyre"
+  },
+  {
+   "topic": "soap_pump",
+   "machine": "a soap dispenser pump",
+   "fact": "two small ball check valves and a spring: pressing the head shrinks the chamber and pushes soap out past the top ball, releasing lets the spring expand the chamber and suck soap up past the bottom ball"
+  },
+  {
+   "topic": "hole_punch",
+   "machine": "a hole punch",
+   "fact": "a long lever multiplies the force onto a sharp-edged steel cylinder that shears the paper against a tight round die hole; a spring lifts the cylinder back"
+  },
+  {
+   "topic": "corkscrew",
+   "machine": "a wing corkscrew",
+   "fact": "turning the screw pulls it into the cork and raises two geared arms; pushing the arms down turns their gear teeth against the rack on the shaft, lifting the cork with lever advantage"
+  },
+  {
+   "topic": "garlic_press",
+   "machine": "a garlic press",
+   "fact": "a second-class lever: the clove sits close to the hinge and your grip is far from it, so the plunger pushes many times harder and forces the garlic through small holes"
+  },
+  {
+   "topic": "pencil_sharpener",
+   "machine": "a hand-crank pencil sharpener",
+   "fact": "two helical cutter cylinders are mounted at an angle and roll around the pencil like planets around a ring gear, shaving a perfect cone"
+  },
+  {
+   "topic": "faucet",
+   "machine": "a compression tap",
+   "fact": "turning the handle drives a threaded spindle down, pressing a rubber washer onto a metal seat ring; the screw thread turns a light twist into a large closing force"
+  },
+  {
+   "topic": "drawer_slide",
+   "machine": "a ball bearing drawer slide",
+   "fact": "steel balls held in a cage roll between the fixed rail and the moving rail, so the drawer rolls instead of rubbing; the cage travels at half the drawer's speed"
+  },
+  {
+   "topic": "music_box",
+   "machine": "a wind-up music box",
+   "fact": "a spring turns a cylinder covered in pins; each pin plucks one tooth of a steel comb, long teeth sound low and short teeth high, and a spinning air brake keeps the speed steady"
+  },
+  {
+   "topic": "metronome",
+   "machine": "a wind-up metronome",
+   "fact": "an upside-down pendulum with a sliding weight: moving the weight up slows the swing, and an escapement gives the pendulum a small push from the spring on every tick"
+  },
+  {
+   "topic": "carabiner",
+   "machine": "a carabiner",
+   "fact": "the spring gate swings only inward; a load pulls along the long spine, and the gate's nose hooks into the body so the gate also carries load instead of being pulled open"
+  },
+  {
+   "topic": "tire_valve",
+   "machine": "a tyre valve",
+   "fact": "a small spring-loaded pin with a rubber seal is pushed shut by the spring and, much harder, by the tyre's own air pressure; pressing the pin unseats it and lets air through"
+  },
+  {
+   "topic": "safety_pin",
+   "machine": "a safety pin",
+   "fact": "the coil at one end is a spring that pushes the pin outward into the cap, and the cap both holds the pin under that tension and covers the point"
+  },
+  {
+   "topic": "binder_clip",
+   "machine": "a binder clip",
+   "fact": "the body is one piece of spring steel bent into a triangle; the wire handles are levers that pry the jaws open, then fold flat out of the way"
+  },
+  {
+   "topic": "adjustable_wrench",
+   "machine": "an adjustable wrench",
+   "fact": "a worm screw under your thumb meshes with a rack cut into the moving jaw; turning the worm slides the jaw, and the worm's shallow thread angle stops the jaw pushing it back"
+  },
+  {
+   "topic": "scissor_jack",
+   "machine": "a car scissor jack",
+   "fact": "a long screw pulls two corners of a diamond-shaped linkage together, which pushes the other two corners apart and lifts the car; the fine thread trades many turns for a huge force and holds by friction"
+  },
+  {
+   "topic": "ball_valve",
+   "machine": "a ball valve",
+   "fact": "a ball with a hole through it sits between two seals; a quarter turn of the handle lines the hole up with the pipe or turns it sideways to block the flow completely"
+  },
+  {
+   "topic": "float_valve",
+   "machine": "a toilet fill valve",
+   "fact": "a float rides on the water in the tank and its lever arm presses a small seal shut as the level rises; the long lever lets a light float hold back mains pressure"
+  },
+  {
+   "topic": "thermostat",
+   "machine": "a bimetal thermostat",
+   "fact": "two metals bonded in a strip expand by different amounts when warmed, so the strip bends; the bending strip opens a contact and switches the heater off, then closes it again as it cools"
+  },
+  {
+   "topic": "turnstile",
+   "machine": "a turnstile",
+   "fact": "a ratchet wheel and pawl let the arms turn only one way, and a notched cam with a spring roller makes them stop at exactly a third of a turn each time"
+  },
+  {
+   "topic": "cabinet_latch",
+   "machine": "a magnetic cabinet catch",
+   "fact": "a small magnet sits between two steel plates that guide its field to their edges; the steel strike plate on the door completes the loop, so the pull is strong only when it touches"
+  }
+ ]
+}

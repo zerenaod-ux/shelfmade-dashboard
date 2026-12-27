@@ -1,0 +1,64 @@
+name: ht-write
+# 2026-12-27 (hand-off build 2; owner: "make sure the handoff is close"): How It Ticks writes its own films.
+# systems/howitticks/stations/script/writer.py: settles the look checks of films written before, picks the next machine
+# from data/howitticks/topic-bank.json, has the free AI chain write the script and the scene description, CHECKS both
+# with code (word count, opening, ending and variety rules, a fact-check judge, the parts dry run) and sends the
+# problems back until they pass. A film that passes is committed and gets a look-only check; when that passes,
+# content-engine's delivery job puts it in the render queue. The owner approves every film on its review card.
+# At most 2 new films a day, none while 3 wait for their look check. Switch: repo variable HT_WRITER=off.
+on:
+  schedule:
+    - cron: '23 3,15 * * *'
+  workflow_dispatch:
+    inputs:
+      topic: {description: 'optional: a topic of data/howitticks/topic-bank.json to write now', default: ''}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ht-write
+  cancel-in-progress: false
+jobs:
+  write:
+    if: ${{ vars.HT_WRITER != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Write one film
+        id: w
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          AI_USAGE_FILE: ai-usage.json
+        run: python systems/howitticks/stations/script/writer.py "${{ inputs.topic }}"
+      - name: Check what was written (the same dry run the render job runs; nothing private in a public repo)
+        if: steps.w.outputs.wrote != ''
+        run: |
+          T="${{ steps.w.outputs.wrote }}"
+          python tools/ht3d_dry_run.py "$T"
+          python tools/ht3d_gate.py scan "motion_modal/scenes/$T.py"
+          if grep -nIE "@gmail\.com|/Users/|sk-[A-Za-z0-9]{20}|ghp_|github_pat_[A-Za-z0-9]|AKIA|AIza|1//0|sv2-" "scripts/ht3d/$T.json" "motion_modal/scenes/$T.scene.json"; then echo "HT WRITER BROKEN: something private-looking in the written files"; exit 1; fi
+          python -c "import json;s=json.load(open('scripts/ht3d/$T.json'));print('TITLE:', s['title']);[print(' ', b['action'], '|', b['say']) for b in s['beats']]"
+      - name: Save (the record always; the film when one was written)
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          T="${{ steps.w.outputs.wrote }}"
+          git add data/howitticks/written.json
+          [ -n "$T" ] && git add "scripts/ht3d/$T.json" "motion_modal/scenes/$T.scene.json" "motion_modal/scenes/$T.py"
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "ht-write: ${T:-record only} (written by the system)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 7; done
+      - name: Look-only check of the new film (free machines; nobody waits for it)
+        if: steps.w.outputs.wrote != ''
+        env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: gh workflow run ht3d-film-cpu.yml --ref master -f topic="${{ steps.w.outputs.wrote }}" -f look_only=yes
