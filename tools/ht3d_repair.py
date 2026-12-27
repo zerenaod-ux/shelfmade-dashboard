@@ -59,6 +59,8 @@ ACCENTS = ((.03, .17, .24), (.24, .09, .04), (.10, .07, .24), (.03, .18, .11), (
 # copper): pink again. So: a paint under MIN_TASTE is used only when no other fits, and a repainted surface has to keep
 # its distance from the PARTS in front of it (35 degrees of hue), not from the other walls (20 is enough: the doorbell
 # that passed by hand has a deep blue backplate on a teal wall, 27 degrees apart).
+# 11:27 PM CT the same day: "only when no other fits" was still too generous, see paint_for(): the calm paints get a second,
+# relaxed try before any loud one.
 PAINTS = (('teal', (.05, .40, .55), 10), ('deep blue', (.05, .17, .48), 10), ('warm wood', (.42, .23, .10), 8), ('forest green', (.06, .36, .20), 8),
           ('plum', (.34, .08, .30), 2), ('terracotta', (.55, .20, .10), 5), ('mustard', (.60, .42, .06), 3), ('violet', (.20, .14, .50), 4))
 MIN_TASTE = 5
@@ -227,14 +229,28 @@ def paint_for(old, measured, kept_hues, used_hues, accent_hue, seed, brighter=Fa
         harmony = 6. if (hue_gap(h, accent_hue) <= 45 or hue_gap(h, accent_hue) >= 150) else 0.
         ground = 6. if (is_ground and nm == 'warm wood') else 0.
         scored.append((min(contrast, 90.) / 3. + taste * 2. + harmony + ground, i, nm, c))
-    if not scored:
-        scored = [(t, i, nm, c) for i, (nm, c, t) in enumerate(PAINTS) if all(hue_gap(hue(c)[0], u) >= 25 for u in used_hues)] or [(0., 0) + PAINTS[0][:2]]
     tasteful = [s for s in scored if PAINTS[s[1]][2] >= MIN_TASTE]
-    if tasteful: scored = tasteful
+    note = ''
+    if not tasteful:
+        # No calm paint keeps its full distance. 2026-12-26 11:27 PM CT, read on a real round 2 of the roller blind (round 1's
+        # answer forced to "refused", Blender 4.2 here): the floor got plum because plum was the ONLY paint 35 degrees from the
+        # tan blind and the sky, and the picture was a magenta floor under a green wall. A loud paint that fits the numbers is
+        # worse than a calm one that sits nearer a part. So: first the calm paints with the distances relaxed (25 degrees from
+        # the other repainted surfaces, and the furthest from the parts wins), and a loud paint only when no calm one is left.
+        relaxed = []
+        for i, (nm, c, taste) in enumerate(PAINTS):
+            h, _ = hue(c)
+            if any(hue_gap(h, u) < 25 for u in used_hues): continue
+            contrast = min([hue_gap(h, k) for k in kept_hues] or [90.])
+            relaxed.append((min(contrast, 90.) / 1.5 + taste * 2. + (6. if (is_ground and nm == 'warm wood') else 0.), i, nm, c))
+        tasteful = [s for s in relaxed if PAINTS[s[1]][2] >= MIN_TASTE]
+        if tasteful: note = ' (the calm paint furthest from the parts; none kept the full 35 degrees)'
+        else: tasteful = scored or relaxed or [(0., 0) + PAINTS[0][:2]]
+    scored = tasteful
     best = max(s[0] for s in scored)
     good = sorted((s for s in scored if s[0] >= best - 6.), key=lambda s: s[1])
     _, _, nm, c = good[seed % len(good)]
-    return fit(c), nm
+    return fit(c), nm + note
 
 
 def predict(old, new, measured_luma, measured_sat):

@@ -208,6 +208,24 @@ def test_paints_contrast_with_the_parts_differ_from_each_other_and_are_stable():
     for c in (a, b): assert max(c) <= .78 and max(c) - min(c) >= .25    # a colour, not a pastel and not white
 
 
+def test_a_loud_paint_is_never_chosen_while_a_calm_one_is_left():
+    """The roller blind's floor in a real round 2 (2026-12-26, Blender 4.2 here): wall already forest green (hue 148), the
+    tan blind (32) and the glowing sky (213) keep their colour, the backdrop is violet (251). Plum was the only paint that
+    kept every distance, and the floor came out magenta. Now a calm paint is taken with the distances relaxed."""
+    loud = {n for n, _, t in H.PAINTS if t < H.MIN_TASTE}
+    assert loud == {'plum', 'mustard', 'violet'}
+    for seed in range(12):
+        c, name = H.paint_for((.40, .36, .30), None, [32., 213.], [148.], 251., seed, strong=True, is_ground=True, set_hues=[251.])
+        assert not any(name.startswith(n) for n in loud) and 'none kept the full 35 degrees' in name
+        assert H.hue_gap(H.hue(c)[0], 148.) >= 25                    # still not the colour of the wall beside it
+    # with the full distance available nothing changes: the strict choice, no note
+    assert 'none kept' not in H.paint_for((.8, .8, .8), None, [30.], [], 200., 7)[1]
+    # every calm paint is taken by another surface: only then a loud one, and it never fails
+    calm = [H.hue(c)[0] for n, c, t in H.PAINTS if t >= H.MIN_TASTE]
+    c, name = H.paint_for((.5, .5, .5), None, [], calm, 0., 3)
+    assert any(name.startswith(n) for n in loud) or name == 'teal'
+
+
 def test_a_surface_with_its_own_clear_hue_keeps_that_hue():
     c, name = H.paint_for((.12, .35, .25), None, [], [], 0., 3)
     assert name.startswith('own colour') and H.hue_gap(H.hue(c)[0], H.hue((.12, .35, .25))[0]) < 6
