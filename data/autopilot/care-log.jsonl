@@ -68,3 +68,4 @@
 {"at": "2026-12-27T13:09Z", "kind": "rerun", "workflow": "sys-doodles-status", "run": 52112221026, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-27T13:30Z", "kind": "doctor", "workflow": "sys-doodles-status", "run": 52112221026, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-27T14:51Z", "kind": "rerun", "workflow": "sys-doodles-status", "run": 52125007646, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-27T15:14Z", "kind": "doctor", "workflow": "sys-doodles-status", "run": 52125007646, "what": "failed again after the re-run: doctor started (ok)"}
