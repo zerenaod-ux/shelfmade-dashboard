@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T07:55:18Z",
+ "at": "2026-12-27T10:07:51Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -64,6 +64,22 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-27T06:40:27Z"
+  },
+  {
+   "system": "How It Ticks",
+   "what": "Watch and decide: approve or skip",
+   "title": "Why a Doorbell Says Ding and Then Dong ⚙️",
+   "card": 190,
+   "repo": "content-engine",
+   "since": "2026-12-27T09:37:40Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: sys-doodles-status",
+   "title": "Repair",
+   "card": 805,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-27T09:42:33Z"
   }
  ],
  "auto_waiting": {},
