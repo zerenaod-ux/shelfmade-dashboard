@@ -55,7 +55,9 @@ SENSOR = 36.                     # mm, on the picture's longer side (Blender's d
 EDGE = .90                       # a part counts as "inside the picture" within this share of the half picture
 MIN_WHOLE, MIN_ABOUT, MIN_LAST = 1 / 3., 1 / 4., 1 / 5.
 # whole words of a name (split at _), so 'handle' and 'armature' are fine and 'hand' and 'arm' are not
-BAD_NAMES = ('hand', 'hands', 'finger', 'fingers', 'thumb', 'person', 'people', 'human', 'face', 'arm', 'arms', 'body', 'head', 'man', 'woman', 'child', 'kid', 'palm')
+# 2026-12-27, live writer run 52190459038: 'arm', 'body' and 'head' were here and refused lever_arm, body_paint and top_arm,
+# which are machine parts. A machine has arms, a body and a head; it has no hand, finger or face.
+BAD_NAMES = ('hand', 'hands', 'finger', 'fingers', 'thumb', 'thumbs', 'person', 'people', 'human', 'face', 'man', 'woman', 'child', 'kid', 'palm')
 KINDS = ('box', 'cyl', 'ball', 'coil', 'gear', 'tube')
 DOES = ('appear', 'flash', 'slide', 'swing', 'spin', 'shake', 'stretch', 'hide')
 # camera sides tried for a shot, in this order; the first with nothing in the way wins (home side first)

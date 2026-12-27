@@ -122,7 +122,7 @@ Answer with ONE JSON object and nothing else:
 
 JUDGE_SYSTEM = """You are a strict mechanical engineer checking a short script about how an everyday machine works. List every statement that is false or misleading as physics or engineering. Simplifications that stay true are fine. A comparison or figure of speech ("like a hammer", "it bites") is NOT a false statement; judge only claims about how the machine works. Answer with ONE JSON object: {"false": ["<the statement> - <what is wrong, in a few words>", ...]}. An empty list means every statement is true."""
 
-SCENE_SYSTEM = """You describe a simple 3D model of an everyday machine as JSON, for a 45 second video. A program builds it from your description, works out every camera from your sizes, and REFUSES it when a rule is broken. You get the rules, one complete example, and the narration. Build the machine from few, clear parts (10 to 22) with true proportions, in metres, z up, the floor at z = 0, the viewer on the -y side. Keep everything within about 0.15 m. Give the parts strong, different colours (never grey on grey; the floor and back wall too). Every beat of the narration needs an entry: "about" names the part that beat talks about, and "moves" shows what the line says (a part that is added in a beat gets an "appear" move in that beat and no part appears before its beat). No people, hands or fingers. Answer with ONE JSON object in exactly the language below and nothing else.
+SCENE_SYSTEM = """You describe a simple 3D model of an everyday machine as JSON, for a 45 second video. A program builds it from your description, works out every camera from your sizes, and REFUSES it when a rule is broken. You get the rules, one complete example, and the narration. Build the machine from few, clear parts (10 to 22) with true proportions, in metres, z up, the floor at z = 0, the viewer on the -y side. Keep everything within about 0.15 m. Give the parts strong, different colours (never grey on grey; the floor and back wall too). Every beat of the narration needs an entry: "about" names the part that beat talks about, and "moves" shows what the line says (a part that is added in a beat gets an "appear" move in that beat and no part appears before its beat). No people, hands or fingers, and no part named after one. Two parts must not share the same space: when you need the same thing in two shapes (a straight staple and a bent one), place both and list each in the other's "touches", show one with "appear" and take the other away with "hide". A see-through part ("cover": true) must use a material of kind "xray". Answer with ONE JSON object in exactly the language below and nothing else.
 
 THE LANGUAGE AND WHAT IS CHECKED:
 %s
@@ -161,13 +161,15 @@ def write_script(row, ledger, ask, say=print):
 
 
 def write_scene(row, script, ask, say=print):
-    example = json.dumps(P.load('light_switch'), indent=1); last = None
+    example = json.dumps(P.load('light_switch'), indent=1); last = None; prev = None
     system = SCENE_SYSTEM % (language_text(), example)
     base = ('Machine: %s. %s\nThe narration, beat by beat (your "order" must be exactly these beat names, in this order):\n%s\nThe key part is named in beat "%s".'
             % (row['machine'], row['fact'], '\n'.join('%s: %s' % (b['action'], b['say']) for b in script['beats']), script['keywords'][0]['beat']))
     for i in range(SCENE_TRIES):
-        try: sc = ask(system, base + ('' if not last else '\nThe program refused your last scene. Fix every problem and send the whole JSON again:\n- ' + '\n- '.join(last[:14])), 'ht-writer scene %s try %d' % (row['topic'], i + 1))
+        try: sc = ask(system, base + ('' if not last else '\nThe program refused your last scene. Keep what was good, fix every problem, and send the whole JSON again:\n- ' + '\n- '.join(last[:14])
+                                      + ('' if not isinstance(prev, dict) else '\nYour last scene was:\n' + json.dumps(prev, ensure_ascii=False)[:14000])), 'ht-writer scene %s try %d' % (row['topic'], i + 1))
         except Exception as e: last = ['no usable answer (%s)' % str(e)[:120]]; say('  scene try %d: %s' % (i + 1, last[0])); continue
+        prev = sc
         try: last = P.check(sc, script, row['topic']) if isinstance(sc, dict) else ['the answer was not one JSON object']
         except Exception as e: last = ['the scene could not be read: %s. Follow the language exactly.' % str(e)[:160]]
         if not last and not 6 <= len(sc.get('parts', [])) <= 30: last = ['use 10 to 22 parts (you used %d)' % len(sc.get('parts', []))]

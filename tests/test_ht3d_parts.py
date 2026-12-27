@@ -25,6 +25,8 @@ class Parts(unittest.TestCase):
         bad['parts'].append({'name': 'left_hand', 'kind': 'ball', 'at': [0.2, 0, 0.1], 'r': 0.01, 'mat': 'red'})
         self.assertTrue(any('left_hand' in x and 'no people' in x for x in P.check(bad, script, 'light_switch')))
         self.assertFalse(any('lever_handle' in x for x in P.check(scene, script, 'light_switch')))
+        ok = copy.deepcopy(scene); ok['parts'].append({'name': 'lever_arm', 'kind': 'ball', 'at': [0.2, 0, 0.1], 'r': 0.01, 'mat': 'red'})
+        self.assertFalse(any('lever_arm' in x and 'no people' in x for x in P.check(ok, script, 'light_switch')))   # a machine has arms
 
     def test_a_part_inside_another_is_found(self):
         scene, script = film(); bad = copy.deepcopy(scene)
