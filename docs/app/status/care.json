@@ -1,12 +1,12 @@
 {
- "at": "2026-12-27T15:14Z",
+ "at": "2026-12-27T15:37Z",
  "actions": [
   {
-   "at": "2026-12-27T15:14Z",
-   "kind": "doctor",
-   "workflow": "sys-doodles-status",
-   "run": 52125007646,
-   "what": "failed again after the re-run: doctor started (ok)"
+   "at": "2026-12-27T15:37Z",
+   "kind": "refill",
+   "workflow": "yt-doodles-shorts.yml",
+   "run": null,
+   "what": "doodles: 2026-12-28 has 1 of 2; booking job started (ok)"
   }
  ],
  "plain": "1 things handled"
