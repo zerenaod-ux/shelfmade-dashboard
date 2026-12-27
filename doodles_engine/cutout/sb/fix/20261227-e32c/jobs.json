@@ -1,0 +1,140 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo squints determinedly with a confident nod, holding his ice pop away. Mia looks doubtful. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo squints determinedly with a confident nod, holding his ice pop away. Mia looks doubtful. (Last try was wrong: Leo looks angry instead of confident, and Mia looks doubtful/sad instead of holding the ice pop or matching the action context.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261227-e32c/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo squints determinedly with a confident nod, holding his ice pop away. Mia looks doubtful. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo squints determinedly with a confident nod, holding his ice pop away. Mia looks doubtful. (Last try was wrong: Leo looks angry instead of confident, and Mia looks doubtful/sad instead of holding the ice pop or matching the action context.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-e32c-1798408105/a03_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo smirks with a sly plan, looking down toward the sand. The red stain remains on his Hawaiian shirt. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo smirks with a sly plan, looking down toward the sand. The red stain remains on his Hawaiian shirt. (Last try was wrong: the red stain is on the woman's lavender dress instead of Leo's Hawaiian shirt.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261227-e32c/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo smirks with a sly plan, looking down toward the sand. The red stain remains on his Hawaiian shirt. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo smirks with a sly plan, looking down toward the sand. The red stain remains on his Hawaiian shirt. (Last try was wrong: the red stain is on the woman's lavender dress instead of Leo's Hawaiian shirt.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-e32c-1798408105/a03_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo rubs the sand over his chest with his left hand. Mia gasps with wide eyes. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo rubs the sand over his chest with his left hand. Mia gasps with wide eyes. (Last try was wrong: Leo's left hand is not rubbing sand on his chest, it is resting by his side while sand is already on his chest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261227-e32c/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo rubs the sand over his chest with his left hand. Mia gasps with wide eyes. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo rubs the sand over his chest with his left hand. Mia gasps with wide eyes. (Last try was wrong: Leo's left hand is not rubbing sand on his chest, it is resting by his side while sand is already on his chest.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-e32c-1798408105/a06_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo holds up a bottle of fizzy brown soda in his left hand with a smug grin. The sandy stain remains on his shirt. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds up a bottle of fizzy brown soda in his left hand with a smug grin. The sandy stain remains on his shirt. (Last try was wrong: the sandy stain remains on his shirt.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261227-e32c/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Leo holds up a bottle of fizzy brown soda in his left hand with a smug grin. The sandy stain remains on his shirt. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds up a bottle of fizzy brown soda in his left hand with a smug grin. The sandy stain remains on his shirt. (Last try was wrong: the sandy stain remains on his shirt.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-e32c-1798408105/a09_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Mia steps closer with a calm smile, holding her small white seashell and a tiny green leaf twig. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia steps closer with a calm smile, holding her small white seashell and a tiny green leaf twig. (Last try was wrong: Mia is holding a green leaf twig instead of the required white seashell and green leaf twig.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261227-e32c/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Mia steps closer with a calm smile, holding her small white seashell and a tiny green leaf twig. Leo keeps wearing hawaiian shirt and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia steps closer with a calm smile, holding her small white seashell and a tiny green leaf twig. (Last try was wrong: Mia is holding a green leaf twig instead of the required white seashell and green leaf twig.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-e32c-1798408105/a13_0.png"
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A melting red ice pop lies discarded inside a metal trash can.",
+   "src": "sb/fix/20261227-e32c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A brown glass bottle of fizzy soda sits upright on a wooden table.",
+   "src": "sb/fix/20261227-e32c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a14i",
+   "kind": "insert",
+   "prompt": "A small white seashell and a tiny green leaf twig rest together on a rustic wooden table.",
+   "src": "sb/fix/20261227-e32c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 945,
+   "seeds": 2
+  }
+ ]
+}
