@@ -1696,6 +1696,49 @@
    "date": "2026-12-26",
    "series": false,
    "series_name": ""
+  },
+  {
+   "id": "st-261227-e34c9",
+   "title": "Why Phone Numbers Come in Chunks \ud83d\udd22",
+   "theme": "viewer test: digit_span",
+   "part": 1,
+   "exp": "",
+   "lane": "viewer_test",
+   "opening": "viewer_test",
+   "vtest": "digit_span",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "st-261227-60661",
+   "title": "Why Returning To Your Hometown Hits So Hard \ud83c\udfe1",
+   "theme": "why your hometown hits different when you visit",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "Why Teenage Songs Hit So Hard \ud83c\udfa7",
+   "lane": "breakout",
+   "opening": "surprise",
+   "opening_changed": true,
+   "date": "2026-12-27",
+   "series": false,
+   "series_name": ""
+  },
+  {
+   "id": "st-261227-17279",
+   "title": "Why You Crave Your Childhood Comfort Food \ud83e\udd63",
+   "theme": "why you still crave your childhood comfort food",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "Why Teenage Songs Hit So Hard \ud83c\udfa7",
+   "lane": "breakout",
+   "opening": "payoff",
+   "opening_changed": true,
+   "date": "2026-12-27",
+   "series": false,
+   "series_name": ""
   }
  ]
 }

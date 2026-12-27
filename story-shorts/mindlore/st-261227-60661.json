@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261227-60661",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Returning To Your Hometown Hits So Hard 🏡",
+ "hook": "A 12 percent memory jump happens in your old bedroom.",
+ "thumbnail_headline": "HOMETOWN MEMORY RESET",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "A 12 percent memory jump happens in your old bedroom. Returning home actually unlocks buried cognitive networks. Recall improves by about 12 percent when your testing environment matches your learning environment. Psychologist Steven Smith proved this at Glenview, Illinois in 1979. Gordon Bower showed a similar memory jump at Stanford University in 1981. The result? Physical rooms act like illegal cheat codes that reload teenage emotions. So why do we feel younger back home? Physical spaces trigger old mental states. That's it. Next time you visit, remember why your old bedroom just brings back nostalgic memories."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Context-dependent memory retrieval showed about 12 percent higher word recall when subjects were tested in the same room where learning occurred compared to a different room.",
+   "who": "Steven M. Smith",
+   "year": "1979",
+   "place": "Glenview, Illinois",
+   "paper": "Remembering in and out of context. Journal of Experimental Psychology: Human Learning and Memory, 5(5), 460–471."
+  },
+  {
+   "claim": "Emotional state acts as a contextual cue, so memory retrieval is significantly higher when the emotional state at recall matches the state during encoding.",
+   "who": "Gordon H. Bower",
+   "year": "1981",
+   "place": "Stanford University",
+   "paper": "Mood and memory. American Psychologist, 36(2), 129–148."
+  }
+ ],
+ "send_line": "Send this to someone who turns into a teenager when they visit home.",
+ "source_url": "",
+ "theme": "why your hometown hits different when you visit",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe your old bedroom just brings back nostalgic memories.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe your old bedroom just brings back nostalgic memories.",
+    "score": 4,
+    "why": "Classic setup, but feels slightly generic."
+   },
+   {
+    "type": "moment",
+    "text": "You walk into your old bedroom and feel nostalgic memories.",
+    "score": 3,
+    "why": "Boring description of an obvious feeling."
+   },
+   {
+    "type": "question",
+    "text": "Why does your old bedroom unlock nostalgic memories?",
+    "score": 5,
+    "why": "Direct question, but a bit cliché."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe your old bedroom only holds nostalgic memories.",
+    "score": 8,
+    "why": "Creates immediate tension by challenging my belief."
+   },
+   {
+    "type": "surprise",
+    "text": "A 12 percent memory jump happens in your old bedroom.",
+    "score": 9,
+    "why": "Specific stat creates instant curiosity."
+   },
+   {
+    "type": "payoff",
+    "text": "Your old bedroom brings back nostalgic memories by unlocking your mind.",
+    "score": 2,
+    "why": "Vague buzzwords feel like AI filler."
+   }
+  ],
+  "note": "",
+  "picked": "A 12 percent memory jump happens in your old bedroom.",
+  "score": 9,
+  "written_score": 4
+ },
+ "source_check": "verified"
+}

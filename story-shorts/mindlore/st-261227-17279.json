@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261227-17279",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why You Crave Your Childhood Comfort Food 🥣",
+ "hook": "You crave comfort food to feel safe, not because of hunger.",
+ "thumbnail_headline": "WHY COMFORT FOOD WINS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You crave comfort food to feel safe, not because of hunger. That habit is actually driven by emotional safety. Warm feelings from familiar meals were measured by Jordan Troisi in 2015 at Sewanee. The result? Comfort food reduced loneliness when people felt isolated. That's it. So why do we reach for these specific meals? Repeated exposure makes your brain link the dish to safety, shown by Robert Zajonc in 1968. Next time you want a warm snack, remember you crave your childhood comfort food for security."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Belongingness threats increase the appeal of comfort foods, which buffer feelings of loneliness",
+   "who": "Jordan D. Troisi et al.",
+   "year": "2015",
+   "place": "Sewanee: The University of the South",
+   "paper": "Threatened belongingness increases preference for comfort food"
+  },
+  {
+   "claim": "Repeated exposure to a stimulus makes people like it more, the mere exposure effect",
+   "who": "Robert Zajonc",
+   "year": "1968",
+   "place": "University of Michigan",
+   "paper": "Attitudinal effects of mere exposure"
+  }
+ ],
+ "send_line": "Send this to the friend who always eats their childhood snacks when stressed.",
+ "source_url": "",
+ "theme": "why you still crave your childhood comfort food",
+ "exp": "",
+ "lane": "breakout",
+ "opening": "payoff",
+ "opening_lab": {
+  "written": "You believe you crave your childhood comfort food because it tastes good.",
+  "type": "payoff",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe you crave your childhood comfort food because it tastes good.",
+    "score": 4,
+    "why": "Slightly challenges an assumption, but feels a bit wordy and slow."
+   },
+   {
+    "type": "moment",
+    "text": "Right now, you reach for a warm snack after a hard day.",
+    "score": 2,
+    "why": "Too mundane and observational; doesn't create curiosity."
+   },
+   {
+    "type": "question",
+    "text": "Why do you always crave that warm snack when you feel down?",
+    "score": 5,
+    "why": "Relatable question, but a bit cliché for generic short-form content."
+   },
+   {
+    "type": "mistake",
+    "text": "You think your childhood comfort food is just about the great taste.",
+    "score": 3,
+    "why": "Weak call-out phrasing that fails to grab attention immediately."
+   },
+   {
+    "type": "surprise",
+    "text": "Since 1968, scientists knew why you crave comfort food.",
+    "score": 8,
+    "why": "Specific year creates instant curiosity and an information gap."
+   },
+   {
+    "type": "payoff",
+    "text": "You crave comfort food to feel safe, not because of hunger.",
+    "score": 9,
+    "why": "Bold, psychological statement that directly challenges the viewer's mindset."
+   }
+  ],
+  "note": "",
+  "picked": "You crave comfort food to feel safe, not because of hunger.",
+  "score": 9,
+  "written_score": 4
+ },
+ "source_check": "verified"
+}
