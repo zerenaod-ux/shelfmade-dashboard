@@ -9,13 +9,17 @@ sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 # (.3, .28, .25) and is a large part of the picture, so it is now warm wood. Not seen by eye yet: the look job is the judge.
 studio(sc, floor=(.42, .23, .10), back=(.07, .07, .08), size=.4, power=1.)
 # 2026-12-26: a painted teal wall. It was cream (.75, .72, .66), filled the frame and the look check measured colour saturation 3 against the line 12 (run 51970608345).
+# 2026-12-26 8:45 PM CT, after LOOKING at the refused frames (release ht3d-cpucheck-doorbell-lookrefused-52041393343): six of the eight
+# frames are close-ups filled by the BACKPLATE, not the wall. It was near black (.12, .12, .13), then cream by my blind guess (.95, .88, .72):
+# grey either way. It is deep blue now, so copper, gold and steel stand out. And the pale glow cylinder over the coil hid the coil in the
+# close-ups (owner rule of Dec 23: nothing see-through over the part): the glow material is now a cover that steps out (clear=True).
 # The first try put this note in the middle of the line and cut BAR off (run 52027761022: name 'BAR' is not defined). My error.
 WALL = mat('wall', (.05, .40, .55), .8, bump=.2); BAR = brushed('tone_bar', (.85, .7, .35), .18)
 COPPER = mat('copper', (.85, .42, .2), .3, 1.); STEEL = brushed('steel', (.6, .6, .63), .25)
-GLOW = mat('current', (.3, .7, 1.), .3, emit=2.5, alpha=.22); WAVE = mat('wave', (1., .85, .5), .3, emit=3., alpha=.6)
+GLOW = mat('current', (.3, .7, 1.), .3, emit=2.5, alpha=.22, clear=True); WAVE = mat('wave', (1., .85, .5), .3, emit=3., alpha=.6)
 BTNM = plastic('button', (.9, .9, .88), .3)
 box('wall', (0, .03, .1), (.5, .01, .4), WALL, .002, 0)
-box('backplate', (0, .022, .1), (.2, .006, .17), plastic('backplate', (.95, .88, .72), .4), .004, 0)
+box('backplate', (0, .022, .1), (.2, .006, .17), plastic('backplate', (.05, .17, .48), .4), .004, 0)
 
 Z = .1
 BARS = []
