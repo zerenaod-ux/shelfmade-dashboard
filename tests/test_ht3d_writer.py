@@ -88,6 +88,24 @@ class Writer(unittest.TestCase):
         failed['films'][0]['fails'] = 3
         self.assertEqual(W.pick(one, failed, '2026-12-28')[0]['topic'], 'another_new_topic')     # but not for ever: the next machine is taken
 
+    def test_beat_names_are_made_by_the_code(self):
+        s = good_script(); s['beats'][0]['action'] = 'Adding the Push-Spring now'; s['beats'][1]['action'] = 'adding_the_push_spring_again'
+        s['keywords'] = [{'beat': 'Adding the Push-Spring now', 'word': 'x'}]
+        W.tidy_names(s); names = [b['action'] for b in s['beats']]
+        self.assertEqual(len(set(names)), len(names)); self.assertTrue(all(W.re.fullmatch(r'[a-z][a-z0-9_]{1,15}', n) for n in names), names)
+        self.assertEqual(s['keywords'][0]['beat'], names[0])
+
+    def test_a_retry_shows_the_writer_its_last_answer(self):
+        prompts = []
+        def ask(system, prompt, label):
+            prompts.append(prompt)
+            if 'facts' in label: return {'false': []}
+            s = good_script()
+            if 'try 1' in label: s['beats'] = s['beats'][:3]
+            return s if 'script' in label else W.P.load('light_switch')
+        W.write_film(ROW, [], ask, say=lambda *a: None)
+        self.assertTrue(any('Your last answer was' in p and '7 to 9 beats' in p for p in prompts))
+
     def test_the_bank_is_whole(self):
         bank = json.load(open(W.BANK)); topics = [r['topic'] for r in bank['topics']]
         self.assertEqual(len(topics), len(set(topics))); self.assertGreaterEqual(len(topics), 25)

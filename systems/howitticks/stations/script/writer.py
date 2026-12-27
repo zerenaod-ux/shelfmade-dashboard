@@ -57,6 +57,23 @@ def word_limits():
 def words(script): return sum(len(str(b.get('say', '')).split()) for b in script.get('beats', []))
 
 
+def tidy_names(script):
+    """Beat names are the code's job, not the AI's (live run 52189672057 lost three tries to names like 'adding_push_spring'):
+    lower-case, letters digits and _, at most 16 characters, unique. The keyword's beat follows its beat."""
+    beats = script.get('beats')
+    if not isinstance(beats, list): return script
+    seen = set(); kw = script.get('keywords') if isinstance(script.get('keywords'), list) else []
+    for i, b in enumerate(beats):
+        if not isinstance(b, dict): continue
+        old = str(b.get('action', '')); n = re.sub(r'[^a-z0-9]+', '_', old.lower()).strip('_')[:16].strip('_') or 'beat%d' % (i + 1)
+        if not n[0].isalpha(): n = ('b_' + n)[:16]
+        while n in seen: n = (n[:13] + '_%d' % (i + 1))[:16]
+        seen.add(n); b['action'] = n
+        for k in kw:
+            if isinstance(k, dict) and k.get('beat') == old: k['beat'] = n
+    return script
+
+
 def script_problems(topic, script, ledger):
     """Every broken rule of a script, as plain sentences the writer can act on."""
     out = []; beats = script.get('beats')
@@ -95,7 +112,7 @@ Voice: plain spoken English, short sentences, present tense, said to "you". No j
 Shape (the build style): start from the simplest version of the machine, show it FAIL, add one part that fixes it, show the next failure, add the next part. Each part earns its place. 7 to 9 beats.
 Rules:
 - The FIRST line says the surprising thing about the machine at once. It never starts with Why, How, What, Did, Do, Does, Is, Are, Can, Could, Would, Ever or Have.
-- %d to %d words in all. Count them.
+- %d to %d words in all, so with 8 beats each line is 18 to 21 words. Count them. A script that is too short or too long is thrown away.
 - Every statement must be true physics and true engineering. Use the real name of the key part once ("It's called ...").
 - No people, hands, fingers or faces are shown, so never describe one doing something on screen. "You" may push or pull.
 - One plain everyday comparison at most ("like a bent ruler").
@@ -103,7 +120,7 @@ Rules:
 Answer with ONE JSON object and nothing else:
 {"title": "Why a ... (3 to 9 words)", "beats": [{"action": "short_snake_name", "say": "the line"}, ...], "keywords": [{"beat": "<beat that names the key part>", "word": "<the name, as said>"}], "description": "30 to 60 words explaining the mechanism for the video description", "ending_type": "<one type>"}"""
 
-JUDGE_SYSTEM = """You are a strict mechanical engineer checking a short script about how an everyday machine works. List every statement that is false or misleading as physics or engineering. Simplifications that stay true are fine. Answer with ONE JSON object: {"false": ["<the statement> - <what is wrong, in a few words>", ...]}. An empty list means every statement is true."""
+JUDGE_SYSTEM = """You are a strict mechanical engineer checking a short script about how an everyday machine works. List every statement that is false or misleading as physics or engineering. Simplifications that stay true are fine. A comparison or figure of speech ("like a hammer", "it bites") is NOT a false statement; judge only claims about how the machine works. Answer with ONE JSON object: {"false": ["<the statement> - <what is wrong, in a few words>", ...]}. An empty list means every statement is true."""
 
 SCENE_SYSTEM = """You describe a simple 3D model of an everyday machine as JSON, for a 45 second video. A program builds it from your description, works out every camera from your sizes, and REFUSES it when a rule is broken. You get the rules, one complete example, and the narration. Build the machine from few, clear parts (10 to 22) with true proportions, in metres, z up, the floor at z = 0, the viewer on the -y side. Keep everything within about 0.15 m. Give the parts strong, different colours (never grey on grey; the floor and back wall too). Every beat of the narration needs an entry: "about" names the part that beat talks about, and "moves" shows what the line says (a part that is added in a beat gets an "appear" move in that beat and no part appears before its beat). No people, hands or fingers. Answer with ONE JSON object in exactly the language below and nothing else.
 
@@ -119,16 +136,19 @@ def language_text():
 
 
 def write_script(row, ledger, ask, say=print):
-    lo, hi = word_limits(); last = None; idea = free_idea(ledger)
+    lo, hi = word_limits(); last = None; prev = None; idea = free_idea(ledger)
     banned = [r.get('ending_type') for r in ledger[-1:]]; keys = sorted({r.get('key') for r in ledger[-10:] if r.get('key')})
     base = ('Machine: %s. What must be explained: %s. Do not use ending_type %s. The last sentence must not start with any of: %s.'
             % (row['machine'], row['fact'], ', '.join(map(str, banned)) or '(any is fine)', '; '.join(keys) or '(none)'))
     for i in range(SCRIPT_TRIES):
-        try: s = ask(SCRIPT_SYSTEM % (lo, hi), base + ('' if not last else '\nYour last answer broke these rules. Fix every one and send the whole JSON again:\n- ' + '\n- '.join(last[:12])), 'ht-writer script %s try %d' % (row['topic'], i + 1))
+        try: s = ask(SCRIPT_SYSTEM % (lo, hi), base + ('' if not last else '\nYour last answer broke these rules. Keep what was good, fix every problem, and send the whole JSON again:\n- ' + '\n- '.join(last[:12])
+                                                    + ('' if not prev else '\nYour last answer was (%d words):\n%s' % (words(prev), json.dumps({k: prev.get(k) for k in ('title', 'beats', 'keywords', 'description', 'ending_type')}, ensure_ascii=False)))),
+                     'ht-writer script %s try %d' % (row['topic'], i + 1))
         except Exception as e: last = ['no usable answer (%s)' % str(e)[:120]]; say('  script try %d: %s' % (i + 1, last[0])); continue
         if not isinstance(s, dict): last = ['the answer was not one JSON object']; continue
         s = {'topic': row['topic'], 'title': s.get('title'), 'style': 'build', 'beats': s.get('beats'), 'keywords': s.get('keywords'), 'description': s.get('description'),
              'ending_type': s.get('ending_type'), 'visual_idea': idea}
+        s = tidy_names(s); prev = s
         last = script_problems(row['topic'], s, ledger)
         if not last:
             try: false = (ask(JUDGE_SYSTEM, 'Machine: %s.\nScript:\n%s' % (row['machine'], '\n'.join(b['say'] for b in s['beats'])), 'ht-writer facts %s try %d' % (row['topic'], i + 1)) or {}).get('false') or []

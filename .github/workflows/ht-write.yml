@@ -8,7 +8,9 @@ name: ht-write
 # At most 2 new films a day, none while 3 wait for their look check. Switch: repo variable HT_WRITER=off.
 on:
   schedule:
-    - cron: '23 3,15 * * *'
+    # 08:20 UTC is 20 minutes after the free Gemini day quota starts again (midnight Pacific). The first live runs on
+    # 2026-12-27 at 23:35 UTC found every strong model's day quota used up and wrote with the small one, which failed.
+    - cron: '20 8,16 * * *'
   workflow_dispatch:
     inputs:
       topic: {description: 'optional: a topic of data/howitticks/topic-bank.json to write now', default: ''}
