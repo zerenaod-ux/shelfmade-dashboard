@@ -4,10 +4,10 @@
   {
    "topic": "stapler",
    "machine": "a desk stapler",
-   "at": "2026-12-27T23:42:00Z",
+   "at": "2026-12-27T23:49:06Z",
    "state": "write_failed",
-   "reason": "script: \"beats\" must be a list of 7 to 9 beats",
-   "fails": 1
+   "reason": "scene: the middle of curved_wire is inside single_staple (move one, or list it in \"touches\") | the middle of crushed_staple is inside single_staple (move one, or list it in \"touches\") | the middle of curled_staple is inside single_staple (move one, or list it in \"touches\") | the middle of anvil_groove_left is inside single_staple (move one, or list it in \"touches\")",
+   "fails": 2
   }
  ]
 }
