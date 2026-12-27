@@ -129,3 +129,20 @@ A red test is fixed in the code or in the test, or parked under `tests/parked/` 
 goes in `tests/KNOWN-RED.json` with its class and its reason; the command fails when that list stops being true.
 A test must never read a live config file for the number it checks (five tests did, and went red when the config
 changed) and must never write a real file (two tests were using up real posting slots).
+
+## How It Ticks: scenes from ready parts (2026-12-27, first used by light_switch)
+
+A new film's picture can be DESCRIBED instead of hand-written: `motion_modal/scenes/<topic>.py` is three lines, and the picture
+comes from `motion_modal/scenes/<topic>.scene.json` (parts with their measures, groups that move, what each beat is about and
+what moves) plus `ht3d_parts.py` (the language, every camera worked out from the parts' sizes, the checks; plain Python, the
+language reference is its docstring) and `ht3d_compile.py` (builds it in Blender with the same kit as the hand-written scenes,
+so LOOK v2, the camera plan, clear close-ups, the gates and the self-repair are unchanged).
+Before ANY render of such a film run `python3 tools/ht3d_dry_run.py <topic>` and get 0 problems. It checks: nothing sits
+inside another part, the whole machine is in the first shot, the part a beat is about is fully inside the picture at the
+closest the camera gets, big enough at the widest, nothing solid stands in front of it, something moves in every beat, and no
+part is named like a person or a hand. `ht3d-film-cpu` runs it by itself before any machine time.
+Why (owner on the doorbell film, 2026-12-27): parts were cut by the frame, a tone bar stood between the camera and the coil,
+and the opening was an empty wall. Those came from placing each camera by feel in 48 hand-written scenes.
+Fix a picture in the scene file (places, what a beat is about, moves), never in the three-line file; when the dry run did not
+catch a fault, add the check to `ht3d_parts.check` in the same change. A new kind of part goes in `ht3d_parts.half` (its
+size) AND `ht3d_compile.build_part` (its build) from the same numbers. The 48 hand-written scenes stay as they are.

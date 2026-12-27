@@ -1,0 +1,20 @@
+{
+  "topic": "light_switch",
+  "title": "Why a Light Switch Snaps",
+  "style": "build",
+  "beats": [
+    {"action": "contacts", "say": "Flip a light switch as slowly as you like, and it still snaps. Start with two brass contacts and a metal strip across them."},
+    {"action": "fail_slow", "say": "But lift that strip slowly, and a tiny gap opens first. Electricity jumps the gap as a spark, hot enough to melt brass."},
+    {"action": "lever", "say": "So you add a lever to move the strip. Easier to push, but the strip still moves only as fast as you do."},
+    {"action": "fail_spark", "say": "Push it gently and the spark comes back. Every slow flick burns the contacts more."},
+    {"action": "spring", "say": "So you put a spring between the lever and the strip. Like a bent ruler that wants to flick straight."},
+    {"action": "center", "say": "Push the lever and the spring only squeezes tighter. Nothing moves, until the lever passes the middle. It's called over center."},
+    {"action": "snap", "say": "Past that point the spring pushes the other way, and throws the strip open faster than a blink. The spark has no time."},
+    {"action": "loop", "say": "That snap is why one switch can click on and off for decades, and its contacts never weld shut."}
+  ],
+  "keywords": [{"beat": "center", "word": "over center"}],
+  "description": "A wall switch uses an over-center spring. Pushing the lever stores energy in the spring without moving the contact strip; once the lever passes the middle, the spring's push reverses and throws the strip across at its own speed, not the speed of your finger. The fast break keeps the arc between the contacts too short to melt them.",
+  "ending_type": "consequence",
+  "visual_idea": "trace_line",
+  "note_2026_12_27": "First How It Ticks film whose picture is made from ready parts (motion_modal/scenes/light_switch.scene.json, ht3d_parts.py, ht3d_compile.py). Opens by saying the surprising thing, no question word. The scene really has the trace line: a glowing line follows the current through wire, strip and lamp in the last beat."
+}
