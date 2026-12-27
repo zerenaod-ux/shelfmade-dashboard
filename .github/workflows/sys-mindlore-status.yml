@@ -30,10 +30,28 @@ jobs:
           python systems/mindlore/cards.py . out/cards
           set +e; python systems/mindlore/status.py . out/status.json | tee out/status.txt; echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"; set -e
           cp systems/mindlore/rules.yml out/rules.yml
+      - name: Carry the last phone alert over (read before the branch is rewritten)
+        run: git fetch -q origin sys-mindlore 2>/dev/null && git show FETCH_HEAD:alerted.txt > out/alerted.txt 2>/dev/null || true
       - name: Save to the system's own branch
         run: |
           cd out && git init -q -b sys-mindlore && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A && git commit -qm "MindLore cards and status $(date -u +%FT%RZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-mindlore
+      - name: Phone alert when a rule is broken (once per break per day)
+        # 2026-12-27 (phase 1, "never lose a day"): the same alarm Doodles has had since 2026-12-20, now on every channel in
+        # this repo. Sent once per Chicago day for the same BREAK lines.
+        if: steps.st.outputs.rc != '0'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set +e
+          key="$(TZ=America/Chicago date +%F) $(grep '^  BREAK' out/status.txt | md5sum | cut -c1-8)"
+          prev=$(cat out/alerted.txt 2>/dev/null)
+          echo "$key" > out/alerted.txt
+          if [ "$prev" = "$key" ]; then echo "already alerted today for this break"; exit 0; fi
+          [ -z "$NTFY_TOPIC" ] && { echo "no NTFY_TOPIC"; exit 0; }
+          curl -s -H "Title: MindLore rule broken" -H "Tags: warning" -d "$(grep '^  BREAK' out/status.txt | head -3)" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null && echo "phone alert sent"
+          cd out && git add alerted.txt && git commit -qm "alerted $key" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sys-mindlore
+          exit 0
       - name: Red when a rule is broken
         run: test "${{ steps.st.outputs.rc }}" = "0"
