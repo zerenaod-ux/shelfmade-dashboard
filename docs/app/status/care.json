@@ -1,13 +1,20 @@
 {
- "at": "2026-12-27T11:20Z",
+ "at": "2026-12-27T11:42Z",
  "actions": [
   {
-   "at": "2026-12-27T11:21Z",
-   "kind": "stuck",
+   "at": "2026-12-27T11:42Z",
+   "kind": "rerun-stuck",
    "workflow": "doodles-storybook",
-   "run": 52062983154,
-   "what": "running 351 min, normal is at most 351: cancelled, re-run next pass (ok)"
+   "run": "52062983154",
+   "what": "re-run after the stuck cancel (ok)"
+  },
+  {
+   "at": "2026-12-27T11:42Z",
+   "kind": "rerun",
+   "workflow": "sys-doodles-status",
+   "run": 52100899788,
+   "what": "failed: re-ran its failed jobs once (ok)"
   }
  ],
- "plain": "1 things handled"
+ "plain": "2 things handled"
 }
