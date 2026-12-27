@@ -1,0 +1,400 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo in red flannel and Mia in white puffer jacket both smile warmly at the camera side-by-side, Mia holding the jam cracker and open red jar on counter, Leo giving a cheerful peace sign. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel and Mia in white puffer jacket both smile warmly at the camera side-by-side, Mia holding the jam cracker and open red jar on counter, Leo giving a cheerful peace sign. (Last try was wrong: The Christmas candle mentioned in the narrator line is missing; Leo is holding up one finger instead of a peace sign; the red jar is closed rather than open.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo in red flannel clasps his hands together near his cheek in delight gazing at the red jar, while Mia in white puffer jacket and scarf tilts her head in mild confusion, jar resting on the counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel clasps his hands together near his cheek in delight gazing at the red jar, while Mia in white puffer jacket and scarf tilts her head in mild confusion, jar resting on the counter. (Last try was wrong: The object is a jar of jam instead of a candle as mentioned in the narrator line, and Mia's expression is sad rather than confused.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a02p",
+   "kind": "variant",
+   "prompt": "Leo in red flannel clasps his hands together near his cheek in delight gazing at the red jar, while Mia in white puffer jacket and scarf tilts her head in mild confusion, jar resting on the counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel clasps his hands together near his cheek in delight gazing at the red jar, while Mia in white puffer jacket and scarf tilts her head in mild confusion, jar resting on the counter. (Last try was wrong: The object is a jar of jam instead of a candle as mentioned in the narrator line, and Mia's expression is sad rather than confused.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 783,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a01_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf leans down closer to the red jar on the wooden counter, squinting her eyes at the small label, while Leo in red flannel proudly stands tall with arms crossed, jar resting on counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf leans down closer to the red jar on the wooden counter, squinting her eyes at the small label, while Leo in red flannel proudly stands tall with arms crossed, jar resting on counter. (Last try was wrong: there is an extra person's head behind Mia, and Mia does not have a raised eyebrow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf leans down closer to the red jar on the wooden counter, squinting her eyes at the small label, while Leo in red flannel proudly stands tall with arms crossed, jar resting on counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf leans down closer to the red jar on the wooden counter, squinting her eyes at the small label, while Leo in red flannel proudly stands tall with arms crossed, jar resting on counter. (Last try was wrong: there is an extra person's head behind Mia, and Mia does not have a raised eyebrow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a01_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf points directly at a small chili pepper symbol on the jar label with a smirking grin, while Leo in red flannel waves a dismissive hand with a confident smirk, jar resting on counter. Props keep their colours: the jar is red, the same jar as before. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf points directly at a small chili pepper symbol on the jar label with a smirking grin, while Leo in red flannel waves a dismissive hand with a confident smirk, jar resting on counter. (Last try was wrong: Mia is not pointing at the chili pepper symbol on the jar, and Leo is pointing instead of waving a dismissive hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf points directly at a small chili pepper symbol on the jar label with a smirking grin, while Leo in red flannel waves a dismissive hand with a confident smirk, jar resting on counter. Props keep their colours: the jar is red, the same jar as before. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf points directly at a small chili pepper symbol on the jar label with a smirking grin, while Leo in red flannel waves a dismissive hand with a confident smirk, jar resting on counter. (Last try was wrong: Mia is not pointing at the chili pepper symbol on the jar, and Leo is pointing instead of waving a dismissive hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a01_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo in red flannel covers his eyes with one palm and turns his chin up obstinately, while Mia in white puffer jacket and scarf rolls her eyes with palms turned up, jar resting on counter. Props keep their colours: the jar is red, the same jar as before. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel covers his eyes with one palm and turns his chin up obstinately, while Mia in white puffer jacket and scarf rolls her eyes with palms turned up, jar resting on counter. (Last try was wrong: Mia is looking down at the jar instead of rolling her eyes, and the jar is missing the label mentioned in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo in red flannel covers his eyes with one palm and turns his chin up obstinately, while Mia in white puffer jacket and scarf rolls her eyes with palms turned up, jar resting on counter. Props keep their colours: the jar is red, the same jar as before. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel covers his eyes with one palm and turns his chin up obstinately, while Mia in white puffer jacket and scarf rolls her eyes with palms turned up, jar resting on counter. (Last try was wrong: Mia is looking down at the jar instead of rolling her eyes, and the jar is missing the label mentioned in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a01_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo in red flannel happily drops gold coins onto the wooden counter next to the red jar with a triumphant grin, while Mia in white puffer jacket and scarf rests her forehead in her palm, jar resting on counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel happily drops gold coins onto the wooden counter next to the red jar with a triumphant grin, while Mia in white puffer jacket and scarf rests her forehead in her palm, jar resting on counter. (Last try was wrong: Leo is dropping coins into the jar instead of onto the counter as the narrator line and description specify. Mia has both hands on her face instead of resting her forehead in her palm.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo in red flannel has unscrewed the gold lid, holding the open red jar in one hand and lid in the other with a happy mouth, while Mia steps back slightly, open red jar held in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel has unscrewed the gold lid, holding the open red jar in one hand and lid in the other with a happy mouth, while Mia steps back slightly, open red jar held in Leo's hand. (Last try was wrong: Leo has not unscrewed the lid; he is holding two closed jars instead of an open jar and a lid.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "Leo in red flannel has unscrewed the gold lid, holding the open red jar in one hand and lid in the other with a happy mouth, while Mia steps back slightly, open red jar held in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel has unscrewed the gold lid, holding the open red jar in one hand and lid in the other with a happy mouth, while Mia steps back slightly, open red jar held in Leo's hand. (Last try was wrong: Leo has not unscrewed the lid; he is holding two closed jars instead of an open jar and a lid.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a08_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo in red flannel lowers his nose right above the open red jar with eyes closed tightly, inhaling deeply, while Mia in white puffer jacket covers her nose with her scarf, open red jar held in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel lowers his nose right above the open red jar with eyes closed tightly, inhaling deeply, while Mia in white puffer jacket covers her nose with her scarf, open red jar held in Leo's hand. (Last try was wrong: the jar is on the table instead of being held in Leo's hand, and Mia covers her nose with her hands instead of her scarf.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Leo in red flannel lowers his nose right above the open red jar with eyes closed tightly, inhaling deeply, while Mia in white puffer jacket covers her nose with her scarf, open red jar held in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel lowers his nose right above the open red jar with eyes closed tightly, inhaling deeply, while Mia in white puffer jacket covers her nose with her scarf, open red jar held in Leo's hand. (Last try was wrong: the jar is on the table instead of being held in Leo's hand, and Mia covers her nose with her hands instead of her scarf.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a08_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo in red flannel recoils his head back in violent shock, eyes wide and watering, mouth agape, while Mia in white puffer jacket watches with a smirk, open red jar still in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel recoils his head back in violent shock, eyes wide and watering, mouth agape, while Mia in white puffer jacket watches with a smirk, open red jar still in Leo's hand. (Last try was wrong: the red jar is on the table instead of in Leo's hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Leo in red flannel recoils his head back in violent shock, eyes wide and watering, mouth agape, while Mia in white puffer jacket watches with a smirk, open red jar still in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel recoils his head back in violent shock, eyes wide and watering, mouth agape, while Mia in white puffer jacket watches with a smirk, open red jar still in Leo's hand. (Last try was wrong: the red jar is on the table instead of in Leo's hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a08_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo in red flannel clutches his nose with his free hand, tears welling in his squinted eyes and cheeks turning pink, open red jar held in his other hand, while Mia giggles behind her mitten. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel clutches his nose with his free hand, tears welling in his squinted eyes and cheeks turning pink, open red jar held in his other hand, while Mia giggles behind her mitten. (Last try was wrong: Leo is not holding the jar (it is on the table), the jar is closed instead of open, and Mia is not giggling behind a mitten.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Leo in red flannel clutches his nose with his free hand, tears welling in his squinted eyes and cheeks turning pink, open red jar held in his other hand, while Mia giggles behind her mitten. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel clutches his nose with his free hand, tears welling in his squinted eyes and cheeks turning pink, open red jar held in his other hand, while Mia giggles behind her mitten. (Last try was wrong: Leo is not holding the jar (it is on the table), the jar is closed instead of open, and Mia is not giggling behind a mitten.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261226-c51d-1798331361/a08_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo in red flannel coughing with a squinted red face and watery eyes, holding the open red jar, while Mia in white puffer jacket produces a small plain cracker from her pocket. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel coughing with a squinted red face and watery eyes, holding the open red jar, while Mia in white puffer jacket produces a small plain cracker from her pocket. (Last try was wrong: Leo is not holding the jar, and the jar is closed.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket holds a square cracker up near the jar with a bright mischievous grin, while Leo in red flannel blinks down at it with watery red eyes and a flustered expression, open red jar in Leo's hand. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket holds a square cracker up near the jar with a bright mischievous grin, while Leo in red flannel blinks down at it with watery red eyes and a flustered expression, open red jar in Leo's hand. (Last try was wrong: Leo is holding the cracker instead of Mia, and Mia is crying rather than laughing as the narrator line suggests.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket dips the cracker into the open red jam jar held by Leo, leaving a bright red dab of jam on the cracker, while Leo watches with dubious curiosity. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket dips the cracker into the open red jam jar held by Leo, leaving a bright red dab of jam on the cracker, while Leo watches with dubious curiosity. (Last try was wrong: Leo is dipping the cracker instead of Mia, the jar is on the table instead of being held by Leo, and there is no candle as mentioned in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo in red flannel takes a tiny bite of the red jam on the cracker held by Mia, eyes narrowed in extreme suspicion, while Mia watches with a wide excited grin, open jar set on wooden counter. Props keep their colours: the jar is red, the same jar as before. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel takes a tiny bite of the red jam on the cracker held by Mia, eyes narrowed in extreme suspicion, while Mia watches with a wide excited grin, open jar set on wooden counter. (Last try was wrong: Leo is holding the cracker himself instead of Mia holding it for him.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo in red flannel has a face turned completely tomato red with puffed cheeks and wide open eyes, while Mia in white puffer jacket points and laughs heartily, open red jar on wooden counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel has a face turned completely tomato red with puffed cheeks and wide open eyes, while Mia in white puffer jacket points and laughs heartily, open red jar on wooden counter. (Last try was wrong: the jar is closed instead of open, and Leo's cheeks are not puffed.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo in red flannel stops puffing his cheeks, his red face softening into a surprised, delighted smile with sparkling eyes, while Mia smiles warmly at him, open red jar on wooden counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel stops puffing his cheeks, his red face softening into a surprised, delighted smile with sparkling eyes, while Mia smiles warmly at him, open red jar on wooden counter. (Last try was wrong: the jar is closed instead of open, and the characters are not tasting anything to match the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo in red flannel gives a double thumbs-up with a giant happy grin and lingering red cheeks, while Mia shakes her head with a warm fond laugh, open red jar on wooden counter. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in red flannel gives a double thumbs-up with a giant happy grin and lingering red cheeks, while Mia shakes her head with a warm fond laugh, open red jar on wooden counter. (Last try was wrong: Leo is only giving a single thumbs-up instead of a double one, the red jar is closed rather than open, and there is no candle as mentioned in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket holds the open red jar and a fresh jam-covered cracker, taking a happy bite, while Leo in red flannel grins broadly beside her with lingering red cheeks. Leo keeps wearing red flannel shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket holds the open red jar and a fresh jam-covered cracker, taking a happy bite, while Leo in red flannel grins broadly beside her with lingering red cheeks. (Last try was wrong: Mia is not holding the jar, and the jar is closed rather than open.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261226-c51d/master_0.png"
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A vibrant red scented candle in a matching red jar sits on a wooden retail counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A glass jar of red jam with a small chili pepper symbol on its label sits on a kitchen counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A closed glass jar with a red lid sits on a wooden counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a06i",
+   "kind": "insert",
+   "prompt": "Bright gold coins sit scattered on the wooden counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 937,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "An open red jar with a gold lid sits on a rustic wooden table.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "An open red jar sits on a wooden table.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "An open bright red glass jar of chili sitting on a wooden kitchen table.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "An open red jar sits on a wooden table.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "An open red jar sits on a wooden table.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a16i",
+   "kind": "insert",
+   "prompt": "A tiny red dab of jam sits on a plain cracker.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 947,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A bright red glass jar of thick jam sits on a rustic wooden counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A bright red candle sits inside an open glass jar on a wooden counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a20i",
+   "kind": "insert",
+   "prompt": "An open red jam jar sits on a rustic wooden kitchen counter.",
+   "src": "sb/fix/20261226-c51d/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 951,
+   "seeds": 2
+  }
+ ]
+}
