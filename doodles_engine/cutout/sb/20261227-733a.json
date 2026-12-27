@@ -1,0 +1,248 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A festive pet shop aisle filled with shelves of colorful bowls and grooming brushes. Leo, wearing a grey hoodie and cap, and Mia, in a red hoodie, stand side by side. Mia holds a bright yellow squeaky toy with a red holiday ribbon. The lighting is warm and decorated with small white fairy lights on the shelves. Leo (left: a young adult man in his twenties, curly dark hair, wearing grey hoodie and cap) and Mia (right: a young adult woman in her twenties, short dark bob, wearing red hoodie), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 114,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia holds the yellow squeaky toy close to her chest with a happy smile. Leo looks at the toy with narrow, determined eyes. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo reaches one hand out toward the toy while biting his lip. Mia pulls the toy slightly away, looking suspicious. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo points high and to the left with an excited expression. Mia keeps her eyes on the toy, completely unimpressed. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo lowers his hand with a flat frown. Mia remains focused on the toy in her hands, ignoring Leo's pointing. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia turns her back slightly to Leo, still holding the toy. Leo taps his chin, thinking hard. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo holds a small, elastic green ribbon featuring three shiny red bells. Mia is still facing away with the toy. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo holds the ribbon between his hands, stretching it out. He is positioned behind Mia\u2019s red hood. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo has a mischievous grin, holding the stretched ribbon inches away from the peak of Mia\u2019s red hood. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo is leaning his whole body forward on his tiptoes, ribbon held wide. Mia is still holding the toy. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Mia is now bent low to the ground looking at a shelf, still holding the toy. Leo is leaning into empty space. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo is frozen in his leaning pose, hands still stretching the green ribbon over nothing. Mia is out of frame. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo\u2019s eyes are wide with panic as he wobbles forward. The ribbon is still stretched tight in his hands. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo\u2019s hands are empty and open. The green ribbon is caught against his forehead. His mouth is a small 'o' shape. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "The green ribbon is wrapped tightly around the base of Leo's grey cap. Leo is cross-eyed, looking at his own forehead. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo stands stiffly with the three red bells resting on the brim of his cap. Mia is still out of frame. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia is standing next to Leo again, holding the yellow toy. She looks at Leo with a confused, raised eyebrow. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo has his cheeks puffed out and his eyes squeezed shut, trying not to move. The bells stay still on his cap. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo has his head tilted back with a scrunchy, pre-sneeze face. Mia watches him, looking amused. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo\u2019s head is forward as if he just sneezed. The bells on his cap are tilted to the side. Mia is grinning. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia is turned fully toward Leo, still holding her yellow toy. Leo looks down at the floor, blushing red. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Mia points at Leo\u2019s bell-covered cap while laughing. Leo has his hands over his face, but the bells are still visible. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Mia walks away with the toy, looking over her shoulder. Leo takes one step, causing the bells on his cap to shake. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Leo stands alone in the aisle with the bell-ribbon on his cap, looking grumpy but festive. Mia is gone. Leo keeps wearing grey hoodie and cap and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  }
+ ]
+}
