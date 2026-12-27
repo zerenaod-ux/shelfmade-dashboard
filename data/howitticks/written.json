@@ -4,10 +4,10 @@
   {
    "topic": "stapler",
    "machine": "a desk stapler",
-   "at": "2026-12-27T23:49:06Z",
+   "at": "2026-12-27T23:54:39Z",
    "state": "write_failed",
-   "reason": "scene: the middle of curved_wire is inside single_staple (move one, or list it in \"touches\") | the middle of crushed_staple is inside single_staple (move one, or list it in \"touches\") | the middle of curled_staple is inside single_staple (move one, or list it in \"touches\") | the middle of anvil_groove_left is inside single_staple (move one, or list it in \"touches\")",
-   "fails": 2
+   "reason": "script: a strict engineer says this is false, rewrite it true: The descending wire strikes the solid flat steel and buckles uselessly against the paper. - The wire does not buckle uselessly; it successfully penetrates the paper before hitting the anvil.",
+   "fails": 3
   }
  ]
 }
