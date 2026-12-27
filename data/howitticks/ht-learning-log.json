@@ -158,5 +158,74 @@
   },
   "changes": [],
   "hint": "Titles that start with \"How\" got 1.78x the 7-day views of titles that start with \"Why\" (10 vs 14 videos, medium confidence). length under 45 s got 4.09x the 7-day views of length 45 to 60 s (8 vs 16 videos, medium confidence)"
+ },
+ {
+  "at": "2026-12-27T07:06+00:00",
+  "videos": 54,
+  "metric": {
+   "pattern": "views now (videos 2+ days old; exact 48 h / 7 day views build up from daily snapshots)",
+   "opener": "views at 7 days",
+   "look": "views at 7 days",
+   "length": "views at 7 days"
+  },
+  "changes": [
+   {
+    "at": "2026-12-27T07:06+00:00",
+    "rule": "opener",
+    "now": {
+     "prefer": "Why",
+     "demote": "How",
+     "ratio": 1.87,
+     "n": {
+      "Why": 20,
+      "How": 21
+     },
+     "median": {
+      "Why": 312,
+      "How": 167
+     },
+     "confidence": "medium",
+     "metric": "7-day views"
+    },
+    "was": {
+     "prefer": "How",
+     "demote": "Why",
+     "ratio": 1.78,
+     "n": {
+      "How": 10,
+      "Why": 14
+     },
+     "median": {
+      "How": 670,
+      "Why": 377
+     },
+     "confidence": "medium",
+     "metric": "7-day views"
+    },
+    "why": "Why median 312 views (n=20) vs How 167 (n=21), 1.87x"
+   },
+   {
+    "at": "2026-12-27T07:06+00:00",
+    "rule": "look",
+    "now": {
+     "prefer": "2D",
+     "demote": "3D",
+     "ratio": 2.67,
+     "n": {
+      "2D": 24,
+      "3D": 16
+     },
+     "median": {
+      "2D": 334,
+      "3D": 125
+     },
+     "confidence": "medium",
+     "metric": "7-day views"
+    },
+    "was": null,
+    "why": "2D median 334 views (n=24) vs 3D 125 (n=16), 2.67x"
+   }
+  ],
+  "hint": "Titles that start with \"Why\" got 1.87x the 7-day views of titles that start with \"How\" (20 vs 21 videos, medium confidence). length under 45 s got 601.5x the 7-day views of length over 60 s (10 vs 3 videos, low confidence). The 2D look got 2.67x the 7-day views of the realistic shiny 3D look (24 vs 16 videos, medium confidence)"
  }
 ]
