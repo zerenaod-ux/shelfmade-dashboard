@@ -14,12 +14,13 @@ except Exception:
 
 def report(cards, rules, now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
-    per_day = {}; waiting = 0; problems = []
+    per_day = {}; waiting = 0; held = 0; problems = []
     for c in cards.values():
         problems += c['problems']
         y = c['publish'].get('youtube')
         if not y: continue
         if y['state'] == 'waiting': waiting += 1
+        if y['state'] == 'held': held += 1
         if y.get('slot') and y['state'] in ('booked', 'public'):
             d = datetime.datetime.fromisoformat(y['slot'].replace('Z', '+00:00')).astimezone(CT)
             per_day.setdefault(d.date().isoformat(), []).append(d.strftime('%H:%M') + ' ' + c['title'][:40])
@@ -32,14 +33,15 @@ def report(cards, rules, now=None):
         if n < need: broken.append('%s has %d YouTube posts, the rule is %d a day' % (d, n, need))
     last = max([d for d in per_day] or ['none'])
     out = {'system': 'doodles', 'read_at': now.strftime('%Y-%m-%dT%H:%MZ'), 'days': lines, 'booked_through': last,
-           'approved_waiting_for_a_slot': waiting, 'rule_breaks': broken, 'ok': not broken}
+           'approved_waiting_for_a_slot': waiting, 'held_as_a_repeat': held, 'rule_breaks': broken, 'ok': not broken}
     return out
 
 
 def main(root='.', out_json=None):
     cards = C.build(root); rep = report(cards, R.load())
     print('DOODLES', 'OK' if rep['ok'] else 'RULE BROKEN'); [print(' ', l) for l in rep['days']]
-    print('  booked through', rep['booked_through'], '| approved and waiting for a slot:', rep['approved_waiting_for_a_slot'])
+    print('  booked through', rep['booked_through'], '| approved and waiting for a slot:', rep['approved_waiting_for_a_slot'],
+          '| held as a repeat (booked later by itself):', rep['held_as_a_repeat'])
     for b in rep['rule_breaks']: print('  BREAK:', b)
     if out_json: Path(out_json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')
     return rep

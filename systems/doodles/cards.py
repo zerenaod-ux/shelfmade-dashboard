@@ -44,6 +44,12 @@ def build(root, now=None):
             # and the status job sent a false "Doodles rule broken" phone alert at 09:54 UTC Dec 23.
             if k.split('@')[0] == it['id'] and not (a and a.get('video') and a.get('video') != k.split('@')[-1]):
                 p['state'] = 'parked'; p['why'] = v.get('why')
+        # 2026-12-27 (phase 1): a video the repeat guard holds (same topic as a recent one; tools/yt_direct.py writes
+        # held_repeat) is NOT on its way to a slot. It was counted as 'waiting', so the stock keeper thought the empty
+        # Dec 28 9 PM CT slot was covered by gh725 ("Why He Checked His Pocket Again", held: same topic as gh724, 4.4 days
+        # apart) and asked for one build fewer. Now it is state 'held'; it turns to 'waiting' by itself when the guard lets go.
+        if p['state'] == 'waiting' and it['id'] in (api.get('held_repeat') or {}):
+            p['state'] = 'held'; p['why'] = (api['held_repeat'][it['id']] or {}).get('why')
         c['publish'][plat] = p
     # LEARN (road plan 1b point 3, 2026-12-20): the YouTube numbers go ON the card, so Ideas and Script can read results
     # from one place. Metric, named: avgPercent = YouTube "average percentage viewed", views, engagedPct; read from
