@@ -363,6 +363,17 @@
     "distance": 18,
     "note": "frame at 1.3 s"
    }
+  },
+  "gh810-ml-youtube": {
+   "video": "meNI8jbkUx0",
+   "due": "2027-01-10T23:00:00.000Z",
+   "title": "Why Returning To Your Hometown Hits So Hard \ud83c\udfe1",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "c0c595f0076f783e",
+    "distance": 14,
+    "note": "frame at 21.4 s"
+   }
   }
  },
  "parked": {
@@ -460,13 +471,13 @@
  "held_repeat": {
   "gh629-ml-youtube": {
    "title": "Why Old Smells Bring Back Childhood \ud83d\udd6f\ufe0f",
-   "why": "same topic as gh528-ml-youtube \"Why Old Scents Unlock Deep Memories \ud83c\udf38\" (2026-12-13, 28.0 days apart, like 0.43)",
-   "checked": "2026-12-27T01:33Z"
+   "why": "same topic as gh528-ml-youtube \"Why Old Scents Unlock Deep Memories \ud83c\udf38\" (2026-12-13, 28.8 days apart, like 0.43)",
+   "checked": "2026-12-27T23:21Z"
   },
   "gh683-ml-youtube": {
    "title": "Why Lunch Triggers Sudden Fatigue \ud83d\ude34",
-   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 18.0 days apart, like 0.60)",
-   "checked": "2026-12-27T01:33Z"
+   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 18.8 days apart, like 0.60)",
+   "checked": "2026-12-27T23:21Z"
   }
  }
 }
