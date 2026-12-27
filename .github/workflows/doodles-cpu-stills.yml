@@ -38,7 +38,10 @@ jobs:
           case "$TAG" in doodles-cpustills-*) ;; *) echo "bad tag"; exit 1;; esac
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "Doodles second machine: pictures of $JOBS ($ROLE)" --notes "Pictures drawn by the second machine (free runners). Not a video, never posts."
           pip install --quiet pillow numpy
-          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch && pip install --quiet spandrel || echo "enlarger not installed; plain Lanczos will be used"
+          # 2026-12-27: torch AND torchvision from the same processor-only index. With torch alone, spandrel pulled a torchvision that did not
+          # match it, and every picture of farm runs 52062898403 to 52120099720 said "ENLARGER not usable (operator torchvision::nms does not exist)".
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchvision && pip install --quiet spandrel || echo "enlarger not installed; plain Lanczos will be used"
+          python -c "import torch, torchvision, spandrel; from torchvision.ops import nms; print('ENLARGER READY torch', torch.__version__, 'torchvision', torchvision.__version__)" || echo "ENLARGER NOT READY: plain Lanczos will be used"
           python systems/doodles/stations/build/storybook/cpu_stills.py "$JOBS" out "$ROLE" --part roots --tag "$TAG"
   shards:
     needs: roots
@@ -59,7 +62,10 @@ jobs:
           case "$JOBS$TAG$ROLE" in *[!A-Za-z0-9_./-]*) echo "bad input"; exit 1;; esac
           case "$TAG" in doodles-cpustills-*) ;; *) echo "bad tag"; exit 1;; esac
           pip install --quiet pillow numpy
-          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch && pip install --quiet spandrel || echo "enlarger not installed; plain Lanczos will be used"
+          # 2026-12-27: torch AND torchvision from the same processor-only index. With torch alone, spandrel pulled a torchvision that did not
+          # match it, and every picture of farm runs 52062898403 to 52120099720 said "ENLARGER not usable (operator torchvision::nms does not exist)".
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchvision && pip install --quiet spandrel || echo "enlarger not installed; plain Lanczos will be used"
+          python -c "import torch, torchvision, spandrel; from torchvision.ops import nms; print('ENLARGER READY torch', torch.__version__, 'torchvision', torchvision.__version__)" || echo "ENLARGER NOT READY: plain Lanczos will be used"
           python systems/doodles/stations/build/storybook/cpu_stills.py "$JOBS" out "$ROLE" --part "${{ matrix.shard }}/6" --tag "$TAG"
   done:
     needs: [roots, shards]
