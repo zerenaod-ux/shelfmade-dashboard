@@ -1,0 +1,35 @@
+name: doodles-image-probe
+# 2026-12-26: MEASURE ONLY. Can the free Gemini keys this lane already has draw a Doodles still by EDITING a reference
+# picture (the way Kaggle's model does)? Lists the image models each key may use, draws the master and one acting
+# still of an already released story, and puts the pictures and a result table on a prerelease
+# doodles-imageprobe-<run>. Never posts, never opens a review card, touches no story. By hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: 'jobs file under doodles_engine/cutout/sb/ (without .json)', default: '20261225-f2c6'}
+      still: {description: 'which acting still to draw from the master', default: 'a05'}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet pillow
+      - name: Draw
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GH_TOKEN: ${{ github.token }}
+          STORY: ${{ inputs.story }}
+          STILL: ${{ inputs.still }}
+        run: |
+          case "$STORY$STILL" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+          python systems/doodles/stations/build/storybook/gemini_stills.py probe "sb/$STORY.json" out "$STILL" || true
+          [ -f out/gemini-probe.txt ] || echo "no result" > out/gemini-probe.txt
+          gh release create "doodles-imageprobe-${{ github.run_id }}" out/* --prerelease --title "Doodles image probe ${{ github.run_id }}" --notes "Measurement only. Not a video, never posts."
