@@ -76,6 +76,20 @@ def known_titles(seen):
     return t
 
 
+def stills_machine_lines(d):
+    """2026-12-26, Doodles. The build's pack says which machine drew the pictures (STILLS_MACHINE.txt: Kaggle's free
+    graphics card, or the second machine, the runner's CPU, when Kaggle gave no card in time). -> (hold, card lines).
+    hold = the pack carries SECOND_MACHINE_REVIEW.txt (systems/doodles/rules.yml stills_second_machine_review: owner):
+    the card gets checks-warn, so autopilot never approves it and the owner looks at the pictures first."""
+    d = Path(d); lines = []
+    if (d / 'STILLS_MACHINE.txt').is_file():
+        lines.append('INFO pictures drawn by: ' + (d / 'STILLS_MACHINE.txt').read_text(errors='ignore').strip()[:200])
+    hold = (d / 'SECOND_MACHINE_REVIEW.txt').is_file()
+    if hold:
+        lines.append('NO  pictures drawn by the second machine (the runner CPU, used when Kaggle gives no graphics card in time). It is new: look at the pictures before approving.')
+    return hold, lines
+
+
 def qc(video, title, text, full=False, seen_titles=(), mouth=()):
     """Automatic quality checks shown in the Issue (advice only: a human still approves). Returns (ok, [lines])."""
     out = []
@@ -286,6 +300,9 @@ def main():
                     okq = False; ql.append('NO  Bella fallback, needs a re-voice in Andrew (the Microsoft voice failed during the build). It will not be booked in Bella.')
                 if (d / 'SOURCES_UNVERIFIED.txt').is_file():   # 2026-12-20 MindLore source valve: never auto-approved
                     okq = False; ql.append('NO  sources not verified: a claim could not be matched to a real paper. Read the facts before approving.')
+                _hold, _ml = stills_machine_lines(d)   # 2026-12-26 Doodles: which machine drew the pictures; second-machine videos wait for the owner
+                ql.extend(_ml)
+                if _hold: okq = False
                 url = cloud_upload(video, brand)
                 data = {'book': z.stem, 'tag': tag, 'title': title, 'text': text, 'url': url, 'brand': brand}
                 if (d / 'STYLE.txt').is_file(): data['style'] = (d / 'STYLE.txt').read_text().strip()[:20]   # CREATIVE_FIRST (2026-12-14)

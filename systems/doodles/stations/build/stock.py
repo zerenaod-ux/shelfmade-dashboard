@@ -7,7 +7,8 @@ job red. Metric: number of BOOKED YouTube posts per Chicago day, read from the c
 Rule (systems/doodles/rules.yml): keep stock_days_target days booked at posts_per_day. Counted as already on the way:
 approved videos waiting for a slot, open review cards, builds running or queued, builds finished in the last 90 minutes.
 Never more than builds_per_day_max builds in one UTC day, and no extra build when the builder has used more than
-gpu_hours_7d_max hours of run time in 7 days (the same measure selfcheck.py uses for the free Kaggle GPU).
+gpu_hours_7d_max Kaggle GPU hours this week (since 2026-12-26 Kaggle's own counter; before, the build job's run time,
+which read 73 h on Dec 26 when Kaggle said 5.5 h and stopped every build).
 
 Usage: python stock.py [repo_root]   env: OPEN_CARDS, ACTIVE_BUILDS, RECENT_DONE, BUILDS_TODAY, HOURS_7D
 Prints the reasoning and a last line BUILD=1 or BUILD=0."""
@@ -47,7 +48,8 @@ def decide(cards, rules, now, open_cards=0, active=0, recent_done=0, builds_toda
     if build and builds_today >= int(rules.get('builds_per_day_max', 5)):
         build = False; why += ' | NOT building: %d builds today is the day limit' % builds_today
     if build and hours_7d > float(rules.get('gpu_hours_7d_max', 24)):
-        build = False; why += ' | NOT building: %.1f h of builder time in 7 days is over the limit' % hours_7d
+        # 2026-12-26: hours_7d is Kaggle's own weekly GPU counter now (sys-doodles-status.yml), not the build job's run time
+        build = False; why += ' | NOT building: %.1f Kaggle GPU hours used this week is over the limit' % hours_7d
     return build, lines, why
 
 

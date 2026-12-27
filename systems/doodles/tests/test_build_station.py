@@ -17,7 +17,9 @@ def test_same_commands_as_before():
     assert B.command('write', ['work']) == [py, E + '/daily.py', 'write', 'work']
     assert B.command('pack', ['work', 'work/final.mp4']) == [py, E + '/daily.py', 'pack', 'work', 'work/final.mp4']
     assert B.command('render', ['work/story.json', 'stills', 'work/final.mp4']) == [py, E + '/make.py', 'work/story.json', 'stills', 'work/final.mp4']
-    assert B.command('stills', ['sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']) == ['bash', E + '/kaggle_stills.sh', 'sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']
+    # 2026-12-26: 'stills' is the machine chooser (Kaggle first, then the runner's CPU); the old Kaggle-only command is kept as 'stills_old'
+    assert B.command('stills', ['sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']) == [py, E + '/stills_machine.py', 'sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']
+    assert B.command('stills_old', ['sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']) == ['bash', E + '/kaggle_stills.sh', 'sb/x.json', 'stills', 'minddoodles/doodles-storybook', '90']
     assert B.command('fix', ['work', 'stills', 'x', '90']) == ['bash', E + '/picture_fix.sh', 'work', 'stills', 'x', '90']
 
 

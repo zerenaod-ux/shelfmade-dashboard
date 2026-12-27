@@ -14,9 +14,15 @@ on:
     - cron: '17 14 * * *'   # 8:17 AM CT, the day's second story
   workflow_dispatch:
     inputs:
-      queue_min: {description: 'give up if Kaggle queues longer than (minutes)', default: '90'}
+      queue_min: {description: 'only for machine=old: give up if Kaggle queues longer than (minutes). The live wait limit is stills_kaggle_wait_min in systems/doodles/rules.yml', default: '90'}
       test: {description: '1 = test only: the story is not used up, release doodles-sbtest-<id>, no review card, nothing posts', default: '0'}
       engine: {description: 'own lane: empty = the live engine (systems/doodles/stations/build/storybook since 2026-12-20), old = the parked doodles_engine/storybook', default: ''}
+      # 2026-12-26: which machine draws the stills. Empty = Kaggle's free graphics card first; if it gives no card within
+      # stills_kaggle_wait_min (systems/doodles/rules.yml, 30), the SAME run has them drawn on the second machine (free
+      # runners side by side, workflow doodles-cpu-stills, the same picture model). cpu = second machine only (the
+      # forced test). kaggle = Kaggle only. old = the parked
+      # behaviour before 2026-12-26 (kaggle_stills.sh, waits queue_min, leaves the session on Kaggle when it gives up).
+      machine: {description: 'stills machine: empty = Kaggle first then the second machine, cpu = second machine only, kaggle = Kaggle only, old = parked old path', default: ''}
       hold: {description: 'HOLD BEAT (systems/doodles/stations/build/hold.py): 1 = on, 0 = off, empty = systems/doodles/rules.yml hold_beat (run_parity)', default: ''}
 permissions:
   contents: write
@@ -48,9 +54,17 @@ jobs:
     needs: once
     if: needs.once.outputs.go == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    # 2026-12-26: 240 -> 350 (GitHub's own limit is 360). A build that has to switch to the second machine draws on
+    # processors, which takes hours, not 28 minutes. Worst case by the limits in rules.yml: Kaggle wait 30 + farm 200 +
+    # check 10 + remake 60 + render 15 = 315. Run 52019587735 (Kaggle only, slow queue) was cut off at 240.
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      actions: write   # 2026-12-26: starts (and, at the time limit, stops) the second machine's workflow doodles-cpu-stills
     env:
       DOODLES_ENGINE: ${{ inputs.engine }}   # own lane step 2 test; empty = the live engine (systems/doodles/stations/build/build.py)
+      DOODLES_STILLS_MACHINE: ${{ inputs.machine }}       # 2026-12-26, see the machine input above
+      DOODLES_MACHINE_FILE: ${{ github.workspace }}/work/STILLS_MACHINE.txt   # which machine drew; goes on the card and the release
     steps:
       # 2026-12-20: without ref, a run that WAITED in the queue checks out master as it was when it was asked for. Run
       # 50645706129 waited 92 minutes, so storybook-history.json was old, the push hit a merge conflict, the story file
@@ -88,10 +102,11 @@ jobs:
           git commit -qm "doodles storybook: story $SB_ID"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
           sleep 20
-      - name: Stills on Kaggle (free GPU)
+      - name: Stills (Kaggle's free GPU first, then the second machine)
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           QMIN: ${{ inputs.queue_min || '90' }}
+          GH_TOKEN: ${{ github.token }}   # 2026-12-26: starts the second machine (doodles-cpu-stills) and fetches its pictures from a release
         run: python systems/doodles/stations/build/build.py stills "sb/$SB_ID.json" stills minddoodles/doodles-storybook "$QMIN"
       - name: Picture check (2026-12-16; remake only stills that do not show their line)
         env:
@@ -132,6 +147,10 @@ jobs:
           # 2026-12-22: the picture check's own count goes into rule-check.txt and the job summary, so a review starts
           # from it (run 51018620872: 7 of 24 lines showed a reused picture, 3 of them in the ending, and nothing said
           # so outside the log). REPORT ONLY: it does not stop the card; the reviewer scores the video.
+          # 2026-12-26: which machine drew the pictures (Kaggle, or the second machine when Kaggle gave no card in time)
+          M="$(python systems/doodles/stations/build/storybook/stills_machine.py summary "$DOODLES_MACHINE_FILE")"
+          echo "INFO | pictures drawn by | $M" | tee -a work/rule-check.txt
+          echo "INFO | pictures drawn by | $M" >> "$GITHUB_STEP_SUMMARY"
           P=$(grep '^PICTURES:' work/pics.log 2>/dev/null | tail -1)
           if [ -n "$P" ]; then
             if echo "$P" | grep -q 'ENDING reused'; then T=WARN; else T=INFO; fi
@@ -144,8 +163,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd stills && zip -q ../stills.zip *.png && cd ..
-          if [ "${{ inputs.test }}" = "1" ]; then gh release create "doodles-sbtest-$SB_ID" work/final.mp4 work/story.json stills.zip work/pics.json --prerelease --title "Doodles storybook TEST $SB_ID" --notes "Test only, never posts."; exit 0; fi
-          gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip work/rule-check.txt --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"
+          [ -f "$DOODLES_MACHINE_FILE" ] || echo "not recorded" > "$DOODLES_MACHINE_FILE"; touch work/pics.log; [ -f work/pics.json ] || echo "{}" > work/pics.json
+          if [ "${{ inputs.test }}" = "1" ]; then gh release create "doodles-sbtest-$SB_ID" work/final.mp4 work/story.json stills.zip work/pics.json work/rule-check.txt work/STILLS_MACHINE.txt work/pics.log --prerelease --title "Doodles storybook TEST $SB_ID" --notes "Test only, never posts."; exit 0; fi
+          gh release create "doodles-sb-$SB_ID" work/sb-$SB_ID.zip work/story.json stills.zip work/rule-check.txt work/STILLS_MACHINE.txt work/pics.log --title "Doodles storybook $SB_ID" --notes "$(head -1 work/pack/POST_THIS.txt)"
   # 2026-12-20 8:20 AM CT: the stock keeper (in sys-doodles-status) is meant to run right after every build, so it can
   # start the next one. That was wired as a workflow_run trigger, and it did NOT fire: build 50627655015 ended 14:15 UTC
   # and no status run followed. Cause: these builds are started by kick.py or the stock keeper with the workflow token,

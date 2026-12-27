@@ -13,7 +13,33 @@ title_words_max: 8
 booked_ahead_days_min: 1        # status warns when tomorrow has fewer YouTube posts than posts_per_day
 stock_days_target: 3            # 2026-12-20: stations/build/stock.py starts one more build while fewer than 3 days are booked
 builds_per_day_max: 5           # stock builds stop here (UTC day), so a fault cannot run the builder all day
-gpu_hours_7d_max: 24            # builder run time in 7 days (hours); the free Kaggle GPU allows about 30 a week
+gpu_hours_7d_max: 24            # Kaggle GPU hours used this week (Kaggle's own counter); the free Kaggle GPU allows 30 a week
+# 2026-12-26: what that limit counts. It counted the build job's whole run time (waiting in Kaggle's queue and for the
+# picture checker included). On Dec 26 that read 73 hours while Kaggle's own counter said 5.5 of 30 hours used, so the
+# stock keeper refused every build ("over the limit") on the day stock ran low. It now counts Kaggle's own weekly GPU
+# hours (kaggle quota); the old run-time number is still printed beside it. The limit itself (24) is unchanged.
+
+# STILLS: WHICH MACHINE DRAWS (2026-12-26, stations/build/storybook/stills_machine.py). Kaggle's free graphics card
+# first; when it gives no card inside the wait limit, the same run has the pictures drawn on the second machine (free
+# runners' processors, the same picture model). 30 minutes: one whole normal Kaggle stills step is 28 minutes
+# (2026-12-25, two builds) and the normal queue wait is under 2; on 2026-12-26 every wait that passed 30 minutes went
+# on to 55 minutes or more.
+stills_kaggle_wait_min: 30
+stills_kaggle_remake_budget_min: 30 # a remake on Kaggle stops drawing after 30 minutes and keeps what it has (about 25 pictures: one try for every line first). Run 52019587735's remake drew 72 minutes and never ended.
+stills_second_machine: farm         # farm = free runners side by side (cpu_farm.py + doodles-cpu-stills.yml); cpu = one runner alone (parked: too slow); off = Kaggle only. The whole old path: DOODLES_STILLS_MACHINE=old
+stills_kaggle_reserve_hours: 1.0    # weekly GPU hours never spent on a first drawing, so a remake always has room
+stills_second_machine_review: owner # owner = a video with second-machine pictures waits for the owner (never auto-approved); auto = like any other. New machine, so owner until its pictures are proven.
+# The second machine's numbers. MEASURED 2026-12-26 11:10 PM CT (doodles-cpu-probe run 52056084292): one picture at
+# 544 x 960 on one free runner = 1,609 seconds (26.8 minutes), peak memory 6.8 GB. Full size was not practical, so the
+# pictures are drawn at half size and enlarged to 1088 x 1920 (esrgan = Real-ESRGAN x2; lanczos = plain resize).
+stills_cpu_scale: 0.5               # 0.5 = drawn at 544 x 960 (1.0 = the 1088 x 1920 Kaggle draws)
+stills_cpu_upscale: esrgan
+stills_cpu_shards: 6                # runners side by side; the matrix in doodles-cpu-stills.yml must say the same. 20 free jobs at once, a How It Ticks film uses 12, the build 1
+stills_cpu_budget_min: 200          # the build waits this long for the stills of one story (expected about 160: master 35, then 4 pictures a runner)
+stills_cpu_remake_budget_min: 60    # the build waits this long for remakes (expected about 40: one picture a runner)
+stills_cpu_shard_budget_min: 150    # one runner stops starting new pictures after this
+stills_cpu_remake_shard_budget_min: 40   # remake: one picture a runner (a second would not fit)
+stills_cpu_picture_timeout_min: 50
 review: owner_approves_in_app_before_booking
 never: pause_posting, delete_video_or_version
 first_viewer_min_score: 7       # idea A3. REPORT ONLY until the scores are compared with real stayed-to-watch numbers

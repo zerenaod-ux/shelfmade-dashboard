@@ -26,5 +26,11 @@ git config user.name 'doodles-bot'; git config user.email 'bot@users.noreply.git
 git add -f $F && git commit -qm "doodles storybook: remake stills for $ID (picture check)"
 for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 6; done
 sleep 20
-if bash systems/doodles/stations/build/storybook/kaggle_stills.sh "sb/fix/$ID/jobs.json" "$W/fix" minddoodles/doodles-storybook "$QMIN"; then :; else echo "remake run failed; mismatched stills fall back"; mkdir -p "$W/fix"; fi
+# 2026-12-26: remakes go through the machine chooser too (stills_machine.py). When the second machine drew this story's
+# stills, the remakes are drawn there as well: Kaggle is not asked a second time in the same run, and all pictures of
+# one video come from one machine. Before: kaggle_stills.sh with its own 90 minute wait (run 52019587735 waited 55
+# minutes here, drew for 72 more and was cut off by the job's time limit).
+MF="${DOODLES_MACHINE_FILE:-$W/STILLS_MACHINE.txt}"
+if [ -z "$DOODLES_STILLS_MACHINE" ] && grep -q '^stills: second machine' "$MF" 2>/dev/null; then export DOODLES_STILLS_MACHINE=cpu; fi
+if DOODLES_STILLS_ROLE=remake DOODLES_MACHINE_FILE="$MF" python systems/doodles/stations/build/storybook/stills_machine.py "sb/fix/$ID/jobs.json" "$W/fix" minddoodles/doodles-storybook "$QMIN"; then :; else echo "remake run failed; mismatched stills fall back"; mkdir -p "$W/fix"; fi
 python systems/doodles/stations/build/storybook/picture_check.py pick "$W/story.json" "$ST" "$W/pics.json" "$W/fix" | tee -a "$W/pics.log"

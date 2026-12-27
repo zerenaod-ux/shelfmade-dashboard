@@ -9,7 +9,15 @@ What is different, and why it can never be pixel-identical: the model runs from 
 stable-diffusion.cpp on a processor, not in half-float diffusers on a graphics card, so the same seed gives a different
 picture of the same thing. Every picture still goes through the same picture check as Kaggle's.
 
-Called by stills_machine.py:  draw(jobs_file_content, out_dir, role) -> (ok, detail)
+MEASURED 2026-12-26 11:10 PM CT (doodles-cpu-probe run 52056084292, free public runner, 4 threads): ONE picture at
+544 x 960 takes 1,609 s (26.8 minutes), peak memory 6.8 GB. A story has 21 pictures, so one runner would need 9.4 hours.
+So the second machine is a FARM: the workflow doodles-cpu-stills draws the master on one runner, then the other pictures
+on stills_cpu_shards runners side by side (cpu_farm.py starts it and waits for it). Pictures are drawn at
+stills_cpu_scale (0.5 = 544 x 960, the only size that was measured as practical) and enlarged to the size Kaggle draws
+(1088 x 1920) with a free picture enlarger (Real-ESRGAN x2), or plain Lanczos when that is not there.
+
+Called by stills_machine.py (rules.yml stills_second_machine: cpu, parked):  draw(jobs_file_content, out_dir, role) -> (ok, detail)
+By the farm's runners:  python cpu_stills.py <jobs path> <out dir> <stills|remake> --part roots|<i>/<n>|done --tag <release>
 By hand:  python cpu_stills.py <jobs path under doodles_engine/cutout/> <out dir> [stills|remake]
 
 Free: the runner is a public repo's runner; the model files come from Hugging Face (no account, no key)."""
@@ -38,7 +46,8 @@ MULTIPLE = 16        # picture sides the model accepts
 
 def settings():
     """Numbers from systems/doodles/rules.yml, with the same numbers as defaults."""
-    d = {'stills_cpu_scale': 1.0, 'stills_cpu_budget_min': 200, 'stills_cpu_remake_budget_min': 60, 'stills_cpu_picture_timeout_min': 40}
+    d = {'stills_cpu_scale': 0.5, 'stills_cpu_budget_min': 200, 'stills_cpu_remake_budget_min': 60, 'stills_cpu_picture_timeout_min': 50,
+         'stills_cpu_upscale': 'esrgan', 'stills_cpu_shards': 6, 'stills_cpu_shard_budget_min': 150, 'stills_cpu_remake_shard_budget_min': 40}
     try:
         sys.path.insert(0, str(HERE.parents[2]))
         import rules as R
@@ -70,6 +79,33 @@ def plan(jobs, role):
         return [(j, s) for j in jobs for s in range(max(1, int(j.get('seeds', 1))))]
     top = max([max(1, int(j.get('seeds', 1))) for j in jobs] or [0])
     return [(j, s) for s in range(top) for j in jobs if s < max(1, int(j.get('seeds', 1)))]
+
+
+def roots(jobs):
+    """Names of the jobs other jobs are drawn FROM (their src_out, e.g. 'master_0' -> job 'master'). These must exist
+    before anything else can be drawn, so the farm draws them first, on one runner."""
+    need = {str(j['src_out']) for j in jobs if j.get('src_out')}
+    return [j['name'] for j in jobs if any(('%s_%d' % (j['name'], s)) in need for s in range(max(1, int(j.get('seeds', 1)))))]
+
+
+def part_plan(jobs, role, part, shards=None):
+    """The pictures ONE runner of the farm draws: [(job, seed index)].
+    'roots'  -> every picture of the root jobs (the master).
+    'i/n'    -> every n-th picture of the rest, starting at the i-th, in plan order. For a remake the plan is in rounds,
+                so the first n pictures (one per runner) are the first tries of n different failed lines.
+    None     -> everything (one runner draws all, the parked single-runner way)."""
+    order = plan(jobs, role)
+    if part is None: return order
+    r = set(roots(jobs))
+    if part == 'roots': return [(j, s) for j, s in order if j['name'] in r]
+    i, n = [int(x) for x in str(part).split('/')]
+    if not (0 <= i < n): raise SystemExit('bad part %r' % part)
+    return [(j, s) for j, s in order if j['name'] not in r][i::n]
+
+
+def wanted_names(jobs):
+    """Every picture file a jobs file asks for."""
+    return ['%s_%d.png' % (j['name'], s) for j in jobs for s in range(max(1, int(j.get('seeds', 1))))]
 
 
 def source_of(job, out_dir):
@@ -127,7 +163,12 @@ def engine(home):
     """The stable-diffusion.cpp program: from our own release if this kind of processor has built it before (seconds),
     else built from the pinned source (about a quarter of an hour) and put on that release for the next time."""
     sd = home / 'sd-cli'
-    works = lambda: sd.is_file() and sh([str(sd), '--help'], timeout=60).returncode == 0
+    def works():
+        """Does the program start on THIS processor? (A build from another kind of processor can die with an illegal instruction.)"""
+        if not sd.is_file(): return False
+        try: r = sh([str(sd), '--help'], timeout=60)
+        except Exception: return False
+        return r.returncode in (0, 1) and '--diffusion-model' in ((r.stdout or '') + (r.stderr or ''))
     if works(): return sd
     tag = engine_tag(cpu_flags()); t = time.time()
     if shutil.which('gh') and os.environ.get('GH_TOKEN'):
@@ -171,26 +212,78 @@ def model_files(home):
     return m
 
 
+# The free picture enlarger: Real-ESRGAN x2 (BSD licence), 67 MB, from its makers' own release. (address, smallest size)
+ESRGAN = ('https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth', 60_000_000)
+_ESRGAN = {}
+
+
+def esrgan_x2(im, home):
+    """The picture at twice its size, drawn by Real-ESRGAN x2 on the processor. Raises when torch, spandrel or the model
+    file is not there; enlarge() then uses Lanczos."""
+    import numpy as np, torch
+    from PIL import Image
+    if 'model' not in _ESRGAN:
+        from spandrel import ModelLoader
+        f = Path(home) / 'models' / 'esrgan_x2.pth'; f.parent.mkdir(parents=True, exist_ok=True)
+        if not (f.is_file() and f.stat().st_size >= ESRGAN[1]):
+            r = sh(['curl', '-sSL', '--fail', '--retry', '4', '--retry-delay', '5', '-o', str(f), ESRGAN[0]], timeout=600)
+            if r.returncode != 0 or not f.is_file() or f.stat().st_size < ESRGAN[1]: raise RuntimeError('enlarger model did not arrive')
+        m = ModelLoader().load_from_file(str(f)); m.eval()
+        if int(getattr(m, 'scale', 0)) != 2: raise RuntimeError('enlarger model is not x2')
+        _ESRGAN['model'] = m
+    x = torch.from_numpy(np.asarray(im.convert('RGB'), dtype=np.float32) / 255.0).permute(2, 0, 1).unsqueeze(0)
+    with torch.no_grad(): y = _ESRGAN['model'](x)
+    y = (y.squeeze(0).permute(1, 2, 0).clamp(0, 1).numpy() * 255.0 + 0.5).astype('uint8')
+    return Image.fromarray(y)
+
+
+def enlarge(im, w, h, how, home, _x2=None):
+    """-> (the picture at exactly w x h, how it got there: 'same size' | 'esrgan' | 'lanczos').
+    A picture drawn smaller than Kaggle draws is enlarged; the enlarger failing never loses the picture."""
+    from PIL import Image
+    if im.size == (w, h): return im, 'same size'
+    if str(how).strip().lower() == 'esrgan':
+        try:
+            t = time.time(); up = (_x2 or esrgan_x2)(im, home)
+            if up.size[0] < im.size[0] * 2 or up.size[1] < im.size[1] * 2: raise RuntimeError('enlarger gave %dx%d' % up.size)
+            print('enlarged %dx%d -> %dx%d with Real-ESRGAN in %d s' % (im.size + up.size + (time.time() - t,)), flush=True)
+            return (up if up.size == (w, h) else up.resize((w, h), Image.LANCZOS)), 'esrgan'
+        except Exception as e:
+            print('ENLARGER not usable (%s); plain Lanczos used for this picture' % str(e)[:160], flush=True)
+    return im.resize((w, h), Image.LANCZOS), 'lanczos'
+
+
 def fetch(url, home):
     f = home / 'src' / (hashlib.sha1(url.encode()).hexdigest()[:10] + '_' + os.path.basename(url)); f.parent.mkdir(parents=True, exist_ok=True)
     if not f.is_file(): urllib.request.urlretrieve(url, f)
     return str(f)
 
 
-def draw(J, out, role='stills', _engine=engine, _models=model_files, _run=None, _now=time.time, _settings=None):
-    """Draw the jobs of one jobs file into out. -> (ok, detail). Never raises: a failure is a reason, in words."""
+def draw(J, out, role='stills', _engine=engine, _models=model_files, _run=None, _now=time.time, _settings=None, part=None, on_made=None, _x2=None):
+    """Draw the jobs of one jobs file into out. -> (ok, detail). Never raises: a failure is a reason, in words.
+    part = 'roots' or 'i/n': only this runner's share (the farm); on_made(path) is called after every picture (the farm
+    puts it on the release at once, so a runner that is cut off keeps what it drew)."""
     from PIL import Image
     S = _settings or settings()
     home = Path(os.environ.get('DOODLES_CPU_HOME') or (Path.home() / '.cache' / 'doodles-cpu')); home.mkdir(parents=True, exist_ok=True)
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     t0 = _now()
+    order = part_plan(J['jobs'], role, part)
+    if part is not None:
+        # a runner with nothing it can draw (no share, or its source pictures were never made) does not set anything up
+        can = [(j, s) for j, s in order if not (out / ('%s_%d.png' % (j['name'], s))).is_file()
+               and (source_of(j, out)[0] == 'url' or Path(source_of(j, out)[1]).is_file())]
+        if not can:
+            print('SECOND MACHINE part %s: nothing to draw (%d pictures in this share)' % (part, len(order)), flush=True)
+            return (not order), '0 of %d pictures' % len(order)
     try:
         sd = _engine(home); models = _models(home)
     except Exception as e:
         return False, 'the picture program could not be set up: %s' % str(e)[:300]
-    budget_s = 60 * float(S['stills_cpu_remake_budget_min' if role == 'remake' else 'stills_cpu_budget_min'])
+    if part is None: budget_s = 60 * float(S['stills_cpu_remake_budget_min' if role == 'remake' else 'stills_cpu_budget_min'])
+    else: budget_s = 60 * float(S.get('stills_cpu_remake_shard_budget_min', 40) if role == 'remake' else S.get('stills_cpu_shard_budget_min', 150))
     per_max_s = 60 * float(S['stills_cpu_picture_timeout_min'])
-    order = plan(J['jobs'], role); wanted = len(order); made = 0; times = []; t_draw = _now()
+    wanted = len(order); made = 0; times = []; t_draw = _now(); hows = set()
     threads = os.cpu_count() or 4
     print('SECOND MACHINE: %d pictures to draw (%s), scale %.2f, %d threads, budget %d min (set-up took %d s)' % (
         wanted, role, float(S['stills_cpu_scale']), threads, budget_s // 60, t_draw - t0), flush=True)
@@ -214,21 +307,70 @@ def draw(J, out, role='stills', _engine=engine, _models=model_files, _run=None, 
             r = run(command(sd, models, ref, J['prefix'][job['kind']] + job['prompt'], dw, dh, seed_of(job, s), tmp, threads), per_max_s)
             if r.returncode != 0 or not tmp.is_file():
                 print('FAILED', name, 'exit', r.returncode, ((r.stderr or '') + (r.stdout or ''))[-300:].replace('\n', ' | '), flush=True); continue
-            im = Image.open(tmp).convert('RGB')
-            if im.size != (w, h): im = im.resize((w, h), Image.LANCZOS)
+            im, how = enlarge(Image.open(tmp).convert('RGB'), w, h, S.get('stills_cpu_upscale', 'lanczos'), home, _x2)
+            if how != 'same size': hows.add(how)
             im.save(target); made += 1; times.append(_now() - t)
-            print('made', name, '%d s' % times[-1], '(drawn at %dx%d)' % (dw, dh), flush=True)
+            print('made', name, '%d s' % times[-1], '(drawn at %dx%d%s)' % (dw, dh, '' if how == 'same size' else ', enlarged with ' + how), flush=True)
+            if on_made:
+                try: on_made(target)
+                except Exception as e: print('picture not put on the release:', str(e)[:160], flush=True)
         except subprocess.TimeoutExpired:
             print('FAILED', name, 'took longer than %d min' % (per_max_s // 60), flush=True)
         except Exception as e:
             print('FAILED', name, str(e)[:200], flush=True)
-    ok, detail = verdict(role, wanted, made, (out / 'master_0.png').is_file() or role == 'remake')
+    if part is None: ok, detail = verdict(role, wanted, made, (out / 'master_0.png').is_file() or role == 'remake')
+    else: ok, detail = (made == wanted or (role == 'remake' and made > 0)), '%d of %d pictures' % (made, wanted)
     if times: detail += ', %.1f min a picture, %d min in all' % (sum(times) / len(times) / 60, (_now() - t0) // 60)
+    if hows: detail += ', drawn at %d percent size and enlarged (%s)' % (round(100 * float(S['stills_cpu_scale'])), ' and '.join(sorted(hows)))
     print('SECOND MACHINE %s: %s' % ('DREW' if ok else 'COULD NOT DRAW', detail), flush=True)
     return ok, detail
 
 
+# ---------------------------------------------------------------- one runner of the farm (doodles-cpu-stills.yml)
+
+
+def done_text(jobs, names_on_release, part_lines):
+    """DONE.txt: what the farm drew. The first line is read by cpu_farm.py; the rest is for people."""
+    want = wanted_names(jobs); have = [n for n in want if n in set(names_on_release)]
+    head = 'DONE %d of %d pictures' % (len(have), len(want))
+    missing = [n for n in want if n not in set(names_on_release)]
+    return '\n'.join([head] + (['missing: ' + ' '.join(missing)] if missing else []) + [l for l in part_lines if l.strip()]) + '\n'
+
+
+def farm_part(jobs_path, out, role, part, tag, _gh=None, _draw=None):
+    """What one runner does. roots / i/n: fetch the pictures already on the release, draw this share, put every
+    picture on the release as it is made, then one line about this share. done: write DONE.txt. -> exit code."""
+    gh = _gh or (lambda *a, timeout=600: sh(['gh'] + list(a), timeout=timeout))
+    J = json.loads((CUTOUT / jobs_path).read_text()); out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    if part == 'done':
+        r = gh('release', 'view', tag, '-R', REPO, '--json', 'assets', '--jq', '.assets[].name')
+        names = (r.stdout or '').split()
+        lines = []
+        for n in sorted(x for x in names if x.startswith('part-') and x.endswith('.txt')):
+            gh('release', 'download', tag, '-R', REPO, '-p', n, '-D', str(out), '--clobber')
+            if (out / n).is_file(): lines.append((out / n).read_text().strip())
+        (out / 'DONE.txt').write_text(done_text(J['jobs'], names, lines)); print((out / 'DONE.txt').read_text(), flush=True)
+        r = gh('release', 'upload', tag, str(out / 'DONE.txt'), '-R', REPO, '--clobber')
+        return 0 if r.returncode == 0 else 1
+    if part != 'roots':      # the pictures the others are drawn from (the master)
+        for n in roots(J['jobs']):
+            gh('release', 'download', tag, '-R', REPO, '-p', n + '_*.png', '-D', str(out), '--clobber')
+    up = lambda f: gh('release', 'upload', tag, str(f), '-R', REPO, '--clobber')
+    t = time.time()
+    ok, detail = (_draw or draw)(J, out, role, part=part, on_made=up)
+    label = 'part-%s.txt' % str(part).replace('/', '-of-')
+    (out / label).write_text('part %s: %s%s (%d min on this runner)\n' % (part, '' if ok else 'NOT COMPLETE, ', detail, (time.time() - t) // 60))
+    up(out / label)
+    return 0 if ok else 1
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 3: raise SystemExit(__doc__)
-    ok, why = draw(json.loads((CUTOUT / sys.argv[1]).read_text()), sys.argv[2], (sys.argv[3:] or ['stills'])[0])
+    a = sys.argv[1:]
+    opt = lambda k: (a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None)
+    if len(a) < 2: raise SystemExit(__doc__)
+    role = a[2] if len(a) > 2 and not a[2].startswith('--') else 'stills'
+    if opt('--part'):
+        if not opt('--tag'): raise SystemExit('--part needs --tag')
+        sys.exit(farm_part(a[0], a[1], role, opt('--part'), opt('--tag')))
+    ok, why = draw(json.loads((CUTOUT / a[0]).read_text()), a[1], role)
     sys.exit(0 if ok else 1)

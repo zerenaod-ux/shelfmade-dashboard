@@ -6,7 +6,7 @@ unchanged. The next move (see doodles/HANDBOOK.md "Own lane: move plan") copies 
 systems/doodles/stations/build/storybook and only ENGINE below changes; the job does not change again.
 
   python build.py write <work>                       story + stills jobs (daily.py write)
-  python build.py stills <jobs> <out> <kernel> <qmin> stills on Kaggle (kaggle_stills.sh)
+  python build.py stills <jobs> <out> <kernel> <qmin> stills: Kaggle first, then the runner's CPU (stills_machine.py)
   python build.py fix <work> <stills> <id> <qmin>    remake stills that do not show their line (picture_fix.sh)
   python build.py render <story.json> <stills> <out.mp4>
   python build.py pack <work> <video>
@@ -24,7 +24,10 @@ ENGINE = ENGINES.get(os.environ.get('DOODLES_ENGINE', ''), ENGINES['lane'])   # 
 
 STEPS = {   # name: (how to run, engine file, number of arguments)
     'write':  ('python', 'daily.py', 1),
-    'stills': ('bash', 'kaggle_stills.sh', 4),
+    # 2026-12-26: stills go through the machine chooser (Kaggle first, the runner's CPU second, same run). The old
+    # Kaggle-only script is parked, not deleted: 'stills_old', or DOODLES_STILLS_MACHINE=old.
+    'stills': ('python', 'stills_machine.py', 4),
+    'stills_old': ('bash', 'kaggle_stills.sh', 4),
     'fix':    ('bash', 'picture_fix.sh', 4),
     'render': ('python', 'make.py', 3),
     'pack':   ('python', 'daily.py', 2),

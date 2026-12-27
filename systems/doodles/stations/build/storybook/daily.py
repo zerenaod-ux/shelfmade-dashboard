@@ -14,7 +14,7 @@ Steps (doodles-storybook.yml runs them on a free GitHub runner):
   pack   -> a release doodles-sb-<id> with final.mp4, POST_THIS.txt and STYLE.txt=creative, so review_publish.py opens the
             normal Doodles review card. Naod approves in the app; the publisher posts to YouTube, Instagram and TikTok.
 usage: python daily.py write OUT_DIR   |   python daily.py check OUT_DIR STILLS_DIR   |   python daily.py pack OUT_DIR VIDEO"""
-import datetime, hashlib, json, random, re, sys
+import datetime, hashlib, json, os, random, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -441,6 +441,15 @@ def pack(out, video):
     shutil.copy(video, d / 'final.mp4')
     (d / 'POST_THIS.txt').write_text(title + '\n\n' + s.get('caption', '').strip() + '\n')
     (d / 'STYLE.txt').write_text('creative')
+    # 2026-12-26: which machine drew the pictures goes on the review card (stills_machine.py writes the record). A video
+    # with pictures from the second machine (the runner's CPU) is not auto-approved while rules.yml says
+    # stills_second_machine_review: owner; review_publish.py reads SECOND_MACHINE_REVIEW.txt like VOICE_FALLBACK.txt.
+    rec = Path(os.environ.get('DOODLES_MACHINE_FILE') or Path(out) / 'STILLS_MACHINE.txt')
+    if rec.is_file():
+        import stills_machine as _sm
+        (d / 'STILLS_MACHINE.txt').write_text(_sm.summary(rec.read_text()) + '\n')
+        if _sm.owner_must_look(rec.read_text(), _sm.rules().get('stills_second_machine_review')):
+            (d / 'SECOND_MACHINE_REVIEW.txt').write_text('pictures drawn by the second machine\n')
     z = Path(out) / ('sb-%s.zip' % s['id'])
     with zipfile.ZipFile(z, 'w') as f:
         for p in d.iterdir(): f.write(p, p.name)

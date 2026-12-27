@@ -43,6 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           R: ${{ github.repository }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}   # 2026-12-26: read-only, for Kaggle's own GPU hour counter
         run: |
           set +e
           runs=$(gh api "repos/$R/actions/workflows/doodles-storybook.yml/runs?per_page=60")
@@ -51,7 +52,29 @@ jobs:
           # and the stock keeper then builds again; without counting failures a fault could rebuild all day.
           export BUILDS_TODAY=$(echo "$runs" | jq --arg d "$(date -u +%F)" '[.workflow_runs[]|select(.created_at[0:10]==$d and .conclusion!="cancelled")]|length')
           export RECENT_DONE=$(echo "$runs" | jq --arg t "$(date -u -d '90 minutes ago' +%FT%TZ)" '[.workflow_runs[]|select(.conclusion=="success" and .updated_at>$t)]|length')
-          export HOURS_7D=$(echo "$runs" | jq --arg t "$(date -u -d '7 days ago' +%FT%TZ)" '[.workflow_runs[]|select(.status=="completed" and .created_at>$t)|((.updated_at|fromdate)-(.created_at|fromdate))]|add/3600')
+          export RUN_HOURS_7D=$(echo "$runs" | jq --arg t "$(date -u -d '7 days ago' +%FT%TZ)" '[.workflow_runs[]|select(.status=="completed" and .created_at>$t)|((.updated_at|fromdate)-(.created_at|fromdate))]|add/3600')
+          # 2026-12-26: the hours limit (rules.yml gpu_hours_7d_max, 24) is there to protect Kaggle's free weekly GPU
+          # allowance (30 h), but it counted this build job's whole RUN time, queue waits and picture-check waits included.
+          # On Dec 26 that read 73 h while Kaggle's own counter said 5.5 h used, and the stock keeper refused every build
+          # ("over the limit") while Dec 28 had no video. Now the limit reads Kaggle's own counter. The run-time number is
+          # kept above and printed for information. If Kaggle's counter cannot be read, the hours limit does not stop a
+          # build: the build itself reads the allowance before it uses Kaggle and draws on the second machine when it is low.
+          pip install --quiet kaggle >/dev/null 2>&1
+          KH=$(python systems/doodles/stations/build/storybook/stills_machine.py quota 2>/dev/null | tail -1)
+          if echo "$KH" | grep -Eq '^[0-9]+(\.[0-9]+)?$'; then export HOURS_7D=$KH; echo "HOURS: Kaggle GPU hours used this week $KH (the limit counts this) | build job run time in 7 days ${RUN_HOURS_7D} h (information only)" | tee out/stock-hours.txt
+          else export HOURS_7D=0; echo "HOURS: Kaggle's GPU counter could not be read, hours limit not applied | build job run time in 7 days ${RUN_HOURS_7D} h (information only)" | tee out/stock-hours.txt; fi
+          # 2026-12-26: a failed build must be visible with no person looking. When the newest finished build failed,
+          # one line with the word BROKEN goes into status.txt (stations/build/build_health.py); the daily check's
+          # status page (studio-private tools/status_now.py) turns such a line into a flag. On Dec 26 ten builds failed
+          # and this page said DOODLES OK all day.
+          echo "$runs" > out/build-runs.json
+          FAILED_ID=$(python systems/doodles/stations/build/build_health.py last-failed < out/build-runs.json)
+          if [ -n "$FAILED_ID" ]; then
+            gh api "repos/$R/actions/runs/$FAILED_ID/jobs" > out/build-jobs.json 2>/dev/null || echo '{}' > out/build-jobs.json
+            python systems/doodles/stations/build/build_health.py line out/build-runs.json out/build-jobs.json | tee -a out/build-health.txt >> out/status.txt
+            cat out/build-health.txt
+          fi
+          rm -f out/build-runs.json out/build-jobs.json
           export OPEN_CARDS=$(gh api "repos/$R/issues?state=open&labels=review&per_page=100" | jq '[.[]|select(.title|test("DOODLES"))]|length')
           python systems/doodles/stations/build/stock.py . | tee out/stock.txt
           if grep -q '^BUILD=1' out/stock.txt; then

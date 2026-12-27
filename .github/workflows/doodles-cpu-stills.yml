@@ -1,0 +1,80 @@
+name: doodles-cpu-stills
+run-name: doodles-cpu-stills ${{ inputs.tag }}
+# 2026-12-26: THE SECOND MACHINE FOR THE DOODLES STILLS. Started by the Doodles build itself (doodles-storybook, through
+# systems/doodles/stations/build/storybook/cpu_farm.py) when Kaggle gives no free graphics card inside the wait limit,
+# or when the build is started with machine=cpu. Never by a timer.
+# Free public runners draw the SAME jobs file with the SAME picture model as Kaggle (FLUX.2 klein 4B, 4 steps, same
+# prompts, seeds and reference pictures; cpu_stills.py). One picture takes 26.8 minutes on one runner (measured
+# 2026-12-26, doodles-cpu-probe run 52056084292), so the master is drawn first on one runner and the rest side by side
+# on 6 (systems/doodles/rules.yml stills_cpu_shards; the matrix below must hold the same number, a test checks it).
+# 6: the account has 20 free jobs at once, a How It Ticks film uses 12, the build itself 1.
+# Every picture goes on the release <tag> as soon as it is made; DONE.txt goes there when every runner has ended.
+# Never posts, never opens a review card, touches no story.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: {description: 'jobs file under doodles_engine/cutout/ (for example sb/20261226-ab12.json); must be on master', required: true}
+      tag: {description: 'release the pictures go on (for example doodles-cpustills-sb-20261226-ab12-stills-123)', required: true}
+      role: {description: 'stills (every picture needed) or remake (one try per failed line first)', default: 'stills'}
+permissions:
+  contents: write
+env:
+  JOBS: ${{ inputs.jobs }}
+  TAG: ${{ inputs.tag }}
+  ROLE: ${{ inputs.role }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  roots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: The pictures the others are drawn from (the master)
+        run: |
+          case "$JOBS$TAG$ROLE" in *[!A-Za-z0-9_./-]*) echo "bad input"; exit 1;; esac
+          case "$TAG" in doodles-cpustills-*) ;; *) echo "bad tag"; exit 1;; esac
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "Doodles second machine: pictures of $JOBS ($ROLE)" --notes "Pictures drawn by the second machine (free runners). Not a video, never posts."
+          pip install --quiet pillow numpy
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch && pip install --quiet spandrel || echo "enlarger not installed; plain Lanczos will be used"
+          python systems/doodles/stations/build/storybook/cpu_stills.py "$JOBS" out "$ROLE" --part roots --tag "$TAG"
+  shards:
+    needs: roots
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: This runner's share of the pictures
+        run: |
+          case "$JOBS$TAG$ROLE" in *[!A-Za-z0-9_./-]*) echo "bad input"; exit 1;; esac
+          case "$TAG" in doodles-cpustills-*) ;; *) echo "bad tag"; exit 1;; esac
+          pip install --quiet pillow numpy
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch && pip install --quiet spandrel || echo "enlarger not installed; plain Lanczos will be used"
+          python systems/doodles/stations/build/storybook/cpu_stills.py "$JOBS" out "$ROLE" --part "${{ matrix.shard }}/6" --tag "$TAG"
+  done:
+    needs: [roots, shards]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: DONE.txt (what was drawn)
+        run: |
+          case "$JOBS$TAG$ROLE" in *[!A-Za-z0-9_./-]*) echo "bad input"; exit 1;; esac
+          case "$TAG" in doodles-cpustills-*) ;; *) echo "bad tag"; exit 1;; esac
+          pip install --quiet pillow
+          python systems/doodles/stations/build/storybook/cpu_stills.py "$JOBS" out "$ROLE" --part done --tag "$TAG"
+          cat out/DONE.txt >> "$GITHUB_STEP_SUMMARY"
