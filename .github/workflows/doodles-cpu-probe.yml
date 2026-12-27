@@ -9,7 +9,6 @@ on:
     inputs:
       story: {description: 'jobs file under doodles_engine/cutout/sb/ (without .json)', default: '20261225-f2c6'}
       sizes: {description: 'draw sizes WxH, space separated, smallest first', default: '544x960 720x1280 1088x1920'}
-      quant: {description: 'picture model file pattern (regex on the file name)', default: 'Q8_0'}
       still: {description: 'which acting still to draw from the master', default: 'a05'}
 permissions:
   contents: write
@@ -26,37 +25,23 @@ jobs:
       - name: Machine
         run: |
           nproc; free -g | head -2; lscpu | grep -E 'Model name|Flags' | cut -c1-900; df -h . | tail -1
-      - name: Build stable-diffusion.cpp (pinned commit)
+      - name: Picture program and model files (the second machine's own set-up code, cpu_stills.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           t0=$(date +%s)
-          git clone -q https://github.com/leejet/stable-diffusion.cpp sdcpp
-          cd sdcpp && git checkout -q 75c49f8551fd1c9fb2b7747a78311a138a7e29e6 && git submodule update -q --init --recursive
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >/dev/null
-          cmake --build build --config Release -j 4 2>&1 | tail -3
-          ls -la build/bin/
-          echo "BUILD_SECONDS=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_WORKSPACE/timing.txt"
-      - name: Model files
-        env:
-          QUANT: ${{ inputs.quant }}
-        run: |
-          mkdir -p models
           python - <<'EOF'
-          import os, re, requests, subprocess, time
-          def tree(repo):
-              r = requests.get('https://huggingface.co/api/models/%s/tree/main?recursive=1' % repo, timeout=60); r.raise_for_status()
-              return [(x['path'], x.get('size', 0)) for x in r.json() if x.get('type') == 'file']
-          def get(repo, pat, name):
-              files = tree(repo); print(repo, [(p, round(s / 1e9, 2)) for p, s in files])
-              hit = [p for p, s in files if re.search(pat, p)]
-              if not hit: raise SystemExit('no file matching %s in %s' % (pat, repo))
-              t = time.time()
-              subprocess.run(['curl', '-sSL', '--fail', '--retry', '3', '-o', 'models/' + name, 'https://huggingface.co/%s/resolve/main/%s' % (repo, hit[0])], check=True)
-              print('GOT', repo, hit[0], round(os.path.getsize('models/' + name) / 1e9, 2), 'GB', round(time.time() - t), 's', flush=True)
-          get('leejet/FLUX.2-klein-4B-GGUF', os.environ['QUANT'] + r'.*\.gguf$', 'klein.gguf')
-          get('unsloth/Qwen3-4B-GGUF', r'Qwen3-4B-Q4_K_M\.gguf$', 'qwen.gguf')
-          get('Comfy-Org/flux2-klein-4B', r'vae/.*\.safetensors$', 'vae.safetensors')
+          import sys, time
+          from pathlib import Path
+          sys.path.insert(0, 'systems/doodles/stations/build/storybook')
+          import cpu_stills as C
+          home = Path.home() / '.cache' / 'doodles-cpu'; home.mkdir(parents=True, exist_ok=True)
+          print('ENGINE TAG', C.engine_tag(C.cpu_flags()))
+          t = time.time(); print('ENGINE', C.engine(home), round(time.time() - t), 's')
+          t = time.time(); print('MODELS', C.model_files(home), round(time.time() - t), 's')
           EOF
-          ls -la models
+          echo "SETUP_SECONDS=$(( $(date +%s) - t0 ))" | tee -a timing.txt
+          ls -la ~/.cache/doodles-cpu ~/.cache/doodles-cpu/models
       - name: Draw and time
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +50,7 @@ jobs:
           STILL: ${{ inputs.still }}
         run: |
           case "$STORY$STILL" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
-          REL="doodles-cpuprobe-${{ github.run_id }}"
+          REL="doodles-cpuprobe-${{ github.run_id }}"; E=$HOME/.cache/doodles-cpu; set +e
           gh release create "$REL" timing.txt --prerelease --title "Doodles CPU stills probe ${{ github.run_id }}" --notes "Measurement only. Not a video, never posts."
           mkdir -p out
           python - <<'EOF'
@@ -75,14 +60,14 @@ jobs:
           m, a = by['master'], by[os.environ['STILL']]
           open('out/master.txt', 'w').write(J['prefix'][m['kind']] + m['prompt'])
           open('out/still.txt', 'w').write(J['prefix'][a['kind']] + a['prompt'])
-          open('out/seeds.txt', 'w').write('%d %d' % (int(m.get('seed', 11)), int(a.get('seed', 11))))
+          open('out/seeds.txt', 'w').write('%d %d\n' % (int(m.get('seed', 11)), int(a.get('seed', 11))))
           EOF
           read MSEED ASEED < out/seeds.txt
           draw() {  # draw <ref picture> <prompt file> <WxH> <seed> <out png> <label>
             W=${3%x*}; H=${3#*x}
             python -c "from PIL import Image; import sys; Image.open(sys.argv[1]).convert('RGB').resize(($W,$H), Image.LANCZOS).save('out/ref_in.png')" "$1"
             t=$(date +%s)
-            /usr/bin/time -v timeout 100m sdcpp/build/bin/sd-cli --diffusion-model models/klein.gguf --vae models/vae.safetensors --llm models/qwen.gguf \
+            /usr/bin/time -v timeout 100m $E/sd-cli --diffusion-model $E/models/klein.gguf --vae $E/models/vae.safetensors --llm $E/models/qwen.gguf \
               -r out/ref_in.png -p "$(cat $2)" --cfg-scale 1.0 --sampling-method euler --steps 4 -W $W -H $H -s $4 -t 4 --diffusion-fa -o "$5" -v > "out/$6.log" 2>&1
             rc=$?
             echo "$6 | $3 | rc $rc | $(( $(date +%s) - t )) s | peak RAM $(grep 'Maximum resident' out/$6.log | awk '{print int($NF/1024)}') MB" | tee -a timing.txt
