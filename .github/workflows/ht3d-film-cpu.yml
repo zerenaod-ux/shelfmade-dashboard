@@ -67,6 +67,7 @@ jobs:
     needs: voice
     if: inputs.frames == ''
     runs-on: ubuntu-latest
+    permissions: {actions: read, contents: write}   # contents write: only for the refused-look release below (2026-12-26)
     timeout-minutes: 60
     outputs:
       exposure: ${{ steps.frames.outputs.exposure }}
@@ -120,6 +121,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: look-frames, path: fr/, retention-days: 3, if-no-files-found: warn}
+      # 2026-12-26: when the gate refuses the look, the eight frames go on a release as small pictures, so the refusal can be LOOKED at
+      # (artifacts cannot be read from the agent workspace). Doorbell was recoloured three times blind that day: saturation 3, 9, then
+      # "12 under 12". The tag starts with ht3d-cpucheck, which tools/ht3d_daily.py and the delivery job never take for a film.
+      - name: Refused look frames on a release
+        if: failure()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          ls fr/*.png >/dev/null 2>&1 || exit 0
+          mkdir -p small; for f in fr/*.png; do ffmpeg -y -v error -i "$f" -vf scale=640:-2 -q:v 4 "small/$(basename "${f%.png}").jpg"; done
+          (cd small && zip -q ../look-refused.zip *.jpg)
+          gh release create "ht3d-cpucheck-${{ inputs.topic }}-lookrefused-${{ github.run_id }}" look-refused.zip --prerelease \
+            --title "How It Ticks look refused: ${{ inputs.topic }}" --notes "Eight test frames of a look check the gate refused. For reading only." || true
 
   bank:
     # 2026-12-20 E5 render bank: take a turn before the 12 render jobs start. Waits while another heavy render runs or
