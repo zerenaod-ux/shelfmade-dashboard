@@ -1,18 +1,19 @@
 {
- "at": "2026-12-20T21:19Z",
+ "at": "2026-12-27T16:48Z",
  "drills": {
   "missing_booking": {
    "ran": true,
-   "broke": "removed booking gh682-dd-youtube at 2026-12-21T03:00:00.000Z from a copy",
+   "broke": "removed booking gh785-dd-youtube at 2026-12-27T18:00:00.000Z from a copy",
    "noticed": true,
    "status_said": [
-    "2026-12-20 has 1 YouTube posts, the rule is 2 a day"
+    "2026-12-27 has 1 YouTube posts, the rule is 2 a day",
+    "2026-12-28 has 1 YouTube posts, the rule is 2 a day"
    ],
    "repair_offers_that_slot": true,
    "gap_fill_first_slots": [
-    "2026-12-21T03:00:00.000Z",
-    "2026-12-24T03:00:00.000Z",
-    "2026-12-24T18:00:00.000Z"
+    "2026-12-27T18:00:00.000Z",
+    "2026-12-29T03:00:00.000Z",
+    "2026-12-29T18:00:00.000Z"
    ]
   },
   "late_timer": {
@@ -21,11 +22,13 @@
    "noticed": true,
    "repair": "kicked: no run for 360 min, limit 240",
    "would_start": [
+    "ai-quota.yml",
     "autopilot.yml",
     "ht-yt.yml",
     "ht3d-after.yml",
     "needs-you.yml",
     "review-publish.yml",
+    "sm-fallback-revoice.yml",
     "sys-doodles-status.yml",
     "sys-howitticks-status.yml",
     "sys-mindlore-status.yml",
