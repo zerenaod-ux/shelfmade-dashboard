@@ -1,0 +1,248 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A festive winter birthday party room filled with colorful balloons and holiday decorations. Leo, wearing a green puffer jacket and beanie, and Mia, wearing a teal sweater and jeans, stand side by side behind a party table holding uninflated twisty balloons. Warm indoor lighting. Leo (left: a young adult man in his twenties, curly dark hair, wearing green puffer jacket and beanie) and Mia (right: a young adult woman in her twenties, short dark bob, wearing teal sweater and jeans), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 825,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia raises one skeptical eyebrow at Leo, while Leo reaches down to pick up a long red balloon. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo holds up an inflated long red balloon with a proud smile. Mia watches with doubt. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo holds the long red balloon vertically with both hands in front of his chest, staring at it. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo pinches and squeezes the center of the long red balloon, squinting in deep focus. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Both Leo and Mia widen their eyes in reaction as the red balloon makes a squeak. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "The bent red balloon rests against Leo's puffed cheek. Leo winces with one eye closed while Mia bites her lip. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo offers a strained smile, red cheek slightly flushed, still holding the bent red balloon. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo lifts the long red balloon high above his head with determination. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo twists the bottom end of the red balloon forcefully, gritting his teeth. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "The twisted red balloon is now wrapped tightly around Leo's left wrist like a thick ring. His left hand is stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo stares down in shock at his left wrist bound by the red balloon ring. Mia smirks. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo grunts with a determined frown, left wrist still bound in the red balloon ring, reaching his right hand for a green balloon. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo holds an inflated green balloon in his right hand, left wrist still trapped in the red balloon ring. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo wraps the long green balloon around the back of his head, left wrist still bound in the red balloon ring. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "The green balloon is now snugly coiled around Leo's beanie like a ring. His left wrist remains trapped in the red balloon ring. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo stands stiffly with the green balloon coiled around his beanie and the red balloon ring stuck on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo poses heroically, green balloon ring on his beanie and red balloon ring on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia picks up an inflated yellow balloon. Leo remains stuck with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia easily twists the yellow balloon twice while Leo stands bound with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia holds a freshly twisted yellow balloon flower. Leo stands trapped with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Mia tucks the yellow balloon flower into the green balloon coiled on Leo's beanie. Leo's left wrist remains stuck in red rubber. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Mia smiles proudly. Leo stands with a yellow balloon flower sticking out of his green beanie coil, left wrist bound in red balloon. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Mia chuckles warmly while Leo squints down in helpless frustration at his left wrist, still bound in red balloon rubber, yellow balloon flower atop his beanie. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  }
+ ]
+}
