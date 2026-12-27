@@ -1,0 +1,400 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Mia chuckles warmly while Leo squints down in helpless frustration at his left wrist, still bound in red balloon rubber, yellow balloon flower atop his beanie. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia chuckles warmly while Leo squints down in helpless frustration at his left wrist, still bound in red balloon rubber, yellow balloon flower atop his beanie. (Last try was wrong: Leo's expression is happy and romantic instead of showing helpless frustration as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 554,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a23p",
+   "kind": "variant",
+   "prompt": "Mia chuckles warmly while Leo squints down in helpless frustration at his left wrist, still bound in red balloon rubber, yellow balloon flower atop his beanie. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia chuckles warmly while Leo squints down in helpless frustration at his left wrist, still bound in red balloon rubber, yellow balloon flower atop his beanie. (Last try was wrong: Leo's expression is happy and romantic instead of showing helpless frustration as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 804,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a22_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia raises one skeptical eyebrow at Leo, while Leo reaches down to pick up a long red balloon. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia raises one skeptical eyebrow at Leo, while Leo reaches down to pick up a long red balloon. (Last try was wrong: Mia does not have a skeptical expression, and Leo is holding a small yellow object instead of picking up a long red balloon.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo holds the long red balloon vertically with both hands in front of his chest, staring at it. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds the long red balloon vertically with both hands in front of his chest, staring at it. (Last try was wrong: the balloon is round instead of long.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Leo holds the long red balloon vertically with both hands in front of his chest, staring at it. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds the long red balloon vertically with both hands in front of his chest, staring at it. (Last try was wrong: the balloon is round instead of long.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a02_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo pinches and squeezes the center of the long red balloon, squinting in deep focus. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo pinches and squeezes the center of the long red balloon, squinting in deep focus. (Last try was wrong: Leo is holding the top of the balloon instead of the center, and Mia is the one holding the middle.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo pinches and squeezes the center of the long red balloon, squinting in deep focus. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo pinches and squeezes the center of the long red balloon, squinting in deep focus. (Last try was wrong: Leo is holding the top of the balloon instead of the center, and Mia is the one holding the middle.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a02_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "The bent red balloon rests against Leo's puffed cheek. Leo winces with one eye closed while Mia bites her lip. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The bent red balloon rests against Leo's puffed cheek. Leo winces with one eye closed while Mia bites her lip. (Last try was wrong: The red balloon is a standard round balloon instead of a bent one, and Leo has both eyes closed instead of just one.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "The bent red balloon rests against Leo's puffed cheek. Leo winces with one eye closed while Mia bites her lip. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The bent red balloon rests against Leo's puffed cheek. Leo winces with one eye closed while Mia bites her lip. (Last try was wrong: The red balloon is a standard round balloon instead of a bent one, and Leo has both eyes closed instead of just one.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a05_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo lifts the long red balloon high above his head with determination. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts the long red balloon high above his head with determination. (Last try was wrong: the narrator line describes a balloon crown, but Leo holds heart-shaped balloons instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo lifts the long red balloon high above his head with determination. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lifts the long red balloon high above his head with determination. (Last try was wrong: the narrator line describes a balloon crown, but Leo holds heart-shaped balloons instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a07_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo twists the bottom end of the red balloon forcefully, gritting his teeth. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo twists the bottom end of the red balloon forcefully, gritting his teeth. (Last try was wrong: Leo is not twisting the balloon; he is only holding it with one hand, so the action of twisting is not shown.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "Leo twists the bottom end of the red balloon forcefully, gritting his teeth. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo twists the bottom end of the red balloon forcefully, gritting his teeth. (Last try was wrong: Leo is not twisting the balloon; he is only holding it with one hand, so the action of twisting is not shown.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a07_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "The twisted red balloon is now wrapped tightly around Leo's left wrist like a thick ring. His left hand is stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The twisted red balloon is now wrapped tightly around Leo's left wrist like a thick ring. His left hand is stuck. (Last try was wrong: The red balloon is wrapped around Leo's torso instead of being knotted around his wrist.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "The twisted red balloon is now wrapped tightly around Leo's left wrist like a thick ring. His left hand is stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The twisted red balloon is now wrapped tightly around Leo's left wrist like a thick ring. His left hand is stuck. (Last try was wrong: The red balloon is wrapped around Leo's torso instead of being knotted around his wrist.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a07_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo stares down in shock at his left wrist bound by the red balloon ring. Mia smirks. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stares down in shock at his left wrist bound by the red balloon ring. Mia smirks. (Last try was wrong: Leo's left hand is not trapped by the red balloon; he is holding it with his right hand while his left hand is free at his side.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Leo stares down in shock at his left wrist bound by the red balloon ring. Mia smirks. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stares down in shock at his left wrist bound by the red balloon ring. Mia smirks. (Last try was wrong: Leo's left hand is not trapped by the red balloon; he is holding it with his right hand while his left hand is free at his side.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a07_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo holds an inflated green balloon in his right hand, left wrist still trapped in the red balloon ring. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds an inflated green balloon in his right hand, left wrist still trapped in the red balloon ring. (Last try was wrong: the balloon is heart-shaped instead of a long balloon.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo holds an inflated green balloon in his right hand, left wrist still trapped in the red balloon ring. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds an inflated green balloon in his right hand, left wrist still trapped in the red balloon ring. (Last try was wrong: the balloon is heart-shaped instead of a long balloon.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a12_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo stands stiffly with the green balloon coiled around his beanie and the red balloon ring stuck on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands stiffly with the green balloon coiled around his beanie and the red balloon ring stuck on his left wrist. (Last try was wrong: Leo is not tangled in rubber; the red ring is on his right wrist instead of the intended description, and the green balloon is missing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Leo stands stiffly with the green balloon coiled around his beanie and the red balloon ring stuck on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stands stiffly with the green balloon coiled around his beanie and the red balloon ring stuck on his left wrist. (Last try was wrong: Leo is not tangled in rubber; the red ring is on his right wrist instead of the intended description, and the green balloon is missing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a15_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo poses heroically, green balloon ring on his beanie and red balloon ring on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo poses heroically, green balloon ring on his beanie and red balloon ring on his left wrist. (Last try was wrong: Leo does not have a red balloon ring on his left wrist; instead, the red balloon is on Mia's hand/wrist.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Leo poses heroically, green balloon ring on his beanie and red balloon ring on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo poses heroically, green balloon ring on his beanie and red balloon ring on his left wrist. (Last try was wrong: Leo does not have a red balloon ring on his left wrist; instead, the red balloon is on Mia's hand/wrist.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a15_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia easily twists the yellow balloon twice while Leo stands bound with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia easily twists the yellow balloon twice while Leo stands bound with the green balloon on his beanie and red balloon on his left wrist. (Last try was wrong: Mia is not twisting the yellow balloon, and Leo has a green balloon on his beanie instead of the intended setup.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Mia easily twists the yellow balloon twice while Leo stands bound with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia easily twists the yellow balloon twice while Leo stands bound with the green balloon on his beanie and red balloon on his left wrist. (Last try was wrong: Mia is not twisting the yellow balloon, and Leo has a green balloon on his beanie instead of the intended setup.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a18_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia holds a freshly twisted yellow balloon flower. Leo stands trapped with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds a freshly twisted yellow balloon flower. Leo stands trapped with the green balloon on his beanie and red balloon on his left wrist. (Last try was wrong: Leo holds the yellow balloon, not Mia, and the yellow balloon is a complex twisted shape instead of a flower.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261227-7a5c/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Mia holds a freshly twisted yellow balloon flower. Leo stands trapped with the green balloon on his beanie and red balloon on his left wrist. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds a freshly twisted yellow balloon flower. Leo stands trapped with the green balloon on his beanie and red balloon on his left wrist. (Last try was wrong: Leo holds the yellow balloon, not Mia, and the yellow balloon is a complex twisted shape instead of a flower.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261227-7a5c-1798380118/a18_0.png"
+  },
+  {
+   "name": "a23i",
+   "kind": "insert",
+   "prompt": "A tight red balloon fragment tied firmly around a beanie, resting on a bare wooden tabletop.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 954,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A long red balloon sits on a wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A long red balloon sits twisted and pinched in the middle on a wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a06i",
+   "kind": "insert",
+   "prompt": "A bent red balloon rests against a slightly textured wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 937,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A long red balloon rests on a wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A twisted red balloon rests on a wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A tight red balloon knot is wrapped firmly around a smooth wooden table edge.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A thick red rubber ring rests tightly around a wooden wrist on the table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "An inflated long green balloon rests on a wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a16i",
+   "kind": "insert",
+   "prompt": "A green balloon coil sits on a woolen beanie.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 947,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A winter beanie with a green balloon ring on it sits on a wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  },
+  {
+   "name": "a20i",
+   "kind": "insert",
+   "prompt": "A bright yellow balloon flower sits on a plain wooden table.",
+   "src": "sb/fix/20261227-7a5c/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 951,
+   "seeds": 2
+  }
+ ]
+}
