@@ -13,14 +13,11 @@
   "ht3d-film-cpu roller_blind": 2,
   "doodles-storybook": 2,
   "ht3d-film-cpu mech_pencil": 2,
-  "ht3d-film-cpu doorbell": 2
+  "ht3d-film-cpu doorbell": 2,
+  "doodles-cpu-probe": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-16 10:56Z",
-   "msg": "publisher-mindlore: no safe automatic fix found"
-  },
   {
    "t": "12-16 11:55Z",
    "msg": "eri-kaggle: API quota/rate limit: resets by itself (no change needed)"
@@ -256,9 +253,13 @@
   {
    "t": "12-26 16:43Z",
    "msg": "ht3d-film-cpu doorbell: no safe automatic fix found"
+  },
+  {
+   "t": "12-27 05:36Z",
+   "msg": "doodles-cpu-probe: hand-started run failed; reported, no code change"
   }
  ],
- "at": "2026-12-26T22:23:17Z",
+ "at": "2026-12-27T05:36:32Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -293,7 +294,8 @@
   "doodles-storybook": 52005956017,
   "test-all": 51821425829,
   "ht3d-film-cpu mech_pencil": 51975990929,
-  "ht3d-film-cpu doorbell": 51970608345
+  "ht3d-film-cpu doorbell": 52041393343,
+  "doodles-cpu-probe": 52053749950
  },
  "fails": {
   "care-drill": 1,
@@ -304,6 +306,7 @@
   "ht3d-film-cpu roller_blind": 1,
   "doodles-storybook": 5,
   "ht3d-film-cpu mech_pencil": 2,
-  "ht3d-film-cpu doorbell": 1
+  "ht3d-film-cpu doorbell": 2,
+  "doodles-cpu-probe": 1
  }
 }
