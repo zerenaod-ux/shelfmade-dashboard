@@ -1,0 +1,12 @@
+{
+ "note": "Films written by the system (systems/howitticks/stations/script/writer.py). Kept by the ht-write job; never edit by hand. state: look_started, look_passed (content-engine queues it), look_refused, write_failed.",
+ "films": [
+  {
+   "topic": "stapler",
+   "machine": "a desk stapler",
+   "at": "2026-12-27T23:35:29Z",
+   "state": "write_failed",
+   "reason": "script: LOOK RULE 6: visual idea hero_orbit was used in one of the last 5 films."
+  }
+ ]
+}
