@@ -1,12 +1,12 @@
 {
- "at": "2026-12-27T19:23Z",
+ "at": "2026-12-27T19:44Z",
  "actions": [
   {
-   "at": "2026-12-27T19:23Z",
-   "kind": "doctor",
+   "at": "2026-12-27T19:44Z",
+   "kind": "rerun",
    "workflow": "sys-doodles-status",
-   "run": 52154871690,
-   "what": "failed again after the re-run: doctor started (ok)"
+   "run": 52160850615,
+   "what": "failed: re-ran its failed jobs once (ok)"
   }
  ],
  "plain": "1 things handled"
