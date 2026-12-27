@@ -1,0 +1,729 @@
+{
+ "_read_me": "Measured with Blender 4.2 (bpy 4.2.0) on 2026-12-26 by tools/ht3d_repair.py: the ID pass and the per-material numbers of the eight test frames. doorbell = the scene as it was at commit 19a7a3b5, when the gate said saturation 12 under 12. scissors = the scene refused on 2026-12-24 (run 51477168578). The scripts are copies taken that day, so a later script edit cannot change a test.",
+ "doorbell": {
+  "stats": {
+   "wall": {
+    "share": 0.0608,
+    "luma": 100.3,
+    "sat": 33.7,
+    "frames": 2,
+    "most": 0.275
+   },
+   "backplate": {
+    "share": 0.7054,
+    "luma": 142.7,
+    "sat": 10.3,
+    "frames": 8,
+    "most": 0.974
+   },
+   "steel": {
+    "share": 0.0589,
+    "luma": 80.1,
+    "sat": 10.8,
+    "frames": 4,
+    "most": 0.199
+   },
+   "floor": {
+    "share": 0.0517,
+    "luma": 95.4,
+    "sat": 24.3,
+    "frames": 2,
+    "most": 0.237
+   },
+   "tone_bar": {
+    "share": 0.0044,
+    "luma": 105.9,
+    "sat": 26.6,
+    "frames": 1,
+    "most": 0.035
+   },
+   "copper": {
+    "share": 0.1008,
+    "luma": 129.5,
+    "sat": 7.3,
+    "frames": 4,
+    "most": 0.609
+   },
+   "former": {
+    "share": 0.0155,
+    "luma": 109.7,
+    "sat": 11.4,
+    "frames": 2,
+    "most": 0.037
+   },
+   "felt": {
+    "share": 0.0025,
+    "luma": 57.7,
+    "sat": 3.0,
+    "frames": 0,
+    "most": 0.02
+   }
+  },
+  "id_map": {
+   "topic": "doorbell",
+   "tolerance": 24,
+   "floor_z": 0.0,
+   "on_floor": [],
+   "materials": {
+    "backdrop": {
+     "name": "backdrop",
+     "col": [
+      0.03,
+      0.18,
+      0.11
+     ],
+     "now": [
+      0.03,
+      0.18,
+      0.11
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      40,
+      40
+     ]
+    },
+    "backplate": {
+     "name": "backplate",
+     "col": [
+      0.95,
+      0.88,
+      0.72
+     ],
+     "now": [
+      0.95,
+      0.88,
+      0.72
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      140,
+      140,
+      240
+     ]
+    },
+    "btn_plate": {
+     "name": "btn_plate",
+     "col": [
+      0.15,
+      0.15,
+      0.16
+     ],
+     "now": [
+      0.15,
+      0.15,
+      0.16
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      40,
+      140
+     ]
+    },
+    "button": {
+     "name": "button",
+     "col": [
+      0.9,
+      0.9,
+      0.88
+     ],
+     "now": [
+      0.9,
+      0.9,
+      0.88
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      140,
+      240,
+      40
+     ]
+    },
+    "copper": {
+     "name": "copper",
+     "col": [
+      0.85,
+      0.42,
+      0.2
+     ],
+     "now": [
+      0.85,
+      0.42,
+      0.2
+     ],
+     "metal": 1.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      40,
+      240
+     ]
+    },
+    "current": {
+     "name": "current",
+     "col": [
+      0.3,
+      0.7,
+      1.0
+     ],
+     "now": [
+      0.3,
+      0.7,
+      1.0
+     ],
+     "metal": 0.0,
+     "emit": 2.5,
+     "glass": 0.0,
+     "alpha": 0.22,
+     "id": [
+      140,
+      240,
+      140
+     ]
+    },
+    "felt": {
+     "name": "felt",
+     "col": [
+      0.08,
+      0.08,
+      0.09
+     ],
+     "now": [
+      0.08,
+      0.08,
+      0.09
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      140,
+      40
+     ]
+    },
+    "felt.001": {
+     "name": "felt",
+     "col": [
+      0.08,
+      0.08,
+      0.09
+     ],
+     "now": [
+      0.08,
+      0.08,
+      0.09
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      140,
+      240,
+      240
+     ]
+    },
+    "floor": {
+     "name": "floor",
+     "col": [
+      0.42,
+      0.23,
+      0.1
+     ],
+     "now": [
+      0.42,
+      0.23,
+      0.1
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      140,
+      140
+     ]
+    },
+    "former": {
+     "name": "former",
+     "col": [
+      0.15,
+      0.15,
+      0.16
+     ],
+     "now": [
+      0.15,
+      0.15,
+      0.16
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      240,
+      40,
+      40
+     ]
+    },
+    "steel": {
+     "name": "steel",
+     "col": [
+      0.6,
+      0.6,
+      0.63
+     ],
+     "now": [
+      0.6,
+      0.6,
+      0.63
+     ],
+     "metal": 1.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      140,
+      240
+     ]
+    },
+    "tone_bar": {
+     "name": "tone_bar",
+     "col": [
+      0.85,
+      0.7,
+      0.35
+     ],
+     "now": [
+      0.85,
+      0.7,
+      0.35
+     ],
+     "metal": 1.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      240,
+      40,
+      140
+     ]
+    },
+    "wall": {
+     "name": "wall",
+     "col": [
+      0.05,
+      0.4,
+      0.55
+     ],
+     "now": [
+      0.05,
+      0.4,
+      0.55
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      240,
+      40
+     ]
+    },
+    "wave": {
+     "name": "wave",
+     "col": [
+      1.0,
+      0.85,
+      0.5
+     ],
+     "now": [
+      1.0,
+      0.85,
+      0.5
+     ],
+     "metal": 0.0,
+     "emit": 3.0,
+     "glass": 0.0,
+     "alpha": 0.6,
+     "id": [
+      240,
+      40,
+      240
+     ]
+    }
+   }
+  },
+  "script": {
+   "topic": "doorbell",
+   "title": "Why a Doorbell Says Ding and Then Dong",
+   "beats": [
+    {
+     "action": "bars",
+     "say": "Two metal bars, one high and one low, like two keys on a toy xylophone. Hit one and it rings. So you need a hammer."
+    },
+    {
+     "action": "coil",
+     "say": "So you wrap wire around a tube. Press the button, current flows, and it turns into a magnet. That's an electromagnet. It only pulls while the current runs."
+    },
+    {
+     "action": "fail_stick",
+     "say": "But the magnet yanks a steel rod in, and it just sits there. One dull clunk."
+    },
+    {
+     "action": "hit",
+     "say": "So you let the rod fly past and hit the first bar. Ding. Like a pool cue tapping a ball, it strikes and bounces off."
+    },
+    {
+     "action": "fail_one",
+     "say": "But it only rings once. The rod stays stuck inside the coil."
+    },
+    {
+     "action": "spring",
+     "say": "So you add a spring. Let go of the button, the magnet switches off. No pull, so nothing holds the rod anymore."
+    },
+    {
+     "action": "dong",
+     "say": "The spring flings the rod back the other way into the second bar. Dong. Meet the solenoid."
+    },
+    {
+     "action": "loop",
+     "say": "Press for one note. Let go for the other. A two-note song, played by a spring."
+    }
+   ],
+   "keywords": [
+    {
+     "beat": "dong",
+     "word": "solenoid"
+    }
+   ],
+   "description": "A classic doorbell chime has a solenoid: a coil of wire that becomes an electromagnet when the button closes the circuit. The magnet pulls a steel plunger so it strikes the first tone bar (ding). When you release the button, the current stops and a spring pushes the plunger back to strike the second tone bar (dong). Built from zero: tone bars, coil, plunger, spring.\n\nSources:\nHowStuffWorks, How Doorbells Work: https://home.howstuffworks.com/home-improvement/repair/doorbell3.htm\nExplain that Stuff, How do electric doorbells work: https://www.explainthatstuff.com/how-electric-doorbells-work.html\n\n#HowItTicks #doorbell #electromagnet #howthingswork #engineering #science"
+  },
+  "saturation": 11.9,
+  "exposure": -1.5,
+  "fills_most": "backplate"
+ },
+ "scissors": {
+  "stats": {
+   "mat": {
+    "share": 0.52,
+    "sat": 7.0,
+    "luma": 31.0,
+    "frames": 8,
+    "most": 0.7
+   },
+   "floor": {
+    "share": 0.22,
+    "sat": 7.0,
+    "luma": 49.0,
+    "frames": 8,
+    "most": 0.31
+   },
+   "steel": {
+    "share": 0.15,
+    "sat": 17.0,
+    "luma": 193.0,
+    "frames": 8,
+    "most": 0.3
+   },
+   "cardboard": {
+    "share": 0.08,
+    "sat": 9.0,
+    "luma": 220.0,
+    "frames": 5,
+    "most": 0.3
+   },
+   "force": {
+    "share": 0.02,
+    "sat": 7.0,
+    "luma": 227.0,
+    "frames": 2,
+    "most": 0.1
+   },
+   "screw": {
+    "share": 0.01,
+    "sat": 21.0,
+    "luma": 176.0,
+    "frames": 1,
+    "most": 0.05
+   }
+  },
+  "id_map": {
+   "topic": "scissors",
+   "tolerance": 24,
+   "floor_z": 0.0,
+   "on_floor": [
+    {
+     "object": "table",
+     "material": "mat",
+     "zmin": -0.01,
+     "zmax": 0.0,
+     "area": 0.48,
+     "top_in_floor": true
+    },
+    {
+     "object": "card_lower",
+     "material": "cardboard",
+     "zmin": -0.00013,
+     "zmax": 0.04573,
+     "area": 0.001284,
+     "top_in_floor": false
+    },
+    {
+     "object": "card_strip",
+     "material": "cardboard",
+     "zmin": 5e-05,
+     "zmax": 6e-05,
+     "area": 0.0,
+     "top_in_floor": true
+    }
+   ],
+   "materials": {
+    "backdrop": {
+     "name": "backdrop",
+     "col": [
+      0.22,
+      0.06,
+      0.05
+     ],
+     "now": [
+      0.22,
+      0.06,
+      0.05
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      40,
+      40
+     ]
+    },
+    "cardboard": {
+     "name": "cardboard",
+     "col": [
+      0.6,
+      0.42,
+      0.24
+     ],
+     "now": [
+      0.6,
+      0.42,
+      0.24
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      240,
+      40,
+      240
+     ]
+    },
+    "floor": {
+     "name": "floor",
+     "col": [
+      0.55,
+      0.55,
+      0.58
+     ],
+     "now": [
+      0.55,
+      0.55,
+      0.58
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      240,
+      40
+     ]
+    },
+    "force": {
+     "name": "force",
+     "col": [
+      1.0,
+      0.2,
+      0.1
+     ],
+     "now": [
+      1.0,
+      0.2,
+      0.1
+     ],
+     "metal": 0.0,
+     "emit": 2.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      240,
+      240,
+      240
+     ]
+    },
+    "handle": {
+     "name": "handle",
+     "col": [
+      0.95,
+      0.4,
+      0.05
+     ],
+     "now": [
+      0.95,
+      0.4,
+      0.05
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      240,
+      40,
+      40
+     ]
+    },
+    "mat": {
+     "name": "mat",
+     "col": [
+      0.12,
+      0.35,
+      0.25
+     ],
+     "now": [
+      0.12,
+      0.35,
+      0.25
+     ],
+     "metal": 0.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      40,
+      240
+     ]
+    },
+    "screw": {
+     "name": "screw",
+     "col": [
+      0.85,
+      0.7,
+      0.3
+     ],
+     "now": [
+      0.85,
+      0.7,
+      0.3
+     ],
+     "metal": 1.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      240,
+      240,
+      40
+     ]
+    },
+    "steel": {
+     "name": "steel",
+     "col": [
+      0.78,
+      0.78,
+      0.8
+     ],
+     "now": [
+      0.78,
+      0.78,
+      0.8
+     ],
+     "metal": 1.0,
+     "emit": 0.0,
+     "glass": 0.0,
+     "alpha": 1.0,
+     "id": [
+      40,
+      240,
+      240
+     ]
+    }
+   }
+  },
+  "script": {
+   "topic": "scissors",
+   "title": "Why Scissors Cut Harder Near the Hinge",
+   "beats": [
+    {
+     "action": "blades",
+     "say": "Two flat blades cut paper only because of one small screw. Picture two butter knives crossed in one hand, pushed together to cut cardboard."
+    },
+    {
+     "action": "fail_slide",
+     "say": "But they just slide apart and fold the cardboard. Nothing holds them together."
+    },
+    {
+     "action": "pivot",
+     "say": "So you add a pivot screw through the middle. Now each blade is a lever. Like a seesaw, it turns around one fixed point."
+    },
+    {
+     "action": "tip",
+     "say": "You try cutting at the tips. Way out at the end."
+    },
+    {
+     "action": "fail_tip",
+     "say": "But the blades bend and barely dent it. The tip is far from the pivot, so your squeeze gets weaker out there."
+    },
+    {
+     "action": "hinge",
+     "say": "So you slide the cardboard deep, right next to the hinge. Like a nutcracker, where the nut sits close to the joint."
+    },
+    {
+     "action": "cut",
+     "say": "Long handles, short distance to the cut, and your squeeze gets multiplied. A small push from your hand becomes a big bite at the blade. Snip. That's leverage."
+    },
+    {
+     "action": "loop",
+     "say": "Same scissors, same hand, way more force up close. Next time the cardboard fights back, slide it toward the screw."
+    }
+   ],
+   "keywords": [
+    {
+     "beat": "cut",
+     "word": "leverage"
+    }
+   ],
+   "description": "Scissors are a pair of levers joined at a pivot. The force at the cut equals your hand force times the handle length divided by the distance from the pivot to the cut. Cutting near the hinge makes that distance short, so the force on the material is much larger than at the tips. Built from zero: blades, pivot, handles.\n\nSources:\nWikipedia, Scissors: https://en.wikipedia.org/wiki/Scissors\nWikipedia, Lever (mechanical advantage): https://en.wikipedia.org/wiki/Lever\n\n#HowItTicks #scissors #lever #howthingswork #engineering #science"
+  },
+  "saturation": 8.4,
+  "exposure": 3.89
+ }
+}

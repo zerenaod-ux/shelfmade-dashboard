@@ -1,7 +1,7 @@
 name: ht3d-film-cpu
 # 2026-12-22: the run's title names the topic and says when it is only a look check, so tools/ht3d_daily.py can tell which
 # film a failed run belonged to (a film refused by a gate is passed over instead of blocking the queue).
-run-name: "ht3d-film-cpu ${{ inputs.topic }}${{ inputs.frames != '' && ' (look check)' || '' }}"
+run-name: "ht3d-film-cpu ${{ inputs.topic }}${{ (inputs.frames != '' || inputs.look_only == 'yes') && ' (look check)' || '' }}"
 # How It Ticks 3D on FREE GitHub CPU runners (owner yes 2026-12-14 4:55 PM CT; Modal credit ran out).
 # Same scenes, same Blender 4.2.3, same Cycles samples, resolution and denoiser (OpenImageDenoise) as the Modal L4 path.
 # voice (Kokoro) -> N parallel CPU jobs, each renders a frame range -> motion pass -> join + sound + title badge -> release.
@@ -16,6 +16,12 @@ on:
       exposure: {description: 'optional, stops: brighten (+) or darken (-) every frame. Empty = the look check measures 8 frames and sets it (2026-12-22)', default: ''}
       again: {description: 'yes = render this topic again although it was fully rendered in the last 12 hours (rule: put every fix into ONE render)', default: ''}
       next: {description: 'optional: topics to render after this one, comma list (a chain keeps at most one film per chain running)', default: ''}
+      # 2026-12-26: the REAL look job (eight frames, exposure set, the gate, and the self-repair when the gate refuses) and
+      # nothing after it: no film, no chain, no variety or repeat gate. Two small jobs, so it may run beside a film, like
+      # a frames look check. A repaired look that passes saves its override in data/howitticks/recolor/<topic>.json, so the
+      # film passes its look at once when its turn comes. The run is titled "(look check)", so the daily runner never
+      # takes it for a film.
+      look_only: {description: 'yes = only the look job with its self-repair, no film', default: ''}
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -23,6 +29,7 @@ jobs:
     outputs:
       idx: ${{ steps.plan.outputs.idx }}
       n: ${{ steps.plan.outputs.n }}
+      refusal: ${{ steps.why.outputs.refusal }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,17 +39,17 @@ jobs:
       # deployed?"). tools/ht3d_gate.py. 1) the scene must not build a person or a hand (owner 2026-12-15); 2) a topic is
       # fully rendered once per 12 hours unless started with again=yes. Both stop the job here, before any machine time.
       - name: Gate, no people and no hands in the scene
-        run: python tools/ht3d_gate.py scan "motion_modal/scenes/${{ inputs.topic }}.py"
+        run: python tools/ht3d_gate.py scan "motion_modal/scenes/${{ inputs.topic }}.py" | tee -a gate.txt; test "${PIPESTATUS[0]}" = "0"
       # 2026-12-22 (owner: "it should be always creative, and it should be always different"). tools/ht3d_variety.py: the
       # ending must be a whole sentence, no "which is why" / "that's why", not shaped like the last 10 films, and the film
       # needs a visual idea the last 5 films did not use. A look check of a few frames (the frames input) is not stopped.
       - name: Gate, a different ending and a different visual idea
-        if: inputs.frames == ''
-        run: python tools/ht3d_variety.py check "${{ inputs.topic }}"
+        if: inputs.frames == '' && inputs.look_only != 'yes'
+        run: python tools/ht3d_variety.py check "${{ inputs.topic }}" | tee -a gate.txt; test "${PIPESTATUS[0]}" = "0"
       - name: Gate, one render for all fixes
-        if: inputs.frames == ''
+        if: inputs.frames == '' && inputs.look_only != 'yes'
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: python tools/ht3d_gate.py repeat "${{ inputs.topic }}" "${{ inputs.again }}"
+        run: python tools/ht3d_gate.py repeat "${{ inputs.topic }}" "${{ inputs.again }}" | tee -a gate.txt; test "${PIPESTATUS[0]}" = "0"
       # 2026-12-19: the permanent voice (Bella, brightened) runs its sound through ffmpeg. This job had none, so the first
       # render after the voice change failed here (run 50521455982). Caught on a look check before any real film was lost.
       - run: command -v ffmpeg >/dev/null || { for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg && break; sleep 10; done; }; ffmpeg -version | head -1
@@ -58,6 +65,12 @@ jobs:
           EOF
       - uses: actions/upload-artifact@v4
         with: {name: voice, path: work/}
+      # 2026-12-26: when this job stops a film, its last gate lines are handed to the `next` job, which writes them into
+      # data/howitticks/refused.json and starts the next film in the same hour (tools/ht3d_daily.py --after-refusal).
+      - name: Why this film stopped
+        id: why
+        if: failure()
+        run: echo "refusal=$(tail -n 4 gate.txt 2>/dev/null | tr '\n' ' ' | tr -d '"' | cut -c1-700)" >> "$GITHUB_OUTPUT"
 
   # RENDER GATE 3) LOOK CHECK ON THE REAL RENDERER before the 3 hour render (2026-12-19). Eight frames spread over the film
   # are rendered here with the same Blender as the film; tools/ht3d_gate.py look measures their brightness and asks a
@@ -68,9 +81,11 @@ jobs:
     if: inputs.frames == ''
     runs-on: ubuntu-latest
     permissions: {actions: read, contents: write}   # contents write: only for the refused-look release below (2026-12-26)
-    timeout-minutes: 60
+    timeout-minutes: 200   # 60 until 2026-12-26; a self-repair can add two rounds of up to three renders of the eight frames (scissors: about 10 min a render)
     outputs:
-      exposure: ${{ steps.frames.outputs.exposure }}
+      exposure: ${{ steps.repair.outputs.exposure || steps.frames.outputs.exposure }}
+      recolor: ${{ steps.repair.outputs.recolor }}
+      refusal: ${{ steps.why.outputs.refusal }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -87,7 +102,7 @@ jobs:
           N=${{ needs.voice.outputs.n }}
           export FRAMES=$(python3 -c "n=$N; print(','.join(str(max(1, int(n * k / 8.0)) if k else 3) for k in range(8)))")
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; fi
-          echo "look frames $FRAMES of $N"
+          echo "look frames $FRAMES of $N"; echo "$FRAMES" > look-frames.txt
           if [ -n "${{ inputs.exposure }}" ]; then export EXPOSURE="${{ inputs.exposure }}"; fi
           ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-look.log 2>&1 || true
           grep -E 'RENDER_SECONDS|Error|Traceback|LOOK v2|CAMERA PLAN|CAMERA CHECK|CLEAR CHECK' blender-look.log || true
@@ -116,11 +131,66 @@ jobs:
           echo "exposure=$E" >> "$GITHUB_OUTPUT"; echo "exposure for the film: $E stops"
         id: frames
       - name: Gate, brightness, colour, camera and no people on the real frames
-        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
-        run: python tools/ht3d_gate.py look fr "scripts/ht3d/${{ inputs.topic }}.json" blender-look.log | tee -a "$GITHUB_STEP_SUMMARY"; test "${PIPESTATUS[0]}" = "0"
+        id: gate
+        continue-on-error: true   # 2026-12-26: a refusal no longer ends the job here; the self-repair below gets one try, and the job still fails when the look stays refused
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', LOOK_JSON: look.json}
+        run: python tools/ht3d_gate.py look fr "scripts/ht3d/${{ inputs.topic }}.json" blender-look.log | tee gate-look.txt | tee -a "$GITHUB_STEP_SUMMARY"; test "${PIPESTATUS[0]}" = "0"
+      # SELF-REPAIR, 2026-12-26 (owner: "the system should handle things"). tools/ht3d_repair.py: an ID picture says which
+      # material fills the PIXELS of the refused frames; a dead surface in the floor's plane gets the floor lowered, the
+      # washed-out surfaces that fill the picture get a studio paint (never metal, glow, see-through, a named substance or a
+      # part the script talks about); the frames are rendered and judged again BY THE SAME GATE, at most two rounds. No gate
+      # line is changed and no scene file is rewritten. Parked switch: repo variable HT3D_SELF_REPAIR=off.
+      - name: Self-repair of a refused look (colour, brightness)
+        id: repair
+        if: steps.gate.outcome == 'failure' && vars.HT3D_SELF_REPAIR != 'off'
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', LOOK_JSON: look.json, TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '24', DEVICE: CPU}
+        run: |
+          if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; fi
+          mkdir -p repair/before; for f in fr/*.png; do ffmpeg -y -v error -i "$f" -vf scale=640:-2 -q:v 4 "repair/before/$(basename "${f%.png}").jpg"; done
+          set +e
+          python3 tools/ht3d_repair.py run "${{ inputs.topic }}" fr "${{ steps.frames.outputs.exposure }}" --frames "$(cat look-frames.txt)" \
+            --blender ~/bl/blender-4.2.3-linux-x64/blender --work repair | tee -a "$GITHUB_STEP_SUMMARY"; RC="${PIPESTATUS[0]}"
+          set -e
+          grep -h '^REPAIR' repair/repair-log.txt | tail -n 30 || true
+          if [ "$RC" = "0" ]; then
+            echo "exposure=$(cat repair/exposure.txt)" >> "$GITHUB_OUTPUT"
+            echo "recolor=$(cat repair/recolor-min.json)" >> "$GITHUB_OUTPUT"
+            echo "the film renders with: exposure $(cat repair/exposure.txt) stops, override $(cat repair/recolor-min.json)"
+          fi
+          exit "$RC"
+      - name: Look refused and the self-repair is switched off
+        if: steps.gate.outcome == 'failure' && vars.HT3D_SELF_REPAIR == 'off'
+        run: echo "the gate refused the look and HT3D_SELF_REPAIR is off"; exit 1
+      - name: Why this film stopped
+        id: why
+        if: failure()
+        run: |
+          W="$( (grep -h 'RULE BROKEN' gate-look.txt 2>/dev/null; grep -h '^REPAIR NOT PASSED\|^REPAIR round . result' repair/repair-log.txt 2>/dev/null | tail -n 2) | tr '\n' ' ' | tr -d '"' | cut -c1-800)"
+          echo "refusal=${W:-the look job failed before the gate judged: read the run}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: look-frames, path: fr/, retention-days: 3, if-no-files-found: warn}
+      - uses: actions/upload-artifact@v4   # the film's release gets look-repair.json from here (join job)
+        if: steps.repair.outcome == 'success'
+        with: {name: look-repair, path: repair/look-repair.json, retention-days: 3, if-no-files-found: warn}
+      # A REPAIRED look that passed: the frames before and after, the log and the override go on a release so the result can
+      # be LOOKED at without anyone waiting for it, and the override is saved in the repo, where the scene code finds it on
+      # every later render of this topic (motion_modal/scenes/ht3d_recolor.py). Baking it into the scene file is a person's
+      # choice later; park the saved file then (move it to data/howitticks/recolor/_parked/).
+      - name: Repaired look on a release, override saved
+        if: success() && steps.repair.outcome == 'success'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p small; for f in fr/*.png; do ffmpeg -y -v error -i "$f" -vf scale=640:-2 -q:v 4 "small/$(basename "${f%.png}").jpg"; done
+          (cd small && zip -q ../look-repaired.zip *.jpg); (cd repair/before && zip -q ../../look-before.zip *.jpg) || true
+          gh release create "ht3d-cpucheck-${{ inputs.topic }}-lookrepaired-${{ github.run_id }}" look-repaired.zip $(ls look-before.zip repair/before.jpg repair/round*.jpg repair/repair-log.txt repair/look-repair.json repair/repair-report.json 2>/dev/null) --prerelease \
+            --title "How It Ticks look repaired: ${{ inputs.topic }}" --notes "The gate refused this look, the self-repair changed colours or the floor, and the gate then passed it. look-repaired.zip = the eight frames the film renders from; look-before.zip = the refused ones; repair-log.txt = what was changed and the numbers. For reading only." || true
+          if [ "${{ github.ref }}" = "refs/heads/master" ]; then
+            mkdir -p data/howitticks/recolor && cp repair/look-repair.json "data/howitticks/recolor/${{ inputs.topic }}.json"
+            git config user.name 'ht3d-bot'; git config user.email 'bot@users.noreply.github.com'
+            git add "data/howitticks/recolor/${{ inputs.topic }}.json" && git commit -qm "HT self-repair: colours for ${{ inputs.topic }} (look run ${{ github.run_id }})" || true
+            for t in 1 2 3; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 5; done || echo "::warning::override not saved in the repo for ${{ inputs.topic }} (it is on the release)"
+          fi
       # 2026-12-26: when the gate refuses the look, the eight frames go on a release as small pictures, so the refusal can be LOOKED at
       # (artifacts cannot be read from the agent workspace). Doorbell was recoloured three times blind that day: saturation 3, 9, then
       # "12 under 12". The tag starts with ht3d-cpucheck, which tools/ht3d_daily.py and the delivery job never take for a film.
@@ -131,15 +201,19 @@ jobs:
           ls fr/*.png >/dev/null 2>&1 || exit 0
           mkdir -p small; for f in fr/*.png; do ffmpeg -y -v error -i "$f" -vf scale=640:-2 -q:v 4 "small/$(basename "${f%.png}").jpg"; done
           (cd small && zip -q ../look-refused.zip *.jpg)
-          gh release create "ht3d-cpucheck-${{ inputs.topic }}-lookrefused-${{ github.run_id }}" look-refused.zip --prerelease \
-            --title "How It Ticks look refused: ${{ inputs.topic }}" --notes "Eight test frames of a look check the gate refused. For reading only." || true
+          # 2026-12-26: with the self-repair, these are the frames of the LAST try; the frames before any repair, the log of
+          # every round and the ID-pass logs ride along, so a refusal can be read without a new run.
+          (cd repair/before 2>/dev/null && zip -q ../../look-before.zip *.jpg) || true
+          zip -q -j repair-logs.zip repair/blender-*.log 2>/dev/null || true
+          gh release create "ht3d-cpucheck-${{ inputs.topic }}-lookrefused-${{ github.run_id }}" look-refused.zip $(ls look-before.zip repair/before.jpg repair/round*.jpg repair/repair-log.txt repair/look-repair.json repair/repair-report.json repair-logs.zip gate-look.txt 2>/dev/null) --prerelease \
+            --title "How It Ticks look refused: ${{ inputs.topic }}" --notes "Test frames of a look check the gate refused, also after the self-repair. look-refused.zip = the last try; look-before.zip = before any repair; repair-log.txt = what was tried and the numbers. For reading only." || true
 
   bank:
     # 2026-12-20 E5 render bank: take a turn before the 12 render jobs start. Waits while another heavy render runs or
     # more than 8 of the account's 20 job slots are taken by others, at most 90 min, then goes ahead (posting never stops).
     # Full renders only; a frames look check is small and never waits. Report in the run log (tools/render_bank.py).
     needs: voice
-    if: inputs.frames == ''
+    if: inputs.frames == '' && inputs.look_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     permissions: {actions: read, contents: read}
@@ -150,7 +224,7 @@ jobs:
         run: python3 tools/render_bank.py gate ht3d-film-cpu 90
   render:
     needs: [voice, look, bank]
-    if: always() && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped') && (needs.bank.result == 'success' || needs.bank.result == 'skipped' || needs.bank.result == 'failure')
+    if: always() && inputs.look_only != 'yes' && needs.voice.result == 'success' && (needs.look.result == 'success' || needs.look.result == 'skipped') && (needs.bank.result == 'success' || needs.bank.result == 'skipped' || needs.bank.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -168,7 +242,7 @@ jobs:
         run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
       - run: sudo rm -f /var/lib/man-db/auto-update; for t in 1 2 3; do timeout 180 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null && break; test $t = 3 && exit 1; echo "apt try $t stalled, retrying"; sleep 15; done
       - name: Render this job's frames on CPU
-        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU}
+        env: {TIMELINE: work/timeline.json, OUT: fr, SAMPLES: '${{ inputs.samples }}', DEVICE: CPU, HT3D_RECOLOR_JSON: '${{ needs.look.outputs.recolor }}'}   # 2026-12-26: the film renders with the SAME override the repaired look passed with (empty = none)
         run: |
           N=${{ needs.voice.outputs.n }}; C=${{ inputs.chunks }}; [ "$C" -gt 12 ] && C=12; [ "$C" -lt 1 ] && C=1; I=${{ matrix.i }}   # same cap as the plan step: with the raw input a run asked for more than 12 would have skipped frames (found 2026-12-19, never hit: every run since the cap sent 12)
           if [ -n "${{ inputs.cuts }}" ]; then export CUTS_PER_BEAT="${{ inputs.cuts }}"; echo "pacing override: $CUTS_PER_BEAT cuts per beat"; fi
@@ -184,7 +258,7 @@ jobs:
           T=$(date +%s); ~/bl/blender-4.2.3-linux-x64/blender -b -P "motion_modal/scenes/${{ inputs.topic }}.py" > blender-$I.log 2>&1 || true
           # the beat rows are indented and end in "sub-shot cuts at frames [...]" (ht3d_build.py ~line 132),
           # so they are matched on that phrase, not on a leading word. Checked against the print before dispatching.
-          grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback|BEAT TABLE|sub-shot cuts at frames|LOOK v2|CAMERA PLAN|CAMERA CHECK|CLEAR CHECK' blender-$I.log || true
+          grep -E 'RENDER_SECONDS|DEVICE|Error|Traceback|BEAT TABLE|sub-shot cuts at frames|LOOK v2|CAMERA PLAN|CAMERA CHECK|CLEAR CHECK|RECOLOR' blender-$I.log || true
           S=$(( $(date +%s) - T )); K=$(ls fr/*.png | wc -l); echo "CPU_SECONDS $S FRAMES $K PER_FRAME $(( S / (K>0?K:1) ))"
           test "$K" -gt 0
           mkdir -p part
@@ -198,7 +272,7 @@ jobs:
 
   motion:
     needs: voice
-    if: inputs.frames == ''
+    if: inputs.frames == '' && inputs.look_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -239,6 +313,10 @@ jobs:
         if: inputs.frames == ''
         continue-on-error: true
         with: {name: motion, path: work}
+      - uses: actions/download-artifact@v4   # 2026-12-26: only there when the look was self-repaired; it goes on the film's release
+        if: inputs.frames == ''
+        continue-on-error: true
+        with: {name: look-repair, path: lookrepair}
       - if: inputs.frames != ''
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
@@ -267,19 +345,44 @@ jobs:
             git add data/howitticks/variety-ledger.json && git commit -qm "HT variety ledger: ${{ inputs.topic }}" || true
             for t in 1 2 3; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep 5; done || echo "::warning::variety ledger not saved for ${{ inputs.topic }}"
           fi
-          gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) $(ls blender-logs.zip 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
+          gh release create "ht3d-${{ inputs.topic }}-${{ github.run_id }}" "${{ inputs.topic }}-3d.mp4" work/timeline.json work/film.mp4 work/voice.wav $(ls work/motion.json 2>/dev/null) $(ls blender-logs.zip 2>/dev/null) $(ls lookrepair/look-repair.json 2>/dev/null) --title "How It Ticks 3D (CPU) - ${{ inputs.topic }} ${{ github.run_id }}" --notes "3D film for owner review (not posted). Rendered free on GitHub CPU." --prerelease
 
   next:
     # 2026-12-14: chain the remaining films so only a couple run at once (the free plan shares 20 jobs with the daily runs).
-    needs: [join]
-    if: always() && inputs.next != '' && inputs.frames == ''
+    # 2026-12-26 NEVER LOSE THE DAY: this job now also runs when the film was REFUSED (a gate in the voice job, the look
+    # after its self-repair, or a failed render) and no chain was given. tools/ht3d_daily.py --after-refusal writes the
+    # film and its reason into data/howitticks/refused.json and starts the next film of the queue in the same hour: at
+    # most one chain at a time, at most 3 films a day, never the refused film. Before this a refused film with no chain
+    # meant nothing rendered until the next ht3d-daily run, up to 12 hours later. A run a person cancels starts nothing.
+    # Parked switch: repo variable HT3D_SAME_HOUR=off (the refusal is still recorded).
+    needs: [voice, look, join]
+    if: always() && !cancelled() && inputs.frames == '' && inputs.look_only != 'yes' && (inputs.next != '' || needs.join.result != 'success')
     runs-on: ubuntu-latest
-    permissions: {actions: write}
+    timeout-minutes: 10
+    permissions: {actions: write, contents: write}
     steps:
-      - env: {GH_TOKEN: '${{ github.token }}', NEXT: '${{ inputs.next }}'}
+      - uses: actions/checkout@v4
+      - name: Film made, start the next of the chain
+        if: needs.join.result == 'success'
+        env: {GH_TOKEN: '${{ github.token }}', NEXT: '${{ inputs.next }}'}
         run: |
           FIRST="${NEXT%%,*}"; REST="${NEXT#*,}"; [ "$REST" = "$NEXT" ] && REST=""
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/ht3d-film-cpu.yml/dispatches" -f ref="${{ github.ref_name }}" \
             -f "inputs[topic]=$FIRST" -f "inputs[samples]=${{ inputs.samples }}" -f "inputs[chunks]=${{ inputs.chunks }}" -f "inputs[next]=$REST" \
             -f "inputs[again]=${{ inputs.again }}"   # 2026-12-22 11:59 AM CT: a chain of remakes keeps again=yes (garage door then pull starter, both rendered under 12 h before)
           echo "started $FIRST, then: ${REST:-nothing}"
+      - name: Film refused, record it and start the next film in the same hour
+        if: needs.join.result != 'success'
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          HT3D_SAME_HOUR: '${{ vars.HT3D_SAME_HOUR }}'
+          REASON: "${{ needs.voice.outputs.refusal }}${{ needs.look.outputs.refusal }}"
+          STAGE: "${{ needs.voice.result != 'success' && 'voice' || (needs.look.result != 'success' && 'look' || 'render') }}"
+        run: |
+          python3 tools/ht3d_daily.py --after-refusal "${{ inputs.topic }}" --run "${{ github.run_id }}" --next "${{ inputs.next }}" --reason "$REASON" --stage "$STAGE" \
+            --again "${{ inputs.again }}" --samples "${{ inputs.samples }}" --chunks "${{ inputs.chunks }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.ref }}" = "refs/heads/master" ] && [ -n "$(git status --porcelain data/howitticks/refused.json)" ]; then
+            git config user.name 'ht3d-bot'; git config user.email 'bot@users.noreply.github.com'
+            git add data/howitticks/refused.json && git commit -qm "HT refused: ${{ inputs.topic }} ($STAGE, run ${{ github.run_id }})" || true
+            for t in 1 2 3; do git pull -q --rebase --autostash origin master && git push -q origin HEAD:master && break; sleep 5; done || echo "::warning::refused.json not saved for ${{ inputs.topic }}"
+          fi

@@ -131,30 +131,41 @@ def people_in(frames):
 
 
 def look(frames_dir, script, log=''):
+    # 2026-12-26: the same judgement as before, and it now also says WHAT is broken in a small file (LOOK_JSON=<path>), so
+    # the look job's self-repair (tools/ht3d_repair.py) knows whether it is colour, brightness, the camera or people.
+    # No line was changed.
+    res = {'ok': False, 'broken': [], 'brightness': None, 'brightness_line': None, 'saturation': None, 'saturation_line': SAT_LINE}
+    def out(ok):
+        res['ok'] = bool(ok)
+        if os.environ.get('LOOK_JSON'):
+            try: Path(os.environ['LOOK_JSON']).write_text(json.dumps(res))
+            except OSError as e: print('LOOK result file not written:', e)
+        return ok
     frames = sorted(Path(frames_dir).glob('*.png'))
-    if not frames: print('LOOK FAILED: no test frames were rendered'); return False
+    if not frames: print('LOOK FAILED: no test frames were rendered'); res['broken'].append('no frames'); return out(False)
     sc = json.loads(Path(script).read_text())
     new_rules = bool(sc.get('visual_idea')) and not sc.get('style_test')    # films written under the 2026-12-22 rules
     need = float(sc.get('look_min_brightness', BRIGHT_LINE if new_rules else DARK_STOP))   # a scene may set its own line
     vals = [(f.name, luma(f)) for f in frames]; vals = [(n, v) for n, v in vals if v is not None]
     avg = sum(v for _, v in vals) / len(vals)
+    res['brightness'], res['brightness_line'] = round(avg, 1), need
     print('LOOK brightness (average luma, 0 to 255): ' + ', '.join('%s %.0f' % (n, v) for n, v in vals) + ' | average %.0f, line %.0f' % (avg, need))
     ok = avg >= need
-    if not ok: print('RULE BROKEN brightness: average %.0f is under the line %.0f' % (avg, need))
+    if not ok: print('RULE BROKEN brightness: average %.0f is under the line %.0f' % (avg, need)); res['broken'].append('brightness')
     sv = [x for x in (sat(f) for f in frames) if x is not None]
     if sv:
-        savg = sum(sv) / len(sv)
+        savg = sum(sv) / len(sv); res['saturation'] = round(savg, 1)
         print('LOOK colour (average saturation, 0 to 255): %.0f, line %d%s' % (savg, SAT_LINE, '' if new_rules else ' (not enforced for this film)'))
-        if new_rules and savg < SAT_LINE: print('RULE BROKEN colour: the picture is washed out, saturation %.0f is under %d' % (savg, SAT_LINE)); ok = False
+        if new_rules and savg < SAT_LINE: print('RULE BROKEN colour: the picture is washed out, saturation %.0f is under %d' % (savg, SAT_LINE)); ok = False; res['broken'].append('colour')
     if log:
         cok, why = camera_check(log)
         print('LOOK camera:', {True: 'ok', False: 'TOO FLAT', None: 'not checked'}[cok], '|', why)
-        if new_rules and cok is not True: print('RULE BROKEN camera: every film needs a clear push-in on the key part and a pull-back to the whole machine'); ok = False
+        if new_rules and cok is not True: print('RULE BROKEN camera: every film needs a clear push-in on the key part and a pull-back to the whole machine'); ok = False; res['broken'].append('camera')
     ppl, why = people_in(frames)
     print('LOOK people check:', {True: 'PEOPLE SEEN', False: 'none seen', None: 'not checked'}[ppl], '|', why)
-    if ppl: print('RULE BROKEN no people, no hands:', why); ok = False
+    if ppl: print('RULE BROKEN no people, no hands:', why); ok = False; res['broken'].append('people')
     print('LOOK', 'ok' if ok else 'FAILED')
-    return ok
+    return out(ok)
 
 
 def repeat(topic, again=''):

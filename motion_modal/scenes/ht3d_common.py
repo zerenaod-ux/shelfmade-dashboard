@@ -5,9 +5,13 @@ objects, its motion and its camera plan. Rules learned on the seatbelt film are 
 - every value is a function of time, so any frame range renders on its own (the film is split across GPUs);
 - no subtitles or title text here (the owner's rule); the motion carries the story.
 Env: TIMELINE, OUT, F0, F1, FRAMES (comma list, for quick checks), SAMPLES, SCALE (%), DEVICE (GPU or CPU),
-EXPOSURE (stops, set by the look check), HT3D_LOOK=v1 (the look and camera before 2026-12-22)."""
+EXPOSURE (stops, set by the look check), HT3D_LOOK=v1 (the look and camera before 2026-12-22),
+HT3D_RECOLOR / HT3D_RECOLOR_JSON (colour override from the look job's self-repair, 2026-12-26; HT3D_RECOLOR=off = the
+scene exactly as its file says), HT3D_ID_PASS=1 (draw every material as one flat colour, to count pixels; ht3d_recolor.py)."""
 import bpy, json, math, os, sys, time
 from mathutils import Vector, Quaternion, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ht3d_recolor
 
 
 LOOK_V2 = os.environ.get('HT3D_LOOK', 'v2') != 'v1'
@@ -76,8 +80,32 @@ def sky(sc, strength=.3, elevation=35, rotation=140):
 SEE_THROUGH = []     # 2026-12-23: (alpha input, the alpha the scene asked for, name) of every see-through COVER; see ht3d_camplan.clear_factor
 
 
+# 2026-12-26 SELF-REPAIR (ht3d_recolor.py has the why). MATS: what every material was asked to be, so the ID pass can say
+# which material fills the picture. _RECOLOR: the colour override, read once, after setup() knows the topic.
+MATS = []
+_RECOLOR = None
+FLOOR_Z = 0.
+
+
+def recolor():
+    global _RECOLOR
+    if _RECOLOR is None:
+        try:
+            # TOPIC is set by setup(); a scene that made a material before setup() would otherwise never find its saved override
+            _RECOLOR, where = ht3d_recolor.load(TOPIC or _load_script()[0], os.path.dirname(os.path.abspath(__file__)))
+        except Exception as e:
+            _RECOLOR, where = {'materials': {}}, 'not read: %s' % e
+        if where: print('RECOLOR source', where, '| materials', sorted(_RECOLOR.get('materials', {})), '| floor_z', _RECOLOR.get('floor_z'), flush=True)
+    return _RECOLOR
+
+
 def mat(name, col, rough=.5, metal=0., coat=0., emit=0., bump=0., glass=0., alpha=1., clear=False):
+    asked = tuple(col)
+    col, changed = ht3d_recolor.colour_for(name, col, recolor(), emit, glass, alpha, metal)
+    if changed: print('RECOLOR %s (%s) -> (%s)' % (name, ', '.join('%.2f' % x for x in asked), ', '.join('%.2f' % x for x in col)), flush=True)
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes; b = n['Principled BSDF']
+    MATS.append({'name': name, 'real': m.name, 'col': [round(float(x), 4) for x in asked], 'now': [round(float(x), 4) for x in col], 'rough': rough,
+                 'metal': metal, 'emit': emit, 'glass': glass, 'alpha': alpha, 'coat': coat})
     b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     if coat: b.inputs['Coat Weight'].default_value = coat
     if emit: b.inputs['Emission Color'].default_value = (*col, 1); b.inputs['Emission Strength'].default_value = emit
@@ -151,10 +179,70 @@ def render(sc, tl, update):
     t0 = time.time()
     if os.environ.get('MOTION_ONLY'):   # 2026-12-14 owner: each part makes ITS OWN sound. No pictures: record how every part moves.
         return record_motion(sc, tl, update, fps, end, out)
+    ids = id_pass(sc) if os.environ.get('HT3D_ID_PASS') else None
+    flat = {}
     for f in frames:
         update(scene_time((f - 1) / fps)); sc.frame_set(f); sc.render.filepath = os.path.join(out, 'f_%05d.png' % f)
+        if ids is not None: _flat_on_floor(sc, flat)
         bpy.ops.render.render(write_still=True)
+    if ids is not None:
+        json.dump({'topic': TOPIC, 'frames': list(frames), 'tolerance': ht3d_recolor.id_tolerance(len(ids)), 'floor_z': FLOOR_Z, 'materials': ids,
+                   'on_floor': sorted(flat.values(), key=lambda x: -x['area'])}, open(os.path.join(out, 'id_map.json'), 'w'), indent=1)
+        print('ID PASS materials', len(ids), 'surfaces in the floor plane', len(flat), flush=True)
     print('RENDER_SECONDS', round(time.time() - t0, 1), 'FRAMES', len(frames), flush=True)
+
+
+def id_pass(sc):
+    """2026-12-26: turn the scene into a MATERIAL ID picture. Every material becomes one flat colour of its own (no light,
+    no shading, one sample), see-through covers become invisible (what is behind them is what the viewer looks at), the
+    lights are hidden and the background is black. Returns {material: facts + its colour}; render() writes it to
+    OUT/id_map.json beside the pictures. tools/ht3d_repair.py counts the colours. The film is never rendered like this."""
+    sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.render.dither_intensity = 0
+    for k, v in (('use_adaptive_sampling', False), ('filter_width', .01)):
+        try: setattr(sc.cycles, k, v)
+        except Exception: pass
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = 0; sc.view_settings.gamma = 1
+    try: sc.view_settings.look = 'None'
+    except TypeError: pass
+    sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'; sc.render.image_settings.color_depth = '8'
+    if sc.world and sc.world.use_nodes:
+        bg = sc.world.node_tree.nodes.get('Background')
+        if bg:
+            for l in list(bg.inputs['Color'].links): sc.world.node_tree.links.remove(l)
+            bg.inputs['Color'].default_value = (0, 0, 0, 1); bg.inputs['Strength'].default_value = 0
+    for o in sc.objects:
+        if o.type == 'LIGHT': o.hide_render = True
+    known = {x['real']: x for x in MATS}
+    mats = [m for m in bpy.data.materials if m.use_nodes and m.node_tree]
+    out = {}
+    for m, c in zip(mats, ht3d_recolor.id_colors(len(mats))):
+        info = dict(known.get(m.name) or {'name': m.name, 'unknown': True}); nt = m.node_tree
+        o = next((x for x in nt.nodes if x.type == 'OUTPUT_MATERIAL'), None)
+        if o is None: continue
+        if info.get('alpha', 1.) < 1.:
+            sh = nt.nodes.new('ShaderNodeBsdfTransparent'); info['hidden'] = True
+        else:
+            sh = nt.nodes.new('ShaderNodeEmission'); sh.inputs['Strength'].default_value = 1.
+            sh.inputs['Color'].default_value = (*(ht3d_recolor.srgb_to_linear(v) for v in c), 1)
+        nt.links.new(sh.outputs[0], o.inputs['Surface'])
+        info['id'] = list(c); out[m.name] = info
+    return out
+
+
+def _flat_on_floor(sc, found):
+    """Remember every visible mesh whose top or bottom lies in the studio floor's plane (two surfaces in one plane
+    render black). Read from the bounding box in world space, at each test frame."""
+    bpy.context.view_layer.update()
+    for o in sc.objects:
+        if o.type != 'MESH' or o.name in ('floor', 'backdrop') or o.hide_render: continue
+        p = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        zs = [v.z for v in p]; area = (max(v.x for v in p) - min(v.x for v in p)) * (max(v.y for v in p) - min(v.y for v in p))
+        top, bot = abs(max(zs) - FLOOR_Z) < 3e-4, abs(min(zs) - FLOOR_Z) < 3e-4
+        if not (top or bot) or area <= 0: continue
+        m = o.data.materials[0].name if o.data.materials else ''
+        old = found.get(o.name)
+        if old is None or area > old['area']:
+            found[o.name] = {'object': o.name, 'material': m, 'zmin': round(min(zs), 5), 'zmax': round(max(zs), 5), 'area': round(area, 6), 'top_in_floor': top}
 
 
 # 2026-12-20: sound EVENTS a scene can place by time, for sounds no part's own motion can make (the tape measure's hook
@@ -209,7 +297,13 @@ def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), r
     w.node_tree.nodes['Background'].inputs['Color'].default_value = ((*(min(1., .06 + c * 1.5) for c in back), 1) if v2 else (*back, 1))
     w.node_tree.nodes['Background'].inputs['Strength'].default_value = (.7 if v2 else .6)   # .7, not 1.0: at 1.0 the pull starter check (2026-12-22) lost its shadows and read hazy
     F = mat('floor', floor, .55, coat=.15)
-    bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, 0, 0)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(F)
+    # 2026-12-26: the floor can be lowered by the look job's self-repair (floor_z). Scissors was refused on Dec 24 (run
+    # 51477168578: brightness 56 against 115 at +2 stops) because its table top lay in the SAME plane as this floor, and two
+    # surfaces in one plane render black. Nothing here guesses: the repair measures a dead surface first (tools/ht3d_repair.py).
+    global FLOOR_Z
+    FLOOR_Z = float(recolor().get('floor_z') or 0.)
+    if FLOOR_Z: print('RECOLOR floor lowered to z=%.4f' % FLOOR_Z, flush=True)
+    bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, 0, FLOOR_Z)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(F)
     bpy.ops.mesh.primitive_plane_add(size=size * 6, location=(0, size * 1.6, size * 1.5), rotation=(math.radians(90), 0, 0))
     bk = bpy.context.object; bk.name = 'backdrop'; bk.data.materials.append(mat('backdrop', back, .8))
     out = []
