@@ -65,3 +65,4 @@
 {"at": "2026-12-27T11:42Z", "kind": "rerun", "workflow": "sys-doodles-status", "run": 52100899788, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-27T12:03Z", "kind": "doctor", "workflow": "sys-doodles-status", "run": 52100899788, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-27T12:24Z", "kind": "refill", "workflow": "yt-doodles-shorts.yml", "run": null, "what": "doodles: 2026-12-28 has 0 of 2; booking job started (ok)"}
+{"at": "2026-12-27T13:09Z", "kind": "rerun", "workflow": "sys-doodles-status", "run": 52112221026, "what": "failed: re-ran its failed jobs once (ok)"}
