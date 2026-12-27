@@ -1,0 +1,24 @@
+{
+ "topic": "phone_buzz",
+ "made": "tools/ht3d_repair.py, look job run 52113933331",
+ "materials": {},
+ "why": [
+  "DEAD SURFACE table (object table): its top lies in the plane of the studio floor, and the two fill 56% of the pixels (measured luma 37 at +2.08 stops). Two faces in one plane render black. Floor lowered to z=-0.0210; the exposure starts again from 0."
+ ],
+ "floor_z": -0.021,
+ "before": {
+  "brightness": 114.6,
+  "saturation": 9.3,
+  "broken": [
+   "brightness",
+   "colour"
+  ],
+  "exposure": 2.08
+ },
+ "after": {
+  "brightness": 132.8,
+  "saturation": 24.8,
+  "exposure": -0.48
+ },
+ "rounds": 1
+}
