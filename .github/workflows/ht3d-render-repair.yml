@@ -1,0 +1,33 @@
+name: ht3d-render-repair
+# 2026-12-27 (phase 1, "never lose a day"): when a How It Ticks film run fails AFTER its picture test passed (a render
+# part or the join died, for example on a runner that hung), the failed jobs start again by themselves, at most twice.
+# A run whose picture test (job "look") or voice failed is NOT started again here: that is a refusal with a reason, the
+# self-repair in the look job and the next-film rule already handle it. After the third failed attempt the run stays
+# red and this job prints HT RENDER BROKEN. Switch: repo variable HT3D_RENDER_SELF_RETRY=off.
+on:
+  workflow_run:
+    workflows: [ht3d-film-cpu]
+    types: [completed]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  repair:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && vars.HT3D_RENDER_SELF_RETRY != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - run: |
+          gh api "repos/$GH_REPO/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[]|[(.name|split(" ")[0]),.conclusion]|@tsv' > jobs.tsv
+          cat jobs.tsv
+          if ! grep -qP '^look\tsuccess$' jobs.tsv; then echo "not a render fault (the picture test or the voice did not pass): nothing started again"; exit 0; fi
+          if [ "$ATTEMPT" -lt 3 ]; then
+            gh run rerun "$RUN" --failed && echo "SELF RETRY: ht3d-film-cpu run $RUN attempt $ATTEMPT failed after its picture test, failed jobs are started again"
+          else
+            echo "HT RENDER BROKEN: run $RUN failed $ATTEMPT times, not retried again"; exit 1
+          fi
