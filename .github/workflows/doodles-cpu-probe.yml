@@ -1,0 +1,98 @@
+name: doodles-cpu-probe
+# 2026-12-26: MEASURE ONLY. How long does ONE Doodles still take on a free public runner's CPU, with the SAME picture
+# model the Kaggle GPU uses (FLUX.2 klein 4B, 4 steps), run by stable-diffusion.cpp from quantized files?
+# Draws the master and one acting still of an already released story at several sizes and puts the pictures and a
+# timing table on a prerelease doodles-cpuprobe-<run> (artifacts cannot be read from the agent workspace).
+# Never posts, never opens a review card, touches no story. By hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: 'jobs file under doodles_engine/cutout/sb/ (without .json)', default: '20261225-f2c6'}
+      sizes: {description: 'draw sizes WxH, space separated, smallest first', default: '544x960 720x1280 1088x1920'}
+      quant: {description: 'picture model file pattern (regex on the file name)', default: 'Q8_0'}
+      still: {description: 'which acting still to draw from the master', default: 'a05'}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: master}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet pillow requests
+      - name: Machine
+        run: |
+          nproc; free -g | head -2; lscpu | grep -E 'Model name|Flags' | cut -c1-900; df -h . | tail -1
+      - name: Build stable-diffusion.cpp (pinned commit)
+        run: |
+          t0=$(date +%s)
+          git clone -q https://github.com/leejet/stable-diffusion.cpp sdcpp
+          cd sdcpp && git checkout -q 75c49f8551fd1c9fb2b7747a78311a138a7e29e6 && git submodule update -q --init --recursive
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >/dev/null
+          cmake --build build --config Release -j 4 2>&1 | tail -3
+          ls -la build/bin/
+          echo "BUILD_SECONDS=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_WORKSPACE/timing.txt"
+      - name: Model files
+        env:
+          QUANT: ${{ inputs.quant }}
+        run: |
+          mkdir -p models
+          python - <<'EOF'
+          import os, re, requests, subprocess, time
+          def tree(repo):
+              r = requests.get('https://huggingface.co/api/models/%s/tree/main?recursive=1' % repo, timeout=60); r.raise_for_status()
+              return [(x['path'], x.get('size', 0)) for x in r.json() if x.get('type') == 'file']
+          def get(repo, pat, name):
+              files = tree(repo); print(repo, [(p, round(s / 1e9, 2)) for p, s in files])
+              hit = [p for p, s in files if re.search(pat, p)]
+              if not hit: raise SystemExit('no file matching %s in %s' % (pat, repo))
+              t = time.time()
+              subprocess.run(['curl', '-sSL', '--fail', '--retry', '3', '-o', 'models/' + name, 'https://huggingface.co/%s/resolve/main/%s' % (repo, hit[0])], check=True)
+              print('GOT', repo, hit[0], round(os.path.getsize('models/' + name) / 1e9, 2), 'GB', round(time.time() - t), 's', flush=True)
+          get('leejet/FLUX.2-klein-4B-GGUF', os.environ['QUANT'] + r'.*\.gguf$', 'klein.gguf')
+          get('unsloth/Qwen3-4B-GGUF', r'Qwen3-4B-Q4_K_M\.gguf$', 'qwen.gguf')
+          get('Comfy-Org/flux2-klein-4B', r'vae/.*\.safetensors$', 'vae.safetensors')
+          EOF
+          ls -la models
+      - name: Draw and time
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STORY: ${{ inputs.story }}
+          SIZES: ${{ inputs.sizes }}
+          STILL: ${{ inputs.still }}
+        run: |
+          case "$STORY$STILL" in *[!A-Za-z0-9_-]*) echo bad; exit 1;; esac
+          REL="doodles-cpuprobe-${{ github.run_id }}"
+          gh release create "$REL" timing.txt --prerelease --title "Doodles CPU stills probe ${{ github.run_id }}" --notes "Measurement only. Not a video, never posts."
+          mkdir -p out
+          python - <<'EOF'
+          import json, os
+          J = json.load(open('doodles_engine/cutout/sb/%s.json' % os.environ['STORY']))
+          by = {j['name']: j for j in J['jobs']}
+          m, a = by['master'], by[os.environ['STILL']]
+          open('out/master.txt', 'w').write(J['prefix'][m['kind']] + m['prompt'])
+          open('out/still.txt', 'w').write(J['prefix'][a['kind']] + a['prompt'])
+          open('out/seeds.txt', 'w').write('%d %d' % (int(m.get('seed', 11)), int(a.get('seed', 11))))
+          EOF
+          read MSEED ASEED < out/seeds.txt
+          draw() {  # draw <ref picture> <prompt file> <WxH> <seed> <out png> <label>
+            W=${3%x*}; H=${3#*x}
+            python -c "from PIL import Image; import sys; Image.open(sys.argv[1]).convert('RGB').resize(($W,$H), Image.LANCZOS).save('out/ref_in.png')" "$1"
+            t=$(date +%s)
+            /usr/bin/time -v timeout 100m sdcpp/build/bin/sd-cli --diffusion-model models/klein.gguf --vae models/vae.safetensors --llm models/qwen.gguf \
+              -r out/ref_in.png -p "$(cat $2)" --cfg-scale 1.0 --sampling-method euler --steps 4 -W $W -H $H -s $4 -t 4 --diffusion-fa -o "$5" -v > "out/$6.log" 2>&1
+            rc=$?
+            echo "$6 | $3 | rc $rc | $(( $(date +%s) - t )) s | peak RAM $(grep 'Maximum resident' out/$6.log | awk '{print int($NF/1024)}') MB" | tee -a timing.txt
+            grep -E 'sampling completed|step .*/4|generate_image completed|loading .* completed|decode_first_stage completed|get_learned_condition completed|compute buffer' "out/$6.log" | tail -12 || true
+            tail -5 "out/$6.log" > "out/$6.tail.txt"
+            for f in "$5" timing.txt "out/$6.tail.txt"; do [ -f "$f" ] && gh release upload "$REL" "$f" --clobber || true; done
+            return 0
+          }
+          for S in $SIZES; do
+            draw doodles_engine/cutout/assets/ref_base.png out/master.txt $S $MSEED out/master_$S.png master_$S
+            [ -f out/master_$S.png ] && draw out/master_$S.png out/still.txt $S $ASEED out/${STILL}_$S.png ${STILL}_$S
+          done
+          cat timing.txt
