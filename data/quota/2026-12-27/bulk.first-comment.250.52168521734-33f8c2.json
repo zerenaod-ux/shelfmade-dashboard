@@ -1,0 +1,10 @@
+{
+ "job": "first-comment",
+ "kind": "bulk",
+ "units": 250,
+ "calls": {
+  "commentThreads.insert": 5
+ },
+ "run": "52168521734-33f8c2",
+ "at": "2026-12-27T20:41:47Z"
+}
