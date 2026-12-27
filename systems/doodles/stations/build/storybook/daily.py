@@ -430,10 +430,27 @@ def check(out, stills):
     print('stills ok, %d fell back to the master' % len(miss))
 
 
+def probe_seconds(video):
+    import subprocess
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(video)], capture_output=True, text=True).stdout or 0)
+
+
 def pack(out, video):
     import shutil, subprocess, zipfile
     s = json.loads((Path(out) / 'story.json').read_text())
-    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout or 0)
+    dur = probe_seconds(video)
+    # 2026-12-27: a video a little over the 59 s stop is played a little faster so it fits, never thrown away. Run 52087308435 took
+    # five hours (second machine) and was refused here for 59.2 s, 0.2 s over. Only up to 62 s (at most 5.5 percent faster, to 58.8 s);
+    # anything longer is a real fault and still stops. DOODLES_FIT_LENGTH=0 gives the old stop back.
+    if 59 < dur <= 62 and os.environ.get('DOODLES_FIT_LENGTH', '1') != '0':
+        k = dur / 58.8; tmp = str(Path(video).with_suffix('.fit.mp4'))
+        r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video, '-filter_complex', f'[0:v]setpts=PTS/{k:.5f}[v];[0:a]atempo={k:.5f}[a]',
+                            '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
+                            '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], capture_output=True, text=True)
+        if r.returncode == 0 and Path(tmp).is_file():
+            was = dur; shutil.move(tmp, video); dur = probe_seconds(video)
+            print('LENGTH FIT: %.1f s was over 59 s, played %.1f percent faster, now %.1f s' % (was, (k - 1) * 100, dur))
+        else: print('LENGTH FIT failed:', (r.stderr or '')[-300:])
     if not 12 <= dur <= 59: sys.exit('bad length %.1f s' % dur)
     title = re.sub(r'\s+', ' ', s['title']).strip()
     if '| Leo & Mia' not in title: title = title[:70] + ' | Leo & Mia'
