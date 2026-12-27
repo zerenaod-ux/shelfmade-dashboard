@@ -9,7 +9,7 @@ sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
 # (.3, .28, .25) and is a large part of the picture, so it is now warm wood. Not seen by eye yet: the look job is the judge.
 studio(sc, floor=(.42, .23, .10), back=(.07, .07, .08), size=.4, power=1.)
 # 2026-12-26: a painted teal wall. It was cream (.75, .72, .66), filled the frame and the look check measured colour saturation 3 against the line 12 (run 51970608345).
-# 2026-12-26 8:45 PM CT, after LOOKING at the refused frames (release ht3d-cpucheck-doorbell-lookrefused-52041393343): six of the eight
+# 2026-12-26 8:40 PM CT, after LOOKING at the refused frames (release ht3d-cpucheck-doorbell-lookrefused-52041393343): six of the eight
 # frames are close-ups filled by the BACKPLATE, not the wall. It was near black (.12, .12, .13), then cream by my blind guess (.95, .88, .72):
 # grey either way. It is deep blue now, so copper, gold and steel stand out. And the pale glow cylinder over the coil hid the coil in the
 # close-ups (owner rule of Dec 23: nothing see-through over the part): the glow material is now a cover that steps out (clear=True).
