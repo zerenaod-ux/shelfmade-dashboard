@@ -5,10 +5,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ht3d_build import *  # noqa: F401,F403
 
 sc, TL = setup(); at = timeline_at(TL); END = TL['seconds']
-studio(sc, floor=(.3, .28, .25), back=(.07, .07, .08), size=.4, power=1.)
+# 2026-12-26 7:28 PM CT: with the teal wall the look check measured colour saturation 9, still under 12 (run 52035056204). The floor was grey
+# (.3, .28, .25) and is a large part of the picture, so it is now warm wood. Not seen by eye yet: the look job is the judge.
+studio(sc, floor=(.42, .23, .10), back=(.07, .07, .08), size=.4, power=1.)
 # 2026-12-26: a painted teal wall. It was cream (.75, .72, .66), filled the frame and the look check measured colour saturation 3 against the line 12 (run 51970608345).
 # The first try put this note in the middle of the line and cut BAR off (run 52027761022: name 'BAR' is not defined). My error.
-WALL = mat('wall', (.10, .42, .52), .8, bump=.2); BAR = brushed('tone_bar', (.85, .7, .35), .18)
+WALL = mat('wall', (.05, .40, .55), .8, bump=.2); BAR = brushed('tone_bar', (.85, .7, .35), .18)
 COPPER = mat('copper', (.85, .42, .2), .3, 1.); STEEL = brushed('steel', (.6, .6, .63), .25)
 GLOW = mat('current', (.3, .7, 1.), .3, emit=2.5, alpha=.22); WAVE = mat('wave', (1., .85, .5), .3, emit=3., alpha=.6)
 BTNM = plastic('button', (.9, .9, .88), .3)
