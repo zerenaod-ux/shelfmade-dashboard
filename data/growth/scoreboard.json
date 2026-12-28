@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-28T15:28:13+00:00",
+ "updated": "2026-12-28T16:21:24+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
     "videos": 316,
-    "views": 4786,
+    "views": 4787,
     "likes": 128,
     "subs": 11,
     "est_watch_hours": 29.5
@@ -25,8 +25,8 @@
      "id": "zO_QwwPWhAk",
      "title": "Why Venus Spins Backwards \ud83e\ude90",
      "views": 48,
-     "vpd": 4.12,
-     "age_days": 11.6,
+     "vpd": 4.11,
+     "age_days": 11.7,
      "avg_percent": 6.29,
      "subs": 0
     },
@@ -35,7 +35,7 @@
      "title": "How Woodpeckers Beat Brain Shocks \u26a1",
      "views": 96,
      "vpd": 3.62,
-     "age_days": 26.5,
+     "age_days": 26.6,
      "avg_percent": 247.01,
      "subs": 0
     },
@@ -43,8 +43,8 @@
      "id": "-H37SKB1H5U",
      "title": "How Arctic Foxes Outsmart Winter \u2744",
      "views": 47,
-     "vpd": 3.48,
-     "age_days": 13.5,
+     "vpd": 3.47,
+     "age_days": 13.6,
      "avg_percent": 26.86,
      "subs": 0
     },
@@ -52,8 +52,8 @@
      "id": "YhZ7KAe15kY",
      "title": "Allen: Thought Creates Your Reality \ud83c\udf31",
      "views": 33,
-     "vpd": 3.47,
-     "age_days": 9.5,
+     "vpd": 3.45,
+     "age_days": 9.6,
      "avg_percent": 26.38,
      "subs": 0
     }
@@ -64,7 +64,7 @@
      "title": "Why The Horizon Moon Looks Giant \ud83c\udf15",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 28.6,
+     "age_days": 28.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -73,7 +73,7 @@
      "title": "Lao Tzu would hate how you live.",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 39.6,
+     "age_days": 39.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -82,7 +82,7 @@
      "title": "Think before you fight | The Art of War",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 47.6,
+     "age_days": 47.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -216,21 +216,21 @@
     },
     {
      "metric": "vpd",
-     "feature": "title length",
-     "value": "medium title (6-8 words)",
-     "n": 56,
-     "median_vpd": 0.28,
-     "lift": 0.89,
-     "rest_median_vpd": 0.34
-    },
-    {
-     "metric": "vpd",
      "feature": "command/hook opener",
      "value": "other opener",
      "n": 99,
      "median_vpd": 0.27,
      "lift": 0.87,
      "rest_median_vpd": 0.35
+    },
+    {
+     "metric": "vpd",
+     "feature": "title length",
+     "value": "medium title (6-8 words)",
+     "n": 56,
+     "median_vpd": 0.27,
+     "lift": 0.87,
+     "rest_median_vpd": 0.34
     },
     {
      "metric": "vpd",
@@ -507,13 +507,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": -92,
+    "views": -91,
     "likes": -1,
     "subs": 0,
     "videos": 4
    },
    "change_7d": {
-    "views": -6,
+    "views": -5,
     "likes": -3,
     "subs": 0,
     "videos": 13
@@ -522,7 +522,7 @@
   "mindlore": {
    "totals": {
     "videos": 257,
-    "views": 18225,
+    "views": 18230,
     "likes": 228,
     "subs": 18,
     "est_watch_hours": 97.7
@@ -534,8 +534,8 @@
      "id": "2bOuW9kV2uM",
      "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
      "views": 1164,
-     "vpd": 92.98,
-     "age_days": 12.5,
+     "vpd": 92.71,
+     "age_days": 12.6,
      "avg_percent": 34.91,
      "subs": 0
     },
@@ -543,7 +543,7 @@
      "id": "oEm2lGIiHcs",
      "title": "Why You Copy People Around You \ud83d\udc65",
      "views": 615,
-     "vpd": 91.99,
+     "vpd": 91.48,
      "age_days": 6.7,
      "avg_percent": 34.21,
      "subs": 1
@@ -552,8 +552,8 @@
      "id": "I8UcwQSaxYM",
      "title": "Why You Prefer Things Matching Your Initial \ud83d\udd24",
      "views": 766,
-     "vpd": 72.83,
-     "age_days": 10.5,
+     "vpd": 72.57,
+     "age_days": 10.6,
      "avg_percent": 42.48,
      "subs": 0
     },
@@ -561,7 +561,7 @@
      "id": "BgwkAyrdU8E",
      "title": "Why You Eat More With Friends \ud83c\udf55",
      "views": 546,
-     "vpd": 71.06,
+     "vpd": 70.72,
      "age_days": 7.7,
      "avg_percent": 41.15,
      "subs": 0
@@ -570,8 +570,8 @@
      "id": "t8ewVNtZdKk",
      "title": "Why Cold Hands Mean You Are Stressed \ud83e\udd76",
      "views": 183,
-     "vpd": 52.0,
-     "age_days": 3.5,
+     "vpd": 51.46,
+     "age_days": 3.6,
      "avg_percent": 29.799999999999997,
      "subs": 0
     }
@@ -582,7 +582,7 @@
      "title": "Why Your Afternoon Slump Triggers Naps \ud83d\ude34",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 3.5,
+     "age_days": 3.6,
      "avg_percent": null,
      "subs": 0
     },
@@ -591,7 +591,7 @@
      "title": "Why do you make bad split second decisions under pressure? | M\u00fcnsterberg",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 4.6,
+     "age_days": 4.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -600,7 +600,7 @@
      "title": "Why we notice so little of what is in front of us | William James",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 18.6,
+     "age_days": 18.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -609,7 +609,7 @@
      "title": "Can a crowd be better than the people in it? | Gustave Le Bon",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 25.6,
+     "age_days": 25.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -629,8 +629,8 @@
      "feature": "short length",
      "value": "31-45s",
      "n": 30,
-     "median_vpd": 25.98,
-     "lift": 50.46,
+     "median_vpd": 25.78,
+     "lift": 50.06,
      "rest_median_vpd": 0.47
     },
     {
@@ -712,7 +712,7 @@
      "n": 122,
      "median_vpd": 0.47,
      "lift": 0.91,
-     "rest_median_vpd": 25.98
+     "rest_median_vpd": 25.78
     },
     {
      "metric": "vpd",
@@ -953,13 +953,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 3676,
+    "views": 3681,
     "likes": 44,
     "subs": 0,
     "videos": 4
    },
    "change_7d": {
-    "views": 3672,
+    "views": 3677,
     "likes": 30,
     "subs": 1,
     "videos": 19
@@ -967,7 +967,7 @@
   },
   "doodles": {
    "totals": {
-    "videos": 120,
+    "videos": 121,
     "views": 1676,
     "likes": 56,
     "subs": 3,
@@ -980,7 +980,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 268,
-     "vpd": 10.77,
+     "vpd": 10.75,
      "age_days": 24.9,
      "avg_percent": 17.44,
      "subs": 1
@@ -989,7 +989,7 @@
      "id": "qGad1uVq6Bw",
      "title": "Why One Rude Comment Ruins Your Day \ud83d\ude20 | Leo & Mia",
      "views": 279,
-     "vpd": 10.38,
+     "vpd": 10.36,
      "age_days": 26.9,
      "avg_percent": 43.33,
      "subs": 0
@@ -998,8 +998,8 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 236,
-     "vpd": 8.0,
-     "age_days": 29.5,
+     "vpd": 7.99,
+     "age_days": 29.6,
      "avg_percent": 21.86,
      "subs": 1
     },
@@ -1028,7 +1028,7 @@
      "title": "How Friends Steal Your Laugh \ud83d\ude02 | Leo & Mia",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 30.5,
+     "age_days": 30.6,
      "avg_percent": null,
      "subs": 0
     },
@@ -1375,13 +1375,13 @@
     "views": 17,
     "likes": 0,
     "subs": 0,
-    "videos": 6
+    "videos": 7
    },
    "change_7d": {
     "views": 46,
     "likes": 0,
     "subs": 0,
-    "videos": 15
+    "videos": 16
    }
   }
  }

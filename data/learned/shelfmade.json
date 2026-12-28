@@ -1,45 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Use action-oriented or counter-intuitive hooks like 'You were taught X wrong' or 'How X outsmarts Y' rather than abstract philosophical questions.",
-   "Target specific, odd physical mechanisms (e.g., woodpecker brain shocks, arctic foxes, phone batteries in cold) connected to public domain science or observation.",
-   "Write scripts structured for high retention to hit 40-70%+ retention, keeping standard duration around 42 seconds for dense insights or tight 30 seconds for quick facts.",
-   "Frame classical texts around provocative real-world friction (e.g., 'Machiavelli would hate how you live') instead of generic book summaries."
+   "Focus on highly functional, mechanics-driven topics that explain how systems, animals, or human behaviors operate (e.g., woodpecker shock absorption, kids shifting accents, ants building bridges).",
+   "Use direct, confrontational statements that target daily habits or real-world application (e.g., 'Machiavelli would hate how you live' or direct quotes like 'Bring war material with you from home...').",
+   "Target standard length (~42 seconds) which allows enough time to explain a complete mechanism or deliver a rich classic text summary without feeling rushed."
   ],
   "avoid": [
-   "Avoid weak, passive question hooks like 'Can you face oblivion?' or 'Is faith rational?' which universally perform poorly.",
-   "Avoid meta titles containing 'in 60 seconds' or '#shorts' tags.",
-   "Avoid repeating rejected patterns: direct author-name intros ('Allen: Thoughts Shape...'), generic muscle/frustration self-help topics, and passive quote dumps."
+   "Vague philosophical questions or generic self-help hooks (e.g., 'Is faith rational?', 'Can you be truly honest?').",
+   "Formulaic title wrappers like 'X in 60 Seconds', '[Author]: [Trait]', or repetitive 'Why [Emotion] Makes Your...' phrasing."
   ],
-  "title_style": "Winning titles use direct, intriguing statements featuring modern action verbs ('How [X] Outsmarts [Y]') or aggressive re-framing ('You were taught [X] wrong').",
+  "title_style": "Winning titles use either precise, practical mechanism phrasing ('How [Subject] [Action]') or punchy, controversial statements that challenge the viewer ('You were taught X wrong').",
   "next_tests": [
-   "Test a 30-second 'Historical Mystery/Debunking' format focused on ancient military tactics (e.g., Sun Tzu) using a bold direct claim hook.",
-   "Test a 42-second breakdown of a surprising natural phenomenon from classic natural history texts, highlighting an extreme adaptation mechanism."
+   "Test practical, physical mechanisms from historical engineering or ancient science texts (e.g., how ancient Roman aqueducts managed water pressure).",
+   "Test direct tactical advice hooks sourced from classic strategy texts using a bold imperative format ('Why Sun Tzu Said to Always Leave Your Enemy an Escape Route')."
   ],
-  "n": 186,
-  "best_vpd": 5.94,
-  "best_title": "Cicero: Death Isn't Fearful \ud83d\udd4a"
+  "n": 194,
+  "best_vpd": 5.56,
+  "best_title": "Studies In Pessimism"
  },
  "full": {
   "do_more": [
-   "Focus on concrete physical, natural, or everyday phenomena explained simply (e.g., planetary science, chocolate making, rainbow mechanics) instead of abstract philosophy.",
-   "Frame educational deep-dives with clear 'Why [X] Does [Y]' or 'How [X] Becomes [Y]' curiosity structures.",
-   "Deliver immediate payoffs in the opening 30 seconds to defend retention, as viewers are dropping off steeply on longer public-domain topics.",
-   "Pair titles with a single, highly relevant, visually distinct emoji at the end."
+   "Focus titles on accessible science curiosity hooks (e.g., 'Why [Planet/Object] Does [Unusual Action] \ud83e\ude90') over vague philosophical statements.",
+   "Use concrete, visual real-world phenomena (Venus spinning backwards, cacao to chocolate, rainbow light) rather than abstract self-help concepts.",
+   "Incorporate clean emoji visual anchors at the end of titles to improve click-through rates.",
+   "Frame public domain book concepts around tangible physical processes or specific curiosity-driven questions instead of namedrop-heavy warnings ('Nietzsche/Lao Tzu had a warning')."
   ],
   "avoid": [
-   "Avoid generic, accusatory philosophical clickbait (e.g., 'Nietzsche had a warning for you', 'Lao Tzu would hate how you live').",
-   "Avoid over-formal, archaic rhetoric in titles (e.g., 'Can men refuse to be pleased with words of gentle advice?').",
-   "Avoid vague self-help metaphors (e.g., 'Why Your Brain Runs On Batteries', 'Savings Snowball') that obscure the actual book topic."
+   "Avoid generic negative philosophical hooks like '[Author] had a warning for you' or '[Author] would hate how you live'.",
+   "Avoid obscure moral questions that sound like passive lectures, such as 'Can men refuse to be pleased with words of gentle advice?'.",
+   "Avoid vague financial or routine metaphors like 'savings snowballs' or 'simple jars' without a strong curiosity angle."
   ],
-  "title_style": "Clear, objective 'How' and 'Why' explanatory questions about tangible phenomena paired with a descriptive emoji outperform aggressive philosophical warnings.",
+  "title_style": "Winning titles frame clear, visually intriguing 'How' or 'Why' questions about natural phenomena, ending with a relevant topic emoji.",
   "next_tests": [
-   "Test contrasting an archaic science text vs. modern understanding with titles like 'How Early Astronomers Explained Saturn's Rings \ud83e\ude90'.",
-   "Test pairing a strong historical narrative hook with a practical lesson in the first 45 seconds to lift retention beyond the single digits."
+   "Test pairing a high-performing science phenomenon hook with a classic philosophy/book lesson in the first 10 seconds of the script.",
+   "Test contrasting shorter 3-minute tight-concept summaries against longer 5+ minute deep dives on the same public-domain topic.",
+   "Test A/B title packaging: direct science curiosity ('Why Oceans Have Tides \ud83c\udf0a') vs. philosophy application ('How Ancient Sailors Read The Stars \ud83c\udf1f')."
   ],
   "n": 58,
-  "best_vpd": 6.13,
+  "best_vpd": 4.11,
   "best_title": "Why Venus Spins Backwards \ud83e\ude90"
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-28"
 }

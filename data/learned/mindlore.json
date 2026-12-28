@@ -1,47 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Start titles with 'Why You...' or 'Why [Relatable Action]...' to focus on universal, everyday bodily or behavioral quirks (e.g., eating with friends, sad songs, name initials).",
-   "Target visceral physical sensations and micro-behaviors that people experience daily but rarely talk about, like sleeping when exhausted or room-doorway forgetting.",
-   "Structure scripts around a standard length (~42 seconds) to give enough room for explaining the core psychological mechanism clearly without rushing.",
-   "Include topical emojis at the very end of titles to increase visual scanning appeal."
+   "Format titles as explicit, relatable self-observation hooks using the formula: 'Why You [Relatable Micro-Behavior/Physical Reaction] [Emoji]'.",
+   "Focus on highly specific, everyday somatic and subconscious quirks (e.g., cold hands when stressed, leg bouncing, humming, initial preference) rather than broad academic questions.",
+   "Keep video duration standard (around 42 seconds) to build enough context for public-domain psychology concepts while preserving high watch completion.",
+   "Evoke immediate self-recognition or light social curiosity (e.g., eating more with friends, staring in the fridge) to drive organic shares."
   ],
   "avoid": [
-   "Abstract philosophy questions or academic titles (e.g., 'Do you truly know yourself?', book titles, or historical references like 'Munsterberg').",
-   "Vague high-level questions like 'Can thoughts shape reality?' that sound like generic homework questions rather than surprising facts.",
-   "Overly short ~30-second scripts when explaining complex emotional or neurological concepts."
+   "Vague, philosophical question-titles like 'Do you truly know yourself?' or 'Is charisma just a habit?'",
+   "Dry book titles or academic citations in the title (e.g., 'Psychology And Industrial Efficiency' or 'The 1890 blueprint').",
+   "Overly abstract topics without a direct, personal, bodily connection to the viewer."
   ],
-  "title_style": "High-performing titles consistently use the template 'Why You [Relatable Micro-Behavior] [Visual Emoji]' instead of abstract open-ended questions.",
+  "title_style": "High-performing titles consistently start with 'Why You...' or 'Why Your...', name a hyper-specific bodily reaction or daily habit, and end with a single relevant emoji.",
   "next_tests": [
-   "Test 'Why You...' titles focused on social micro-awkwardness (e.g., 'Why You Avoid Eye Contact On Footpaths \ud83d\udeb6') around 40-45 seconds in length.",
-   "Test a 'Why Your Body...' physical reaction hook (e.g., 'Why Your Heart Drops On Sudden News \ud83d\udc93') with a concrete biological explanation."
+   "Test 'Why You' body-sensation hooks (e.g., 'Why You Twitch Right Before Falling Asleep \ud83d\ude34') comparing 30-second vs. 42-second cuts.",
+   "Test public-domain psychological concepts framed through odd social behaviors (e.g., 'Why You Forget Names Seconds After Hearing Them \ud83e\udde0')."
   ],
-  "n": 165,
-  "best_vpd": 141.07,
-  "best_title": "Why You Eat More With Friends \ud83c\udf55"
+  "n": 176,
+  "best_vpd": 92.73,
+  "best_title": "Why Sad Songs Feel So Good \ud83c\udfa7"
  },
  "full": {
   "do_more": [
-   "Frame topics around uncomfortable personal flaws (cognitive dissonance, overthinking mistakes, hasty judgment) rather than abstract societal mechanics.",
-   "Attribute concepts directly to household-name thinkers (e.g., Freud, Darwin, Dewey) using the format '[Provocative Question] | [Author]'.",
-   "Hook immediately with a specific visceral scenario instead of stating a generic psychological premise as an opening question.",
-   "Focus on internal tension and identity conflicts rather than crowd dynamics or passive reading formats."
+   "Anchor titles and hooks in intimate, highly personal human experiences (e.g., dreaming of falling, overthinking a tiny mistake) rather than abstract theories.",
+   "Attribute theories directly to iconic classic psychologists (especially Sigmund Freud) in the title using the standard '| [Author]' format.",
+   "Frame topic questions around immediate emotional states or internal self-doubts using direct 'you' addressing (e.g., 'Why do you suddenly overthink...').",
+   "Keep full-length videos tight and engaging\u2014prioritize standard/shorter pacing over long academic reading styles to maintain retention above 20%."
   ],
   "avoid": [
-   "Academic or audiobook labels such as 'Reading X', 'Guided reading', or book chapter titles.",
-   "Repetitive group-think or crowd psychology themes under Gustave Le Bon.",
-   "Echoing the title word-for-word as the opening hook sentence.",
-   "Vague philosophical questions with low personal stakes (e.g., 'Do symbols drive social change?')."
+   "Avoid dry, generic lecture-style titles like 'Reading 1', 'Guided reading', or abstract academic prompts like 'Why do we accept suggestions?'.",
+   "Do not repeat Gustave Le Bon crowd dynamics or Hugo M\u00fcnsterberg split-second decision topics and hook styles.",
+   "Avoid vague philosophical questions that lack visceral personal stakes ('Why does attention choose focus?')."
   ],
-  "title_style": "High-performing titles directly interrogate the viewer's private mental friction ('Why do you suddenly...', 'Do you hold...') followed by a clean author tag.",
+  "title_style": "High-performing titles frame a specific, relatable internal experience using 'Why do you...?' or 'Do you...?' paired with an authoritative classic author name (e.g., '| Sigmund Freud').",
   "next_tests": [
-   "Test personal self-deception angles using Freud or William James paired with an immediate 5-second story opening.",
-   "Test contrasting an everyday embarrassing habit against a paradoxical theory from Darwin or M\u00fcnsterberg.",
-   "Test starting the video mid-scene (in media res) to eliminate the explanatory question-style intro entirely."
+   "Test a Freud-focused script on unconscious slips or forgotten names (e.g., 'Why do you accidentally say what you are secretly thinking? | Sigmund Freud').",
+   "Test a Carl Jung or William James script centered on personal identity conflict (e.g., 'Why do you act like a completely different person around certain people? | Carl Jung')."
   ],
-  "n": 35,
-  "best_vpd": 2.45,
-  "best_title": "Do you hold contradictory beliefs at once? | Gustave Le Bon"
+  "n": 36,
+  "best_vpd": 1.97,
+  "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-28"
 }
