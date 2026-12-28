@@ -7,10 +7,14 @@ name: ht-write
 # content-engine's delivery job puts it in the render queue. The owner approves every film on its review card.
 # At most 2 new films a day, none while 3 wait for their look check. Switch: repo variable HT_WRITER=off.
 on:
-  schedule:
-    # 08:20 UTC is 20 minutes after the free Gemini day quota starts again (midnight Pacific). The first live runs on
-    # 2026-12-27 at 23:35 UTC found every strong model's day quota used up and wrote with the small one, which failed.
-    - cron: '20 8,16 * * *'
+  # PARKED 2026-12-27 (owner, by voice, about 6:50 PM CT, after the first written film scored 3 of 10 by eye): "if it is only
+  # the script part, you can leave it for now. You can handle the script even for how it takes ... if you cannot make it
+  # to 10 out of 10. Or ... 9 out of 10." So the timer is off and Claude writes the scripts and scene descriptions again.
+  # Nothing is deleted: the writer, its bank, its tests and this job stay, and it still runs by hand (workflow_dispatch).
+  # To turn it back on, put these lines back under "on:" (08:20 UTC is 20 minutes after the free Gemini day quota starts
+  # again; the first live runs at 23:35 UTC found every strong model's day quota used up):
+  #   schedule:
+  #     - cron: '20 8,16 * * *'
   workflow_dispatch:
     inputs:
       topic: {description: 'optional: a topic of data/howitticks/topic-bank.json to write now', default: ''}
