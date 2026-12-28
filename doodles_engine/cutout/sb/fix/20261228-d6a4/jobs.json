@@ -1,0 +1,200 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Leo and Mia look at the camera with hungry, disappointed expressions, holding their lanterns. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo and Mia look at the camera with hungry, disappointed expressions, holding their lanterns. (Last try was wrong: the characters' expressions are scared and worried rather than hungry and disappointed as requested.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 554,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a23p",
+   "kind": "variant",
+   "prompt": "Leo and Mia look at the camera with hungry, disappointed expressions, holding their lanterns. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo and Mia look at the camera with hungry, disappointed expressions, holding their lanterns. (Last try was wrong: the characters' expressions are scared and worried rather than hungry and disappointed as requested.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 804,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-d6a4-1798487515/a22_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo has his hands hidden behind his back; Mia watches him suspiciously. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo has his hands hidden behind his back; Mia watches him suspiciously. (Last try was wrong: The small, rectangular object described by the narrator is not visible as it is hidden behind Leo's back.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Mia points a finger at Leo\u2019s hidden hands; Leo looks away guiltily. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points a finger at Leo\u2019s hidden hands; Leo looks away guiltily. (Last try was wrong: Mia is not pointing at Leo's hands; instead, Leo is pointing at Mia. No brownie is visible, and Leo is not looking away guiltily.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo takes a small side-step; Mia\u2019s eyes follow his every move. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo takes a small side-step; Mia\u2019s eyes follow his every move. (Last try was wrong: Leo is not taking a step away, and Mia is looking away from him instead of following his move with her eyes.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo takes a small side-step; Mia\u2019s eyes follow his every move. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo takes a small side-step; Mia\u2019s eyes follow his every move. (Last try was wrong: Leo is not taking a step away, and Mia is looking away from him instead of following his move with her eyes.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-d6a4-1798487515/a03_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo clutches his hands tighter behind his back with wide eyes. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo clutches his hands tighter behind his back with wide eyes. (Last try was wrong: Leo does not have wide eyes; he has a calm, smiling expression instead of the requested look of secrecy or nervousness.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo clutches his hands tighter behind his back with wide eyes. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo clutches his hands tighter behind his back with wide eyes. (Last try was wrong: Leo does not have wide eyes; he has a calm, smiling expression instead of the requested look of secrecy or nervousness.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-d6a4-1798487515/a03_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia reaches around Leo's waist; Leo twists his torso to keep his hands away. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches around Leo's waist; Leo twists his torso to keep his hands away. (Last try was wrong: Mia does not reach around Leo's waist to grab something; instead they are holding hands, and Leo is not twisting his torso away.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "Mia reaches around Leo's waist; Leo twists his torso to keep his hands away. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches around Leo's waist; Leo twists his torso to keep his hands away. (Last try was wrong: Mia does not reach around Leo's waist to grab something; instead they are holding hands, and Leo is not twisting his torso away.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-d6a4-1798487515/a03_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Warm yellow light beams out from the edges of the blue box. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Warm yellow light beams out from the edges of the blue box. (Last try was wrong: the bright glow is from a tent/sun, not a blue box, and no one is holding or interacting with a blue box.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Warm yellow light beams out from the edges of the blue box. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Warm yellow light beams out from the edges of the blue box. (Last try was wrong: the bright glow is from a tent/sun, not a blue box, and no one is holding or interacting with a blue box.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-d6a4-1798487515/a12_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo points toward the dark woods with one hand, holding the lantern in the other. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points toward the dark woods with one hand, holding the lantern in the other. (Last try was wrong: Mia holds the lantern instead of Leo, and Leo points instead of holding the lantern.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261228-d6a4/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Leo points toward the dark woods with one hand, holding the lantern in the other. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points toward the dark woods with one hand, holding the lantern in the other. (Last try was wrong: Mia holds the lantern instead of Leo, and Leo points instead of holding the lantern.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-d6a4-1798487515/a16_0.png"
+  },
+  {
+   "name": "a23i",
+   "kind": "insert",
+   "prompt": "A glowing yellow paper lantern sits on the dark forest floor.",
+   "src": "sb/fix/20261228-d6a4/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 954,
+   "seeds": 2
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A small, rectangular, dark blue velvet box sits on a polished wooden table.",
+   "src": "sb/fix/20261228-d6a4/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A half-eaten green brownie sits on a small white ceramic plate.",
+   "src": "sb/fix/20261228-d6a4/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "A bright blue box sits on a wooden table, emitting warm yellow light beams from its edges.",
+   "src": "sb/fix/20261228-d6a4/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A glowing brass lantern sits on the damp moss at the edge of the path.",
+   "src": "sb/fix/20261228-d6a4/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  }
+ ]
+}
