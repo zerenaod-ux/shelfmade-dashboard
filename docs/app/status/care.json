@@ -1,5 +1,13 @@
 {
- "at": "2026-12-28T19:32Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-28T19:53Z",
+ "actions": [
+  {
+   "at": "2026-12-28T19:53Z",
+   "kind": "rerun",
+   "workflow": "ht3d-film-cpu fountain_pen",
+   "run": 52365691715,
+   "what": "failed: re-ran its failed jobs once (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }
