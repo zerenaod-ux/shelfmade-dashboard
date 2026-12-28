@@ -4,15 +4,10 @@
   {
    "topic": "stapler",
    "machine": "a desk stapler",
-   "at": "2026-12-27T23:59:57Z",
-   "state": "look_started",
-   "title": "Why a Desk Stapler Bends Steel Wire",
-   "words": 164,
-   "script_tries": 2,
-   "scene_tries": 2,
-   "parts": 11,
-   "visual_idea": "rack_focus",
-   "ending_type": "notice_next_time"
+   "at": "2026-12-28T00:33:42Z",
+   "state": "write_failed",
+   "reason": "script: a strict engineer says this is false, rewrite it true: A desk stapler binds fifty sheets of paper instantly - a standard desk stapler binds far fewer sheets, typically around 20.",
+   "fails": 1
   }
  ]
 }
