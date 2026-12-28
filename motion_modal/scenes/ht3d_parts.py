@@ -37,12 +37,14 @@ WHAT THE DRY RUN CHECKS (tools/ht3d_dry_run.py; 0 problems before any render):
   1  the file is whole: every beat of the script is described, every name exists, measures are positive
   2  no people: no part, group or material is named like a hand, finger, person, face, arm or body
   3  nothing sits inside another part (unless "touches" says so or one of them is a cover)
-  4  the first shot shows the WHOLE machine, and it fills at least a third of the picture (a fifth at the end of the
-     last beat, where the camera pulls far back)
+  4  the first shot shows the WHOLE machine, and in the wide shots of a whole-machine beat it fills at least half of the
+     picture's width or height (the film's very last shot pulls far back and is not counted)
   5  in every shot the parts the beat is about are fully inside the picture, at the closest the camera gets
   6  those parts are big enough: at least a quarter of the picture at the widest the camera stands in that beat
   7  no solid part stands between the camera and the part the beat is about (covers are taken off in close-ups)
   8  every beat has something moving
+  9  colour: the floor and the back wall are coloured, not grey, and at least three of the parts' materials are strongly
+     coloured (a film of grey blocks on a grey floor was the first thing the writer made: stapler, look-only 52191771678)
 """
 import json, math, os
 
@@ -53,7 +55,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASPECT = 720. / 1280.            # picture width / height (a tall Short)
 SENSOR = 36.                     # mm, on the picture's longer side (Blender's default, sensor fit AUTO)
 EDGE = .90                       # a part counts as "inside the picture" within this share of the half picture
-MIN_WHOLE, MIN_ABOUT, MIN_LAST = 1 / 3., 1 / 4., 1 / 5.
+MIN_WHOLE, MIN_ABOUT = .5, 1 / 4.     # MIN_WHOLE was 1/3 until the first real frames: a third of the picture's width is a small machine
 # whole words of a name (split at _), so 'handle' and 'armature' are fine and 'hand' and 'arm' are not
 # 2026-12-27, live writer run 52190459038: 'arm', 'body' and 'head' were here and refused lever_arm, body_paint and top_arm,
 # which are machine parts. A machine has arms, a body and a head; it has no hand, finger or face.
@@ -241,14 +243,27 @@ def plan(scene, script, topic=None):
         best = None
         for side in sides:
             dirn = unit(side); d = max(size * 1.2, .02)
-            for _ in range(80):                                   # step back until the parts are inside at every sample
+            # 2026-12-27, first real frames (look-only 52191505473, light_switch): the whole-machine beats were fitted so the WHOLE
+            # machine stayed inside the picture even in the beat's middle shot, which stands 1.74 times closer. So the wide
+            # shots stood that much too far back and the machine was a small thing on a big floor for the film's first 7
+            # seconds: the empty opening the owner refused on the doorbell. Now a whole-machine beat fits the whole machine in
+            # its WIDE shots (first and last of the three) and only the parts the beat is about in its middle, closer shot.
+            sm = samples(cuts); inner = union(about_parts) if (view == 'whole' and names) else None
+            def inside_all(cams):
+                if view != 'whole': return all(framing(c[0], c[1], c[2], about)[0] for c in cams)
+                return all(framing(c[0], c[1], c[2], about)[0] for c, (si, v) in zip(cams, sm) if si % 2 == 0) and \
+                    (inner is None or all(framing(c[0], c[1], c[2], inner)[0] for c, (si, v) in zip(cams, sm) if si % 2))
+            for _ in range(80):                                   # step back until the parts are inside
                 shot = (add(look, mul(dirn, d * 1.06)), add(look, mul(dirn, d)), look, lens)
-                cams = [camera_at(shot, bi, n, si, v, key, idea, seed, cuts) for si, v in samples(cuts)]
-                if all(framing(c[0], c[1], c[2], about)[0] for c in cams): break
+                cams = [camera_at(shot, bi, n, si, v, key, idea, seed, cuts) for si, v in sm]
+                if inside_all(cams): break
                 d *= 1.07
             else:
                 continue
-            fr = [framing(c[0], c[1], c[2], about)[1] for c in cams]
+            if view == 'whole':    # how big the machine is in the wide shots; the film's very last shot pulls far back and is judged apart
+                fr = [framing(c[0], c[1], c[2], about)[1] for c, (si, v) in zip(cams, sm) if si % 2 == 0 and not (bi == n - 1 and si == cuts - 1)]
+            else:
+                fr = [framing(c[0], c[1], c[2], about)[1] for c in cams]
             cov = max(covered(scene, c[0], about, others) for c in cams) if others else 0.
             cand = (cov, -min(fr), shot, min(fr), max(fr), side)
             if best is None or cand[:2] < best[:2]: best = cand
@@ -260,7 +275,6 @@ def plan(scene, script, topic=None):
         report.append('%-12s %-5s about %-28s side (%.2f, %.2f, %.2f)  distance %.3f m  fills %2.0f%% to %2.0f%% of the picture  covered %2.0f%%'
                       % (b, view, ', '.join(names) or 'whole machine', side[0], side[1], side[2], length(sub(shot[1], look)), smin * 100, smax * 100, cov * 100))
         need = MIN_WHOLE if view == 'whole' else MIN_ABOUT
-        if bi == n - 1: need = MIN_LAST      # the film ends by pulling far back (ht3d_camplan: 1.6 times the distance)
         if smin < need:
             problems.append('beat %s: %s fills only %.0f%% of the picture at its widest (at least %.0f%%)' % (b, ', '.join(names) or 'the whole machine', smin * 100, need * 100))
         if cov > .30:
@@ -304,6 +318,14 @@ def check(scene, script, topic=None):
             if m.get('do') not in DOES: out.append('beat %s: unknown move %r' % (b, m.get('do')))
             if m.get('until') and m['until'] not in scene['order']: out.append('beat %s: "until" names the beat %r, which does not exist' % (b, m['until']))
     if out: return out
+    def sat(col):
+        hi, lo = max(col[:3]), min(col[:3]); return 0. if hi <= 0 else (hi - lo) / float(hi)
+    st = scene.get('studio', {})
+    for k in ('floor', 'back'):
+        if sat(st.get(k, (0, 0, 0))) < .35: out.append('colour: the studio "%s" is grey or missing; give it a strong colour (its biggest and smallest of r, g, b far apart)' % k)
+    used = {p.get('mat') for p in scene['parts'] if not is_cover(scene, p)}
+    strong = [m for m in used if sat(scene['materials'][m].get('col', (0, 0, 0))) >= .45 and scene['materials'][m].get('kind') != 'glow']
+    if len(strong) < 3: out.append('colour: only %d of the parts\' materials are strongly coloured (%s); at least 3 must be, so the parts can be told apart' % (len(strong), ', '.join(sorted(strong)) or 'none'))
     solid = [p for p in scene['parts'] if not is_cover(scene, p)]
     for i, p in enumerate(solid):
         for q in solid[i + 1:]:

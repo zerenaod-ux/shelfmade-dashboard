@@ -41,6 +41,19 @@ class Parts(unittest.TestCase):
             bad['parts'].append({'name': 'shell_%d' % i, 'kind': 'box', 'at': at, 'size': size, 'mat': 'wall', 'touches': ['lever_handle', 'lever_axle', 'snap_spring', 'strip_bar']})
         self.assertTrue(any('beat spring' in x and 'stands between the camera' in x for x in P.check(bad, script, 'light_switch')))
 
+    def test_grey_on_grey_is_refused(self):
+        # the first film the writer made (stapler, look-only 52191771678) was grey blocks on a grey-blue floor
+        scene, script = film(); bad = copy.deepcopy(scene); bad['studio']['floor'] = [0.25, 0.28, 0.35]
+        for m in ('brass', 'red', 'wall'): bad['materials'][m]['col'] = [0.5, 0.5, 0.55]
+        probs = P.check(bad, script, 'light_switch')
+        self.assertTrue(any(x.startswith('colour: the studio "floor"') for x in probs)); self.assertTrue(any('strongly coloured' in x for x in probs))
+
+    def test_the_whole_machine_is_big_in_the_opening(self):
+        # first real frames (look-only 52191505473): the machine was a small thing on a big floor in the first beat
+        scene, script = film(); shots, report, problems = P.plan(scene, script, 'light_switch')
+        first = report[0]; self.assertIn('whole', first)
+        low = int(first.split('fills')[1].split('%')[0]); self.assertGreaterEqual(low, 50)
+
     def test_a_script_beat_without_a_description_is_found(self):
         scene, script = film(); bad = copy.deepcopy(scene); del bad['beats']['snap']
         self.assertIn('beat snap is not described', P.check(bad, script, 'light_switch'))

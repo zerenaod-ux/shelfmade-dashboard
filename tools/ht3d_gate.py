@@ -106,7 +106,7 @@ def camera_check(log):
         m.group(1), push, m.group(2), PUSH_MIN, pull, PULL_MIN)
 
 
-def people_in(frames):
+def people_in(frames, question=None, raw=False):
     """Ask a vision model. Returns (True/False/None, text). None = could not ask; that never stops a render by itself."""
     key = os.environ.get('GEMINI_API_KEY', '').strip()
     if not key: return None, 'no GEMINI_API_KEY'
@@ -115,9 +115,9 @@ def people_in(frames):
         jpg = Path(str(f) + '.jpg')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-vf', 'scale=360:-2', '-q:v', '5', str(jpg)], check=False)
         if jpg.exists(): parts.append({'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(jpg.read_bytes()).decode()}})
-    parts.append({'text': 'These are frames of a 3D film about a machine. Is ANY human or part of a human visible in ANY frame: a person, hand, '
+    parts.append({'text': question or ('These are frames of a 3D film about a machine. Is ANY human or part of a human visible in ANY frame: a person, hand, '
                           'finger, arm, face, body or a cartoon version of one? The hands of a clock do not count. Answer JSON only: '
-                          '{"people": true or false, "where": "which frame and what, empty if none"}'})
+                          '{"people": true or false, "where": "which frame and what, empty if none"}')})
     body = json.dumps({'contents': [{'role': 'user', 'parts': parts}], 'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}).encode()
     try:
         req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': key})
@@ -132,10 +132,31 @@ def people_in(frames):
             req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % model, body, {'Content-Type': 'application/json', 'x-goog-api-key': key})
             t = ''.join(p.get('text', '') for p in json.load(urllib.request.urlopen(req, timeout=120))['candidates'][0]['content']['parts'])
             j = json.loads(re.search(r'\{.*\}', t, re.S).group(0))
+            if raw: return j, model
             return bool(j.get('people')), '%s (%s)' % (str(j.get('where', ''))[:160], model)
         except Exception as e:
             last = '%s %s' % (model, str(e)[:60])
     return None, 'vision model unavailable: ' + last
+
+
+VIEWER_LINE = 6    # 2026-12-27. My choice, not a measured line: set after the first two films made from parts were looked at by
+                   # eye (light_switch read clearly as a switch; the writer's first stapler was grey blocks on a floor). The scores
+                   # the judge really gives are printed for every film; move the line when a few are known.
+
+
+def viewer_judge(frames, sc):
+    """For films made from parts (and so for every film the writer writes): can a viewer tell what this is?
+    Returns (score 1 to 10 or None when it could not be asked, why). None never stops a film."""
+    q = ('These are 8 frames, in order, of a short 3D video titled "%s". The narration starts: "%s". Judge as a first-time viewer, strictly. '
+         'Score 1 to 10: can you tell what machine this is from the pictures, is the machine large and clear in the picture (not a small thing on an empty floor), '
+         'do the parts look like a built mechanism (connected, different colours) and not loose grey blocks? 10 = clearly this machine and good to watch, '
+         '5 = some frames read, most do not, 1 = unrecognisable. Answer JSON only: {"score": <number>, "why": "<the two biggest faults, or what is good, under 40 words>"}'
+         % (str(sc.get('title', ''))[:80], str((sc.get('beats') or [{}])[0].get('say', ''))[:160]))
+    j, model = people_in(frames, question=q, raw=True)
+    if not isinstance(j, dict):
+        return None, str(model)
+    try: return float(j.get('score')), '%s (%s)' % (str(j.get('why', ''))[:240], model)
+    except (TypeError, ValueError): return None, 'no score in the answer (%s)' % model
 
 
 def look(frames_dir, script, log=''):
@@ -178,6 +199,14 @@ def look(frames_dir, script, log=''):
     ppl, why = people_in(frames)
     print('LOOK people check:', {True: 'PEOPLE SEEN', False: 'none seen', None: 'not checked'}[ppl], '|', why)
     if ppl: print('RULE BROKEN no people, no hands:', why); ok = False; res['broken'].append('people')
+    # 2026-12-27: films made from parts (scene file next to the scene) get a viewer's judgement too. The writer's first film
+    # passed every measured gate after the colour repair and was still loose grey blocks (look-only 52191771678).
+    topic = Path(script).stem
+    if (Path(__file__).resolve().parent.parent / 'motion_modal' / 'scenes' / (topic + '.scene.json')).is_file():
+        score, why = viewer_judge(frames, sc); res['viewer'] = score
+        print('LOOK viewer check: %s | %s' % ('not checked' if score is None else 'score %.0f of 10, line %d' % (score, VIEWER_LINE), why))
+        if score is not None and score < VIEWER_LINE:
+            print('RULE BROKEN viewer: a first-time viewer scores it %.0f of 10 (line %d): %s' % (score, VIEWER_LINE, why)); ok = False; res['broken'].append('viewer')
     print('LOOK', 'ok' if ok else 'FAILED')
     return out(ok)
 
