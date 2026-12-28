@@ -12,15 +12,10 @@
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 2,
   "doodles-cpu-probe": 2,
-  "ht3d-film-cpu fountain_pen": 1,
-  "doodles-storybook": 1
+  "ht3d-film-cpu fountain_pen": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-18 20:04Z",
-   "msg": "morning-check: no safe automatic fix found"
-  },
   {
    "t": "12-19 23:59Z",
    "msg": "ht-yt: no safe automatic fix found"
@@ -256,9 +251,13 @@
   {
    "t": "12-28 20:16Z",
    "msg": "doodles-storybook: no safe automatic fix found"
+  },
+  {
+   "t": "12-28 22:56Z",
+   "msg": "ht3d-film-cpu fountain_pen: no safe automatic fix found"
   }
  ],
- "at": "2026-12-28T20:16:16Z",
+ "at": "2026-12-28T22:56:44Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -305,7 +304,6 @@
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 1,
   "doodles-cpu-probe": 1,
-  "ht3d-film-cpu fountain_pen": 1,
-  "doodles-storybook": 1
+  "ht3d-film-cpu fountain_pen": 1
  }
 }
