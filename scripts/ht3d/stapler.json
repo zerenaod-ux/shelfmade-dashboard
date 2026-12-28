@@ -1,0 +1,50 @@
+{
+  "topic": "stapler",
+  "title": "Why a Desk Stapler Bends Steel Wire",
+  "style": "build",
+  "beats": [
+    {
+      "action": "intro_dull_wire",
+      "say": "A stapler does not cut or punch holes in paper, it forces dull wire straight through the stacked sheets."
+    },
+    {
+      "action": "place_single_sta",
+      "say": "Place one U-shaped staple on paper and push down with a flat bar. The straight legs just sit there without binding."
+    },
+    {
+      "action": "add_anvil_plate",
+      "say": "Put a hard metal plate under the paper with two curved hollows. Now pushing down forces the steel legs to curl."
+    },
+    {
+      "action": "load_staple_stri",
+      "say": "Load a long strip of attached staples under that flat bar. Pressing down now crushes the trailing row into a jammed mess."
+    },
+    {
+      "action": "add_driver_blade",
+      "say": "Add a thin driver blade that matches one staple width. It strikes the front staple, but the loose row slides backward."
+    },
+    {
+      "action": "add_staple_pushe",
+      "say": "Insert a sliding block behind the strip hooked to a tension spring. It's called the staple pusher, pressing the row forward."
+    },
+    {
+      "action": "full_stapling_ac",
+      "say": "You press the arm, the driver shears off the front wire, drives it through paper, and folds the tips tightly."
+    },
+    {
+      "action": "final_landed_ide",
+      "say": "Notice the tiny curved tracks on the bottom plate next time you quickly bind a stack of heavy reports."
+    }
+  ],
+  "keywords": [
+    {
+      "beat": "add_staple_pushe",
+      "word": "staple pusher"
+    }
+  ],
+  "description": "A desk stapler relies on simple mechanical force and precise sequencing. A spring-loaded pusher keeps staple strips continuously advanced against the front wall. When pressed, a thin driving blade strips off a single fastener, pushing its legs through the paper stack before an anvil plate bends them securely inward.",
+  "ending_type": "notice_next_time",
+  "visual_idea": "rack_focus",
+  "fact_check": "no false statement found by the judge",
+  "note_written": "Written by the system on 2026-12-28 (writer.py): script on try 2, scene on try 2. The owner approves the film on its review card."
+}

@@ -4,10 +4,15 @@
   {
    "topic": "stapler",
    "machine": "a desk stapler",
-   "at": "2026-12-27T23:54:39Z",
-   "state": "write_failed",
-   "reason": "script: a strict engineer says this is false, rewrite it true: The descending wire strikes the solid flat steel and buckles uselessly against the paper. - The wire does not buckle uselessly; it successfully penetrates the paper before hitting the anvil.",
-   "fails": 3
+   "at": "2026-12-27T23:59:57Z",
+   "state": "look_started",
+   "title": "Why a Desk Stapler Bends Steel Wire",
+   "words": 164,
+   "script_tries": 2,
+   "scene_tries": 2,
+   "parts": 11,
+   "visual_idea": "rack_focus",
+   "ending_type": "notice_next_time"
   }
  ]
 }

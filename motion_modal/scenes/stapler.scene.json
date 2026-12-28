@@ -1,0 +1,518 @@
+{
+ "note": "Written by the system (systems/howitticks/stations/script/writer.py) on 2026-12-28, try 2. Check before any render: python3 tools/ht3d_dry_run.py stapler",
+ "studio": {
+  "floor": [
+   0.25,
+   0.28,
+   0.35
+  ],
+  "back": [
+   0.15,
+   0.2,
+   0.28
+  ],
+  "size": 0.5,
+  "power": 1.1
+ },
+ "materials": {
+  "body": {
+   "kind": "plastic",
+   "col": [
+    0.85,
+    0.15,
+    0.12
+   ]
+  },
+  "base": {
+   "kind": "plastic",
+   "col": [
+    0.12,
+    0.12,
+    0.15
+   ]
+  },
+  "metal": {
+   "kind": "brushed",
+   "col": [
+    0.8,
+    0.82,
+    0.85
+   ]
+  },
+  "wire": {
+   "kind": "brushed",
+   "col": [
+    0.75,
+    0.77,
+    0.8
+   ]
+  },
+  "paper": {
+   "kind": "plastic",
+   "col": [
+    0.95,
+    0.95,
+    0.92
+   ]
+  },
+  "spring": {
+   "kind": "brushed",
+   "col": [
+    0.65,
+    0.68,
+    0.72
+   ]
+  },
+  "glow": {
+   "kind": "glow",
+   "col": [
+    1.0,
+    0.85,
+    0.3
+   ],
+   "emit": 5.0
+  }
+ },
+ "groups": [
+  {
+   "name": "arm_group",
+   "at": [
+    0,
+    -0.04,
+    0.05
+   ]
+  },
+  {
+   "name": "pusher_group",
+   "at": [
+    0,
+    0.02,
+    0.025
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "base_plate",
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0.005
+   ],
+   "size": [
+    0.03,
+    0.12,
+    0.01
+   ],
+   "mat": "base"
+  },
+  {
+   "name": "anvil_plate",
+   "kind": "box",
+   "at": [
+    0,
+    -0.04,
+    0.011
+   ],
+   "size": [
+    0.024,
+    0.02,
+    0.002
+   ],
+   "mat": "metal",
+   "touches": [
+    "base_plate"
+   ]
+  },
+  {
+   "name": "paper_sheet",
+   "kind": "box",
+   "at": [
+    0,
+    -0.04,
+    0.013
+   ],
+   "size": [
+    0.05,
+    0.06,
+    0.002
+   ],
+   "mat": "paper",
+   "touches": [
+    "anvil_plate"
+   ]
+  },
+  {
+   "name": "staple_straight",
+   "kind": "box",
+   "at": [
+    0,
+    -0.04,
+    0.015
+   ],
+   "size": [
+    0.01,
+    0.002,
+    0.008
+   ],
+   "mat": "wire",
+   "touches": [
+    "paper_sheet",
+    "driver_blade",
+    "staple_bent"
+   ]
+  },
+  {
+   "name": "staple_bent",
+   "kind": "box",
+   "at": [
+    0,
+    -0.04,
+    0.014
+   ],
+   "size": [
+    0.01,
+    0.002,
+    0.006
+   ],
+   "mat": "wire",
+   "touches": [
+    "anvil_plate",
+    "paper_sheet",
+    "staple_straight"
+   ]
+  },
+  {
+   "name": "flat_bar",
+   "kind": "box",
+   "at": [
+    0,
+    -0.04,
+    0.024
+   ],
+   "size": [
+    0.02,
+    0.01,
+    0.004
+   ],
+   "mat": "metal",
+   "in": "arm_group"
+  },
+  {
+   "name": "staple_strip",
+   "kind": "box",
+   "at": [
+    0,
+    0.01,
+    0.016
+   ],
+   "size": [
+    0.01,
+    0.04,
+    0.008
+   ],
+   "mat": "wire",
+   "touches": [
+    "base_plate"
+   ]
+  },
+  {
+   "name": "driver_blade",
+   "kind": "box",
+   "at": [
+    0,
+    -0.04,
+    0.02
+   ],
+   "size": [
+    0.01,
+    0.001,
+    0.012
+   ],
+   "mat": "metal",
+   "in": "arm_group",
+   "touches": [
+    "flat_bar",
+    "staple_straight"
+   ]
+  },
+  {
+   "name": "staple_pusher",
+   "kind": "box",
+   "at": [
+    0,
+    0.035,
+    0.016
+   ],
+   "size": [
+    0.01,
+    0.006,
+    0.01
+   ],
+   "mat": "metal",
+   "in": "pusher_group",
+   "touches": [
+    "staple_strip"
+   ]
+  },
+  {
+   "name": "tension_spring",
+   "kind": "coil",
+   "at": [
+    0,
+    0.05,
+    0.016
+   ],
+   "r": 0.003,
+   "len": 0.02,
+   "turns": 6,
+   "wire": 0.0008,
+   "axis": "y",
+   "mat": "spring",
+   "touches": [
+    "staple_pusher"
+   ]
+  },
+  {
+   "name": "stapler_arm",
+   "kind": "box",
+   "at": [
+    0,
+    0.01,
+    0.052
+   ],
+   "size": [
+    0.028,
+    0.11,
+    0.012
+   ],
+   "mat": "body",
+   "in": "arm_group",
+   "touches": [
+    "flat_bar"
+   ]
+  }
+ ],
+ "order": [
+  "intro_dull_wire",
+  "place_single_sta",
+  "add_anvil_plate",
+  "load_staple_stri",
+  "add_driver_blade",
+  "add_staple_pushe",
+  "full_stapling_ac",
+  "final_landed_ide"
+ ],
+ "beats": {
+  "intro_dull_wire": {
+   "view": "whole",
+   "about": [
+    "base_plate"
+   ],
+   "moves": [
+    {
+     "what": "base_plate",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "base_plate",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.0,
+     "at": 0.4,
+     "dur": 0.5
+    }
+   ]
+  },
+  "place_single_sta": {
+   "view": "close",
+   "about": [
+    "paper_sheet",
+    "staple_straight",
+    "flat_bar"
+   ],
+   "moves": [
+    {
+     "what": "paper_sheet",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "staple_straight",
+     "do": "appear",
+     "at": 0.2
+    },
+    {
+     "what": "flat_bar",
+     "do": "appear",
+     "at": 0.3
+    },
+    {
+     "what": "flat_bar",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.008
+     ],
+     "from": 0.4,
+     "to": 0.8
+    }
+   ]
+  },
+  "add_anvil_plate": {
+   "view": "close",
+   "about": [
+    "anvil_plate",
+    "staple_bent"
+   ],
+   "moves": [
+    {
+     "what": "anvil_plate",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "staple_straight",
+     "do": "hide",
+     "at": 0.3
+    },
+    {
+     "what": "staple_bent",
+     "do": "appear",
+     "at": 0.3
+    },
+    {
+     "what": "flat_bar",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.01
+     ],
+     "from": 0.5,
+     "to": 0.9
+    }
+   ]
+  },
+  "load_staple_stri": {
+   "view": "whole",
+   "about": [
+    "staple_strip"
+   ],
+   "moves": [
+    {
+     "what": "staple_strip",
+     "do": "appear",
+     "at": 0.15
+    },
+    {
+     "what": "staple_strip",
+     "do": "shake",
+     "axis": "x",
+     "deg": 3.0,
+     "at": 0.5,
+     "dur": 0.4
+    }
+   ]
+  },
+  "add_driver_blade": {
+   "view": "close",
+   "about": [
+    "driver_blade",
+    "staple_strip"
+   ],
+   "moves": [
+    {
+     "what": "driver_blade",
+     "do": "appear",
+     "at": 0.15
+    },
+    {
+     "what": "driver_blade",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.006
+     ],
+     "from": 0.4,
+     "to": 0.8
+    }
+   ]
+  },
+  "add_staple_pushe": {
+   "view": "close",
+   "about": [
+    "staple_pusher",
+    "tension_spring"
+   ],
+   "moves": [
+    {
+     "what": "staple_pusher",
+     "do": "appear",
+     "at": 0.15
+    },
+    {
+     "what": "tension_spring",
+     "do": "appear",
+     "at": 0.2
+    },
+    {
+     "what": "staple_pusher",
+     "do": "slide",
+     "by": [
+      0,
+      -0.015,
+      0
+     ],
+     "from": 0.5,
+     "to": 0.9,
+     "stay": true,
+     "until": "full_stapling_ac"
+    }
+   ]
+  },
+  "full_stapling_ac": {
+   "view": "whole",
+   "about": [
+    "stapler_arm",
+    "driver_blade"
+   ],
+   "moves": [
+    {
+     "what": "stapler_arm",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "arm_group",
+     "do": "swing",
+     "axis": "x",
+     "deg": -15,
+     "from": 0.3,
+     "to": 0.7
+    }
+   ]
+  },
+  "final_landed_ide": {
+   "view": "whole",
+   "about": [
+    "anvil_plate",
+    "staple_bent"
+   ],
+   "moves": [
+    {
+     "what": "anvil_plate",
+     "do": "shake",
+     "axis": "z",
+     "deg": 2.0,
+     "at": 0.2,
+     "dur": 0.6
+    }
+   ]
+  }
+ }
+}
