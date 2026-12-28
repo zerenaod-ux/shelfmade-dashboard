@@ -1,5 +1,13 @@
 {
- "at": "2026-12-28T22:48Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2026-12-28T23:09Z",
+ "actions": [
+  {
+   "at": "2026-12-28T23:09Z",
+   "kind": "rerun",
+   "workflow": "ht-yt",
+   "run": 52403671136,
+   "what": "failed: re-ran its failed jobs once (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }

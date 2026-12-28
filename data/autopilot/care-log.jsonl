@@ -82,3 +82,4 @@
 {"at": "2026-12-28T08:36Z", "kind": "doctor", "workflow": "sys-doodles-status", "run": 52251685901, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-28T19:53Z", "kind": "rerun", "workflow": "ht3d-film-cpu fountain_pen", "run": 52365691715, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-28T20:15Z", "kind": "doctor", "workflow": "ht3d-film-cpu fountain_pen", "run": 52365691715, "what": "failed again after the re-run: doctor started (ok)"}
+{"at": "2026-12-28T23:09Z", "kind": "rerun", "workflow": "ht-yt", "run": 52403671136, "what": "failed: re-ran its failed jobs once (ok)"}
