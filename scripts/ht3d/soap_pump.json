@@ -1,0 +1,21 @@
+{
+  "topic": "soap_pump",
+  "title": "Why a Soap Pump Never Flows Backward",
+  "style": "build",
+  "beats": [
+    {"action": "tube", "say": "A soap pump lifts soap uphill with one small ball. Start with a tube standing in the soap."},
+    {"action": "fail_tube", "say": "Pull soap up the tube, and it climbs. Let go, and it all runs back down."},
+    {"action": "piston", "say": "So you add a chamber with a piston. Press it, and the soap inside goes out through the spout."},
+    {"action": "fail_back", "say": "But when the piston rises, it pulls the same soap back in. Nothing new comes up."},
+    {"action": "ball", "say": "So you drop a ball into the bottom. It sits in a ring, like a marble in a funnel. It's called a check valve."},
+    {"action": "suck", "say": "Now the piston rises. The pull lifts the ball off its ring, and fresh soap slips past into the chamber."},
+    {"action": "press", "say": "Press down, and the soap shoves the ball back onto its ring. The way down is shut, so it leaves through the spout."},
+    {"action": "spring", "say": "A spring under the piston lifts it again, and the chamber refills by itself."},
+    {"action": "loop", "say": "So every press is the same picture. One ball dropping shut below, and one ribbon of soap leaving the top."}
+  ],
+  "keywords": [{"beat": "ball", "word": "check valve"}],
+  "description": "A soap or lotion pump is a small piston pump. A ball check valve at the bottom of the chamber lets soap in from the dip tube but not back out: when the piston rises, the lower pressure lifts the ball and soap enters; when the piston is pressed, the soap pushes the ball onto its seat and can only leave through the spout. A spring returns the piston. Real pumps also seal the spout side on the way up.",
+  "ending_type": "payoff_image",
+  "visual_idea": "hero_orbit",
+  "note_2026_12_28": "Written by Claude (owner's word Dec 27 6:49 PM CT: Claude writes the scripts). Second film made from ready parts (motion_modal/scenes/soap_pump.scene.json). Opens by saying the surprising thing, no question word. Simplified on purpose: the film shows the inlet ball valve only; the description says real pumps also seal the spout side."
+}
