@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T19:10:32Z",
+ "at": "2026-12-28T20:36:32Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -48,6 +48,22 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-28T12:33:24Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu fountain_pen",
+   "title": "Repair",
+   "card": 826,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-28T20:16:13Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: doodles-storybook",
+   "title": "Repair",
+   "card": 827,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-28T20:16:15Z"
   }
  ],
  "auto_waiting": {},
