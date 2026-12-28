@@ -1,8 +1,15 @@
 {
- "updated": "2026-12-27T22:49:28+00:00",
+ "updated": "2026-12-28T07:54:09+00:00",
  "source": "YouTube public channel feeds (no sign-in). Readings every 6 hours; the 24 hour value is taken between the readings before and after.",
  "not_available": "TikTok and Instagram do not publish per-video numbers without sign-in, so this card is YouTube only.",
- "problems": [],
+ "problems": [
+  "How It Ticks feed unavailable (HTTP Error 503: Service Unavailable)",
+  "ShelfMade feed unavailable (HTTP Error 503: Service Unavailable)",
+  "MindLore feed unavailable (HTTP Error 503: Service Unavailable)",
+  "AnimationDoodles feed unavailable (HTTP Error 503: Service Unavailable)",
+  "Geary Town feed unavailable (HTTP Error 503: Service Unavailable)",
+  "Geary Town channel page unavailable (HTTP Error 503: Service Unavailable)"
+ ],
  "groups": {
   "howitticks": {
    "3D": {
@@ -82,7 +89,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 0.3
+   "age_h": 9.4
   },
   {
    "id": "izhA3M42tnc",
@@ -94,7 +101,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 1.2
+   "age_h": 10.2
   },
   {
    "id": "-LdsYUFerC4",
@@ -106,7 +113,7 @@
    "likes24": null,
    "views_now": 92,
    "likes_now": 0,
-   "age_h": 4.3
+   "age_h": 13.4
   },
   {
    "id": "9d7j-UdekKk",
@@ -118,7 +125,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 4.7
+   "age_h": 13.8
   },
   {
    "id": "9-DrFTAqNCg",
@@ -130,7 +137,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 4.8
+   "age_h": 13.9
   },
   {
    "id": "7N4RRspVAbk",
@@ -142,7 +149,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 5.3
+   "age_h": 14.4
   },
   {
    "id": "Nfb6oUDtf-g",
@@ -154,7 +161,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 9.3
+   "age_h": 18.4
   },
   {
    "id": "dIZDqw3vd6g",
@@ -166,7 +173,7 @@
    "likes24": null,
    "views_now": 966,
    "likes_now": 12,
-   "age_h": 19.8
+   "age_h": 28.9
   },
   {
    "id": "zhvEU0ZmTHw",
@@ -178,7 +185,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 19.8
+   "age_h": 28.9
   },
   {
    "id": "iVENdcFbPGc",
@@ -190,7 +197,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 19.8
+   "age_h": 28.9
   },
   {
    "id": "WyJYJILyyzQ",
@@ -202,7 +209,7 @@
    "likes24": null,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 19.8
+   "age_h": 28.9
   },
   {
    "id": "Djn2cCJZsfs",
@@ -214,7 +221,7 @@
    "likes24": null,
    "views_now": 5,
    "likes_now": 0,
-   "age_h": 22.8
+   "age_h": 31.9
   },
   {
    "id": "Llk3ooKvRTY",
@@ -226,7 +233,7 @@
    "likes24": null,
    "views_now": 317,
    "likes_now": 1,
-   "age_h": 23.8
+   "age_h": 32.9
   },
   {
    "id": "LTe9shyb5P4",
@@ -238,7 +245,7 @@
    "likes24": 5,
    "views_now": 409,
    "likes_now": 5,
-   "age_h": 24.3
+   "age_h": 33.4
   },
   {
    "id": "u0D4Zd7JBHE",
@@ -250,7 +257,7 @@
    "likes24": 3,
    "views_now": 93,
    "likes_now": 3,
-   "age_h": 28.3
+   "age_h": 37.4
   },
   {
    "id": "OmR__nNe7fs",
@@ -262,7 +269,7 @@
    "likes24": 0,
    "views_now": 10,
    "likes_now": 0,
-   "age_h": 28.7
+   "age_h": 37.8
   },
   {
    "id": "KHcjnb-7soM",
@@ -274,7 +281,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 28.8
+   "age_h": 37.9
   },
   {
    "id": "tpgL_oeiWwM",
@@ -286,7 +293,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 29.3
+   "age_h": 38.4
   },
   {
    "id": "jv-HmCCch_U",
@@ -298,7 +305,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 33.3
+   "age_h": 42.4
   },
   {
    "id": "X9aJ5qG48Lc",
@@ -310,7 +317,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 43.8
+   "age_h": 52.9
   },
   {
    "id": "8zto45pNcrs",
@@ -322,7 +329,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 43.8
+   "age_h": 52.9
   },
   {
    "id": "QXWZ02dpCyM",
@@ -334,7 +341,7 @@
    "likes24": 1,
    "views_now": 328,
    "likes_now": 1,
-   "age_h": 43.8
+   "age_h": 52.9
   },
   {
    "id": "CuoiCm7HtMc",
@@ -346,7 +353,7 @@
    "likes24": 0,
    "views_now": 3,
    "likes_now": 0,
-   "age_h": 43.8
+   "age_h": 52.9
   },
   {
    "id": "jOwfokoKDys",
@@ -358,7 +365,7 @@
    "likes24": null,
    "views_now": 130,
    "likes_now": 2,
-   "age_h": 47.8
+   "age_h": 56.9
   },
   {
    "id": "CYys1eLtkdU",
@@ -370,7 +377,7 @@
    "likes24": 0,
    "views_now": 6,
    "likes_now": 0,
-   "age_h": 48.3
+   "age_h": 57.4
   },
   {
    "id": "lcSLecnuY0A",
@@ -382,7 +389,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 49.2
+   "age_h": 58.2
   },
   {
    "id": "We1EwF7hoFk",
@@ -394,7 +401,7 @@
    "likes24": 20,
    "views_now": 880,
    "likes_now": 21,
-   "age_h": 52.3
+   "age_h": 61.4
   },
   {
    "id": "ASYgj9xfXzo",
@@ -406,7 +413,7 @@
    "likes24": 0,
    "views_now": 5,
    "likes_now": 0,
-   "age_h": 52.8
+   "age_h": 61.9
   },
   {
    "id": "L8UFQWO8uyo",
@@ -418,7 +425,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 52.8
+   "age_h": 61.9
   },
   {
    "id": "B9LAmnZAeYU",
@@ -430,7 +437,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 53.3
+   "age_h": 62.4
   },
   {
    "id": "YPMkXBGsPBw",
@@ -442,7 +449,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 57.3
+   "age_h": 66.4
   },
   {
    "id": "Uof2CWOLKXs",
@@ -454,7 +461,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 67.8
+   "age_h": 76.8
   },
   {
    "id": "SqaosEZbckM",
@@ -466,7 +473,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 67.8
+   "age_h": 76.9
   },
   {
    "id": "Arn2Yj4G-o8",
@@ -478,7 +485,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 67.8
+   "age_h": 76.9
   },
   {
    "id": "t8ewVNtZdKk",
@@ -490,7 +497,7 @@
    "likes24": null,
    "views_now": 184,
    "likes_now": 0,
-   "age_h": 67.8
+   "age_h": 76.9
   },
   {
    "id": "eovzuLXR5SE",
@@ -502,7 +509,7 @@
    "likes24": null,
    "views_now": 95,
    "likes_now": 1,
-   "age_h": 71.8
+   "age_h": 80.9
   },
   {
    "id": "Sp-Hn2Ipil8",
@@ -514,7 +521,7 @@
    "likes24": null,
    "views_now": 772,
    "likes_now": 17,
-   "age_h": 72.3
+   "age_h": 81.4
   },
   {
    "id": "CMgSVSmULVU",
@@ -526,7 +533,7 @@
    "likes24": 6,
    "views_now": 886,
    "likes_now": 9,
-   "age_h": 76.3
+   "age_h": 85.4
   },
   {
    "id": "PAdLoYN9DyY",
@@ -538,7 +545,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 76.8
+   "age_h": 85.9
   },
   {
    "id": "ydfT5pbND20",
@@ -550,7 +557,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 76.8
+   "age_h": 85.9
   },
   {
    "id": "UJA7x3Fbw3o",
@@ -562,7 +569,7 @@
    "likes24": 0,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 77.3
+   "age_h": 86.4
   },
   {
    "id": "HU5nuPL7PpA",
@@ -574,7 +581,7 @@
    "likes24": null,
    "views_now": 220,
    "likes_now": 2,
-   "age_h": 91.8
+   "age_h": 100.9
   },
   {
    "id": "4Erf2HqE_cw",
@@ -586,7 +593,7 @@
    "likes24": null,
    "views_now": 1,
    "likes_now": 0,
-   "age_h": 91.8
+   "age_h": 100.9
   },
   {
    "id": "xCDNeAbsccU",
@@ -598,7 +605,7 @@
    "likes24": null,
    "views_now": 6,
    "likes_now": 0,
-   "age_h": 91.8
+   "age_h": 100.9
   },
   {
    "id": "jJFrEF7iTvA",
@@ -610,7 +617,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 94.8
+   "age_h": 103.9
   },
   {
    "id": "g58UPk7R3U4",
@@ -622,7 +629,7 @@
    "likes24": null,
    "views_now": 184,
    "likes_now": 0,
-   "age_h": 95.8
+   "age_h": 104.9
   },
   {
    "id": "39SEB7BomZ0",
@@ -634,7 +641,7 @@
    "likes24": 3,
    "views_now": 176,
    "likes_now": 3,
-   "age_h": 96.3
+   "age_h": 105.4
   },
   {
    "id": "hv34jiRIPYs",
@@ -646,7 +653,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 97.2
+   "age_h": 106.2
   },
   {
    "id": "WMSzgdiu-M8",
@@ -658,7 +665,7 @@
    "likes24": 5,
    "views_now": 266,
    "likes_now": 5,
-   "age_h": 100.3
+   "age_h": 109.4
   },
   {
    "id": "Uw6upMonSg8",
@@ -670,7 +677,7 @@
    "likes24": 0,
    "views_now": 3,
    "likes_now": 0,
-   "age_h": 100.8
+   "age_h": 109.9
   },
   {
    "id": "BdFZP2XlOH4",
@@ -682,7 +689,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 100.8
+   "age_h": 109.9
   },
   {
    "id": "m2sRZ7kyqfI",
@@ -694,7 +701,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 101.3
+   "age_h": 110.4
   },
   {
    "id": "s4WWAZj_r2Q",
@@ -706,7 +713,7 @@
    "likes24": 0,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 105.3
+   "age_h": 114.4
   },
   {
    "id": "vND6ulWZAA4",
@@ -718,7 +725,7 @@
    "likes24": null,
    "views_now": 262,
    "likes_now": 2,
-   "age_h": 115.8
+   "age_h": 124.9
   },
   {
    "id": "m0tpWayRh7Q",
@@ -730,7 +737,7 @@
    "likes24": null,
    "views_now": 4,
    "likes_now": 0,
-   "age_h": 115.8
+   "age_h": 124.9
   },
   {
    "id": "WYUNzWRmjfU",
@@ -742,7 +749,7 @@
    "likes24": null,
    "views_now": 0,
    "likes_now": 0,
-   "age_h": 115.8
+   "age_h": 124.9
   },
   {
    "id": "Sk9UJM_0VaU",
@@ -754,7 +761,7 @@
    "likes24": 2,
    "views_now": 149,
    "likes_now": 2,
-   "age_h": 119.8
+   "age_h": 128.9
   },
   {
    "id": "-5kP62Q0POo",
@@ -766,7 +773,7 @@
    "likes24": 8,
    "views_now": 763,
    "likes_now": 8,
-   "age_h": 120.3
+   "age_h": 129.4
   },
   {
    "id": "yRr-bI0xP-g",
@@ -778,7 +785,7 @@
    "likes24": 1,
    "views_now": 85,
    "likes_now": 1,
-   "age_h": 124.3
+   "age_h": 133.4
   },
   {
    "id": "7ISkEt8W1Hg",
@@ -790,7 +797,7 @@
    "likes24": 0,
    "views_now": 2,
    "likes_now": 0,
-   "age_h": 124.8
+   "age_h": 133.9
   }
  ]
 }
