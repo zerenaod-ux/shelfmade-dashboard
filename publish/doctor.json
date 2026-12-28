@@ -11,8 +11,7 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 2,
-  "doodles-cpu-probe": 2,
-  "sys-doodles-status": 1
+  "doodles-cpu-probe": 2
  },
  "pending": [],
  "log": [
@@ -257,7 +256,7 @@
    "msg": "sys-doodles-status: no safe automatic fix found"
   }
  ],
- "at": "2026-12-28T08:37:21Z",
+ "at": "2026-12-28T12:22:33Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -302,7 +301,6 @@
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
   "ht3d-film-cpu roller_blind": 1,
-  "doodles-cpu-probe": 1,
-  "sys-doodles-status": 1
+  "doodles-cpu-probe": 1
  }
 }
