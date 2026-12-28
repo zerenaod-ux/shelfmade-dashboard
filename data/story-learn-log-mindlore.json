@@ -4504,6 +4504,67 @@
    "hold": true,
    "run": "52131299953",
    "vtest": "digit_span"
+  },
+  {
+   "id": "st-261228-26eda",
+   "look": "creative",
+   "title": "Why Small Rewards Make You Lie More \ud83d\udcb8",
+   "theme": "a NEW everyday feeling or habit in the same style as our proven Short \"Why You Prefer Things Matching Your Initial\" (766 views): the same kind of question, but a different feeling, body part or habit; never repeat or reword that title",
+   "acts": [
+    "act1",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": true,
+   "run": "52326065043",
+   "vtest": ""
+  },
+  {
+   "id": "st-261228-63938",
+   "look": "creative",
+   "title": "Why You See a Triangle Nobody Drew \ud83d\udd3a",
+   "theme": "viewer test: kanizsa",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "act5",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": true,
+   "run": "52326065043",
+   "vtest": "kanizsa"
+  },
+  {
+   "id": "st-261228-8e84d",
+   "look": "creative",
+   "title": "How Many Friends a Brain Can Hold \ud83d\udc65",
+   "theme": "other_people: how many friends a brain can hold (Robin Dunbar, 1992)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": true,
+   "run": "52326065043",
+   "vtest": ""
   }
  ]
 }

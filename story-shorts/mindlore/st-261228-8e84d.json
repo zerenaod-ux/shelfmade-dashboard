@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261228-8e84d",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How Many Friends a Brain Can Hold 👥",
+ "hook": "150 is the limit when you count your real friends.",
+ "thumbnail_headline": "MAXIMUM FRIEND LIMIT",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "150 is the limit when you count your real friends. Social media actually tricked your mind. About 150 meaningful bonds is the limit. Robin Dunbar calculated this at the University of Oxford in 1992 by studying brain size. The result? Traditional hunter gatherer clans and modern military units both average this exact number. So why do we assume we can handle thousands online? We confuse digital followers with genuine bonds. That's it. Next time you count your contacts, remember the limit of close friendships."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The predicted mean group size for modern humans based on relative neocortex size is approximately 150 individuals.",
+   "who": "Robin Dunbar",
+   "year": "1992",
+   "place": "University of Oxford",
+   "paper": "Neocortex size as a constraint on group size in primates"
+  },
+  {
+   "claim": "Historical and contemporary human societies naturally form social groups with an average size of around 150 people.",
+   "who": "Robin Dunbar",
+   "year": "1993",
+   "place": "University of Oxford",
+   "paper": "Coevolution of neocortex size, group size and language in humans"
+  }
+ ],
+ "send_line": "Send this to the friend who has a thousand contacts.",
+ "source_url": "",
+ "theme": "other_people: how many friends a brain can hold (Robin Dunbar, 1992)",
+ "exp": "",
+ "lane": "other_people",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe you can maintain hundreds of close friendships.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe you can maintain hundreds of close friendships.",
+    "score": 7,
+    "why": "Accusatory tone creates mild friction, making me want to prove it wrong."
+   },
+   {
+    "type": "moment",
+    "text": "As you count your contacts online, you feel popular.",
+    "score": 3,
+    "why": "Feels like a slow, descriptive statement rather than a hook."
+   },
+   {
+    "type": "question",
+    "text": "How many real friends can you count in your life?",
+    "score": 8,
+    "why": "Direct question forces an immediate mental count, creating instant engagement."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe you can count thousands of genuine friends online.",
+    "score": 2,
+    "why": "Unrealistic premise; nobody actually believes they have thousands of genuine friends."
+   },
+   {
+    "type": "surprise",
+    "text": "150 is the limit when you count your real friends.",
+    "score": 9,
+    "why": "Bold numerical claim raises immediate curiosity about the logic behind the limit."
+   },
+   {
+    "type": "payoff",
+    "text": "You can only count 150 real friends in your life.",
+    "score": 6,
+    "why": "States the fact clearly, but lacks the punchy reveal of line 5."
+   }
+  ],
+  "note": "",
+  "picked": "150 is the limit when you count your real friends.",
+  "score": 9,
+  "written_score": 7
+ },
+ "source_check": "verified"
+}
