@@ -965,6 +965,80 @@
      "weeks_seen": 1
     }
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "snippets": 77,
+   "topics": [
+    {
+     "topic": "Lightweight native version of Steam for low RAM usage",
+     "who": "PC gamer",
+     "mentions": 1,
+     "demand": 8.0,
+     "solved": 2.0,
+     "score": 14.9,
+     "product": "A lightweight wrapper/client concept tool to launch games without the heavy Steam UI",
+     "health": false,
+     "examples": [
+      "hey would run much smoother that way versus being a webapp. I wish there was a lightweight native version of Steam that would just run games and not eat 1GB of "
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Canadian privacy virtual credit card services",
+     "who": "Canadian online shopper",
+     "mentions": 1,
+     "demand": 7.0,
+     "solved": 2.0,
+     "score": 13.9,
+     "product": "A status tracker and comparison tool for Canadian privacy card alternatives",
+     "health": false,
+     "examples": [
+      "ay have leaked I jumped on it and cancelled my credit card, I wish there was a real privacy card alternative in Canada."
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Try before you buy service for cat toys",
+     "who": "Cat owner",
+     "mentions": 1,
+     "demand": 6.0,
+     "solved": 1.0,
+     "score": 13.7,
+     "product": "A curated sample box service for cat toys and accessories",
+     "health": false,
+     "examples": [
+      "I wish there was a good \"try before you buy\" option for cat toys and accessories. I think they're a really cool idea, but I have no idea if our cat would actual"
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    },
+    {
+     "topic": "Savory toothpaste alternatives for non-sweet tooth users",
+     "who": "Health-conscious consumer",
+     "mentions": 1,
+     "demand": 4.0,
+     "solved": 2.0,
+     "score": 10.9,
+     "product": "A guide/directory of alternative savory and herbal toothpaste brands",
+     "health": false,
+     "examples": [
+      "I wish there was savory toothpaste, I don\u2019t have a sweet tooth and I don\u2019t like sweet toothpaste. Tom\u2019s of Maine fennel didn\u2019t used to be bad. Give me sea salt "
+     ],
+     "sources": [
+      "lemmy"
+     ],
+     "weeks_seen": 1
+    }
+   ]
   }
  ]
 }
