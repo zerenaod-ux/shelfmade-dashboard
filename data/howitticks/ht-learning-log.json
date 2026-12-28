@@ -227,5 +227,17 @@
    }
   ],
   "hint": "Titles that start with \"Why\" got 1.87x the 7-day views of titles that start with \"How\" (20 vs 21 videos, medium confidence). length under 45 s got 601.5x the 7-day views of length over 60 s (10 vs 3 videos, low confidence). The 2D look got 2.67x the 7-day views of the realistic shiny 3D look (24 vs 16 videos, medium confidence)"
+ },
+ {
+  "at": "2026-12-28T02:55+00:00",
+  "videos": 55,
+  "metric": {
+   "pattern": "views now (videos 2+ days old; exact 48 h / 7 day views build up from daily snapshots)",
+   "opener": "views at 7 days",
+   "look": "views at 7 days",
+   "length": "views at 7 days"
+  },
+  "changes": [],
+  "hint": "Titles that start with \"Why\" got 1.87x the 7-day views of titles that start with \"How\" (20 vs 23 videos, medium confidence). length under 45 s got 1203.0x the 7-day views of length over 60 s (10 vs 4 videos, low confidence). The 2D look got 2.32x the 7-day views of the realistic shiny 3D look (25 vs 17 videos, medium confidence)"
  }
 ]
