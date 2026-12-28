@@ -295,12 +295,13 @@
    "opening": "fixed"
   },
   "ce-20261216-1030-doorbell": {
-   "video": "T2K2Z3i_LZ8",
+   "video": "QIPjVqBYKAc",
    "due": "2026-12-31T22:30:00.000Z",
    "title": "Why a Doorbell Says Ding and Then Dong \u2699",
    "by": "youtube-api",
    "voice": "andrew",
-   "opening": "fixed"
+   "opening": "fixed",
+   "swapped_from": "T2K2Z3i_LZ8"
   },
   "ce-20261216-1040-phonebuzz": {
    "video": "yAwyKpifsnE",
@@ -559,6 +560,16 @@
    "was_due": "2026-12-27T18:30:00.000Z",
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "why": "replaced by -LdsYUFerC4 (rebuilt film)"
+  },
+  "ce-20261216-1030-doorbell@T2K2Z3i_LZ8": {
+   "video": "T2K2Z3i_LZ8",
+   "title": "Why a Doorbell Says Ding and Then Dong \u2699",
+   "by": "youtube-api",
+   "voice": "andrew",
+   "opening": "fixed",
+   "was_due": "2026-12-31T22:30:00.000Z",
+   "holding_publishAt": "2030-01-01T00:00:00Z",
+   "why": "replaced by QIPjVqBYKAc (rebuilt film)"
   }
  },
  "to_park": {}
