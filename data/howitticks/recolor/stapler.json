@@ -1,0 +1,29 @@
+{
+ "topic": "stapler",
+ "made": "tools/ht3d_repair.py, look job run 52191771678",
+ "materials": {
+  "floor": [
+   0.043,
+   0.34,
+   0.468
+  ]
+ },
+ "why": [
+  "REPAINT floor: 82% of the pixels (in 8 of the frames, up to 95% of one), measured saturation 8 and luma 136, was (0.25, 0.28, 0.35), now teal (0.04, 0.34, 0.47). Predicted gain 34.6.",
+  "KEPT as they are: nothing coloured fills 2% or more"
+ ],
+ "before": {
+  "brightness": 134.9,
+  "saturation": 8.2,
+  "broken": [
+   "colour"
+  ],
+  "exposure": -0.7
+ },
+ "after": {
+  "brightness": 130.2,
+  "saturation": 28.1,
+  "exposure": -0.7
+ },
+ "rounds": 1
+}
