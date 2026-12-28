@@ -1,75 +1,84 @@
 {
- "at": "2026-12-28 06:33 CT",
+ "at": "2026-12-28 15:13 CT",
  "day": "2026-12-28",
  "ok": false,
  "restarted": 0,
- "posts_today": 16,
+ "posts_today": 17,
  "systems": [
   {
    "repo": "shelfmade-dashboard",
    "label": "ShelfMade, MindLore, Doodles",
-   "at": "2026-12-28T12:33:08Z",
-   "runs": 500,
+   "at": "2026-12-28T21:13:29Z",
+   "runs": 456,
    "workflows": 73,
-   "failed": [],
+   "failed": [
+    {
+     "workflow": "ht3d-film-cpu fountain_pen",
+     "when": "2026-12-28 19:10 UTC",
+     "note": "not restarted (posts, tests or paid renders are never re-run)"
+    }
+   ],
    "stuck": [],
    "restarted": [],
-   "posts_today": 9,
-   "ok": true
+   "posts_today": 12,
+   "ok": false
   },
   {
    "repo": "content-engine",
    "label": "How It Ticks, review app",
-   "at": "2026-12-27T17:04:40Z",
-   "runs": 97,
-   "workflows": 15,
+   "at": "2026-12-28T21:04:45Z",
+   "runs": 44,
+   "workflows": 12,
    "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 4,
-   "ok": false,
-   "stale": true
+   "ok": true
   },
   {
    "repo": "geary-town",
    "label": "Geary Town",
-   "at": "2026-12-27T17:06:13Z",
-   "runs": 54,
-   "workflows": 13,
+   "at": "2026-12-28T21:08:53Z",
+   "runs": 24,
+   "workflows": 8,
    "failed": [],
    "stuck": [],
    "restarted": [],
-   "posts_today": 3,
-   "ok": false,
+   "posts_today": 1,
+   "ok": true,
    "booked": [
-    "2026-12-27T17:30:00.000Z",
-    "2026-12-27T21:40:00.000Z",
-    "2026-12-28T17:30:00.000Z",
     "2026-12-29T13:30:00.000Z",
     "2026-12-29T17:30:00.000Z",
     "2026-12-29T21:40:00.000Z",
     "2026-12-30T17:30:00.000Z",
     "2026-12-30T21:40:00.000Z",
+    "2026-12-31T13:30:00.000Z",
     "2026-12-31T17:30:00.000Z",
     "2026-12-31T21:40:00.000Z",
     "2027-01-01T17:30:00.000Z",
-    "2027-01-01T21:40:00.000Z"
-   ],
-   "stale": true
+    "2027-01-01T21:40:00.000Z",
+    "2027-01-02T17:30:00.000Z",
+    "2027-01-02T21:40:00.000Z",
+    "2027-01-03T17:30:00.000Z",
+    "2027-01-03T21:40:00.000Z",
+    "2027-01-04T17:30:00.000Z",
+    "2027-01-04T21:40:00.000Z",
+    "2027-01-05T17:30:00.000Z",
+    "2027-01-05T21:40:00.000Z"
+   ]
   },
   {
    "repo": "Eri-Doodles",
    "label": "Eri-Doodles",
-   "at": "2026-12-27T17:04:44Z",
-   "runs": 5,
+   "at": "2026-12-28T21:04:54Z",
+   "runs": 3,
    "workflows": 2,
    "failed": [],
    "stuck": [],
    "restarted": [],
    "posts_today": 0,
-   "ok": false,
-   "booked": [],
-   "stale": true
+   "ok": true,
+   "booked": []
   }
  ]
 }
