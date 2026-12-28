@@ -1,44 +1,45 @@
 {
  "short": {
   "do_more": [
-   "Format titles as explicit, relatable self-observation hooks using the formula: 'Why You [Relatable Micro-Behavior/Physical Reaction] [Emoji]'.",
-   "Focus on highly specific, everyday somatic and subconscious quirks (e.g., cold hands when stressed, leg bouncing, humming, initial preference) rather than broad academic questions.",
-   "Keep video duration standard (around 42 seconds) to build enough context for public-domain psychology concepts while preserving high watch completion.",
-   "Evoke immediate self-recognition or light social curiosity (e.g., eating more with friends, staring in the fridge) to drive organic shares."
+   "Focus on hyper-relatable, physical micro-behaviors and bodily sensations (e.g., leg bouncing, cold hands, freezing, staring into the fridge).",
+   "Frame topics around common social quirks and music/sound phenomena (e.g., copying others, elevator eye contact, sad songs, stuck tunes).",
+   "Start titles and opening hooks with 'Why You [Do Specific Quirky Habit]...' directly addressing the viewer's immediate experience.",
+   "Target tight scripts (under 30s) that focus on a single crisp explanation to maximize retention rate (best performers pushed 40-70%+)."
   ],
   "avoid": [
-   "Vague, philosophical question-titles like 'Do you truly know yourself?' or 'Is charisma just a habit?'",
-   "Dry book titles or academic citations in the title (e.g., 'Psychology And Industrial Efficiency' or 'The 1890 blueprint').",
-   "Overly abstract topics without a direct, personal, bodily connection to the viewer."
+   "Do not use generic philosophical or open-ended yes/no questions (e.g., 'Do you truly know yourself?', 'Can thoughts shape reality?').",
+   "Do not use book titles, historical citations, or academic phrasing (e.g., Munsterberg, 1890 blueprint, 'The Art Of Public Speaking').",
+   "Avoid abstract, detached topics about childhood, class, or animal behaviors that don't directly mirror the viewer's own day-to-day body or social life."
   ],
-  "title_style": "High-performing titles consistently start with 'Why You...' or 'Why Your...', name a hyper-specific bodily reaction or daily habit, and end with a single relevant emoji.",
+  "title_style": "Start with 'Why You...' paired with an ultra-relatable physical or social quirk and a relevant single emoji at the end.",
   "next_tests": [
-   "Test 'Why You' body-sensation hooks (e.g., 'Why You Twitch Right Before Falling Asleep \ud83d\ude34') comparing 30-second vs. 42-second cuts.",
-   "Test public-domain psychological concepts framed through odd social behaviors (e.g., 'Why You Forget Names Seconds After Hearing Them \ud83e\udde0')."
+   "A/B test ultra-short 20-30s 'quick fact' scripts versus 45-60s deeper biological explanations using the exact same 'Why You...' hook format.",
+   "Test sensory-specific bodily quirks (e.g., 'Why You Shiver When Peeling Fruit', 'Why Eye Twitches Happen Out of Nowhere') to lean further into physical sensations.",
+   "Test an explicit visual text overlay matching the title in the first 1.5 seconds to convert hook curiosity into immediate watch time."
   ],
-  "n": 176,
-  "best_vpd": 92.73,
+  "n": 177,
+  "best_vpd": 90.47,
   "best_title": "Why Sad Songs Feel So Good \ud83c\udfa7"
  },
  "full": {
   "do_more": [
-   "Anchor titles and hooks in intimate, highly personal human experiences (e.g., dreaming of falling, overthinking a tiny mistake) rather than abstract theories.",
-   "Attribute theories directly to iconic classic psychologists (especially Sigmund Freud) in the title using the standard '| [Author]' format.",
-   "Frame topic questions around immediate emotional states or internal self-doubts using direct 'you' addressing (e.g., 'Why do you suddenly overthink...').",
-   "Keep full-length videos tight and engaging\u2014prioritize standard/shorter pacing over long academic reading styles to maintain retention above 20%."
+   "Anchor titles and hooks in direct, highly visceral personal experiences (e.g., dreaming of falling, overthinking a minor mistake, holding hypocritical beliefs) rather than abstract academic questions.",
+   "Attribute concepts clearly to recognizable historical figures like Freud or Darwin in the title format: 'Question? | Author'.",
+   "Focus topics on unconscious psychological slips, hidden motives, and internal emotional defense mechanisms.",
+   "Structure hooks around provocative second-person questions ('Why do you...', 'Do you...') that trigger immediate self-examination."
   ],
   "avoid": [
-   "Avoid dry, generic lecture-style titles like 'Reading 1', 'Guided reading', or abstract academic prompts like 'Why do we accept suggestions?'.",
-   "Do not repeat Gustave Le Bon crowd dynamics or Hugo M\u00fcnsterberg split-second decision topics and hook styles.",
-   "Avoid vague philosophical questions that lack visceral personal stakes ('Why does attention choose focus?')."
+   "Dry, textbook-style titles like 'Reading 4' or 'Guided reading' which perform worst across all metrics.",
+   "Abstract or passive questions about general cognitive mechanics (e.g., 'Why does attention choose focus?', 'Do symbols drive social change?').",
+   "Over-indexing on Gustave Le Bon crowd dynamics or M\u00fcnsterberg split-second decision hooks, which are currently getting rejected."
   ],
-  "title_style": "High-performing titles frame a specific, relatable internal experience using 'Why do you...?' or 'Do you...?' paired with an authoritative classic author name (e.g., '| Sigmund Freud').",
+  "title_style": "Frame the title as a direct personal call-out ('Why do you X?' or 'Do you Y?') paired with a famous authority name at the end ('| Sigmund Freud').",
   "next_tests": [
-   "Test a Freud-focused script on unconscious slips or forgotten names (e.g., 'Why do you accidentally say what you are secretly thinking? | Sigmund Freud').",
-   "Test a Carl Jung or William James script centered on personal identity conflict (e.g., 'Why do you act like a completely different person around certain people? | Carl Jung')."
+   "Test a Freud topic on hidden daily habits: 'Why do you forget names on purpose? | Sigmund Freud'.",
+   "Test a William James topic focused on emotional bodily sensation rather than abstract attention: 'Do you run because you are afraid, or are you afraid because you run? | William James'."
   ],
   "n": 36,
-  "best_vpd": 1.97,
+  "best_vpd": 1.96,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
  "updated": "2026-12-28"

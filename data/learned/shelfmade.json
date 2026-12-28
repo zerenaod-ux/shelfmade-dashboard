@@ -1,43 +1,46 @@
 {
  "short": {
   "do_more": [
-   "Focus on highly functional, mechanics-driven topics that explain how systems, animals, or human behaviors operate (e.g., woodpecker shock absorption, kids shifting accents, ants building bridges).",
-   "Use direct, confrontational statements that target daily habits or real-world application (e.g., 'Machiavelli would hate how you live' or direct quotes like 'Bring war material with you from home...').",
-   "Target standard length (~42 seconds) which allows enough time to explain a complete mechanism or deliver a rich classic text summary without feeling rushed."
+   "Anchor concepts in high-friction physical mechanisms or visceral natural survival hooks (e.g., 'beat brain shocks', 'living bridges', 'foraging on the enemy') rather than abstract moralizing.",
+   "Use strong counter-intuitive challenges in the first 2 seconds that directly accuse or confront common habits ('Machiavelli would hate how you live', 'You were taught X wrong').",
+   "Keep scripts tightly paced under 30 seconds to drive the looping completion rates seen in top retention performers (>100% avgPercent).",
+   "Extract actionable, tactical rules from public domain masters (Sun Tzu, Schopenhauer, Bennett) focused on daily efficiency, cognitive defenses, or outmaneuvering rivals."
   ],
   "avoid": [
-   "Vague philosophical questions or generic self-help hooks (e.g., 'Is faith rational?', 'Can you be truly honest?').",
-   "Formulaic title wrappers like 'X in 60 Seconds', '[Author]: [Trait]', or repetitive 'Why [Emotion] Makes Your...' phrasing."
+   "Avoid generic 'Author: Abstract Virtue' structures (e.g., 'Seneca: Give Without Expecting Return', 'Allen: Thoughts Shape Your Destiny').",
+   "Avoid flat rhetorical philosophical questions that sound like homework ('Can faith be rational?', 'What is justice?', 'Is suffering optional?').",
+   "Avoid lazy 'in 60 seconds' book summaries that describe the historical text instead of delivering a potent, stand-alone insight.",
+   "Avoid repetitive phrasing in the opening hook that mirrors the title verbatim."
   ],
-  "title_style": "Winning titles use either precise, practical mechanism phrasing ('How [Subject] [Action]') or punchy, controversial statements that challenge the viewer ('You were taught X wrong').",
+  "title_style": "High-performing titles use visceral mechanism phrasing ('How [X] Beats/Builds [Y]') or aggressive personal confrontation ('X would hate how you live') instead of author-quote labels.",
   "next_tests": [
-   "Test practical, physical mechanisms from historical engineering or ancient science texts (e.g., how ancient Roman aqueducts managed water pressure).",
-   "Test direct tactical advice hooks sourced from classic strategy texts using a bold imperative format ('Why Sun Tzu Said to Always Leave Your Enemy an Escape Route')."
+   "Test a 25-second Short framing Sun Tzu or Machiavelli as cold workplace survival protocols using an aggressive 'Stop doing X' visual hook.",
+   "Test translating Schopenhauer's darkest psychological observations into punchy, counter-intuitive modern relationship/focus diagnostics.",
+   "Test a natural biomechanics vs. human engineering comparison drawn from vintage science/botany texts using an instant visual payoff in frame 1."
   ],
-  "n": 194,
-  "best_vpd": 5.56,
+  "n": 192,
+  "best_vpd": 5.54,
   "best_title": "Studies In Pessimism"
  },
  "full": {
   "do_more": [
-   "Focus titles on accessible science curiosity hooks (e.g., 'Why [Planet/Object] Does [Unusual Action] \ud83e\ude90') over vague philosophical statements.",
-   "Use concrete, visual real-world phenomena (Venus spinning backwards, cacao to chocolate, rainbow light) rather than abstract self-help concepts.",
-   "Incorporate clean emoji visual anchors at the end of titles to improve click-through rates.",
-   "Frame public domain book concepts around tangible physical processes or specific curiosity-driven questions instead of namedrop-heavy warnings ('Nietzsche/Lao Tzu had a warning')."
+   "Focus on concrete physical phenomena or curiosities (e.g., Venus spinning backwards, cacao becoming chocolate, light painting rainbows) rather than abstract philosophical lectures.",
+   "Use curiosity-driven 'Why' and 'How' framing that promises a clear, satisfying explanation within the title.",
+   "Include high-contrast visual emojis (e.g., \ud83e\ude90, \ud83c\udf6b, \ud83c\udf08) at the end of titles to increase click-through rate on main feeds.",
+   "Front-load videos with immediate visual/conceptual hooks to improve retention, targeting long-tail topics that pull organic search."
   ],
   "avoid": [
-   "Avoid generic negative philosophical hooks like '[Author] had a warning for you' or '[Author] would hate how you live'.",
-   "Avoid obscure moral questions that sound like passive lectures, such as 'Can men refuse to be pleased with words of gentle advice?'.",
-   "Avoid vague financial or routine metaphors like 'savings snowballs' or 'simple jars' without a strong curiosity angle."
+   "Avoid aggressive clickbait or confrontation-style titles like '[Author] had a warning for you' or '[Author] would hate how you live'.",
+   "Avoid vague, overly academic questions that lack an immediate practical hook (e.g., 'Can men refuse to be pleased...').",
+   "Avoid dry, abstract self-help framing without a vivid story anchor."
   ],
-  "title_style": "Winning titles frame clear, visually intriguing 'How' or 'Why' questions about natural phenomena, ending with a relevant topic emoji.",
+  "title_style": "Clear, curiosity-focused 'Why [Phenomenon] [Action]' or 'How [X] Becomes [Y]' formats with an end emoji outperform vague philosophical statements.",
   "next_tests": [
-   "Test pairing a high-performing science phenomenon hook with a classic philosophy/book lesson in the first 10 seconds of the script.",
-   "Test contrasting shorter 3-minute tight-concept summaries against longer 5+ minute deep dives on the same public-domain topic.",
-   "Test A/B title packaging: direct science curiosity ('Why Oceans Have Tides \ud83c\udf0a') vs. philosophy application ('How Ancient Sailors Read The Stars \ud83c\udf1f')."
+   "Test framing classic book insights as physical/scientific mechanics (e.g., 'Why Stoicism Works Like Physics \ud83e\ude90' vs standard book summaries).",
+   "Test pairing a 'How [X] Works' title hook with a 3-minute deep-dive storytelling format versus a 30-second rapid explanation."
   ],
   "n": 58,
-  "best_vpd": 4.11,
+  "best_vpd": 4.0,
   "best_title": "Why Venus Spins Backwards \ud83e\ude90"
  },
  "updated": "2026-12-28"
