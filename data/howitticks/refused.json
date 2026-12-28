@@ -1,0 +1,14 @@
+{
+ "_read_me": "How It Ticks films a gate refused, newest first, written by tools/ht3d_daily.py --after-refusal from the film run itself. A refused film stays in the queue and is tried again after 3 days or after its scene is fixed.",
+ "films": [
+  {
+   "topic": "fountain_pen",
+   "run": "52365691715",
+   "at": "2026-12-28T19:52:56Z",
+   "stage": "look",
+   "reason": "RULE BROKEN colour: the picture is washed out, saturation 10 is under 12 REPAIR round 2 result: brightness 136.6 (line 115.0), saturation 11.7 (line 12), pure white 0.0%, exposure -0.63 stops, still refused for colour REPAIR NOT PASSED: still refused after 2 rounds",
+   "frames": "release ht3d-cpucheck-fountain_pen-lookrefused-52365691715",
+   "started_instead": "desk_lamp"
+  }
+ ]
+}
