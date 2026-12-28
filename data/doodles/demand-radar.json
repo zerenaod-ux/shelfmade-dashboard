@@ -1,8 +1,8 @@
 {
- "at": "2026-12-27T18:33Z",
+ "at": "2026-12-28T15:30Z",
  "metric": "YouTube views per video (data/analytics/doodles.json), public, at least 3 days old",
- "videos": 105,
- "channel_median_views": 4,
+ "videos": 106,
+ "channel_median_views": 4.0,
  "families": {
   "home": {
    "videos": 2,
@@ -35,16 +35,22 @@
    "median_watch_percent": 13.0
   },
   "other": {
-   "videos": 65,
-   "median_views": 4,
+   "videos": 66,
+   "median_views": 4.0,
    "score": 4.0,
-   "median_watch_percent": 18.7
+   "median_watch_percent": 18.9
   },
   "sports": {
    "videos": 2,
    "median_views": 4.0,
    "score": 4.0,
    "median_watch_percent": 11.7
+  },
+  "holiday": {
+   "videos": 3,
+   "median_views": 3,
+   "score": 3.4,
+   "median_watch_percent": 10.9
   },
   "nature": {
    "videos": 5,
@@ -54,15 +60,9 @@
   },
   "travel": {
    "videos": 1,
-   "median_views": 1,
-   "score": 3.0,
+   "median_views": 2,
+   "score": 3.3,
    "median_watch_percent": 25.7
-  },
-  "holiday": {
-   "videos": 3,
-   "median_views": 0,
-   "score": 1.6,
-   "median_watch_percent": 10.9
   }
  }
 }

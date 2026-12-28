@@ -2,7 +2,7 @@
  "brand": "doodles",
  "channel": "Animation Doodles Studio",
  "subscribers": "3",
- "collected": "2026-12-27",
+ "collected": "2026-12-28",
  "note": "",
  "videos": [
   {
@@ -31,7 +31,7 @@
    "avgSeconds": 11,
    "avgPercent": 17.44,
    "subsGained": 1,
-   "engagedPct": 30.0
+   "engagedPct": 29.9
   },
   {
    "id": "v_MZ7ysXqVI",
@@ -123,7 +123,7 @@
    "published": "2026-12-04T03:01:51Z",
    "duration": "PT1M10S",
    "privacy": "public",
-   "views": 21,
+   "views": 23,
    "likes": 2,
    "comments": 1,
    "avgSeconds": 6,
@@ -493,7 +493,7 @@
    "avgSeconds": 22,
    "avgPercent": 34.77,
    "subsGained": 0,
-   "engagedPct": 28.6
+   "engagedPct": 33.3
   },
   {
    "id": "BKnWHz5IUFA",
@@ -728,10 +728,10 @@
    "views": 4,
    "likes": 0,
    "comments": 0,
-   "avgSeconds": 0,
-   "avgPercent": 0,
+   "avgSeconds": 27,
+   "avgPercent": 54.65,
    "subsGained": 0,
-   "engagedPct": 0.0
+   "engagedPct": 25.0
   },
   {
    "id": "sGsmc-WIcDc",
@@ -888,6 +888,20 @@
    "engagedPct": 75.0
   },
   {
+   "id": "DpgWn6zVbZM",
+   "title": "How Leo Made a Snowman \u2744\ufe0f | Leo & Mia",
+   "published": "2026-12-20T03:00:34Z",
+   "duration": "PT34S",
+   "privacy": "public",
+   "views": 3,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 0,
+   "avgPercent": 0,
+   "subsGained": 0,
+   "engagedPct": null
+  },
+  {
    "id": "GhT3Xc2QZZU",
    "title": "How Four Words Ruin Your Day \ud83d\ude31 | Leo & Mia",
    "published": "2026-12-14T18:05:31Z",
@@ -1026,6 +1040,20 @@
    "avgPercent": 8.98,
    "subsGained": 0,
    "engagedPct": 33.3
+  },
+  {
+   "id": "-545I2w77Hw",
+   "title": "How He Overpacked One Thing \ud83e\udd23 | Leo & Mia",
+   "published": "2026-12-22T03:00:19Z",
+   "duration": "PT51S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "avgSeconds": 13,
+   "avgPercent": 25.69,
+   "subsGained": 0,
+   "engagedPct": 100.0
   },
   {
    "id": "0S2PwgYedTE",
@@ -1182,6 +1210,16 @@
    "engagedPct": 100.0
   },
   {
+   "id": "iVENdcFbPGc",
+   "title": "Why A Tiny Ladybug Scared Him \ud83d\udc1e | Leo & Mia",
+   "published": "2026-12-27T03:00:30Z",
+   "duration": "PT54S",
+   "privacy": "public",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "KHcjnb-7soM",
    "title": "Why His Pizza Slice Vanished \ud83c\udf55 | Leo & Mia",
    "published": "2026-12-26T18:00:22Z",
@@ -1204,20 +1242,6 @@
    "avgPercent": 0,
    "subsGained": 0,
    "engagedPct": 0.0
-  },
-  {
-   "id": "-545I2w77Hw",
-   "title": "How He Overpacked One Thing \ud83e\udd23 | Leo & Mia",
-   "published": "2026-12-22T03:00:19Z",
-   "duration": "PT51S",
-   "privacy": "public",
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "avgSeconds": 13,
-   "avgPercent": 25.69,
-   "subsGained": 0,
-   "engagedPct": 100.0
   },
   {
    "id": "FFnPEcbtXG0",
@@ -1360,6 +1384,56 @@
    "engagedPct": 100.0
   },
   {
+   "id": "MHycSA2TP4A",
+   "title": "Why Leo Followed The Yellow Line \ud83d\ude8c | Leo & Mia",
+   "published": "2026-12-28T14:30:01Z",
+   "duration": "PT57S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "AHEs1cCR2PY",
+   "title": "Why He Tried Folding A Blanket \ud83c\udf81 | Leo & Mia",
+   "published": "2026-12-28T08:14:38Z",
+   "duration": "PT58S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "TmkhJ3VsbQ0",
+   "title": "Why His Snowman Fix Made It Worse \u26c4 | Leo & Mia",
+   "published": "2026-12-28T03:00:30Z",
+   "duration": "PT58S",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "w9mAIyUnC6Q",
+   "title": "Why His Beach Stain Became Art \ud83c\udfd6\ufe0f | Leo & Mia",
+   "published": "2026-12-28T00:31:44Z",
+   "duration": "PT53S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "7p_u9rvH1tg",
+   "title": "How Leo Tried To Steal Mia's Toy \ud83d\udd14 | Leo & Mia",
+   "published": "2026-12-27T22:13:32Z",
+   "duration": "PT59S",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "9-DrFTAqNCg",
    "title": "Why He Ate Ice Cream In A Blizzard \ud83c\udf66 | Leo & Mia",
    "published": "2026-12-27T18:00:20Z",
@@ -1380,31 +1454,11 @@
    "comments": 0
   },
   {
-   "id": "iVENdcFbPGc",
-   "title": "Why A Tiny Ladybug Scared Him \ud83d\udc1e | Leo & Mia",
-   "published": "2026-12-27T03:00:30Z",
-   "duration": "PT54S",
-   "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "8zto45pNcrs",
    "title": "Why Leo Lost His Phone In A Sandwich \ud83e\udd6a | Leo & Mia",
    "published": "2026-12-26T03:00:22Z",
    "duration": "PT57S",
    "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "TmkhJ3VsbQ0",
-   "title": "Why His Snowman Fix Made It Worse \u26c4 | Leo & Mia",
-   "published": "2026-12-25T21:28:21Z",
-   "duration": "PT58S",
-   "privacy": "private",
    "views": 0,
    "likes": 0,
    "comments": 0
@@ -1492,20 +1546,6 @@
    "views": 0,
    "likes": 0,
    "comments": 0
-  },
-  {
-   "id": "DpgWn6zVbZM",
-   "title": "How Leo Made a Snowman \u2744\ufe0f | Leo & Mia",
-   "published": "2026-12-20T03:00:34Z",
-   "duration": "PT34S",
-   "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 0,
-   "avgPercent": 0,
-   "subsGained": 0,
-   "engagedPct": null
   },
   {
    "id": "zXz54yXshuQ",
