@@ -41,7 +41,11 @@
    "privacy": "public",
    "views": 997,
    "likes": 13,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 13,
+   "avgPercent": 37.68,
+   "subsGained": 0,
+   "engagedPct": 66.1
   },
   {
    "id": "UEF3HL1iAfo",
@@ -170,18 +174,32 @@
    "engagedPct": 26.7
   },
   {
+   "id": "Llk3ooKvRTY",
+   "title": "Why Writing Notes Helps You Remember Better \ud83d\udcdd",
+   "published": "2026-12-26T23:00:43Z",
+   "duration": "PT34S",
+   "privacy": "public",
+   "views": 343,
+   "likes": 1,
+   "comments": 0,
+   "avgSeconds": 16,
+   "avgPercent": 48.64,
+   "subsGained": 0,
+   "engagedPct": 40.3
+  },
+  {
    "id": "QXWZ02dpCyM",
    "title": "Why A Messy Room Stresses You Out \ud83e\uddf9",
    "published": "2026-12-26T03:00:13Z",
    "duration": "PT35S",
    "privacy": "public",
-   "views": 338,
+   "views": 339,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 35.86,
+   "avgSeconds": 13,
+   "avgPercent": 39.32,
    "subsGained": 0,
-   "engagedPct": 55.3
+   "engagedPct": 54.9
   },
   {
    "id": "cIv4CPHRfSo",
@@ -196,16 +214,6 @@
    "avgPercent": 36.59,
    "subsGained": 0,
    "engagedPct": 61.5
-  },
-  {
-   "id": "Llk3ooKvRTY",
-   "title": "Why Writing Notes Helps You Remember Better \ud83d\udcdd",
-   "published": "2026-12-26T23:00:43Z",
-   "duration": "PT34S",
-   "privacy": "public",
-   "views": 326,
-   "likes": 1,
-   "comments": 0
   },
   {
    "id": "HbhR_5X_RLM",
@@ -259,9 +267,9 @@
    "likes": 2,
    "comments": 0,
    "avgSeconds": 16,
-   "avgPercent": 43.52,
+   "avgPercent": 43.54,
    "subsGained": 0,
-   "engagedPct": 60.4
+   "engagedPct": 60.3
   },
   {
    "id": "YXhEij7lpgo",
@@ -269,7 +277,7 @@
    "published": "2026-12-10T23:03:14Z",
    "duration": "PT51S",
    "privacy": "public",
-   "views": 255,
+   "views": 256,
    "likes": 0,
    "comments": 1,
    "avgSeconds": 24,
@@ -334,6 +342,20 @@
    "engagedPct": 29.7
   },
   {
+   "id": "t8ewVNtZdKk",
+   "title": "Why Cold Hands Mean You Are Stressed \ud83e\udd76",
+   "published": "2026-12-25T03:00:30Z",
+   "duration": "PT32S",
+   "privacy": "public",
+   "views": 184,
+   "likes": 0,
+   "comments": 1,
+   "avgSeconds": 9,
+   "avgPercent": 30.18,
+   "subsGained": 0,
+   "engagedPct": 30.3
+  },
+  {
    "id": "g58UPk7R3U4",
    "title": "Why You Bounce Your Leg Sitting Still \ud83e\uddb5",
    "published": "2026-12-23T23:00:39Z",
@@ -346,20 +368,6 @@
    "avgPercent": 42.49,
    "subsGained": 0,
    "engagedPct": 37.2
-  },
-  {
-   "id": "t8ewVNtZdKk",
-   "title": "Why Cold Hands Mean You Are Stressed \ud83e\udd76",
-   "published": "2026-12-25T03:00:30Z",
-   "duration": "PT32S",
-   "privacy": "public",
-   "views": 183,
-   "likes": 0,
-   "comments": 1,
-   "avgSeconds": 9,
-   "avgPercent": 29.799999999999997,
-   "subsGained": 0,
-   "engagedPct": 28.6
   },
   {
    "id": "UUoVjHCcU24",
@@ -399,9 +407,9 @@
    "likes": 2,
    "comments": 0,
    "avgSeconds": 11,
-   "avgPercent": 30.31,
+   "avgPercent": 31.620000000000005,
    "subsGained": 0,
-   "engagedPct": 58.9
+   "engagedPct": 58.8
   },
   {
    "id": "n76zWeDgRaU",
@@ -423,13 +431,13 @@
    "published": "2026-12-25T23:00:00Z",
    "duration": "PT36S",
    "privacy": "public",
-   "views": 130,
+   "views": 126,
    "likes": 2,
    "comments": 1,
-   "avgSeconds": 12,
-   "avgPercent": 33.38,
+   "avgSeconds": 11,
+   "avgPercent": 32.65,
    "subsGained": 0,
-   "engagedPct": 37.8
+   "engagedPct": 34.4
   },
   {
    "id": "9KvaFNmE4VM",
@@ -437,7 +445,7 @@
    "published": "2026-12-27T23:00:11Z",
    "duration": "PT39S",
    "privacy": "public",
-   "views": 127,
+   "views": 123,
    "likes": 0,
    "comments": 0
   },
@@ -586,10 +594,10 @@
    "views": 95,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 15,
-   "avgPercent": 40.77,
+   "avgSeconds": 14,
+   "avgPercent": 39.76,
    "subsGained": 0,
-   "engagedPct": 28.2
+   "engagedPct": 26.0
   },
   {
    "id": "zC6Ji_p63kI",
@@ -1293,11 +1301,7 @@
    "privacy": "public",
    "views": 30,
    "likes": 2,
-   "comments": 0,
-   "avgSeconds": 14,
-   "avgPercent": 32.44,
-   "subsGained": 0,
-   "engagedPct": 50.0
+   "comments": 0
   },
   {
    "id": "Ylxy6FpM934",
@@ -1437,7 +1441,7 @@
    "avgSeconds": 46,
    "avgPercent": 96.94,
    "subsGained": 0,
-   "engagedPct": 28.0
+   "engagedPct": 26.9
   },
   {
    "id": "uDTf6cqlUUI",
@@ -1517,7 +1521,7 @@
    "avgSeconds": 17,
    "avgPercent": 27.91,
    "subsGained": 0,
-   "engagedPct": 52.2
+   "engagedPct": 50.0
   },
   {
    "id": "awhOFsaSkXA",
@@ -1646,10 +1650,10 @@
    "views": 22,
    "likes": 0,
    "comments": 1,
-   "avgSeconds": 72,
-   "avgPercent": 118.09,
+   "avgSeconds": 66,
+   "avgPercent": 108.24000000000001,
    "subsGained": 0,
-   "engagedPct": 38.1
+   "engagedPct": 40.9
   },
   {
    "id": "oKVOydsLxa4",
@@ -1889,11 +1893,7 @@
    "privacy": "public",
    "views": 18,
    "likes": 1,
-   "comments": 0,
-   "avgSeconds": 10,
-   "avgPercent": 21.67,
-   "subsGained": 0,
-   "engagedPct": 50.0
+   "comments": 0
   },
   {
    "id": "eoD9osLZfz0",
@@ -2186,10 +2186,10 @@
    "views": 12,
    "likes": 1,
    "comments": 1,
-   "avgSeconds": 27,
-   "avgPercent": 18.63,
+   "avgSeconds": 23,
+   "avgPercent": 15.85,
    "subsGained": 0,
-   "engagedPct": 60.0
+   "engagedPct": 66.7
   },
   {
    "id": "gq3Q2B0bnQg",
@@ -2538,8 +2538,8 @@
    "views": 5,
    "likes": 0,
    "comments": 0,
-   "avgSeconds": 8,
-   "avgPercent": 2.52,
+   "avgSeconds": 6,
+   "avgPercent": 2.01,
    "subsGained": 0,
    "engagedPct": 100.0
   },
@@ -2683,7 +2683,11 @@
    "privacy": "public",
    "views": 3,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avgSeconds": 11,
+   "avgPercent": 2.58,
+   "subsGained": 0,
+   "engagedPct": 33.3
   },
   {
    "id": "lzNbwJLpncg",
@@ -2762,6 +2766,16 @@
    "comments": 0
   },
   {
+   "id": "NsLNLmZhUbE",
+   "title": "Why the Last Bite Tastes Best \ud83c\udf7d\ufe0f",
+   "published": "2026-12-28T23:00:16Z",
+   "duration": "PT35S",
+   "privacy": "public",
+   "views": 2,
+   "likes": 0,
+   "comments": 0
+  },
+  {
    "id": "QNTiEqKvMFM",
    "title": "Do you choose your face, or does it choose you? | Charles Darwin",
    "published": "2026-12-06T00:00:08Z",
@@ -2825,11 +2839,17 @@
    "privacy": "public",
    "views": 2,
    "likes": 0,
-   "comments": 0,
-   "avgSeconds": 10,
-   "avgPercent": 20.3,
-   "subsGained": 0,
-   "engagedPct": 100.0
+   "comments": 0
+  },
+  {
+   "id": "6jnRdwpP5vw",
+   "title": "Why Minor Keys Make You Feel Sad \ud83c\udfb6",
+   "published": "2026-12-28T03:03:19Z",
+   "duration": "PT36S",
+   "privacy": "public",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
   },
   {
    "id": "X9aJ5qG48Lc",
@@ -2878,16 +2898,6 @@
    "duration": "PT2M56S",
    "privacy": "public",
    "views": 1,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "6jnRdwpP5vw",
-   "title": "Why Minor Keys Make You Feel Sad \ud83c\udfb6",
-   "published": "2026-12-28T03:03:19Z",
-   "duration": "PT36S",
-   "privacy": "public",
-   "views": 0,
    "likes": 0,
    "comments": 0
   },
@@ -3115,16 +3125,6 @@
    "id": "nH_Wrwf0Eyo",
    "title": "Why Eyes Widen When Scared \ud83d\udc41\ufe0f",
    "published": "2026-12-19T15:32:53Z",
-   "duration": "PT35S",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "NsLNLmZhUbE",
-   "title": "Why the Last Bite Tastes Best \ud83c\udf7d\ufe0f",
-   "published": "2026-12-19T15:32:49Z",
    "duration": "PT35S",
    "privacy": "private",
    "views": 0,
