@@ -193,7 +193,16 @@ def settle(written, runs_of, say=print):
         r = runs_of(f['topic'])
         if not r or r.get('status') != 'completed': continue
         f['look_run'] = r.get('id'); f['settled'] = now()
-        if r.get('conclusion') == 'success': f['state'] = 'look_passed'; say('HT WRITER: %s passed its look check (run %s); content-engine will queue it' % (f['topic'], r.get('id')))
+        if r.get('conclusion') == 'success':
+            # 2026-12-27: the rules can get stricter between the writing and the look check (they did the same evening: the first
+            # stapler passed its look check after a colour repair, then the dry run got a colour check it fails). A film is
+            # only passed on when it STILL passes today's dry run.
+            try: late = P.check(P.load(f['topic']), json.loads(Path(P.script_path(f['topic'])).read_text()), f['topic'])
+            except Exception as e: late = ['its files could not be read: %s' % str(e)[:100]]
+            if late:
+                f['state'] = 'write_failed'; f['fails'] = f.get('fails', 0) + 1; f['reason'] = 'passed its look check (run %s) but fails today\'s dry run: %s' % (r.get('id'), ' | '.join(late[:3])[:300])
+                say('HT WRITER BROKEN: %s passed its look check but fails today\'s dry run; it will be written again' % f['topic']); continue
+            f['state'] = 'look_passed'; say('HT WRITER: %s passed its look check (run %s); content-engine will queue it' % (f['topic'], r.get('id')))
         else: f['state'] = 'look_refused'; f['reason'] = 'look-only run %s ended %s' % (r.get('id'), r.get('conclusion')); say('HT WRITER BROKEN: %s was refused by its look check (run %s)' % (f['topic'], r.get('id')))
     return written
 
@@ -203,7 +212,8 @@ def pick(bank, written, today):
     if sum(1 for f in written['films'] if f.get('state') == 'look_started') >= WAITING_MAX: return None, 'idle: %d films still wait for their look check' % WAITING_MAX
     if sum(1 for f in written['films'] if str(f.get('at', '')).startswith(today) and f.get('state') != 'write_failed') >= MAX_PER_DAY: return None, 'idle: %d films written today already' % MAX_PER_DAY
     for row in bank.get('topics', []):
-        if row['topic'] in done or (SCRIPTS / (row['topic'] + '.json')).exists(): continue
+        again = any(f['topic'] == row['topic'] and f.get('state') == 'write_failed' for f in written['films'])   # its old files may still lie there
+        if row['topic'] in done or ((SCRIPTS / (row['topic'] + '.json')).exists() and not again): continue
         return row, None
     return None, 'BROKEN: the topic bank is used up (data/howitticks/topic-bank.json); add machines'
 

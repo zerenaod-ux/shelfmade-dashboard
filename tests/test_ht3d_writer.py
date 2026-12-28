@@ -74,8 +74,13 @@ class Writer(unittest.TestCase):
         w = {'films': [{'topic': 'a', 'state': 'look_started', 'at': '2026-12-27T10:00:00Z'}, {'topic': 'b', 'state': 'look_started', 'at': '2026-12-27T11:00:00Z'},
                        {'topic': 'c', 'state': 'look_started', 'at': '2026-12-26T11:00:00Z'}]}
         runs = {'a': {'id': 1, 'status': 'completed', 'conclusion': 'success'}, 'b': {'id': 2, 'status': 'completed', 'conclusion': 'failure'}, 'c': {'id': 3, 'status': 'in_progress', 'conclusion': None}}
+        w['films'][0]['topic'] = 'light_switch'; runs['light_switch'] = runs.pop('a')      # a real film that passes today's dry run
         W.settle(w, runs.get, say=lambda *a: None)
         self.assertEqual([f['state'] for f in w['films']], ['look_passed', 'look_refused', 'look_started'])
+        late = {'films': [{'topic': 'no_such_film_files', 'state': 'look_started'}]}
+        W.settle(late, lambda t: {'id': 9, 'status': 'completed', 'conclusion': 'success'}, say=lambda *a: None)
+        self.assertEqual(late['films'][0]['state'], 'write_failed')            # passed the look, fails today's dry run: written again
+        w['films'][0]['topic'] = 'a'
         bank = {'topics': [{'topic': 'a'}, {'topic': 'light_switch'}, {'topic': 'never_written_topic', 'machine': 'm', 'fact': 'f'}]}
         row, why = W.pick(bank, w, '2026-12-27'); self.assertIsNone(row); self.assertIn('written today', why)        # 2 a day
         row, why = W.pick(bank, w, '2026-12-28'); self.assertEqual(row['topic'], 'never_written_topic')              # skips made ones
