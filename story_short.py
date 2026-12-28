@@ -141,6 +141,17 @@ def _ending_bad(d):
 # vidIQ 2026-12-09: the one MindLore hit (1,023 views, "Your Kids Expect Shock") opened by breaking a belief the viewer holds.
 HOOK_FLIP = ('\nHOOK (STRICT): the first sentence states a common belief the viewer holds, starting with "You think" or "You believe" '
              '(for example "You think kids love happy endings."). The second sentence breaks it with what research actually found. The surprise must arrive by second 3.\n')
+def _micro_share():
+    """2026-12-28: micro Shorts per 14 days, set by the channel itself (systems/mindlore/rules.yml micro_per_14_days,
+    systems/mindlore/stations/learn/micro.py). 3, the old hard-coded number, when the rule cannot be read."""
+    try:
+        for l in (B / 'systems/mindlore/rules.yml').read_text().splitlines():
+            m = re.match(r'^micro_per_14_days:\s*(\d+)', l)
+            if m: return max(0, min(7, int(m.group(1))))
+    except OSError: pass
+    return 3
+
+
 def _ml_series_on():
     """2026-12-20 B2 SERIES for MindLore: three Shorts on one idea, one a day, 'Name: ... (Part k/3)', spoken end line
     'Part N is next on MindLore.' Switch: systems/mindlore/rules.yml series (off until a test series is self-reviewed 10/10),
@@ -202,12 +213,12 @@ def one(llm_call):
     _recent_words = set(w for t in recent[-10:] for w in re.findall(r'[a-z]{4,}', t.lower()))   # DIVERSITY (owner 2026-11-15: topics and openings repeated)
     # H1b TEST: our data says <=30s Shorts win ~7x; make the first 3 of every 14 days short (~30s), measured later by the scoreboard
     # vidIQ 2026-12-09 (docs/vidiq/mindlore-2026-12-09.md): viewers left after about 23 s of 50-70 s Shorts. MindLore is now about 30 s by default (70-90 words).
-    # S12 TEST (docs/vidiq/VIRAL-STUDY-LOOP.md): small psychology channels got 300k-1.5M views with 8-12 s single-claim Shorts. 3 of every 14 days are 30-45 word micro Shorts, measured later.
+    # S12 TEST (docs/vidiq/VIRAL-STUDY-LOOP.md): small psychology channels got 300k-1.5M views with 8-12 s single-claim Shorts. Some of every 14 days are 30-45 word micro Shorts (3 until 2026-12-28; since then the number is rules.yml micro_per_14_days, set by the channel itself from average percentage viewed: systems/mindlore/stations/learn/micro.py).
     _lo, _hi, exp, _words = 60, 100, '', '70-90'
     if not SM and not _BRK['src'] and lane in ('', 'you_body') and not ml_series:
         try:
             _cut = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
-            if sum(1 for i in h['items'] if i.get('exp') == 's12' and i.get('date', '') >= _cut) < 3: exp = 's12'; _lo, _hi, _words = 25, 50, '30-45'
+            if sum(1 for i in h['items'] if i.get('exp') == 's12' and i.get('date', '') >= _cut) < _micro_share(): exp = 's12'; _lo, _hi, _words = 25, 50, '30-45'
         except Exception: pass
     radar = ''
     try:
