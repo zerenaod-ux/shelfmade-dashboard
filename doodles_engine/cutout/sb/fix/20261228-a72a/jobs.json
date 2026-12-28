@@ -1,0 +1,390 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Leo is wringing out his wet sleeve; Mia is laughing. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is wringing out his wet sleeve; Mia is laughing. (Last try was wrong: Leo is holding a knife instead of wringing out his wet sleeve.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 554,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a23p",
+   "kind": "variant",
+   "prompt": "Leo is wringing out his wet sleeve; Mia is laughing. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is wringing out his wet sleeve; Mia is laughing. (Last try was wrong: Leo is holding a knife instead of wringing out his wet sleeve.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 804,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a22_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia has one foot stepped an inch over the yellow safety line. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia has one foot stepped an inch over the yellow safety line. (Last try was wrong: Leo has his foot over the yellow line instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo is pointing at a sign showing a stick figure behind a line. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pointing at a sign showing a stick figure behind a line. (Last try was wrong: the sign does not clearly show a stick figure behind a line, and Leo's left arm is a deformed thin black rod.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo is pointing sternly at the yellow line; Mia is looking away. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pointing sternly at the yellow line; Mia is looking away. (Last try was wrong: Leo is pointing at Mia's sweater instead of the yellow line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Mia is leaning far over the yellow line with a hand over her eyes. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is leaning far over the yellow line with a hand over her eyes. (Last try was wrong: Leo is the one with his hand over his eyes instead of Mia, and Mia is not leaning over the yellow line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo is pulling Mia backward away from the street; Mia is stumbling. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pulling Mia backward away from the street; Mia is stumbling. (Last try was wrong: Leo is not pulling Mia back with 'all his might'; he is standing still with a hand on her shoulder while she stumbles away from him, showing no physical effort or pulling action.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo is pulling Mia backward away from the street; Mia is stumbling. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pulling Mia backward away from the street; Mia is stumbling. (Last try was wrong: Leo is not pulling Mia back with 'all his might'; he is standing still with a hand on her shoulder while she stumbles away from him, showing no physical effort or pulling action.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a06_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo is pointing firmly at the yellow line; Mia is standing upright. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pointing firmly at the yellow line; Mia is standing upright. (Last try was wrong: Leo is pointing at Mia instead of the yellow line, and there appears to be an extra arm or sleeve hanging down behind his pointing arm.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo is pointing firmly at the yellow line; Mia is standing upright. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is pointing firmly at the yellow line; Mia is standing upright. (Last try was wrong: Leo is pointing at Mia instead of the yellow line, and there appears to be an extra arm or sleeve hanging down behind his pointing arm.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a06_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Mia has her arms crossed; Leo has a proud, smug grin. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia has her arms crossed; Leo has a proud, smug grin. (Last try was wrong: Leo has his arms crossed instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "Mia has her arms crossed; Leo has a proud, smug grin. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia has her arms crossed; Leo has a proud, smug grin. (Last try was wrong: Leo has his arms crossed instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a06_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Both are standing far back in the shadows of the bus shelter. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both are standing far back in the shadows of the bus shelter. (Last try was wrong: They are standing right next to or on the yellow line, not five feet behind it, and they are in front of the bus shelter rather than far back in its shadows.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Both are standing far back in the shadows of the bus shelter. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both are standing far back in the shadows of the bus shelter. (Last try was wrong: They are standing right next to or on the yellow line, not five feet behind it, and they are in front of the bus shelter rather than far back in its shadows.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a06_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo has his chest puffed out and his chin held high. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo has his chest puffed out and his chin held high. (Last try was wrong: Leo does not have his chest puffed out or his chin held high as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Leo has his chest puffed out and his chin held high. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo has his chest puffed out and his chin held high. (Last try was wrong: Leo does not have his chest puffed out or his chin held high as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a11_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Both characters are looking sharply toward the right side of the frame. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both characters are looking sharply toward the right side of the frame. (Last try was wrong: The characters are not looking sharply to the right, and there is an extra limb (a hand pointing at Mia's sweater).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Both characters are looking sharply toward the right side of the frame. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both characters are looking sharply toward the right side of the frame. (Last try was wrong: The characters are not looking sharply to the right, and there is an extra limb (a hand pointing at Mia's sweater).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a11_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo is smiling expectantly; Mia\u2019s eyes are wide with alarm. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is smiling expectantly; Mia\u2019s eyes are wide with alarm. (Last try was wrong: the bus mentioned in the narrator line is missing; Leo's hand has a deformed extra-long finger.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Leo is smiling expectantly; Mia\u2019s eyes are wide with alarm. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is smiling expectantly; Mia\u2019s eyes are wide with alarm. (Last try was wrong: the bus mentioned in the narrator line is missing; Leo's hand has a deformed extra-long finger.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a11_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "The water wave is high in the air, curving over the yellow line. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The water wave is high in the air, curving over the yellow line. (Last try was wrong: Leo has extra fingers on his left hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "The water wave is high in the air, curving over the yellow line. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The water wave is high in the air, curving over the yellow line. (Last try was wrong: Leo has extra fingers on his left hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a15_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "The water is passing harmlessly over Mia\u2019s head as she ducks. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The water is passing harmlessly over Mia\u2019s head as she ducks. (Last try was wrong: The water is falling directly on Mia's head instead of passing harmlessly over it, and she is not ducking.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "The water is passing harmlessly over Mia\u2019s head as she ducks. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The water is passing harmlessly over Mia\u2019s head as she ducks. (Last try was wrong: The water is falling directly on Mia's head instead of passing harmlessly over it, and she is not ducking.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a15_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo is dripping wet; his leather jacket is dark and heavy. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is dripping wet; his leather jacket is dark and heavy. (Last try was wrong: Leo's leather jacket is black instead of the specified brown, and his hand pointing at Mia is mangled with extra fingers.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Leo is dripping wet; his leather jacket is dark and heavy. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is dripping wet; his leather jacket is dark and heavy. (Last try was wrong: Leo's leather jacket is black instead of the specified brown, and his hand pointing at Mia is mangled with extra fingers.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a18_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo is dripping; Mia is pointing at the dry pavement behind the line. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is dripping; Mia is pointing at the dry pavement behind the line. (Last try was wrong: there is an extra hand/limb artifact between Mia and Leo, and the yellow line is not clearly dry as the entire street is wet.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Leo is dripping; Mia is pointing at the dry pavement behind the line. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is dripping; Mia is pointing at the dry pavement behind the line. (Last try was wrong: there is an extra hand/limb artifact between Mia and Leo, and the yellow line is not clearly dry as the entire street is wet.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a18_0.png"
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Mia is smirking at Leo; Leo is squinting through the water. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is smirking at Leo; Leo is squinting through the water. (Last try was wrong: Mia should be smirking and Leo should be squinting, but the image shows the opposite.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261228-a72a/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Mia is smirking at Leo; Leo is squinting through the water. Leo keeps wearing brown leather jacket and Mia keeps wearing striped sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is smirking at Leo; Leo is squinting through the water. (Last try was wrong: Mia should be smirking and Leo should be squinting, but the image shows the opposite.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-a72a-1798463881/a18_0.png"
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A bright yellow safety line on a grey concrete floor.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A weathered metal sign with a painted black stick figure behind a line sits bolted to a wooden bus stop post.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A bright yellow safety line is painted on the grey concrete floor.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A bright yellow line is painted across the grey concrete floor.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A thick yellow line painted on the grey concrete pavement of a bus shelter.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a14i",
+   "kind": "insert",
+   "prompt": "A bright yellow bus sits on the grey asphalt road.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 945,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A heavy, dark leather jacket dripping with water sits on a grey stone floor.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a20i",
+   "kind": "insert",
+   "prompt": "A bright yellow painted line sits on the dry grey pavement.",
+   "src": "sb/fix/20261228-a72a/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 951,
+   "seeds": 2
+  }
+ ]
+}
