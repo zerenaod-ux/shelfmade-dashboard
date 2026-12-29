@@ -87,3 +87,4 @@
 {"at": "2026-12-29T00:33Z", "kind": "doctor", "workflow": "tokencheck", "run": 52411862295, "what": "failed again after the re-run: doctor started (ok)"}
 {"at": "2026-12-29T21:04Z", "kind": "rerun", "workflow": "tokencheck", "run": 52610787335, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2026-12-29T21:25Z", "kind": "rerun", "workflow": "tokencheck", "run": 52615893739, "what": "failed: re-ran its failed jobs once (ok)"}
+{"at": "2026-12-29T21:47Z", "kind": "doctor", "workflow": "tokencheck", "run": 52615893739, "what": "failed again after the re-run: doctor started (ok)"}
