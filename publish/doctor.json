@@ -10,17 +10,13 @@
   ".github/workflows/yt-doodles-shorts.yml": 2,
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
-  "ht3d-film-cpu roller_blind": 2,
   "doodles-cpu-probe": 2,
   "ht3d-film-cpu fountain_pen": 2,
-  "tokencheck": 1
+  "tokencheck": 1,
+  "publisher-mindlore": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-20 05:36Z",
-   "msg": "ht3d-film-cpu: no safe automatic fix found"
-  },
   {
    "t": "12-20 12:49Z",
    "msg": "sys-doodles-status: no safe automatic fix found"
@@ -256,9 +252,13 @@
   {
    "t": "12-29 00:34Z",
    "msg": "tokencheck: no safe automatic fix found"
+  },
+  {
+   "t": "12-29 11:19Z",
+   "msg": "publisher-mindlore: hand-started run failed; reported, no code change"
   }
  ],
- "at": "2026-12-29T07:38:31Z",
+ "at": "2026-12-29T11:19:33Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -296,7 +296,8 @@
   "ht3d-film-cpu doorbell": 52041393343,
   "doodles-cpu-probe": 52053749950,
   "ht3d-film-cpu fountain_pen": 52365691715,
-  "tokencheck": 52411862295
+  "tokencheck": 52411862295,
+  "publisher-mindlore": 52509077646
  },
  "fails": {
   "care-drill": 1,
@@ -304,9 +305,9 @@
   ".github/workflows/yt-doodles-shorts.yml": 1,
   "ht3d-film-cpu scissors": 1,
   "ht3d-film-cpu thermos": 1,
-  "ht3d-film-cpu roller_blind": 1,
   "doodles-cpu-probe": 1,
   "ht3d-film-cpu fountain_pen": 1,
-  "tokencheck": 1
+  "tokencheck": 1,
+  "publisher-mindlore": 1
  }
 }
