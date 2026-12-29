@@ -1,11 +1,11 @@
 {
- "at": "2026-12-29T20:48:40+00:00",
+ "at": "2026-12-29T21:18:00+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 6 h ago"
+   "text": "updated 0 h ago"
   },
   {
    "name": "Doodles daily run",
@@ -20,7 +20,7 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 4 h ago"
+   "text": "ok=True, checked 5 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -70,7 +70,7 @@
   {
    "name": "Access check (logins)",
    "ok": false,
-   "text": "last: failure 2026-12-28 | auto-fix started"
+   "text": "last: failure 2026-12-29 | auto-fix started"
   },
   {
    "name": "Viral DNA study",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": false,
-   "text": "34.9 h used in 7 days, stories/day cap 2"
+   "text": "33.4 h used in 7 days, stories/day cap 2"
   },
   {
    "name": "No module shadowing",
