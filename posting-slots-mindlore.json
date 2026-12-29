@@ -19,5 +19,7 @@
   ]
  },
  "buffer_queue_limit": 10,
- "note": "2026-12-12 owner: Buffer allows only 2 YouTube posts a day per channel; the 3rd (noon) slot was rejected every day. Kept 5 PM and 9 PM (best median views). Long videos post separately through yt_publish.py, not Buffer."
+ "note": "2026-12-12 owner: Buffer allows only 2 YouTube posts a day per channel; the 3rd (noon) slot was rejected every day. Kept 5 PM and 9 PM (best median views). Long videos post separately through yt_publish.py, not Buffer.",
+ "youtube_direct_only": true,
+ "youtube_direct_only_note": "2026-12-29: MindLore YouTube Shorts are booked only by tools/yt_direct.py from now. Buffer refused a new YouTube post twice today (publisher-mindlore runs of 11:17 and 14:18 UTC: \"Automatic publishing to YouTube is not available on the Free plan right now\"), so the job was red and the Jan 12 9 PM slot stayed empty. The 8 YouTube posts Buffer already holds (Dec 31 to Jan 11, 9 PM CT, gh736 gh735 gh734 gh776 gh777 gh788 gh809 gh811) stay with Buffer; NOT known whether Buffer will still publish them. Buffer keeps Instagram and TikTok. Switch back: false."
 }
