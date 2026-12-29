@@ -307,13 +307,15 @@ def sunny_world(sc, size=6., power=1.):
     global FLOOR_Z
     sky(sc, .32, 42, 150)
     FLOOR_Z = float(recolor().get('floor_z') or 0.)
-    TABLE = mat('floor', (.62, .44, .27), .45, coat=.3, bump=.2)
-    bpy.ops.mesh.primitive_plane_add(size=size * 3, location=(0, 0, FLOOR_Z)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(TABLE)
+    TABLE = mat('floor', (.70, .40, .16), .45, coat=.3, bump=.2)   # warmer wood: the fountain pen check read saturation 10-11.7 against the line 12
+    # 2026-12-29 first look check (fountain pen, run 52450601694): a 3x table showed its edge as a brown cliff with the lawn right
+    # behind it, which read as a box again. The table is now 9x, so the close shots see wood and the wide shots see the garden beyond.
+    bpy.ops.mesh.primitive_plane_add(size=size * 9, location=(0, 0, FLOOR_Z)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(TABLE)
     low = FLOOR_Z - size * .45
     LAWN = mat('lawn', (.16, .42, .09), .9, bump=.4); LEAF = mat('leaf', (.12, .38, .08), .8, bump=.3); BARK = mat('bark', (.25, .15, .07), .9)
     bpy.ops.mesh.primitive_plane_add(size=size * 60, location=(0, 0, low)); g = bpy.context.object; g.name = 'lawn'; g.data.materials.append(LAWN)
     for i, (x, y, r) in enumerate(((-2.6, 7, 1.), (1.8, 9, 1.3), (5., 6.5, .9), (-6., 10, 1.4), (8., 11, 1.2), (-1., 13, 1.6))):
-        cx, cy, rr = x * size, y * size, r * size
+        cx, cy, rr = x * size * 1.6, y * size * 1.6, r * size * 1.4   # beyond the bigger table
         cyl('trunk%d' % i, (cx, cy, low + rr * .9), rr * .12, rr * 1.8, BARK)
         prim('ico_sphere', 'crown%d' % i, (cx, cy, low + rr * 2.3), (rr, rr, rr * 1.1), LEAF, subdivisions=2)
     out = []
