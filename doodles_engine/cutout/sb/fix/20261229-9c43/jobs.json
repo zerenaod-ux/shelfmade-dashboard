@@ -1,0 +1,250 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo closes one eye in deep concentration; his hands are steady on the bag. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo closes one eye in deep concentration; his hands are steady on the bag. (Last try was wrong: The narrator line says Leo squeezes something, but he holds nothing while Mia holds a gingerbread man on a plate.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo closes one eye in deep concentration; his hands are steady on the bag. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo closes one eye in deep concentration; his hands are steady on the bag. (Last try was wrong: The narrator line says Leo squeezes something, but he holds nothing while Mia holds a gingerbread man on a plate.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a03_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "A huge, messy pile of frosting is on the cookie's head; Leo looks surprised. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A huge, messy pile of frosting is on the cookie's head; Leo looks surprised. (Last try was wrong: The frosting mountain is on Leo's head instead of the cookie's head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "A huge, messy pile of frosting is on the cookie's head; Leo looks surprised. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A huge, messy pile of frosting is on the cookie's head; Leo looks surprised. (Last try was wrong: The frosting mountain is on Leo's head instead of the cookie's head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a03_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo shrugs with one hand; the frosting mountain sits on the cookie. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shrugs with one hand; the frosting mountain sits on the cookie. (Last try was wrong: Leo does not shrug with one hand; Mia is holding the plate instead of Leo.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "Leo shrugs with one hand; the frosting mountain sits on the cookie. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shrugs with one hand; the frosting mountain sits on the cookie. (Last try was wrong: Leo does not shrug with one hand; Mia is holding the plate instead of Leo.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a03_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo\u2019s face is red; he is squeezing the center of the bag hard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo\u2019s face is red; he is squeezing the center of the bag hard. (Last try was wrong: Leo is squeezing the top or opening of the bag rather than squeezing the center of the bag hard.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Leo\u2019s face is red; he is squeezing the center of the bag hard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo\u2019s face is red; he is squeezing the center of the bag hard. (Last try was wrong: Leo is squeezing the top or opening of the bag rather than squeezing the center of the bag hard.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a10_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "The silver nozzle lies on the tray; the bag end is wide open. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The silver nozzle lies on the tray; the bag end is wide open. (Last try was wrong: The silver nozzle is held by Leo, not lying on the tray as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "The silver nozzle lies on the tray; the bag end is wide open. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The silver nozzle lies on the tray; the bag end is wide open. (Last try was wrong: The silver nozzle is held by Leo, not lying on the tray as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a10_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Thick white frosting splatters are visible on Leo's chest; the nozzle is on the tray. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Thick white frosting splatters are visible on Leo's chest; the nozzle is on the tray. (Last try was wrong: Leo is holding the frosting nozzle instead of it being on the tray as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Thick white frosting splatters are visible on Leo's chest; the nozzle is on the tray. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Thick white frosting splatters are visible on Leo's chest; the nozzle is on the tray. (Last try was wrong: Leo is holding the frosting nozzle instead of it being on the tray as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a10_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia holds the bag; Leo has frosting on his chin and hoodie. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the bag; Leo has frosting on his chin and hoodie. (Last try was wrong: Mia is holding a tray with a gingerbread man instead of taking a messy bag from Leo, and Leo has ice cream/frosting on his face while holding an ice cream cone.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Mia holds the bag; Leo has frosting on his chin and hoodie. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the bag; Leo has frosting on his chin and hoodie. (Last try was wrong: Mia is holding a tray with a gingerbread man instead of taking a messy bag from Leo, and Leo has ice cream/frosting on his face while holding an ice cream cone.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a14_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia pipes a neat bow on the cookie; Leo watches, still messy. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia pipes a neat bow on the cookie; Leo watches, still messy. (Last try was wrong: Leo is holding the decorating tool instead of Mia piping the bow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Mia pipes a neat bow on the cookie; Leo watches, still messy. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia pipes a neat bow on the cookie; Leo watches, still messy. (Last try was wrong: Leo is holding the decorating tool instead of Mia piping the bow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a16_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo looks down at his messy hoodie; the dollop is still on his chin. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo looks down at his messy hoodie; the dollop is still on his chin. (Last try was wrong: Leo is looking straight ahead instead of down at his chest, and his hoodie is mustard-yellow instead of sugar-covered.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261229-9c43/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "Leo looks down at his messy hoodie; the dollop is still on his chin. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo looks down at his messy hoodie; the dollop is still on his chin. (Last try was wrong: Leo is looking straight ahead instead of down at his chest, and his hoodie is mustard-yellow instead of sugar-covered.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-9c43-1798564907/a16_0.png"
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A massive, globby pile of white frosting sits on top of a cookie.",
+   "src": "sb/fix/20261229-9c43/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a06i",
+   "kind": "insert",
+   "prompt": "A messy mountain of white frosting sits on a round brown cookie on a white plate.",
+   "src": "sb/fix/20261229-9c43/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 937,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A crumpled brown paper bag with a pinched, narrow center sits on a wooden table.",
+   "src": "sb/fix/20261229-9c43/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "A silver plastic nozzle rests on a tray.",
+   "src": "sb/fix/20261229-9c43/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "Thick white frosting splatters on a bright yellow fabric surface resting on a metal tray.",
+   "src": "sb/fix/20261229-9c43/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A neat white icing bow on a warm brown cookie.",
+   "src": "sb/fix/20261229-9c43/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  }
+ ]
+}
