@@ -1,0 +1,300 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia raises one eyebrow at Leo. Leo is shivering intensely, shoulders hunched, staring straight ahead. He still holds the red gift box on his lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia raises one eyebrow at Leo. Leo is shivering intensely, shoulders hunched, staring straight ahead. He still holds the red gift box on his lap. (Last try was wrong: Leo is crying instead of shivering intensely, and Mia is not looking at him or raising an eyebrow.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo crosses his arms over his chest, puffing out his cheeks. Mia rolls her eyes with a smirk. The gift box rests on Leo's knees. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo crosses his arms over his chest, puffing out his cheeks. Mia rolls her eyes with a smirk. The gift box rests on Leo's knees. (Last try was wrong: Leo is not puffing out his cheeks as described, and there is an extra gift box being held by Mia that was not requested.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia peels back the red paper, narrowing her eyes playfully. Leo leans in, eyes wide with excitement. Torn red paper sits on Mia's lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia peels back the red paper, narrowing her eyes playfully. Leo leans in, eyes wide with excitement. Torn red paper sits on Mia's lap. (Last try was wrong: Leo is holding the torn red paper and narrowing his eyes, but the narrator says Mia unwrapped it with suspicion. The roles and emotions are swapped.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Mia peels back the red paper, narrowing her eyes playfully. Leo leans in, eyes wide with excitement. Torn red paper sits on Mia's lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia peels back the red paper, narrowing her eyes playfully. Leo leans in, eyes wide with excitement. Torn red paper sits on Mia's lap. (Last try was wrong: Leo is holding the torn red paper and narrowing his eyes, but the narrator says Mia unwrapped it with suspicion. The roles and emotions are swapped.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a04_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia lifts a pair of thick, neon-green earmuffs with a springy white band. Leo gestures at her head. Torn paper and the box are on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia lifts a pair of thick, neon-green earmuffs with a springy white band. Leo gestures at her head. Torn paper and the box are on her lap. (Last try was wrong: Mia is wearing the earmuffs instead of lifting them from the box as described; the box is in Leo's hands instead of on Mia's lap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "Mia lifts a pair of thick, neon-green earmuffs with a springy white band. Leo gestures at her head. Torn paper and the box are on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia lifts a pair of thick, neon-green earmuffs with a springy white band. Leo gestures at her head. Torn paper and the box are on her lap. (Last try was wrong: Mia is wearing the earmuffs instead of lifting them from the box as described; the box is in Leo's hands instead of on Mia's lap.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a04_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo points at Mia's ears with both hands, nodding fast. Mia looks skeptical but holds the muffs ready. Paper and box remain on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points at Mia's ears with both hands, nodding fast. Mia looks skeptical but holds the muffs ready. Paper and box remain on her lap. (Last try was wrong: Leo is plugging his own ears instead of pointing to Mia's, and Mia is not holding earmuffs.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo points at Mia's ears with both hands, nodding fast. Mia looks skeptical but holds the muffs ready. Paper and box remain on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points at Mia's ears with both hands, nodding fast. Mia looks skeptical but holds the muffs ready. Paper and box remain on her lap. (Last try was wrong: Leo is plugging his own ears instead of pointing to Mia's, and Mia is not holding earmuffs.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a04_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Mia strains to pull the springy white band apart with both hands. Leo watches intently. Torn paper and the box stay on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia strains to pull the springy white band apart with both hands. Leo watches intently. Torn paper and the box stay on her lap. (Last try was wrong: Mia is holding paper instead of stretching the white band; Leo is opening the box instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Mia strains to pull the springy white band apart with both hands. Leo watches intently. Torn paper and the box stay on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia strains to pull the springy white band apart with both hands. Leo watches intently. Torn paper and the box stay on her lap. (Last try was wrong: Mia is holding paper instead of stretching the white band; Leo is opening the box instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a04_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Mia\u2019s fingers slip off the white band ends while holding them. Leo looks worried. The box and paper are on Mia\u2019s lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia\u2019s fingers slip off the white band ends while holding them. Leo looks worried. The box and paper are on Mia\u2019s lap. (Last try was wrong: Mia's fingers are holding the gift box, not slipping off the white band ends while holding them, and Leo is looking worried while holding his own gift box.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "The earmuffs are now tight around Leo\u2019s torso, over his Hawaiian shirt. Leo looks grumpy. Mia is giggling. The paper and box are on the floor. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The earmuffs are now tight around Leo\u2019s torso, over his Hawaiian shirt. Leo looks grumpy. Mia is giggling. The paper and box are on the floor. (Last try was wrong: The earmuffs are around their necks instead of Leo's torso.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "The earmuffs are now tight around Leo\u2019s torso, over his Hawaiian shirt. Leo looks grumpy. Mia is giggling. The paper and box are on the floor. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The earmuffs are now tight around Leo\u2019s torso, over his Hawaiian shirt. Leo looks grumpy. Mia is giggling. The paper and box are on the floor. (Last try was wrong: The earmuffs are around their necks instead of Leo's torso.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a12_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo presses the small button with one thumb. Mia watches with wide, curious eyes. The box and paper stay on the floor. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses the small button with one thumb. Mia watches with wide, curious eyes. The box and paper stay on the floor. (Last try was wrong: Leo is holding the gift box instead of pressing a button on it, and Mia is wearing a red hoodie instead of watching with wide, curious eyes on the floor.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Leo presses the small button with one thumb. Mia watches with wide, curious eyes. The box and paper stay on the floor. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses the small button with one thumb. Mia watches with wide, curious eyes. The box and paper stay on the floor. (Last try was wrong: Leo is holding the gift box instead of pressing a button on it, and Mia is wearing a red hoodie instead of watching with wide, curious eyes on the floor.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a14_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo smiles warmly, resting both hands flat on the glowing chest muffs. Mia nods approvingly. The room looks cozier. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo smiles warmly, resting both hands flat on the glowing chest muffs. Mia nods approvingly. The room looks cozier. Paper on the floor. (Last try was wrong: The image shows Leo holding the glowing gift and Mia holding a small red box, which does not match the prompt requirement where Leo rests both hands on glowing chest muffs and Mia nods approvingly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Leo smiles warmly, resting both hands flat on the glowing chest muffs. Mia nods approvingly. The room looks cozier. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo smiles warmly, resting both hands flat on the glowing chest muffs. Mia nods approvingly. The room looks cozier. Paper on the floor. (Last try was wrong: The image shows Leo holding the glowing gift and Mia holding a small red box, which does not match the prompt requirement where Leo rests both hands on glowing chest muffs and Mia nods approvingly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a16_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo closes his eyes in pure relaxation against the glowing green muffs. Mia rests her chin in her hand, grinning. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo closes his eyes in pure relaxation against the glowing green muffs. Mia rests her chin in her hand, grinning. Paper on the floor. (Last try was wrong: The narrator line mentions 'Leo\u2019s face' showing warm bliss, but Leo is not wearing the glowing green muffs around his neck; Mia is wearing them instead, while Leo holds the green glowing object in his.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "Leo closes his eyes in pure relaxation against the glowing green muffs. Mia rests her chin in her hand, grinning. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo closes his eyes in pure relaxation against the glowing green muffs. Mia rests her chin in her hand, grinning. Paper on the floor. (Last try was wrong: The narrator line mentions 'Leo\u2019s face' showing warm bliss, but Leo is not wearing the glowing green muffs around his neck; Mia is wearing them instead, while Leo holds the green glowing object in his.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a16_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo shrugs with a happy grin, sharing the warmth. Mia smiles broadly inside the green pads. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shrugs with a happy grin, sharing the warmth. Mia smiles broadly inside the green pads. Paper on the floor. (Last try was wrong: The narrator line mentions the present Leo gave, but Mia is holding the green box while Leo holds a paper.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Leo shrugs with a happy grin, sharing the warmth. Mia smiles broadly inside the green pads. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shrugs with a happy grin, sharing the warmth. Mia smiles broadly inside the green pads. Paper on the floor. (Last try was wrong: The narrator line mentions the present Leo gave, but Mia is holding the green box while Leo holds a paper.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a19_0.png"
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Mia pats the glowing green earmuffs on Leo's chest like a pet. Leo grins proudly. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia pats the glowing green earmuffs on Leo's chest like a pet. Leo grins proudly. Paper on the floor. (Last try was wrong: Mia pats the green earmuffs on Leo's chest, but she holds a letter instead of them being a heater/earmuffs on a pet, and the description mentions a paper on the floor while she holds it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 553,
+   "seeds": 3,
+   "src": "sb/fix/20261229-909f/master_0.png"
+  },
+  {
+   "name": "a22p",
+   "kind": "variant",
+   "prompt": "Mia pats the glowing green earmuffs on Leo's chest like a pet. Leo grins proudly. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia pats the glowing green earmuffs on Leo's chest like a pet. Leo grins proudly. Paper on the floor. (Last try was wrong: Mia pats the green earmuffs on Leo's chest, but she holds a letter instead of them being a heater/earmuffs on a pet, and the description mentions a paper on the floor while she holds it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 803,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261229-909f-1798552504/a21_0.png"
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A crumpled piece of red wrapping paper sits on a lap.",
+   "src": "sb/fix/20261229-909f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a06i",
+   "kind": "insert",
+   "prompt": "Thick neon-green earmuffs with a springy white band sit inside a cardboard box with torn paper.",
+   "src": "sb/fix/20261229-909f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 937,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A springy white band rests on a lap.",
+   "src": "sb/fix/20261229-909f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a15i",
+   "kind": "insert",
+   "prompt": "A small black button on a cardboard box sitting on the floor.",
+   "src": "sb/fix/20261229-909f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 946,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "Two glowing orange electric thermal warmers rest on a wooden floor.",
+   "src": "sb/fix/20261229-909f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "Bright glowing green earmuffs resting on a wooden floor.",
+   "src": "sb/fix/20261229-909f/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  }
+ ]
+}
