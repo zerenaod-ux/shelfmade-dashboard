@@ -1,77 +1,79 @@
 {
  "title_shapes": [
-  "[Character/Object] [Action/Emotion]?! [Emoji] #shorts #[topic]",
-  "How Do We [Common Problem]?! [Emoji] #[Brand/Topic]",
-  "[Adjective] [Noun] [Action]! [Emoji] #[Category] #shorts",
-  "Do you want to [Desirable Action]? [Emoji] #[Tag] #shorts",
-  "[Question about a relatable dilemma]? [Emoji] #[Tag] #shorts"
+  "Direct scenario prompt: 'You want to [everyday action]' (Example: 'You want to order a pizza')",
+  "Extreme character reaction: '[Character] [ALL CAPS ACTION]!' (Example: 'SAM TRICKED THE POLICE!')",
+  "Curiosity or problem question: 'What happens when you [action]?' / 'How do we [fix problem]?' (Example: 'What happens when you press the red button?')",
+  "Bold simple statement: '[Subject] is easy!' (Example: 'Math is easy!')",
+  "Conflict between two subjects: '[Subject A] vs/troubles [Subject B]' (Example: 'Carrot annoys Broccoli')"
  ],
  "situations": [
-  "Dealing with an annoying roommate or best friend",
-  "Trying to calm down a crying baby or toddler",
-  "Making a difficult choice between two funny options",
-  "Getting into a silly argument over everyday tasks",
-  "Experiencing an unexpected shock or confrontation in a game"
+  "Failing at basic daily routines like going to sleep, entering a store, or crossing the road",
+  "Escalating a simple prank or bad decision into chaotic trouble with authority",
+  "Trying to calm down a crying baby or handle a chaotic child",
+  "Funny rivalries and fights between animated everyday objects or food",
+  "Mundane activities ruined by instant, absurd misunderstandings"
  ],
  "openings": [
-  "A character asking the viewer a direct, engaging question with a surprised facial expression",
-  "An abrupt, high-energy conflict or funny accident happening right at the 0-second mark",
-  "A close-up of a familiar character looking confused or scared with dramatic sound effects"
+  "Starts instantly mid-action with a loud sound effect and high energy",
+  "A character stares directly at the viewer with an exaggerated shocked face",
+  "A direct question or interactive prompt asking the viewer to do something on screen",
+  "A peaceful scene instantly disrupted by a sudden chaotic interruption"
  ],
  "endings": [
-  "A humorous punchline or unexpected twist that resolves the mini-conflict",
-  "An interactive call-to-action asking the viewer to tap the screen or subscribe",
-  "A freeze-frame on a character's exaggerated face while a funny sound effect plays"
+  "An abrupt cut right at the moment of impact or mid-scream",
+  "A dramatic twist where the character completely fails their goal",
+  "A seamless visual loop back to the very first frame of the video",
+  "The main character giving up and accepting a ridiculous situation"
  ],
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "based_on": [
   {
-   "title": "My Best Friend is My SON?! 👶",
-   "views": 16525088
-  },
-  {
-   "title": "JJ &amp; Mikey Want to FIGHT Me?! 😨 - Maizen Minecraft Animations #shorts #minecraft",
-   "views": 11382185
-  },
-  {
    "title": "Dessa Can’t Decide! 💉#dandysworld #animation #funny #roblox",
-   "views": 10988199
+   "views": 11014181
   },
   {
    "title": "How Do We Stop BABIES Crying? 😭 #PeppaPig #Shorts",
-   "views": 6064069
-  },
-  {
-   "title": "Do you wanna build a snowman #funny #cute #animation #meme #interactive ",
-   "views": 5721471
+   "views": 6160042
   },
   {
    "title": "JJ SHOCKED the COPS!😱🚔MAIZEN Minecraft Animation #shorts #funny",
-   "views": 3731132
+   "views": 3737288
   },
   {
    "title": "Do you want a Christmas gift? 🎁🎄 #christmas #animation #shorts #funny",
-   "views": 3529537
+   "views": 3534757
   },
   {
    "title": "JJ Went TOO FAR! 🤯 - MAIZEN Minecraft Animation #shorts #funny",
-   "views": 2791798
+   "views": 2792866
   },
   {
    "title": "Potato Troubled Radish 😂 | Funny Vegetable Comedy Story | 3D Cartoon",
-   "views": 2179008
+   "views": 2257883
   },
   {
    "title": "What happens when you cross the street? #shorts #funny #animation",
-   "views": 1973076
-  },
-  {
-   "title": "Best friend ya Sarr dard?😩 | #shorts #explore #youtube #comedy #bestfriend #living #together #fyp",
-   "views": 1704653
+   "views": 1973919
   },
   {
    "title": "You want to eat ice cream #funny #shorts #animation",
-   "views": 1582913
+   "views": 1584312
+  },
+  {
+   "title": "Spanish is easy! (4k animation meme) 🤣 #funny #animation #shorts",
+   "views": 1290492
+  },
+  {
+   "title": "You want to go into a store  #funny #shorts #animation",
+   "views": 1171265
+  },
+  {
+   "title": "Macrena 🎶 This is so bad 🤣 #michaeljackson #ai #animation #memes #funny #fyp",
+   "views": 1021411
+  },
+  {
+   "title": "You want to go sleep #funny #shorts #animation",
+   "views": 967890
   }
  ]
 }
