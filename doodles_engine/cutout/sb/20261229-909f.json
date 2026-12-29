@@ -1,0 +1,248 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A warm doctor waiting room with a festive holiday wreath on the wall. Leo and Mia sit side by side on a padded beige bench facing the camera, waist-up. Leo wears a bright tropical Hawaiian shirt in the freezing room. Mia wears a cozy red hoodie. Leo holds a wrapped red gift box on his lap. Soft indoor lighting. Leo (left: a young adult man in his twenties, curly dark hair, wearing hawaiian shirt) and Mia (right: a young adult woman in her twenties, short dark bob, wearing red hoodie), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 624,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia raises one eyebrow at Leo. Leo is shivering intensely, shoulders hunched, staring straight ahead. He still holds the red gift box on his lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo crosses his arms over his chest, puffing out his cheeks. Mia rolls her eyes with a smirk. The gift box rests on Leo's knees. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo lifts the gift box toward Mia with a hopeful, shaky grin. Mia looks surprised, pointing a finger at herself. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo beams with pride, offering the box to Mia. Mia takes the box, her expression softening into a curious smile. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia peels back the red paper, narrowing her eyes playfully. Leo leans in, eyes wide with excitement. Torn red paper sits on Mia's lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia lifts a pair of thick, neon-green earmuffs with a springy white band. Leo gestures at her head. Torn paper and the box are on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo points at Mia's ears with both hands, nodding fast. Mia looks skeptical but holds the muffs ready. Paper and box remain on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Mia strains to pull the springy white band apart with both hands. Leo watches intently. Torn paper and the box stay on her lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Mia\u2019s fingers slip off the white band ends while holding them. Leo looks worried. The box and paper are on Mia\u2019s lap. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "The green earmuffs are now tight around Leo\u2019s neck. Leo\u2019s face is squished and shocked. Mia\u2019s hands are empty and raised. Paper is on her lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo\u2019s hands are clutching the green muffs at his throat. He looks stunned. Mia covers her mouth with one hand. Paper is on her lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo\u2019s hands pull the white band upward toward his chin. His face is red with effort. Mia leans back. Paper is still on her lap. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "The earmuffs are now tight around Leo\u2019s torso, over his Hawaiian shirt. Leo looks grumpy. Mia is giggling. The paper and box are on the floor. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo looks down at the green muffs on his chest, pointing at a small black dial. Mia leans in to see. Paper remains on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo presses the small button with one thumb. Mia watches with wide, curious eyes. The box and paper stay on the floor. Props keep their colours: the box is red, the same box as before. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "The green muffs on Leo's chest emit a soft orange glow. Leo gasps in relief. Mia points happily at the glowing band. Paper is on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Leo smiles warmly, resting both hands flat on the glowing chest muffs. Mia nods approvingly. The room looks cozier. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo closes his eyes in pure relaxation against the glowing green muffs. Mia rests her chin in her hand, grinning. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia stretches her hands into the warm sides of the earmuffs on Leo's chest. Leo opens one eye in surprise. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo shrugs with a happy grin, sharing the warmth. Mia smiles broadly inside the green pads. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo chuckles with his eyes closed, trapped nicely in the glowing muffs. Mia laughs, warming her hands against him. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Mia pats the glowing green earmuffs on Leo's chest like a pet. Leo grins proudly. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Leo crosses his arms over the glowing warmers, nodding firmly with a huge smile. Mia giggles. Paper on the floor. Leo keeps wearing hawaiian shirt and Mia keeps wearing red hoodie. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  }
+ ]
+}
