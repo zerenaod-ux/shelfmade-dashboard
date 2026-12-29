@@ -11,8 +11,8 @@
    "median": 7
   },
   "12": {
-   "n": 44,
-   "median": 4.0
+   "n": 45,
+   "median": 4
   },
   "13": {
    "n": 1,
@@ -43,22 +43,22 @@
    "median": 8.0
   },
   "21": {
-   "n": 41,
-   "median": 4
+   "n": 42,
+   "median": 4.0
   }
  },
  "slots": [
   {
    "slot": "12:00",
-   "slot_median": 4.0,
-   "slot_n": 44,
+   "slot_median": 4,
+   "slot_n": 45,
    "stronger_hours": [],
    "say": "keep"
   },
   {
    "slot": "21:00",
-   "slot_median": 4,
-   "slot_n": 41,
+   "slot_median": 4.0,
+   "slot_n": 42,
    "stronger_hours": [],
    "say": "keep"
   }
