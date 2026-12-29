@@ -1,22 +1,37 @@
 {
  "brand": "shelfmade",
- "at": "2026-12-28T20:03Z",
- "checked": 90,
+ "at": "2026-12-29T17:18Z",
+ "checked": 89,
  "with_problems": 0,
- "fixed": 1,
+ "fixed": 0,
  "fix_mode": true,
- "backlog_public": 270,
- "backlog_left": 140,
- "backlog_set_this_run": 14,
+ "backlog_public": 272,
+ "backlog_left": 123,
+ "backlog_set_this_run": 15,
  "rows": [
+  {
+   "id": "nzdx7daeIM0",
+   "title": "Thoreau: Stop Wasting Your Life On Useless Things ⚠",
+   "privacy": "private",
+   "publishAt": "2027-01-08T03:00:00Z",
+   "uploaded": "2026-12-29T05:56:26Z",
+   "problems": []
+  },
+  {
+   "id": "UrcGYsKHtQI",
+   "title": "Schopenhauer: Desire Drives Suffering ⚡",
+   "privacy": "public",
+   "publishAt": null,
+   "uploaded": "2026-12-29T03:00:12Z",
+   "problems": []
+  },
   {
    "id": "2ZKwuTBm-N8",
    "title": "Marden: You Will Never Outgrow Your Self Image 🧠",
    "privacy": "private",
    "publishAt": "2027-01-07T18:00:00Z",
    "uploaded": "2026-12-28T18:43:41Z",
-   "problems": [],
-   "fixed": true
+   "problems": []
   },
   {
    "id": "nuwjZilkJO8",
@@ -315,14 +330,6 @@
    "problems": []
   },
   {
-   "id": "UrcGYsKHtQI",
-   "title": "Schopenhauer: Desire Drives Suffering ⚡",
-   "privacy": "private",
-   "publishAt": "2026-12-29T03:00:00Z",
-   "uploaded": "2026-12-21T08:47:26Z",
-   "problems": []
-  },
-  {
    "id": "W5H9wQVI9xY",
    "title": "Lubbock: You are misunderstanding the power of rest ⚡",
    "privacy": "private",
@@ -403,19 +410,19 @@
    "problems": []
   },
   {
-   "id": "pMFCrXBroas",
-   "title": "Marden: Power of Positive Attitude 🌟",
-   "privacy": "private",
-   "publishAt": "2030-01-01T00:00:00Z",
-   "uploaded": "2026-12-20T13:48:26Z",
-   "problems": []
-  },
-  {
    "id": "twW0rOBugcI",
    "title": "Plato: Love Is Divine Madness 💖",
    "privacy": "public",
    "publishAt": null,
    "uploaded": "2026-12-20T18:00:05Z",
+   "problems": []
+  },
+  {
+   "id": "MW3GtYdGFgk",
+   "title": "Bennett: Habit Shapes Character 📓",
+   "privacy": "private",
+   "publishAt": "2030-01-01T00:00:00Z",
+   "uploaded": "2026-12-20T13:48:23Z",
    "problems": []
   },
   {
@@ -712,22 +719,6 @@
    "privacy": "public",
    "publishAt": null,
    "uploaded": "2026-12-16T00:00:24Z",
-   "problems": []
-  },
-  {
-   "id": "-H37SKB1H5U",
-   "title": "How Arctic Foxes Outsmart Winter ❄",
-   "privacy": "public",
-   "publishAt": null,
-   "uploaded": "2026-12-15T03:02:11Z",
-   "problems": []
-  },
-  {
-   "id": "Krm0ET9S-sI",
-   "title": "How Arctic Foxes Outsmart Snowstorms 🦊",
-   "privacy": "public",
-   "publishAt": null,
-   "uploaded": "2026-12-15T00:00:25Z",
    "problems": []
   }
  ]
