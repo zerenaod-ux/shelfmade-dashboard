@@ -258,7 +258,7 @@
    "msg": "publisher-mindlore: hand-started run failed; reported, no code change"
   }
  ],
- "at": "2026-12-29T14:19:14Z",
+ "at": "2026-12-29T14:21:11Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -297,7 +297,7 @@
   "doodles-cpu-probe": 52053749950,
   "ht3d-film-cpu fountain_pen": 52365691715,
   "tokencheck": 52411862295,
-  "publisher-mindlore": 52509077646
+  "publisher-mindlore": 52539583586
  },
  "fails": {
   "care-drill": 1,
@@ -308,6 +308,6 @@
   "doodles-cpu-probe": 1,
   "ht3d-film-cpu fountain_pen": 1,
   "tokencheck": 1,
-  "publisher-mindlore": 1
+  "publisher-mindlore": 2
  }
 }
