@@ -1,0 +1,290 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo stares longingly at a nearby sign for hot chocolate; Mia is still grinning in the beanie. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stares longingly at a nearby sign for hot chocolate; Mia is still grinning in the beanie. (Last try was wrong: Mia should be wearing the green beanie instead of Leo, and the hot chocolate sign is missing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Leo stares longingly at a nearby sign for hot chocolate; Mia is still grinning in the beanie. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stares longingly at a nearby sign for hot chocolate; Mia is still grinning in the beanie. (Last try was wrong: Mia should be wearing the green beanie instead of Leo, and the hot chocolate sign is missing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a18_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia points to Leo's green beanie and then to herself; Leo smirks confidently. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points to Leo's green beanie and then to herself; Leo smirks confidently. (Last try was wrong: Leo is pointing at Mia's face/hair instead of pointing to his green beanie as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Mia points to Leo's green beanie and then to herself; Leo smirks confidently. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points to Leo's green beanie and then to herself; Leo smirks confidently. (Last try was wrong: Leo is pointing at Mia's face/hair instead of pointing to his green beanie as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a02_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo steps right up to the swan, leaning his face close to the wing. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo steps right up to the swan, leaning his face close to the wing. (Last try was wrong: Leo does not lean his face close to the wing of the swan as intended; the swan is facing the woman instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo steps right up to the swan, leaning his face close to the wing. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo steps right up to the swan, leaning his face close to the wing. (Last try was wrong: Leo does not lean his face close to the wing of the swan as intended; the swan is facing the woman instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a02_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo is stuck to the swan; his hands are gripped on his own knees in panic. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is stuck to the swan; his hands are gripped on his own knees in panic. (Last try was wrong: Leo is not stuck to the swan by his tongue as described in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo is stuck to the swan; his hands are gripped on his own knees in panic. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is stuck to the swan; his hands are gripped on his own knees in panic. (Last try was wrong: Leo is not stuck to the swan by his tongue as described in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a07_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Mia holds up a bright pink hairdryer; Leo's eyes widen with hope while he remains stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up a bright pink hairdryer; Leo's eyes widen with hope while he remains stuck. (Last try was wrong: Leo holds the hairdryer instead of Mia pulling it out of her denim overalls.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Mia holds up a bright pink hairdryer; Leo's eyes widen with hope while he remains stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up a bright pink hairdryer; Leo's eyes widen with hope while he remains stuck. (Last try was wrong: Leo holds the hairdryer instead of Mia pulling it out of her denim overalls.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a10_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Mia holds the hairdryer at her side and wags a finger at Leo; Leo is still stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the hairdryer at her side and wags a finger at Leo; Leo is still stuck. (Last try was wrong: Mia holds the hairdryer at her side and wags a finger; instead, Leo holds the hairdryer/steamer and Mia holds up two fingers.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Mia holds the hairdryer at her side and wags a finger at Leo; Leo is still stuck. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the hairdryer at her side and wags a finger at Leo; Leo is still stuck. (Last try was wrong: Mia holds the hairdryer at her side and wags a finger; instead, Leo holds the hairdryer/steamer and Mia holds up two fingers.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a10_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Mia\u2019s hand reaches for Leo's head; Leo can only watch her from his stuck position. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia\u2019s hand reaches for Leo's head; Leo can only watch her from his stuck position. (Last try was wrong: Mia's hand does not reach for Leo's head; she is standing beside him with her arms at her sides.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Mia\u2019s hand reaches for Leo's head; Leo can only watch her from his stuck position. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia\u2019s hand reaches for Leo's head; Leo can only watch her from his stuck position. (Last try was wrong: Mia's hand does not reach for Leo's head; she is standing beside him with her arms at her sides.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a10_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Mia lifts the green beanie off Leo's head; Leo\u2019s hair is now messy and bare. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia lifts the green beanie off Leo's head; Leo\u2019s hair is now messy and bare. (Last try was wrong: Mia is not taking the beanie off Leo's head; Leo is holding his own beanie and neither Mia's hands nor actions match the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Mia lifts the green beanie off Leo's head; Leo\u2019s hair is now messy and bare. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia lifts the green beanie off Leo's head; Leo\u2019s hair is now messy and bare. (Last try was wrong: Mia is not taking the beanie off Leo's head; Leo is holding his own beanie and neither Mia's hands nor actions match the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a10_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia is now wearing the green beanie; Leo is still stuck, looking grumpy. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is now wearing the green beanie; Leo is still stuck, looking grumpy. (Last try was wrong: Mia is not wearing the green beanie, Leo is wearing it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia points the hairdryer at the swan's wing; Leo\u2019s eyes are closed tight. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points the hairdryer at the swan's wing; Leo\u2019s eyes are closed tight. (Last try was wrong: Mia points the hairdryer at the swan's wing; instead, the hairdryer is being held near Leo's face by Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia adjusts the beanie and strikes a model pose; Leo\u2019s bare head looks chilly. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia adjusts the beanie and strikes a model pose; Leo\u2019s bare head looks chilly. (Last try was wrong: Mia is not wearing a new hat as stated in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Mia adjusts the beanie and strikes a model pose; Leo\u2019s bare head looks chilly. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia adjusts the beanie and strikes a model pose; Leo\u2019s bare head looks chilly. (Last try was wrong: Mia is not wearing a new hat as stated in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a18_0.png"
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia gives a thumbs up; Leo has his arms crossed and looks very cold. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia gives a thumbs up; Leo has his arms crossed and looks very cold. (Last try was wrong: Mia gives a thumbs up instead of Leo, and Leo has his arms crossed instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261228-0932/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Mia gives a thumbs up; Leo has his arms crossed and looks very cold. Leo keeps wearing green puffer jacket and beanie and Mia keeps wearing denim overalls. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia gives a thumbs up; Leo has his arms crossed and looks very cold. (Last try was wrong: Mia gives a thumbs up instead of Leo, and Leo has his arms crossed instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261228-0932-1798519849/a18_0.png"
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A white swan wing rests near the edge of a calm pond.",
+   "src": "sb/fix/20261228-0932/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A white ceramic swan statue sits on a polished marble lobby floor.",
+   "src": "sb/fix/20261228-0932/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A bright pink hairdryer sits inside the pocket of blue denim overalls.",
+   "src": "sb/fix/20261228-0932/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a14i",
+   "kind": "insert",
+   "prompt": "A vibrant green beanie rests on a polished wooden table.",
+   "src": "sb/fix/20261228-0932/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 945,
+   "seeds": 2
+  },
+  {
+   "name": "a15i",
+   "kind": "insert",
+   "prompt": "A vibrant green beanie rests on a wooden table.",
+   "src": "sb/fix/20261228-0932/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 946,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A thick knitted grey beanie rests on a wooden shelf.",
+   "src": "sb/fix/20261228-0932/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  }
+ ]
+}
