@@ -524,6 +524,19 @@
    },
    "lufs_before": -14.4,
    "lufs_after": -14.4
+  },
+  "gh802-youtube": {
+   "video": "2dMuGS8-enc",
+   "due": "2027-01-08T18:00:00.000Z",
+   "title": "Tolstoy: Love Is What Keeps You Alive \u2764",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "fe3dd02dcbc0a14a",
+    "distance": 14,
+    "note": "frame at 4.3 s"
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3
   }
  },
  "parked": {
