@@ -15,6 +15,16 @@ import ht3d_recolor
 
 
 LOOK_V2 = os.environ.get('HT3D_LOOK', 'v2') != 'v1'
+# 2026-12-28 LOOK v3 "sunny world" (owner by voice 10:38 PM CT, after skipping the desk lamp film in his app: "very ugly ... a small
+# space with different color backgrounds ... the roller coaster was amazing: the brightness, the color, the background ... the pencil
+# was good: how big the pencil was ... the zoom shows the full screen ... from now on the system should follow those, and the
+# videos in process too"). Cause found: the Dec 14 films (coaster_clack, escalator, water_tower...) open on the big object in a REAL
+# sunny place (sky(), a park); the Dec 16 "build style" batch (desk lamp, fountain pen, roller blind, scissors...) puts one object in
+# studio() on a backdrop, and LOOK v2 (Dec 22) only coloured that backdrop. The views study of Dec 19 (studio-private HT3D.md) said
+# the same: the 4 Shorts with 1000+ views opened on a living everyday moment, the 5 under 160 views on a lone object in a studio.
+# v3: studio() builds a bright daylight world instead (blue sky, sun, a light wooden table, a green lawn and trees beyond), and the
+# camera's close shots zoom in further so the part fills the screen (ht3d_camplan.py BIG_CLOSE). HT3D_LOOK=v2 or v1 = the old looks.
+LOOK_V3 = os.environ.get('HT3D_LOOK', 'v3') == 'v3'
 TOPIC, SCRIPT = '', {}
 TIME_WARP = None       # set by ht3d_build.beat_plan for the slow_motion visual idea; render() and record_motion() both use it
 # one backdrop colour per film, picked by the topic's name, so no two films in a row sit in the same room
@@ -289,8 +299,43 @@ def record_motion(sc, tl, update, fps, end, out):
 
 
 # ---------- 2026-12-14 second batch: softer studio, see-through parts, slow motion, moving cameras ----------
+def sunny_world(sc, size=6., power=1.):
+    """LOOK v3 (2026-12-28, see LOOK_V3): the machine stands on a light wooden table outdoors on a sunny day. Blue sky (Nishita, like
+    coaster_clack), a warm sun, a green lawn and round trees beyond the table, plus the strip lights that put bright lines on metal.
+    Units follow the scene (size = the old studio size). The floor plane is the table top, so scenes and the self-repair's floor_z work
+    unchanged; the lawn lies lower (a table's height), never in the same plane (two surfaces in one plane render black, Dec 24)."""
+    global FLOOR_Z
+    sky(sc, .32, 42, 150)
+    FLOOR_Z = float(recolor().get('floor_z') or 0.)
+    TABLE = mat('floor', (.62, .44, .27), .45, coat=.3, bump=.2)
+    bpy.ops.mesh.primitive_plane_add(size=size * 3, location=(0, 0, FLOOR_Z)); fl = bpy.context.object; fl.name = 'floor'; fl.data.materials.append(TABLE)
+    low = FLOOR_Z - size * .45
+    LAWN = mat('lawn', (.16, .42, .09), .9, bump=.4); LEAF = mat('leaf', (.12, .38, .08), .8, bump=.3); BARK = mat('bark', (.25, .15, .07), .9)
+    bpy.ops.mesh.primitive_plane_add(size=size * 60, location=(0, 0, low)); g = bpy.context.object; g.name = 'lawn'; g.data.materials.append(LAWN)
+    for i, (x, y, r) in enumerate(((-2.6, 7, 1.), (1.8, 9, 1.3), (5., 6.5, .9), (-6., 10, 1.4), (8., 11, 1.2), (-1., 13, 1.6))):
+        cx, cy, rr = x * size, y * size, r * size
+        cyl('trunk%d' % i, (cx, cy, low + rr * .9), rr * .12, rr * 1.8, BARK)
+        prim('ico_sphere', 'crown%d' % i, (cx, cy, low + rr * 2.3), (rr, rr, rr * 1.1), LEAF, subdivisions=2)
+    out = []
+    bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), 0, math.radians(150))); sun = bpy.context.object
+    sun.name = 'sun'; sun.data.energy = 3.2 * power; sun.data.color = (1., .93, .82); sun.data.angle = math.radians(3); out.append(sun)
+    bpy.ops.object.light_add(type='AREA', location=(-size * .8, -size * .9, size * 1.1)); k = bpy.context.object; k.name = 'key'
+    k.data.energy = 500 * power * (size / 6) ** 2; k.data.size = size * .7; k.data.color = (1., .9, .78)
+    k.constraints.new('TRACK_TO').target = fl; out.append(k)
+    aim = bpy.data.objects.new('strip_aim', None); sc.collection.objects.link(aim); aim.location = (0, 0, FLOOR_Z + size * .22)
+    for nm, x in (('strip_l', -size * .75), ('strip_r', size * .75)):
+        bpy.ops.object.light_add(type='AREA', location=(x, -size * .55, size * .45)); L = bpy.context.object; L.name = nm
+        L.data.shape = 'RECTANGLE'; L.data.size = size * .12; L.data.size_y = size * 1.1
+        L.data.energy = 220 * power * (size / 6) ** 2; L.data.color = (1., .97, .94)
+        L.constraints.new('TRACK_TO').target = aim; out.append(L)
+    print('LOOK v3 sunny world: table, lawn, trees, sun, sky (size %.2f)' % size, flush=True)
+    return out
+
+
 def studio(sc, floor=(.16, .15, .14), back=(.05, .055, .07), key=(1., .9, .8), rim=(.55, .7, 1.), size=6., power=1.):
     """Soft product-film studio: a seamless floor and backdrop, a big soft key, a cool rim and a low fill."""
+    if LOOK_V3 and not SCRIPT.get('look_v1') and not SCRIPT.get('look_v2'):
+        return sunny_world(sc, size, power)
     v2 = LOOK_V2 and not SCRIPT.get('look_v1')
     if v2 and max(back) < .12:      # a near-black backdrop: give this film its own colour instead
         from ht3d_camplan import seed_of

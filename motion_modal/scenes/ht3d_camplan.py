@@ -17,6 +17,9 @@ import os
 
 IDEAS = ('hero_orbit', 'macro_flyby', 'top_down', 'slow_motion', 'rack_focus', 'start_macro')   # done by the camera, for any scene
 SCENE_IDEAS = ('xray', 'cutaway', 'exploded', 'trace_line', 'scale_comparison')                # built inside a scene; the scene must really have it
+# 2026-12-28 BIG_CLOSE (owner: "how big the pencil was ... the zoom shows the full screen"): with LOOK v3 every closer shot
+# (the 2nd, 4th... shot of a beat) uses a 1.35x longer lens, so the part it talks about fills the screen. HT3D_LOOK=v2/v1: off.
+BIG_CLOSE = 1.35 if os.environ.get('HT3D_LOOK', 'v3') == 'v3' else 1.
 PUSH_MIN, PULL_MIN = 1.8, 1.4    # the gate's lines: the key push-in and the final pull-back, as size-on-screen ratios
 WIDE_TIGHT = .88                  # 2026-12-22 12:26 PM CT: every wide shot stands this much closer (the machine is 14% bigger on screen).
                                   # Why: reviewing the first remade film (differential, render 51060404526) the wide shots still showed
@@ -59,6 +62,7 @@ def factors(bi, n, si, cuts, v, u, key, idea, seed=0, wide=None):
     depth = (.80, .83, .86)[seed % 3]                 # how far the key push goes; differs a little from film to film
     last = bi == n - 1
     if si % 2 and cuts > 1: f['dist'] *= 1 - .10 * ss(v)            # every closer shot creeps in
+    if si % 2 and cuts > 1 and not (bi == key and cuts >= 3): f['lens'] *= BIG_CLOSE   # 2026-12-28: close shots fill the screen
     if bi == key and cuts >= 3:
         if si == 1:        # PUSH IN: starts at the wide shot's framing and travels in, past the old fixed close-up
             f['dist'] = 1.39 + (depth - 1.39) * ss(v); f['lens'] = .80 + (1.06 - .80) * ss(v)

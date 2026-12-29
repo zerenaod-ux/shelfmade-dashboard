@@ -60,3 +60,9 @@ cover_last_n: 20
 title_last_n: 10
 title_open_words: 3        # may not open with the same first 3 words as one of the last 10 titles
 title_like: 0.5            # nor share half or more of its topic words with one
+
+# SUNNY WORLD AND BIG CLOSE-UPS (owner by voice 2026-12-28 10:38 PM CT, after skipping the desk lamp film: "very ugly ... small space
+# with different color backgrounds ... the roller coaster was amazing ... the pencil: how big the pencil was ... the zoom shows the full
+# screen ... from now on the system should follow those, and the videos in process too"). ENFORCED in motion_modal/scenes/ht3d_common.py:
+look_world: sunny_world          # LOOK v3: studio() builds blue sky, sun, wooden table, lawn and trees; no plain coloured backdrop
+close_shot_lens: 1.35            # ht3d_camplan.py BIG_CLOSE: closer shots zoom in further so the part fills the screen

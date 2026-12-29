@@ -146,3 +146,15 @@ and the opening was an empty wall. Those came from placing each camera by feel i
 Fix a picture in the scene file (places, what a beat is about, moves), never in the three-line file; when the dry run did not
 catch a fault, add the check to `ht3d_parts.check` in the same change. A new kind of part goes in `ht3d_parts.half` (its
 size) AND `ht3d_compile.build_part` (its build) from the same numbers. The 48 hand-written scenes stay as they are.
+
+## How It Ticks: a sunny real world and big close-ups, never a coloured box (owner, 2026-12-28 10:38 PM CT)
+
+Owner, after skipping the desk lamp film in his app: "very ugly ... a small space with different color backgrounds ... the roller
+coaster was amazing, the brightness, the color, the background ... the pencil: how big the pencil was ... the zoom shows the full
+screen. From now on the system should follow those, and the videos in process too." Cause: the Dec 14 films (coaster_clack,
+escalator, water_tower) open in a real sunny place with sky(); the Dec 16 build-style batch stands one object in studio() on a
+backdrop, and LOOK v2 (Dec 22) only coloured that backdrop. The Dec 19 views study already said it: 1000+ view Shorts opened on a
+living everyday moment, the ones under 160 views on a lone object in a studio.
+Now LOOK v3 is the default (`motion_modal/scenes/ht3d_common.py` sunny_world): every studio() call builds blue sky, sun, a light
+wooden table, a lawn and trees, and `ht3d_camplan.BIG_CLOSE` zooms every closer shot 1.35x so the part fills the screen. A new
+scene never builds a plain backdrop room. `HT3D_LOOK=v2` (or a script's `look_v2: true`) gives the Dec 22 look back; nothing deleted.
