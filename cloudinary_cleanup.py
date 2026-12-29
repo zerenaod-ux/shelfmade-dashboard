@@ -12,9 +12,34 @@ def call(c, method, path, data=None):
     req = urllib.request.Request(url, data=body, method=method, headers={'Authorization': 'Basic ' + auth})
     with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read().decode())
 
-def referenced_text():
+# POSTED mode (owner by voice 2026-12-28 10:32 PM CT: "Yes, you can delete the old one"). Cloudinary ShelfMade/MindLore was at 87.6% of its
+# free credits (tokencheck 2026-12-29 00:13 UTC) and the 7-day rule freed only 17 MB on Dec 27, because approved.json and approved-mindlore.json
+# keep every posted item, so every video looked "needed". With POSTED=1 an item of those two files no longer counts as needing its video once
+# it is in its state file's done list with a due/at time more than POSTED_DAYS days ago (it is on YouTube/Buffer already). Parked files,
+# queue, schedules, data/, gh-state and open Issues still protect a video exactly as before. Doodles' cloud is not touched by this mode.
+POSTED = os.environ.get('POSTED') == '1'; POSTED_DAYS = float(os.environ.get('POSTED_DAYS', '3'))
+POSTED_FILES = {'approved.json': 'state.json', 'approved-mindlore.json': 'state-mindlore.json'}
+
+def _posted_ids(state_file):
+    try: done = json.loads(Path('publish', state_file).read_text()).get('done', {})
+    except (OSError, ValueError): return set()
+    cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=POSTED_DAYS); out = set()
+    for k, v in done.items():
+        t = (v or {}).get('due') or (v or {}).get('at')
+        try:
+            if t and datetime.datetime.fromisoformat(t.replace('Z', '+00:00')) < cut: out.add(k)
+        except ValueError: pass
+    return out
+
+def referenced_text(posted=False):
     t = ''
     for p in Path('publish').glob('*.json'):
+        if posted and p.name in POSTED_FILES:
+            try: items = json.loads(p.read_text()).get('items', [])
+            except (OSError, ValueError): items = None
+            if items is not None:
+                gone = _posted_ids(POSTED_FILES[p.name])
+                t += json.dumps([x for x in items if x.get('id') not in gone]); continue
         try: t += p.read_text()
         except OSError: pass
     for d in ('data', 'gh-state'):
@@ -34,7 +59,7 @@ def run(who, env):
         u = call(c, 'GET', 'usage')
         print(who, 'usage:', json.dumps({k: u.get(k) for k in ('plan', 'last_updated', 'credits', 'storage', 'bandwidth', 'transformations', 'resources')})[:900], flush=True)
     except Exception as e: print(who, 'usage unreadable', str(e)[:80])
-    refs = referenced_text(); items = []; cursor = None
+    refs = referenced_text(POSTED and env == 'CLOUDINARY_JSON'); items = []; cursor = None
     while True:
         q = 'resources/video?max_results=500' + ('&next_cursor=' + cursor if cursor else '')
         d = call(c, 'GET', q); items += d.get('resources', []); cursor = d.get('next_cursor')

@@ -10,6 +10,9 @@ on:
       days:
         description: 'only videos older than this many days'
         default: '7'
+      posted:
+        description: '1 = also free ShelfMade/MindLore videos already posted more than 3 days ago (owner yes 2026-12-28)'
+        default: '0'
 permissions:
   contents: read
   issues: read
@@ -27,4 +30,5 @@ jobs:
           CLOUDINARY_JSON_DOODLES: ${{ secrets.CLOUDINARY_JSON_DOODLES }}
           APPLY: ${{ github.event.inputs.apply || '1' }}
           MIN_DAYS: ${{ github.event.inputs.days || '7' }}
+          POSTED: ${{ github.event.inputs.posted || '0' }}
         run: python cloudinary_cleanup.py
