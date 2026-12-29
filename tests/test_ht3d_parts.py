@@ -85,3 +85,22 @@ class Parts(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_a_part_hanging_in_the_air_is_refused_and_a_glow_is_let_off():
+    """Check 10 (2026-12-29): soap_pump's first sunny-world look showed parts hanging over the table."""
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'motion_modal', 'scenes'))
+    import ht3d_parts as P
+    sc = {'materials': {'a': {'kind': 'plastic', 'col': [1, 0, 0]}, 'g': {'kind': 'glow', 'col': [1, 1, 0]}, 'x': {'kind': 'xray', 'col': [1, 1, 1]}},
+          'order': ['one'], 'beats': {'one': {'moves': []}},
+          'parts': [{'name': 'base', 'kind': 'box', 'at': [0, 0, .01], 'size': [.1, .1, .02], 'mat': 'a'},
+                    {'name': 'post', 'kind': 'box', 'at': [0, 0, .0505], 'size': [.01, .01, .06], 'mat': 'a'},
+                    {'name': 'shell', 'kind': 'box', 'at': [0, 0, .10], 'size': [.02, .02, .03], 'mat': 'x', 'cover': True},
+                    {'name': 'lost', 'kind': 'box', 'at': [0, 0, .13], 'size': [.02, .02, .02], 'mat': 'a'},
+                    {'name': 'spark', 'kind': 'ball', 'at': [.2, 0, .2], 'r': .005, 'mat': 'g'}]}
+    solid = [p for p in sc['parts'] if not P.is_cover(sc, p)]
+    out = P.floating(sc, solid)
+    assert len(out) == 1 and 'lost hangs in the air' in out[0]          # joined only by a see-through shell: that does not count
+    sc['parts'][3]['at'] = [0, 0, .0915]                                # now it sits on the post
+    assert P.floating(sc, [p for p in sc['parts'] if not P.is_cover(sc, p)]) == []

@@ -43,6 +43,7 @@ WHAT THE DRY RUN CHECKS (tools/ht3d_dry_run.py; 0 problems before any render):
   6  those parts are big enough: at least a quarter of the picture at the widest the camera stands in that beat
   7  no solid part stands between the camera and the part the beat is about (covers are taken off in close-ups)
   8  every beat has something moving
+  10 nothing hangs in the air: in every beat each solid part reaches the ground through parts that touch (glow parts are let off)
   9  colour: the floor and the back wall are coloured, not grey, and at least three of the parts' materials are strongly
      coloured (a film of grey blocks on a grey floor was the first thing the writer made: stapler, look-only 52191771678)
 """
@@ -282,6 +283,34 @@ def plan(scene, script, topic=None):
     return shots, report, problems
 
 
+FLOAT_GAP = .002     # metres: parts this near count as touching
+
+
+def floating(scene, solid):
+    """Check 10 (2026-12-29): nothing hangs in the air. In every beat each solid part that is in the picture must reach the
+    ground through parts that touch (within FLOAT_GAP), at rest. Glowing parts (a spark, a stream, a trace line) are let off.
+    Why: soap_pump's first look in the sunny world (run 52556923091) passed every gate and showed a piston, a ball and a ring
+    hanging over a table, because the see-through tube and chamber that joined them are taken off in close-ups."""
+    out = []; told = set()
+    real = [p for p in solid if scene['materials'].get(p.get('mat'), {}).get('kind') != 'glow']
+    def near(a, b):
+        return any(all(lo1[i] - FLOAT_GAP <= hi2[i] and lo2[i] - FLOAT_GAP <= hi1[i] for i in range(3))
+                   for lo1, hi1 in boxes_of(a) for lo2, hi2 in boxes_of(b))
+    for b in scene.get('order', []):
+        seen = seen_in(scene, b); here = [p for p in real if p['name'] in seen]
+        held = {p['name'] for p in here if min(lo[2] for lo, _ in boxes_of(p)) <= FLOAT_GAP}
+        grew = True
+        while grew:
+            grew = False
+            for p in here:
+                if p['name'] not in held and any(q['name'] in held and near(p, q) for q in here): held.add(p['name']); grew = True
+        for p in here:
+            if p['name'] not in held and p['name'] not in told:
+                told.add(p['name'])
+                out.append('beat %s: %s hangs in the air (nothing solid joins it to the ground); a see-through cover does not count, it is taken off in close-ups' % (b, p['name']))
+    return out
+
+
 def check(scene, script, topic=None):
     """Every problem of a scene description, as plain sentences. Empty list = good to render."""
     out = []
@@ -327,6 +356,7 @@ def check(scene, script, topic=None):
     strong = [m for m in used if sat(scene['materials'][m].get('col', (0, 0, 0))) >= .45 and scene['materials'][m].get('kind') != 'glow']
     if len(strong) < 3: out.append('colour: only %d of the parts\' materials are strongly coloured (%s); at least 3 must be, so the parts can be told apart' % (len(strong), ', '.join(sorted(strong)) or 'none'))
     solid = [p for p in scene['parts'] if not is_cover(scene, p)]
+    out += floating(scene, solid)
     for i, p in enumerate(solid):
         for q in solid[i + 1:]:
             if q['name'] in p.get('touches', []) or p['name'] in q.get('touches', []): continue
