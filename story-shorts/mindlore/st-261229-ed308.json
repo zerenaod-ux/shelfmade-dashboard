@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261229-ed308",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Solitude Outlasts Success 🌳",
+ "hook": "As you work late tonight, you hope it brings happiness.",
+ "thumbnail_headline": "SUCCESS VS HAPPINESS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "As you work late tonight, you hope it brings happiness. Wealth is actually a poor predictor of true life satisfaction. Strong personal bonds predicted health best. Robert Waldinger tracked participants over decades in 2015. The result? Mind wandering happens in about half of waking moments, lowering daily joy. Matthew Killingsworth measured that in 2010. That's it. So why do we assume money brings peace? Society rewards wealth, but your mind needs human connection. Next time you work late, remember that true happiness."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "People report their mind wandering in nearly half of waking moments, and they are less happy when it wanders.",
+   "who": "Matthew A. Killingsworth and Daniel T. Gilbert",
+   "year": "2010",
+   "place": "Harvard University",
+   "paper": "A Wandering Mind Is an Unhappy Mind"
+  },
+  {
+   "claim": "Data from the Harvard Study of Adult Development showed that warm relationships are the strongest predictor of life satisfaction and long-term health in old age.",
+   "who": "Robert Waldinger",
+   "year": "2015",
+   "place": "Harvard Medical School",
+   "paper": "The Harvard Study of Adult Development TED findings"
+  }
+ ],
+ "send_line": "Send this to the friend who always works late.",
+ "source_url": "",
+ "theme": "history: the study that followed men for 80 years (Harvard Study of Adult Development, 1938)",
+ "exp": "",
+ "lane": "history",
+ "opening": "moment",
+ "opening_lab": {
+  "written": "You believe working hard brings lasting happiness.",
+  "type": "moment",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe working hard brings lasting happiness.",
+    "score": 3,
+    "why": "Generic cliché, feels like a basic lecture."
+   },
+   {
+    "type": "moment",
+    "text": "As you work late tonight, you hope it brings happiness.",
+    "score": 8,
+    "why": "Feels oddly personal and calls out my current behavior."
+   },
+   {
+    "type": "question",
+    "text": "Why do you work late when seeking true happiness?",
+    "score": 6,
+    "why": "Decent question, but a bit awkwardly phrased."
+   },
+   {
+    "type": "mistake",
+    "text": "You think working late brings you true happiness.",
+    "score": 2,
+    "why": "Accusatory and inaccurate, easy to swipe past."
+   },
+   {
+    "type": "surprise",
+    "text": "In 2015, research showed why you need true happiness.",
+    "score": 1,
+    "why": "Boring academic opening, instant swipe."
+   },
+   {
+    "type": "payoff",
+    "text": "Your human connection, not late work, brings true happiness.",
+    "score": 2,
+    "why": "Gives away the whole point immediately."
+   }
+  ],
+  "note": "",
+  "picked": "As you work late tonight, you hope it brings happiness.",
+  "score": 8,
+  "written_score": 3
+ },
+ "source_check": "verified"
+}

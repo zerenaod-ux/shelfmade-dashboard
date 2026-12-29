@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261229-f673d",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How a Plastic Toy Changed Behavior 🥊",
+ "hook": "Your showing anger is actually teaching other people how to act.",
+ "thumbnail_headline": "ANGRY BEHAVIOR COPIED",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Your showing anger is actually teaching other people how to act. Aggression is actually learned by watching others. Children copied about 38 aggressive acts after seeing an adult punch an inflatable doll. Albert Bandura measured this pattern at Stanford University in 1961. The result? Watching violence created brand new violent actions. That's it. Other trials in 1963 showed the exact same habit with recorded video. So why do we assume harsh actions go unnoticed? They teach direct behavior. Next time you feel frustrated, remember that showing anger is setting an example."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Children exposed to aggressive adult models reproduced about 38 aggressive acts toward a Bobo doll compared to near zero in non-aggressive groups.",
+   "who": "Albert Bandura",
+   "year": "1961",
+   "place": "Stanford University",
+   "paper": "Transmission of aggression through imitation of aggressive models"
+  },
+  {
+   "claim": "Children exposed to film-mediated aggressive models exhibited similar violent play behaviors in subsequent tests.",
+   "who": "Albert Bandura",
+   "year": "1963",
+   "place": "Stanford University",
+   "paper": "Imitation of film-mediated aggressive models"
+  }
+ ],
+ "send_line": "Send this to a parent who thinks kids do not notice everything.",
+ "source_url": "",
+ "theme": "experiment: the Bobo doll and copied behaviour (Albert Bandura, 1961)",
+ "exp": "",
+ "lane": "experiment",
+ "opening": "payoff",
+ "opening_lab": {
+  "written": "You believe showing anger is a safe way to let out stress.",
+  "type": "payoff",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe showing anger is a safe way to let out stress.",
+    "score": 7,
+    "why": "Directly challenges a common psychological myth, making the viewer curious about why their"
+   },
+   {
+    "type": "moment",
+    "text": "You are showing anger right now to let out your stress.",
+    "score": 2,
+    "why": "An accusatory and likely incorrect assumption about the viewer's current state; feels like"
+   },
+   {
+    "type": "question",
+    "text": "Why do you choose showing anger when you feel stress?",
+    "score": 3,
+    "why": "The phrasing is clunky and feels like a lecture from a counselor rather than an engaging h"
+   },
+   {
+    "type": "mistake",
+    "text": "You believe showing anger only affects your own stress.",
+    "score": 5,
+    "why": "Reasonable hook that hints at social consequences, but lacks the immediate punch of a more"
+   },
+   {
+    "type": "surprise",
+    "text": "38 aggressive acts happen when you are showing anger to others.",
+    "score": 4,
+    "why": "The specific number 38 is interesting, but the sentence structure is awkward and slows dow"
+   },
+   {
+    "type": "payoff",
+    "text": "Your showing anger is actually teaching other people how to act.",
+    "score": 9,
+    "why": "High stakes and immediate relevance. It hints at a hidden consequence of behavior that the"
+   }
+  ],
+  "note": "",
+  "picked": "Your showing anger is actually teaching other people how to act.",
+  "score": 9,
+  "written_score": 7
+ },
+ "source_check": "verified"
+}

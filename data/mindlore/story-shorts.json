@@ -1782,6 +1782,49 @@
    "date": "2026-12-28",
    "series": false,
    "series_name": ""
+  },
+  {
+   "id": "st-261229-2878f",
+   "title": "Why You Can Read Scrambled Words \ud83d\udd00",
+   "theme": "viewer test: jumbled",
+   "part": 1,
+   "exp": "",
+   "lane": "viewer_test",
+   "opening": "viewer_test",
+   "vtest": "jumbled",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "st-261229-ed308",
+   "title": "Why Solitude Outlasts Success \ud83c\udf33",
+   "theme": "history: the study that followed men for 80 years (Harvard Study of Adult Development, 1938)",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "",
+   "lane": "history",
+   "opening": "moment",
+   "opening_changed": true,
+   "date": "2026-12-29",
+   "series": false,
+   "series_name": ""
+  },
+  {
+   "id": "st-261229-f673d",
+   "title": "How a Plastic Toy Changed Behavior \ud83e\udd4a",
+   "theme": "experiment: the Bobo doll and copied behaviour (Albert Bandura, 1961)",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "",
+   "lane": "experiment",
+   "opening": "payoff",
+   "opening_changed": true,
+   "date": "2026-12-29",
+   "series": false,
+   "series_name": ""
   }
  ]
 }
