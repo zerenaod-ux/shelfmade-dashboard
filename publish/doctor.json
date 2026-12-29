@@ -13,14 +13,10 @@
   "doodles-cpu-probe": 2,
   "ht3d-film-cpu fountain_pen": 2,
   "tokencheck": 1,
-  "publisher-mindlore": 1
+  "publisher-mindlore": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-20 12:49Z",
-   "msg": "sys-doodles-status: no safe automatic fix found"
-  },
   {
    "t": "12-20 12:49Z",
    "msg": "ht3d-film-cpu: no safe automatic fix found"
@@ -256,9 +252,13 @@
   {
    "t": "12-29 11:19Z",
    "msg": "publisher-mindlore: hand-started run failed; reported, no code change"
+  },
+  {
+   "t": "12-29 14:19Z",
+   "msg": "publisher-mindlore: hand-started run failed; reported, no code change"
   }
  ],
- "at": "2026-12-29T11:19:33Z",
+ "at": "2026-12-29T14:19:14Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
