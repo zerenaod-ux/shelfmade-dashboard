@@ -1,0 +1,23 @@
+{
+ "topic": "fountain_pen",
+ "made": "tools/ht3d_repair.py, look job run 52457676940",
+ "materials": {},
+ "why": [
+  "DEAD SURFACE desk (object desk): its top lies in the plane of the studio floor, and the two fill 22% of the pixels (measured luma 19 at -2.50 stops). Two faces in one plane render black. Floor lowered to z=-0.0130; the exposure starts again from 0."
+ ],
+ "floor_z": -0.013,
+ "before": {
+  "brightness": 143.2,
+  "saturation": 11.1,
+  "broken": [
+   "colour"
+  ],
+  "exposure": -2.5
+ },
+ "after": {
+  "brightness": 143.4,
+  "saturation": 12.2,
+  "exposure": -2.69
+ },
+ "rounds": 1
+}
