@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T23:26:59Z",
+ "at": "2026-12-29T00:55:02Z",
  "items": [
   {
    "system": "Doodles",
@@ -66,6 +66,14 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-28T23:03:12Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: tokencheck",
+   "title": "Repair",
+   "card": 833,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-29T00:34:11Z"
   }
  ],
  "auto_waiting": {},
