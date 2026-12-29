@@ -1,0 +1,248 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "Leo and Mia stand behind a bakery counter in front of a festive shop window. Leo wears a mustard-yellow hoodie and jeans, holding a white frosting piping bag. Mia wears a lavender dress. A single gingerbread man sits on a silver tray between them. The mood is warm and cozy with holiday lights. Leo (left: a young adult man in his twenties, curly dark hair, wearing mustard-yellow hoodie and jeans) and Mia (right: a young adult woman in her twenties, short dark bob, wearing lavender dress), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 500,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo grins confidently; Mia raises one skeptical eyebrow and crosses her arms. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo points proudly at the blank gingerbread man; Mia leans back slightly. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo leans over the tray, nozzle hovering over the cookie; Mia squints to see. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo closes one eye in deep concentration; his hands are steady on the bag. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "A huge, messy pile of frosting is on the cookie's head; Leo looks surprised. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo shrugs with one hand; the frosting mountain sits on the cookie. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo aims the nozzle at the cookie's face; the head mountain remains. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo\u2019s hands are strained; his face is tense with effort. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "The cookie has a jagged frosting beard; Leo looks shocked. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo grips the bag tightly; the frosting mountain and beard remain. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo\u2019s face is red; he is squeezing the center of the bag hard. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "The silver nozzle lies on the tray; the bag end is wide open. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Thick white frosting splatters are visible on Leo's chest; the nozzle is on the tray. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "A large dollop is on Leo\u2019s chin; his hoodie is still splattered. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Mia holds the bag; Leo has frosting on his chin and hoodie. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia brushes her lavender skirt; Leo remains covered in frosting splatters. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia pipes a neat bow on the cookie; Leo watches, still messy. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Leo looks down at his messy hoodie; the dollop is still on his chin. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo looks at Mia with a sheepish grin; his face is still messy. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo looks at the tray; frosting is on his hoodie and chin. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo has frosting on his finger; his chin and hoodie are still messy. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  },
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Leo licks his finger, grinning; Mia laughs behind her hand. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 53,
+   "seeds": 1
+  },
+  {
+   "name": "a23",
+   "kind": "variant",
+   "prompt": "Leo gives a proud thumbs up; his chin and hoodie are covered in frosting. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing lavender dress. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 54,
+   "seeds": 1
+  }
+ ]
+}
