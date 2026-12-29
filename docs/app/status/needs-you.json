@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T08:57:08Z",
+ "at": "2026-12-29T11:39:46Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -31,14 +31,6 @@
   },
   {
    "system": "Platform",
-   "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu roller_blind",
-   "title": "Repair",
-   "card": 779,
-   "repo": "shelfmade-dashboard",
-   "since": "2026-12-24T17:57:39Z"
-  },
-  {
-   "system": "Platform",
    "what": "A job keeps failing and the automatic repair could not fix it: ht3d-film-cpu fountain_pen",
    "title": "Repair",
    "card": 826,
@@ -64,10 +56,16 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2026-12-29T07:44:03Z"
+  },
+  {
+   "system": "How It Ticks",
+   "what": "Watch and decide: approve or skip",
+   "title": "Why a Roller Blind Stops Where You Let Go ⚙️",
+   "card": 197,
+   "repo": "content-engine",
+   "since": "2026-12-29T10:13:36Z"
   }
  ],
- "auto_waiting": {
-  "Doodles": 1
- },
+ "auto_waiting": {},
  "could_not_read": []
 }
