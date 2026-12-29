@@ -534,6 +534,7 @@ nav button.on{color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var
 nav button.on svg{stroke:var(--acc2);transform:translateY(-1px)}
 nav .cnt{top:3px;right:calc(50% - 26px);min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;background:#ffb44a;color:#231803;font:800 11.5px var(--head);box-shadow:0 0 0 2px #0b1120}
 nav .cnt[hidden]{display:none}
+@media(max-width:374px){nav button{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){section.tab.on,.rg-seg{animation:none!important}}
 
 </style>
@@ -604,6 +605,9 @@ nav .cnt[hidden]{display:none}
     <div id="sc-body"><div class="skel"></div><div class="skel"></div></div>
   </section>
 
+  <!-- WORKOUT (2026-12-29): today's gym plan with a picture of each move. All in workout.js -->
+  <section class="tab" id="t-workout"></section>
+
   <!-- MORE (was Status): publishing status, checks, jobs, settings -->
   <section class="tab" id="t-health" data-pane-on="overview">
     <div id="st-hero"></div>
@@ -635,6 +639,7 @@ nav .cnt[hidden]{display:none}
   <button type="button" data-tab="review"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M10.25 9.25v5.5l4.5-2.75z"/></svg><span class="nv-l">Review</span><span class="cnt" id="n-wait" hidden>0</span></button>
   <button type="button" data-tab="channels"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span class="nv-l">Channels</span></button>
   <button type="button" data-tab="scanner"><svg viewBox="0 0 24 24"><path d="M3 13h3.5l2.25-6 4 11 2.5-7 1.5 2H21"/></svg><span class="nv-l">Scanner</span></button>
+  <button type="button" data-tab="workout"><svg viewBox="0 0 24 24"><path d="M7 6.5v11M4 9v6M17 6.5v11M20 9v6M7 12h10"/></svg><span class="nv-l">Workout</span></button>
   <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="nv-l">More</span></button>
 </nav>
 
@@ -660,6 +665,7 @@ nav .cnt[hidden]{display:none}
 
 <script src="playback.js?v=20261117"></script>
 <script src="trades.js?v=20261222d"></script>
+<script src="workout.js?v=20261229"></script>
 <script src="publishing.js?v=20261118-stages"></script>
 <script>
 (function(){
@@ -714,8 +720,8 @@ function stripKind(t){return t.replace(/^Review\s*/i,'').replace(/^(DOODLES FULL
 function setTab(name){
   document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+name)});
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name)});
-  var titles={home:'Home',review:'Review',health:'More',channels:'Channels',scanner:'Scanner'};$('ttl').textContent=titles[name];
-  $('sub').textContent={home:hello(),review:'Watch, then approve or skip',channels:'Tap a channel to open it',scanner:'Runs on the Mac',health:'Status and settings'}[name]||'';
+  var titles={home:'Home',review:'Review',health:'More',channels:'Channels',scanner:'Scanner',workout:'Workout'};$('ttl').textContent=titles[name];
+  $('sub').textContent={home:hello(),review:'Watch, then approve or skip',channels:'Tap a channel to open it',scanner:'Runs on the Mac',workout:'Open it and follow along',health:'Status and settings'}[name]||'';
   if(typeof applySys==='function')applySys();   // round 2: a channel's colour world shows only inside Channels
   window.scrollTo(0,0);
   if(name==='home'&&cache.home)loadDay();   // coming back to Home: fresh alerts and trades
@@ -1754,6 +1760,7 @@ function loadTab(name){
   else if(name==='health')loadHealth();
   else if(name==='channels')loadChannels();
   else if(name==='scanner')loadScanner();
+  else if(name==='workout')Workout.render($('t-workout'));
 }
 // 2026-12-14 owner: pull down to refresh (any tab). Drag down from the top of the page past the line and let go.
 (function(){var y0=null,dy=0,tip=document.createElement('div');
@@ -2183,7 +2190,7 @@ function renderTrades(host){
 
 /* ---------- Start ---------- */
 $('sub').textContent=hello();
-var start=(location.hash||'#home').slice(1);if(start==='more'||start==='status')start='health';if(['home','review','health','channels','scanner'].indexOf(start)<0)start='home';
+var start=(location.hash||'#home').slice(1);if(start==='more'||start==='status')start='health';if(['home','review','health','channels','scanner','workout'].indexOf(start)<0)start='home';
 setTab(start);
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   var hadController=!!navigator.serviceWorker.controller;
