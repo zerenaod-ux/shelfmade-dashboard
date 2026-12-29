@@ -1,16 +1,16 @@
 {
- "at": "2026-12-28T23:51:16+00:00",
+ "at": "2026-12-29T20:48:40+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 0 h ago"
+   "text": "updated 6 h ago"
   },
   {
    "name": "Doodles daily run",
    "ok": true,
-   "text": "last: success 2026-12-28T19:02"
+   "text": "last: success 2026-12-29T16:33"
   },
   {
    "name": "Best-of-3 judge",
@@ -20,7 +20,7 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 5 h ago"
+   "text": "ok=True, checked 4 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -30,12 +30,12 @@
   {
    "name": "Free-tier room",
    "ok": false,
-   "text": "running out: Cloudinary (ShelfMade+MindLore) 88.04%"
+   "text": "running out: Cloudinary (ShelfMade+MindLore) 82.64%"
   },
   {
    "name": "GitLab backup",
    "ok": true,
-   "text": "last: success 2026-12-28T13:42"
+   "text": "last: success 2026-12-29T13:05"
   },
   {
    "name": "Safety guard",
@@ -65,7 +65,7 @@
   {
    "name": "Retitle campaign",
    "ok": true,
-   "text": "last: success 2026-12-28"
+   "text": "last: success 2026-12-29"
   },
   {
    "name": "Access check (logins)",
@@ -80,7 +80,7 @@
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 4 h ago"
+   "text": "newest public video 1 h ago"
   },
   {
    "name": "Posting: mindlore",
@@ -90,7 +90,7 @@
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 4 h ago"
+   "text": "newest public video 1 h ago"
   },
   {
    "name": "Service probes",
@@ -100,7 +100,7 @@
   {
    "name": "Doodles GPU budget",
    "ok": false,
-   "text": "28.8 h used in 7 days, stories/day cap 2"
+   "text": "34.9 h used in 7 days, stories/day cap 2"
   },
   {
    "name": "No module shadowing",
