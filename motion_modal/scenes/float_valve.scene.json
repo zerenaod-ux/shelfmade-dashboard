@@ -1,0 +1,62 @@
+{
+ "note": "2026-12-30. Why a toilet tank stops filling itself: a cutaway tank (back board, two side walls), water that sinks and climbs, a fill pipe with a cap, a float ball on a long arm. Metres, z up, camera's home side is -y. The water box sinks under the table top to show a low level. Language: docstring of ht3d_parts.py. Check before any render: python3 tools/ht3d_dry_run.py float_valve",
+ "studio": {"floor": [0.46, 0.20, 0.30], "back": [0.08, 0.34, 0.30], "size": 0.5, "power": 1.1},
+ "materials": {
+  "water": {"kind": "plastic", "col": [0.10, 0.45, 0.95]},
+  "stream": {"kind": "glow", "col": [0.25, 0.65, 1.0], "emit": 3.0},
+  "board": {"kind": "plastic", "col": [0.95, 0.80, 0.25]},
+  "white": {"kind": "plastic", "col": [0.93, 0.92, 0.88]},
+  "red": {"kind": "plastic", "col": [0.88, 0.14, 0.10]},
+  "orange": {"kind": "plastic", "col": [1.0, 0.45, 0.05]},
+  "brass": {"kind": "brushed", "col": [0.95, 0.70, 0.25]}
+ },
+ "groups": [
+  {"name": "float_lever", "at": [-0.040, 0, 0.1015]}
+ ],
+ "parts": [
+  {"name": "tank_back", "kind": "box", "at": [0.007, 0.0375, 0.060], "size": [0.174, 0.004, 0.120], "mat": "board"},
+  {"name": "wall_left", "kind": "box", "at": [-0.078, 0, 0.060], "size": [0.004, 0.070, 0.120], "mat": "white"},
+  {"name": "wall_right", "kind": "box", "at": [0.092, 0, 0.060], "size": [0.004, 0.070, 0.120], "mat": "white"},
+  {"name": "tank_water", "kind": "box", "at": [0.007, 0, 0.030], "size": [0.164, 0.060, 0.060], "mat": "water"},
+  {"name": "fill_pipe", "kind": "cyl", "at": [-0.050, 0, 0.045], "r": 0.006, "len": 0.090, "axis": "z", "mat": "white", "touches": ["tank_water"]},
+  {"name": "pipe_cap", "kind": "box", "at": [-0.050, 0, 0.0945], "size": [0.020, 0.020, 0.008], "mat": "red"},
+  {"name": "water_in", "kind": "tube", "pts": [[-0.050, -0.013, 0.090], [-0.050, -0.013, 0.012]], "r": 0.0025, "mat": "stream", "touches": ["tank_water"]},
+  {"name": "float_arm", "kind": "box", "at": [0.012, 0, 0.1015], "size": [0.100, 0.006, 0.005], "mat": "brass", "in": "float_lever"},
+  {"name": "float_ball", "kind": "ball", "at": [0.052, 0, 0.0785], "r": 0.020, "mat": "orange", "in": "float_lever", "touches": ["tank_water"]}
+ ],
+ "order": ["tank", "fail_flood", "valve", "fail_hold", "float", "flush", "refill", "shut", "loop"],
+ "beats": {
+  "tank": {"view": "whole", "about": [],
+   "moves": [{"what": "tank_water", "do": "slide", "by": [0, 0, -0.030], "from": 0.0, "to": 0.02, "stay": true, "until": "fail_flood"},
+             {"what": "fill_pipe", "do": "shake", "axis": "y", "deg": 1.5, "at": 0.55, "dur": 0.5}]},
+  "fail_flood": {"view": "close", "about": ["fill_pipe", "tank_water"],
+   "moves": [{"what": "water_in", "do": "flash", "from": 0.05, "to": 0.95},
+             {"what": "tank_water", "do": "slide", "by": [0, 0, 0.012], "from": 0.3, "to": 0.8},
+             {"what": "tank_water", "do": "shake", "axis": "y", "deg": 1.0, "at": 0.7, "dur": 0.6}]},
+  "valve": {"view": "close", "about": ["pipe_cap"],
+   "moves": [{"what": "pipe_cap", "do": "appear", "at": 0.12},
+             {"what": "pipe_cap", "do": "slide", "by": [0, 0, 0.008], "from": 0.13, "to": 0.14, "stay": true, "until": "valve"},
+             {"what": "pipe_cap", "do": "shake", "axis": "y", "deg": 3, "at": 0.55, "dur": 0.5}]},
+  "fail_hold": {"view": "close", "about": ["pipe_cap"],
+   "moves": [{"what": "pipe_cap", "do": "slide", "by": [0, 0, 0.007], "from": 0.15, "to": 0.4},
+             {"what": "water_in", "do": "flash", "from": 0.2, "to": 0.8}]},
+  "float": {"view": "close", "about": ["float_lever"],
+   "moves": [{"what": "float_lever", "do": "appear", "at": 0.12},
+             {"what": "float_ball", "do": "shake", "axis": "y", "deg": 5, "at": 0.4, "dur": 0.8}]},
+  "flush": {"view": "whole", "about": [],
+   "moves": [{"what": "tank_water", "do": "slide", "by": [0, 0, -0.030], "from": 0.12, "to": 0.5, "stay": true},
+             {"what": "float_lever", "do": "swing", "axis": "y", "deg": 14, "from": 0.14, "to": 0.52, "stay": true},
+             {"what": "water_in", "do": "flash", "from": 0.55, "to": 1.0}]},
+  "refill": {"view": "whole", "about": [],
+   "moves": [{"what": "water_in", "do": "flash", "from": 0.0, "to": 0.9},
+             {"what": "tank_water", "do": "slide", "by": [0, 0, 0.030], "from": 0.1, "to": 0.9, "stay": true},
+             {"what": "float_lever", "do": "swing", "axis": "y", "deg": -14, "from": 0.12, "to": 0.92, "stay": true}]},
+  "shut": {"view": "close", "about": ["float_arm", "pipe_cap"],
+   "moves": [{"what": "pipe_cap", "do": "shake", "axis": "y", "deg": 2, "at": 0.5, "dur": 0.5},
+             {"what": "float_lever", "do": "swing", "axis": "y", "deg": 3, "from": 0.15, "to": 0.4}]},
+  "loop": {"view": "whole", "about": [],
+   "moves": [{"what": "tank_water", "do": "slide", "by": [0, 0, -0.012], "from": 0.1, "to": 0.4},
+             {"what": "float_lever", "do": "swing", "axis": "y", "deg": 6, "from": 0.12, "to": 0.42},
+             {"what": "water_in", "do": "flash", "from": 0.4, "to": 0.8}]}
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "topic": "float_valve",
+  "title": "Why a Toilet Tank Stops Filling Itself",
+  "style": "build",
+  "beats": [
+    {"action": "tank", "say": "A toilet tank fills itself and stops at the same line every time. Start with a tank and a water pipe."},
+    {"action": "fail_flood", "say": "Open the pipe, and water pours in. It never stops, so the tank floods over."},
+    {"action": "valve", "say": "So you put a cap on top of the pipe. Press the cap down, and the water stops."},
+    {"action": "fail_hold", "say": "But let go, and the water lifts the cap again."},
+    {"action": "float", "say": "So you add a hollow ball on a long arm. It floats like a beach ball in a pool. It's called a float valve."},
+    {"action": "flush", "say": "Flush, and the water drops. The ball drops with it, the arm lets go, and the pipe opens."},
+    {"action": "refill", "say": "Water pours in and the level climbs. The ball rides up, and the arm comes down on the cap."},
+    {"action": "shut", "say": "The arm is long, so a light ball presses hard, like a long wrench on a tight nut."},
+    {"action": "loop", "say": "So the water turns off its own tap. The full line is simply where the ball sits."}
+  ],
+  "keywords": [{"beat": "float", "word": "float valve"}],
+  "description": "A toilet tank's fill valve is a float valve. A hollow float rides on the water at the end of a lever arm. When the tank empties, the float drops and the arm releases the valve, so mains water flows in. As the level rises the float lifts the arm, which presses the valve shut; the long arm gives a light float enough force to hold back mains pressure. Modern tanks often use a float cup sliding on the fill valve instead of a ball on an arm, but the idea is the same.",
+  "ending_type": "payoff_image",
+  "visual_idea": "top_down",
+  "note_2026_12_30": "Written by Claude (owner's word Dec 27 6:49 PM CT: Claude writes the scripts). Third film made from ready parts (motion_modal/scenes/float_valve.scene.json). Opens by saying the surprising thing, no question word. Title 7 words, starts with Why (the booking rule)."
+}
