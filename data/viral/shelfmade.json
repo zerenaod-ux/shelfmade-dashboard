@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "High breakout hits use ultra-short (<15s) single-quote clips with provocative commentary on human relationships.",
-  "Mid-length (60-150s) structured listicles focusing on self-defense, boundaries, and personal privacy drive high view counts.",
-  "Direct address titles featuring 'You' combined with strict life rules trigger strong viewer engagement.",
-  "Attributing philosophical concepts to modern recognizable names or specific classic authors boosts click-through.",
-  "Themes framing silence and restraint as strength resonate heavily with target audiences."
+  "Directly addressing the viewer's personal life stage, boundaries, or self-respect to drive high emotional resonance.",
+  "Using numbered lists of psychological rules or life lessons derived from classic wisdom.",
+  "Short, punchy video formats under 30 seconds combined with intense philosophical quotes that trigger debate.",
+  "Centering titles around universal fears or desires like aging, toxic relationships, and inner peace.",
+  "Blending classic literature themes with modern actionable advice without making false medical promises."
  ],
  "title_formulas": [
-  "[Number] Rules From [Classic Author] That Will Protect Your [Valuable Asset]",
-  "Never Let Anyone [Action] In Your [Location/Life]",
-  "The [Classic Book Title] Quote That Changes How You Handle [Negative Emotion]"
+  "[Number] Rules Every Wise Person Learns About [Topic] #shorts",
+  "The [Number] Hard Truths About [Topic] You Need To Hear",
+  "Never Let Anyone [Action] #stoicism #boundaries #lifelessons"
  ],
  "opening_3s": [
-  "A direct statement warning about protecting your inner peace or home boundaries.",
-  "A sharp, contrasting claim about why staying silent shows more power than arguing.",
-  "Displaying a single numbered rule on screen while stating a harsh truth about human nature."
+  "A shocking philosophical quote displayed in bold text with a stark warning.",
+  "Direct address pointing out a common, exhausting mistake people make regarding boundaries.",
+  "A profound statement about aging and regret that forces immediate reflection."
  ],
  "comment_themes": [
-  "Viewers sharing personal painful experiences after failing to set boundaries earlier in life.",
-  "Requests for viewers to list or clarify missing rules mentioned in the video.",
-  "Audiences connecting public-domain philosophical concepts to their personal religious faith or upbringing.",
-  "Debating whether specific character traits apply equally across genders and relationships."
+  "Deep personal validation and sharing of lived experiences relating to the advice",
+  "Gratitude for spiritual or emotional comfort provided by the message",
+  "Debating the nuances of specific life rules or asking for the missing fourth rule",
+  "Reflecting on past mistakes with a sense of hard-won wisdom and peace"
  ],
  "avoid": [
-  "Quoting modern non-public-domain authors or unverified medical/financial advice.",
-  "Vague summaries that fail to deliver a clear, actionable list of takeaways.",
-  "Creating videos without text overlays for core takeaways, leaving viewers confused about missing points."
+  "Fake medical, health, or financial promises tied to specific ages",
+  "Direct quotes from copyrighted books or modern creator compilations",
+  "Overly generic or clickbait titles lacking a clear emotional anchor"
  ],
  "try_next": [
-  "A 60-second breakdown of Seneca's rules on protecting your personal time, framed around setting boundaries with acquaintances.",
-  "A 12-second dramatic visual featuring a single brutal Marcus Aurelius quote on handling insult with complete silence.",
-  "A 90-second listicle covering 4 lessons from Epictetus on what to keep secret from your peers to maintain inner stability."
+  "Create a 45-second short featuring Marcus Aurelius on handling public disrespect and protecting your inner sanctuary.",
+  "Build a list-based video using public-domain insights from Epictetus focusing on mental resilience at work.",
+  "Adapt a lesser-known passage from a classic 19th-century novel into a rapid-fire list of rules for solitude."
  ],
- "updated": "2026-12-23",
+ "updated": "2026-12-30",
  "n_hits": 30,
  "shares": {
-  "question title": 10,
+  "question title": 7,
   "speaks to \"you\"": 40,
-  "number in title": 40,
+  "number in title": 33,
   "has emoji": 13,
-  "ALL-CAPS word": 10,
-  "title <= 6 words": 10,
-  "video <= 30s": 37,
-  "video 30-60s": 10,
-  "video > 60s": 53
+  "ALL-CAPS word": 3,
+  "title <= 6 words": 13,
+  "video <= 30s": 47,
+  "video 30-60s": 7,
+  "video > 60s": 47
  },
- "median_hit_views": 209290
+ "median_hit_views": 253044
 }

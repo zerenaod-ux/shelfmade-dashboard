@@ -1,49 +1,49 @@
 {
  "patterns": [
-  "Mind-Bending Sensory Illusions: Demonstrations showing how easily perception can be tricked by external cues.",
-  "Tactile & Physical Analogies: Explaining complex mental processes using relatable, physical everyday metaphors.",
-  "Bite-Sized Actionable Neuroscience: Short, visual breakdowns of everyday brain functions like learning or sleep.",
-  "Extreme Intellectual Anomalies: Stories of unique cognitive conditions or historical psychological phenomena grounded in science.",
-  "Personified Mental Processes: Rendering psychological components or organs as relatable characters navigating decisions."
+  "The 'Biological Metaphor' hook: Using physical objects to explain abstract neurological processes like caffeine or learning.",
+  "Personification of the mind: Giving the brain human traits, likes, or dislikes to make scientific concepts feel relatable and 'cute'.",
+  "Physical Sensation Reveal: Describing the unexpected texture, weight, or physical vulnerability of the brain to trigger a visceral reaction.",
+  "The 'Second-Person Secret': Addressing the viewer directly to explain a common habit they didn't realize was a specific psychological mechanism.",
+  "The 45-second 'Aha!' loop: Establishing a mystery about a mental state and resolving it with a classic psychological principle just before the loop."
  ],
  "title_formulas": [
-  "How Your Brain Deals With [Common Everyday Experience] [Emoji]",
-  "The [Classic Psychological Effect] That Tricks Your Mind [Emoji]",
-  "What Happens In Your Mind When You [Specific Action] [Emoji]"
+  "What [Classic Concept] Actually Does To Your [Mental State] \ud83e\udde0",
+  "The [Author's Name] Method For [Common Problem] \ud83d\udcd6",
+  "Why Your Brain [Action/Feeling] Like [Metaphor] \ud83d\udca1"
  ],
  "opening_3s": [
-  "A striking visual side-by-side comparison of a common perception vs. the underlying psychological reality.",
-  "A direct physical demonstration of an optical or sensory trick that immediately engages the viewer's own senses.",
-  "An immediate relatable question paired with a fast-paced animation illustrating a specific mental state."
+  "A visual demonstration of a classic 19th-century sensory illusion.",
+  "A physical object representing a mental block being dramatically moved.",
+  "A direct question asking the viewer to recall a specific, universal sensation."
  ],
  "comment_themes": [
-  "Viewers love clear, simple physical metaphors for abstract psychological concepts.",
-  "Audience responds strongly to self-referential humor about their own learning processes.",
-  "High engagement around lighthearted, charming visual animations explaining complex ideas.",
-  "Appreciation for scientific summaries that add context to classic psychological principles."
+  "Requests for simple metaphors to explain complex physiological reactions.",
+  "Fascination with the physical properties of the mind (fat, water, texture).",
+  "Positive reactions to personified organs that make science feel less intimidating.",
+  "Viewers sharing personal anecdotes that validate the psychological theory presented."
  ],
  "avoid": [
-  "Shock-bait narratives highlighting graphic physical trauma or medical gore.",
-  "Unverified medical claims, diagnostic promises, or absolute self-help guarantees.",
-  "Sensationalized headlines claiming dark manipulation tricks or instant mind control."
+  "Graphic depictions of surgical procedures or medical trauma.",
+  "Promises of 'curing' mental health conditions through simple tricks.",
+  "Shock-bait headlines regarding brain injuries or miracle recoveries."
  ],
  "try_next": [
-  "A 40-second breakdown of Pavlovian conditioning using an animated daily habit metaphor.",
-  "A 30-second visualization of the selective attention effect based on classic early 1900s perception experiments.",
-  "A 45-second explanation of memory consolidation during sleep using the analogy of an archivist organizing paper files."
+  "Visualizing William James' 'Stream of Consciousness' using actual water metaphors to explain focus.",
+  "Using Pavlov's classic conditioning to explain why we check our phone notifications.",
+  "A Short on the Ebbinghaus Forgetting Curve using a disappearing ink visual to explain memory decay."
  ],
- "updated": "2026-12-23",
+ "updated": "2026-12-30",
  "n_hits": 30,
  "shares": {
-  "question title": 33,
-  "speaks to \"you\"": 50,
+  "question title": 30,
+  "speaks to \"you\"": 47,
   "number in title": 20,
-  "has emoji": 63,
+  "has emoji": 67,
   "ALL-CAPS word": 7,
   "title <= 6 words": 17,
   "video <= 30s": 23,
-  "video 30-60s": 57,
-  "video > 60s": 20
+  "video 30-60s": 53,
+  "video > 60s": 23
  },
- "median_hit_views": 10003510
+ "median_hit_views": 10140857
 }
