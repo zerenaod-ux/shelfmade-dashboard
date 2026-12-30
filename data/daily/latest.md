@@ -6,13 +6,13 @@ Real data only (YouTube API and Buffer). n/a = the platform does not give that n
 |---|---|---|---|---|---|---|---|
 | doodles | instagram | 2,344 (0) | 8 (0) | 0 (0) | n/a | 23 | 2026-12-29 |
 | doodles | tiktok | 1,275 (0) | 4 (0) | 0 (0) | n/a | 23 | 2026-12-29 |
-| doodles | youtube | 1,679 (0) | 56 (0) | 91 (0) | 3 (0) | 126 | 2026-12-29 |
+| doodles | youtube | 1,678 (-1) | 56 (0) | 90 (-1) | 3 (0) | 126 | 2026-12-30 |
 | howitticks | instagram | 644 (+133) | 1 (-1) | n/a | n/a | 59 | 2026-12-30 |
 | howitticks | tiktok | 271 (-105) | 7 (+1) | n/a | n/a | 62 | 2026-12-30 |
 | howitticks | youtube | 28,166 (0) | 411 (0) | 0 (0) | 12 (0) | 59 | 2026-12-30 |
 | mindlore | instagram | 1,490 (0) | 3 (0) | 0 (0) | n/a | 27 | 2026-12-29 |
 | mindlore | tiktok | 1,253 (0) | 15 (0) | 0 (0) | n/a | 26 | 2026-12-29 |
-| mindlore | youtube | 18,174 (0) | 230 (0) | 123 (0) | 18 (0) | 257 | 2026-12-29 |
+| mindlore | youtube | 18,172 (-2) | 233 (+3) | 128 (+5) | 18 (0) | 261 | 2026-12-30 |
 | shelfmade | instagram | 644 (0) | 1 (0) | 1 (0) | n/a | 26 | 2026-12-29 |
 | shelfmade | tiktok | 1,258 (0) | 5 (0) | 0 (0) | n/a | 25 | 2026-12-29 |
-| shelfmade | youtube | 4,649 (0) | 128 (0) | 137 (0) | 11 (0) | 314 | 2026-12-29 |
+| shelfmade | youtube | 4,692 (+43) | 129 (+1) | 139 (+2) | 11 (0) | 315 | 2026-12-30 |
