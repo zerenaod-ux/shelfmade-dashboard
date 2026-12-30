@@ -1,0 +1,350 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo sits on the ice, resting his chin on the yellow penguin's head while Mia happily drinks her cocoa beside him. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sits on the ice, resting his chin on the yellow penguin's head while Mia happily drinks her cocoa beside him. (Last try was wrong: Leo is not resting his chin on the penguin's head, and Mia is not drinking her cocoa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia narrows her eyes skeptically at Leo while holding her red cocoa cup. Leo keeps his chest puffed with a proud grin, hands locked behind his back. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia narrows her eyes skeptically at Leo while holding her red cocoa cup. Leo keeps his chest puffed with a proud grin, hands locked behind his back. (Last try was wrong: Mia's expression does not show doubt or skepticism; her eyes are wide and she looks pleased rather than narrowing them skeptically.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo winks, keeping both arms firmly glued behind his back. Mia tilts her head, holding her red cocoa cup near her chin. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo winks, keeping both arms firmly glued behind his back. Mia tilts her head, holding her red cocoa cup near her chin. (Last try was wrong: Leo is not winking; both of his eyes are closed.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo stiffens his shoulders with a tight smile, arms hidden. Mia peers down, suspicious of his hidden hands, holding her cocoa. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stiffens his shoulders with a tight smile, arms hidden. Mia peers down, suspicious of his hidden hands, holding her cocoa. (Last try was wrong: Leo's arms are clearly visible instead of being hidden as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo sweats with a nervous grin, hands holding a bright yellow plastic toddler penguin skating aid behind his back. Mia leans past his shoulder. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo sweats with a nervous grin, hands holding a bright yellow plastic toddler penguin skating aid behind his back. Mia leans past his shoulder. (Last try was wrong: extra person's head visible between Leo and Mia; the objects are ducks instead of penguins and are not hidden behind his back.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia drinks from her red cocoa cup, eyes on Leo. Leo maintains his stiff pose with hands behind his back. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia drinks from her red cocoa cup, eyes on Leo. Leo maintains his stiff pose with hands behind his back. (Last try was wrong: Leo is drinking from the red cup instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia points her free finger at Leo while holding her cocoa. Leo grins nervously with a sweat drop on his forehead. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia points her free finger at Leo while holding her cocoa. Leo grins nervously with a sweat drop on his forehead. (Last try was wrong: Leo is pointing at Mia instead of Mia pointing at Leo as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "A bright yellow plastic penguin beak pokes out from behind Leo's hip. Leo panics with wide eyes. Mia looks at the beak. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A bright yellow plastic penguin beak pokes out from behind Leo's hip. Leo panics with wide eyes. Mia looks at the beak. (Last try was wrong: Mia is not looking at the penguin beak as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "A bright yellow plastic penguin beak pokes out from behind Leo's hip. Leo panics with wide eyes. Mia looks at the beak. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A bright yellow plastic penguin beak pokes out from behind Leo's hip. Leo panics with wide eyes. Mia looks at the beak. (Last try was wrong: Mia is not looking at the penguin beak as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a08_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Mia raises one eyebrow high in amusement, holding her cocoa cup. Yellow penguin beak remains visible at Leo's side. Leo grimaces in panic. Props keep their colours: the cup is red, the same cup as before. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia raises one eyebrow high in amusement, holding her cocoa cup. Yellow penguin beak remains visible at Leo's side. Leo grimaces in panic. (Last try was wrong: Mia does not have one eyebrow raised; both are furrowed in a worried or disgusted expression rather than a suspicious or amused one.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Mia raises one eyebrow high in amusement, holding her cocoa cup. Yellow penguin beak remains visible at Leo's side. Leo grimaces in panic. Props keep their colours: the cup is red, the same cup as before. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia raises one eyebrow high in amusement, holding her cocoa cup. Yellow penguin beak remains visible at Leo's side. Leo grimaces in panic. (Last try was wrong: Mia does not have one eyebrow raised; both are furrowed in a worried or disgusted expression rather than a suspicious or amused one.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a08_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo yanks the yellow penguin helper back behind his spine, eyes wide. Mia smirks slightly while holding her red cocoa cup. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo yanks the yellow penguin helper back behind his spine, eyes wide. Mia smirks slightly while holding her red cocoa cup. (Last try was wrong: Leo's eyes are not wide, and he is not yanking the penguin behind his spine; it is just held between them.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Leo yanks the yellow penguin helper back behind his spine, eyes wide. Mia smirks slightly while holding her red cocoa cup. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo yanks the yellow penguin helper back behind his spine, eyes wide. Mia smirks slightly while holding her red cocoa cup. (Last try was wrong: Leo's eyes are not wide, and he is not yanking the penguin behind his spine; it is just held between them.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a08_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo loses his grip, bringing the bright yellow plastic penguin helper frame right in front of his chest. Mia watches wide-eyed. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo loses his grip, bringing the bright yellow plastic penguin helper frame right in front of his chest. Mia watches wide-eyed. (Last try was wrong: Leo is not panicked, Mia is not wide-eyed, and the object is a small duck instead of a penguin helper frame.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo loses his grip, bringing the bright yellow plastic penguin helper frame right in front of his chest. Mia watches wide-eyed. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo loses his grip, bringing the bright yellow plastic penguin helper frame right in front of his chest. Mia watches wide-eyed. (Last try was wrong: Leo is not panicked, Mia is not wide-eyed, and the object is a small duck instead of a penguin helper frame.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a12_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Leo clutches the bright yellow plastic penguin helper with both hands against his stomach. Mia lowers her cocoa, eyes wide. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo clutches the bright yellow plastic penguin helper with both hands against his stomach. Mia lowers her cocoa, eyes wide. (Last try was wrong: The object Leo is holding is a yellow duck or chick, not a yellow penguin as specified in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a14p",
+   "kind": "variant",
+   "prompt": "Leo clutches the bright yellow plastic penguin helper with both hands against his stomach. Mia lowers her cocoa, eyes wide. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo clutches the bright yellow plastic penguin helper with both hands against his stomach. Mia lowers her cocoa, eyes wide. (Last try was wrong: The object Leo is holding is a yellow duck or chick, not a yellow penguin as specified in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 795,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a12_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo is sitting flat on the ice, holding the bright yellow plastic penguin helper in his lap. Mia looks down at him. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is sitting flat on the ice, holding the bright yellow plastic penguin helper in his lap. Mia looks down at him. (Last try was wrong: Leo is holding a yellow duck instead of a yellow penguin helper.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Leo is sitting flat on the ice, holding the bright yellow plastic penguin helper in his lap. Mia looks down at him. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is sitting flat on the ice, holding the bright yellow plastic penguin helper in his lap. Mia looks down at him. (Last try was wrong: Leo is holding a yellow duck instead of a yellow penguin helper.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a12_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo squishes the yellow plastic penguin helper under his arm, squeezing it tight. Mia giggles with her hand over her mouth, holding her cocoa. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo squishes the yellow plastic penguin helper under his arm, squeezing it tight. Mia giggles with her hand over her mouth, holding her cocoa. (Last try was wrong: The object Leo is holding is a yellow duck, not a plastic penguin as specified in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Leo squishes the yellow plastic penguin helper under his arm, squeezing it tight. Mia giggles with her hand over her mouth, holding her cocoa. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo squishes the yellow plastic penguin helper under his arm, squeezing it tight. Mia giggles with her hand over her mouth, holding her cocoa. (Last try was wrong: The object Leo is holding is a yellow duck, not a plastic penguin as specified in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-2076-1798635856/a12_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia smiles warmly down at Leo. Leo sits on the ice with an embarrassed blush, still holding the yellow plastic penguin. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia smiles warmly down at Leo. Leo sits on the ice with an embarrassed blush, still holding the yellow plastic penguin. (Last try was wrong: extra person (the child), wrong prop (duck instead of penguin), and Leo is not the one sitting on the ice with a blush.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia reaches into her cardigan pocket and places a festive red bow onto the yellow penguin's head. Leo looks up in surprise. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches into her cardigan pocket and places a festive red bow onto the yellow penguin's head. Leo looks up in surprise. (Last try was wrong: The bird is a yellow chick rather than a penguin, and Mia's eyes are severely misaligned, looking in different directions.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia smiles warmly, gesturing down at Leo and his bow-adorned yellow plastic penguin. Leo sighs with a tiny smile. Leo keeps wearing striped polo shirt and Mia keeps wearing pink cardigan. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia smiles warmly, gesturing down at Leo and his bow-adorned yellow plastic penguin. Leo sighs with a tiny smile. (Last try was wrong: The object is a yellow duck instead of a penguin, and Mia is holding it instead of Leo.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261230-2076/master_0.png"
+  },
+  {
+   "name": "a20i",
+   "kind": "insert",
+   "prompt": "A yellow squeaky penguin sits on the white ice.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 951,
+   "seeds": 2
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A bright yellow plastic toddler penguin skating aid sits on the white ice.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "A steaming red cup of cocoa sits on a circular wooden table.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A bright yellow plastic penguin sits on a wooden floor.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A yellow plush penguin sits on the wooden floorboards.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a14i",
+   "kind": "insert",
+   "prompt": "A bright yellow plastic penguin helper sits on a wooden table.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 945,
+   "seeds": 2
+  },
+  {
+   "name": "a15i",
+   "kind": "insert",
+   "prompt": "A bright yellow plastic penguin sits flat on a cold sheet of ice.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 946,
+   "seeds": 2
+  },
+  {
+   "name": "a16i",
+   "kind": "insert",
+   "prompt": "A yellow plastic penguin sits on a wooden floor.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 947,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A festive red bow sits on the head of a yellow toy penguin.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A yellow plastic penguin adorned with a small bow sits on a flat wooden surface.",
+   "src": "sb/fix/20261230-2076/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  }
+ ]
+}
