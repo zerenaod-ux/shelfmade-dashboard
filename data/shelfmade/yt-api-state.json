@@ -537,6 +537,19 @@
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
+  },
+  "gh807-youtube": {
+   "video": "2buhDYS7KME",
+   "due": "2027-01-09T03:00:00.000Z",
+   "title": "Montaigne: Even Kings Sit On Their Own Bottoms \ud83e\ude91",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "b001cfde797c01c7",
+    "distance": 26,
+    "note": "frame at 31.9 s"
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3
   }
  },
  "parked": {
