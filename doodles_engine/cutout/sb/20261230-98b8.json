@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "Interior of a car on a snowy winter road trip. Leo in a grey hoodie and baseball cap sits in the driver seat, while Mia in a white puffer jacket and knitted scarf sits in the passenger seat. Frost edges the windshield, showing a snowy pine forest outside. The dashboard and center console sit between them under soft winter morning light. Leo (left: a young adult man in his twenties, curly dark hair, wearing grey hoodie and cap) and Mia (right: a young adult woman in her twenties, short dark bob, wearing white puffer jacket and scarf), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 618,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf rubs her gloved hands together shivering. Leo in grey hoodie and cap looks over at her with concern. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap smirks confidently and pats his chest. Mia in white puffer jacket and scarf watches him curiously. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap pulls out a red mini portable heater. Mia in white puffer jacket and scarf raises her eyebrows. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap plugs the red mini heater into the dashboard outlet. Mia in white puffer jacket and scarf leans closer to look. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap closes his eyes in bliss as warm air blows his cap back. Mia in white puffer jacket and scarf smiles warmly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap points proudly at the glowing red mini heater. Mia in white puffer jacket and scarf holds out her gloved hands to feel it. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap wide-eyes the vibrating red mini heater. Mia in white puffer jacket and scarf flinches back slightly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "The red mini heater on the dashboard tilts violently downward toward the floor mats. Leo in grey hoodie and cap gasps while Mia in white puffer jacket and scarf points down. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap reaches both hands down toward the vibrating red mini heater. Mia in white puffer jacket and scarf winces. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap grips the red mini heater as its speed dial clicks to high. Mia in white puffer jacket and scarf covers her mouth. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap looks down at the white, dusty road salt caked on the car floor mat beneath the red heater. Mia in white puffer jacket and scarf gasps. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "A sudden cloud of white dust blasts upward from the floor. Leo in grey hoodie and cap squints tightly. Mia in white puffer jacket and scarf ducks. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "A thick white cloud fills the car interior. Leo in grey hoodie and cap and Mia in white puffer jacket and scarf are obscured by swirling white salt dust. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "The dust settles. Leo's grey hoodie and cap are completely dusted in white salt. Mia's white puffer jacket and scarf are also covered in white salt powder. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap stands still like a statue, covered head-to-toe in white salt dust, holding the red mini heater. Mia in white puffer jacket and scarf blinks at him. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf uses her thumb to clear salt dust from around her eyes, staring blankly. Leo in salt-dusted grey hoodie looks sheepish. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf reaches into the back seat while covered in salt. Leo in salt-dusted grey hoodie watches quietly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf places a red checkered fleece blanket over Leo's salt-dusted shoulders. Leo in grey hoodie blinks in surprise. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf holds out a steaming yellow thermos mug toward Leo. Leo in grey hoodie wrapped in the blanket smiles softly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia in salt-dusted white puffer jacket and scarf gives Leo a gentle, affectionate grin. Leo in salt-dusted grey hoodie tucked under the blanket grins back. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie wrapped in blanket takes a sip from the yellow mug, leaving a white salt smudge on his nose. Mia in white puffer jacket laughs warmly beside him. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
