@@ -396,6 +396,17 @@
     "distance": 24,
     "note": "frame at 16.0 s"
    }
+  },
+  "gh824-ml-youtube": {
+   "video": "M6bsbZmrOgo",
+   "due": "2027-01-13T03:00:00.000Z",
+   "title": "How Many Friends a Brain Can Hold \ud83d\udc65",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "c5d13beb2a78b0d0",
+    "distance": 18,
+    "note": "frame at 2.8 s"
+   }
   }
  },
  "parked": {
@@ -493,8 +504,8 @@
  "held_repeat": {
   "gh683-ml-youtube": {
    "title": "Why Lunch Triggers Sudden Fatigue \ud83d\ude34",
-   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 19.8 days apart, like 0.60)",
-   "checked": "2026-12-29T02:41Z"
+   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 21.0 days apart, like 0.60)",
+   "checked": "2026-12-30T03:11Z"
   }
  }
 }
