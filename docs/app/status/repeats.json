@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T03:28Z",
+ "at": "2026-12-30T04:56Z",
  "note": "Report only. Title comparison; a pair is something to look at.",
  "systems": [
   {
@@ -13,7 +13,17 @@
    "system": "mindlore",
    "name": "MindLore",
    "checked": 178,
-   "repeats": [],
+   "repeats": [
+    {
+     "id": "gh629",
+     "title": "Why Old Smells Bring Back Childhood 🕯️",
+     "goes_out": "2027-01-12T23:00Z",
+     "like": 0.43,
+     "earlier_id": "gh528",
+     "earlier_title": "Why Old Scents Unlock Deep Memories 🌸",
+     "earlier_at": "2026-12-13T03:00Z"
+    }
+   ],
    "crowds": []
   },
   {
