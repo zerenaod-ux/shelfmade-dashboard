@@ -1,0 +1,170 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie wrapped in blanket takes a sip from the yellow mug, leaving a white salt smudge on his nose. Mia in white puffer jacket laughs warmly beside him. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in grey hoodie wrapped in blanket takes a sip from the yellow mug, leaving a white salt smudge on his nose. Mia in white puffer jacket laughs warmly beside him. (Last try was wrong: Leo is not wrapped in a blanket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie wrapped in blanket takes a sip from the yellow mug, leaving a white salt smudge on his nose. Mia in white puffer jacket laughs warmly beside him. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in grey hoodie wrapped in blanket takes a sip from the yellow mug, leaving a white salt smudge on his nose. Mia in white puffer jacket laughs warmly beside him. (Last try was wrong: Leo is not wrapped in a blanket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-98b8-1798613147/a20_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf rubs her gloved hands together shivering. Leo in grey hoodie and cap looks over at her with concern. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf rubs her gloved hands together shivering. Leo in grey hoodie and cap looks over at her with concern. (Last try was wrong: Leo is wearing a white puffer jacket instead of the specified grey hoodie.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap smirks confidently and pats his chest. Mia in white puffer jacket and scarf watches him curiously. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in grey hoodie and cap smirks confidently and pats his chest. Mia in white puffer jacket and scarf watches him curiously. (Last try was wrong: extra limb (Leo has three hands: one on his chest, one in his lap, and one on the car radio).) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap pulls out a red mini portable heater. Mia in white puffer jacket and scarf raises her eyebrows. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in grey hoodie and cap pulls out a red mini portable heater. Mia in white puffer jacket and scarf raises her eyebrows. (Last try was wrong: extra hand near the gear shift, Mia's eyebrows are not raised.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo in grey hoodie and cap plugs the red mini heater into the dashboard outlet. Mia in white puffer jacket and scarf leans closer to look. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo in grey hoodie and cap plugs the red mini heater into the dashboard outlet. Mia in white puffer jacket and scarf leans closer to look. (Last try was wrong: Mia is holding the red heater instead of Leo, contradicting the narrator line and intended picture description.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf uses her thumb to clear salt dust from around her eyes, staring blankly. Leo in salt-dusted grey hoodie looks sheepish. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf uses her thumb to clear salt dust from around her eyes, staring blankly. Leo in salt-dusted grey hoodie looks sheepish. (Last try was wrong: Leo is wiping his eyes instead of Mia doing it, and the action/prop roles are swapped.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 547,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a16p",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf uses her thumb to clear salt dust from around her eyes, staring blankly. Leo in salt-dusted grey hoodie looks sheepish. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf uses her thumb to clear salt dust from around her eyes, staring blankly. Leo in salt-dusted grey hoodie looks sheepish. (Last try was wrong: Leo is wiping his eyes instead of Mia doing it, and the action/prop roles are swapped.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 797,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-98b8-1798613147/a15_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf reaches into the back seat while covered in salt. Leo in salt-dusted grey hoodie watches quietly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf reaches into the back seat while covered in salt. Leo in salt-dusted grey hoodie watches quietly. (Last try was wrong: Mia is not reaching into the back seat; instead, Leo's hand is extended toward the dashboard/console area.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf reaches into the back seat while covered in salt. Leo in salt-dusted grey hoodie watches quietly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf reaches into the back seat while covered in salt. Leo in salt-dusted grey hoodie watches quietly. (Last try was wrong: Mia is not reaching into the back seat; instead, Leo's hand is extended toward the dashboard/console area.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-98b8-1798613147/a15_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf holds out a steaming yellow thermos mug toward Leo. Leo in grey hoodie wrapped in the blanket smiles softly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf holds out a steaming yellow thermos mug toward Leo. Leo in grey hoodie wrapped in the blanket smiles softly. (Last try was wrong: Leo is holding the thermos instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261230-98b8/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Mia in white puffer jacket and scarf holds out a steaming yellow thermos mug toward Leo. Leo in grey hoodie wrapped in the blanket smiles softly. Leo keeps wearing grey hoodie and cap and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia in white puffer jacket and scarf holds out a steaming yellow thermos mug toward Leo. Leo in grey hoodie wrapped in the blanket smiles softly. (Last try was wrong: Leo is holding the thermos instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261230-98b8-1798613147/a18_0.png"
+  },
+  {
+   "name": "a21i",
+   "kind": "insert",
+   "prompt": "A yellow mug with a rim of white salt sits on a wooden table.",
+   "src": "sb/fix/20261230-98b8/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 952,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A red mini portable heater sits on a wooden table.",
+   "src": "sb/fix/20261230-98b8/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A small red portable heater plugged into a black car dashboard outlet.",
+   "src": "sb/fix/20261230-98b8/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A steaming yellow thermos mug sits on a wooden bench.",
+   "src": "sb/fix/20261230-98b8/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  }
+ ]
+}
