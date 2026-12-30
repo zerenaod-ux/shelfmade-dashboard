@@ -313,12 +313,14 @@ def sunny_world(sc, size=6., power=1.):
         try:
             nt = sc.world.node_tree; bg = nt.nodes['Background']; outn = next(n for n in nt.nodes if n.type == 'OUTPUT_WORLD')
             tex = next(n for n in nt.nodes if n.type == 'TEX_SKY')
-            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.1
-            nt.links.new(tex.outputs['Color'], bg2.inputs['Color'])
+            # 2026-12-30, second step: the brighter sky texture came out pale grey-white at the horizon (look runs 52786242550,
+            # 52787313234), still not blue. The camera now sees one clear sky blue instead of the texture.
+            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.0
+            bg2.inputs['Color'].default_value = (.30, .58, 1., 1.)
             lp = nt.nodes.new('ShaderNodeLightPath'); mix = nt.nodes.new('ShaderNodeMixShader')
             nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs[0]); nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(bg2.outputs[0], mix.inputs[2])
             nt.links.new(mix.outputs[0], outn.inputs['Surface'])
-            print('SKY CHECK camera sees the sky at strength 1.1 (light stays .32)', flush=True)
+            print('SKY CHECK camera sees a clear blue sky (light stays the sky texture at .32)', flush=True)
         except Exception as e: print('SKY CHECK skipped:', str(e)[:120], flush=True)
     FLOOR_Z = float(recolor().get('floor_z') or 0.)
     TABLE = mat('floor', (.70, .40, .16), .45, coat=.3, bump=.2)   # warmer wood: the fountain pen check read saturation 10-11.7 against the line 12

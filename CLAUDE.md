@@ -158,5 +158,5 @@ backdrop, and LOOK v2 (Dec 22) only coloured that backdrop. The Dec 19 views stu
 living everyday moment, the ones under 160 views on a lone object in a studio.
 Now LOOK v3 is the default (`motion_modal/scenes/ht3d_common.py` sunny_world): every studio() call builds blue sky, sun, a light
 wooden table, a lawn and trees, and `ht3d_camplan.BIG_CLOSE` zooms every closer shot 1.35x so the part fills the screen. A new
-scene never builds a plain backdrop room. Since 2026-12-30 the camera sees the sky 3.4x brighter than the light it gives (it came out dark grey
+scene never builds a plain backdrop room. Since 2026-12-30 the camera sees one clear sky blue instead of the dim sky texture (it came out dark grey
 above the lawn in the first films); the render prints `SKY CHECK ...`; `HT3D_SKY_CAM=off` parks it. `HT3D_LOOK=v2` (or a script's `look_v2: true`) gives the Dec 22 look back; nothing deleted.
