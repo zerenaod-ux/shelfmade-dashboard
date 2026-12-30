@@ -1,8 +1,8 @@
 {
- "at": "2026-12-30T15:23Z",
+ "at": "2026-12-30T20:22Z",
  "metric": "YouTube views per video (data/analytics/doodles.json), public, at least 3 days old",
- "videos": 109,
- "channel_median_views": 4,
+ "videos": 110,
+ "channel_median_views": 4.0,
  "families": {
   "home": {
    "videos": 2,
@@ -35,8 +35,8 @@
    "median_watch_percent": 13.0
   },
   "other": {
-   "videos": 67,
-   "median_views": 4,
+   "videos": 68,
+   "median_views": 4.0,
    "score": 4.0,
    "median_watch_percent": 18.9
   },
