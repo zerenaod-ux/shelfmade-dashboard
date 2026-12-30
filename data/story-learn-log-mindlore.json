@@ -4628,6 +4628,70 @@
    "hold": false,
    "run": "52554697802",
    "vtest": ""
+  },
+  {
+   "id": "st-261230-6c9b2",
+   "look": "creative",
+   "title": "How Repeated Faces Win People Over \ud83d\udc64",
+   "theme": "other_people: seeing a face often makes people like it (Robert Zajonc, 1968)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "act5",
+    "finale",
+    "stage",
+    "topic"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "52780228560",
+   "vtest": ""
+  },
+  {
+   "id": "st-261230-7efc7",
+   "look": "creative",
+   "title": "Why You Wake Up Covered In Sweat \ud83d\udecf\ufe0f",
+   "theme": "What your nightmares reveal about unresolved life issues",
+   "acts": [
+    "act1",
+    "finale",
+    "stage",
+    "topic"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "52780228560",
+   "vtest": ""
+  },
+  {
+   "id": "st-261230-a7b97",
+   "look": "creative",
+   "title": "Why the Same Gray Looks Two Shades \u2b1c",
+   "theme": "viewer test: brightness",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "act5",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "52780228560",
+   "vtest": "brightness"
   }
  ]
 }

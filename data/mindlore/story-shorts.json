@@ -1825,6 +1825,49 @@
    "date": "2026-12-29",
    "series": false,
    "series_name": ""
+  },
+  {
+   "id": "st-261230-a7b97",
+   "title": "Why the Same Gray Looks Two Shades \u2b1c",
+   "theme": "viewer test: brightness",
+   "part": 1,
+   "exp": "",
+   "lane": "viewer_test",
+   "opening": "viewer_test",
+   "vtest": "brightness",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "st-261230-6c9b2",
+   "title": "How Repeated Faces Win People Over \ud83d\udc64",
+   "theme": "other_people: seeing a face often makes people like it (Robert Zajonc, 1968)",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "",
+   "lane": "other_people",
+   "opening": "surprise",
+   "opening_changed": true,
+   "date": "2026-12-30",
+   "series": false,
+   "series_name": ""
+  },
+  {
+   "id": "st-261230-7efc7",
+   "title": "Why You Wake Up Covered In Sweat \ud83d\udecf\ufe0f",
+   "theme": "What your nightmares reveal about unresolved life issues",
+   "part": 1,
+   "exp": "s12",
+   "winner": true,
+   "proven": "",
+   "breakout": "",
+   "lane": "you_body",
+   "opening": "",
+   "opening_changed": false,
+   "date": "2026-12-30",
+   "series": false,
+   "series_name": ""
   }
  ]
 }

@@ -1,0 +1,41 @@
+{
+ "book_id": "st-261230-a7b97",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why the Same Gray Looks Two Shades ⬜",
+ "hook": "Which gray square looks darker to you?",
+ "thumbnail_headline": "WHICH IS DARKER",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Which gray square looks darker to you? Neither one: both are exactly the same gray. In 1977, Alan Gilchrist showed why. Your brain judges a shade against the surfaces it seems to sit beside. The result? A gray on a dark field looks light. The same gray on a light field looks dark. In 1993, Edward Adelson built stronger versions of the trick. He showed the answer depends on how your brain reads the lighting. Your darker square is a guess about light, not about gray."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Perceived lightness depends on perceived spatial arrangement: the lightness of a surface is judged against the surfaces it appears to lie beside",
+   "who": "Alan Gilchrist",
+   "year": "1977",
+   "place": "State University of New York at Stony Brook (Science)",
+   "paper": "Perceived lightness depends on perceived spatial arrangement"
+  },
+  {
+   "claim": "Perceptual organization and the judgment of brightness: brightness illusions depend on how the scene and its lighting are organized by the viewer",
+   "who": "Edward Adelson",
+   "year": "1993",
+   "place": "Massachusetts Institute of Technology (Science)",
+   "paper": "Perceptual organization and the judgment of brightness"
+  }
+ ],
+ "send_line": "",
+ "source_url": "",
+ "theme": "viewer test: brightness",
+ "exp": "",
+ "lane": "viewer_test",
+ "opening": "viewer_test",
+ "opening_lab": {},
+ "source_check": "",
+ "vtest": "brightness"
+}

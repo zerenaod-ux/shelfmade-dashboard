@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261230-6c9b2",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How Repeated Faces Win People Over 👤",
+ "hook": "Seeing a stranger 25 times makes you believe you choose them.",
+ "thumbnail_headline": "WHY FACES WIN",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Seeing a stranger 25 times makes you believe you choose them. Seeing a face often actually creates instant affection. People rated foreign words higher after seeing them up to 25 times. Robert Zajonc measured that at the University of Michigan in 1968. He named it the mere exposure effect. Later, Richard Moreland showed that students liked a female visitor more after she attended class 15 times. The result? Our brain mistakes familiar things for safe things. Does this shape your choices? Yes. That's it. So next time a stranger feels likeable, remember why you believe you choose your friends."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Exposure to novel stimuli, such as Chinese characters or nonsense words, up to 25 times significantly increases positive attitudes toward them.",
+   "who": "Robert Zajonc",
+   "year": "1968",
+   "place": "University of Michigan",
+   "paper": "Attitudinal Effects of Mere Exposure"
+  },
+  {
+   "claim": "A female accomplice who attended a college lecture class 15 times was rated significantly more attractive and likeable by students than when she attended fewer times.",
+   "who": "Richard Moreland and Scott Beach",
+   "year": "1992",
+   "place": "University of Pittsburgh",
+   "paper": "Exposure effects in the classroom: The development of affinity among students"
+  }
+ ],
+ "send_line": "Send this to someone you see every single day.",
+ "source_url": "",
+ "theme": "other_people: seeing a face often makes people like it (Robert Zajonc, 1968)",
+ "exp": "",
+ "lane": "other_people",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe you choose your friends because of their personality.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe you choose your friends because of their personality.",
+    "score": 8,
+    "why": "Challenges a core belief, makes me want the twist."
+   },
+   {
+    "type": "moment",
+    "text": "You are sitting next to a stranger who feels likeable right now.",
+    "score": 6,
+    "why": "Creates an immersive scene but feels a bit slow."
+   },
+   {
+    "type": "question",
+    "text": "Why do you feel a stranger is suddenly so likeable?",
+    "score": 4,
+    "why": "Asks a question about a situation I'm not in."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe you like a stranger because of their great personality.",
+    "score": 7,
+    "why": "Strong callout, but slightly clunky wording."
+   },
+   {
+    "type": "surprise",
+    "text": "Seeing a stranger 25 times makes you believe you choose them.",
+    "score": 9,
+    "why": "Specific stat and bold claim, instantly hooks curiosity."
+   },
+   {
+    "type": "payoff",
+    "text": "Your brain makes a stranger feel likeable just by seeing them often.",
+    "score": 3,
+    "why": "Gives away the answer immediately, no reason to stay."
+   }
+  ],
+  "note": "",
+  "picked": "Seeing a stranger 25 times makes you believe you choose them.",
+  "score": 9,
+  "written_score": 8
+ },
+ "source_check": "verified"
+}
