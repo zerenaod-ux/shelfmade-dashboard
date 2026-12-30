@@ -33,7 +33,7 @@
   },
   {
    "action": "loop",
-   "say": "Ink out, air in, one tiny drop at a time. Block the air, and the ink stops cold."
+   "say": "Ink out, air in, one tiny drop at a time. So a pen that skips is usually short of air, not ink."
   }
  ],
  "keywords": [
@@ -46,7 +46,8 @@
  "note_2026_12_16": "Batch of 20 new build-style films (owner 2026-12-16): realistic shiny 3D, no people, no subtitles, loop ending.",
  "note_2026_12_19": "Lines lengthened 117 -> 158 words for the permanent Bella voice (owner 2026-12-19, about 3.45 words a second): the old script would run 34 s, under the 40 to 60 s rule. One plain fact or everyday comparison added inside existing parts, the way thermos, doorbell and click_pen were done. Same beats, same order, no new actions.",
  "ending_before_2026_12_22": "Ink out, air in, one tiny drop at a time. Which is why",
- "ending_type": "consequence",
+ "ending_type": "twist_back",
+ "ending_before_2026_12_30": "Ink out, air in, one tiny drop at a time. Block the air, and the ink stops cold. (ending_type consequence: the same type as light_switch, the film before it, so the variety test was red on master)",
  "visual_idea": "start_macro",
  "note_2026_12_22": "Owner 2026-12-22 5:50 AM CT: the 'Which is why' loop ending is boring and the same in every film. New whole-sentence ending (ending_type) and a visual idea for the camera (visual_idea); the old last line is kept in ending_before_2026_12_22. Rules: tools/ht3d_variety.py."
 }

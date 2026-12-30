@@ -86,7 +86,10 @@ def script_problems(topic, script, ledger):
     lo, hi = word_limits(); n = words(script)
     if not lo <= n <= hi: out.append('the script has %d words; it must have %d to %d (cut or add about %d)' % (n, lo, hi, (lo + hi) // 2 - n))
     if QUESTION.match(str(beats[0].get('say', ''))): out.append('the first line opens with a question word; open by SAYING the surprising thing')
-    if not 3 <= len(str(script.get('title', '')).split()) <= 9: out.append('"title" must be 3 to 9 words')
+    # 2026-12-30: was 3 to 9 words. The booking rule (content-engine ce_publisher.title_ok) is How or Why first, 4 to 8 words: roller
+    # blind's 9-word title was approved by the owner and then skipped at every YouTube and Buffer booking.
+    _t = str(script.get('title', '')).split()
+    if not (4 <= len(_t) <= 8 and _t[0] in ('How', 'Why')): out.append('"title" must start with How or Why and be 4 to 8 words (the booking rule)')
     kw = script.get('keywords') or []
     if not (isinstance(kw, list) and len(kw) == 1 and kw[0].get('beat') in names and kw[0].get('word')):
         out.append('"keywords" must be one entry {"beat": <a beat name>, "word": <the part\'s name>} for the beat that names the key part')
@@ -118,7 +121,7 @@ Rules:
 - One plain everyday comparison at most ("like a bent ruler").
 - The LAST line is one whole sentence that lands the idea. Never "which is why" or "that's why". Its type, ending_type, is one of: payoff_image, number, consequence, twist_back, notice_next_time, contrast.
 Answer with ONE JSON object and nothing else:
-{"title": "Why a ... (3 to 9 words)", "beats": [{"action": "short_snake_name", "say": "the line"}, ...], "keywords": [{"beat": "<beat that names the key part>", "word": "<the name, as said>"}], "description": "30 to 60 words explaining the mechanism for the video description", "ending_type": "<one type>"}"""
+{"title": "Why a ... (4 to 8 words, starts with How or Why)", "beats": [{"action": "short_snake_name", "say": "the line"}, ...], "keywords": [{"beat": "<beat that names the key part>", "word": "<the name, as said>"}], "description": "30 to 60 words explaining the mechanism for the video description", "ending_type": "<one type>"}"""
 
 JUDGE_SYSTEM = """You are a strict mechanical engineer checking a short script about how an everyday machine works. List every statement that is false or misleading as physics or engineering. Simplifications that stay true are fine. A comparison or figure of speech ("like a hammer", "it bites") is NOT a false statement; judge only claims about how the machine works. IMPORTANT: the script BUILDS the machine step by step. It first describes a simpler, unfinished version and shows it fail ("push a plain wire through paper and it falls out"), then adds the part that fixes it. A line about an unfinished version is true when that unfinished version really would behave that way; do not call it false because the finished machine behaves differently (live run 52191066081 lost five tries to that). Answer with ONE JSON object: {"false": ["<the statement> - <what is wrong, in a few words>", ...]}. An empty list means every statement is true."""
 

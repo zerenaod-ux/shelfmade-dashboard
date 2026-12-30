@@ -306,6 +306,20 @@ def sunny_world(sc, size=6., power=1.):
     unchanged; the lawn lies lower (a table's height), never in the same plane (two surfaces in one plane render black, Dec 24)."""
     global FLOOR_Z
     sky(sc, .32, 42, 150)
+    # 2026-12-30 SKY SEEN BY THE CAMERA: at strength .32 (right for the light it gives) the sky itself came out dark grey above the
+    # lawn in soap_pump's look frames (runs 52556923091, 52569077641) and in the light switch film, not blue. The camera now sees the
+    # same sky 3.4x brighter; the light on the scene does not change. HT3D_SKY_CAM=off parks it.
+    if os.environ.get('HT3D_SKY_CAM', 'on') != 'off':
+        try:
+            nt = sc.world.node_tree; bg = nt.nodes['Background']; outn = next(n for n in nt.nodes if n.type == 'OUTPUT_WORLD')
+            tex = next(n for n in nt.nodes if n.type == 'TEX_SKY')
+            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.1
+            nt.links.new(tex.outputs['Color'], bg2.inputs['Color'])
+            lp = nt.nodes.new('ShaderNodeLightPath'); mix = nt.nodes.new('ShaderNodeMixShader')
+            nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs[0]); nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(bg2.outputs[0], mix.inputs[2])
+            nt.links.new(mix.outputs[0], outn.inputs['Surface'])
+            print('SKY CHECK camera sees the sky at strength 1.1 (light stays .32)', flush=True)
+        except Exception as e: print('SKY CHECK skipped:', str(e)[:120], flush=True)
     FLOOR_Z = float(recolor().get('floor_z') or 0.)
     TABLE = mat('floor', (.70, .40, .16), .45, coat=.3, bump=.2)   # warmer wood: the fountain pen check read saturation 10-11.7 against the line 12
     # 2026-12-29 first look check (fountain pen, run 52450601694): a 3x table showed its edge as a brown cliff with the lawn right
