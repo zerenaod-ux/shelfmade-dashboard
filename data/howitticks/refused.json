@@ -2,6 +2,15 @@
  "_read_me": "How It Ticks films a gate refused, newest first, written by tools/ht3d_daily.py --after-refusal from the film run itself. A refused film stays in the queue and is tried again after 3 days or after its scene is fixed.",
  "films": [
   {
+   "topic": "light_switch",
+   "run": "52653941153",
+   "at": "2026-12-30T04:03:35Z",
+   "stage": "render",
+   "reason": "no reason was passed on: read the run",
+   "frames": "",
+   "started_instead": "nothing (nothing else is ready in the queue)"
+  },
+  {
    "topic": "fountain_pen",
    "run": "52365691715",
    "at": "2026-12-28T19:52:56Z",
