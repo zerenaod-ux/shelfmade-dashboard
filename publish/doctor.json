@@ -13,14 +13,10 @@
   "doodles-cpu-probe": 2,
   "ht3d-film-cpu fountain_pen": 2,
   "tokencheck": 2,
-  "ntfy-alert": 1
+  "ntfy-alert": 2
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-20 20:08Z",
-   "msg": "ht3d-revoice: no safe automatic fix found"
-  },
   {
    "t": "12-20 20:08Z",
    "msg": "mindlore-story-short: no safe automatic fix found"
@@ -256,9 +252,13 @@
   {
    "t": "12-31 17:32Z",
    "msg": "ntfy-alert: no safe automatic fix found"
+  },
+  {
+   "t": "12-31 18:04Z",
+   "msg": "ntfy-alert: no safe automatic fix found"
   }
  ],
- "at": "2026-12-31T17:32:20Z",
+ "at": "2026-12-31T18:04:38Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
