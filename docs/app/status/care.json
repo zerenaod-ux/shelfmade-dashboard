@@ -1,12 +1,12 @@
 {
- "at": "2026-12-31T17:41Z",
+ "at": "2026-12-31T18:04Z",
  "actions": [
   {
-   "at": "2026-12-31T17:41Z",
-   "kind": "rerun",
+   "at": "2026-12-31T18:04Z",
+   "kind": "doctor",
    "workflow": "ntfy-alert",
    "run": 53008274488,
-   "what": "failed: re-ran its failed jobs once (ok)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
  "plain": "1 things handled"
