@@ -1,0 +1,419 @@
+{
+ "experiment": "mindlore_hold_beat_odd_vs_even_run",
+ "metric": "avgPercent (YouTube average percentage viewed)",
+ "arms": {
+  "hold beat": {
+   "ripe": 0,
+   "booked": 9,
+   "avgPercent": null
+  },
+  "plain": {
+   "ripe": 0,
+   "booked": 10,
+   "avgPercent": null
+  }
+ },
+ "verdict": "NOT YET: 0 and 0 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)",
+ "analytics_collected": "2026-12-31",
+ "rows": [
+  {
+   "post": "gh751-ml-youtube",
+   "video": "1gpcD0ZZCqk",
+   "arm": "plain",
+   "posted": "2026-12-31T23:00:00.000Z",
+   "title": "Why London Taxi Drivers Have Bigger Brains 🧠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh752-ml-youtube",
+   "video": "fNb3hr2CyRs",
+   "arm": "plain",
+   "posted": "2027-01-01T23:00:00.000Z",
+   "title": "Why These Color Words Trick Your Brain 🎨",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh753-ml-youtube",
+   "video": "eXCvH9rAfEg",
+   "arm": "plain",
+   "posted": "2027-01-02T23:00:00.000Z",
+   "title": "Why You Always Overestimate What People Notice 👀",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh764-ml-youtube",
+   "video": "t1wZV8j0CfY",
+   "arm": "plain",
+   "posted": "2027-01-05T03:00:00.000Z",
+   "title": "How Random Numbers Control Every Purchase 🏷️",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh765-ml-youtube",
+   "video": "DO3FhmXgtC8",
+   "arm": "plain",
+   "posted": "2027-01-04T23:00:00.000Z",
+   "title": "Why You Miss The Obvious Details 🦍",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh766-ml-youtube",
+   "video": "Trrgv_8Wm_U",
+   "arm": "plain",
+   "posted": "2027-01-03T23:00:00.000Z",
+   "title": "Why Flaws Create instant Appeal ☕",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh768-ml-youtube",
+   "video": "f84JyWDnRB8",
+   "arm": "plain",
+   "posted": "2027-01-04T03:00:00.000Z",
+   "title": "Why Two Equal Lines Look Different 📏",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh770-ml-youtube",
+   "video": "-N66SpJsSag",
+   "arm": "plain",
+   "posted": "2027-01-05T23:00:00.000Z",
+   "title": "Why Staring Out Windows Resets You 🪟",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh775-ml-youtube",
+   "video": "OzSyMuxIczk",
+   "arm": "plain",
+   "posted": "2027-01-06T03:00:00.000Z",
+   "title": "Why Craving Sugar Means You Need Rest 🍫",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh789-ml-youtube",
+   "video": "Y6OMCSjP918",
+   "arm": "hold beat",
+   "posted": "2027-01-07T23:00:00.000Z",
+   "title": "How an Iron Rod Changed Science 🧠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh790-ml-youtube",
+   "video": "li0vowbnELQ",
+   "arm": "hold beat",
+   "posted": "2027-01-06T23:00:00.000Z",
+   "title": "How Half Missed The Gorilla 🦍",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh799-ml-youtube",
+   "video": "1g7tSJa2dbE",
+   "arm": "hold beat",
+   "posted": "2027-01-08T23:00:00.000Z",
+   "title": "Why Nobody Noticed The Embarrassing Shirt 👕",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh800-ml-youtube",
+   "video": "c7YRXFs2A9M",
+   "arm": "hold beat",
+   "posted": "2027-01-09T23:00:00.000Z",
+   "title": "Why the Top Bar Looks Longer 🛤️",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh801-ml-youtube",
+   "video": "4xur3AvRsI0",
+   "arm": "hold beat",
+   "posted": "2027-01-10T03:00:00.000Z",
+   "title": "Why Sitting Alone Feels So Uncomfortable ⚡",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh810-ml-youtube",
+   "video": "meNI8jbkUx0",
+   "arm": "hold beat",
+   "posted": "2027-01-10T23:00:00.000Z",
+   "title": "Why Returning To Your Hometown Hits So Hard 🏡",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh822-ml-youtube",
+   "video": "bc6G-q08JL8",
+   "arm": "hold beat",
+   "posted": "2027-01-13T23:00:00.000Z",
+   "title": "Why Small Rewards Make You Lie More 💸",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh823-ml-youtube",
+   "video": "l9ONV3DlgO8",
+   "arm": "hold beat",
+   "posted": "2027-01-11T23:00:00.000Z",
+   "title": "Why You See a Triangle Nobody Drew 🔺",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh824-ml-youtube",
+   "video": "M6bsbZmrOgo",
+   "arm": "hold beat",
+   "posted": "2027-01-13T03:00:00.000Z",
+   "title": "How Many Friends a Brain Can Hold 👥",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh841-ml-youtube",
+   "video": "pfn5OjZtLXk",
+   "arm": "plain",
+   "posted": "2027-01-14T03:00:00.000Z",
+   "title": "Why You Can Read Scrambled Words 🔀",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  }
+ ],
+ "viewer_test": {
+  "experiment": "mindlore_viewer_test_first_of_run_vs_rest",
+  "metric": "avgPercent (YouTube average percentage viewed)",
+  "arms": {
+   "viewer test": {
+    "ripe": 0,
+    "booked": 5,
+    "avgPercent": null
+   },
+   "plain": {
+    "ripe": 0,
+    "booked": 14,
+    "avgPercent": null
+   }
+  },
+  "verdict": "NOT YET: 0 and 0 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)",
+  "rows": [
+   {
+    "post": "gh751-ml-youtube",
+    "video": "1gpcD0ZZCqk",
+    "arm": "plain",
+    "posted": "2026-12-31T23:00:00.000Z",
+    "title": "Why London Taxi Drivers Have Bigger Brains 🧠",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh752-ml-youtube",
+    "video": "fNb3hr2CyRs",
+    "arm": "viewer test",
+    "posted": "2027-01-01T23:00:00.000Z",
+    "title": "Why These Color Words Trick Your Brain 🎨",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh753-ml-youtube",
+    "video": "eXCvH9rAfEg",
+    "arm": "plain",
+    "posted": "2027-01-02T23:00:00.000Z",
+    "title": "Why You Always Overestimate What People Notice 👀",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh764-ml-youtube",
+    "video": "t1wZV8j0CfY",
+    "arm": "plain",
+    "posted": "2027-01-05T03:00:00.000Z",
+    "title": "How Random Numbers Control Every Purchase 🏷️",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh765-ml-youtube",
+    "video": "DO3FhmXgtC8",
+    "arm": "plain",
+    "posted": "2027-01-04T23:00:00.000Z",
+    "title": "Why You Miss The Obvious Details 🦍",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh766-ml-youtube",
+    "video": "Trrgv_8Wm_U",
+    "arm": "plain",
+    "posted": "2027-01-03T23:00:00.000Z",
+    "title": "Why Flaws Create instant Appeal ☕",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh768-ml-youtube",
+    "video": "f84JyWDnRB8",
+    "arm": "viewer test",
+    "posted": "2027-01-04T03:00:00.000Z",
+    "title": "Why Two Equal Lines Look Different 📏",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh770-ml-youtube",
+    "video": "-N66SpJsSag",
+    "arm": "plain",
+    "posted": "2027-01-05T23:00:00.000Z",
+    "title": "Why Staring Out Windows Resets You 🪟",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh775-ml-youtube",
+    "video": "OzSyMuxIczk",
+    "arm": "plain",
+    "posted": "2027-01-06T03:00:00.000Z",
+    "title": "Why Craving Sugar Means You Need Rest 🍫",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh789-ml-youtube",
+    "video": "Y6OMCSjP918",
+    "arm": "plain",
+    "posted": "2027-01-07T23:00:00.000Z",
+    "title": "How an Iron Rod Changed Science 🧠",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh790-ml-youtube",
+    "video": "li0vowbnELQ",
+    "arm": "plain",
+    "posted": "2027-01-06T23:00:00.000Z",
+    "title": "How Half Missed The Gorilla 🦍",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh799-ml-youtube",
+    "video": "1g7tSJa2dbE",
+    "arm": "plain",
+    "posted": "2027-01-08T23:00:00.000Z",
+    "title": "Why Nobody Noticed The Embarrassing Shirt 👕",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh800-ml-youtube",
+    "video": "c7YRXFs2A9M",
+    "arm": "viewer test",
+    "posted": "2027-01-09T23:00:00.000Z",
+    "title": "Why the Top Bar Looks Longer 🛤️",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh801-ml-youtube",
+    "video": "4xur3AvRsI0",
+    "arm": "plain",
+    "posted": "2027-01-10T03:00:00.000Z",
+    "title": "Why Sitting Alone Feels So Uncomfortable ⚡",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh810-ml-youtube",
+    "video": "meNI8jbkUx0",
+    "arm": "plain",
+    "posted": "2027-01-10T23:00:00.000Z",
+    "title": "Why Returning To Your Hometown Hits So Hard 🏡",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh822-ml-youtube",
+    "video": "bc6G-q08JL8",
+    "arm": "plain",
+    "posted": "2027-01-13T23:00:00.000Z",
+    "title": "Why Small Rewards Make You Lie More 💸",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh823-ml-youtube",
+    "video": "l9ONV3DlgO8",
+    "arm": "viewer test",
+    "posted": "2027-01-11T23:00:00.000Z",
+    "title": "Why You See a Triangle Nobody Drew 🔺",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh824-ml-youtube",
+    "video": "M6bsbZmrOgo",
+    "arm": "plain",
+    "posted": "2027-01-13T03:00:00.000Z",
+    "title": "How Many Friends a Brain Can Hold 👥",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   },
+   {
+    "post": "gh841-ml-youtube",
+    "video": "pfn5OjZtLXk",
+    "arm": "viewer test",
+    "posted": "2027-01-14T03:00:00.000Z",
+    "title": "Why You Can Read Scrambled Words 🔀",
+    "ripe": false,
+    "views": 0,
+    "avgPercent": null
+   }
+  ]
+ }
+}
