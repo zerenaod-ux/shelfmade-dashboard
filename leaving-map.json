@@ -1,0 +1,90 @@
+{
+ "read_at": "2026-12-31T22:16Z",
+ "metric": "YouTube audienceWatchRatio",
+ "min_views": 30,
+ "summary": {
+  "shorts": 3,
+  "median_kept_3s": 0.976,
+  "median_kept_end": 0.045,
+  "drops_by_zone": {
+   "early": 9
+  }
+ },
+ "shorts": [
+  {
+   "video": "qGad1uVq6Bw",
+   "title": "Why One Rude Comment Ruins Your Day 😠 | Leo & Mia",
+   "views": 279,
+   "avg_view_pct": 43.33,
+   "duration": 66,
+   "map": {
+    "kept_3s": 0.969,
+    "kept_end": 0.156,
+    "drops": [
+     {
+      "second": 5.3,
+      "left": 0.115
+     },
+     {
+      "second": 5.9,
+      "left": 0.104
+     },
+     {
+      "second": 7.3,
+      "left": 0.042
+     }
+    ]
+   }
+  },
+  {
+   "video": "3wIJUofQ6eE",
+   "title": "How I Rate My Panic 😬 | Leo & Mia",
+   "views": 268,
+   "avg_view_pct": 17.44,
+   "duration": 66,
+   "map": {
+    "kept_3s": 0.976,
+    "kept_end": 0.012,
+    "drops": [
+     {
+      "second": 9.2,
+      "left": 0.134
+     },
+     {
+      "second": 5.3,
+      "left": 0.098
+     },
+     {
+      "second": 6.6,
+      "left": 0.085
+     }
+    ]
+   }
+  },
+  {
+   "video": "tK13vyf72nA",
+   "title": "How Your Friend Blames Drivers 😂 | Leo & Mia",
+   "views": 66,
+   "avg_view_pct": 12.97,
+   "duration": 68,
+   "map": {
+    "kept_3s": 1.0,
+    "kept_end": 0.045,
+    "drops": [
+     {
+      "second": 5.4,
+      "left": 0.227
+     },
+     {
+      "second": 6.1,
+      "left": 0.227
+     },
+     {
+      "second": 8.8,
+      "left": 0.091
+     }
+    ]
+   }
+  }
+ ]
+}
