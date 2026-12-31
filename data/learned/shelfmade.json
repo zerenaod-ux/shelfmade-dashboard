@@ -1,43 +1,44 @@
 {
  "short": {
   "do_more": [
-   "Hook immediately with direct counter-intuitive statements ('You were taught Tao Te Ching wrong', 'Machiavelli would hate how you live') or specific sensory mechanisms ('How Woodpeckers Beat Brain Shocks').",
-   "Focus topics on practical human functioning, biology, and language acquisition rather than abstract philosophical questions.",
-   "Target tight scripts (around 30 seconds) which drive massive completion rates over 60%, as shown by high avgPercent outliers.",
-   "Frame public domain text summaries around modern behavioral counter-examples instead of broad author recaps."
+   "Use direct counter-intuitive or provocative hooks that challenge the viewer (e.g., 'You were taught Tao Te Ching wrong' or direct action statements like 'Know your enemy')",
+   "Focus on practical mechanics, high-curiosity biological/nature phenomena, or aggressive strategy tactics over abstract self-help (e.g., woodpecker brain shock absorption, Sun Tzu battlefield logistics)",
+   "Aim for the tight ~30s duration format, which consistently correlates with massive repeat loops and higher average percentage viewed (up to 247%+)",
+   "Frame public domain quotes as immediate, highly specific operational advice or counter-cultural life rules rather than generic ancient wisdom"
   ],
   "avoid": [
-   "Avoid starting hooks with generic or theoretical questions like 'What is justice?' or 'Is life truly brutish?'.",
-   "Avoid using formulaic '[Author Name]: [Generic Advice]' title structures or relying on 'in 60 seconds' summary tags.",
-   "Avoid abstract, existential topics with no clear daily application (e.g., oblivion, ideal states, ancient virtue)."
+   "Lazy standard 'Author: Concept Emoji' template titles (e.g., 'Allen: Thought Shapes Destiny \ud83c\udf1f' or 'Seneca: Give Without Expecting Return \ud83c\udf81')",
+   "Generic 60-second summary formats ending in hashtag spam like '#shorts' or titled 'Book in 60 Seconds'",
+   "Vague, generic rhetorical question hooks like 'Is suffering optional?' or 'What would Socrates think?'"
   ],
-  "title_style": "Winning titles present concrete, curious mechanisms ('How [X] Does [Y]') or bold, controversial assertions ('[X] would hate how you live') without author-first labeling.",
+  "title_style": "Winning titles use bold, direct claims, urgent intrigue ('Why Your Phone Dies Up North'), or punchy quote-based assertions ('Know your enemy') rather than dry author attribution.",
   "next_tests": [
-   "Test a 30-second script contrasting Sun Tzu's tactical advice with a specific modern workplace mistake.",
-   "Test a mechanism-driven script explaining how a classic psychological principle directly alters daily habits."
+   "Test framing classic philosophy through high-stakes historical survival scenarios vs modern everyday inconveniences in under 30 seconds",
+   "Test using direct second-person confrontations ('You are doing X wrong') as the mandatory text-on-screen hook for the first 2 seconds"
   ],
-  "n": 198,
-  "best_vpd": 5.35,
+  "n": 196,
+  "best_vpd": 5.33,
   "best_title": "Studies In Pessimism"
  },
  "full": {
   "do_more": [
-   "Focus titles on concrete scientific curiosity or natural phenomena (e.g., space mechanics, light, everyday food chemistry) rather than vague philosophical advice.",
-   "Use curiosity-driven, clear questions or direct statements that spark immediate visual interest (e.g., 'Why Venus Spins Backwards', 'How Light Paints A Rainbow').",
-   "Keep hooks extremely engaging within the first few seconds to combat severe drop-off, aiming to build retention past the current low single-digit baseline."
+   "Focus topics on concrete, curiosities-of-the-universe science and nature phenomena (e.g., Venus spinning backwards, cacao, rainbows) which outperform abstract philosophical musings.",
+   "Structure titles with a direct 'Why [Subject] [Action]' or 'How [Subject] [Action]' curiosity-gap framework.",
+   "Use relevant visual emojis at the end of titles (like \ud83e\ude90, \ud83c\udf6b, \ud83c\udf08) as top-performing videos disproportionately feature them over plain text.",
+   "Prioritize practical topics with immediate real-world visualizations over open-ended existential questions."
   ],
   "avoid": [
-   "Vague, generic self-help cliches or open-ended philosophical questions that lack context (e.g., 'Self-Help is not what you think', 'Can twenty words change your life?').",
-   "Duplicate video titles with minor emoji swaps; identical concepts uploaded repeatedly split performance and saturate your own channel.",
-   "Overly long, abstract title framing like 'Are your diamonds hidden where you stand?' that fails to promise a clear visual or informative payoff."
+   "Avoid vague, abstract philosophical questions as titles (e.g., 'Do your thoughts create your reality?' or 'Put effort into practice').",
+   "Avoid namedrop-heavy titles referencing obscure historical authors or texts ('Samuel Smiles', 'Young Man's Guide', 'Ruskin') which fail to generate cold click-throughs.",
+   "Avoid publishing multiple re-worded duplicate titles for the same topic close together, as it dilutes performance without clear gains."
   ],
-  "title_style": "Titles that win state a specific, fascinating natural or scientific mystery using simple language, visual emojis, and direct 'Why' or 'How' curiosity hooks.",
+  "title_style": "Clear, direct 'Why/How' curiosity hooks paired with specific scientific subjects and a contextual emoji win consistently over introspective or open-ended questions.",
   "next_tests": [
-   "Test a 3-minute deep-dive on a classic scientific text (e.g., Faraday's 'Chemical History of a Candle') vs. a general self-help philosopher to see if public domain science outperforms abstract ethics.",
-   "Test pairing a strong visual hook emoji with a direct, high-stakes question title (e.g., 'How Deep Is The Ocean? \ud83c\udf0a') to check if simple physical scale topics raise average watch percentage."
+   "Test applying the high-performing 'Why/How [Concept] [Action] \ud83c\udf0c' title framework directly to classic book concepts instead of abstract questions (e.g., 'Why Seneca Thought Your Time Is Stolen \u23f3').",
+   "Test visual narrative long-form scripts (explaining a 3-step physical or natural process) to push the low average percentage viewed higher than the current 5-6% baseline."
   ],
   "n": 57,
-  "best_vpd": 3.27,
+  "best_vpd": 3.23,
   "best_title": "Why Venus Spins Backwards \ud83e\ude90"
  },
  "updated": "2026-12-31"

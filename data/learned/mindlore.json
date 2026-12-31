@@ -1,42 +1,47 @@
 {
  "short": {
   "do_more": [
-   "Frame titles around hyper-relatable, hyper-specific physical or emotional bodily sensations (e.g., 'Teenage Songs', 'Stomach Flutters', 'Messy Room', 'Initial Match').",
-   "Use the exact formula 'Why [You / Your...] [Specific Daily Phenomenon] [Emoji]' for title structures to establish immediate self-relevance.",
-   "Target standard length (~42 seconds) scripts that allow enough storytelling depth while maintaining strong retention over 40-50%."
+   "Focus on highly relatable, everyday bodily or sensory quirks (music nostalgia, humming, leg bouncing, cold hands, elevator glances) rather than abstract theory.",
+   "Frame public domain psychology concepts strictly around 'Why You [Do X]' to make historical insights feel immediately personal.",
+   "Target tight, punchy pacing around 30 seconds to push retention past 50% on simple observational hooks.",
+   "Use music, sound, and sensory triggers as your primary gateway topics, as auditory psychology consistently drives the highest view velocity."
   ],
   "avoid": [
-   "Avoid abstract, philosophical, academic, or meta questions like 'Are emotions built by habit?' or 'Can the mind be measured?'.",
-   "Do not put raw public-domain book titles or chapter numbers in the title (e.g., 'The Principles Of Psychology', 'Reading 5').",
-   "Avoid animal or child-centric topics ('Goat Tail Wagging', 'Mammal Play') as they disconnect from personal human empathy."
+   "Never use book titles, historical citations, or academic phrasing ('The Principles of Psychology', 'Munsterberg') in titles or hooks.",
+   "Stop phrasing hooks as vague, philosophical yes/no questions like 'Can thoughts shape reality?' or 'Do others define you?'.",
+   "Avoid broad industrial, sociological, or animal topics that do not connect directly to the viewer's immediate physical experience."
   ],
-  "title_style": "Winning titles use direct second-person phrasing starting with 'Why You...' or 'Why Your...' focused on a micro-behavior or body sensation, ended with a relevant emoji.",
+  "title_style": "Start with 'Why You...' or 'Why Your...' paired with a hyper-relatable daily habit or bodily reaction, capped with a single relevant emoji.",
   "next_tests": [
-   "Test standard (~42s) vs tight (~30s) scripts using the exact same 'Why You...' sensory title format to isolate optimal retention length.",
-   "Run a 3-part series on sensory physical reactions (e.g., 'Why Your Eyes Water When You Yawn', 'Why You Shiver When You Get Chills')."
+   "Compare a 'tight' (~30s) versus 'standard' (~45s) script on the exact same topic ('Why Nostalgic Songs Make You Cry') to isolate optimal retention length.",
+   "Test translating an 1890 William James concept into a pure habit hook (e.g., 'Why You Zone Out While Driving') without ever naming the author until the final 3 seconds.",
+   "A/B test a high-arousal social awkwardness topic (e.g., 'Why You Check Your Phone When Feeling Awkward') against a physical sensory topic."
   ],
   "n": 177,
-  "best_vpd": 223.53,
+  "best_vpd": 213.93,
   "best_title": "Why Teenage Songs Hit So Hard \ud83c\udfa7"
  },
  "full": {
   "do_more": [
-   "Anchor titles and hooks in immediate personal experiences like dreaming, overthinking, or sudden regret rather than abstract academic questions.",
-   "Attribute concepts directly to classic psychological authorities in the title (e.g., '| Sigmund Freud') to build instant curiosity and credibility.",
-   "Write narrative-driven scripts over 3 minutes long that explore a single specific quirk of everyday human behavior."
+   "Focus on highly relatable, visceral internal friction (falling dreams, obsessive overthinking, holding conflicting beliefs) rather than abstract cognitive theory.",
+   "Frame topics around acute personal vulnerabilities and embarrassing habits that trigger immediate self-recognition.",
+   "Anchor concepts around Sigmund Freud or high-recognition classic psychological phenomena over academic reading labels.",
+   "Open immediately with a striking, visceral paradox or sensory symptom instead of repeating the title as a rhetorical question."
   ],
   "avoid": [
-   "Avoid vague academic lecture titles like 'Reading 1', 'Guided reading', or dry theoretical prompts like 'Do symbols drive social change?'",
-   "Avoid generic, non-attributed questions like 'Why does attention choose focus?' or 'Why do we accept suggestions?'",
-   "Stop repeating crowd psychology hooks around group opinions or split-second decisions under pressure."
+   "Textbook metadata and academic labels in titles like 'Reading 4', 'Guided reading', or formal book names.",
+   "Vague, detached philosophical musings such as 'Do symbols drive social change?' or 'What does psychoanalysis say...'.",
+   "Repetitive, literal opening hooks that mirror the video title word-for-word.",
+   "Over-indexing on abstract group sociology without a direct, uncomfortable personal stake."
   ],
-  "title_style": "High-performing titles use direct 'Why do you [relatable emotional action]?' phrasing paired with a famous psychologist's name at the end.",
+  "title_style": "Personal, emotionally charged questions addressing a specific irrational habit or bizarre mental state ('Why do you suddenly overthink a minor mistake? | Freud').",
   "next_tests": [
-   "Test a deep-dive script on Freud's theory of why we misplace everyday objects or make slips of the tongue.",
-   "Test a William James concept framed through personal habit formation (e.g., 'Why do you automatically repeat bad morning habits? | William James')."
+   "Test an intensely provocative Freud hook examining guilt, embarrassment, or slips of the tongue versus a neutral observational opening.",
+   "Test casual modern phrasing with an emoji hook against the formal 'Question | Author' format for full-length retention.",
+   "Test opening a 3+ minute script with a concrete, 15-second micro-story rather than an abstract direct address question."
   ],
   "n": 38,
-  "best_vpd": 1.86,
+  "best_vpd": 1.85,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
  "updated": "2026-12-31"

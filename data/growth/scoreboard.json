@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T20:38:02+00:00",
+ "updated": "2026-12-31T20:59:05+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
     "videos": 316,
-    "views": 4754,
+    "views": 4756,
     "likes": 132,
     "subs": 12,
     "est_watch_hours": 29.3
@@ -52,7 +52,7 @@
      "id": "8SgPN-5bJUY",
      "title": "Lao Tzu: Why Being Gentle Makes You Unbeatable \ud83c\udf43",
      "views": 10,
-     "vpd": 3.22,
+     "vpd": 3.2,
      "age_days": 3.1,
      "avg_percent": 45.09,
      "subs": 0
@@ -64,7 +64,7 @@
      "title": "How Tiny Rounding Grows Your Savings \ud83e\ude99",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 30.7,
+     "age_days": 30.8,
      "avg_percent": null,
      "subs": 0
     },
@@ -192,8 +192,8 @@
      "feature": "short length",
      "value": "up to 30s",
      "n": 52,
-     "median_vpd": 0.31,
-     "lift": 1.07,
+     "median_vpd": 0.3,
+     "lift": 1.05,
      "rest_median_vpd": 0.3
     },
     {
@@ -201,8 +201,8 @@
      "feature": "title length",
      "value": "long title (9+ words)",
      "n": 40,
-     "median_vpd": 0.31,
-     "lift": 1.07,
+     "median_vpd": 0.3,
+     "lift": 1.05,
      "rest_median_vpd": 0.29
     },
     {
@@ -302,7 +302,7 @@
      "n": 5,
      "median_vpd": 0.02,
      "lift": 0.07,
-     "rest_median_vpd": 0.33
+     "rest_median_vpd": 0.32
     }
    ],
    "retention_lifts": [
@@ -507,13 +507,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": 99,
+    "views": 101,
     "likes": 4,
     "subs": 1,
     "videos": 1
    },
    "change_7d": {
-    "views": -59,
+    "views": -57,
     "likes": 2,
     "subs": 1,
     "videos": 7
@@ -522,7 +522,7 @@
   "mindlore": {
    "totals": {
     "videos": 261,
-    "views": 17922,
+    "views": 17926,
     "likes": 232,
     "subs": 18,
     "est_watch_hours": 99.4
@@ -533,8 +533,8 @@
     {
      "id": "dIZDqw3vd6g",
      "title": "Why Teenage Songs Hit So Hard \ud83c\udfa7",
-     "views": 1014,
-     "vpd": 214.26,
+     "views": 1015,
+     "vpd": 213.81,
      "age_days": 4.7,
      "avg_percent": 37.76,
      "subs": 0
@@ -543,7 +543,7 @@
      "id": "2bOuW9kV2uM",
      "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
      "views": 1164,
-     "vpd": 73.98,
+     "vpd": 73.91,
      "age_days": 15.7,
      "avg_percent": 34.91,
      "subs": 0
@@ -552,7 +552,7 @@
      "id": "Llk3ooKvRTY",
      "title": "Why Writing Notes Helps You Remember Better \ud83d\udcdd",
      "views": 347,
-     "vpd": 70.8,
+     "vpd": 70.59,
      "age_days": 4.9,
      "avg_percent": 54.06999999999999,
      "subs": 0
@@ -561,7 +561,7 @@
      "id": "oEm2lGIiHcs",
      "title": "Why You Copy People Around You \ud83d\udc65",
      "views": 615,
-     "vpd": 62.11,
+     "vpd": 62.02,
      "age_days": 9.9,
      "avg_percent": 34.21,
      "subs": 1
@@ -570,7 +570,7 @@
      "id": "QXWZ02dpCyM",
      "title": "Why A Messy Room Stresses You Out \ud83e\uddf9",
      "views": 340,
-     "vpd": 59.29,
+     "vpd": 59.14,
      "age_days": 5.7,
      "avg_percent": 38.85,
      "subs": 0
@@ -629,8 +629,8 @@
      "feature": "short length",
      "value": "31-45s",
      "n": 36,
-     "median_vpd": 19.25,
-     "lift": 40.97,
+     "median_vpd": 19.23,
+     "lift": 40.93,
      "rest_median_vpd": 0.44
     },
     {
@@ -675,7 +675,7 @@
      "value": "statement",
      "n": 114,
      "median_vpd": 0.81,
-     "lift": 1.73,
+     "lift": 1.72,
      "rest_median_vpd": 0.3
     },
     {
@@ -712,7 +712,7 @@
      "n": 120,
      "median_vpd": 0.43,
      "lift": 0.93,
-     "rest_median_vpd": 19.25
+     "rest_median_vpd": 19.23
     },
     {
      "metric": "vpd",
@@ -739,7 +739,7 @@
      "n": 75,
      "median_vpd": 0.4,
      "lift": 0.85,
-     "rest_median_vpd": 0.83
+     "rest_median_vpd": 0.82
     },
     {
      "metric": "vpd",
@@ -953,13 +953,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": -323,
+    "views": -319,
     "likes": 4,
     "subs": 0,
     "videos": 4
    },
    "change_7d": {
-    "views": 2652,
+    "views": 2656,
     "likes": 30,
     "subs": 0,
     "videos": 11
@@ -980,7 +980,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 268,
-     "vpd": 9.54,
+     "vpd": 9.53,
      "age_days": 28.1,
      "avg_percent": 17.44,
      "subs": 1
@@ -989,7 +989,7 @@
      "id": "qGad1uVq6Bw",
      "title": "Why One Rude Comment Ruins Your Day \ud83d\ude20 | Leo & Mia",
      "views": 279,
-     "vpd": 9.27,
+     "vpd": 9.26,
      "age_days": 30.1,
      "avg_percent": 43.33,
      "subs": 0
