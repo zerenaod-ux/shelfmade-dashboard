@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261231-63925",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How Rival Camps Started Conflict 🏕️",
+ "hook": "Why do simple games you play together turn people into enemies?",
+ "thumbnail_headline": "COMPETITION CREATED HATRED",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Why do simple games you play together turn people into enemies? Simple group games actually created instant hostility between total strangers. Hostility surged among two groups of 11 boys in Oklahoma. Muzafer Sherif observed this at Robbers Cave in 1954. Researchers split equal groups into separate cabins. Trophy games sparked deep hatred. The result? Enemy groups quickly formed over nothing. Working together on shared tasks? That solved the conflict. That's it. So next time you play, remember how fast simple games turn hostile instead of bringing people together."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "22 boys divided into two groups of 11 developed intense intergroup hostility during competitive camp activities.",
+   "who": "Muzafer Sherif",
+   "year": "1954",
+   "place": "Robbers Cave State Park, Oklahoma",
+   "paper": "Intergroup Conflict and Cooperation: The Robbers Cave Experiment"
+  },
+  {
+   "claim": "Superordinate goals requiring joint cooperation successfully reduced friction and hostility between the two rival groups.",
+   "who": "Muzafer Sherif",
+   "year": "1954",
+   "place": "Robbers Cave State Park, Oklahoma",
+   "paper": "Intergroup Conflict and Cooperation: The Robbers Cave Experiment"
+  }
+ ],
+ "send_line": "Send this to a friend who gets overly competitive.",
+ "source_url": "",
+ "theme": "experiment: the Robbers Cave camp (Muzafer Sherif, 1954)",
+ "exp": "",
+ "lane": "experiment",
+ "opening": "question",
+ "opening_lab": {
+  "written": "You think friendly competition brings people together.",
+  "type": "question",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think friendly competition brings people together.",
+    "score": 4,
+    "why": "A bit cliché, feels like a generic lecture."
+   },
+   {
+    "type": "moment",
+    "text": "You are playing simple games together with your friends right now.",
+    "score": 2,
+    "why": "False assumption, I'm just scrolling on my phone."
+   },
+   {
+    "type": "question",
+    "text": "Why do simple games you play together turn people into enemies?",
+    "score": 8,
+    "why": "Creates an immediate psychological puzzle I want answered."
+   },
+   {
+    "type": "mistake",
+    "text": "You think simple games you play bring people together.",
+    "score": 5,
+    "why": "Sets up a challenge to my beliefs, but phrased awkwardly."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1954 simple games you play made people turn hostile.",
+    "score": 7,
+    "why": "Historical context combined with a shocking twist creates intrigue."
+   },
+   {
+    "type": "payoff",
+    "text": "Simple games you play turn hostile instead of bringing people together.",
+    "score": 3,
+    "why": "Grammatically clunky and spoils the premise too fast."
+   }
+  ],
+  "note": "",
+  "picked": "Why do simple games you play together turn people into enemies?",
+  "score": 8,
+  "written_score": 4
+ },
+ "source_check": "unverified"
+}

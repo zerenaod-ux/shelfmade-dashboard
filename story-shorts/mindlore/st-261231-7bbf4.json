@@ -1,0 +1,86 @@
+{
+ "book_id": "st-261231-7bbf4",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Extra Attention Changed Factory Output 💡",
+ "hook": "You focus extra hard right now while someone watches you.",
+ "thumbnail_headline": "WATCHED WORKERS PRODUCE MORE",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You focus extra hard right now while someone watches you. Factory light changes actually revealed a strange human habit years ago. Production rose by about 15 percent when researchers observed women assembling telephone relays. Fritz Roethlisberger and William Dickson published that in 1939. Output stayed high even when the lights grew dim. Why did output rise either way? People alter their focus simply because someone watches them. The result? Attention changes behavior. That's it. So next time you focus, remember why you work harder."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Relay assembly test room output increased by about 15 percent during early observation periods regardless of physical changes in the environment",
+   "who": "Fritz Roethlisberger and William Dickson",
+   "year": "1939",
+   "place": "Hawthorne Works, Western Electric",
+   "paper": "Management and the Worker"
+  },
+  {
+   "claim": "The awareness of being observed in psychological experiments causes human subjects to alter their natural behavior",
+   "who": "Henry A. Landsberger",
+   "year": "1958",
+   "place": "Cornell University",
+   "paper": "Hawthorne Revisited"
+  }
+ ],
+ "send_line": "Send this to a friend who always works better when someone is watching.",
+ "source_url": "",
+ "theme": "history: factory lights and watched workers (Hawthorne Works, 1924)",
+ "exp": "",
+ "lane": "history",
+ "opening": "moment",
+ "opening_lab": {
+  "written": "You think you work harder because of your environment.",
+  "type": "moment",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think you work harder because of your environment.",
+    "score": 4,
+    "why": "A bit generic, feels like a slow lecture start."
+   },
+   {
+    "type": "moment",
+    "text": "You focus extra hard right now while someone watches you.",
+    "score": 8,
+    "why": "Breaks the 4th wall, creates immediate paranoia and curiosity."
+   },
+   {
+    "type": "question",
+    "text": "Why do you focus so much harder during your workday?",
+    "score": 3,
+    "why": "Boring rhetorical question, easy to swipe past."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe your light makes you focus and work harder.",
+    "score": 2,
+    "why": "Confusing phrasing, doesn't make sense immediately."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1939 researchers saw you work 15 percent harder.",
+    "score": 6,
+    "why": "Specific stat is okay, but historical date slows it down."
+   },
+   {
+    "type": "payoff",
+    "text": "Attention makes you focus and work harder than light changes.",
+    "score": 2,
+    "why": "Gives away the lesson immediately, no curiosity left."
+   }
+  ],
+  "note": "",
+  "picked": "You focus extra hard right now while someone watches you.",
+  "score": 8,
+  "written_score": 4
+ },
+ "source_check": "unverified"
+}

@@ -4692,6 +4692,71 @@
    "hold": false,
    "run": "52780228560",
    "vtest": "brightness"
+  },
+  {
+   "id": "st-261231-63925",
+   "look": "creative",
+   "title": "How Rival Camps Started Conflict \ud83c\udfd5\ufe0f",
+   "theme": "experiment: the Robbers Cave camp (Muzafer Sherif, 1954)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "act5",
+    "finale",
+    "stage",
+    "topic"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "52990799390",
+   "vtest": ""
+  },
+  {
+   "id": "st-261231-7bbf4",
+   "look": "creative",
+   "title": "Why Extra Attention Changed Factory Output \ud83d\udca1",
+   "theme": "history: factory lights and watched workers (Hawthorne Works, 1924)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "52990799390",
+   "vtest": ""
+  },
+  {
+   "id": "st-261231-ccefc",
+   "look": "creative",
+   "title": "Why the Tall Line Looks Longer \ud83d\udcd0",
+   "theme": "viewer test: vert_horiz",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "52990799390",
+   "vtest": "vert_horiz"
   }
  ]
 }

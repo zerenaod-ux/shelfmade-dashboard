@@ -1,0 +1,41 @@
+{
+ "book_id": "st-261231-ccefc",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why the Tall Line Looks Longer 📐",
+ "hook": "Which line looks longer to you, tall or flat?",
+ "thumbnail_headline": "WHICH IS LONGER",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Which line looks longer to you, tall or flat? Measure them: they are exactly the same length. In 1955, Teodor Künnapas took this trick apart. A line that is cut in the middle looks shorter than the line that cuts it. The result? An upside-down T fools you more than an L. In 1969, the researchers Avery and Day laid people on their sides. The illusion followed the eye, not the room. Your longer line is a habit built into your eyes."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "An analysis of the vertical-horizontal illusion: the divided line looks shorter, so the inverted T figure gives a larger illusion than the L figure",
+   "who": "Teodor Künnapas",
+   "year": "1955",
+   "place": "University of Stockholm (Journal of Experimental Psychology)",
+   "paper": "An analysis of the vertical-horizontal illusion"
+  },
+  {
+   "claim": "Basis of the horizontal-vertical illusion: with observers lying on their sides the illusion followed the orientation of the lines on the retina",
+   "who": "G. C. Avery and R. H. Day",
+   "year": "1969",
+   "place": "Monash University (Journal of Experimental Psychology)",
+   "paper": "Basis of the horizontal-vertical illusion"
+  }
+ ],
+ "send_line": "",
+ "source_url": "",
+ "theme": "viewer test: vert_horiz",
+ "exp": "",
+ "lane": "viewer_test",
+ "opening": "viewer_test",
+ "opening_lab": {},
+ "source_check": "",
+ "vtest": "vert_horiz"
+}
