@@ -1,0 +1,330 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Mia hugs the chocolate Santa and pickle jar happily with a giant grin. Leo stands frozen with empty hands and a bewildered, shocked expression. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia hugs the chocolate Santa and pickle jar happily with a giant grin. Leo stands frozen with empty hands and a bewildered, shocked expression. (Last try was wrong: Leo is holding the prop instead of Mia, and he does not have empty hands as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 551,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a20p",
+   "kind": "variant",
+   "prompt": "Mia hugs the chocolate Santa and pickle jar happily with a giant grin. Leo stands frozen with empty hands and a bewildered, shocked expression. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia hugs the chocolate Santa and pickle jar happily with a giant grin. Leo stands frozen with empty hands and a bewildered, shocked expression. (Last try was wrong: Leo is holding the prop instead of Mia, and he does not have empty hands as intended.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 801,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a17_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo points eagerly at the golden chocolate Santa with wide eyes. Mia looks calmly at the shelf. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo points eagerly at the golden chocolate Santa with wide eyes. Mia looks calmly at the shelf. (Last try was wrong: the object Leo is pointing at is a golden figure inside a jar of green olives, not a golden chocolate Santa.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Mia smiles knowingly at the golden chocolate Santa, tapping her chin. Leo glares competitively. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia smiles knowingly at the golden chocolate Santa, tapping her chin. Leo glares competitively. (Last try was wrong: Leo is tapping his chin instead of Mia, and Leo is smiling rather than glaring competitively.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo smirks slyly with a finger against his cheek. Mia looks at the shelf. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo smirks slyly with a finger against his cheek. Mia looks at the shelf. (Last try was wrong: Mia is looking at the camera instead of the shelf.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo dramatically points his arm up into the air toward the right corner with wide eyes. Mia does not turn her head. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo dramatically points his arm up into the air toward the right corner with wide eyes. Mia does not turn her head. (Last try was wrong: the festive penguin is missing and there is a floating AI artifact near Leo's right hand.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo lowers his pointing hand, lowering his brows in sneaky determination. Mia blinks calmly. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lowers his pointing hand, lowering his brows in sneaky determination. Mia blinks calmly. (Last try was wrong: Leo is still pointing instead of lowering his hand, and Mia's eyes are crossed rather than blinking calmly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "Leo lowers his pointing hand, lowering his brows in sneaky determination. Mia blinks calmly. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo lowers his pointing hand, lowering his brows in sneaky determination. Mia blinks calmly. (Last try was wrong: Leo is still pointing instead of lowering his hand, and Mia's eyes are crossed rather than blinking calmly.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a05_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo stares straight up at the ceiling while reaching his right hand blindly toward the shelf. Mia watches him out of the corner of her eye. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stares straight up at the ceiling while reaching his right hand blindly toward the shelf. Mia watches him out of the corner of her eye. (Last try was wrong: Leo is holding a basket instead of reaching blindly to take or pocket chocolate.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo stares straight up at the ceiling while reaching his right hand blindly toward the shelf. Mia watches him out of the corner of her eye. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo stares straight up at the ceiling while reaching his right hand blindly toward the shelf. Mia watches him out of the corner of her eye. (Last try was wrong: Leo is holding a basket instead of reaching blindly to take or pocket chocolate.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a05_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo continues staring fixedly at the ceiling, right hand closing around the top of the heavy pickle jar instead. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo continues staring fixedly at the ceiling, right hand closing around the top of the heavy pickle jar instead. (Last try was wrong: Leo is scratching his head and holding a red basket instead of closing his right hand around the top of the heavy pickle jar.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo continues staring fixedly at the ceiling, right hand closing around the top of the heavy pickle jar instead. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo continues staring fixedly at the ceiling, right hand closing around the top of the heavy pickle jar instead. (Last try was wrong: Leo is scratching his head and holding a red basket instead of closing his right hand around the top of the heavy pickle jar.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a05_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Leo shoves the heavy glass pickle jar deep into his red flannel shirt pocket. The pocket bulges down heavily. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shoves the heavy glass pickle jar deep into his red flannel shirt pocket. The pocket bulges down heavily. (Last try was wrong: Leo is holding the jar in his hand instead of having it in his red flannel shirt pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "Leo shoves the heavy glass pickle jar deep into his red flannel shirt pocket. The pocket bulges down heavily. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo shoves the heavy glass pickle jar deep into his red flannel shirt pocket. The pocket bulges down heavily. (Last try was wrong: Leo is holding the jar in his hand instead of having it in his red flannel shirt pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a09_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo flails his left arm wildly, grabbing the edge of the wooden shelf to stay upright. The pickle jar weighs down his pocket. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo flails his left arm wildly, grabbing the edge of the wooden shelf to stay upright. The pickle jar weighs down his pocket. (Last try was wrong: Leo is not grabbing the shelf to steady himself, and he is holding his arm up instead of flailing to balance.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Leo flails his left arm wildly, grabbing the edge of the wooden shelf to stay upright. The pickle jar weighs down his pocket. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo flails his left arm wildly, grabbing the edge of the wooden shelf to stay upright. The pickle jar weighs down his pocket. (Last try was wrong: Leo is not grabbing the shelf to steady himself, and he is holding his arm up instead of flailing to balance.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a11_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo's flailing left elbow strikes the golden chocolate Santa on the shelf. The pickle jar remains heavy in his pocket. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's flailing left elbow strikes the golden chocolate Santa on the shelf. The pickle jar remains heavy in his pocket. (Last try was wrong: Leo is not hitting the chocolate Santa with his elbow; the chocolate Santa is sitting on a shelf between them and Mia is touching it, and Leo is holding a red basket instead of having a pickle jar in.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "Leo's flailing left elbow strikes the golden chocolate Santa on the shelf. The pickle jar remains heavy in his pocket. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's flailing left elbow strikes the golden chocolate Santa on the shelf. The pickle jar remains heavy in his pocket. (Last try was wrong: Leo is not hitting the chocolate Santa with his elbow; the chocolate Santa is sitting on a shelf between them and Mia is touching it, and Leo is holding a red basket instead of having a pickle jar in.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a11_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "The golden chocolate Santa rests safely inside Mia's yellow basket. Leo is frozen tilted sideways. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The golden chocolate Santa rests safely inside Mia's yellow basket. Leo is frozen tilted sideways. (Last try was wrong: The golden chocolate Santa is in Mia's yellow basket, but Leo is not frozen tilted sideways.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "The golden chocolate Santa rests safely inside Mia's yellow basket. Leo is frozen tilted sideways. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The golden chocolate Santa rests safely inside Mia's yellow basket. Leo is frozen tilted sideways. (Last try was wrong: The golden chocolate Santa is in Mia's yellow basket, but Leo is not frozen tilted sideways.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a14_0.png"
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia reaches over and pulls the heavy glass pickle jar out of Leo's flannel pocket. Leo's eyes follow her in utter defeat. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches over and pulls the heavy glass pickle jar out of Leo's flannel pocket. Leo's eyes follow her in utter defeat. (Last try was wrong: The pickle jar is sitting on a shelf between them instead of being pulled out of Leo's flannel pocket by Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 549,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a18p",
+   "kind": "variant",
+   "prompt": "Mia reaches over and pulls the heavy glass pickle jar out of Leo's flannel pocket. Leo's eyes follow her in utter defeat. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches over and pulls the heavy glass pickle jar out of Leo's flannel pocket. Leo's eyes follow her in utter defeat. (Last try was wrong: The pickle jar is sitting on a shelf between them instead of being pulled out of Leo's flannel pocket by Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 799,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a17_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Mia holds both the chocolate Santa and the pickle jar in her yellow basket, smiling brightly. Leo stands upright, pocket empty. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds both the chocolate Santa and the pickle jar in her yellow basket, smiling brightly. Leo stands upright, pocket empty. (Last try was wrong: Mia holds the basket with pickles, while Leo holds the chocolate Santa, whereas the intended picture shows Mia holding both items in her yellow basket and Leo with an empty pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20261231-2ed7/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Mia holds both the chocolate Santa and the pickle jar in her yellow basket, smiling brightly. Leo stands upright, pocket empty. Leo keeps wearing red flannel shirt and Mia keeps wearing yellow raincoat. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds both the chocolate Santa and the pickle jar in her yellow basket, smiling brightly. Leo stands upright, pocket empty. (Last try was wrong: Mia holds the basket with pickles, while Leo holds the chocolate Santa, whereas the intended picture shows Mia holding both items in her yellow basket and Leo with an empty pocket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-2ed7-1798703743/a17_0.png"
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A shiny golden chocolate Santa stands on a wooden store shelf.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a02i",
+   "kind": "insert",
+   "prompt": "A shiny golden chocolate Santa sits on a polished wooden tabletop.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 933,
+   "seeds": 2
+  },
+  {
+   "name": "a07i",
+   "kind": "insert",
+   "prompt": "a brown chocolate bar sitting on a wooden shelf",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 938,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A heavy glass pickle jar sits deep inside a bulging red flannel shirt pocket.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "A green glass pickle jar sits inside a heavy fabric pocket.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "A golden chocolate Santa sits on a wooden shelf.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a15i",
+   "kind": "insert",
+   "prompt": "A golden chocolate Santa rests safely inside a bright yellow woven basket.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 946,
+   "seeds": 2
+  },
+  {
+   "name": "a18i",
+   "kind": "insert",
+   "prompt": "A heavy glass pickle jar sits inside a flannel shirt pocket.",
+   "src": "sb/fix/20261231-2ed7/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 949,
+   "seeds": 2
+  }
+ ]
+}
