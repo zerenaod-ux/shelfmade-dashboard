@@ -12,14 +12,11 @@
   "ht3d-film-cpu thermos": 1,
   "doodles-cpu-probe": 2,
   "ht3d-film-cpu fountain_pen": 2,
-  "tokencheck": 2
+  "tokencheck": 2,
+  "ntfy-alert": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-20 19:33Z",
-   "msg": "sys-mindlore-status: no safe automatic fix found"
-  },
   {
    "t": "12-20 20:08Z",
    "msg": "ht3d-revoice: no safe automatic fix found"
@@ -255,9 +252,13 @@
   {
    "t": "12-29 21:47Z",
    "msg": "tokencheck: no safe automatic fix found"
+  },
+  {
+   "t": "12-31 17:32Z",
+   "msg": "ntfy-alert: no safe automatic fix found"
   }
  ],
- "at": "2026-12-31T07:15:51Z",
+ "at": "2026-12-31T17:32:20Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -296,7 +297,8 @@
   "doodles-cpu-probe": 52053749950,
   "ht3d-film-cpu fountain_pen": 52365691715,
   "tokencheck": 52837176018,
-  "publisher-mindlore": 52539583586
+  "publisher-mindlore": 52539583586,
+  "ntfy-alert": 53008274488
  },
  "fails": {
   "care-drill": 1,
@@ -306,6 +308,7 @@
   "ht3d-film-cpu thermos": 1,
   "doodles-cpu-probe": 1,
   "ht3d-film-cpu fountain_pen": 1,
-  "tokencheck": 4
+  "tokencheck": 4,
+  "ntfy-alert": 1
  }
 }
