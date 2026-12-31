@@ -1,8 +1,8 @@
 {
- "at": "2026-12-31T15:31Z",
+ "at": "2026-12-31T20:39Z",
  "metric": "YouTube views per video (data/analytics/doodles.json), public, at least 3 days old",
- "videos": 112,
- "channel_median_views": 4.0,
+ "videos": 113,
+ "channel_median_views": 4,
  "families": {
   "home": {
    "videos": 2,
@@ -38,7 +38,7 @@
    "videos": 69,
    "median_views": 4,
    "score": 4.0,
-   "median_watch_percent": 18.7
+   "median_watch_percent": 18.4
   },
   "sports": {
    "videos": 2,
@@ -59,10 +59,10 @@
    "median_watch_percent": 25.7
   },
   "holiday": {
-   "videos": 4,
-   "median_views": 1.5,
-   "score": 2.3,
-   "median_watch_percent": 18.3
+   "videos": 5,
+   "median_views": 1,
+   "score": 1.9,
+   "median_watch_percent": 14.7
   }
  }
 }
