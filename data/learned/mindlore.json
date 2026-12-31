@@ -1,46 +1,43 @@
 {
  "short": {
   "do_more": [
-   "Focus on hyper-relatable, physical micro-behaviors and bodily sensations (e.g., leg bouncing, cold hands, freezing, staring into the fridge).",
-   "Frame topics around common social quirks and music/sound phenomena (e.g., copying others, elevator eye contact, sad songs, stuck tunes).",
-   "Start titles and opening hooks with 'Why You [Do Specific Quirky Habit]...' directly addressing the viewer's immediate experience.",
-   "Target tight scripts (under 30s) that focus on a single crisp explanation to maximize retention rate (best performers pushed 40-70%+)."
+   "Frame titles around hyper-relatable, hyper-specific physical or emotional bodily sensations (e.g., 'Teenage Songs', 'Stomach Flutters', 'Messy Room', 'Initial Match').",
+   "Use the exact formula 'Why [You / Your...] [Specific Daily Phenomenon] [Emoji]' for title structures to establish immediate self-relevance.",
+   "Target standard length (~42 seconds) scripts that allow enough storytelling depth while maintaining strong retention over 40-50%."
   ],
   "avoid": [
-   "Do not use generic philosophical or open-ended yes/no questions (e.g., 'Do you truly know yourself?', 'Can thoughts shape reality?').",
-   "Do not use book titles, historical citations, or academic phrasing (e.g., Munsterberg, 1890 blueprint, 'The Art Of Public Speaking').",
-   "Avoid abstract, detached topics about childhood, class, or animal behaviors that don't directly mirror the viewer's own day-to-day body or social life."
+   "Avoid abstract, philosophical, academic, or meta questions like 'Are emotions built by habit?' or 'Can the mind be measured?'.",
+   "Do not put raw public-domain book titles or chapter numbers in the title (e.g., 'The Principles Of Psychology', 'Reading 5').",
+   "Avoid animal or child-centric topics ('Goat Tail Wagging', 'Mammal Play') as they disconnect from personal human empathy."
   ],
-  "title_style": "Start with 'Why You...' paired with an ultra-relatable physical or social quirk and a relevant single emoji at the end.",
+  "title_style": "Winning titles use direct second-person phrasing starting with 'Why You...' or 'Why Your...' focused on a micro-behavior or body sensation, ended with a relevant emoji.",
   "next_tests": [
-   "A/B test ultra-short 20-30s 'quick fact' scripts versus 45-60s deeper biological explanations using the exact same 'Why You...' hook format.",
-   "Test sensory-specific bodily quirks (e.g., 'Why You Shiver When Peeling Fruit', 'Why Eye Twitches Happen Out of Nowhere') to lean further into physical sensations.",
-   "Test an explicit visual text overlay matching the title in the first 1.5 seconds to convert hook curiosity into immediate watch time."
+   "Test standard (~42s) vs tight (~30s) scripts using the exact same 'Why You...' sensory title format to isolate optimal retention length.",
+   "Run a 3-part series on sensory physical reactions (e.g., 'Why Your Eyes Water When You Yawn', 'Why You Shiver When You Get Chills')."
   ],
   "n": 177,
-  "best_vpd": 90.47,
-  "best_title": "Why Sad Songs Feel So Good \ud83c\udfa7"
+  "best_vpd": 223.53,
+  "best_title": "Why Teenage Songs Hit So Hard \ud83c\udfa7"
  },
  "full": {
   "do_more": [
-   "Anchor titles and hooks in direct, highly visceral personal experiences (e.g., dreaming of falling, overthinking a minor mistake, holding hypocritical beliefs) rather than abstract academic questions.",
-   "Attribute concepts clearly to recognizable historical figures like Freud or Darwin in the title format: 'Question? | Author'.",
-   "Focus topics on unconscious psychological slips, hidden motives, and internal emotional defense mechanisms.",
-   "Structure hooks around provocative second-person questions ('Why do you...', 'Do you...') that trigger immediate self-examination."
+   "Anchor titles and hooks in immediate personal experiences like dreaming, overthinking, or sudden regret rather than abstract academic questions.",
+   "Attribute concepts directly to classic psychological authorities in the title (e.g., '| Sigmund Freud') to build instant curiosity and credibility.",
+   "Write narrative-driven scripts over 3 minutes long that explore a single specific quirk of everyday human behavior."
   ],
   "avoid": [
-   "Dry, textbook-style titles like 'Reading 4' or 'Guided reading' which perform worst across all metrics.",
-   "Abstract or passive questions about general cognitive mechanics (e.g., 'Why does attention choose focus?', 'Do symbols drive social change?').",
-   "Over-indexing on Gustave Le Bon crowd dynamics or M\u00fcnsterberg split-second decision hooks, which are currently getting rejected."
+   "Avoid vague academic lecture titles like 'Reading 1', 'Guided reading', or dry theoretical prompts like 'Do symbols drive social change?'",
+   "Avoid generic, non-attributed questions like 'Why does attention choose focus?' or 'Why do we accept suggestions?'",
+   "Stop repeating crowd psychology hooks around group opinions or split-second decisions under pressure."
   ],
-  "title_style": "Frame the title as a direct personal call-out ('Why do you X?' or 'Do you Y?') paired with a famous authority name at the end ('| Sigmund Freud').",
+  "title_style": "High-performing titles use direct 'Why do you [relatable emotional action]?' phrasing paired with a famous psychologist's name at the end.",
   "next_tests": [
-   "Test a Freud topic on hidden daily habits: 'Why do you forget names on purpose? | Sigmund Freud'.",
-   "Test a William James topic focused on emotional bodily sensation rather than abstract attention: 'Do you run because you are afraid, or are you afraid because you run? | William James'."
+   "Test a deep-dive script on Freud's theory of why we misplace everyday objects or make slips of the tongue.",
+   "Test a William James concept framed through personal habit formation (e.g., 'Why do you automatically repeat bad morning habits? | William James')."
   ],
-  "n": 36,
-  "best_vpd": 1.96,
+  "n": 38,
+  "best_vpd": 1.86,
   "best_title": "Why do you dream about falling? | Sigmund Freud"
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-31"
 }

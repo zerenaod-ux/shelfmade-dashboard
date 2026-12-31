@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:28:21+00:00",
+ "updated": "2026-12-31T16:00:32+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
@@ -34,8 +34,8 @@
      "id": "zO_QwwPWhAk",
      "title": "Why Venus Spins Backwards \ud83e\ude90",
      "views": 48,
-     "vpd": 3.28,
-     "age_days": 14.6,
+     "vpd": 3.27,
+     "age_days": 14.7,
      "avg_percent": 6.29,
      "subs": 0
     },
@@ -73,7 +73,7 @@
      "title": "Why The Horizon Moon Looks Giant \ud83c\udf15",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 31.6,
+     "age_days": 31.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -82,7 +82,7 @@
      "title": "Think before you fight | The Art of War",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 50.6,
+     "age_days": 50.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -149,7 +149,7 @@
      "n": 82,
      "median_vpd": 0.45,
      "lift": 1.57,
-     "rest_median_vpd": 0.24
+     "rest_median_vpd": 0.23
     },
     {
      "metric": "vpd",
@@ -167,7 +167,7 @@
      "n": 71,
      "median_vpd": 0.38,
      "lift": 1.31,
-     "rest_median_vpd": 0.24
+     "rest_median_vpd": 0.23
     },
     {
      "metric": "vpd",
@@ -210,8 +210,8 @@
      "feature": "title length",
      "value": "short title (1-5 words)",
      "n": 84,
-     "median_vpd": 0.3,
-     "lift": 1.02,
+     "median_vpd": 0.29,
+     "lift": 1.0,
      "rest_median_vpd": 0.29
     },
     {
@@ -256,7 +256,7 @@
      "value": "no you/your",
      "n": 126,
      "median_vpd": 0.23,
-     "lift": 0.79,
+     "lift": 0.78,
      "rest_median_vpd": 0.4
     },
     {
@@ -534,7 +534,7 @@
      "id": "dIZDqw3vd6g",
      "title": "Why Teenage Songs Hit So Hard \ud83c\udfa7",
      "views": 1014,
-     "vpd": 224.46,
+     "vpd": 223.35,
      "age_days": 4.5,
      "avg_percent": 37.77,
      "subs": 0
@@ -543,7 +543,7 @@
      "id": "2bOuW9kV2uM",
      "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
      "views": 1164,
-     "vpd": 75.0,
+     "vpd": 74.9,
      "age_days": 15.5,
      "avg_percent": 34.91,
      "subs": 0
@@ -552,7 +552,7 @@
      "id": "Llk3ooKvRTY",
      "title": "Why Writing Notes Helps You Remember Better \ud83d\udcdd",
      "views": 347,
-     "vpd": 74.05,
+     "vpd": 73.7,
      "age_days": 4.7,
      "avg_percent": 54.06999999999999,
      "subs": 0
@@ -561,7 +561,7 @@
      "id": "oEm2lGIiHcs",
      "title": "Why You Copy People Around You \ud83d\udc65",
      "views": 615,
-     "vpd": 63.49,
+     "vpd": 63.35,
      "age_days": 9.7,
      "avg_percent": 34.21,
      "subs": 1
@@ -570,7 +570,7 @@
      "id": "QXWZ02dpCyM",
      "title": "Why A Messy Room Stresses You Out \ud83e\uddf9",
      "views": 340,
-     "vpd": 61.6,
+     "vpd": 61.35,
      "age_days": 5.5,
      "avg_percent": 38.85,
      "subs": 0
@@ -600,7 +600,7 @@
      "title": "Why we notice so little of what is in front of us | William James",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 21.6,
+     "age_days": 21.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -609,7 +609,7 @@
      "title": "Can a crowd be better than the people in it? | Gustave Le Bon",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 28.6,
+     "age_days": 28.7,
      "avg_percent": null,
      "subs": 0
     },
@@ -629,8 +629,8 @@
      "feature": "short length",
      "value": "31-45s",
      "n": 36,
-     "median_vpd": 19.59,
-     "lift": 41.24,
+     "median_vpd": 19.55,
+     "lift": 41.17,
      "rest_median_vpd": 0.44
     },
     {
@@ -644,21 +644,21 @@
     },
     {
      "metric": "vpd",
-     "feature": "speaks to \"you\"",
-     "value": "title says you/your",
-     "n": 71,
-     "median_vpd": 1.44,
-     "lift": 3.03,
-     "rest_median_vpd": 0.43
-    },
-    {
-     "metric": "vpd",
      "feature": "title length",
      "value": "medium title (6-8 words)",
      "n": 75,
      "median_vpd": 1.43,
      "lift": 3.01,
      "rest_median_vpd": 0.4
+    },
+    {
+     "metric": "vpd",
+     "feature": "speaks to \"you\"",
+     "value": "title says you/your",
+     "n": 71,
+     "median_vpd": 1.43,
+     "lift": 3.01,
+     "rest_median_vpd": 0.43
     },
     {
      "metric": "vpd",
@@ -712,7 +712,7 @@
      "n": 120,
      "median_vpd": 0.43,
      "lift": 0.92,
-     "rest_median_vpd": 19.59
+     "rest_median_vpd": 19.55
     },
     {
      "metric": "vpd",
@@ -721,7 +721,7 @@
      "n": 87,
      "median_vpd": 0.43,
      "lift": 0.91,
-     "rest_median_vpd": 1.44
+     "rest_median_vpd": 1.43
     },
     {
      "metric": "vpd",
@@ -980,7 +980,7 @@
      "id": "3wIJUofQ6eE",
      "title": "How I Rate My Panic \ud83d\ude2c | Leo & Mia",
      "views": 268,
-     "vpd": 9.61,
+     "vpd": 9.6,
      "age_days": 27.9,
      "avg_percent": 17.44,
      "subs": 1
@@ -998,7 +998,7 @@
      "id": "v_MZ7ysXqVI",
      "title": "How Honest Feedback Hurts Cooking \ud83d\ude1e | Leo & Mia",
      "views": 236,
-     "vpd": 7.26,
+     "vpd": 7.25,
      "age_days": 32.5,
      "avg_percent": 21.86,
      "subs": 1
@@ -1016,7 +1016,7 @@
      "id": "Kv17uQhceY4",
      "title": "Why Your Dinner Gets Low Rating \ud83d\ude15 | Leo & Mia",
      "views": 78,
-     "vpd": 2.45,
+     "vpd": 2.44,
      "age_days": 31.9,
      "avg_percent": 23.75,
      "subs": 0
@@ -1198,18 +1198,18 @@
     },
     {
      "metric": "vpd",
-     "feature": "short length",
-     "value": "31-45s",
-     "n": 27,
-     "median_vpd": 0.1,
-     "lift": 0.91,
+     "feature": "number in title",
+     "value": "has a number",
+     "n": 13,
+     "median_vpd": 0.09,
+     "lift": 0.82,
      "rest_median_vpd": 0.11
     },
     {
      "metric": "vpd",
-     "feature": "number in title",
-     "value": "has a number",
-     "n": 13,
+     "feature": "short length",
+     "value": "31-45s",
+     "n": 27,
      "median_vpd": 0.09,
      "lift": 0.82,
      "rest_median_vpd": 0.11
