@@ -418,6 +418,17 @@
     "distance": 18,
     "note": "frame at 2.5 s"
    }
+  },
+  "gh841-ml-youtube": {
+   "video": "pfn5OjZtLXk",
+   "due": "2027-01-14T03:00:00.000Z",
+   "title": "Why You Can Read Scrambled Words \ud83d\udd00",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "d0d0e0f16b4b7bd0",
+    "distance": 16,
+    "note": "frame at 2.5 s"
+   }
   }
  },
  "parked": {
@@ -515,8 +526,8 @@
  "held_repeat": {
   "gh683-ml-youtube": {
    "title": "Why Lunch Triggers Sudden Fatigue \ud83d\ude34",
-   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 21.8 days apart, like 0.60)",
-   "checked": "2026-12-30T23:51Z"
+   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 22.0 days apart, like 0.60)",
+   "checked": "2026-12-31T03:16Z"
   }
  }
 }
