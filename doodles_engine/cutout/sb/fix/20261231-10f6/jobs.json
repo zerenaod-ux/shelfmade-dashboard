@@ -1,0 +1,270 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Leo grins with the roof on his head and gumdrop on his ear. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo grins with the roof on his head and gumdrop on his ear. (Last try was wrong: Leo is wearing a chef's hat instead of a gingerbread roof on his head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 553,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a22p",
+   "kind": "variant",
+   "prompt": "Leo grins with the roof on his head and gumdrop on his ear. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo grins with the roof on his head and gumdrop on his ear. (Last try was wrong: Leo is wearing a chef's hat instead of a gingerbread roof on his head.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 803,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a21_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo looks dismissive. Mia points to a small paper booklet on the desk. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo looks dismissive. Mia points to a small paper booklet on the desk. (Last try was wrong: Mia is not pointing to the instruction manual; her hands are simply resting on the table.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "The manual sits in the trash can beside the desk. Leo has his nose in the air. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The manual sits in the trash can beside the desk. Leo has his nose in the air. (Last try was wrong: Leo is not tossing a book, there is no trash can with a manual, and Leo does not have his nose in the air.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo squints confidently at the cookie pieces, hands ready. The manual remains in the trash. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo squints confidently at the cookie pieces, hands ready. The manual remains in the trash. (Last try was wrong: the image does not clearly reflect the intended action or prop context related to the manual in the trash and the facial expression and action do not match the narrator line 'I am a professional' well.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia reaches a hand toward a wall piece. Leo pulls the piece away from her. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches a hand toward a wall piece. Leo pulls the piece away from her. (Last try was wrong: Mia is pointing rather than holding the cookie walls, and Leo is holding the cookie piece instead of Mia holding it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Mia reaches a hand toward a wall piece. Leo pulls the piece away from her. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia reaches a hand toward a wall piece. Leo pulls the piece away from her. (Last try was wrong: Mia is pointing rather than holding the cookie walls, and Leo is holding the cookie piece instead of Mia holding it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a04_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Leo presses his chin down on top of a standing cookie wall to steady it. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses his chin down on top of a standing cookie wall to steady it. (Last try was wrong: Leo does not use his chin to press down on a cookie wall; both are standing at a table looking at normal cookies.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "Leo presses his chin down on top of a standing cookie wall to steady it. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo presses his chin down on top of a standing cookie wall to steady it. (Last try was wrong: Leo does not use his chin to press down on a cookie wall; both are standing at a table looking at normal cookies.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a04_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo's face is strained and red from holding the wall with his chin. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's face is strained and red from holding the wall with his chin. (Last try was wrong: Leo is holding his chin with his hand, not holding the wall with his chin.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a07p",
+   "kind": "variant",
+   "prompt": "Leo's face is strained and red from holding the wall with his chin. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's face is strained and red from holding the wall with his chin. (Last try was wrong: Leo is holding his chin with his hand, not holding the wall with his chin.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 788,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a04_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Leo slides the math book under the tilted wall to support it. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo slides the math book under the tilted wall to support it. (Last try was wrong: The image shows Leo holding a book on a table, but the narrator line and intended picture are about supporting a tilted wall with a math book, which is not depicted.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a09p",
+   "kind": "variant",
+   "prompt": "Leo slides the math book under the tilted wall to support it. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo slides the math book under the tilted wall to support it. (Last try was wrong: The image shows Leo holding a book on a table, but the narrator line and intended picture are about supporting a tilted wall with a math book, which is not depicted.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 790,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a08_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "A large white icing smear appears on the book cover and Leo's apron. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A large white icing smear appears on the book cover and Leo's apron. (Last try was wrong: the icing is on the table, not on a book, and Leo is not wearing an apron with icing on it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a10p",
+   "kind": "variant",
+   "prompt": "A large white icing smear appears on the book cover and Leo's apron. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A large white icing smear appears on the book cover and Leo's apron. (Last try was wrong: the icing is on the table, not on a book, and Leo is not wearing an apron with icing on it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 791,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a08_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Mia holds up a tiny red frosting tube. Leo ignores her. The apron smear remains. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up a tiny red frosting tube. Leo ignores her. The apron smear remains. (Last try was wrong: Leo holds the red frosting tube instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Mia holds up a tiny red frosting tube. Leo ignores her. The apron smear remains. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds up a tiny red frosting tube. Leo ignores her. The apron smear remains. (Last try was wrong: Leo holds the red frosting tube instead of Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a08_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Leo holds a large square cookie roof over the leaning walls. Icing stays on his nose. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds a large square cookie roof over the leaning walls. Icing stays on his nose. (Last try was wrong: Mia holds the large square cookie instead of Leo holding the roof over the walls as specified by the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20261231-10f6/master_0.png"
+  },
+  {
+   "name": "a15p",
+   "kind": "variant",
+   "prompt": "Leo holds a large square cookie roof over the leaning walls. Icing stays on his nose. Leo keeps wearing chef apron over a t-shirt and Mia keeps wearing sports jacket. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds a large square cookie roof over the leaning walls. Icing stays on his nose. (Last try was wrong: Mia holds the large square cookie instead of Leo holding the roof over the walls as specified by the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 796,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20261231-10f6-1798698840/a14_0.png"
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A tiny white instruction manual sits flat on a wooden desk.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a03i",
+   "kind": "insert",
+   "prompt": "A crumpled paper manual lies inside a wire mesh wastebasket.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 934,
+   "seeds": 2
+  },
+  {
+   "name": "a06i",
+   "kind": "insert",
+   "prompt": "A pale yellow standing cookie wall sits on a wooden table.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 937,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A thick blue math book sits flat on the dusty wooden floor beneath a heavy wall.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "A thick white icing smear covers the front of a closed hardcover book resting on a wooden table.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A tiny red frosting tube sits on a wooden kitchen counter.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a15i",
+   "kind": "insert",
+   "prompt": "A large square brown cookie roof sits on top of leaning gingerbread walls.",
+   "src": "sb/fix/20261231-10f6/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 946,
+   "seeds": 2
+  }
+ ]
+}
