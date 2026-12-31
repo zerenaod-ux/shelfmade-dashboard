@@ -12,8 +12,7 @@
   "ht3d-film-cpu thermos": 1,
   "doodles-cpu-probe": 2,
   "ht3d-film-cpu fountain_pen": 2,
-  "tokencheck": 2,
-  "ntfy-alert": 2
+  "tokencheck": 2
  },
  "pending": [],
  "log": [
@@ -258,7 +257,7 @@
    "msg": "ntfy-alert: no safe automatic fix found"
   }
  ],
- "at": "2026-12-31T21:22:39Z",
+ "at": "2026-12-31T23:53:02Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -308,7 +307,6 @@
   "ht3d-film-cpu thermos": 1,
   "doodles-cpu-probe": 1,
   "ht3d-film-cpu fountain_pen": 1,
-  "tokencheck": 5,
-  "ntfy-alert": 1
+  "tokencheck": 5
  }
 }
