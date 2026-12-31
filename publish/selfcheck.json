@@ -1,11 +1,11 @@
 {
- "at": "2026-12-31T20:19:37+00:00",
+ "at": "2026-12-31T20:57:04+00:00",
  "level": "warn",
  "checks": [
   {
    "name": "Growth scoreboard",
    "ok": true,
-   "text": "updated 4 h ago"
+   "text": "updated 0 h ago"
   },
   {
    "name": "Doodles daily run",
@@ -20,7 +20,7 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 4 h ago"
+   "text": "ok=True, checked 5 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -70,7 +70,7 @@
   {
    "name": "Access check (logins)",
    "ok": false,
-   "text": "last: failure 2026-12-30 | auto-fix started"
+   "text": "last: failure 2026-12-31 | auto-fix started"
   },
   {
    "name": "Viral DNA study",
@@ -80,17 +80,17 @@
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 17 h ago"
+   "text": "newest public video 3 h ago"
   },
   {
    "name": "Posting: mindlore",
    "ok": true,
-   "text": "newest public video 0 h ago"
+   "text": "newest public video 1 h ago"
   },
   {
    "name": "Posting: doodles",
    "ok": true,
-   "text": "newest public video 0 h ago"
+   "text": "newest public video 1 h ago"
   },
   {
    "name": "Service probes",
