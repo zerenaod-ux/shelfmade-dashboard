@@ -1,6 +1,15 @@
 {
- "at": "2026-12-31T16:16:36Z",
+ "at": "2026-12-31T18:47:16Z",
  "items": [
+  {
+   "system": "How It Ticks",
+   "what": "Watch and decide: approve or skip",
+   "title": "How a Bottle Opener Works, Plus 4 More ⚙️",
+   "card": 202,
+   "repo": "content-engine",
+   "since": "2026-12-31T18:11:47Z",
+   "fills": "2027-01-03"
+  },
   {
    "system": "MindLore",
    "what": "A check flagged this video: watch it, then approve or skip",
@@ -66,16 +75,24 @@
    "since": "2026-12-29T00:34:11Z"
   },
   {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: ntfy-alert",
+   "title": "Repair",
+   "card": 862,
+   "repo": "shelfmade-dashboard",
+   "since": "2026-12-31T17:32:20Z"
+  },
+  {
    "system": "Eri-Doodles",
    "what": "Watch and approve the current cut, and a channel and its keys",
    "title": "ep001",
-   "since": "2026-12-31T07:28:28Z"
+   "since": "2026-12-31T17:33:57Z"
   },
   {
    "system": "Eri-Doodles",
    "what": "Record the lines and upload one file",
    "title": "ep002",
-   "since": "2026-12-31T07:28:28Z"
+   "since": "2026-12-31T17:33:57Z"
   }
  ],
  "auto_waiting": {},
