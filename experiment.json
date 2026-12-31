@@ -1,0 +1,200 @@
+{
+ "experiment": "doodles_hold_beat_odd_vs_even_run",
+ "metric": "avgPercent (YouTube average percentage viewed)",
+ "arms": {
+  "hold beat": {
+   "ripe": 3,
+   "booked": 10,
+   "avgPercent": 0.0
+  },
+  "plain": {
+   "ripe": 0,
+   "booked": 8,
+   "avgPercent": null
+  }
+ },
+ "verdict": "NOT YET: 3 and 0 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)",
+ "analytics_collected": "2026-12-31",
+ "rows": [
+  {
+   "post": "gh761-dd-youtube",
+   "video": "L8UFQWO8uyo",
+   "arm": "hold beat",
+   "posted": "2026-12-25T18:00:00.000Z",
+   "title": "Why He Hid Behind The Popcorn 🍿 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh767-dd-youtube",
+   "video": "8zto45pNcrs",
+   "arm": "plain",
+   "posted": "2026-12-26T03:00:00.000Z",
+   "title": "Why Leo Lost His Phone In A Sandwich 🥪 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh772-dd-youtube",
+   "video": "KHcjnb-7soM",
+   "arm": "hold beat",
+   "posted": "2026-12-26T18:00:00.000Z",
+   "title": "Why His Pizza Slice Vanished 🍕 | Leo & Mia",
+   "ripe": true,
+   "views": 2,
+   "avgPercent": 0
+  },
+  {
+   "post": "gh791-dd-youtube",
+   "video": "TmkhJ3VsbQ0",
+   "arm": "hold beat",
+   "posted": "2026-12-28T03:00:00.000Z",
+   "title": "Why His Snowman Fix Made It Worse ⛄ | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh806-dd-youtube",
+   "video": "Kld5v-3nopw",
+   "arm": "hold beat",
+   "posted": "2026-12-28T18:00:00.000Z",
+   "title": "Why Her Gift Left Him Sparkling 🎨 | Leo & Mia",
+   "ripe": true,
+   "views": 1,
+   "avgPercent": 0
+  },
+  {
+   "post": "gh813-dd-youtube",
+   "video": "7p_u9rvH1tg",
+   "arm": "hold beat",
+   "posted": "2026-12-29T03:00:00.000Z",
+   "title": "How Leo Tried To Steal Mia's Toy 🔔 | Leo & Mia",
+   "ripe": true,
+   "views": 1,
+   "avgPercent": 0
+  },
+  {
+   "post": "gh814-dd-youtube",
+   "video": "w9mAIyUnC6Q",
+   "arm": "hold beat",
+   "posted": "2026-12-29T18:00:00.000Z",
+   "title": "Why His Beach Stain Became Art 🏖️ | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh815-dd-youtube",
+   "video": "HYZ8BYc2I60",
+   "arm": "plain",
+   "posted": "2026-12-31T03:00:00.000Z",
+   "title": "Why He Hid The Cookie 🍪 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh816-dd-youtube",
+   "video": "AHEs1cCR2PY",
+   "arm": "plain",
+   "posted": "2026-12-30T03:00:00.000Z",
+   "title": "Why He Tried Folding A Blanket 🎁 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh818-dd-youtube",
+   "video": "MHycSA2TP4A",
+   "arm": "hold beat",
+   "posted": "2026-12-30T18:00:00.000Z",
+   "title": "Why Leo Followed The Yellow Line 🚌 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh828-dd-youtube",
+   "video": "ewKOwd7vvl4",
+   "arm": "hold beat",
+   "posted": "2026-12-31T18:00:00.000Z",
+   "title": "Why His Secret Gift Glowed 💡 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh834-dd-youtube",
+   "video": "_pHQmjR_3rA",
+   "arm": "plain",
+   "posted": "2027-01-01T03:00:00.000Z",
+   "title": "Why He Licked The Ice Swan 🥶 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh836-dd-youtube",
+   "video": "rk2VWNoivKY",
+   "arm": "plain",
+   "posted": "2027-01-01T18:00:00.000Z",
+   "title": "Why The Stare-Off Ended In Mini Sweaters 🧥 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh840-dd-youtube",
+   "video": "CvABk-C1h3Y",
+   "arm": "plain",
+   "posted": "2027-01-02T03:00:00.000Z",
+   "title": "Why His Winter Gift Clamped Shut 🎁 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh844-dd-youtube",
+   "video": "YF_LTpey5Lc",
+   "arm": "hold beat",
+   "posted": "2027-01-02T18:00:00.000Z",
+   "title": "Why The Frosting Won 🧁 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh845-dd-youtube",
+   "video": "sFMSpkbyENs",
+   "arm": "plain",
+   "posted": "2027-01-03T03:00:00.000Z",
+   "title": "Why His Car Heater Blew Snow 🚗 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh853-dd-youtube",
+   "video": "TLxyY-6JQsM",
+   "arm": "plain",
+   "posted": "2027-01-03T18:00:00.000Z",
+   "title": "Why His Gingerbread House Collapsed 🏠 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  },
+  {
+   "post": "gh854-dd-youtube",
+   "video": "JPoLns2TmO0",
+   "arm": "hold beat",
+   "posted": "2027-01-04T03:00:00.000Z",
+   "title": "Why His Sneaky Supermarket Swap Backfired 🍫 | Leo & Mia",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null
+  }
+ ]
+}
