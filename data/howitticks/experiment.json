@@ -6,7 +6,7 @@
    "topic": "bottle_opener",
    "group": "plain",
    "video": "aCUxKHhjiuQ",
-   "age_days": 0,
+   "age_days": 1,
    "views_3d": null,
    "views_7d": null
   },
@@ -14,23 +14,31 @@
    "topic": "click_pen",
    "group": "plain",
    "video": "hsJZNANQFfU",
-   "age_days": 9,
+   "age_days": 10,
    "views_3d": 109,
    "views_7d": 110
+  },
+  {
+   "topic": "clothespin",
+   "group": "plain",
+   "video": "j_HULxMX-gM",
+   "age_days": 0,
+   "views_3d": null,
+   "views_7d": null
   },
   {
    "topic": "cuckoo_clock",
    "group": "plain",
    "video": "39SEB7BomZ0",
-   "age_days": 6,
+   "age_days": 7,
    "views_3d": 177,
-   "views_7d": null
+   "views_7d": 188
   },
   {
    "topic": "deadbolt",
    "group": "plain",
    "video": "iAybas2ccIc",
-   "age_days": 13,
+   "age_days": 14,
    "views_3d": 137,
    "views_7d": 140
   },
@@ -38,15 +46,15 @@
    "topic": "differential",
    "group": "plain",
    "video": "B1SshDNza7g",
-   "age_days": 2,
-   "views_3d": null,
+   "age_days": 3,
+   "views_3d": 41,
    "views_7d": null
   },
   {
    "topic": "disc_brake",
    "group": "plain",
    "video": "P5IObZVThxs",
-   "age_days": 9,
+   "age_days": 10,
    "views_3d": 1028,
    "views_7d": 1031
   },
@@ -54,7 +62,7 @@
    "topic": "dog_leash",
    "group": "plain",
    "video": "axN4I2PmMiU",
-   "age_days": 14,
+   "age_days": 15,
    "views_3d": 1003,
    "views_7d": 1007
   },
@@ -62,7 +70,7 @@
    "topic": "egg_timer",
    "group": "plain",
    "video": "kExDERfGASI",
-   "age_days": 10,
+   "age_days": 11,
    "views_3d": 96,
    "views_7d": 105
   },
@@ -70,7 +78,7 @@
    "topic": "fridge_door",
    "group": "new_first_line",
    "video": "u0D4Zd7JBHE",
-   "age_days": 3,
+   "age_days": 4,
    "views_3d": 112,
    "views_7d": null
   },
@@ -78,7 +86,7 @@
    "topic": "garage_door",
    "group": "new_first_line",
    "video": "OuDPFHpaLbE",
-   "age_days": 1,
+   "age_days": 2,
    "views_3d": null,
    "views_7d": null
   },
@@ -86,7 +94,7 @@
    "topic": "gate_arm",
    "group": "plain",
    "video": "22L1u21owS4",
-   "age_days": 13,
+   "age_days": 14,
    "views_3d": 1086,
    "views_7d": 1090
   },
@@ -94,7 +102,7 @@
    "topic": "pocket_knife",
    "group": "plain",
    "video": "h3Dbr9WLdKA",
-   "age_days": 1,
+   "age_days": 2,
    "views_3d": null,
    "views_7d": null
   },
@@ -102,7 +110,7 @@
    "topic": "power_window",
    "group": "plain",
    "video": "dNLJivBEJBA",
-   "age_days": 12,
+   "age_days": 13,
    "views_3d": 159,
    "views_7d": 167
   },
@@ -110,7 +118,7 @@
    "topic": "pressure_cooker",
    "group": "plain",
    "video": "yRr-bI0xP-g",
-   "age_days": 7,
+   "age_days": 8,
    "views_3d": 84,
    "views_7d": 85
   },
@@ -118,15 +126,15 @@
    "topic": "pull_starter",
    "group": "plain",
    "video": "-LdsYUFerC4",
-   "age_days": 2,
-   "views_3d": null,
+   "age_days": 3,
+   "views_3d": 418,
    "views_7d": null
   },
   {
    "topic": "spinning_top",
    "group": "new_first_line",
    "video": "LTe9shyb5P4",
-   "age_days": 3,
+   "age_days": 4,
    "views_3d": 482,
    "views_7d": null
   },
@@ -134,7 +142,7 @@
    "topic": "spray_can",
    "group": "plain",
    "video": "Sp-Hn2Ipil8",
-   "age_days": 5,
+   "age_days": 6,
    "views_3d": 772,
    "views_7d": null
   },
@@ -142,7 +150,7 @@
    "topic": "thermos",
    "group": "plain",
    "video": "KGnt1a3obD8",
-   "age_days": 0,
+   "age_days": 1,
    "views_3d": null,
    "views_7d": null
   },
@@ -150,9 +158,17 @@
    "topic": "toilet_siphon",
    "group": "plain",
    "video": "H6H7IUu7M0U",
-   "age_days": 10,
+   "age_days": 11,
    "views_3d": 887,
    "views_7d": 887
+  },
+  {
+   "topic": "wheelbarrow",
+   "group": "plain",
+   "video": "Jg1j3FZs9ao",
+   "age_days": 0,
+   "views_3d": null,
+   "views_7d": null
   }
  ],
  "report_only": true,
@@ -161,8 +177,8 @@
   "median_views_3d": 297.0
  },
  "plain": {
-  "films_3d": 11,
+  "films_3d": 13,
   "median_views_3d": 177
  },
- "verdict": "not enough films (need 5 with 3-day views in each group; have 2 new, 11 plain)"
+ "verdict": "not enough films (need 5 with 3-day views in each group; have 2 new, 13 plain)"
 }
