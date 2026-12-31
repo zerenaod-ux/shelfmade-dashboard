@@ -315,7 +315,7 @@ def sunny_world(sc, size=6., power=1.):
             tex = next(n for n in nt.nodes if n.type == 'TEX_SKY')
             # 2026-12-30, second step: the brighter sky texture came out pale grey-white at the horizon (look runs 52786242550,
             # 52787313234), still not blue. The camera now sees one clear sky blue instead of the texture.
-            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.0
+            bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 4.0   # 2026-12-31: at 1.0 the float valve film (run 52797421700) showed a dark navy sky; the film's exposure is set low for the sunlit table
             bg2.inputs['Color'].default_value = (.30, .58, 1., 1.)
             lp = nt.nodes.new('ShaderNodeLightPath'); mix = nt.nodes.new('ShaderNodeMixShader')
             nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs[0]); nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(bg2.outputs[0], mix.inputs[2])

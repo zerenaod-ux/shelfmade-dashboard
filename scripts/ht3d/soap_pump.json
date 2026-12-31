@@ -11,11 +11,12 @@
     {"action": "suck", "say": "Now the piston rises. The pull lifts the ball off its ring, and fresh soap slips past into the chamber."},
     {"action": "press", "say": "Press down, and the soap shoves the ball back onto its ring. The way down is shut, so it leaves through the spout."},
     {"action": "spring", "say": "A spring under the piston lifts it again, and the chamber refills by itself."},
-    {"action": "loop", "say": "So every press is the same picture. One ball dropping shut below, and one ribbon of soap leaving the top."}
+    {"action": "loop", "say": "Take the ball away, and every press just shoves the same soap up and down."}
   ],
   "keywords": [{"beat": "ball", "word": "check valve"}],
   "description": "A soap or lotion pump is a small piston pump. A ball check valve at the bottom of the chamber lets soap in from the dip tube but not back out: when the piston rises, the lower pressure lifts the ball and soap enters; when the piston is pressed, the soap pushes the ball onto its seat and can only leave through the spout. A spring returns the piston. Real pumps also seal the spout side on the way up.",
-  "ending_type": "payoff_image",
+  "ending_type": "consequence",
+  "ending_before_2026_12_31": "So every press is the same picture. One ball dropping shut below, and one ribbon of soap leaving the top. (payoff_image: the same type as float_valve, the film before it, so the daily render passed it over on Dec 30 and 31)",
   "visual_idea": "hero_orbit",
   "note_2026_12_28": "Written by Claude (owner's word Dec 27 6:49 PM CT: Claude writes the scripts). Second film made from ready parts (motion_modal/scenes/soap_pump.scene.json). Opens by saying the surprising thing, no question word. Simplified on purpose: the film shows the inlet ball valve only; the description says real pumps also seal the spout side."
 }
