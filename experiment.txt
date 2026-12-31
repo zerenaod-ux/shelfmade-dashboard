@@ -1,0 +1,27 @@
+gh704  strong (short1)  WyJYJILyyzQ ripe=True  views=2     avg%=154.5 eng%=50.0  Cicero: Virtue Outshines Wealth 🌟
+gh705  plain (short2)   UrcGYsKHtQI ripe=True  views=9     avg%=51.46000000000001 eng%=66.7  Schopenhauer: Desire Drives Suffering ⚡
+gh717  plain (short2)   VhjEXBDgdbM ripe=True  views=2     avg%=11.63 eng%=50.0  Smiles: Hard Work Wins Success 💪
+gh721  strong (short1)  W5H9wQVI9xY ripe=True  views=10    avg%=37.36 eng%=55.6  Lubbock: You are misunderstanding the po
+gh722  plain (short2)   ppW4kJw8Wb8 ripe=False views=7     avg%=61.04999999999999 eng%=60.0  Aristotle: Why You Need Other People 🏛
+gh731  plain (short2)   gARX1ARrkWI ripe=False views=5     avg%=None  eng%=None  Nietzsche: Imagine Reliving Your Worst D
+gh732  strong (short1)  f6do7OZhvYE ripe=False views=4     avg%=None  eng%=None  Hawkins: Write Down Your One Big Goal 🎯
+gh739  plain (short2)   eBaSmZB5KbI ripe=False views=4     avg%=None  eng%=None  Ruskin: Your Wallet Exposes Your Morals 
+gh740  strong (short1)  b-BrIS60J9g ripe=False views=0     avg%=None  eng%=None  Boethius: Philosophy, Is the Ultimate Pr
+gh741  strong (short1)  8R9Ct8IZO20 ripe=False views=0     avg%=None  eng%=None  Aurelius: The Secret To Total Mental Pea
+gh742  plain (short2)   J9cF-NqtHnU ripe=False views=0     avg%=None  eng%=None  Hobbes: You Live In A Constant State Of 
+gh756  plain (short2)   KlfbxX3XclQ ripe=False views=0     avg%=None  eng%=None  Schopenhauer: Why Wanting More Destroys 
+gh758  strong (short1)  tt1uAHQ-qLU ripe=False views=0     avg%=None  eng%=None  James: Facts Do Not Exist Until You Beli
+gh762  plain (short2)   uyxJq5_CGQc ripe=False views=0     avg%=None  eng%=None  Smiles: Character Beats Genius Every Sin
+gh763  strong (short1)  ctvnKJauhGQ ripe=False views=0     avg%=None  eng%=None  Chesterfield: Why Smart People Lose to P
+gh773  plain (short2)   k8w9V0nHZA8 ripe=False views=0     avg%=None  eng%=None  Kempis: Silence the Crowd to Gain True C
+gh774  strong (short1)  F7_KkKXhInE ripe=False views=0     avg%=None  eng%=None  Plato: Cruelty Inflicts the Worst Damage
+gh786  strong (short1)  wUZIacZ-TMQ ripe=False views=0     avg%=None  eng%=None  Washington: Cast Down Your Bucket Where 
+gh787  plain (short2)   xbXAlGUs3R4 ripe=False views=0     avg%=None  eng%=None  Locke: Citizens Have the Right to Fire K
+gh795  plain (short2)   nuwjZilkJO8 ripe=False views=0     avg%=None  eng%=None  Marden: You Will Never Outgrow Your Self
+gh796  strong (short1)  nzdx7daeIM0 ripe=False views=0     avg%=None  eng%=None  Thoreau: Stop Wasting Your Life On Usele
+gh807  plain (short2)   2buhDYS7KME ripe=False views=0     avg%=None  eng%=None  Montaigne: Even Kings Sit On Their Own B
+gh808  strong (short1)  XWPHdQC-DQw ripe=False views=0     avg%=None  eng%=None  More: Abolish Private Property, To End G
+gh819  strong (short1)  W3sf5KgYlYQ ripe=False views=0     avg%=None  eng%=None  Seneca: True Gifts Expect Nothing Back 🎁
+gh820  plain (short2)   hwKnuK4USNI ripe=False views=0     avg%=None  eng%=None  Conwell: You Are Walking Right Over Your
+EXPERIMENT {"experiment": "strong_open_short1_vs_short2", "metric": "avgPercent (YouTube average percentage viewed); engagedPct shown", "arms": {"strong (short1)": {"ripe": 2, "booked": 12, "avgPercent": 95.9, "engagedPct": 52.8}, "plain (short2)": {"ripe": 2, "booked": 13, "avgPercent": 31.5, "engagedPct": 58.4}}, "verdict": "NOT YET: 2 and 2 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)", "hold_beat": {"experiment": "hold_beat_odd_vs_even_run", "metric": "avgPercent (YouTube average percentage viewed)", "arms": {"hold beat (odd run)": {"ripe": 0, "booked": 6, "avgPercent": null, "engagedPct": null}, "no hold beat (even run)": {"ripe": 2, "booked": 17, "avgPercent": 24.5, "engagedPct": 52.8}}, "verdict": "NOT YET: 0 and 2 ripe Shorts, need 5 each"}, "analytics_collected": "2026-12-31"}
+POSTING HOURS [{"slot": "12:00", "slot_median": 13, "slot_n": 55, "stronger_hours": [], "say": "keep"}, {"slot": "21:00", "slot_median": 9, "slot_n": 57, "stronger_hours": [{"hour": 17, "median": 17, "n": 9}, {"hour": 19, "median": 17, "n": 21}], "say": "weaker than 17:00 (median 17 vs 9 views)"}]

@@ -1,0 +1,341 @@
+{
+ "experiment": "strong_open_short1_vs_short2",
+ "metric": "avgPercent (YouTube average percentage viewed); engagedPct shown",
+ "arms": {
+  "strong (short1)": {
+   "ripe": 2,
+   "booked": 12,
+   "avgPercent": 95.9,
+   "engagedPct": 52.8
+  },
+  "plain (short2)": {
+   "ripe": 2,
+   "booked": 13,
+   "avgPercent": 31.5,
+   "engagedPct": 58.4
+  }
+ },
+ "verdict": "NOT YET: 2 and 2 ripe Shorts, need 5 each (posted at least 48 h ago, with analytics)",
+ "hold_beat": {
+  "experiment": "hold_beat_odd_vs_even_run",
+  "metric": "avgPercent (YouTube average percentage viewed)",
+  "arms": {
+   "hold beat (odd run)": {
+    "ripe": 0,
+    "booked": 6,
+    "avgPercent": null,
+    "engagedPct": null
+   },
+   "no hold beat (even run)": {
+    "ripe": 2,
+    "booked": 17,
+    "avgPercent": 24.5,
+    "engagedPct": 52.8
+   }
+  },
+  "verdict": "NOT YET: 0 and 2 ripe Shorts, need 5 each"
+ },
+ "analytics_collected": "2026-12-31",
+ "rows": [
+  {
+   "post": "gh704",
+   "video": "WyJYJILyyzQ",
+   "arm": "strong (short1)",
+   "hold": null,
+   "posted": "2026-12-27T03:00:00.000Z",
+   "title": "Cicero: Virtue Outshines Wealth 🌟",
+   "ripe": true,
+   "views": 2,
+   "avgPercent": 154.5,
+   "engagedPct": 50.0
+  },
+  {
+   "post": "gh705",
+   "video": "UrcGYsKHtQI",
+   "arm": "plain (short2)",
+   "hold": null,
+   "posted": "2026-12-29T03:00:00.000Z",
+   "title": "Schopenhauer: Desire Drives Suffering ⚡",
+   "ripe": true,
+   "views": 9,
+   "avgPercent": 51.46000000000001,
+   "engagedPct": 66.7
+  },
+  {
+   "post": "gh717",
+   "video": "VhjEXBDgdbM",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-22T18:00:00.000Z",
+   "title": "Smiles: Hard Work Wins Success 💪",
+   "ripe": true,
+   "views": 2,
+   "avgPercent": 11.63,
+   "engagedPct": 50.0
+  },
+  {
+   "post": "gh721",
+   "video": "W5H9wQVI9xY",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-29T18:00:00.000Z",
+   "title": "Lubbock: You are misunderstanding the power of rest ⚡",
+   "ripe": true,
+   "views": 10,
+   "avgPercent": 37.36,
+   "engagedPct": 55.6
+  },
+  {
+   "post": "gh722",
+   "video": "ppW4kJw8Wb8",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-30T03:00:00.000Z",
+   "title": "Aristotle: Why You Need Other People 🏛",
+   "ripe": false,
+   "views": 7,
+   "avgPercent": 61.04999999999999,
+   "engagedPct": 60.0
+  },
+  {
+   "post": "gh731",
+   "video": "gARX1ARrkWI",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-30T18:00:00.000Z",
+   "title": "Nietzsche: Imagine Reliving Your Worst Days Forever ⛓",
+   "ripe": false,
+   "views": 5,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh732",
+   "video": "f6do7OZhvYE",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-31T03:00:00.000Z",
+   "title": "Hawkins: Write Down Your One Big Goal 🎯",
+   "ripe": false,
+   "views": 4,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh739",
+   "video": "eBaSmZB5KbI",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2026-12-31T18:00:00.000Z",
+   "title": "Ruskin: Your Wallet Exposes Your Morals 💸",
+   "ripe": false,
+   "views": 4,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh740",
+   "video": "b-BrIS60J9g",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-01T03:00:00.000Z",
+   "title": "Boethius: Philosophy, Is the Ultimate Prison Escape. 🔓",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh741",
+   "video": "8R9Ct8IZO20",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-01T18:00:00.000Z",
+   "title": "Aurelius: The Secret To Total Mental Peace 🕊",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh742",
+   "video": "J9cF-NqtHnU",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-02T03:00:00.000Z",
+   "title": "Hobbes: You Live In A Constant State Of War ⚠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh756",
+   "video": "KlfbxX3XclQ",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-02T18:00:00.000Z",
+   "title": "Schopenhauer: Why Wanting More Destroys Your Peace 🚫",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh758",
+   "video": "tt1uAHQ-qLU",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-03T18:00:00.000Z",
+   "title": "James: Facts Do Not Exist Until You Believe 👁",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh762",
+   "video": "uyxJq5_CGQc",
+   "arm": "plain (short2)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-04T03:00:00.000Z",
+   "title": "Smiles: Character Beats Genius Every Single Time 🏛",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh763",
+   "video": "ctvnKJauhGQ",
+   "arm": "strong (short1)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-04T18:00:00.000Z",
+   "title": "Chesterfield: Why Smart People Lose to Polite People 👑",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh773",
+   "video": "k8w9V0nHZA8",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-05T03:00:00.000Z",
+   "title": "Kempis: Silence the Crowd to Gain True Calm 🧘",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh774",
+   "video": "F7_KkKXhInE",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-05T18:00:00.000Z",
+   "title": "Plato: Cruelty Inflicts the Worst Damage on You 💥",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh786",
+   "video": "wUZIacZ-TMQ",
+   "arm": "strong (short1)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-06T18:00:00.000Z",
+   "title": "Washington: Cast Down Your Bucket Where You Are 🪣",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh787",
+   "video": "xbXAlGUs3R4",
+   "arm": "plain (short2)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-07T03:00:00.000Z",
+   "title": "Locke: Citizens Have the Right to Fire Kings ⚔",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh795",
+   "video": "nuwjZilkJO8",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-07T18:00:00.000Z",
+   "title": "Marden: You Will Never Outgrow Your Self Image 🧠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh796",
+   "video": "nzdx7daeIM0",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-08T03:00:00.000Z",
+   "title": "Thoreau: Stop Wasting Your Life On Useless Things ⚠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh807",
+   "video": "2buhDYS7KME",
+   "arm": "plain (short2)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-09T03:00:00.000Z",
+   "title": "Montaigne: Even Kings Sit On Their Own Bottoms 🪑",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh808",
+   "video": "XWPHdQC-DQw",
+   "arm": "strong (short1)",
+   "hold": "hold beat (odd run)",
+   "posted": "2027-01-09T18:00:00.000Z",
+   "title": "More: Abolish Private Property, To End Greed 🤝",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh819",
+   "video": "W3sf5KgYlYQ",
+   "arm": "strong (short1)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-10T03:00:00.000Z",
+   "title": "Seneca: True Gifts Expect Nothing Back 🎁",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  },
+  {
+   "post": "gh820",
+   "video": "hwKnuK4USNI",
+   "arm": "plain (short2)",
+   "hold": "no hold beat (even run)",
+   "posted": "2027-01-10T18:00:00.000Z",
+   "title": "Conwell: You Are Walking Right Over Your Own Diamonds ⚠",
+   "ripe": false,
+   "views": 0,
+   "avgPercent": null,
+   "engagedPct": null
+  }
+ ]
+}
