@@ -1,0 +1,10 @@
+{
+ "job": "ai-label",
+ "kind": "bulk",
+ "units": 750,
+ "calls": {
+  "videos.update": 15
+ },
+ "run": "53173149660-e89c2f",
+ "at": "2027-01-01T17:27:53Z"
+}
