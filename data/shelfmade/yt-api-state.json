@@ -589,6 +589,19 @@
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
+  },
+  "gh837-youtube": {
+   "video": "nGnbMsaz5zw",
+   "due": "2027-01-11T03:00:00.000Z",
+   "title": "Plato: Dying for Bad Laws Is Better than Treason \u2696",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "da2d5aad8452ad5a",
+    "distance": 18,
+    "note": "frame at 37.4 s"
+   },
+   "lufs_before": -14.1,
+   "lufs_after": -14.1
   }
  },
  "parked": {
@@ -978,6 +991,13 @@
    "holding_publishAt": "2030-01-01T00:00:00Z",
    "hold_confirmed": true,
    "why": "2026-12-20: replaced by the Andrew-voice upload UrcGYsKHtQI (owner: Bella not interesting, back to Andrew)"
+  }
+ },
+ "held_repeat": {
+  "gh829-youtube": {
+   "title": "Emerson: You Will Never View History the Same \ud83d\udc41",
+   "why": "variety: opens like \"Marden: You Will Never Outgrow Your Self Image \ud83e\udde0\" (same first 3 words)",
+   "checked": "2027-01-01T03:25Z"
   }
  }
 }
