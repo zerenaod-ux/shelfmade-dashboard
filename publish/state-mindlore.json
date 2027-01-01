@@ -1945,16 +1945,6 @@
    "due": "2026-12-24T22:00:00.000Z",
    "at": "2026-12-21T19:52:03+00:00"
   },
-  "gh735-ml-youtube": {
-   "remote": "6b29836ec68fac9a27b3f016",
-   "due": "2027-01-02T03:00:00.000Z",
-   "at": "2026-12-21T19:52:03+00:00"
-  },
-  "gh734-ml-youtube": {
-   "remote": "6b298373801eb03ba48f262d",
-   "due": "2027-01-03T03:00:00.000Z",
-   "at": "2026-12-21T19:52:03+00:00"
-  },
   "gh736-ml-tiktok": {
    "remote": "6b29adca0c4260396de07177",
    "due": "2026-12-25T00:00:00.000Z",
@@ -2040,16 +2030,6 @@
    "due": "2026-12-27T20:00:00.000Z",
    "at": "2026-12-24T05:52:29+00:00"
   },
-  "gh776-ml-youtube": {
-   "remote": "6b2d5ca1a2e9933895f9c521",
-   "due": "2027-01-07T03:00:00.000Z",
-   "at": "2026-12-24T17:55:40+00:00"
-  },
-  "gh777-ml-youtube": {
-   "remote": "6b2d5ca59b795f9a8db5bdfa",
-   "due": "2027-01-08T03:00:00.000Z",
-   "at": "2026-12-24T17:55:40+00:00"
-  },
   "gh770-ml-instagram": {
    "remote": "6b2d6fa2a2e993389500d6e8",
    "due": "2026-12-27T22:00:00.000Z",
@@ -2079,11 +2059,6 @@
    "remote": "6b2df80c2b0a871074ad3254",
    "due": "2026-12-28T20:00:00.000Z",
    "at": "2026-12-25T04:58:47+00:00"
-  },
-  "gh788-ml-youtube": {
-   "remote": "6b2ea3cb1190b2fe84ab8828",
-   "due": "2027-01-09T03:00:00.000Z",
-   "at": "2026-12-25T17:11:35+00:00"
   },
   "gh768-ml-instagram": {
    "remote": "6b2ebe211190b2fe84b51aa2",
@@ -2155,11 +2130,6 @@
    "due": "2026-12-31T00:00:00.000Z",
    "at": "2026-12-27T20:08:02+00:00"
   },
-  "gh809-ml-youtube": {
-   "remote": "6b3170287b4f623d92963dd7",
-   "due": "2027-01-11T03:00:00.000Z",
-   "at": "2026-12-27T20:08:02+00:00"
-  },
   "gh810-ml-instagram": {
    "remote": "6b31b69165381f754b75372f",
    "due": "2026-12-31T02:00:00.000Z",
@@ -2179,11 +2149,6 @@
    "remote": "6b31eeec65381f754b8953d9",
    "due": "2026-12-31T20:00:00.000Z",
    "at": "2026-12-28T05:08:56+00:00"
-  },
-  "gh811-ml-youtube": {
-   "remote": "6b32197a1ba997d516338a9d",
-   "due": "2027-01-12T03:00:00.000Z",
-   "at": "2026-12-28T08:10:28+00:00"
   },
   "gh790-ml-instagram": {
    "remote": "6b32b4e0342c77b881494732",
@@ -2484,6 +2449,55 @@
    "at": "2026-12-21T19:52:03+00:00",
    "moved_at": "2027-01-01T03:50Z",
    "why": "Buffer dropped it at its 9 PM CT slot on Dec 31 without publishing (Buffer free plan no longer publishes to YouTube); not on the channel at 03:37 and 03:47 UTC; yt_direct books it again"
+  },
+  "gh735-ml-youtube": {
+   "remote": "6b29836ec68fac9a27b3f016",
+   "due": "2027-01-02T03:00:00.000Z",
+   "at": "2026-12-21T19:52:03+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
+  },
+  "gh734-ml-youtube": {
+   "remote": "6b298373801eb03ba48f262d",
+   "due": "2027-01-03T03:00:00.000Z",
+   "at": "2026-12-21T19:52:03+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
+  },
+  "gh776-ml-youtube": {
+   "remote": "6b2d5ca1a2e9933895f9c521",
+   "due": "2027-01-07T03:00:00.000Z",
+   "at": "2026-12-24T17:55:40+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
+  },
+  "gh777-ml-youtube": {
+   "remote": "6b2d5ca59b795f9a8db5bdfa",
+   "due": "2027-01-08T03:00:00.000Z",
+   "at": "2026-12-24T17:55:40+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
+  },
+  "gh788-ml-youtube": {
+   "remote": "6b2ea3cb1190b2fe84ab8828",
+   "due": "2027-01-09T03:00:00.000Z",
+   "at": "2026-12-25T17:11:35+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
+  },
+  "gh809-ml-youtube": {
+   "remote": "6b3170287b4f623d92963dd7",
+   "due": "2027-01-11T03:00:00.000Z",
+   "at": "2026-12-27T20:08:02+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
+  },
+  "gh811-ml-youtube": {
+   "remote": "6b32197a1ba997d516338a9d",
+   "due": "2027-01-12T03:00:00.000Z",
+   "at": "2026-12-28T08:10:28+00:00",
+   "moved_at": "2027-01-01T15:50Z",
+   "why": "Buffer free plan no longer publishes to YouTube (gh736 was dropped unpublished on 2026-12-31); the Buffer booking was removed, tools/yt_direct.py books it"
   }
  }
 }
