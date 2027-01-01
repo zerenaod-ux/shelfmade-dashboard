@@ -1945,11 +1945,6 @@
    "due": "2026-12-24T22:00:00.000Z",
    "at": "2026-12-21T19:52:03+00:00"
   },
-  "gh736-ml-youtube": {
-   "remote": "6b29836a0daf9d67c750c343",
-   "due": "2027-01-01T03:00:00.000Z",
-   "at": "2026-12-21T19:52:03+00:00"
-  },
   "gh735-ml-youtube": {
    "remote": "6b29836ec68fac9a27b3f016",
    "due": "2027-01-02T03:00:00.000Z",
@@ -2480,6 +2475,15 @@
    "was_due": "2026-12-30T23:00:00.000Z",
    "why": "repeat guard 2026-12-20: gh629 repeats gh528 (old smells, 9 days apart); gh683 repeats gh636 (afternoon slump, 7.8 days apart)",
    "parked_at": "2026-12-20T20:19:32+00:00"
+  }
+ },
+ "moved_to_youtube_api": {
+  "gh736-ml-youtube": {
+   "remote": "6b29836a0daf9d67c750c343",
+   "due": "2027-01-01T03:00:00.000Z",
+   "at": "2026-12-21T19:52:03+00:00",
+   "moved_at": "2027-01-01T03:50Z",
+   "why": "Buffer dropped it at its 9 PM CT slot on Dec 31 without publishing (Buffer free plan no longer publishes to YouTube); not on the channel at 03:37 and 03:47 UTC; yt_direct books it again"
   }
  }
 }
