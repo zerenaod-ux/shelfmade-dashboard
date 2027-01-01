@@ -1,0 +1,11 @@
+{
+ "job": "howitticks",
+ "kind": "post",
+ "units": 3,
+ "calls": {
+  "refused:thumbnails.set": 3
+ },
+ "run": "53112516306-15cc72",
+ "at": "2027-01-01T08:23:34Z",
+ "refused_at_most": 150
+}
