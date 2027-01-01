@@ -1,53 +1,6 @@
 {
- "at": "2027-01-01T08:01:07Z",
+ "at": "2027-01-01T09:25:41Z",
  "items": [
-  {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "How a Bottle Opener Works, Plus 4 More ⚙️",
-   "card": 202,
-   "repo": "content-engine",
-   "since": "2026-12-31T18:11:47Z",
-   "fills": "2027-01-03"
-  },
-  {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "Why a Soap Pump Never Flows Backward ⚙️",
-   "card": 203,
-   "repo": "content-engine",
-   "since": "2026-12-31T21:34:11Z",
-   "fills": "2027-01-03"
-  },
-  {
-   "system": "How It Ticks",
-   "what": "Watch and decide: approve or skip",
-   "title": "Why a Fountain Pen Doesn't Flood the Page ⚙️",
-   "card": 205,
-   "repo": "content-engine",
-   "since": "2027-01-01T02:20:57Z",
-   "fills": "2027-01-03"
-  },
-  {
-   "system": "MindLore",
-   "what": "A check flagged this video: watch it, then approve or skip",
-   "title": "How Rival Camps Started Conflict 🏕️",
-   "card": 858,
-   "repo": "shelfmade-dashboard",
-   "since": "2026-12-31T15:52:50Z",
-   "by": "2027-01-03T15:52:50Z",
-   "by_why": "skipped by itself after that"
-  },
-  {
-   "system": "MindLore",
-   "what": "A check flagged this video: watch it, then approve or skip",
-   "title": "Why Extra Attention Changed Factory Output 💡",
-   "card": 859,
-   "repo": "shelfmade-dashboard",
-   "since": "2026-12-31T15:53:16Z",
-   "by": "2027-01-03T15:53:16Z",
-   "by_why": "skipped by itself after that"
-  },
   {
    "system": "How It Ticks",
    "what": "YouTube refused a custom cover for this channel: open youtube.com/verify signed in as this channel and verify it once (phone), so every video can get its own cover",
@@ -93,14 +46,6 @@
    "since": "2026-12-29T00:34:11Z"
   },
   {
-   "system": "Geary Town",
-   "what": "Watch and decide: approve or skip",
-   "title": "Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
-   "card": 204,
-   "repo": "content-engine",
-   "since": "2026-12-31T23:32:56Z"
-  },
-  {
    "system": "Eri-Doodles",
    "what": "Watch and approve the current cut, and a channel and its keys",
    "title": "ep001",
@@ -111,8 +56,18 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2027-01-01T07:42:50Z"
+  },
+  {
+   "system": "Platform",
+   "what": "A job keeps failing and the automatic repair could not fix it: doodles-storybook",
+   "title": "Repair",
+   "card": 865,
+   "repo": "shelfmade-dashboard",
+   "since": "2027-01-01T08:45:33Z"
   }
  ],
- "auto_waiting": {},
+ "auto_waiting": {
+  "Doodles": 1
+ },
  "could_not_read": []
 }
