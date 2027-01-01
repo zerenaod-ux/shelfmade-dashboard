@@ -1,0 +1,37 @@
+name: ml-buffer-yt-move
+# 2027-01-01: hand MindLore's YouTube posts still held by Buffer to the YouTube API path (tools/ml_buffer_yt_to_api.py says why).
+on:
+  workflow_dispatch:
+    inputs:
+      dry: {description: '1 = print only, change nothing', default: '0'}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publisher-mindlore
+  cancel-in-progress: false
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Move the held YouTube posts
+        env:
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN_MINDLORE }}
+          PUBLISH_BRAND: mindlore
+          DRY: ${{ inputs.dry || '0' }}
+        run: python tools/ml_buffer_yt_to_api.py
+      - name: Save the state and start the YouTube booker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "publisher-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f publish/state-mindlore.json
+          git diff --cached --quiet && { echo "no state change"; exit 0; }
+          git commit -qm "MindLore: YouTube posts held by Buffer handed to the YouTube API path"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          gh workflow run yt-mindlore-shorts.yml --ref master -f live=1

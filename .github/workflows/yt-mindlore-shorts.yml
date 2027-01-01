@@ -45,6 +45,7 @@ jobs:
           COVER_WHERE: '1'
           VERIFY: ${{ inputs.verify || '0' }}
           BRAND: mindlore
+          AHEAD: '28'   # 2027-01-01: was the default 20. Buffer held 7 to 8 more YouTube posts on top of those 20; Buffer no longer publishes to YouTube, so this path now holds all of them (14 days at two a day). Upload cap 9 a day still applies.
         run: python3 tools/yt_direct.py
       - name: Save what was booked
         if: always()
