@@ -1,5 +1,5 @@
 {
- "note": "2027-01-01. Why a kitchen scale needs no battery: a cutaway scale. Pan on a spring, a rack hanging under the pan, a small gear on a shaft from the dial board, a long needle on the gear. Metres, z up, camera's home side is -y. Language: docstring of ht3d_parts.py. Check before any render: python3 tools/ht3d_dry_run.py kitchen_scale | 2027-01-01 rewrite after look check 1 (run 53162298226, gates passed, about 5 of 10 by eye): the needle was a short red stick the same colour as the rack and stood straight up, and the board had no marks, so nothing said 'scale'. Now a long dark needle that rests level and sweeps up past six dark marks on the board; the opening is a closer shot.",
+ "note": "2027-01-01. Why a kitchen scale needs no battery: a cutaway scale. Pan on a spring, a rack hanging under the pan, a small gear on a shaft from the dial board, a long needle on the gear. Metres, z up, camera's home side is -y. Language: docstring of ht3d_parts.py. Check before any render: python3 tools/ht3d_dry_run.py kitchen_scale | 2027-01-01 rewrite after look check 1 (run 53162298226, gates passed, about 5 of 10 by eye): the needle was a short red stick the same colour as the rack and stood straight up, and the board had no marks, so nothing said 'scale'. Now a long dark needle that rests level and sweeps up past six dark marks on the board; the opening is a closer shot. | Look check 2 (run 53175213679): needle and marks read as a dial, about 6.5 of 10. The 'close' opening was WORSE (the film's first frames fly in from far, and a close beat starts further back: machine about 12% of the width at frame 3 against about 25% with 'whole'). Opening put back to 'whole'.",
  "studio": {
   "floor": [
    0.46,
@@ -401,11 +401,8 @@
  ],
  "beats": {
   "scale": {
-   "view": "close",
-   "about": [
-    "scale_base",
-    "dial_board"
-   ],
+   "view": "whole",
+   "about": [],
    "moves": [
     {
      "what": "pan",
