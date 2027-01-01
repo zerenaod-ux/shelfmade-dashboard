@@ -1,5 +1,13 @@
 {
- "at": "2027-01-01T08:43Z",
- "actions": [],
- "plain": "all quiet"
+ "at": "2027-01-01T09:04Z",
+ "actions": [
+  {
+   "at": "2027-01-01T09:05Z",
+   "kind": "rerun",
+   "workflow": "mindlore-story-short",
+   "run": 53113468494,
+   "what": "failed: re-ran its failed jobs once (ok)"
+  }
+ ],
+ "plain": "1 things handled"
 }
