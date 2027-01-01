@@ -1,0 +1,360 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a22",
+   "kind": "variant",
+   "prompt": "Leo and Mia munch their donut halves side by side with content grins, while the stringed mittens drape over the railing between their green boots. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo and Mia munch their donut halves side by side with content grins, while the stringed mittens drape over the railing between their green boots. (Last try was wrong: The donuts are whole instead of halves, and Leo is wearing green sneakers instead of green boots.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 553,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a22p",
+   "kind": "variant",
+   "prompt": "Leo and Mia munch their donut halves side by side with content grins, while the stringed mittens drape over the railing between their green boots. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo and Mia munch their donut halves side by side with content grins, while the stringed mittens drape over the railing between their green boots. (Last try was wrong: The donuts are whole instead of halves, and Leo is wearing green sneakers instead of green boots.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 803,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a20_0.png"
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo grips his short rod with both hands and leans forward eagerly; Mia smirks sideways with her line already resting in the water. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo grips his short rod with both hands and leans forward eagerly; Mia smirks sideways with her line already resting in the water. (Last try was wrong: Leo is not casting his line, he is not gripping the rod with both hands, and he is not leaning forward eagerly as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 533,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a02p",
+   "kind": "variant",
+   "prompt": "Leo grips his short rod with both hands and leans forward eagerly; Mia smirks sideways with her line already resting in the water. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo grips his short rod with both hands and leans forward eagerly; Mia smirks sideways with her line already resting in the water. (Last try was wrong: Leo is not casting his line, he is not gripping the rod with both hands, and he is not leaning forward eagerly as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 783,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a01_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo's eyes widen in shock as his fishing rod bends sharply downward; Mia watches him with wide, amused eyes. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes widen in shock as his fishing rod bends sharply downward; Mia watches him with wide, amused eyes. (Last try was wrong: Leo's fishing rod is not bending sharply downward as described in the narrator line and intended picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Leo's eyes widen in shock as his fishing rod bends sharply downward; Mia watches him with wide, amused eyes. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo's eyes widen in shock as his fishing rod bends sharply downward; Mia watches him with wide, amused eyes. (Last try was wrong: Leo's fishing rod is not bending sharply downward as described in the narrator line and intended picture.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a01_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Leo proudly holds up a dripping, dark-green right rainboot dangling from his hook; Mia buries her face in one hand, suppressing a laugh. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo proudly holds up a dripping, dark-green right rainboot dangling from his hook; Mia buries her face in one hand, suppressing a laugh. (Last try was wrong: The boot is held by hand instead of dangling from a hook, Mia uses two hands instead of one, and the boot is a high-heeled fashion boot rather than a standard rainboot.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Leo proudly holds up a dripping, dark-green right rainboot dangling from his hook; Mia buries her face in one hand, suppressing a laugh. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo proudly holds up a dripping, dark-green right rainboot dangling from his hook; Mia buries her face in one hand, suppressing a laugh. (Last try was wrong: The boot is held by hand instead of dangling from a hook, Mia uses two hands instead of one, and the boot is a high-heeled fashion boot rather than a standard rainboot.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a01_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Leo places the wet green right boot on the dock by his feet and puffs his chest out; Mia rolls her eyes with a smirk. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo places the wet green right boot on the dock by his feet and puffs his chest out; Mia rolls her eyes with a smirk. (Last try was wrong: Mia is winking instead of rolling her eyes; Leo is wearing the green boot instead of placing it on the dock, and he is not puffing his chest out.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Leo places the wet green right boot on the dock by his feet and puffs his chest out; Mia rolls her eyes with a smirk. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo places the wet green right boot on the dock by his feet and puffs his chest out; Mia rolls her eyes with a smirk. (Last try was wrong: Mia is winking instead of rolling her eyes; Leo is wearing the green boot instead of placing it on the dock, and he is not puffing his chest out.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a01_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia firmly tugs her rod upward with a focused grin; the wet green boot rests by Leo's boots on the dock. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia firmly tugs her rod upward with a focused grin; the wet green boot rests by Leo's boots on the dock. (Last try was wrong: the wet green boot resting on the dock by Leo's feet is missing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Mia dangles a dripping matching left green boot on her hook with a deadpan stare; Leo gasps in disbelief. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia dangles a dripping matching left green boot on her hook with a deadpan stare; Leo gasps in disbelief. (Last try was wrong: Mia's expression is shocked and gasping instead of having a deadpan stare as requested.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 538,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Mia drops her matching left boot on the dock next to Leo's; both green boots sit side by side on the wood. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia drops her matching left boot on the dock next to Leo's; both green boots sit side by side on the wood. (Last try was wrong: Mia is wearing two boots instead of one, and only one boot is on the dock instead of two side-by-side.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "Both lean over the railing with fierce, locked glares at each other, rods poised over the water; two green boots sit on the dock. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both lean over the railing with fierce, locked glares at each other, rods poised over the water; two green boots sit on the dock. (Last try was wrong: The characters are not leaning over the railing or casting their rods as described in the narrator line and intended picture; they are standing upright holding a box of donuts instead. Additionally, t.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 540,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Both stare intently down into the lake, gripping their rods with knuckle-whitening focus; the two green boots stay on the dock. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both stare intently down into the lake, gripping their rods with knuckle-whitening focus; the two green boots stay on the dock. (Last try was wrong: The characters are staring at a donut box and their fishing lines are in the box, rather than staring into the lake with lines in the water as described.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 541,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo and Mia narrow their eyes at the water, unblinking and completely motionless; the donut sits safe on the railing. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo and Mia narrow their eyes at the water, unblinking and completely motionless; the donut sits safe on the railing. (Last try was wrong: Leo and Mia are looking at the donut instead of the water, and the donut is in a box they are holding rather than sitting on the railing.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Both rods bow sharply down toward the water at the exact same instant; Leo and Mia both gasp with open mouths. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both rods bow sharply down toward the water at the exact same instant; Leo and Mia both gasp with open mouths. (Last try was wrong: The fishing rods are not bent in half or bowing sharply as described in the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo strains backward with teeth clenched, reeling furiously; the two boots remain on the dock. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo strains backward with teeth clenched, reeling furiously; the two boots remain on the dock. (Last try was wrong: Leo is not straining backward or reeling furiously as intended; instead, he and Mia are looking at a box of donuts.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "Mia digs her heels in and heaves her rod upward with fierce determination; Leo reels hard beside her. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia digs her heels in and heaves her rod upward with fierce determination; Leo reels hard beside her. (Last try was wrong: Mia is holding a box of donuts instead of heaving her rod with fierce determination; she looks calm and pleasant rather than grunting as the narrator line suggests.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 545,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "Both lean back in unison, straining with identical grunts as their fishing lines rise together toward the surface. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Both lean back in unison, straining with identical grunts as their fishing lines rise together toward the surface. (Last try was wrong: Leo is not holding a fishing rod or cranking a reel as the narrator line describes; he is holding a box of donuts instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 546,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "A bright yellow yarn string connects the two blue mittens in midair between their raised rods; both stare at the string in silence. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A bright yellow yarn string connects the two blue mittens in midair between their raised rods; both stare at the string in silence. (Last try was wrong: The yarn string connects to a donut in a box rather than connecting two blue mittens as specified.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "A bright yellow yarn string connects the two blue mittens in midair between their raised rods; both stare at the string in silence. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A bright yellow yarn string connects the two blue mittens in midair between their raised rods; both stare at the string in silence. (Last try was wrong: The yarn string connects to a donut in a box rather than connecting two blue mittens as specified.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a18_0.png"
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Mia holds two even halves of the glazed donut, extending one half toward Leo with a gentle, forgiving smile. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds two even halves of the glazed donut, extending one half toward Leo with a gentle, forgiving smile. (Last try was wrong: Mia is holding the donut box instead of snapping the donut cleanly in half and extending a half.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 552,
+   "seeds": 3,
+   "src": "sb/fix/20270101-2c68/master_0.png"
+  },
+  {
+   "name": "a21p",
+   "kind": "variant",
+   "prompt": "Mia holds two even halves of the glazed donut, extending one half toward Leo with a gentle, forgiving smile. Leo keeps wearing grey hoodie and cap and Mia keeps wearing teal sweater and jeans. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds two even halves of the glazed donut, extending one half toward Leo with a gentle, forgiving smile. (Last try was wrong: Mia is holding the donut box instead of snapping the donut cleanly in half and extending a half.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 802,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-2c68-1798801119/a20_0.png"
+  },
+  {
+   "name": "a22i",
+   "kind": "insert",
+   "prompt": "A glazed donut half rests on a wooden dock railing.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 953,
+   "seeds": 2
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A dripping dark-green rubber boot rests inside a wooden bucket.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a07i",
+   "kind": "insert",
+   "prompt": "A dripping green boot sits on a metal fish hook.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 938,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "Two green boots are tied together by their laces, resting side by side on a wooden dock.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a09i",
+   "kind": "insert",
+   "prompt": "A glazed pink donut rests on a weathered wooden dock.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 940,
+   "seeds": 2
+  },
+  {
+   "name": "a10i",
+   "kind": "insert",
+   "prompt": "Two green boots sit on the wooden dock.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 941,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A plain brown glazed donut sits safely on the frosted wooden railing.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "Two flexible green fiberglass fishing rods bend sharply downward, mounted securely to the side of a wooden dock.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a14i",
+   "kind": "insert",
+   "prompt": "A black fishing rod sits bent against the wooden boat deck.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 945,
+   "seeds": 2
+  },
+  {
+   "name": "a19i",
+   "kind": "insert",
+   "prompt": "A bright yellow yarn string lies coiled on a dark wooden table.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 950,
+   "seeds": 2
+  },
+  {
+   "name": "a21i",
+   "kind": "insert",
+   "prompt": "A glazed donut broken neatly into two even halves rests on a small white paper napkin.",
+   "src": "sb/fix/20270101-2c68/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 952,
+   "seeds": 2
+  }
+ ]
+}
