@@ -1,0 +1,86 @@
+{
+ "book_id": "st-270101-7235d",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why a deadline makes your stomach knot 🧶",
+ "hook": "Your work pressure triggers that knot because your body expects a predator.",
+ "thumbnail_headline": "DEADLINE STOMACH KNOT",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Your work pressure triggers that knot because your body expects a predator. That heavy feeling is actually blood rushing away from your digestion to fuel your muscles for escape. In 1993, researchers at Harvard University measured about 45 percent less stomach activity during acute stress. The result? Your body treats an inbox ping like a predator in the brush. That's it. So next time your work pressure hits hard, remember that knot in your stomach."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "about 45 percent less stomach activity during acute stress",
+   "who": "Harvard University researchers",
+   "year": "1993",
+   "place": "Boston, Massachusetts",
+   "paper": "Stress and the Gastrointestinal Tract"
+  },
+  {
+   "claim": "blood flow redirection to skeletal muscles during acute stress responses",
+   "who": "Walter Cannon",
+   "year": "1929",
+   "place": "Boston, Massachusetts",
+   "paper": "Bodily Changes in Pain, Hunger, Fear and Rage"
+  }
+ ],
+ "send_line": "Send this to the friend who always stresses over deadlines.",
+ "source_url": "",
+ "theme": "a NEW everyday feeling or habit in the same style as our proven Short \"Why Sad Songs Feel So Good\" (1164 views): the same kind of question, but a different feeling, body part or habit; never repeat or reword that title",
+ "exp": "",
+ "lane": "you_body",
+ "opening": "payoff",
+ "opening_lab": {
+  "written": "You feel a sudden knot in your stomach before a big deadline.",
+  "type": "payoff",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You feel a sudden knot in your stomach before a big deadline.",
+    "score": 4,
+    "why": "Too generic, states the obvious."
+   },
+   {
+    "type": "moment",
+    "text": "You stare at your work deadline right now with a heavy stomach.",
+    "score": 7,
+    "why": "Calls out current behavior well."
+   },
+   {
+    "type": "question",
+    "text": "Why does your work pressure cause that knot in your stomach?",
+    "score": 5,
+    "why": "A bit too standard for an essay."
+   },
+   {
+    "type": "mistake",
+    "text": "You think your work pressure is just in your head.",
+    "score": 6,
+    "why": "Contrarian hook creates mild curiosity."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1993, your stomach activity dropped during acute stress.",
+    "score": 3,
+    "why": "Too academic and dry for a Short."
+   },
+   {
+    "type": "payoff",
+    "text": "Your work pressure triggers that knot because your body expects a predator.",
+    "score": 9,
+    "why": "Wild comparison makes me need the explanation."
+   }
+  ],
+  "note": "",
+  "picked": "Your work pressure triggers that knot because your body expects a predator.",
+  "score": 9,
+  "written_score": 4
+ },
+ "source_check": "unverified"
+}

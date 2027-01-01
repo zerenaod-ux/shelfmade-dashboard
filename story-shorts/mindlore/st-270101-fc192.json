@@ -1,0 +1,41 @@
+{
+ "book_id": "st-270101-fc192",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Gray Dots Appear in This Grid ⬛",
+ "hook": "Do you see gray dots where the white lines cross?",
+ "thumbnail_headline": "SEE THE DOTS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Do you see gray dots where the white lines cross? Look straight at one, and it is gone. Ludimar Hermann noticed these ghosts in 1870. For a century, textbooks blamed cells in the eye. In 2005, Peter Schiller tested that story, and it failed. The result? He argued the dots are made deeper in the brain. In 2008, János Geier bent the lines into waves. The dots vanished at once. Your gray dots need straight white lines, and science is still working out why."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The Hermann grid illusion revisited: the grid first described by Ludimar Hermann in 1870 is not explained by the classic retinal ganglion cell theory and points to the cortex",
+   "who": "Peter Schiller",
+   "year": "2005",
+   "place": "Massachusetts Institute of Technology (Perception)",
+   "paper": "The Hermann grid illusion revisited"
+  },
+  {
+   "claim": "Straightness as the main factor of the Hermann grid illusion: when the lines are curved into waves the dark spots disappear",
+   "who": "János Geier",
+   "year": "2008",
+   "place": "Stereo Vision Ltd, Budapest (Perception)",
+   "paper": "Straightness as the main factor of the Hermann grid illusion"
+  }
+ ],
+ "send_line": "",
+ "source_url": "",
+ "theme": "viewer test: hermann",
+ "exp": "",
+ "lane": "viewer_test",
+ "opening": "viewer_test",
+ "opening_lab": {},
+ "source_check": "",
+ "vtest": "hermann"
+}

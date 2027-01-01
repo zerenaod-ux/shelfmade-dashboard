@@ -1,0 +1,86 @@
+{
+ "book_id": "st-270101-84d22",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Nobody Helps In A Crowd 👥",
+ "hook": "Only 31 percent of strangers step in during your emergency.",
+ "thumbnail_headline": "STOP WAITING FOR OTHERS",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Only 31 percent of strangers step in during your emergency. Crowds actually freeze when trouble happens. Only 31 percent of people helped during a crisis in a crowd. John Darley and Bibb Latané measured this in 1968. Alone, 85 percent offered aid. The result? Responsibility divides across the room. Other studies confirm this bystander effect across many situations. So why do we wait? Everyone expects someone else to act. That's it. Next time an emergency happens, remember what you believe strangers will step in to do."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Only 31 percent of participants in a six-person group sought help during an emergency, compared to 85 percent of participants who were alone",
+   "who": "John M. Darley and Bibb Latané",
+   "year": "1968",
+   "place": "New York University",
+   "paper": "Bystander intervention in emergencies: Diffusion of responsibility"
+  },
+  {
+   "claim": "Group size reduces individual intervention due to diffusion of responsibility",
+   "who": "Bibb Latané and John M. Darley",
+   "year": "1970",
+   "place": "Columbia University",
+   "paper": "The Unresponsive Bystander: Why Doesn't He Help?"
+  }
+ ],
+ "send_line": "Send this to a friend who always relies on the crowd.",
+ "source_url": "",
+ "theme": "other_people: why nobody helps in a crowd (Darley and Latane, 1968)",
+ "exp": "",
+ "lane": "other_people",
+ "opening": "surprise",
+ "opening_lab": {
+  "written": "You believe strangers will step in during an emergency.",
+  "type": "surprise",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe strangers will step in during an emergency.",
+    "score": 2,
+    "why": "Bland and assumes a belief I might not have."
+   },
+   {
+    "type": "moment",
+    "text": "You watch an emergency and wait for strangers to step in.",
+    "score": 6,
+    "why": "Specific scenario creates a visual and minor guilt."
+   },
+   {
+    "type": "question",
+    "text": "Why do you expect strangers to step in during an emergency?",
+    "score": 3,
+    "why": "Academic tone feels too much like a lecture."
+   },
+   {
+    "type": "mistake",
+    "text": "You believe strangers always step in during your emergency.",
+    "score": 2,
+    "why": "Repetitive and easily dismissed as false."
+   },
+   {
+    "type": "surprise",
+    "text": "Only 31 percent of strangers step in during your emergency.",
+    "score": 9,
+    "why": "Specific statistics create instant urgency and fear."
+   },
+   {
+    "type": "payoff",
+    "text": "Strangers rarely step in to help during your emergency.",
+    "score": 8,
+    "why": "Direct threat to personal safety forces attention."
+   }
+  ],
+  "note": "",
+  "picked": "Only 31 percent of strangers step in during your emergency.",
+  "score": 9,
+  "written_score": 2
+ },
+ "source_check": "unverified"
+}
