@@ -12,18 +12,11 @@
   "ht3d-film-cpu thermos": 1,
   "doodles-cpu-probe": 2,
   "ht3d-film-cpu fountain_pen": 2,
-  "tokencheck": 2
+  "tokencheck": 2,
+  "doodles-storybook": 1
  },
  "pending": [],
  "log": [
-  {
-   "t": "12-20 20:08Z",
-   "msg": "mindlore-story-short: no safe automatic fix found"
-  },
-  {
-   "t": "12-20 20:23Z",
-   "msg": "shelfmade-whiteboard: hand-started run failed; reported, no code change"
-  },
   {
    "t": "12-20 20:23Z",
    "msg": "ht-yt: hand-started run failed; reported, no code change"
@@ -255,9 +248,17 @@
   {
    "t": "12-31 18:04Z",
    "msg": "ntfy-alert: no safe automatic fix found"
+  },
+  {
+   "t": "01-01 08:45Z",
+   "msg": "mindlore-story-short: API quota/rate limit: resets by itself (no change needed)"
+  },
+  {
+   "t": "01-01 08:45Z",
+   "msg": "doodles-storybook: no safe automatic fix found"
   }
  ],
- "at": "2027-01-01T07:35:50Z",
+ "at": "2027-01-01T08:45:33Z",
  "undone": [
   {
    "sha": "6f5aefb7c491fc98f6cf17d60587c8db64b7dd25"
@@ -275,7 +276,7 @@
  "seen": {
   "shelfmade-whiteboard": 50674792947,
   "ht-yt": 50997308034,
-  "mindlore-story-short": 50889329913,
+  "mindlore-story-short": 53113468494,
   "review-publish": 50698071016,
   "sys-mindlore-status": 50784299592,
   "care-drill": 50870422600,
@@ -289,7 +290,7 @@
   "ht3d-film-cpu scissors": 51477168578,
   "ht3d-film-cpu thermos": 51565063137,
   "ht3d-film-cpu roller_blind": 51617746282,
-  "doodles-storybook": 52338327232,
+  "doodles-storybook": 53108503464,
   "test-all": 51821425829,
   "ht3d-film-cpu mech_pencil": 51975990929,
   "ht3d-film-cpu doorbell": 52041393343,
@@ -307,6 +308,8 @@
   "ht3d-film-cpu thermos": 1,
   "doodles-cpu-probe": 1,
   "ht3d-film-cpu fountain_pen": 1,
-  "tokencheck": 5
+  "tokencheck": 5,
+  "mindlore-story-short": 1,
+  "doodles-storybook": 1
  }
 }
