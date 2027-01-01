@@ -9,5 +9,10 @@
  "howitticks": {
   "what": "YouTube refused a custom cover for this channel: open youtube.com/verify signed in as this channel and verify it once (phone), so every video can get its own cover",
   "since": "2026-12-21T08:01Z"
+ },
+ "youtube-rules": {
+  "what": "YouTube changed its policy pages: monetization (inauthentic + reused content). Read them and update YOUTUBE-RULES.md and the rules check together (nothing was changed automatically)",
+  "since": "2027-01-01T18:30Z",
+  "source": "tools/yt_rules_pages.py (monthly)"
  }
 }
