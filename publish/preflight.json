@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T20:10:07+00:00",
+ "at": "2027-01-01T20:26:22+00:00",
  "ready": "bad",
  "checks": [
   {
@@ -10,12 +10,12 @@
   {
    "name": "Jobs",
    "level": "warn",
-   "text": "last run failed: clip-fetch, ntfy-alert"
+   "text": "last run failed: clip-fetch"
   },
   {
    "name": "Alerts",
    "level": "bad",
-   "text": "4 open: ALERT: token problem; ALERT: Doodles using too much free GPU; ALERT: YouTube login check failing or st"
+   "text": "3 open: ALERT: token problem; ALERT: YouTube login check failing or st; ALERT: a free service is above 80% used"
   },
   {
    "name": "Keys",
@@ -35,7 +35,7 @@
   {
    "name": "Waiting for review",
    "level": "ok",
-   "text": "3 videos open (autopilot clears them when ON)"
+   "text": "0 videos open (autopilot clears them when ON)"
   }
  ]
 }
