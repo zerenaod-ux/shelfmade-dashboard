@@ -101,3 +101,4 @@
 {"at": "2027-01-01T09:05Z", "kind": "rerun", "workflow": "mindlore-story-short", "run": 53113468494, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2027-01-01T17:22Z", "kind": "rerun", "workflow": "tokencheck", "run": 53169989731, "what": "failed: re-ran its failed jobs once (ok)"}
 {"at": "2027-01-01T17:43Z", "kind": "doctor", "workflow": "tokencheck", "run": 53169989731, "what": "failed again after the re-run: doctor started (ok)"}
+{"at": "2027-01-01T21:40Z", "kind": "rerun", "workflow": "tokencheck", "run": 53201704276, "what": "failed: re-ran its failed jobs once (ok)"}
