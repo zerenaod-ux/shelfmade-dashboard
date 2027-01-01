@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T18:25:17Z",
+ "at": "2027-01-01T19:51:30Z",
  "items": [
   {
    "system": "How It Ticks",
@@ -56,6 +56,12 @@
    "what": "Record the lines and upload one file",
    "title": "ep002",
    "since": "2027-01-01T17:46:42Z"
+  },
+  {
+   "system": "youtube-rules",
+   "what": "YouTube changed its policy pages: monetization (inauthentic + reused content). Read them and update YOUTUBE-RULES.md and the rules check together (nothing was changed automatically)",
+   "title": "Video covers",
+   "since": "2027-01-01T18:30Z"
   }
  ],
  "auto_waiting": {},
