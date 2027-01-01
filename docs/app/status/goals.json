@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T18:49:24Z",
+ "at": "2027-01-01T13:02:01Z",
  "rule": "Goal now: 1,000 subscribers and either 4,000 long-video watch hours in 12 months or 10 million Shorts views in 90 days. From Feb 1 2027 new channels need 8,000 hours or 20 million Shorts views. Studio's qualified counts are a little lower.",
  "channels": [
   {
@@ -7,17 +7,17 @@
    "subscribers": 12,
    "ok": true,
    "long_hours_365d": 4.0,
-   "shorts_views_90d": 4536,
-   "line": "12 of 1,000 subscribers (1%). Path A: 4 of 4,000 long-video watch hours, 12 months (0%). Path B: 4,536 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 4556,
+   "line": "12 of 1,000 subscribers (1%). Path A: 4 of 4,000 long-video watch hours, 12 months (0%). Path B: 4,556 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (988 more), then long videos (watch hours), the path furthest along"
   },
   {
    "name": "MindLore",
    "subscribers": 18,
    "ok": true,
-   "long_hours_365d": 5.8,
-   "shorts_views_90d": 17407,
-   "line": "18 of 1,000 subscribers (1%). Path A: 5 of 4,000 long-video watch hours, 12 months (0%). Path B: 17,407 of 10 million Shorts views, 90 days (0%).",
+   "long_hours_365d": 5.9,
+   "shorts_views_90d": 17472,
+   "line": "18 of 1,000 subscribers (1%). Path A: 5 of 4,000 long-video watch hours, 12 months (0%). Path B: 17,472 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (982 more), then Shorts (views), the path furthest along"
   },
   {
@@ -25,8 +25,8 @@
    "subscribers": 3,
    "ok": true,
    "long_hours_365d": 0.4,
-   "shorts_views_90d": 1639,
-   "line": "3 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 1,639 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 1642,
+   "line": "3 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 1,642 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (997 more), then Shorts (views), the path furthest along"
   },
   {
@@ -34,8 +34,8 @@
    "subscribers": 28,
    "ok": true,
    "long_hours_365d": 0.0,
-   "shorts_views_90d": 28044,
-   "line": "28 of 1,000 subscribers (2%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 28,044 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 29493,
+   "line": "28 of 1,000 subscribers (2%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 29,493 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (972 more), then Shorts (views), the path furthest along"
   },
   {
@@ -43,8 +43,8 @@
    "subscribers": 8,
    "ok": true,
    "long_hours_365d": 0.4,
-   "shorts_views_90d": 31,
-   "line": "8 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 31 of 10 million Shorts views, 90 days (0%).",
+   "shorts_views_90d": 32,
+   "line": "8 of 1,000 subscribers (0%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 32 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (992 more), then long videos (watch hours), the path furthest along"
   },
   {
