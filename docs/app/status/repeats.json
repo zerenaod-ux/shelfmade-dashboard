@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T20:49Z",
+ "at": "2027-01-01T22:01Z",
  "note": "Report only. Title comparison; a pair is something to look at.",
  "systems": [
   {
@@ -7,7 +7,19 @@
    "name": "ShelfMade",
    "checked": 129,
    "repeats": [],
-   "crowds": []
+   "crowds": [
+    {
+     "author": "Plato",
+     "count": 3,
+     "from": "2027-01-05",
+     "to": "2027-01-11",
+     "titles": [
+      "Plato: Cruelty Inflicts the Worst Damage on You 💥",
+      "Plato: Dying for Bad Laws Is Better than Treason ⚖",
+      "Plato: The Unexamined Life Is Worthless 🪞"
+     ]
+    }
+   ]
   },
   {
    "system": "mindlore",
@@ -29,7 +41,7 @@
   {
    "system": "doodles",
    "name": "Doodles",
-   "checked": 110,
+   "checked": 112,
    "repeats": [],
    "crowds": []
   },
