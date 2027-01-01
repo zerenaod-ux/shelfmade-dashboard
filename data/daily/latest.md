@@ -12,7 +12,7 @@ Real data only (YouTube API and Buffer). n/a = the platform does not give that n
 | howitticks | youtube | 31,048 (0) | 448 (0) | 0 (0) | 12 (0) | 65 | 2026-12-31 |
 | mindlore | instagram | 1,160 (0) | 2 (0) | 0 (0) | n/a | 26 | 2026-12-31 |
 | mindlore | tiktok | 1,340 (0) | 13 (0) | 0 (0) | n/a | 26 | 2026-12-31 |
-| mindlore | youtube | 17,580 (-342) | 229 (-3) | 132 (+3) | 18 (0) | 263 | 2027-01-01 |
+| mindlore | youtube | 17,581 (-341) | 229 (-3) | 132 (+3) | 18 (0) | 263 | 2027-01-01 |
 | shelfmade | instagram | 662 (0) | 1 (0) | 1 (0) | n/a | 26 | 2026-12-31 |
 | shelfmade | tiktok | 1,344 (0) | 5 (0) | 0 (0) | n/a | 25 | 2026-12-31 |
 | shelfmade | youtube | 4,827 (+73) | 132 (0) | 141 (+3) | 12 (0) | 318 | 2027-01-01 |

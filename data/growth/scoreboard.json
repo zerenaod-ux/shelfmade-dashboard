@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:32:46+00:00",
+ "updated": "2027-01-01T03:37:56+00:00",
  "brands": {
   "shelfmade": {
    "totals": {
@@ -44,7 +44,7 @@
      "title": "Why Venus Spins Backwards \ud83e\ude90",
      "views": 48,
      "vpd": 3.17,
-     "age_days": 15.1,
+     "age_days": 15.2,
      "avg_percent": 6.29,
      "subs": 0
     },
@@ -52,7 +52,7 @@
      "id": "UrcGYsKHtQI",
      "title": "Schopenhauer: Desire Drives Suffering \u26a1",
      "views": 9,
-     "vpd": 2.98,
+     "vpd": 2.97,
      "age_days": 3.0,
      "avg_percent": 51.46000000000001,
      "subs": 0
@@ -73,7 +73,7 @@
      "title": "Why The Horizon Moon Looks Giant \ud83c\udf15",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 32.1,
+     "age_days": 32.2,
      "avg_percent": null,
      "subs": 0
     },
@@ -82,7 +82,7 @@
      "title": "Think before you fight | The Art of War",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 51.1,
+     "age_days": 51.2,
      "avg_percent": null,
      "subs": 0
     },
@@ -522,7 +522,7 @@
   "mindlore": {
    "totals": {
     "videos": 263,
-    "views": 17580,
+    "views": 17581,
     "likes": 229,
     "subs": 18,
     "est_watch_hours": 97.8
@@ -534,7 +534,7 @@
      "id": "dIZDqw3vd6g",
      "title": "Why Teenage Songs Hit So Hard \ud83c\udfa7",
      "views": 1015,
-     "vpd": 202.16,
+     "vpd": 202.02,
      "age_days": 5.0,
      "avg_percent": 37.77,
      "subs": 0
@@ -543,7 +543,7 @@
      "id": "2bOuW9kV2uM",
      "title": "Why Sad Songs Feel So Good \ud83c\udfa7",
      "views": 1164,
-     "vpd": 72.65,
+     "vpd": 72.63,
      "age_days": 16.0,
      "avg_percent": 34.91,
      "subs": 0
@@ -552,7 +552,7 @@
      "id": "Llk3ooKvRTY",
      "title": "Why Writing Notes Helps You Remember Better \ud83d\udcdd",
      "views": 347,
-     "vpd": 66.87,
+     "vpd": 66.83,
      "age_days": 5.2,
      "avg_percent": 54.06999999999999,
      "subs": 0
@@ -561,7 +561,7 @@
      "id": "oEm2lGIiHcs",
      "title": "Why You Copy People Around You \ud83d\udc65",
      "views": 615,
-     "vpd": 60.36,
+     "vpd": 60.34,
      "age_days": 10.2,
      "avg_percent": 34.21,
      "subs": 1
@@ -570,7 +570,7 @@
      "id": "QXWZ02dpCyM",
      "title": "Why A Messy Room Stresses You Out \ud83e\uddf9",
      "views": 340,
-     "vpd": 56.45,
+     "vpd": 56.42,
      "age_days": 6.0,
      "avg_percent": 38.85,
      "subs": 0
@@ -600,7 +600,7 @@
      "title": "Why we notice so little of what is in front of us | William James",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 22.1,
+     "age_days": 22.2,
      "avg_percent": null,
      "subs": 0
     },
@@ -609,7 +609,7 @@
      "title": "Can a crowd be better than the people in it? | Gustave Le Bon",
      "views": 0,
      "vpd": 0.0,
-     "age_days": 29.1,
+     "age_days": 29.2,
      "avg_percent": null,
      "subs": 0
     },
@@ -630,7 +630,7 @@
      "value": "31-45s",
      "n": 36,
      "median_vpd": 17.36,
-     "lift": 37.33,
+     "lift": 37.32,
      "rest_median_vpd": 0.44
     },
     {
@@ -953,13 +953,13 @@
    },
    "lifts_scope": "Shorts only (full videos behave differently, mixing them fooled the numbers)",
    "change_3d": {
-    "views": -594,
+    "views": -593,
     "likes": -1,
     "subs": 0,
     "videos": 6
    },
    "change_7d": {
-    "views": 3031,
+    "views": 3032,
     "likes": 45,
     "subs": 0,
     "videos": 10
