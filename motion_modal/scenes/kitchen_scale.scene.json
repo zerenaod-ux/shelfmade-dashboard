@@ -1,76 +1,739 @@
 {
- "note": "2027-01-01. Why a kitchen scale needs no battery: a cutaway scale. Pan on a spring, a rack hanging under the pan, a small gear on a shaft from the dial board, a long needle on the gear. Metres, z up, camera's home side is -y. Language: docstring of ht3d_parts.py. Check before any render: python3 tools/ht3d_dry_run.py kitchen_scale",
- "studio": {"floor": [0.46, 0.20, 0.30], "back": [0.08, 0.34, 0.30], "size": 0.5, "power": 1.1},
+ "note": "2027-01-01. Why a kitchen scale needs no battery: a cutaway scale. Pan on a spring, a rack hanging under the pan, a small gear on a shaft from the dial board, a long needle on the gear. Metres, z up, camera's home side is -y. Language: docstring of ht3d_parts.py. Check before any render: python3 tools/ht3d_dry_run.py kitchen_scale | 2027-01-01 rewrite after look check 1 (run 53162298226, gates passed, about 5 of 10 by eye): the needle was a short red stick the same colour as the rack and stood straight up, and the board had no marks, so nothing said 'scale'. Now a long dark needle that rests level and sweeps up past six dark marks on the board; the opening is a closer shot.",
+ "studio": {
+  "floor": [
+   0.46,
+   0.2,
+   0.3
+  ],
+  "back": [
+   0.08,
+   0.34,
+   0.3
+  ],
+  "size": 0.5,
+  "power": 1.1
+ },
  "materials": {
-  "base": {"kind": "plastic", "col": [0.10, 0.55, 0.50]},
-  "dial": {"kind": "plastic", "col": [0.97, 0.93, 0.80]},
-  "red": {"kind": "plastic", "col": [0.88, 0.14, 0.10]},
-  "orange": {"kind": "plastic", "col": [1.0, 0.45, 0.05]},
-  "blue": {"kind": "plastic", "col": [0.10, 0.40, 0.95]},
-  "brass": {"kind": "brushed", "col": [0.95, 0.70, 0.25]},
-  "steel": {"kind": "brushed", "col": [0.78, 0.79, 0.82]}
+  "base": {
+   "kind": "plastic",
+   "col": [
+    0.1,
+    0.55,
+    0.5
+   ]
+  },
+  "dial": {
+   "kind": "plastic",
+   "col": [
+    0.97,
+    0.93,
+    0.8
+   ]
+  },
+  "red": {
+   "kind": "plastic",
+   "col": [
+    0.88,
+    0.14,
+    0.1
+   ]
+  },
+  "orange": {
+   "kind": "plastic",
+   "col": [
+    1.0,
+    0.45,
+    0.05
+   ]
+  },
+  "blue": {
+   "kind": "plastic",
+   "col": [
+    0.1,
+    0.4,
+    0.95
+   ]
+  },
+  "brass": {
+   "kind": "brushed",
+   "col": [
+    0.95,
+    0.7,
+    0.25
+   ]
+  },
+  "steel": {
+   "kind": "brushed",
+   "col": [
+    0.78,
+    0.79,
+    0.82
+   ]
+  },
+  "dark": {
+   "kind": "plastic",
+   "col": [
+    0.05,
+    0.05,
+    0.08
+   ]
+  }
  },
  "groups": [
-  {"name": "pan", "at": [-0.030, 0, 0.066]},
-  {"name": "pinion", "at": [0.009, 0, 0.060]},
-  {"name": "needle", "at": [0.009, -0.0165, 0.060]}
+  {
+   "name": "pan",
+   "at": [
+    -0.03,
+    0,
+    0.066
+   ]
+  },
+  {
+   "name": "pinion",
+   "at": [
+    0.009,
+    0,
+    0.06
+   ]
+  },
+  {
+   "name": "needle",
+   "at": [
+    0.009,
+    -0.0165,
+    0.06
+   ]
+  }
  ],
  "parts": [
-  {"name": "scale_base", "kind": "box", "at": [0, 0, 0.008], "size": [0.110, 0.060, 0.016], "mat": "base"},
-  {"name": "dial_board", "kind": "box", "at": [0, 0.032, 0.077], "size": [0.120, 0.004, 0.154], "mat": "dial"},
-  {"name": "scale_spring", "kind": "coil", "at": [-0.030, 0, 0.016], "r": 0.009, "len": 0.050, "turns": 6, "wire": 0.001, "axis": "z", "mat": "steel"},
-  {"name": "pan_post", "kind": "cyl", "at": [-0.030, 0, 0.081], "r": 0.004, "len": 0.030, "axis": "z", "mat": "steel", "in": "pan"},
-  {"name": "pan_plate", "kind": "box", "at": [-0.030, 0, 0.099], "size": [0.070, 0.050, 0.006], "mat": "blue", "in": "pan"},
-  {"name": "weight_ball", "kind": "ball", "at": [-0.030, 0, 0.1175], "r": 0.015, "mat": "orange", "in": "pan"},
-  {"name": "tooth_rack", "kind": "box", "at": [-0.008, 0, 0.066], "size": [0.006, 0.008, 0.060], "mat": "red", "in": "pan"},
-  {"name": "gear_shaft", "kind": "cyl", "at": [0.009, 0.013, 0.060], "r": 0.002, "len": 0.034, "axis": "y", "mat": "steel", "touches": ["small_gear"]},
-  {"name": "small_gear", "kind": "gear", "at": [0.009, 0, 0.060], "r": 0.013, "teeth": 12, "th": 0.006, "axis": "y", "mat": "brass", "in": "pinion", "touches": ["gear_shaft", "needle_hub"]},
-  {"name": "needle_hub", "kind": "cyl", "at": [0.009, -0.009, 0.060], "r": 0.004, "len": 0.012, "axis": "y", "mat": "steel", "in": "needle", "touches": ["small_gear", "gear_shaft"]},
-  {"name": "long_needle", "kind": "box", "at": [0.009, -0.0165, 0.072], "size": [0.004, 0.003, 0.032], "mat": "red", "in": "needle"}
+  {
+   "name": "scale_base",
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0.008
+   ],
+   "size": [
+    0.11,
+    0.06,
+    0.016
+   ],
+   "mat": "base"
+  },
+  {
+   "name": "dial_board",
+   "kind": "box",
+   "at": [
+    0,
+    0.032,
+    0.077
+   ],
+   "size": [
+    0.12,
+    0.004,
+    0.154
+   ],
+   "mat": "dial"
+  },
+  {
+   "name": "scale_spring",
+   "kind": "coil",
+   "at": [
+    -0.03,
+    0,
+    0.016
+   ],
+   "r": 0.009,
+   "len": 0.05,
+   "turns": 6,
+   "wire": 0.001,
+   "axis": "z",
+   "mat": "steel"
+  },
+  {
+   "name": "pan_post",
+   "kind": "cyl",
+   "at": [
+    -0.03,
+    0,
+    0.081
+   ],
+   "r": 0.004,
+   "len": 0.03,
+   "axis": "z",
+   "mat": "steel",
+   "in": "pan"
+  },
+  {
+   "name": "pan_plate",
+   "kind": "box",
+   "at": [
+    -0.03,
+    0,
+    0.099
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.006
+   ],
+   "mat": "blue",
+   "in": "pan"
+  },
+  {
+   "name": "weight_ball",
+   "kind": "ball",
+   "at": [
+    -0.03,
+    0,
+    0.1175
+   ],
+   "r": 0.015,
+   "mat": "orange",
+   "in": "pan"
+  },
+  {
+   "name": "tooth_rack",
+   "kind": "box",
+   "at": [
+    -0.008,
+    0,
+    0.066
+   ],
+   "size": [
+    0.006,
+    0.008,
+    0.06
+   ],
+   "mat": "red",
+   "in": "pan"
+  },
+  {
+   "name": "gear_shaft",
+   "kind": "cyl",
+   "at": [
+    0.009,
+    0.013,
+    0.06
+   ],
+   "r": 0.002,
+   "len": 0.034,
+   "axis": "y",
+   "mat": "steel",
+   "touches": [
+    "small_gear"
+   ]
+  },
+  {
+   "name": "small_gear",
+   "kind": "gear",
+   "at": [
+    0.009,
+    0,
+    0.06
+   ],
+   "r": 0.013,
+   "teeth": 12,
+   "th": 0.006,
+   "axis": "y",
+   "mat": "brass",
+   "in": "pinion",
+   "touches": [
+    "gear_shaft",
+    "needle_hub"
+   ]
+  },
+  {
+   "name": "needle_hub",
+   "kind": "cyl",
+   "at": [
+    0.009,
+    -0.009,
+    0.06
+   ],
+   "r": 0.004,
+   "len": 0.012,
+   "axis": "y",
+   "mat": "steel",
+   "in": "needle",
+   "touches": [
+    "small_gear",
+    "gear_shaft"
+   ]
+  },
+  {
+   "name": "long_needle",
+   "kind": "box",
+   "at": [
+    0.029,
+    -0.0165,
+    0.06
+   ],
+   "size": [
+    0.04,
+    0.003,
+    0.004
+   ],
+   "mat": "dark",
+   "in": "needle"
+  },
+  {
+   "name": "dial_mark_1",
+   "kind": "box",
+   "at": [
+    0.055,
+    0.029,
+    0.06
+   ],
+   "size": [
+    0.006,
+    0.002,
+    0.0025
+   ],
+   "mat": "dark",
+   "touches": [
+    "dial_board"
+   ]
+  },
+  {
+   "name": "dial_mark_2",
+   "kind": "box",
+   "at": [
+    0.0527,
+    0.029,
+    0.0742
+   ],
+   "size": [
+    0.006,
+    0.002,
+    0.0025
+   ],
+   "mat": "dark",
+   "touches": [
+    "dial_board"
+   ]
+  },
+  {
+   "name": "dial_mark_3",
+   "kind": "box",
+   "at": [
+    0.0467,
+    0.029,
+    0.0864
+   ],
+   "size": [
+    0.006,
+    0.002,
+    0.0025
+   ],
+   "mat": "dark",
+   "touches": [
+    "dial_board"
+   ]
+  },
+  {
+   "name": "dial_mark_4",
+   "kind": "box",
+   "at": [
+    0.0367,
+    0.029,
+    0.0967
+   ],
+   "size": [
+    0.0025,
+    0.002,
+    0.006
+   ],
+   "mat": "dark",
+   "touches": [
+    "dial_board"
+   ]
+  },
+  {
+   "name": "dial_mark_5",
+   "kind": "box",
+   "at": [
+    0.0247,
+    0.029,
+    0.1032
+   ],
+   "size": [
+    0.0025,
+    0.002,
+    0.006
+   ],
+   "mat": "dark",
+   "touches": [
+    "dial_board"
+   ]
+  },
+  {
+   "name": "dial_mark_6",
+   "kind": "box",
+   "at": [
+    0.009,
+    0.029,
+    0.106
+   ],
+   "size": [
+    0.0025,
+    0.002,
+    0.006
+   ],
+   "mat": "dark",
+   "touches": [
+    "dial_board"
+   ]
+  }
  ],
- "order": ["scale", "fail_read", "rack", "gear", "fail_small", "needle", "dial", "heavy", "loop"],
+ "order": [
+  "scale",
+  "fail_read",
+  "rack",
+  "gear",
+  "fail_small",
+  "needle",
+  "dial",
+  "heavy",
+  "loop"
+ ],
  "beats": {
-  "scale": {"view": "whole", "about": [],
-   "moves": [{"what": "pan", "do": "shake", "axis": "y", "deg": 1.5, "at": 0.5, "dur": 0.6},
-             {"what": "weight_ball", "do": "hide", "at": 0.0, "until": "fail_read"},
-             {"what": "tooth_rack", "do": "hide", "at": 0.0, "until": "rack"},
-             {"what": "pinion", "do": "hide", "at": 0.0, "until": "gear"},
-             {"what": "gear_shaft", "do": "hide", "at": 0.0, "until": "gear"},
-             {"what": "needle", "do": "hide", "at": 0.0, "until": "needle"}]},
-  "fail_read": {"view": "close", "about": ["pan", "scale_spring"],
-   "moves": [{"what": "weight_ball", "do": "appear", "at": 0.1},
-             {"what": "pan", "do": "slide", "by": [0, 0, -0.012], "from": 0.2, "to": 0.5},
-             {"what": "scale_spring", "do": "stretch", "axis": "z", "to": 0.76, "from": 0.2, "to_at": 0.5}]},
-  "rack": {"view": "close", "about": ["tooth_rack"],
-   "moves": [{"what": "tooth_rack", "do": "appear", "at": 0.1},
-             {"what": "tooth_rack", "do": "shake", "axis": "y", "deg": 2, "at": 0.5, "dur": 0.5}]},
-  "gear": {"view": "close", "about": ["small_gear", "tooth_rack"],
-   "moves": [{"what": "pinion", "do": "appear", "at": 0.08}, {"what": "gear_shaft", "do": "appear", "at": 0.08},
-             {"what": "pan", "do": "slide", "by": [0, 0, -0.012], "from": 0.45, "to": 0.75},
-             {"what": "scale_spring", "do": "stretch", "axis": "z", "to": 0.76, "from": 0.45, "to_at": 0.75},
-             {"what": "pinion", "do": "swing", "axis": "y", "deg": -53, "from": 0.45, "to": 0.75}]},
-  "fail_small": {"view": "close", "about": ["small_gear"],
-   "moves": [{"what": "pan", "do": "slide", "by": [0, 0, -0.012], "from": 0.15, "to": 0.5},
-             {"what": "scale_spring", "do": "stretch", "axis": "z", "to": 0.76, "from": 0.15, "to_at": 0.5},
-             {"what": "pinion", "do": "swing", "axis": "y", "deg": -53, "from": 0.15, "to": 0.5}]},
-  "needle": {"view": "close", "about": ["needle", "small_gear"],
-   "moves": [{"what": "needle", "do": "appear", "at": 0.1},
-             {"what": "pan", "do": "slide", "by": [0, 0, -0.012], "from": 0.45, "to": 0.7},
-             {"what": "scale_spring", "do": "stretch", "axis": "z", "to": 0.76, "from": 0.45, "to_at": 0.7},
-             {"what": "pinion", "do": "swing", "axis": "y", "deg": -53, "from": 0.45, "to": 0.7},
-             {"what": "needle", "do": "swing", "axis": "y", "deg": -53, "from": 0.45, "to": 0.7}]},
-  "dial": {"view": "whole", "about": [],
-   "moves": [{"what": "dial_board", "do": "shake", "axis": "y", "deg": 1, "at": 0.3, "dur": 0.5},
-             {"what": "needle", "do": "shake", "axis": "y", "deg": 5, "at": 0.5, "dur": 0.6}]},
-  "heavy": {"view": "whole", "about": [],
-   "moves": [{"what": "pan", "do": "slide", "by": [0, 0, -0.016], "from": 0.12, "to": 0.5},
-             {"what": "scale_spring", "do": "stretch", "axis": "z", "to": 0.68, "from": 0.12, "to_at": 0.5},
-             {"what": "pinion", "do": "swing", "axis": "y", "deg": -70, "from": 0.12, "to": 0.5},
-             {"what": "needle", "do": "swing", "axis": "y", "deg": -70, "from": 0.12, "to": 0.5}]},
-  "loop": {"view": "whole", "about": [],
-   "moves": [{"what": "pan", "do": "slide", "by": [0, 0, -0.012], "from": 0.1, "to": 0.4},
-             {"what": "scale_spring", "do": "stretch", "axis": "z", "to": 0.76, "from": 0.1, "to_at": 0.4},
-             {"what": "pinion", "do": "swing", "axis": "y", "deg": -53, "from": 0.1, "to": 0.4},
-             {"what": "needle", "do": "swing", "axis": "y", "deg": -53, "from": 0.1, "to": 0.4}]}
+  "scale": {
+   "view": "close",
+   "about": [
+    "scale_base",
+    "dial_board"
+   ],
+   "moves": [
+    {
+     "what": "pan",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.5,
+     "at": 0.5,
+     "dur": 0.6
+    },
+    {
+     "what": "weight_ball",
+     "do": "hide",
+     "at": 0.0,
+     "until": "fail_read"
+    },
+    {
+     "what": "tooth_rack",
+     "do": "hide",
+     "at": 0.0,
+     "until": "rack"
+    },
+    {
+     "what": "pinion",
+     "do": "hide",
+     "at": 0.0,
+     "until": "gear"
+    },
+    {
+     "what": "gear_shaft",
+     "do": "hide",
+     "at": 0.0,
+     "until": "gear"
+    },
+    {
+     "what": "needle",
+     "do": "hide",
+     "at": 0.0,
+     "until": "needle"
+    }
+   ]
+  },
+  "fail_read": {
+   "view": "close",
+   "about": [
+    "pan",
+    "scale_spring"
+   ],
+   "moves": [
+    {
+     "what": "weight_ball",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "pan",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.012
+     ],
+     "from": 0.2,
+     "to": 0.5
+    },
+    {
+     "what": "scale_spring",
+     "do": "stretch",
+     "axis": "z",
+     "to": 0.76,
+     "from": 0.2,
+     "to_at": 0.5
+    }
+   ]
+  },
+  "rack": {
+   "view": "close",
+   "about": [
+    "tooth_rack"
+   ],
+   "moves": [
+    {
+     "what": "tooth_rack",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "tooth_rack",
+     "do": "shake",
+     "axis": "y",
+     "deg": 2,
+     "at": 0.5,
+     "dur": 0.5
+    }
+   ]
+  },
+  "gear": {
+   "view": "close",
+   "about": [
+    "small_gear",
+    "tooth_rack"
+   ],
+   "moves": [
+    {
+     "what": "pinion",
+     "do": "appear",
+     "at": 0.08
+    },
+    {
+     "what": "gear_shaft",
+     "do": "appear",
+     "at": 0.08
+    },
+    {
+     "what": "pan",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.012
+     ],
+     "from": 0.45,
+     "to": 0.75
+    },
+    {
+     "what": "scale_spring",
+     "do": "stretch",
+     "axis": "z",
+     "to": 0.76,
+     "from": 0.45,
+     "to_at": 0.75
+    },
+    {
+     "what": "pinion",
+     "do": "swing",
+     "axis": "y",
+     "deg": -53,
+     "from": 0.45,
+     "to": 0.75
+    }
+   ]
+  },
+  "fail_small": {
+   "view": "close",
+   "about": [
+    "small_gear"
+   ],
+   "moves": [
+    {
+     "what": "pan",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.012
+     ],
+     "from": 0.15,
+     "to": 0.5
+    },
+    {
+     "what": "scale_spring",
+     "do": "stretch",
+     "axis": "z",
+     "to": 0.76,
+     "from": 0.15,
+     "to_at": 0.5
+    },
+    {
+     "what": "pinion",
+     "do": "swing",
+     "axis": "y",
+     "deg": -53,
+     "from": 0.15,
+     "to": 0.5
+    }
+   ]
+  },
+  "needle": {
+   "view": "close",
+   "about": [
+    "needle",
+    "small_gear"
+   ],
+   "moves": [
+    {
+     "what": "needle",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "pan",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.012
+     ],
+     "from": 0.45,
+     "to": 0.7
+    },
+    {
+     "what": "scale_spring",
+     "do": "stretch",
+     "axis": "z",
+     "to": 0.76,
+     "from": 0.45,
+     "to_at": 0.7
+    },
+    {
+     "what": "pinion",
+     "do": "swing",
+     "axis": "y",
+     "deg": -53,
+     "from": 0.45,
+     "to": 0.7
+    },
+    {
+     "what": "needle",
+     "do": "swing",
+     "axis": "y",
+     "deg": -53,
+     "from": 0.45,
+     "to": 0.7
+    }
+   ]
+  },
+  "dial": {
+   "view": "whole",
+   "about": [],
+   "moves": [
+    {
+     "what": "dial_board",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1,
+     "at": 0.3,
+     "dur": 0.5
+    },
+    {
+     "what": "needle",
+     "do": "shake",
+     "axis": "y",
+     "deg": 5,
+     "at": 0.5,
+     "dur": 0.6
+    }
+   ]
+  },
+  "heavy": {
+   "view": "whole",
+   "about": [],
+   "moves": [
+    {
+     "what": "pan",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.016
+     ],
+     "from": 0.12,
+     "to": 0.5
+    },
+    {
+     "what": "scale_spring",
+     "do": "stretch",
+     "axis": "z",
+     "to": 0.68,
+     "from": 0.12,
+     "to_at": 0.5
+    },
+    {
+     "what": "pinion",
+     "do": "swing",
+     "axis": "y",
+     "deg": -70,
+     "from": 0.12,
+     "to": 0.5
+    },
+    {
+     "what": "needle",
+     "do": "swing",
+     "axis": "y",
+     "deg": -70,
+     "from": 0.12,
+     "to": 0.5
+    }
+   ]
+  },
+  "loop": {
+   "view": "whole",
+   "about": [],
+   "moves": [
+    {
+     "what": "pan",
+     "do": "slide",
+     "by": [
+      0,
+      0,
+      -0.012
+     ],
+     "from": 0.1,
+     "to": 0.4
+    },
+    {
+     "what": "scale_spring",
+     "do": "stretch",
+     "axis": "z",
+     "to": 0.76,
+     "from": 0.1,
+     "to_at": 0.4
+    },
+    {
+     "what": "pinion",
+     "do": "swing",
+     "axis": "y",
+     "deg": -53,
+     "from": 0.1,
+     "to": 0.4
+    },
+    {
+     "what": "needle",
+     "do": "swing",
+     "axis": "y",
+     "deg": -53,
+     "from": 0.1,
+     "to": 0.4
+    }
+   ]
+  }
  }
 }
