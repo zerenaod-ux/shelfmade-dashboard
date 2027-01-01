@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01T17:22Z",
+ "at": "2027-01-01T17:43Z",
  "actions": [
   {
-   "at": "2027-01-01T17:22Z",
-   "kind": "rerun",
+   "at": "2027-01-01T17:43Z",
+   "kind": "doctor",
    "workflow": "tokencheck",
    "run": 53169989731,
-   "what": "failed: re-ran its failed jobs once (ok)"
+   "what": "failed again after the re-run: doctor started (ok)"
   }
  ],
  "plain": "1 things handled"
