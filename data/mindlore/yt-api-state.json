@@ -528,6 +528,17 @@
     "distance": 18,
     "note": "frame at 12.0 s"
    }
+  },
+  "gh843-ml-youtube": {
+   "video": "Bu5fQn2aCDU",
+   "due": "2027-01-15T23:00:00.000Z",
+   "title": "How a Plastic Toy Changed Behavior \ud83e\udd4a",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "c19c3ce1dc9de1e0",
+    "distance": 16,
+    "note": "frame at 3.0 s"
+   }
   }
  },
  "parked": {
@@ -625,8 +636,8 @@
  "held_repeat": {
   "gh683-ml-youtube": {
    "title": "Why Lunch Triggers Sudden Fatigue \ud83d\ude34",
-   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 10.0 days apart, like 0.60)",
-   "checked": "2027-01-01T15:52Z"
+   "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 23.8 days apart, like 0.60)",
+   "checked": "2027-01-01T23:55Z"
   }
  }
 }
