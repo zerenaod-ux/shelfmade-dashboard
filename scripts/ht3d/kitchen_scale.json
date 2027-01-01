@@ -1,0 +1,21 @@
+{
+  "topic": "kitchen_scale",
+  "title": "Why a Kitchen Scale Needs No Battery",
+  "style": "build",
+  "beats": [
+    {"action": "scale", "say": "A kitchen scale weighs your flour with no battery and no chip. Start with a pan sitting on a spring."},
+    {"action": "fail_read", "say": "Put a weight on it, and the pan sinks a little. But a little is too small to read."},
+    {"action": "rack", "say": "So you hang a bar with teeth under the pan. It's called a rack."},
+    {"action": "gear", "say": "Next to it goes a small gear. When the rack drops, its teeth turn the gear."},
+    {"action": "fail_small", "say": "But the gear is tiny. It turns, and you still can't tell how far."},
+    {"action": "needle", "say": "So you fix a long needle to the gear. The gear turns a little, and the tip of the needle swings far, like the end of a long broom."},
+    {"action": "dial", "say": "Behind the needle goes a dial, so every spot means a weight."},
+    {"action": "heavy", "say": "Add more weight, and the spring squeezes more. The rack drops further, and the needle swings further."},
+    {"action": "loop", "say": "The pan sinks half an inch, and the needle's tip travels more than twice as far."}
+  ],
+  "keywords": [{"beat": "rack", "word": "rack"}],
+  "description": "A mechanical kitchen scale is a spring scale with a rack and pinion. Weight on the pan compresses a spring by a small distance that grows with the weight. A toothed rack fixed to the pan turns a small pinion gear, and a long needle on the gear's shaft magnifies that small movement into a sweep across the dial. Real scales add a zero adjustment and often a second spring or a lever; the idea is the same.",
+  "ending_type": "number",
+  "visual_idea": "rack_focus",
+  "note_2027_01_01": "Written by Claude (owner's word Dec 27 6:49 PM CT: Claude writes the scripts). Fourth film made from ready parts (motion_modal/scenes/kitchen_scale.scene.json). Opens by saying the surprising thing, no question word. Title 7 words, starts with Why. In the scene the pan sinks 12 mm and the needle tip (28 mm from the shaft, turning 53 degrees) travels about 26 mm: the ending's numbers."
+}
