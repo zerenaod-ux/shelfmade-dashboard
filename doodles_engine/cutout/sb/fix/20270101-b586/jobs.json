@@ -1,0 +1,300 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: ",
+  "insert": "An extreme close-up in the same Pixar-style 3D animated world, the same place, colours and soft warm light as the reference picture. NO people at all: no Leo, no Mia, no faces, no hands, no arms. No logos, no brand marks, no written words, letters, captions or speech bubbles. One object fills most of the picture, sharp, in the middle. Show ONLY this: "
+ },
+ "jobs": [
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo holds the heavy orange bucket with both arms, sagging under the weight. Mia smiles proudly with the sparkling ring on her hand. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds the heavy orange bucket with both arms, sagging under the weight. Mia smiles proudly with the sparkling ring on her hand. (Last try was wrong: The ring is on Leo's hand instead of Mia's, Leo is not holding the bucket with both arms, and there are no rocks visible in the bucket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 550,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a19p",
+   "kind": "variant",
+   "prompt": "Leo holds the heavy orange bucket with both arms, sagging under the weight. Mia smiles proudly with the sparkling ring on her hand. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo holds the heavy orange bucket with both arms, sagging under the weight. Mia smiles proudly with the sparkling ring on her hand. (Last try was wrong: The ring is on Leo's hand instead of Mia's, Leo is not holding the bucket with both arms, and there are no rocks visible in the bucket.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 800,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a18_0.png"
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Leo is leaning down, dropping the small blue box into the orange bucket. Mia is looking at a shelf of hammers. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is leaning down, dropping the small blue box into the orange bucket. Mia is looking at a shelf of hammers. (Last try was wrong: the narrator line specifies a velvet box, but the object being held is a blue plastic shovel/scoop.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 532,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Mia is looking at a heavy bag of gravel on a low shelf. Leo is standing back with a proud grin. The orange bucket is still there. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is looking at a heavy bag of gravel on a low shelf. Leo is standing back with a proud grin. The orange bucket is still there. (Last try was wrong: Leo is holding the bag of gravel instead of Mia looking at it, and Mia is not doing the action implied by the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 534,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a03p",
+   "kind": "variant",
+   "prompt": "Mia is looking at a heavy bag of gravel on a low shelf. Leo is standing back with a proud grin. The orange bucket is still there. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is looking at a heavy bag of gravel on a low shelf. Leo is standing back with a proud grin. The orange bucket is still there. (Last try was wrong: Leo is holding the bag of gravel instead of Mia looking at it, and Mia is not doing the action implied by the narrator line.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 784,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a02_0.png"
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "Mia is lifting the heavy plastic bag of gravel with both hands. Leo looks slightly confused. The orange bucket remains. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is lifting the heavy plastic bag of gravel with both hands. Leo looks slightly confused. The orange bucket remains. (Last try was wrong: Mia is supposed to grab/hold the heavy bag of gravel, but Leo is holding it with both hands instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 535,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a04p",
+   "kind": "variant",
+   "prompt": "Mia is lifting the heavy plastic bag of gravel with both hands. Leo looks slightly confused. The orange bucket remains. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is lifting the heavy plastic bag of gravel with both hands. Leo looks slightly confused. The orange bucket remains. (Last try was wrong: Mia is supposed to grab/hold the heavy bag of gravel, but Leo is holding it with both hands instead.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 785,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a02_0.png"
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "Mia is pouring the gray rocks into the bucket. Leo\u2019s eyes are wide with shock. The bucket now contains gray rocks. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is pouring the gray rocks into the bucket. Leo\u2019s eyes are wide with shock. The bucket now contains gray rocks. (Last try was wrong: Leo is pouring the rocks into the bucket, not Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 536,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a05p",
+   "kind": "variant",
+   "prompt": "Mia is pouring the gray rocks into the bucket. Leo\u2019s eyes are wide with shock. The bucket now contains gray rocks. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is pouring the gray rocks into the bucket. Leo\u2019s eyes are wide with shock. The bucket now contains gray rocks. (Last try was wrong: Leo is pouring the rocks into the bucket, not Mia.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 786,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a02_0.png"
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "The bucket is now half-full of gray rocks. Leo is clutching his head. Mia is smiling, proud of her help. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The bucket is now half-full of gray rocks. Leo is clutching his head. Mia is smiling, proud of her help. (Last try was wrong: the narrator line refers to a box vanishing, but the picture shows a bucket of rocks instead of a box.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 537,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a06p",
+   "kind": "variant",
+   "prompt": "The bucket is now half-full of gray rocks. Leo is clutching his head. Mia is smiling, proud of her help. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: The bucket is now half-full of gray rocks. Leo is clutching his head. Mia is smiling, proud of her help. (Last try was wrong: the narrator line refers to a box vanishing, but the picture shows a bucket of rocks instead of a box.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 787,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a02_0.png"
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo is tossing gray rocks out of the bucket. Mia is leaning over him, watching intently. The bucket is messy. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is tossing gray rocks out of the bucket. Mia is leaning over him, watching intently. The bucket is messy. (Last try was wrong: The narrator line says 'He dug', but Leo is tossing rocks out of the bucket instead of digging.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 539,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a08p",
+   "kind": "variant",
+   "prompt": "Leo is tossing gray rocks out of the bucket. Mia is leaning over him, watching intently. The bucket is messy. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Leo is tossing gray rocks out of the bucket. Mia is leaning over him, watching intently. The bucket is messy. (Last try was wrong: The narrator line says 'He dug', but Leo is tossing rocks out of the bucket instead of digging.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 789,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a07_0.png"
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Mia is reaching for a yellow and black power sprayer on the shelf. Leo is still staring at the dirty ring in the open box. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is reaching for a yellow and black power sprayer on the shelf. Leo is still staring at the dirty ring in the open box. (Last try was wrong: Mia is not reaching for a sprayer; both are holding sprayers/tools near a box, and Mia is wearing a white puffer jacket and scarf instead of the intended scene action.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 542,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a11p",
+   "kind": "variant",
+   "prompt": "Mia is reaching for a yellow and black power sprayer on the shelf. Leo is still staring at the dirty ring in the open box. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is reaching for a yellow and black power sprayer on the shelf. Leo is still staring at the dirty ring in the open box. (Last try was wrong: Mia is not reaching for a sprayer; both are holding sprayers/tools near a box, and Mia is wearing a white puffer jacket and scarf instead of the intended scene action.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 792,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a10_0.png"
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Mia holds the sprayer nozzle inches away from Leo\u2019s hands. Leo looks up with sudden fear. The dusty box and ring are between them. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the sprayer nozzle inches away from Leo\u2019s hands. Leo looks up with sudden fear. The dusty box and ring are between them. (Last try was wrong: Mia is supposed to hold the sprayer nozzle, but Leo is holding it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 543,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a12p",
+   "kind": "variant",
+   "prompt": "Mia holds the sprayer nozzle inches away from Leo\u2019s hands. Leo looks up with sudden fear. The dusty box and ring are between them. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia holds the sprayer nozzle inches away from Leo\u2019s hands. Leo looks up with sudden fear. The dusty box and ring are between them. (Last try was wrong: Mia is supposed to hold the sprayer nozzle, but Leo is holding it.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 793,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a10_0.png"
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "A visible stream of water hits the box. Leo\u2019s face and striped polo shirt are suddenly soaking wet. The box drips water. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A visible stream of water hits the box. Leo\u2019s face and striped polo shirt are suddenly soaking wet. The box drips water. (Last try was wrong: Mia is supposed to blast the box with a water jet, but Leo is the one wet by water and standing by the box while Mia stands completely dry next to him.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 544,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a13p",
+   "kind": "variant",
+   "prompt": "A visible stream of water hits the box. Leo\u2019s face and striped polo shirt are suddenly soaking wet. The box drips water. Props keep their colours: the box is blue, the same box as before. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: A visible stream of water hits the box. Leo\u2019s face and striped polo shirt are suddenly soaking wet. The box drips water. (Last try was wrong: Mia is supposed to blast the box with a water jet, but Leo is the one wet by water and standing by the box while Mia stands completely dry next to him.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 794,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a10_0.png"
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia is sliding the sparkling ring onto her finger. She is beaming with joy. Leo is still dripping with water in his soaked polo. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is sliding the sparkling ring onto her finger. She is beaming with joy. Leo is still dripping with water in his soaked polo. (Last try was wrong: The ring is already on her finger and they are holding hands, whereas the prompt states Mia is sliding it on. Also, Leo's extra disfigured arm is visible wrapping around his own torso.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 548,
+   "seeds": 3,
+   "src": "sb/fix/20270101-b586/master_0.png"
+  },
+  {
+   "name": "a17p",
+   "kind": "variant",
+   "prompt": "Mia is sliding the sparkling ring onto her finger. She is beaming with joy. Leo is still dripping with water in his soaked polo. Leo keeps wearing striped polo shirt and Mia keeps wearing white puffer jacket and scarf. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes. MOST IMPORTANT, it must be clearly visible: Mia is sliding the sparkling ring onto her finger. She is beaming with joy. Leo is still dripping with water in his soaked polo. (Last try was wrong: The ring is already on her finger and they are holding hands, whereas the prompt states Mia is sliding it on. Also, Leo's extra disfigured arm is visible wrapping around his own torso.) Do not swap what Leo and Mia each do or hold. No written words, letters, captions, subtitles or speech bubbles anywhere in the picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 798,
+   "seeds": 2,
+   "src": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/doodles-sbsrc-20270101-b586-1798821195/a16_0.png"
+  },
+  {
+   "name": "a01i",
+   "kind": "insert",
+   "prompt": "A small blue velvet box sits inside a giant orange bucket.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 932,
+   "seeds": 2
+  },
+  {
+   "name": "a04i",
+   "kind": "insert",
+   "prompt": "A heavy gray plastic bag of gravel sits on the concrete floor.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 935,
+   "seeds": 2
+  },
+  {
+   "name": "a05i",
+   "kind": "insert",
+   "prompt": "Gray rocks sit inside an orange bucket on the floor.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 936,
+   "seeds": 2
+  },
+  {
+   "name": "a08i",
+   "kind": "insert",
+   "prompt": "A messy gray plastic bucket with gray rocks sits on the dirt ground.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 939,
+   "seeds": 2
+  },
+  {
+   "name": "a11i",
+   "kind": "insert",
+   "prompt": "A yellow and black power sprayer sits on a wooden shelf.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 942,
+   "seeds": 2
+  },
+  {
+   "name": "a12i",
+   "kind": "insert",
+   "prompt": "A black plastic sprayer nozzle sits on a wooden floor.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 943,
+   "seeds": 2
+  },
+  {
+   "name": "a13i",
+   "kind": "insert",
+   "prompt": "A wet brown cardboard box dripping water sits on a wooden table.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 944,
+   "seeds": 2
+  },
+  {
+   "name": "a17i",
+   "kind": "insert",
+   "prompt": "A sparkling silver ring sits on a dark wooden table.",
+   "src": "sb/fix/20270101-b586/master_0.png",
+   "w": 1088,
+   "h": 1920,
+   "seed": 948,
+   "seeds": 2
+  }
+ ]
+}
