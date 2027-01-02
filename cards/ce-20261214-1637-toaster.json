@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1637-toaster",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "toaster-3d",
+ "title": "How a Toaster Knows When to Pop ⚙",
+ "voice": "unknown",
+ "voice_why": "no voice mark and no render run to tell",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": null,
+  "brightness": null,
+  "release": null,
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T23:01:01.264425+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-18T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "D-TdPTAznWk",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-18T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b220a7a15fab30c3c53818e"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-18T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b220a7b11a78920f8639c70"
+  }
+ },
+ "problems": []
+}

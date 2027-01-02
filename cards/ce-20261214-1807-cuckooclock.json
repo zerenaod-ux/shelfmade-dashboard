@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1807-cuckooclock",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "cuckoo_clock",
+ "title": "How Two Tiny Bellows Make a Cuckoo Sing ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": "2026-12-20T02:14:10Z",
+  "seconds": 46.5,
+  "brightness": 110,
+  "release": "ht3d-cuckoo_clock-rv-50700947882",
+  "script_words": 144
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-20T20:05:00.214007+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-23T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "39SEB7BomZ0",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-24T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b28d05be5e3a1422b580ee1"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-24T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b287889f2c012c1b79297a0"
+  }
+ },
+ "problems": []
+}

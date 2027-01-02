@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1080-fountainpen",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "fountain_pen",
+ "title": "Why a Fountain Pen Doesn't Flood the Page ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 48.1,
+  "brightness": 145,
+  "release": "ht3d-fountain_pen-53045933955",
+  "script_words": 170
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2027-01-01T08:12:43.942569+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-04T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "8d8Dva7fD0w",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-03T03:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b376018bb0f54f22d5093d9"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-03T02:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b3760197dc5efb2731c6a67"
+  }
+ },
+ "problems": []
+}

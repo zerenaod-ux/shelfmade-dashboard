@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261227-1850-lightswitch",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "light_switch",
+ "title": "Why a Light Switch Snaps ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 53.0,
+  "brightness": 141,
+  "release": "ht3d-light_switch-52653941153",
+  "script_words": 168
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-30T14:28:07.207886+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-02T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "622Ud1J3yOE",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-02T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b3528bd6fcef7f14c0a597f"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-02T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b3528bebb0f54f22d5e7953"
+  }
+ },
+ "problems": []
+}

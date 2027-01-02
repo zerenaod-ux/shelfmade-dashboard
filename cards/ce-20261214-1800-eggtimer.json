@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1800-eggtimer",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "egg_timer",
+ "title": "Why a Kitchen Timer Needs No Battery ⚙",
+ "voice": "unknown",
+ "voice_why": "no voice mark and no render run to tell",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 50.9,
+  "brightness": null,
+  "release": "ht3d-egg_timer-49787184058",
+  "script_words": 143
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-16T20:28:07.370874+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-19T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "kExDERfGASI",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-20T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b23360555ab2eb5f0316e54"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-20T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2329e3ee13432a339b1603"
+  }
+ },
+ "problems": []
+}

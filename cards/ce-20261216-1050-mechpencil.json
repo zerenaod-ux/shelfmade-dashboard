@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1050-mechpencil",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "mech_pencil",
+ "title": "Why Pencil Lead Never Slips Back In ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 46.1,
+  "brightness": 129,
+  "release": "ht3d-mech_pencil-52092136675",
+  "script_words": 159
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-27T17:43:20.338505+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-31T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "nu2WG0DhdvQ",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-30T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b314e54463a1e36787b97a6"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-30T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b314e554276e63d63a0d5aa"
+  }
+ },
+ "problems": []
+}

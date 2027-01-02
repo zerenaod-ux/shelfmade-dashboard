@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1925",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "velcro-3d",
+ "title": "How Velcro Grabs Without Glue ⚙",
+ "voice": "unknown",
+ "voice_why": "no voice mark and no render run to tell",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": null,
+  "brightness": null,
+  "release": null,
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T20:24:45.645608+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-18T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "s2oBWSQcOPU",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-25T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b29fa2157f52dcb11fa2ec0"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-25T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b29e3ad57f52dcb11f2bc91"
+  }
+ },
+ "problems": []
+}

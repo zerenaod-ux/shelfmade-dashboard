@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261230-1004-floatvalve",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "float_valve",
+ "title": "Why a Toilet Tank Stops Filling Itself ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 43.9,
+  "brightness": 150,
+  "release": "ht3d-float_valve-52797421700",
+  "script_words": 160
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-31T01:04:37.473492+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-03T18:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "ke6nJHKoins",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-03T01:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b35c710897ea29066d95936"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-03T00:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b35aa39897ea29066cee5fc"
+  }
+ },
+ "problems": []
+}

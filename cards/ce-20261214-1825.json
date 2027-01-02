@@ -1,0 +1,62 @@
+{
+ "id": "ce-20261214-1825",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "windup-car-3d",
+ "title": "How a Wind-Up Car Stores Your Twists ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "not_in_queue",
+  "problem": null,
+  "rerender": null,
+  "seconds": 46.2,
+  "brightness": null,
+  "release": "ht3d-windup_car-rv-50673817510",
+  "script_words": null
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-14T19:32:37.297653+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-24T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "CMgSVSmULVU",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": null,
+     "was_due": "2026-12-24T18:30:00.000Z",
+     "why": "replaced by CMgSVSmULVU (andrew voice, -14 LUFS file)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-17T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2056a857d19cfb16569bab"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-17T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2056ab8e94aac05a3a36cd"
+  }
+ },
+ "problems": []
+}

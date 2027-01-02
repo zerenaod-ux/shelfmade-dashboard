@@ -1,0 +1,62 @@
+{
+ "id": "ce-20261216-1030-doorbell",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "doorbell",
+ "title": "Why a Doorbell Says Ding and Then Dong ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 47.9,
+  "brightness": 125,
+  "release": "ht3d-doorbell-52045721424",
+  "script_words": 161
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-27T17:41:45.364905+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-31T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "QIPjVqBYKAc",
+   "voice": "andrew",
+   "parked_videos": [
+    {
+     "video": "T2K2Z3i_LZ8",
+     "was_due": "2026-12-31T22:30:00.000Z",
+     "why": "replaced by QIPjVqBYKAc (rebuilt film)"
+    }
+   ]
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-31T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b32441671989f398816c7d9"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-31T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b31cdb831208f43e1d0173c"
+  }
+ },
+ "problems": []
+}

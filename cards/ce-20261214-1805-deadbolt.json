@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1805-deadbolt",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "deadbolt",
+ "title": "How a Deadbolt Really Locks Your Door ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 41.7,
+  "brightness": null,
+  "release": "ht3d-deadbolt-rv-50700947882",
+  "script_words": 150
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-15T12:52:29.615968+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-16T22:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "iAybas2ccIc",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-23T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2876fb1ade8fa540d53bbf"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-23T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2876fae5e3a1422b3b4658"
+  }
+ },
+ "problems": []
+}

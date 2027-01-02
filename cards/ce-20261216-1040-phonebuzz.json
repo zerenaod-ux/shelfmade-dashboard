@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1040-phonebuzz",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "phone_buzz",
+ "title": "Why a Lopsided Weight Makes Your Phone Buzz ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 48.2,
+  "brightness": 130,
+  "release": "ht3d-phone_buzz-52113933331",
+  "script_words": 159
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-27T22:12:47.703977+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-01T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "yAwyKpifsnE",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-31T01:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b31b896cd21efd262d402fd"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-31T00:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b31b898463a1e3678a596bd"
+  }
+ },
+ "problems": []
+}

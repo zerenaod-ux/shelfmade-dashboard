@@ -1,0 +1,48 @@
+{
+ "id": "ce-20261215-2045-vacuumv2",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "vacuum_v2",
+ "title": "A vacuum cleaner doesn't suck. The air pushes.",
+ "voice": "unknown",
+ "voice_why": "no voice mark and no render run to tell",
+ "no_post": true,
+ "style_test": true,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 66.5,
+  "brightness": null,
+  "release": "ht3d-vacuum_v2-49704469040",
+  "script_words": 192
+ },
+ "review": {
+  "decision": "none",
+  "at": null
+ },
+ "publish": {
+  "youtube": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "instagram": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  },
+  "tiktok": {
+   "approved": false,
+   "booked": false,
+   "slot": null,
+   "public": false,
+   "parked": false
+  }
+ },
+ "problems": []
+}

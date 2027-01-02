@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261216-1045-rollerblind",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "roller_blind",
+ "title": "Why a Roller Blind Stops Where You Stop ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 48.4,
+  "brightness": 140,
+  "release": "ht3d-roller_blind-52460258298",
+  "script_words": 170
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-29T14:23:38.519900+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-02T22:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "PYaOjOZdnN4",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-02T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b352a44efeef029ca1fd526"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-02T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b352a452d966fc1e3b041de"
+  }
+ },
+ "problems": []
+}

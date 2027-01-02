@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261214-1804-powerwindow",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "power_window",
+ "title": "How a Car Window Goes Up ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 44.8,
+  "brightness": null,
+  "release": "ht3d-power_window-rv-50700947882",
+  "script_words": 148
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2026-12-15T12:31:16.700288+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-17T18:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "dNLJivBEJBA",
+   "voice": "unknown"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-22T03:00:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2876f51ade8fa540d53b62"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2026-12-22T02:30:00.000Z",
+   "public": true,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b2876f41ade8fa540d53b5e"
+  }
+ },
+ "problems": []
+}

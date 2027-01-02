@@ -1,0 +1,55 @@
+{
+ "id": "ce-20261228-1014-soappump",
+ "system": "howitticks",
+ "kind": "short",
+ "topic": "soap_pump",
+ "title": "Why a Soap Pump Never Flows Backward ⚙",
+ "voice": "andrew",
+ "voice_why": "videos.json says andrew",
+ "no_post": false,
+ "style_test": false,
+ "build": {
+  "queue": "delivered",
+  "problem": null,
+  "rerender": null,
+  "seconds": 46.8,
+  "brightness": 136,
+  "release": "ht3d-soap_pump-52993862485",
+  "script_words": 165
+ },
+ "review": {
+  "decision": "approved",
+  "at": "2027-01-01T08:13:50.047769+00:00"
+ },
+ "publish": {
+  "youtube": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-03T22:30:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "youtube-api",
+   "video": "NOSybdkNjCA",
+   "voice": "andrew"
+  },
+  "instagram": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-04T01:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b3761b34ded4d9c91d6363c"
+  },
+  "tiktok": {
+   "approved": true,
+   "booked": true,
+   "slot": "2027-01-04T00:00:00.000Z",
+   "public": false,
+   "parked": false,
+   "by": "buffer",
+   "video": "6b3761b4bb0f54f22d513ec9"
+  }
+ },
+ "problems": []
+}
