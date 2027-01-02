@@ -1,0 +1,27 @@
+{
+ "system": "mindlore",
+ "read_at": "2027-01-02T16:25Z",
+ "days": [
+  "2027-01-02: 2 of 2 YouTube posts  17:00 gh753 Why You Always Overestimate What Peo (youtube-api); 21:00 gh735 Why Walking Past Acquaintances Feels (youtube-api)",
+  "2027-01-03: 2 of 2 YouTube posts  17:00 gh766 Why Flaws Create instant Appeal ☕ (youtube-api); 21:00 gh768 Why Two Equal Lines Look Different 📏 (youtube-api)"
+ ],
+ "booked_through": "2027-01-15",
+ "days_ahead": 13,
+ "full_days_in_a_row_from_tomorrow": 13,
+ "future_youtube_bookings": 28,
+ "old_style_booked_in_future": [],
+ "approved_waiting_for_a_slot": 9,
+ "old_style_approved_kept_off": 0,
+ "parked_on_youtube": 10,
+ "stock": 37,
+ "stock_target": 12,
+ "rule_breaks": [],
+ "ok": true,
+ "viewer_test_bank": {
+  "bank": 22,
+  "checked_ok": 22,
+  "unused": 10,
+  "not_checked_yet": [],
+  "mode": "ab_first_of_run"
+ }
+}
