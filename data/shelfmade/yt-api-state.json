@@ -615,6 +615,19 @@
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
+  },
+  "gh848-youtube": {
+   "video": "0dh7nQl_LCI",
+   "due": "2027-01-12T03:00:00.000Z",
+   "title": "Ruskin: Great Books Are Royal Treasuries \ud83d\udc51",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "da3d92a1684a971f",
+    "distance": 14,
+    "note": "frame at 24.6 s"
+   },
+   "lufs_before": -14.3,
+   "lufs_after": -14.3
   }
  },
  "parked": {
@@ -1010,7 +1023,12 @@
   "gh829-youtube": {
    "title": "Emerson: You Will Never View History the Same \ud83d\udc41",
    "why": "variety: opens like \"Marden: You Will Never Outgrow Your Self Image \ud83e\udde0\" (same first 3 words)",
-   "checked": "2027-01-01T19:28Z"
+   "checked": "2027-01-02T03:00Z"
+  },
+  "gh847-youtube": {
+   "title": "Allen: Control Your Thoughts, Change Your Life \ud83d\udddd",
+   "why": "same topic as gh559-youtube \"Aurelius: Control Your Thoughts \ud83e\udde0\" (2026-12-19, 23.4 days apart, like 0.50)",
+   "checked": "2027-01-02T03:00Z"
   }
  }
 }
