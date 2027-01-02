@@ -1,0 +1,228 @@
+{
+ "prefix": {
+  "variant": "Keep this exact picture unchanged: the same camera, framing, place, props that are not mentioned, and light, the same two characters at the same places and the same size, in the same clothes, the same polished Pixar-style 3D animated look. No logos, no brand marks, no readable text. Change ONLY this, nothing else: ",
+  "plate": "The same Pixar-style 3D animated world, colours and soft warm cinematic lighting as the reference picture, but a different place that is completely EMPTY: NO people and NO characters at all (no Leo, no Mia, nobody, no faces). Vertical picture at standing eye level. No logos, no brand marks, no readable text. ",
+  "scene": "Keep these exact two characters from the reference picture: the same faces, eyes, hair and body size (Leo: curly dark hair; Mia: short dark bob) and the same polished Pixar-style 3D animated look and soft cinematic light. Dress them in NEW clothes as described below (not the hoodie and sweater from the reference). No logos, no brand marks, no readable text anywhere. Put them in a new place: "
+ },
+ "jobs": [
+  {
+   "name": "master",
+   "kind": "scene",
+   "prompt": "A sunny city park bench covered in light winter frost. Leo sits on the left wearing a mustard-yellow hoodie and jeans, holding black sunglasses in his left hand and a closed brown paper coffee cup in his right hand. Mia sits on the right wearing a cozy cream knit sweater, holding a steaming white mug in both hands with a gentle smile. A folded blue knit scarf rests on the bench beside Mia. Leo (left: a young adult man in his twenties, curly dark hair, wearing mustard-yellow hoodie and jeans) and Mia (right: a young adult woman in her twenties, short dark bob, wearing cozy cream knit sweater), the same faces as the reference. Vertical picture.",
+   "w": 1088,
+   "h": 1920,
+   "seed": 128,
+   "seeds": 1
+  },
+  {
+   "name": "a01",
+   "kind": "variant",
+   "prompt": "Mia lifts her mug closer to her face with a soft grin. Leo smirks confidently, raising the sunglasses to eye level. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 32,
+   "seeds": 1
+  },
+  {
+   "name": "a02",
+   "kind": "variant",
+   "prompt": "Leo winks at the camera, holding his brown coffee cup low and raising the sunglasses with a stylish wrist flick. Mia blinks calmly at him. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 33,
+   "seeds": 1
+  },
+  {
+   "name": "a03",
+   "kind": "variant",
+   "prompt": "Leo flips the sunglasses into the air above his face, looking proud. Mia watches the glasses with neutral curiosity while holding her mug. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 34,
+   "seeds": 1
+  },
+  {
+   "name": "a04",
+   "kind": "variant",
+   "prompt": "The sunglasses fall downward toward Leo's nose. Leo tilts his head back expectantly with a wide grin. Mia's eyes follow the falling glasses. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 35,
+   "seeds": 1
+  },
+  {
+   "name": "a05",
+   "kind": "variant",
+   "prompt": "The black sunglasses rest completely upside down and crooked across Leo's nose. His mouth freezes in an awkward open smile. Mia turns her head to look at him, brows slightly raised. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 36,
+   "seeds": 1
+  },
+  {
+   "name": "a06",
+   "kind": "variant",
+   "prompt": "Mia holds her mug with both hands, staring at Leo with a deadpan expression. Leo keeps his frozen smile with upside-down glasses on his nose. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 37,
+   "seeds": 1
+  },
+  {
+   "name": "a07",
+   "kind": "variant",
+   "prompt": "Leo gives a subtle proud chest puffed pose, keeping the upside-down glasses on his nose, holding his coffee cup firmly. Props keep their colours: the cup is brown, the same cup as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 38,
+   "seeds": 1
+  },
+  {
+   "name": "a08",
+   "kind": "variant",
+   "prompt": "Leo uses his mitten-covered hand to nudge the upside-down glasses. Mia tilts her head, watching his struggle. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 39,
+   "seeds": 1
+  },
+  {
+   "name": "a09",
+   "kind": "variant",
+   "prompt": "The black sunglasses are now wedged sideways directly over Leo's mouth. His eyes are wide with shock above them. Mia takes a tiny sip from her mug. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 40,
+   "seeds": 1
+  },
+  {
+   "name": "a10",
+   "kind": "variant",
+   "prompt": "Mia calmly sips her warm tea from the white mug, eyes fixed on Leo. Leo sits motionless with sunglasses stuck over his mouth, still holding his closed coffee cup. Props keep their colours: the cup is brown, the same cup as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 41,
+   "seeds": 1
+  },
+  {
+   "name": "a11",
+   "kind": "variant",
+   "prompt": "Leo ignores the sunglasses on his mouth and raises his brown coffee cup high with a dramatic flair. Mia lowers her mug to watch. Props keep their colours: the mug is white, the same mug as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 42,
+   "seeds": 1
+  },
+  {
+   "name": "a12",
+   "kind": "variant",
+   "prompt": "Leo lifts the paper coffee cup above his head, leaning his torso back in a exaggerated smooth pose. Sunglasses remain stuck on his mouth. Props keep their colours: the cup is brown, the same cup as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 43,
+   "seeds": 1
+  },
+  {
+   "name": "a13",
+   "kind": "variant",
+   "prompt": "Leo tilts the coffee cup over his face while leaning back further. Mia gasps slightly, opening her eyes wider. Props keep their colours: the cup is brown, the same cup as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 44,
+   "seeds": 1
+  },
+  {
+   "name": "a14",
+   "kind": "variant",
+   "prompt": "The plastic lid snaps off the paper cup in mid-air. Liquid coffee begins to pour out. Leo's eyes go wide above the mouth-sunglasses. Props keep their colours: the cup is brown, the same cup as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 45,
+   "seeds": 1
+  },
+  {
+   "name": "a15",
+   "kind": "variant",
+   "prompt": "A large dark brown coffee stain covers the front of Leo's mustard-yellow hoodie. The empty paper cup rests in his hand. Sunglasses remain stuck sideways on his mouth. Mia winces slightly. Props keep their colours: the cup is brown, the same cup as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 46,
+   "seeds": 1
+  },
+  {
+   "name": "a16",
+   "kind": "variant",
+   "prompt": "Leo slumps forward on the bench, coffee stain dripping on his mustard yellow hoodie, glasses sideways on mouth. Mia places her tea mug down on the bench. Props keep their colours: the mug is white, the same mug as before. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 47,
+   "seeds": 1
+  },
+  {
+   "name": "a17",
+   "kind": "variant",
+   "prompt": "Mia picks up the blue knit scarf from the bench, holding it open with a soft smile. Leo remains slumped with coffee stain and sideways glasses. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 48,
+   "seeds": 1
+  },
+  {
+   "name": "a18",
+   "kind": "variant",
+   "prompt": "Mia wraps the thick blue scarf around Leo's neck, covering his lower face, sideways sunglasses, and the coffee stain on his hoodie entirely. Leo sits upright, surprised. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 49,
+   "seeds": 1
+  },
+  {
+   "name": "a19",
+   "kind": "variant",
+   "prompt": "Leo is swaddled up to his nose in the blue scarf, hiding the glasses and stain completely, only his wide eyes visible. Mia steps back, hands on hips with a proud smile. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 50,
+   "seeds": 1
+  },
+  {
+   "name": "a20",
+   "kind": "variant",
+   "prompt": "Leo raises a single mitten in a slow thumbs-up from inside his bundled blue scarf. Mia giggles into her hand. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 51,
+   "seeds": 1
+  },
+  {
+   "name": "a21",
+   "kind": "variant",
+   "prompt": "Mia leans back on the bench, picking up her white mug to drink, smiling warmly. Leo sits proudly beside her wrapped in the blue scarf, eyes bright with accomplishment. Leo keeps wearing mustard-yellow hoodie and jeans and Mia keeps wearing cozy cream knit sweater. A prop described in a new state REPLACES its old state: never two copies of the same prop. Leo and Mia stay young adults, the same age and size. Nothing else changes.",
+   "src_out": "master_0",
+   "w": 1088,
+   "h": 1920,
+   "seed": 52,
+   "seeds": 1
+  }
+ ]
+}
