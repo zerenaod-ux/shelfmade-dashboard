@@ -1,12 +1,12 @@
 {
- "at": "2027-01-02T12:36Z",
+ "at": "2027-01-02T12:57Z",
  "actions": [
   {
-   "at": "2027-01-02T12:36Z",
-   "kind": "stuck",
+   "at": "2027-01-02T12:57Z",
+   "kind": "rerun-stuck",
    "workflow": "doodles-storybook",
-   "run": 53281512934,
-   "what": "running 157 min, normal is at most 151: cancelled, re-run next pass (ok)"
+   "run": "53281512934",
+   "what": "re-run after the stuck cancel (ok)"
   }
  ],
  "plain": "1 things handled"
