@@ -1,0 +1,41 @@
+{
+ "book_id": "st-270102-f3051",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why This Cube Keeps Flipping 🧊",
+ "hook": "Which face of this cube is in front for you?",
+ "thumbnail_headline": "WHICH FACE IS FRONT",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "Which face of this cube is in front for you? Keep looking: it flips, and the other face jumps forward. Louis Necker described it in 1832. The drawing never changes, only your brain's reading of it. The result? Two answers fit, so your brain keeps swapping them. In 2004, Gerald Long and Thomas Toppino reviewed the research. Tired cells and attention both push the flip. In 2005, Jürgen Kornmeier found the switch starts early in vision. The front of this cube is your choice, remade again and again."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Enduring interest in perceptual ambiguity: alternating views of reversible figures such as the cube described by Louis Necker in 1832 depend on both neural fatigue and attention",
+   "who": "Gerald Long and Thomas Toppino",
+   "year": "2004",
+   "place": "Villanova University (Psychological Bulletin)",
+   "paper": "Enduring interest in perceptual ambiguity: alternating views of reversible figures"
+  },
+  {
+   "claim": "The Necker cube, an ambiguous figure disambiguated in early visual processing: brain-wave signs of a reversal appear early in the visual areas",
+   "who": "Jürgen Kornmeier and Michael Bach",
+   "year": "2005",
+   "place": "University of Freiburg (Vision Research)",
+   "paper": "The Necker cube—an ambiguous figure disambiguated in early visual processing"
+  }
+ ],
+ "send_line": "",
+ "source_url": "",
+ "theme": "viewer test: necker",
+ "exp": "",
+ "lane": "viewer_test",
+ "opening": "viewer_test",
+ "opening_lab": {},
+ "source_check": "",
+ "vtest": "necker"
+}

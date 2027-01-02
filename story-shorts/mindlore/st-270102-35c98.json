@@ -1,0 +1,86 @@
+{
+ "book_id": "st-270102-35c98",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "How a Surgery Erased New Memories 🧠",
+ "hook": "You think your memory works like a single file cabinet.",
+ "thumbnail_headline": "BRAIN REMEMBERS DIFFERENTLY",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "You think your memory works like a single file cabinet. That common belief is actually wrong. New long-term recall vanished for one patient after surgery. Scoville and Milner studied patient HM in 1957. He forgot new events after about 20 seconds. Yet he mastered a mirror drawing task after about 3 days of practice. The result? Conscious facts live separately from physical motor skills. What looked like one unified system was actually two distinct networks. So why do we treat all recall as identical? That's it. Next time you practice a physical skill, remember how your memory works."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Bilateral hippocampal lesion caused severe anterograde amnesia with short-term recall lasting about 20 seconds while motor learning remained intact",
+   "who": "William Beecher Scoville and Brenda Milner",
+   "year": "1957",
+   "place": "Montreal Neurological Institute",
+   "paper": "Loss of Recent Memory After Bilateral Hippocampal Lesions"
+  },
+  {
+   "claim": "Patient HM demonstrated motor skill learning across about 3 days of mirror drawing tasks despite having no conscious memory of practicing",
+   "who": "Brenda Milner",
+   "year": "1962",
+   "place": "Montreal Neurological Institute",
+   "paper": "Lesions of the Temporal Lobe and Motor Performance"
+  }
+ ],
+ "send_line": "Send this to the friend who always forgets where they left their keys.",
+ "source_url": "",
+ "theme": "history: the man who could not make new memories (Scoville and Milner, 1957)",
+ "exp": "",
+ "lane": "history",
+ "opening": "mistake",
+ "opening_lab": {
+  "written": "You think your memory works like a single file cabinet.",
+  "type": "mistake",
+  "changed": false,
+  "options": [
+   {
+    "type": "written",
+    "text": "You think your memory works like a single file cabinet.",
+    "score": 8,
+    "why": "Relatable premise that sets up an immediate challenge to common sense."
+   },
+   {
+    "type": "moment",
+    "text": "As you practice a physical skill right now your memory works.",
+    "score": 3,
+    "why": "Awkwardly phrased and feels like a slow, dull observation."
+   },
+   {
+    "type": "question",
+    "text": "How does your memory change when you practice a physical skill?",
+    "score": 2,
+    "why": "Sounds like a boring dry textbook question; instant swipe."
+   },
+   {
+    "type": "mistake",
+    "text": "You think your physical skill memory works like one single system.",
+    "score": 7,
+    "why": "Good callout of a misconception, though slightly clunky wording."
+   },
+   {
+    "type": "surprise",
+    "text": "In 1957 scientists learned how your physical skill memory works.",
+    "score": 4,
+    "why": "Starting with a historical date feels slow and like homework."
+   },
+   {
+    "type": "payoff",
+    "text": "Your memory uses two separate networks when you practice a physical skill.",
+    "score": 5,
+    "why": "Interesting fact, but spoils the premise instead of creating mystery."
+   }
+  ],
+  "note": "the written opening scored best or the better ones broke a rule",
+  "picked": "You think your memory works like a single file cabinet.",
+  "score": 8,
+  "written_score": 8
+ },
+ "source_check": "unverified"
+}

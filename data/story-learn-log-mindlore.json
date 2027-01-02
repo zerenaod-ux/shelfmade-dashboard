@@ -4823,6 +4823,72 @@
    "hold": true,
    "run": "53159486945",
    "vtest": "hermann"
+  },
+  {
+   "id": "st-270102-1111b",
+   "look": "creative",
+   "title": "Why Painful Moments Leave Milder Memories \ud83e\ude7a",
+   "theme": "experiment: the peak-end rule (Daniel Kahneman, 1993)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "53317978126",
+   "vtest": ""
+  },
+  {
+   "id": "st-270102-35c98",
+   "look": "creative",
+   "title": "How a Surgery Erased New Memories \ud83e\udde0",
+   "theme": "history: the man who could not make new memories (Scoville and Milner, 1957)",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "act5",
+    "act6",
+    "act7",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "53317978126",
+   "vtest": ""
+  },
+  {
+   "id": "st-270102-f3051",
+   "look": "creative",
+   "title": "Why This Cube Keeps Flipping \ud83e\uddca",
+   "theme": "viewer test: necker",
+   "acts": [
+    "act1",
+    "act2",
+    "act3",
+    "act4",
+    "finale",
+    "stage"
+   ],
+   "bgs": [
+    "creative"
+   ],
+   "props": [],
+   "hold": false,
+   "run": "53317978126",
+   "vtest": "necker"
   }
  ]
 }

@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "id": "st-261105-84390",
-   "title": "You think dreams are random?",
-   "theme": "dreams",
-   "date": "2026-11-05"
-  },
-  {
-   "id": "st-261105-3c4dc",
-   "title": "Why does a deadline give you a knot?",
-   "theme": "stress and fear",
-   "date": "2026-11-05"
-  },
-  {
-   "id": "st-261105-38775",
-   "title": "Your memory isn't a notebook",
-   "theme": "memory",
-   "date": "2026-11-05"
-  },
-  {
    "id": "st-261105-bbed8",
    "title": "Why you chase danger",
    "theme": "risk and thrill",
@@ -1952,6 +1934,49 @@
    "opening": "payoff",
    "opening_changed": true,
    "date": "2027-01-01",
+   "series": false,
+   "series_name": ""
+  },
+  {
+   "id": "st-270102-f3051",
+   "title": "Why This Cube Keeps Flipping \ud83e\uddca",
+   "theme": "viewer test: necker",
+   "part": 1,
+   "exp": "",
+   "lane": "viewer_test",
+   "opening": "viewer_test",
+   "vtest": "necker",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "st-270102-35c98",
+   "title": "How a Surgery Erased New Memories \ud83e\udde0",
+   "theme": "history: the man who could not make new memories (Scoville and Milner, 1957)",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "",
+   "lane": "history",
+   "opening": "mistake",
+   "opening_changed": false,
+   "date": "2027-01-02",
+   "series": false,
+   "series_name": ""
+  },
+  {
+   "id": "st-270102-1111b",
+   "title": "Why Painful Moments Leave Milder Memories \ud83e\ude7a",
+   "theme": "experiment: the peak-end rule (Daniel Kahneman, 1993)",
+   "part": 1,
+   "exp": "",
+   "winner": false,
+   "proven": "",
+   "breakout": "",
+   "lane": "experiment",
+   "opening": "payoff",
+   "opening_changed": true,
+   "date": "2027-01-02",
    "series": false,
    "series_name": ""
   }

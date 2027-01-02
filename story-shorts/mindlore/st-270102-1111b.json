@@ -1,0 +1,86 @@
+{
+ "book_id": "st-270102-1111b",
+ "title": "",
+ "author": "",
+ "brand": "mindlore",
+ "story_short": true,
+ "public_title": "Why Painful Moments Leave Milder Memories 🩺",
+ "hook": "A good ending makes your memory forgive a painful event.",
+ "thumbnail_headline": "PAIN MEMORY TRICK",
+ "sections": [
+  {
+   "title": "Story",
+   "narration": "A good ending makes your memory forgive a painful event. Extra suffering actually leaves a milder memory if the ending improves. A 90 second ice water test felt better than a 60 second test. Daniel Kahneman found this at Princeton University in 1993. Most people chose to repeat the longer test because it ended better. The result? Your brain judges an experience by its peak and its end, not the total length. So why do we misjudge past experiences? That's it. Your memory forgives a longer painful event."
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Subjects preferred repeating a longer 90-second cold-pressor trial with a milder end over a shorter 60-second trial.",
+   "who": "Daniel Kahneman, Barbara L. Fredrickson, Charles A. Schreiber, and Donald A. Redelmeier",
+   "year": "1993",
+   "place": "Princeton University",
+   "paper": "When More Pain is Preferred to Less: Adding a Better End"
+  },
+  {
+   "claim": "Retrospective evaluations of painful experiences are dominated by the peak intensity and the end intensity, neglecting duration.",
+   "who": "Donald A. Redelmeier and Daniel Kahneman",
+   "year": "1996",
+   "place": "University of Toronto",
+   "paper": "Patients' memories of painful medical treatments: real-time and retrospective evaluations of colonoscopy and lithotripsy"
+  }
+ ],
+ "send_line": "Send this to a friend who always remembers things differently.",
+ "source_url": "",
+ "theme": "experiment: the peak-end rule (Daniel Kahneman, 1993)",
+ "exp": "",
+ "lane": "experiment",
+ "opening": "payoff",
+ "opening_lab": {
+  "written": "You believe a longer painful event is always remembered as worse.",
+  "type": "payoff",
+  "changed": true,
+  "options": [
+   {
+    "type": "written",
+    "text": "You believe a longer painful event is always remembered as worse.",
+    "score": 6,
+    "why": "challenges intuition but feels wordy"
+   },
+   {
+    "type": "moment",
+    "text": "You pull your hand away from painful ice water.",
+    "score": 7,
+    "why": "vivid physical action creates immediate scene"
+   },
+   {
+    "type": "question",
+    "text": "How does your memory trick you after a painful event?",
+    "score": 4,
+    "why": "generic rhetorical question easily skipped"
+   },
+   {
+    "type": "mistake",
+    "text": "You believe every longer painful event leaves a worse memory.",
+    "score": 5,
+    "why": "awkward phrasing slows down comprehension"
+   },
+   {
+    "type": "surprise",
+    "text": "In 1993, scientists found a strange trick in your memory.",
+    "score": 3,
+    "why": "stale documentary intro lacks urgency"
+   },
+   {
+    "type": "payoff",
+    "text": "A good ending makes your memory forgive a painful event.",
+    "score": 8,
+    "why": "counterintuitive insight demands explanation immediately"
+   }
+  ],
+  "note": "",
+  "picked": "A good ending makes your memory forgive a painful event.",
+  "score": 8,
+  "written_score": 6
+ },
+ "source_check": "verified"
+}
