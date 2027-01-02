@@ -1,0 +1,545 @@
+{
+ "note": "2027-01-02. Why a nail clipper cuts so easily: two steel strips joined at the back, jaws at the front, a pin through both, a lever with a bump beside the pin. It lies on a block so nothing hangs in the air. Metres, z up, camera's home side is -y. Language: docstring of ht3d_parts.py. Check before any render: python3 tools/ht3d_dry_run.py nail_clipper",
+ "studio": {
+  "floor": [
+   0.46,
+   0.2,
+   0.3
+  ],
+  "back": [
+   0.08,
+   0.34,
+   0.3
+  ],
+  "size": 0.5,
+  "power": 1.1
+ },
+ "materials": {
+  "wood": {
+   "kind": "plastic",
+   "col": [
+    0.1,
+    0.55,
+    0.5
+   ]
+  },
+  "steel": {
+   "kind": "brushed",
+   "col": [
+    0.78,
+    0.79,
+    0.82
+   ]
+  },
+  "red": {
+   "kind": "plastic",
+   "col": [
+    0.88,
+    0.14,
+    0.1
+   ]
+  },
+  "blue": {
+   "kind": "plastic",
+   "col": [
+    0.1,
+    0.4,
+    0.95
+   ]
+  },
+  "brass": {
+   "kind": "brushed",
+   "col": [
+    0.95,
+    0.7,
+    0.25
+   ]
+  },
+  "orange": {
+   "kind": "plastic",
+   "col": [
+    1.0,
+    0.45,
+    0.05
+   ]
+  },
+  "white": {
+   "kind": "plastic",
+   "col": [
+    0.97,
+    0.93,
+    0.8
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "upper",
+   "at": [
+    -0.027,
+    0,
+    0.023
+   ]
+  },
+  {
+   "name": "lever",
+   "at": [
+    0.02,
+    0,
+    0.034
+   ]
+  },
+  {
+   "name": "cross_pin",
+   "at": [
+    0.02,
+    0,
+    0.0245
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "rest_block",
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0.006
+   ],
+   "size": [
+    0.084,
+    0.03,
+    0.012
+   ],
+   "mat": "wood"
+  },
+  {
+   "name": "lower_strip",
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0.0135
+   ],
+   "size": [
+    0.06,
+    0.012,
+    0.003
+   ],
+   "mat": "steel"
+  },
+  {
+   "name": "back_join",
+   "kind": "box",
+   "at": [
+    -0.027,
+    0,
+    0.019
+   ],
+   "size": [
+    0.006,
+    0.012,
+    0.008
+   ],
+   "mat": "steel"
+  },
+  {
+   "name": "lower_jaw",
+   "kind": "box",
+   "at": [
+    0.029,
+    0,
+    0.01625
+   ],
+   "size": [
+    0.002,
+    0.012,
+    0.0025
+   ],
+   "mat": "red"
+  },
+  {
+   "name": "upper_strip",
+   "kind": "box",
+   "at": [
+    0,
+    0,
+    0.0245
+   ],
+   "size": [
+    0.06,
+    0.012,
+    0.003
+   ],
+   "mat": "steel",
+   "in": "upper"
+  },
+  {
+   "name": "upper_jaw",
+   "kind": "box",
+   "at": [
+    0.029,
+    0,
+    0.02175
+   ],
+   "size": [
+    0.002,
+    0.012,
+    0.0025
+   ],
+   "mat": "red",
+   "in": "upper"
+  },
+  {
+   "name": "pin_shank",
+   "kind": "cyl",
+   "at": [
+    0.02,
+    0,
+    0.0205
+   ],
+   "r": 0.0015,
+   "len": 0.011,
+   "axis": "z",
+   "mat": "brass",
+   "touches": [
+    "lower_strip",
+    "upper_strip",
+    "pin_head"
+   ],
+   "in": "cross_pin"
+  },
+  {
+   "name": "pin_head",
+   "kind": "cyl",
+   "at": [
+    0.02,
+    0,
+    0.03
+   ],
+   "r": 0.002,
+   "len": 0.008,
+   "axis": "z",
+   "mat": "brass",
+   "touches": [
+    "pin_shank",
+    "lever_bar",
+    "upper_strip"
+   ],
+   "in": "cross_pin"
+  },
+  {
+   "name": "lever_bar",
+   "kind": "box",
+   "at": [
+    -0.006,
+    0,
+    0.03525
+   ],
+   "size": [
+    0.056,
+    0.012,
+    0.0025
+   ],
+   "mat": "blue",
+   "in": "lever",
+   "touches": [
+    "pin_head"
+   ]
+  },
+  {
+   "name": "lever_bump",
+   "kind": "box",
+   "at": [
+    0.013,
+    0,
+    0.03
+   ],
+   "size": [
+    0.003,
+    0.012,
+    0.008
+   ],
+   "mat": "orange",
+   "in": "lever"
+  },
+  {
+   "name": "clipping",
+   "kind": "box",
+   "at": [
+    0.034,
+    0,
+    0.018
+   ],
+   "size": [
+    0.01,
+    0.008,
+    0.001
+   ],
+   "mat": "white"
+  }
+ ],
+ "order": [
+  "clipper",
+  "fail_bare",
+  "pin",
+  "lever",
+  "bump",
+  "press",
+  "cut",
+  "spring",
+  "loop"
+ ],
+ "beats": {
+  "clipper": {
+   "view": "whole",
+   "about": [],
+   "moves": [
+    {
+     "what": "upper",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.0,
+     "at": 0.5,
+     "dur": 0.6
+    },
+    {
+     "what": "clipping",
+     "do": "hide",
+     "at": 0.0,
+     "until": "fail_bare"
+    },
+    {
+     "what": "cross_pin",
+     "do": "hide",
+     "at": 0.0,
+     "until": "pin"
+    },
+    {
+     "what": "lever",
+     "do": "hide",
+     "at": 0.0,
+     "until": "lever"
+    }
+   ]
+  },
+  "fail_bare": {
+   "view": "close",
+   "about": [
+    "upper_jaw",
+    "lower_jaw",
+    "clipping"
+   ],
+   "moves": [
+    {
+     "what": "clipping",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "upper",
+     "do": "swing",
+     "axis": "y",
+     "deg": 1.3,
+     "from": 0.45,
+     "to": 0.6
+    },
+    {
+     "what": "upper",
+     "do": "swing",
+     "axis": "y",
+     "deg": -1.3,
+     "from": 0.65,
+     "to": 0.8
+    }
+   ]
+  },
+  "pin": {
+   "view": "close",
+   "about": [
+    "pin_head",
+    "upper_jaw"
+   ],
+   "moves": [
+    {
+     "what": "cross_pin",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "cross_pin",
+     "do": "shake",
+     "axis": "z",
+     "deg": 20,
+     "at": 0.45,
+     "dur": 0.5
+    }
+   ],
+   "side": [
+    0.15,
+    -1,
+    0.08
+   ]
+  },
+  "lever": {
+   "view": "close",
+   "about": [
+    "lever",
+    "pin_head"
+   ],
+   "moves": [
+    {
+     "what": "lever",
+     "do": "appear",
+     "at": 0.1
+    },
+    {
+     "what": "lever",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.5,
+     "at": 0.55,
+     "dur": 0.5
+    }
+   ]
+  },
+  "bump": {
+   "view": "close",
+   "about": [
+    "lever_bump",
+    "pin_head"
+   ],
+   "moves": [
+    {
+     "what": "lever",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.5,
+     "at": 0.2,
+     "dur": 0.4
+    },
+    {
+     "what": "lever",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.5,
+     "at": 0.65,
+     "dur": 0.3
+    }
+   ],
+   "side": [
+    -0.15,
+    -1,
+    0.08
+   ]
+  },
+  "press": {
+   "view": "close",
+   "about": [
+    "lever",
+    "upper_jaw",
+    "lower_jaw"
+   ],
+   "moves": [
+    {
+     "what": "lever",
+     "do": "swing",
+     "axis": "y",
+     "deg": -8,
+     "from": 0.4,
+     "to": 0.75
+    },
+    {
+     "what": "upper",
+     "do": "swing",
+     "axis": "y",
+     "deg": 3.0,
+     "from": 0.4,
+     "to": 0.75
+    }
+   ]
+  },
+  "cut": {
+   "view": "close",
+   "about": [
+    "upper_jaw",
+    "lower_jaw",
+    "clipping"
+   ],
+   "moves": [
+    {
+     "what": "lever",
+     "do": "swing",
+     "axis": "y",
+     "deg": -8,
+     "from": 0.1,
+     "to": 0.35
+    },
+    {
+     "what": "upper",
+     "do": "swing",
+     "axis": "y",
+     "deg": 3.0,
+     "from": 0.1,
+     "to": 0.35
+    },
+    {
+     "what": "clipping",
+     "do": "slide",
+     "by": [
+      0.004,
+      0,
+      -0.0055
+     ],
+     "from": 0.36,
+     "to": 0.6
+    }
+   ]
+  },
+  "spring": {
+   "view": "whole",
+   "about": [],
+   "moves": [
+    {
+     "what": "upper",
+     "do": "shake",
+     "axis": "y",
+     "deg": 1.5,
+     "at": 0.25,
+     "dur": 0.6
+    },
+    {
+     "what": "lever",
+     "do": "shake",
+     "axis": "y",
+     "deg": 3,
+     "at": 0.25,
+     "dur": 0.6
+    }
+   ]
+  },
+  "loop": {
+   "view": "whole",
+   "about": [],
+   "moves": [
+    {
+     "what": "lever",
+     "do": "swing",
+     "axis": "y",
+     "deg": -8,
+     "from": 0.1,
+     "to": 0.4
+    },
+    {
+     "what": "upper",
+     "do": "swing",
+     "axis": "y",
+     "deg": 3.0,
+     "from": 0.1,
+     "to": 0.4
+    }
+   ]
+  }
+ }
+}

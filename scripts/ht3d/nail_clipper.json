@@ -1,0 +1,53 @@
+{
+  "topic": "nail_clipper",
+  "title": "Why a Nail Clipper Cuts So Easily",
+  "style": "build",
+  "beats": [
+    {
+      "action": "clipper",
+      "say": "A nail clipper turns a light squeeze into a bite that cuts clean through a nail. It starts as two strips of springy steel, joined at the back."
+    },
+    {
+      "action": "fail_bare",
+      "say": "Sharpen the front edges into jaws. But press those jaws together by themselves, and they only dent the nail."
+    },
+    {
+      "action": "pin",
+      "say": "So a pin goes up through both strips, near the jaws."
+    },
+    {
+      "action": "lever",
+      "say": "On top of the pin hooks a lever, with a small bump under it."
+    },
+    {
+      "action": "bump",
+      "say": "The bump sits right beside the pin. Your push lands far away, at the other end."
+    },
+    {
+      "action": "press",
+      "say": "Push that far end down a long way, and the bump moves the top strip down a short way, but several times harder."
+    },
+    {
+      "action": "cut",
+      "say": "The jaws meet, and the nail snaps off."
+    },
+    {
+      "action": "spring",
+      "say": "Let go, and the springy steel opens the jaws again by itself."
+    },
+    {
+      "action": "loop",
+      "say": "Watch the lever the next time you clip: it travels far, and the jaws barely move."
+    }
+  ],
+  "keywords": [
+    {
+      "beat": "lever",
+      "word": "lever"
+    }
+  ],
+  "description": "A nail clipper is a lever pressing on a spring. Two strips of spring steel are joined at the back and sharpened into jaws at the front. A pin passes through both strips, and a lever hooks on the pin with a small bump close to it. Pushing the far end of the lever moves the bump a short distance with several times the force, which closes the jaws. The steel's own spring opens them again.",
+  "ending_type": "notice_next_time",
+  "visual_idea": "macro_flyby",
+  "note_2027_01_02": "Written by Claude (owner's word Dec 27 6:49 PM CT: Claude writes the scripts). Fifth film made from ready parts (motion_modal/scenes/nail_clipper.scene.json). Opens by saying the surprising thing, no question word. Title 7 words, starts with Why. In the scene the bump is 7 mm from the pin and the lever's far end 54 mm: 'several times harder' is that ratio, said without a number. No hand in the picture."
+}
