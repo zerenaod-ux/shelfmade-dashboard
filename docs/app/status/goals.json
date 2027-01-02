@@ -1,23 +1,23 @@
 {
- "at": "2027-01-01T18:53:25Z",
+ "at": "2027-01-02T12:58:03Z",
  "rule": "Goal now: 1,000 subscribers and either 4,000 long-video watch hours in 12 months or 10 million Shorts views in 90 days. From Feb 1 2027 new channels need 8,000 hours or 20 million Shorts views. Studio's qualified counts are a little lower.",
  "channels": [
   {
    "name": "ShelfMade",
    "subscribers": 12,
    "ok": true,
-   "long_hours_365d": 4.0,
-   "shorts_views_90d": 4556,
-   "line": "12 of 1,000 subscribers (1%). Path A: 4 of 4,000 long-video watch hours, 12 months (0%). Path B: 4,556 of 10 million Shorts views, 90 days (0%).",
+   "long_hours_365d": 4.5,
+   "shorts_views_90d": 4569,
+   "line": "12 of 1,000 subscribers (1%). Path A: 4 of 4,000 long-video watch hours, 12 months (0%). Path B: 4,569 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (988 more), then long videos (watch hours), the path furthest along"
   },
   {
    "name": "MindLore",
    "subscribers": 18,
    "ok": true,
-   "long_hours_365d": 5.9,
-   "shorts_views_90d": 17472,
-   "line": "18 of 1,000 subscribers (1%). Path A: 5 of 4,000 long-video watch hours, 12 months (0%). Path B: 17,472 of 10 million Shorts views, 90 days (0%).",
+   "long_hours_365d": 6.0,
+   "shorts_views_90d": 17877,
+   "line": "18 of 1,000 subscribers (1%). Path A: 5 of 4,000 long-video watch hours, 12 months (0%). Path B: 17,877 of 10 million Shorts views, 90 days (0%).",
    "lever": "subscribers first (982 more), then Shorts (views), the path furthest along"
   },
   {
@@ -31,12 +31,12 @@
   },
   {
    "name": "How It Ticks",
-   "subscribers": 28,
+   "subscribers": 29,
    "ok": true,
    "long_hours_365d": 0.0,
-   "shorts_views_90d": 29493,
-   "line": "28 of 1,000 subscribers (2%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 29,493 of 10 million Shorts views, 90 days (0%).",
-   "lever": "subscribers first (972 more), then Shorts (views), the path furthest along"
+   "shorts_views_90d": 31030,
+   "line": "29 of 1,000 subscribers (2%). Path A: 0 of 4,000 long-video watch hours, 12 months (0%). Path B: 31,030 of 10 million Shorts views, 90 days (0%).",
+   "lever": "subscribers first (971 more), then Shorts (views), the path furthest along"
   },
   {
    "name": "Geary Town",
