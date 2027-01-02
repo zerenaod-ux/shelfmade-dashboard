@@ -539,6 +539,17 @@
     "distance": 16,
     "note": "frame at 3.0 s"
    }
+  },
+  "gh849-ml-youtube": {
+   "video": "2m-CodGMwUA",
+   "due": "2027-01-16T03:00:00.000Z",
+   "title": "How Repeated Faces Win People Over \ud83d\udc64",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "ddd961e26663b04c",
+    "distance": 20,
+    "note": "frame at 30.2 s"
+   }
   }
  },
  "parked": {
@@ -637,7 +648,7 @@
   "gh683-ml-youtube": {
    "title": "Why Lunch Triggers Sudden Fatigue \ud83d\ude34",
    "why": "same topic as gh636-ml-youtube \"Why Your Afternoon Slump Triggers Naps \ud83d\ude34\" (2026-12-23, 24.0 days apart, like 0.60)",
-   "checked": "2027-01-02T06:52Z"
+   "checked": "2027-01-02T10:24Z"
   }
  }
 }
