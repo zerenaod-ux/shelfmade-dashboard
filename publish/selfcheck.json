@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T21:22:46+00:00",
+ "at": "2027-01-02T19:09:14+00:00",
  "level": "warn",
  "checks": [
   {
@@ -9,8 +9,8 @@
   },
   {
    "name": "Doodles daily run",
-   "ok": true,
-   "text": "last: success 2027-01-01T16:42"
+   "ok": false,
+   "text": "last: failure 2027-01-02T09:58"
   },
   {
    "name": "Best-of-3 judge",
@@ -20,7 +20,7 @@
   {
    "name": "Kaggle GPU",
    "ok": true,
-   "text": "ok=True, checked 5 h ago"
+   "text": "ok=True, checked 22 h ago"
   },
   {
    "name": "Approved videos reach the queue",
@@ -30,12 +30,12 @@
   {
    "name": "Free-tier room",
    "ok": false,
-   "text": "running out: Cloudinary (ShelfMade+MindLore) 87.04%"
+   "text": "running out: Cloudinary (ShelfMade+MindLore) 88.12%"
   },
   {
    "name": "GitLab backup",
    "ok": true,
-   "text": "last: success 2027-01-01T13:12"
+   "text": "last: success 2027-01-02T11:46"
   },
   {
    "name": "Safety guard",
@@ -65,7 +65,7 @@
   {
    "name": "Retitle campaign",
    "ok": true,
-   "text": "last: success 2027-01-01"
+   "text": "last: success 2027-01-02"
   },
   {
    "name": "Access check (logins)",
@@ -80,7 +80,7 @@
   {
    "name": "Posting: shelfmade",
    "ok": true,
-   "text": "newest public video 3 h ago"
+   "text": "newest public video 1 h ago"
   },
   {
    "name": "Posting: mindlore",
