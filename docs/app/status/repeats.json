@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T03:19Z",
+ "at": "2027-01-02T04:48Z",
  "note": "Report only. Title comparison; a pair is something to look at.",
  "systems": [
   {
@@ -49,7 +49,17 @@
    "system": "howitticks",
    "name": "How It Ticks",
    "checked": 71,
-   "repeats": [],
+   "repeats": [
+    {
+     "id": "ce-20270101-1006-kitchenscale",
+     "title": "Why a Kitchen Scale Needs No Battery ⚙",
+     "goes_out": "2027-01-04T22:30Z",
+     "like": 0.6,
+     "earlier_id": "ce-20261214-1800-eggtimer",
+     "earlier_title": "Why a Kitchen Timer Needs No Battery ⚙",
+     "earlier_at": "2026-12-19T18:30Z"
+    }
+   ],
    "crowds": []
   }
  ]
