@@ -628,6 +628,19 @@
    },
    "lufs_before": -14.3,
    "lufs_after": -14.3
+  },
+  "gh852-youtube": {
+   "video": "rdEDa9dLY40",
+   "due": "2027-01-12T18:00:00.000Z",
+   "title": "Bacon: Forgiveness Heals Wounds, While Revenge Keeps Them Open \ud83e\ude78",
+   "by": "youtube-api",
+   "cover": {
+    "hash": "949b54e3c2649b5d",
+    "distance": 18,
+    "note": "frame at 19.2 s"
+   },
+   "lufs_before": -14.4,
+   "lufs_after": -14.4
   }
  },
  "parked": {
@@ -1023,12 +1036,12 @@
   "gh829-youtube": {
    "title": "Emerson: You Will Never View History the Same \ud83d\udc41",
    "why": "variety: opens like \"Marden: You Will Never Outgrow Your Self Image \ud83e\udde0\" (same first 3 words)",
-   "checked": "2027-01-02T03:00Z"
+   "checked": "2027-01-02T19:07Z"
   },
   "gh847-youtube": {
    "title": "Allen: Control Your Thoughts, Change Your Life \ud83d\udddd",
-   "why": "same topic as gh559-youtube \"Aurelius: Control Your Thoughts \ud83e\udde0\" (2026-12-19, 23.4 days apart, like 0.50)",
-   "checked": "2027-01-02T03:00Z"
+   "why": "same topic as gh559-youtube \"Aurelius: Control Your Thoughts \ud83e\udde0\" (2026-12-19, 24.0 days apart, like 0.50)",
+   "checked": "2027-01-02T19:07Z"
   }
  }
 }
